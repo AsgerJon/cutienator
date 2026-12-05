@@ -31,6 +31,9 @@
     ],
     "ritual_set_33QOpcUaGenericStructHandlerPrivate14StructMapEntry19structureDefinition": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN33QOpcUaGenericStructHandlerPrivate14StructMapEntryD1Ev": [
+      "nothing", "address"
     ]
   }
 }

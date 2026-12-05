@@ -124,8 +124,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype14method_isArrayEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'tEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -174,8 +176,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype15method_toStringEPKNS_14FunctionObje'
-        'ctEPKNS_5ValueES6_i', CuteMixin._addressOf(builtin),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ctEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(builtin), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -224,8 +228,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype21method_toLocaleStringEPKNS_14Functi'
-        'onObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'onObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -273,8 +279,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype13method_concatEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -323,8 +331,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype17method_copyWithinEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -372,8 +382,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype11method_findEPKNS_14FunctionObjectEP'
-        'KNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'KNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -422,8 +434,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype16method_findIndexEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -470,8 +484,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype10method_popEPKNS_14FunctionObjectEPK'
-        'NS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'NS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -519,8 +535,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype11method_pushEPKNS_14FunctionObjectEP'
-        'KNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'KNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -568,8 +586,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype14method_reverseEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'tEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -617,8 +637,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype12method_shiftEPKNS_14FunctionObjectE'
-        'PKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'PKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -666,8 +688,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype12method_sliceEPKNS_14FunctionObjectE'
-        'PKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'PKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -715,8 +739,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype11method_sortEPKNS_14FunctionObjectEP'
-        'KNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'KNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -764,8 +790,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype13method_spliceEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -813,8 +841,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype14method_unshiftEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'tEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -863,8 +893,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype15method_includesEPKNS_14FunctionObje'
-        'ctEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ctEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -913,8 +945,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype18method_lastIndexOfEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -962,8 +996,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype12method_everyEPKNS_14FunctionObjectE'
-        'PKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'PKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1011,8 +1047,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype11method_fillEPKNS_14FunctionObjectEP'
-        'KNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'KNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1060,8 +1098,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype11method_someEPKNS_14FunctionObjectEP'
-        'KNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'KNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1109,8 +1149,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype14method_forEachEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'tEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1157,8 +1199,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype10method_mapEPKNS_14FunctionObjectEPK'
-        'NS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'NS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1206,8 +1250,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype13method_filterEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1255,8 +1301,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype13method_reduceEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1305,8 +1353,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype18method_reduceRightEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -1355,8 +1405,10 @@ class ArrayPrototype(QV4.ArrayObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ArrayPrototype18method_get_speciesEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

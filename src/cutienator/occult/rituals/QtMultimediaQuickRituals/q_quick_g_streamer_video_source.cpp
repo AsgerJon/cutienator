@@ -80,3 +80,30 @@ void ritual_ZN26QQuickGStreamerVideoSource23setQmlGstBinDescriptionE7QString(
 }
 
 #endif  // QT_CONFIG(gstreamer_qt_api)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(gstreamer_qt_api)
+
+//  reads the data member std::optional<PendingProperties>
+//      QQuickGStreamerVideoSource::m_pendingProperties
+extern "C" Q_DECL_EXPORT
+QQuickGStreamerVideoSource::PendingProperties *ritual_get_26QQuickGStreamerVideoSource19m_pendingProperties(
+    QQuickGStreamerVideoSource *self) {
+  return [](std::optional<QQuickGStreamerVideoSource::PendingProperties> given) -> QQuickGStreamerVideoSource::PendingProperties * {
+    return given ? new QQuickGStreamerVideoSource::PendingProperties(std::move(*given)) : nullptr;
+  }(self->m_pendingProperties);
+}
+
+//  writes the data member std::optional<PendingProperties>
+//      QQuickGStreamerVideoSource::m_pendingProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickGStreamerVideoSource19m_pendingProperties(
+    QQuickGStreamerVideoSource *self,
+    const QQuickGStreamerVideoSource::PendingProperties *value) {
+  self->m_pendingProperties = value ? std::optional<QQuickGStreamerVideoSource::PendingProperties>(*value) : std::optional<QQuickGStreamerVideoSource::PendingProperties>();
+}
+
+#endif  // QT_CONFIG(gstreamer_qt_api)

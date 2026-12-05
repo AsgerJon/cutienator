@@ -98,7 +98,8 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
     """
     #  float QQuickParticleData::EPSILON()
     return Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN18QQuickParticleData7EPSILONEv')
+        'QtQuickParticles', 'ritual_ZN18QQuickParticleData7EPSILONEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1412,7 +1413,8 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickParticleData::QQuickParticleData()
     self._noteCreation(QQuickParticleData, lambda: Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN18QQuickParticleDataC1Ev'))
+        'QtQuickParticles', 'ritual_ZN18QQuickParticleDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickParticleData) -> None:
@@ -1435,7 +1437,8 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickParticleData, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN18QQuickParticleDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1552,7 +1555,7 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QSet<QQuickParticleData *>': the set of QQuickParticleData, which
 #  'QSet[QQuickParticleData]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickParticleData.
-QSet.createKind(
+QSet.createSpecialization(
     QQuickParticleData, 'address',
     make='ritual_qset_make_QQuickParticleData_ptr',
     add='ritual_qset_add_QQuickParticleData_ptr',
@@ -1565,7 +1568,7 @@ QSet.createKind(
 #  Qt's 'QList<QQuickParticleData *>': the list of QQuickParticleData, which
 #  'QList[QQuickParticleData]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuickParticleData.
-QList.createKind(
+QList.createSpecialization(
     QQuickParticleData, 'address',
     make='ritual_list_make_QQuickParticleData_ptr',
     add='ritual_list_add_QQuickParticleData_ptr',

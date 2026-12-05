@@ -363,7 +363,8 @@ class QVideoWidgetPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoWidgetPrivate::QVideoWidgetPrivate()
     self._noteCreation(QVideoWidgetPrivate, lambda: Rituals.callFrom(
-        'QtMultimediaWidgets', 'ritual_ZN19QVideoWidgetPrivateC1Ev'))
+        'QtMultimediaWidgets', 'ritual_ZN19QVideoWidgetPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVideoWidgetPrivate) -> None:
@@ -386,7 +387,8 @@ class QVideoWidgetPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QVideoWidgetPrivate, lambda: Rituals.callFrom(
         'QtMultimediaWidgets', 'ritual_ZN19QVideoWidgetPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

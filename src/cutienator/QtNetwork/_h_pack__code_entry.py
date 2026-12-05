@@ -192,7 +192,8 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
     """
     #  HPack::CodeEntry::CodeEntry()
     self._noteCreation(CodeEntry, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5HPack9CodeEntryC1Ev'))
+        'QtNetwork', 'ritual_ZN5HPack9CodeEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CodeEntry) -> None:
@@ -212,7 +213,8 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
     #  HPack::CodeEntry::CodeEntry(const HPack::CodeEntry &other)
     self._noteCreation(CodeEntry, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN5HPack9CodeEntryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

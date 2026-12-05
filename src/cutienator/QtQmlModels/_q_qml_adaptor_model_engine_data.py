@@ -138,9 +138,11 @@ class QQmlAdaptorModelEngineData(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN26QQmlAdaptorModelEngineData11addPropertyEP18QMetaObjectB'
-        'uilderiRK10QByteArrayS4_b', CuteMixin._addressOf(builder),
-        propertyId, CuteMixin._valueOf(propertyName),
-        CuteMixin._valueOf(propertyType), isWritable)
+        'uilderiRK10QByteArrayS4_b',
+        CuteMixin._addressOf(builder), propertyId,
+        CuteMixin._valueOf(propertyName), CuteMixin._valueOf(propertyType),
+        isWritable,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +284,8 @@ class QQmlAdaptorModelEngineData(CuteMixin, metaclass=MetaCute):
     #      QQmlAdaptorModelEngineData &other)
     self._noteCreation(QQmlAdaptorModelEngineData, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN26QQmlAdaptorModelEngineDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

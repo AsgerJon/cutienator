@@ -217,7 +217,8 @@ class QActionAnimation(QAbstractAnimationJob):
     """
     #  QActionAnimation::QActionAnimation()
     self._noteCreation(QActionAnimation, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QActionAnimationC1Ev'))
+        'QtQuick', 'ritual_ZN16QActionAnimationC1Ev',
+    ))
 
   @overload(QAbstractAnimationAction)
   @overload(NoneType)
@@ -241,7 +242,8 @@ class QActionAnimation(QAbstractAnimationJob):
     self._noteCreation(QActionAnimation, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN16QActionAnimationC1EP24QAbstractAnimationAction',
-        self._addressOf(action)))
+        self._addressOf(action),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

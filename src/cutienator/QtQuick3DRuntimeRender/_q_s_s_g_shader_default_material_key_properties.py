@@ -285,7 +285,8 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN38QSSGShaderDefaultMaterialKeyProperties11InitVisit'
-              'orC1Ev'))
+              'orC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -317,7 +318,9 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN38QSSGShaderDefaultMaterialKeyProperties11InitVisit'
-              'orC1ERKS0_', self._valueOf(other)))
+              'orC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,7 +525,8 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN38QSSGShaderDefaultMaterialKeyProperties13OffsetVis'
-              'itorC1Ev'))
+              'itorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -554,7 +558,9 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN38QSSGShaderDefaultMaterialKeyProperties13OffsetVis'
-              'itorC1ERKS0_', self._valueOf(other)))
+              'itorC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -759,7 +765,8 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN38QSSGShaderDefaultMaterialKeyProperties17StringSiz'
-              'eVisitorC1Ev'))
+              'eVisitorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -793,7 +800,9 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN38QSSGShaderDefaultMaterialKeyProperties17StringSiz'
-              'eVisitorC1ERKS0_', self._valueOf(other)))
+              'eVisitorC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2350,7 +2359,8 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGShaderDefaultMaterialKeyProperties, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN38QSSGShaderDefaultMaterialKeyPropertiesC1Ev'))
+            'ritual_ZN38QSSGShaderDefaultMaterialKeyPropertiesC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderDefaultMaterialKeyProperties) -> None:
@@ -2377,7 +2387,8 @@ class QSSGShaderDefaultMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
         QSSGShaderDefaultMaterialKeyProperties, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN38QSSGShaderDefaultMaterialKeyPropertiesC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

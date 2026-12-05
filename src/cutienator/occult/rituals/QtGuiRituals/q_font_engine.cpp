@@ -2339,3 +2339,72 @@ QList<QFontVariableAxis> *ritual_own_ZNK11QFontEngine12variableAxesEv(
     const QFontEngine *self) {
   return new QList<QFontVariableAxis>(self->QFontEngine::variableAxes());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QFontEngine *, int>: QHash<QFontEngine *, int>()
+extern "C" Q_DECL_EXPORT
+QHash<QFontEngine *, int> *ritual_map_make_QHash_QFontEngine_ptr_int() {
+  return new QHash<QFontEngine *, int>();
+}
+
+//  QHash<QFontEngine *, int>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QFontEngine_ptr_int(
+    QHash<QFontEngine *, int> *self,
+    QFontEngine *key,
+    int value) {
+  self->insert(key, value);
+}
+
+//  QHash<QFontEngine *, int>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QFontEngine_ptr_int(
+    const QHash<QFontEngine *, int> *self) {
+  return self->size();
+}
+
+//  QHash<QFontEngine *, int>: the key at a place
+extern "C" Q_DECL_EXPORT
+QFontEngine *ritual_map_key_QHash_QFontEngine_ptr_int(
+    const QHash<QFontEngine *, int> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QFontEngine *, int>: the value at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_value_QHash_QFontEngine_ptr_int(
+    const QHash<QFontEngine *, int> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QFontEngine *, int>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QFontEngine_ptr_int(
+    const QHash<QFontEngine *, int> *self,
+    QFontEngine *key) {
+  return self->contains(key);
+}
+
+//  QHash<QFontEngine *, int>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+int ritual_map_get_QHash_QFontEngine_ptr_int(
+    const QHash<QFontEngine *, int> *self,
+    QFontEngine *key) {
+  return self->value(key);
+}
+
+//  QHash<QFontEngine *, int>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QFontEngine_ptr_int(
+    QHash<QFontEngine *, int> *self) {
+  delete self;
+}

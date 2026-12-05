@@ -50,11 +50,10 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGNodePrivate that has a ritual and that Python can
-  call so far, 4 names in all: 'mutabilityGroup',
-  'setMutabilityGroupOfSubtree', 'setDescription', 'description'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSGNodePrivate that Python can read are attributes, 2 in all: 'descr',
-  'm_mutabilityGroup'; see the section 'NAMESPACE'.
+  call so far, 2 names in all: 'mutabilityGroup',
+  'setMutabilityGroupOfSubtree'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSGNodePrivate that Python can read
+  are attributes, 1 in all: 'm_mutabilityGroup'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,7 +99,8 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     #  quint8 QSGNodePrivate::mutabilityGroup(const QSGNode *node)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QSGNodePrivate15mutabilityGroupEPK7QSGNode',
-        CuteMixin._addressOf(node, 'QSGNode'))
+        CuteMixin._addressOf(node, 'QSGNode'),
+    )
 
   @staticmethod
   @overload(QSGNode, int)
@@ -131,61 +131,8 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QSGNodePrivate27setMutabilityGroupOfSubtreeEP7QSGNodeh',
-        CuteMixin._addressOf(node, 'QSGNode'), mutabilityGroup)
-
-  @staticmethod
-  @overload(QSGNode, str)
-  @overload(NoneType, str)
-  def setDescription(node: Optional[QSGNode], description: str) -> None:
-    """
-    Calls Qt's 'void QSGNodePrivate::setDescription(QSGNode *node, const
-    QString &description)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgnodeprivate.html#setDescription
-
-    Parameters
-    ----------
-
-    node : Optional[QSGNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    description : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  void QSGNodePrivate::setDescription(QSGNode *node, const QString
-    #      &description)
-    Rituals.callFrom(
-        'QtQuick',
-        'ritual_ZN14QSGNodePrivate14setDescriptionEP7QSGNodeRK7QString',
-        CuteMixin._addressOf(node, 'QSGNode'), description)
-
-  @staticmethod
-  @overload(QSGNode)
-  @overload(NoneType)
-  def description(node: Optional[QSGNode]) -> str:
-    """
-    Calls Qt's 'QString QSGNodePrivate::description(const QSGNode *node)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsgnodeprivate.html#description
-
-    Parameters
-    ----------
-
-    node : Optional[QSGNode]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QSGNodePrivate::description(const QSGNode *node)
-    return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QSGNodePrivate11descriptionEPK7QSGNode',
-        CuteMixin._addressOf(node, 'QSGNode'))
+        CuteMixin._addressOf(node, 'QSGNode'), mutabilityGroup,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,7 +157,6 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  descr = Field()
   m_mutabilityGroup = Field()
 
   #  Virtual Variables
@@ -218,14 +164,6 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @descr.GET
-  def _getDescr(self) -> str:
-    """
-    Reads Qt's data member 'QString QSGNodePrivate::descr'.
-    """
-    #  reads the data member QString QSGNodePrivate::descr
-    return self.uglySide.call('ritual_get_14QSGNodePrivate5descr')
 
   @m_mutabilityGroup.GET
   def _getM_mutabilityGroup(self) -> int:
@@ -240,17 +178,6 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @descr.SET
-  def _setDescr(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString QSGNodePrivate::descr'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('descr', value, str)
-    #  writes the data member QString QSGNodePrivate::descr
-    self.uglySide.call('ritual_set_14QSGNodePrivate5descr', value)
 
   @m_mutabilityGroup.SET
   def _setM_mutabilityGroup(self, value: int) -> None:
@@ -299,7 +226,8 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNodePrivate::QSGNodePrivate()
     self._noteCreation(QSGNodePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QSGNodePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN14QSGNodePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGNodePrivate) -> None:
@@ -318,7 +246,8 @@ class QSGNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNodePrivate::QSGNodePrivate(const QSGNodePrivate &other)
     self._noteCreation(QSGNodePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QSGNodePrivateC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN14QSGNodePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

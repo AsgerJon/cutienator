@@ -124,7 +124,8 @@ class QQuick3DBakedLightmap(QObject):
     #  QString QQuick3DBakedLightmap::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN21QQuick3DBakedLightmap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +374,8 @@ class QQuick3DBakedLightmap(QObject):
     """
     #  QQuick3DBakedLightmap::QQuick3DBakedLightmap()
     self._noteCreation(QQuick3DBakedLightmap, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN21QQuick3DBakedLightmapC1Ev'))
+        'QtQuick3D', 'ritual_ZN21QQuick3DBakedLightmapC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

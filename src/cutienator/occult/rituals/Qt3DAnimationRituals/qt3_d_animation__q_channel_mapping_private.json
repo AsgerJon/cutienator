@@ -50,6 +50,9 @@
     ],
     "ritual_set_13Qt3DAnimation22QChannelMappingPrivate16m_componentCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN13Qt3DAnimation22QChannelMappingPrivate39updatePropertyNameTypeAndComponentCountEv": [
+      "nothing", "address"
     ]
   }
 }

@@ -404,7 +404,8 @@ class QSvgLine(QSvgNode):
     #  QSvgLine::QSvgLine(QSvgNode *parent, const QLineF &line)
     self._noteCreation(QSvgLine, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN8QSvgLineC1EP8QSvgNodeRK6QLineF',
-        self._addressOf(parent), self._valueOf(line)))
+        self._addressOf(parent), self._valueOf(line),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

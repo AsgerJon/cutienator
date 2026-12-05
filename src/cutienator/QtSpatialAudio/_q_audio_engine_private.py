@@ -306,7 +306,8 @@ class QAudioEnginePrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtSpatialAudio',
               'ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResul'
-              'tC1Ev'))
+              'tC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -339,7 +340,9 @@ class QAudioEnginePrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtSpatialAudio',
               'ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResul'
-              'tC1ERKS0_', self._valueOf(other)))
+              'tC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,7 +396,8 @@ class QAudioEnginePrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtSpatialAudio',
         'ritual_ZN19QAudioEnginePrivate3getEP12QAudioEngine',
-        CuteMixin._addressOf(engine))
+        CuteMixin._addressOf(engine),
+    )
     return QAudioEnginePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -367,3 +367,80 @@ void ritual_set_27QQuickPathAnimationAnimator17animationTemplate(
 }
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(quick_path)
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: QHash<QQuickItem *,
+//      QQuickPathAnimationAnimator *>()
+extern "C" Q_DECL_EXPORT
+QHash<QQuickItem *, QQuickPathAnimationAnimator *> *ritual_map_make_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr() {
+  return new QHash<QQuickItem *, QQuickPathAnimationAnimator *>();
+}
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
+    QHash<QQuickItem *, QQuickPathAnimationAnimator *> *self,
+    QQuickItem *key,
+    QQuickPathAnimationAnimator *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
+    const QHash<QQuickItem *, QQuickPathAnimationAnimator *> *self) {
+  return self->size();
+}
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_map_key_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
+    const QHash<QQuickItem *, QQuickPathAnimationAnimator *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuickPathAnimationAnimator *ritual_map_value_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
+    const QHash<QQuickItem *, QQuickPathAnimationAnimator *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
+    const QHash<QQuickItem *, QQuickPathAnimationAnimator *> *self,
+    QQuickItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickPathAnimationAnimator *ritual_map_get_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
+    const QHash<QQuickItem *, QQuickPathAnimationAnimator *> *self,
+    QQuickItem *key) {
+  return self->value(key);
+}
+
+//  QHash<QQuickItem *, QQuickPathAnimationAnimator *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
+    QHash<QQuickItem *, QQuickPathAnimationAnimator *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_path)

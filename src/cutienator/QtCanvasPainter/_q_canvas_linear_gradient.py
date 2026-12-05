@@ -274,7 +274,8 @@ class QCanvasLinearGradient(QCanvasGradient):
     """
     #  QCanvasLinearGradient::QCanvasLinearGradient()
     self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1Ev',
+    ))
 
   @overload(float, float, float, float)
   def __init__(
@@ -310,8 +311,9 @@ class QCanvasLinearGradient(QCanvasGradient):
     #  QCanvasLinearGradient::QCanvasLinearGradient(qreal startX, qreal
     #      startY, qreal endX, qreal endY)
     self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1Edddd', startX,
-        startY, endX, endY))
+        'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1Edddd',
+        startX, startY, endX, endY,
+    ))
 
   @overload(QPointF, QPointF)
   def __init__(self, start: QPointF, end: QPointF) -> None:
@@ -338,7 +340,8 @@ class QCanvasLinearGradient(QCanvasGradient):
     #      end)
     self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1E7QPointFS0_',
-        self._valueOf(start, 'QPointF'), self._valueOf(end, 'QPointF')))
+        self._valueOf(start, 'QPointF'), self._valueOf(end, 'QPointF'),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasLinearGradient) -> None:
@@ -361,7 +364,8 @@ class QCanvasLinearGradient(QCanvasGradient):
     #      QCanvasLinearGradient &a0)
     self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN21QCanvasLinearGradientC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -385,7 +389,8 @@ class QCanvasLinearGradient(QCanvasGradient):
     self._noteCreation(QCanvasLinearGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN21QCanvasLinearGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush)))
+        self._valueOf(brush),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -259,7 +259,8 @@ class QAccessibleWindowContainer(QAccessibleWidgetV2):
     #  QAccessibleWindowContainer::QAccessibleWindowContainer(QWidget *w)
     self._noteCreation(QAccessibleWindowContainer, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN26QAccessibleWindowContainerC1EP7QWidget',
-        self._addressOf(w)))
+        self._addressOf(w),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

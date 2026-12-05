@@ -570,7 +570,8 @@ class QMetaAssociation(QMetaContainer):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK16QMetaAssociationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -600,7 +601,8 @@ class QMetaAssociation(QMetaContainer):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK16QMetaAssociationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -626,7 +628,8 @@ class QMetaAssociation(QMetaContainer):
     """
     #  QMetaAssociation::QMetaAssociation()
     self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMetaAssociationC1Ev'))
+        'QtCore', 'ritual_ZN16QMetaAssociationC1Ev',
+    ))
 
   @overload(WAIT['QtMetaContainerPrivate.QMetaAssociationInterface'])
   @overload(NoneType)
@@ -654,7 +657,9 @@ class QMetaAssociation(QMetaContainer):
     self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QMetaAssociationC1EPKN22QtMetaContainerPrivate25QMetaAs'
-        'sociationInterfaceE', self._addressOf(d)))
+        'sociationInterfaceE',
+        self._addressOf(d),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMetaAssociation) -> None:
@@ -674,8 +679,8 @@ class QMetaAssociation(QMetaContainer):
     """
     #  QMetaAssociation::QMetaAssociation(const QMetaAssociation &other)
     self._noteCreation(QMetaAssociation, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMetaAssociationC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QMetaAssociationC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

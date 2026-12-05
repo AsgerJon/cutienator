@@ -1087,3 +1087,80 @@ void ritual_set_24QCanDbcFileParserPrivate16m_currentMessage(
     const QCanMessageDescription *value) {
   self->m_currentMessage = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QCanDbcFileParserPrivate::parseData(QStringView data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN24QCanDbcFileParserPrivate9parseDataE11QStringView(
+    QCanDbcFileParserPrivate *self,
+    const QString *data) {
+  return self->parseData(QStringView(*data));
+}
+
+//  bool QCanDbcFileParserPrivate::processLine(const QStringView line)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN24QCanDbcFileParserPrivate11processLineE11QStringView(
+    QCanDbcFileParserPrivate *self,
+    const QString *line) {
+  return self->processLine(QStringView(*line));
+}
+
+//  bool QCanDbcFileParserPrivate::parseMessage(const QStringView data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN24QCanDbcFileParserPrivate12parseMessageE11QStringView(
+    QCanDbcFileParserPrivate *self,
+    const QString *data) {
+  return self->parseMessage(QStringView(*data));
+}
+
+//  QCanSignalDescription QCanDbcFileParserPrivate::extractSignal(const
+//      QRegularExpressionMatch &match)
+extern "C" Q_DECL_EXPORT
+QCanSignalDescription *ritual_ZN24QCanDbcFileParserPrivate13extractSignalERK23QRegularExpressionMatch(
+    QCanDbcFileParserPrivate *self,
+    const QRegularExpressionMatch *match) {
+  return new QCanSignalDescription(self->extractSignal(*match));
+}
+
+//  void QCanDbcFileParserPrivate::parseSignalType(const QStringView data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QCanDbcFileParserPrivate15parseSignalTypeE11QStringView(
+    QCanDbcFileParserPrivate *self,
+    const QString *data) {
+  self->parseSignalType(QStringView(*data));
+}
+
+//  void QCanDbcFileParserPrivate::parseComment(const QStringView data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QCanDbcFileParserPrivate12parseCommentE11QStringView(
+    QCanDbcFileParserPrivate *self,
+    const QString *data) {
+  self->parseComment(QStringView(*data));
+}
+
+//  void QCanDbcFileParserPrivate::parseExtendedMux(const QStringView data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QCanDbcFileParserPrivate16parseExtendedMuxE11QStringView(
+    QCanDbcFileParserPrivate *self,
+    const QString *data) {
+  self->parseExtendedMux(QStringView(*data));
+}
+
+//  void QCanDbcFileParserPrivate::parseValueDescriptions(const QStringView
+//      data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QCanDbcFileParserPrivate22parseValueDescriptionsE11QStringView(
+    QCanDbcFileParserPrivate *self,
+    const QString *data) {
+  self->parseValueDescriptions(QStringView(*data));
+}
+
+//  void QCanDbcFileParserPrivate::postProcessSignalMultiplexing()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QCanDbcFileParserPrivate29postProcessSignalMultiplexingEv(
+    QCanDbcFileParserPrivate *self) {
+  self->postProcessSignalMultiplexing();
+}

@@ -176,7 +176,8 @@ class QSSGSkyIblFaceTargets(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSkyIblFaceTargets::QSSGSkyIblFaceTargets()
     self._noteCreation(QSSGSkyIblFaceTargets, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGSkyIblFaceTargetsC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGSkyIblFaceTargetsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGSkyIblFaceTargets) -> None:
@@ -199,7 +200,8 @@ class QSSGSkyIblFaceTargets(CuteMixin, metaclass=MetaCute):
     #      QSSGSkyIblFaceTargets &other)
     self._noteCreation(QSSGSkyIblFaceTargets, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGSkyIblFaceTargetsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,7 +227,7 @@ class QSSGSkyIblFaceTargets(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSSGSkyIblFaceTargets>': the list of QSSGSkyIblFaceTargets,
 #  which 'QList[QSSGSkyIblFaceTargets]' gives. It is made here, so that there
 #  is one as soon as there can be a QSSGSkyIblFaceTargets.
-QList.createKind(
+QList.createSpecialization(
     QSSGSkyIblFaceTargets, 'value',
     make='ritual_list_make_QSSGSkyIblFaceTargets',
     add='ritual_list_add_QSSGSkyIblFaceTargets',

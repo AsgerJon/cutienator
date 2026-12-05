@@ -133,7 +133,8 @@ class QSubtreeEnablerForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSubtreeEnablerForeign::QSubtreeEnablerForeign()
     self._noteCreation(QSubtreeEnablerForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN22QSubtreeEnablerForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN22QSubtreeEnablerForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSubtreeEnablerForeign) -> None:
@@ -156,7 +157,8 @@ class QSubtreeEnablerForeign(CuteMixin, metaclass=MetaCute):
     #      QSubtreeEnablerForeign &other)
     self._noteCreation(QSubtreeEnablerForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN22QSubtreeEnablerForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

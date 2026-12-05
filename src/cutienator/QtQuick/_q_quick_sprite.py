@@ -145,7 +145,8 @@ class QQuickSprite(QQuickStochasticState):
     #  QString QQuickSprite::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickSprite2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -984,7 +985,8 @@ class QQuickSprite(QQuickStochasticState):
     #  QQuickSprite::QQuickSprite(QObject *parent)
     self._noteCreation(QQuickSprite, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickSpriteC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1245,7 +1247,7 @@ class QQuickSprite(QQuickStochasticState):
 #  Qt's 'QList<QQuickSprite *>': the list of QQuickSprite, which
 #  'QList[QQuickSprite]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuickSprite.
-QList.createKind(
+QList.createSpecialization(
     QQuickSprite, 'address',
     make='ritual_list_make_QQuickSprite_ptr',
     add='ritual_list_add_QQuickSprite_ptr',

@@ -411,7 +411,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     #      QCanvasImagePattern &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZeqRK19QCanvasImagePatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -442,7 +443,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     #      QCanvasImagePattern &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZneRK19QCanvasImagePatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -480,7 +482,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     #      &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK19QCanvasImagePattern',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -508,7 +511,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QCanvasImagePattern &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_Zls6QDebugRK19QCanvasImagePattern',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -537,7 +541,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImagePattern::QCanvasImagePattern()
     self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN19QCanvasImagePatternC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImagePatternC1Ev',
+    ))
 
   @overload(QCanvasImage)
   def __init__(self, image: QCanvasImage) -> None:
@@ -560,7 +565,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImage',
-        self._valueOf(image)))
+        self._valueOf(image),
+    ))
 
   @overload(QCanvasImage, QPointF, QSizeF)
   def __init__(
@@ -599,7 +605,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
         'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImage7QPointF6QSizeF',
         self._valueOf(image), self._valueOf(startPosition, 'QPointF'),
-        self._valueOf(imageSize)))
+        self._valueOf(imageSize),
+    ))
 
   @overload(QCanvasImage, float, float, float, float)
   def __init__(
@@ -643,7 +650,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1ERK12QCanvasImagedddd',
-        self._valueOf(image), startX, startY, imageWidth, imageHeight))
+        self._valueOf(image), startX, startY, imageWidth, imageHeight,
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasImagePattern) -> None:
@@ -666,7 +674,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN19QCanvasImagePatternC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(QCanvasImagePatternPrivate)
   @overload(NoneType)
@@ -691,7 +700,8 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasImagePattern, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN19QCanvasImagePatternC1EP26QCanvasImagePatternPrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

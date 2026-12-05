@@ -116,8 +116,9 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGShaderKeyPropertyBase12getBoolValueERK10QByteArrayR'
-        'K14QByteArrayView', CuteMixin._valueOf(str),
-        CuteMixin._valueOf(name))
+        'K14QByteArrayView',
+        CuteMixin._valueOf(str), CuteMixin._valueOf(name),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,7 +298,9 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     #      *inName)
     self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGShaderKeyPropertyBaseC1EPKc', self._bytesOf(inName)))
+        'ritual_ZN25QSSGShaderKeyPropertyBaseC1EPKc',
+        self._bytesOf(inName),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyPropertyBase) -> None:
@@ -320,7 +323,9 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     #      QSSGShaderKeyPropertyBase &other)
     self._noteCreation(QSSGShaderKeyPropertyBase, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGShaderKeyPropertyBaseC1ERKS_', self._valueOf(other)))
+        'ritual_ZN25QSSGShaderKeyPropertyBaseC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,8 +412,9 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGShaderKeyPropertyBase16internalToStringER10QByteArr'
-        'ayRK14QByteArrayViewb', CuteMixin._addressOf(ioStr),
-        CuteMixin._valueOf(name), inValue)
+        'ayRK14QByteArrayViewb',
+        CuteMixin._addressOf(ioStr), CuteMixin._valueOf(name), inValue,
+    )
 
   @staticmethod
   def getMaskTemplate(*__, **_) -> Never:

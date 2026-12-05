@@ -44,6 +44,21 @@
     ],
     "ritual_set_25QCanFrameProcessorPrivate14uidDescription": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN25QCanFrameProcessorPrivate12decodeSignalERK12QCanBusFrameRK21QCanSignalDescription": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN25QCanFrameProcessorPrivate9parseDataEPKhRK21QCanSignalDescription": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN25QCanFrameProcessorPrivate12encodeSignalEPhRK8QVariantRK21QCanSignalDescription": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZNK25QCanFrameProcessorPrivate15extractUniqueIdERK12QCanBusFrame": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN25QCanFrameProcessorPrivate12fillUniqueIdEPhtN8QtCanBus8UniqueIdE": [
+      "bool", "address", "address", "unsigned short", "unsigned int"
     ]
   }
 }

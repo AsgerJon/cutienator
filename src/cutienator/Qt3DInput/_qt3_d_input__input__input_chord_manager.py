@@ -97,7 +97,8 @@ class InputChordManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::InputChordManager::InputChordManager()
     self._noteCreation(InputChordManager, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input17InputChordManagerC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input17InputChordManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -91,3 +91,28 @@ void ritual_set_24QHttpServerRouterPrivate6server(
     QAbstractHttpServer *value) {
   self->server = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QMetaType, QString>
+//      QHttpServerRouterPrivate::converters
+extern "C" Q_DECL_EXPORT
+QHash<QMetaType, QString> *ritual_get_24QHttpServerRouterPrivate10converters(
+    QHttpServerRouterPrivate *self) {
+  return &self->converters;
+}
+
+//  writes the data member QHash<QMetaType, QString>
+//      QHttpServerRouterPrivate::converters
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QHttpServerRouterPrivate10converters(
+    QHttpServerRouterPrivate *self,
+    const QHash<QMetaType, QString> *value) {
+  self->converters = *value;
+}

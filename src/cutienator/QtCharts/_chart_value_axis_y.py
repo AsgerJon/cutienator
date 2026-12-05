@@ -134,7 +134,8 @@ class ChartValueAxisY(VerticalAxis):
     #  QString ChartValueAxisY::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN15ChartValueAxisY2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,7 +321,8 @@ class ChartValueAxisY(VerticalAxis):
     self._noteCreation(ChartValueAxisY, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN15ChartValueAxisYC1EP10QValueAxisP13QGraphicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem')))
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

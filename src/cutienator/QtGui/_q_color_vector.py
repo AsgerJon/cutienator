@@ -103,7 +103,8 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     #  QColorVector QColorVector::fromXYChromaticity(QPointF chr)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QColorVector18fromXYChromaticityE7QPointF',
-        CuteMixin._valueOf(chr, 'QPointF'))
+        CuteMixin._valueOf(chr, 'QPointF'),
+    )
     return QColorVector._cuteOwning(address)
 
   @staticmethod
@@ -125,7 +126,8 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     #  bool QColorVector::isValidChromaticity(const QPointF &chr)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN12QColorVector19isValidChromaticityERK7QPointF',
-        CuteMixin._valueOf(chr, 'QPointF'))
+        CuteMixin._valueOf(chr, 'QPointF'),
+    )
 
   @staticmethod
   def D50Chromaticity() -> QPointF:
@@ -142,7 +144,8 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF QColorVector::D50Chromaticity()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorVector15D50ChromaticityEv')
+        'QtGui', 'ritual_ZN12QColorVector15D50ChromaticityEv',
+    )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
@@ -161,7 +164,8 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     """
     #  QPointF QColorVector::D65Chromaticity()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorVector15D65ChromaticityEv')
+        'QtGui', 'ritual_ZN12QColorVector15D65ChromaticityEv',
+    )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
@@ -538,8 +542,9 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QColorVector &lhs, const QColorVector &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZeqRK12QColorVectorS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZeqRK12QColorVectorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -567,8 +572,9 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QColorVector &lhs, const QColorVector &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZneRK12QColorVectorS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZneRK12QColorVectorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -593,7 +599,8 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     """
     #  QColorVector::QColorVector()
     self._noteCreation(QColorVector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorVectorC1Ev'))
+        'QtGui', 'ritual_ZN12QColorVectorC1Ev',
+    ))
 
   @overload(float, float, float)
   @overload(float, float, float, float)
@@ -621,7 +628,8 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     """
     #  QColorVector::QColorVector(float x, float y, float z, float w)
     self._noteCreation(QColorVector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorVectorC1Effff', x, y, z, w))
+        'QtGui', 'ritual_ZN12QColorVectorC1Effff', x, y, z, w,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColorVector) -> None:
@@ -640,7 +648,8 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
     """
     #  QColorVector::QColorVector(const QColorVector &other)
     self._noteCreation(QColorVector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorVectorC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QColorVectorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,7 +675,7 @@ class QColorVector(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QColorVector>': the list of QColorVector, which
 #  'QList[QColorVector]' gives. It is made here, so that there is one as soon
 #  as there can be a QColorVector.
-QList.createKind(
+QList.createSpecialization(
     QColorVector, 'value',
     make='ritual_list_make_QColorVector',
     add='ritual_list_add_QColorVector',

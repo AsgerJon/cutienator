@@ -868,7 +868,8 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGridLayoutItem, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QGridLayoutItemC1Eiiii6QFlagsIN2Qt13AlignmentFlagEE',
-        row, column, rowSpan, columnSpan, alignment.value))
+        row, column, rowSpan, columnSpan, alignment.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -939,7 +940,7 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGridLayoutItem *>': the list of QGridLayoutItem, which
 #  'QList[QGridLayoutItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QGridLayoutItem.
-QList.createKind(
+QList.createSpecialization(
     QGridLayoutItem, 'address',
     make='ritual_list_make_QGridLayoutItem_ptr',
     add='ritual_list_add_QGridLayoutItem_ptr',

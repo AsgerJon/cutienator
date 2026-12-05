@@ -159,7 +159,8 @@ class QQuickTextField(QQuickTextInput):
     #  QString QQuickTextField::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickTextField2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,7 +643,8 @@ class QQuickTextField(QQuickTextInput):
     #  QQuickTextField::QQuickTextField(QQuickItem *parent)
     self._noteCreation(QQuickTextField, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickTextFieldC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

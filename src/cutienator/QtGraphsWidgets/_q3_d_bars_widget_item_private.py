@@ -123,7 +123,8 @@ class Q3DBarsWidgetItemPrivate(Q3DGraphsWidgetItemPrivate):
     """
     #  Q3DBarsWidgetItemPrivate::Q3DBarsWidgetItemPrivate()
     self._noteCreation(Q3DBarsWidgetItemPrivate, lambda: Rituals.callFrom(
-        'QtGraphsWidgets', 'ritual_ZN24Q3DBarsWidgetItemPrivateC1Ev'))
+        'QtGraphsWidgets', 'ritual_ZN24Q3DBarsWidgetItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

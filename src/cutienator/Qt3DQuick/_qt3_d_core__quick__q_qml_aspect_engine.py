@@ -149,7 +149,8 @@ class QQmlAspectEngine(QObject):
     #      char *c, int n)
     return Rituals.callFrom(
         'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngine2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,7 +325,8 @@ class QQmlAspectEngine(QObject):
     self._noteCreation(QQmlAspectEngine, lambda: Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick16QQmlAspectEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

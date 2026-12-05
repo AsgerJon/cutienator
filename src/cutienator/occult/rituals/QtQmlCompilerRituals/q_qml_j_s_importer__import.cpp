@@ -130,3 +130,13 @@ void ritual_set_14QQmlJSImporter6Import8warnings(
     const QList<QQmlJS::DiagnosticMessage> *value) {
   self->warnings = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSImporter::Import::~Import()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQmlJSImporter6ImportD1Ev(QQmlJSImporter::Import *self) {
+  delete self;
+}

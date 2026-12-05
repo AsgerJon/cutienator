@@ -13,10 +13,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QScxmlInvokableServiceFactory
+from ..QtCore import QList, QObject
+from . import QScxmlExecutableContent, QScxmlInvokableServiceFactory
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QScxmlInvokableService, QScxmlStateMachine
@@ -25,6 +26,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMetaObject = WAIT['QMetaObject']
   QScxmlStateMachine = WAIT['QScxmlStateMachine']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -46,8 +48,7 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
 
   Every function of Qt's QScxmlStaticScxmlServiceFactory that has a ritual
   and that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'd_func', 'invoke'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'd_func', 'invoke'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,13 +61,6 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
     *QScxmlStaticScxmlServiceFactory::d_func() const': takes in Python what
     'QScxmlStaticScxmlServiceFactoryPrivate
     *QScxmlStaticScxmlServiceFactory::d_func()' takes.
-  - Qt's
-    'QScxmlStaticScxmlServiceFactory::QScxmlStaticScxmlServiceFactory(const
-    QMetaObject *metaObject, const QScxmlExecutableContent::InvokeInfo
-    &invokeInfo, const QList<QScxmlExecutableContent::StringId> &nameList,
-    const QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)': names 'QList<QScxmlExecutableContent::StringId>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -87,9 +81,6 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
   - Qt tells when it has removed the C++ QScxmlStaticScxmlServiceFactory.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QScxmlStaticScxmlServiceFactory that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,7 +129,8 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
     #      *c, int n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN31QScxmlStaticScxmlServiceFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,27 +195,89 @@ class QScxmlStaticScxmlServiceFactory(QScxmlInvokableServiceFactory):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      QMetaObject, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']],
+  )
+  @overload(
+      NoneType, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']],
+  )
+  @overload(
+      QMetaObject, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']], QObject,
+  )
+  @overload(
+      QMetaObject, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']], NoneType,
+  )
+  @overload(
+      NoneType, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']], QObject,
+  )
+  @overload(
+      NoneType, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']], NoneType,
+  )
+  def __init__(
+      self,
+      metaObject: Optional[QMetaObject],
+      invokeInfo: QScxmlExecutableContent.InvokeInfo,
+      nameList: QList[int],
+      parameters: QList[QScxmlExecutableContent.ParameterInfo],
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QScxmlStaticScxmlServiceFactory::QScxmlStaticScxmlServiceFactory(const
     QMetaObject *metaObject, const QScxmlExecutableContent::InvokeInfo
     &invokeInfo, const QList<QScxmlExecutableContent::StringId> &nameList,
     const QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)': names 'QList<QScxmlExecutableContent::StringId>', which has no
-    cute class yet.
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstaticscxmlservicefactory.html
+
+    Parameters
+    ----------
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    invokeInfo : QScxmlExecutableContent.InvokeInfo
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::InvokeInfo, which stays Python's own.
+
+    nameList : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    parameters : QList[QScxmlExecutableContent.ParameterInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QScxmlStaticScxmlServiceFactory.__init__' has no cute function "
-        "yet. Qt's "
-        "'QScxmlStaticScxmlServiceFactory::QScxmlStaticScxmlServiceFactory(c"
-        "onst QMetaObject *metaObject, const "
-        "QScxmlExecutableContent::InvokeInfo &invokeInfo, const "
-        "QList<QScxmlExecutableContent::StringId> &nameList, const "
-        "QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject "
-        "*parent)': names 'QList<QScxmlExecutableContent::StringId>', which "
-        "has no cute class yet.")
+    #  QScxmlStaticScxmlServiceFactory::QScxmlStaticScxmlServiceFactory(const
+    #      QMetaObject *metaObject, const QScxmlExecutableContent::InvokeInfo
+    #      &invokeInfo, const QList<QScxmlExecutableContent::StringId>
+    #      &nameList, const QList<QScxmlExecutableContent::ParameterInfo>
+    #      &parameters, QObject *parent)
+    self._noteCreation(
+        QScxmlStaticScxmlServiceFactory, lambda: Rituals.callFrom(
+            'QtScxml',
+            'ritual_ZN31QScxmlStaticScxmlServiceFactoryC1EPK11QMetaObjectRK'
+            'N23QScxmlExecutableContent10InvokeInfoERK5QListIiERKS7_INS3_13'
+            'ParameterInfoEEP7QObject',
+            self._addressOf(metaObject, 'QMetaObject'),
+            self._valueOf(invokeInfo), self._valueOf(nameList),
+            self._valueOf(parameters), self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

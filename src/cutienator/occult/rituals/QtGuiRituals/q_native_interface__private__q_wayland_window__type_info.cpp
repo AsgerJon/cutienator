@@ -17,3 +17,18 @@ QNativeInterface::Private::QWaylandWindow::TypeInfo *ritual_ZN16QNativeInterface
 }
 
 #endif  // QT_CONFIG(wayland)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(wayland)
+
+//  QNativeInterface::Private::QWaylandWindow::TypeInfo::~TypeInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoD1Ev(
+    QNativeInterface::Private::QWaylandWindow::TypeInfo *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(wayland)

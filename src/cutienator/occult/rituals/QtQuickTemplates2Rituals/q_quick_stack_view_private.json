@@ -88,6 +88,34 @@
     "ritual_ZN22QQuickStackViewPrivateC1Ev": ["address"],
     "ritual_own_ZN22QQuickStackViewPrivate26viewItemTransitionFinishedEP32QQuickItemViewTransitionableItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate13parseElementsEiP14QQmlV4FunctionP5QListI7QStringE": [
+      "address", "address", "int", "address", "address"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate13createElementERKN3QV45ValueERK14QQmlRefPointerI15QQmlContextDataEP7QString": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate12pushElementsEPN3QV415ExecutionEngineERK5QListIP18QQuickStackElementE": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate11pushElementEPN3QV415ExecutionEngineEP18QQuickStackElement": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate15replaceElementsEPN3QV415ExecutionEngineEP18QQuickStackElementRK5QListIS4_E": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate9popToItemEPN3QV415ExecutionEngineEP10QQuickItemN15QQuickStackView9OperationENS_17CurrentItemPolicyE": [
+      "address", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate15startTransitionERK21QQuickStackTransitionS2_b": [
+      "nothing", "address", "address", "address", "bool"
+    ],
+    "ritual_ZN22QQuickStackViewPrivate18completeTransitionEP18QQuickStackElementP16QQuickTransitionN15QQuickStackView6StatusE": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_get_22QQuickStackViewPrivate8removing": ["address", "address"],
+    "ritual_set_22QQuickStackViewPrivate8removing": [
+      "nothing", "address", "address"
     ]
   }
 }

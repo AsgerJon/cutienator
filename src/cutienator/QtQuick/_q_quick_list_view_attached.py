@@ -129,7 +129,8 @@ class QQuickListViewAttached(QQuickItemViewAttached):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QQuickListViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,7 +262,8 @@ class QQuickListViewAttached(QQuickItemViewAttached):
     #  QQuickListViewAttached::QQuickListViewAttached(QObject *parent)
     self._noteCreation(QQuickListViewAttached, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QQuickListViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

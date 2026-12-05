@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QAbstractItemModel, QList
+from ..QtCore import Qt, QAbstractItemModel, QHash, QList
 from . import HeaderMode, QAbstractItemView, QAbstractItemViewPrivate
 from . import QHeaderView
 
@@ -87,22 +87,23 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   'setGlobalHeaderResizeMode', 'viewSectionSizeHint', 'adjustedVisualIndex',
   'setScrollOffset', 'updateSectionsBeforeAfter'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QHeaderViewPrivate that
-  Python can read are attributes, 48 in all: 'headerOffset', 'orientation',
+  Python can read are attributes, 50 in all: 'headerOffset', 'orientation',
   'sortIndicatorOrder', 'sortIndicatorSection', 'sortIndicatorShown',
   'sortIndicatorClearable', 'visualIndices', 'logicalIndices',
-  'sectionSelected', 'cachedSizeHint', 'firstCascadingSection',
-  'lastCascadingSection', 'lastPos', 'firstPos', 'originalSize', 'section',
-  'target', 'firstPressed', 'pressed', 'hover', 'length',
-  'preventCursorChangeInSetOffset', 'movableSections', 'clickableSections',
-  'highlightSelected', 'stretchLastSection', 'cascadingResizing',
-  'resizeRecursionBlock', 'allowUserMoveOfSection0',
-  'customDefaultSectionSize', 'stretchSections', 'contentsSections',
-  'defaultSectionSize', 'oldDefaultSectionSize', 'minimumSectionSize',
-  'maximumSectionSize', 'lastSectionSize', 'lastSectionLogicalIdx',
-  'sectionIndicatorOffset', 'defaultAlignment', 'sectionIndicator',
-  'globalResizeMode', 'sectionStartposRecalc', 'resizeContentsPrecision',
-  'sectionItems', 'headerMode', 'countInNoSectionItemsMode',
-  'layoutChangePersistentSections'; see the section 'NAMESPACE'.
+  'sectionSelected', 'hiddenSectionSize', 'cascadingSectionSize',
+  'cachedSizeHint', 'firstCascadingSection', 'lastCascadingSection',
+  'lastPos', 'firstPos', 'originalSize', 'section', 'target', 'firstPressed',
+  'pressed', 'hover', 'length', 'preventCursorChangeInSetOffset',
+  'movableSections', 'clickableSections', 'highlightSelected',
+  'stretchLastSection', 'cascadingResizing', 'resizeRecursionBlock',
+  'allowUserMoveOfSection0', 'customDefaultSectionSize', 'stretchSections',
+  'contentsSections', 'defaultSectionSize', 'oldDefaultSectionSize',
+  'minimumSectionSize', 'maximumSectionSize', 'lastSectionSize',
+  'lastSectionLogicalIdx', 'sectionIndicatorOffset', 'defaultAlignment',
+  'sectionIndicator', 'globalResizeMode', 'sectionStartposRecalc',
+  'resizeContentsPrecision', 'sectionItems', 'headerMode',
+  'countInNoSectionItemsMode', 'layoutChangePersistentSections'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -317,7 +318,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
       self._noteCreation(
           QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.callFrom(
               'QtWidgets',
-              'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1Ev'))
+              'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHeaderViewPrivate.LayoutChangeItem) -> None:
@@ -343,7 +345,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
           QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,7 +372,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   #  QHeaderViewPrivate::LayoutChangeItem, which 'QList[LayoutChangeItem]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QHeaderViewPrivate::LayoutChangeItem.
-  QList.createKind(
+  QList.createSpecialization(
       LayoutChangeItem, 'value',
       make='ritual_list_make_QHeaderViewPrivate__LayoutChangeItem',
       add='ritual_list_add_QHeaderViewPrivate__LayoutChangeItem',
@@ -638,7 +641,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
       #  QHeaderViewPrivate::SectionItem::SectionItem()
       self._noteCreation(
           QHeaderViewPrivate.SectionItem, lambda: Rituals.callFrom(
-              'QtWidgets', 'ritual_ZN18QHeaderViewPrivate11SectionItemC1Ev'))
+              'QtWidgets', 'ritual_ZN18QHeaderViewPrivate11SectionItemC1Ev',
+          ))
 
     @overload(int, QHeaderView.ResizeMode)
     def __init__(self, length: int, mode: QHeaderView.ResizeMode) -> None:
@@ -665,7 +669,9 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
           QHeaderViewPrivate.SectionItem, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN18QHeaderViewPrivate11SectionItemC1EiN11QHeaderView'
-              '10ResizeModeE', length, mode.value))
+              '10ResizeModeE',
+              length, mode.value,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHeaderViewPrivate.SectionItem) -> None:
@@ -691,7 +697,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
           QHeaderViewPrivate.SectionItem, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN18QHeaderViewPrivate11SectionItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -761,7 +768,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   #  QHeaderViewPrivate::SectionItem, which 'QList[SectionItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QHeaderViewPrivate::SectionItem.
-  QList.createKind(
+  QList.createSpecialization(
       SectionItem, 'value',
       make='ritual_list_make_QHeaderViewPrivate__SectionItem',
       add='ritual_list_add_QHeaderViewPrivate__SectionItem',
@@ -806,6 +813,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   visualIndices = Field()
   logicalIndices = Field()
   sectionSelected = Field()
+  hiddenSectionSize = Field()
+  cascadingSectionSize = Field()
   cachedSizeHint = Field()
   firstCascadingSection = Field()
   lastCascadingSection = Field()
@@ -956,6 +965,36 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     )
     from ..QtCore import QBitArray
     return QBitArray._cuteInside(address, self)
+
+  @hiddenSectionSize.GET
+  def _getHiddenSectionSize(self) -> QHash[int, int]:
+    """
+    Reads Qt's data member 'QHash<int, int>
+    QHeaderViewPrivate::hiddenSectionSize' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHeaderViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, int>
+    #      QHeaderViewPrivate::hiddenSectionSize
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate17hiddenSectionSize',
+    )
+    return QHash[int, int]._cuteInside(address, self)
+
+  @cascadingSectionSize.GET
+  def _getCascadingSectionSize(self) -> QHash[int, int]:
+    """
+    Reads Qt's data member 'QHash<int, int>
+    QHeaderViewPrivate::cascadingSectionSize' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHeaderViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, int>
+    #      QHeaderViewPrivate::cascadingSectionSize
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate20cascadingSectionSize',
+    )
+    return QHash[int, int]._cuteInside(address, self)
 
   @cachedSizeHint.GET
   def _getCachedSizeHint(self) -> QSize:
@@ -1992,6 +2031,42 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
         self._valueOf(value),
     )
 
+  @hiddenSectionSize.SET
+  def _setHiddenSectionSize(self, value: QHash[int, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, int>
+    QHeaderViewPrivate::hiddenSectionSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, int](value)
+    if not isinstance(value, QHash[int, int]):
+      raise TypeException('hiddenSectionSize', value, QHash[int, int])
+    #  writes the data member QHash<int, int>
+    #      QHeaderViewPrivate::hiddenSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate17hiddenSectionSize',
+        self._valueOf(value),
+    )
+
+  @cascadingSectionSize.SET
+  def _setCascadingSectionSize(self, value: QHash[int, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, int>
+    QHeaderViewPrivate::cascadingSectionSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, int](value)
+    if not isinstance(value, QHash[int, int]):
+      raise TypeException('cascadingSectionSize', value, QHash[int, int])
+    #  writes the data member QHash<int, int>
+    #      QHeaderViewPrivate::cascadingSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate20cascadingSectionSize',
+        self._valueOf(value),
+    )
+
   @cachedSizeHint.SET
   def _setCachedSizeHint(self, value: QSize) -> None:
     """
@@ -2758,7 +2833,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     """
     #  QHeaderViewPrivate::QHeaderViewPrivate()
     self._noteCreation(QHeaderViewPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QHeaderViewPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QHeaderViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

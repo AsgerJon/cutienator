@@ -226,7 +226,8 @@ class FunctionDeclaration(QQmlJS.AST.FunctionExpression):
         'ritual_ZN6QQmlJS3AST19FunctionDeclarationC1E11QStringViewPNS0_19Fo'
         'rmalParameterListEPNS0_13StatementListEPNS0_14TypeAnnotationE',
         self._addressOf(pool), n, self._addressOf(f), self._addressOf(b),
-        self._addressOf(typeAnnotation)))
+        self._addressOf(typeAnnotation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

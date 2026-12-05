@@ -133,7 +133,8 @@ class HardwareLayerIntegration(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland24HardwareLayerIntegration2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,7 +256,8 @@ class HardwareLayerIntegration(QObject):
     self._noteCreation(HardwareLayerIntegration, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland24HardwareLayerIntegrationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

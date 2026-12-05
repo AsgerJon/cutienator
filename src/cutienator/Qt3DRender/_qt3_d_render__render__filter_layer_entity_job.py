@@ -303,7 +303,8 @@ class FilterLayerEntityJob(Qt3DCore.QAspectJob):
     #  Qt3DRender::Render::FilterLayerEntityJob::FilterLayerEntityJob()
     self._noteCreation(FilterLayerEntityJob, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20FilterLayerEntityJobC1Ev'))
+        'ritual_ZN10Qt3DRender6Render20FilterLayerEntityJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

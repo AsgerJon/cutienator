@@ -10,6 +10,7 @@
     "ritual_ZN17QJSPrimitiveValue12SubOperators10opOverflowEiiPi": [
       "bool", "int", "int", "address"
     ],
-    "ritual_ZN17QJSPrimitiveValue12SubOperatorsC1Ev": ["address"]
+    "ritual_ZN17QJSPrimitiveValue12SubOperatorsC1Ev": ["address"],
+    "ritual_ZN17QJSPrimitiveValue12SubOperatorsD1Ev": ["nothing", "address"]
   }
 }

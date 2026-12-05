@@ -92,7 +92,8 @@ class ReferenceObject(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ReferenceObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Heap.ReferenceObject'])
@@ -116,7 +117,9 @@ class ReferenceObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ReferenceObject13shouldConnectEPNS_4Heap15Reference'
-        'ObjectE', CuteMixin._addressOf(ref))
+        'ObjectE',
+        CuteMixin._addressOf(ref),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Heap.ReferenceObject'])
@@ -139,7 +142,8 @@ class ReferenceObject(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ReferenceObject7connectEPNS_4Heap15ReferenceObjectE',
-        CuteMixin._addressOf(ref))
+        CuteMixin._addressOf(ref),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

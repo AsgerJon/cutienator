@@ -1936,7 +1936,7 @@ class QObject(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QObject *>': the list of QObject, which 'QList[QObject]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QObject. Qt has a name of its own for it.
-QObjectList = QList.createKind(
+QObjectList = QList.createSpecialization(
     QObject, 'address',
     name='QObjectList',
     make='ritual_list_make_QObject_ptr',
@@ -1949,7 +1949,7 @@ QObjectList = QList.createKind(
 
 #  Qt's 'QSet<QObject *>': the set of QObject, which 'QSet[QObject]' gives.
 #  It is made here, so that there is one as soon as there can be a QObject.
-QSet.createKind(
+QSet.createSpecialization(
     QObject, 'address',
     make='ritual_qset_make_QObject_ptr',
     add='ritual_qset_add_QObject_ptr',
@@ -1962,7 +1962,7 @@ QSet.createKind(
 #  Qt's 'QHash<QString, QObject *>': the QHash from text to QObject, which
 #  'QHash[str, QObject]' gives. It is completed here, in the file of the
 #  class of its values.
-QHash.createKind(
+QHash.createSpecialization(
     str, QObject, 'address',
     make='ritual_map_make_QHash_QString_QObject_ptr',
     put='ritual_map_put_QHash_QString_QObject_ptr',
@@ -1978,7 +1978,7 @@ QHash.createKind(
 #  Qt's 'QHash<int, QObject *>': the QHash from a number to QObject, which
 #  'QHash[int, QObject]' gives. It is completed here, in the file of the
 #  class of its values.
-QHash.createKind(
+QHash.createSpecialization(
     int, QObject, 'address',
     make='ritual_map_make_QHash_int_QObject_ptr',
     put='ritual_map_put_QHash_int_QObject_ptr',
@@ -1994,7 +1994,7 @@ QHash.createKind(
 #  Qt's 'QMap<int, QObject *>': the QMap from a number to QObject, which
 #  'QMap[int, QObject]' gives. It is completed here, in the file of the class
 #  of its values.
-QMap.createKind(
+QMap.createSpecialization(
     int, QObject, 'address',
     make='ritual_map_make_QMap_int_QObject_ptr',
     put='ritual_map_put_QMap_int_QObject_ptr',

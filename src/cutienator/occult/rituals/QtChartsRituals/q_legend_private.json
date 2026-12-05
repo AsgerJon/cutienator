@@ -126,6 +126,10 @@
       "nothing", "address", "address"
     ],
     "ritual_get_14QLegendPrivate8m_series": ["address", "address"],
-    "ritual_set_14QLegendPrivate8m_series": ["nothing", "address", "address"]
+    "ritual_set_14QLegendPrivate8m_series": ["nothing", "address", "address"],
+    "ritual_get_14QLegendPrivate12m_markerHash": ["address", "address"],
+    "ritual_set_14QLegendPrivate12m_markerHash": [
+      "nothing", "address", "address"
+    ]
   }
 }

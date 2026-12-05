@@ -469,3 +469,41 @@ QString *ritual_ZNK28QBluetoothSocketPrivateBluez9localNameEv(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtBluetooth/qbluetoothaddress.h>
+
+#if QT_CONFIG(bluez)
+
+//  QBluetoothAddress QBluetoothSocketPrivateBluez::localAddress() const
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_ZNK28QBluetoothSocketPrivateBluez12localAddressEv(
+    const QBluetoothSocketPrivateBluez *self) {
+  return new QBluetoothAddress(self->localAddress());
+}
+
+//  quint16 QBluetoothSocketPrivateBluez::localPort() const
+extern "C" Q_DECL_EXPORT
+quint16 ritual_ZNK28QBluetoothSocketPrivateBluez9localPortEv(
+    const QBluetoothSocketPrivateBluez *self) {
+  return self->localPort();
+}
+
+//  QBluetoothAddress QBluetoothSocketPrivateBluez::peerAddress() const
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_ZNK28QBluetoothSocketPrivateBluez11peerAddressEv(
+    const QBluetoothSocketPrivateBluez *self) {
+  return new QBluetoothAddress(self->peerAddress());
+}
+
+//  quint16 QBluetoothSocketPrivateBluez::peerPort() const
+extern "C" Q_DECL_EXPORT
+quint16 ritual_ZNK28QBluetoothSocketPrivateBluez8peerPortEv(
+    const QBluetoothSocketPrivateBluez *self) {
+  return self->peerPort();
+}
+
+#endif  // QT_CONFIG(bluez)

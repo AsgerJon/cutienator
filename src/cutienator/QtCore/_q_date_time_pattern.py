@@ -52,18 +52,13 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   can call so far, 12 names in all: 'dateTimeSupport', 'isValid',
   'setLocale', 'locale', 'setBaseYear', 'clearBaseYear', 'baseYear',
   'setCalendar', 'calendar', 'serialize', 'fromQtFormat', 'forLocale'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
   QDateTimePattern that Python can read are attributes, 4 in all: 'm_fields',
   'm_locale', 'm_calendar', 'm_baseYear'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs)': names
-    'QList<QDateTimePattern::Field>', which has no cute class yet.
-  - Qt's 'QDateTimePattern::QDateTimePattern(const QList<Field> &fs, int
-    centuryStart)': names 'QList<QDateTimePattern::Field>', which has no cute
-    class yet.
   - Qt's 'QtTemporalPattern::ParseResult<QDateTime>
     QDateTimePattern::parse(QStringView text, const QDateTime &defaults)
     const': gives a type Python has no way to take yet.
@@ -119,7 +114,8 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
     #  QDateTimePattern QDateTimePattern::fromQtFormat(QStringView format)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN16QDateTimePattern12fromQtFormatE11QStringView',
-        format)
+        format,
+    )
     return QDateTimePattern._cuteOwning(address)
 
   @staticmethod
@@ -158,7 +154,8 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QDateTimePattern9forLocaleERK7QLocaleNS0_10FormatTypeE',
-        CuteMixin._valueOf(locale), format.value)
+        CuteMixin._valueOf(locale), format.value,
+    )
     return QDateTimePattern._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,6 +484,64 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[WAIT['QtTemporalPattern.TemporalField']])
+  def __init__(self, fs: QList[QtTemporalPattern.TemporalField]) -> None:
+    """
+    Notes what was given, for Qt's 'QDateTimePattern::QDateTimePattern(const
+    QList<Field> &fs)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdatetimepattern.html#QDateTimePattern
+
+    Parameters
+    ----------
+
+    fs : QList[QtTemporalPattern.TemporalField]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QDateTimePattern::QDateTimePattern(const QList<Field> &fs)
+    self._noteCreation(QDateTimePattern, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN16QDateTimePatternC1ERK5QListIN17QtTemporalPattern13Tempo'
+        'ralFieldEE',
+        self._valueOf(fs),
+    ))
+
+  @overload(QList[WAIT['QtTemporalPattern.TemporalField']], int)
+  def __init__(
+      self,
+      fs: QList[QtTemporalPattern.TemporalField],
+      centuryStart: int,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QDateTimePattern::QDateTimePattern(const
+    QList<Field> &fs, int centuryStart)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdatetimepattern.html#QDateTimePattern
+
+    Parameters
+    ----------
+
+    fs : QList[QtTemporalPattern.TemporalField]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    centuryStart : int
+      Passed on as it is.
+    """
+    #  QDateTimePattern::QDateTimePattern(const QList<Field> &fs, int
+    #      centuryStart)
+    self._noteCreation(QDateTimePattern, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN16QDateTimePatternC1ERK5QListIN17QtTemporalPattern13Tempo'
+        'ralFieldEEi',
+        self._valueOf(fs), centuryStart,
+    ))
+
   @overload(THIS)
   def __init__(self, other: QDateTimePattern) -> None:
     """
@@ -505,8 +560,8 @@ class QDateTimePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTimePattern::QDateTimePattern(const QDateTimePattern &other)
     self._noteCreation(QDateTimePattern, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QDateTimePatternC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QDateTimePatternC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

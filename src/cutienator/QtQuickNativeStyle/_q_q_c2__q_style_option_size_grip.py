@@ -198,7 +198,8 @@ class QStyleOptionSizeGrip(QQC2.QStyleOptionComplex):
     """
     #  QQC2::QStyleOptionSizeGrip::QStyleOptionSizeGrip()
     self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionSizeGripC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionSizeGripC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionSizeGrip) -> None:
@@ -221,7 +222,8 @@ class QStyleOptionSizeGrip(QQC2.QStyleOptionComplex):
     #      QStyleOptionSizeGrip &other)
     self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionSizeGripC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -242,7 +244,8 @@ class QStyleOptionSizeGrip(QQC2.QStyleOptionComplex):
     #  QQC2::QStyleOptionSizeGrip::QStyleOptionSizeGrip(int version)
     self._noteCreation(QStyleOptionSizeGrip, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionSizeGripC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

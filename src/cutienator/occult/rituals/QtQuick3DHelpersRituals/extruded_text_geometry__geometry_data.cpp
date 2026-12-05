@@ -82,3 +82,14 @@ void ritual_set_20ExtrudedTextGeometry12GeometryData9boundsMax(
     const QVector3D *value) {
   self->boundsMax = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ExtrudedTextGeometry::GeometryData::~GeometryData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20ExtrudedTextGeometry12GeometryDataD1Ev(
+    ExtrudedTextGeometry::GeometryData *self) {
+  delete self;
+}

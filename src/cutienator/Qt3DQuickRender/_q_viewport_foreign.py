@@ -133,7 +133,8 @@ class QViewportForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QViewportForeign::QViewportForeign()
     self._noteCreation(QViewportForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN16QViewportForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN16QViewportForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QViewportForeign) -> None:
@@ -154,7 +155,8 @@ class QViewportForeign(CuteMixin, metaclass=MetaCute):
     #  QViewportForeign::QViewportForeign(const QViewportForeign &other)
     self._noteCreation(QViewportForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN16QViewportForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

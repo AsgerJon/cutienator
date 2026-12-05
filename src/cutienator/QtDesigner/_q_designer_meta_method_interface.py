@@ -338,7 +338,8 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     #  QDesignerMetaMethodInterface::QDesignerMetaMethodInterface()
     self._noteCreation(
         QDesignerMetaMethodInterface, lambda: Rituals.callFrom(
-            'QtDesigner', 'ritual_ZN28QDesignerMetaMethodInterfaceC1Ev'))
+            'QtDesigner', 'ritual_ZN28QDesignerMetaMethodInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

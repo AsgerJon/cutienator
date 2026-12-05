@@ -106,7 +106,8 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     #  uint QCanvasImagePatternPrivate::nextSerialNumber()
     return Rituals.callFrom(
         'QtCanvasPainter',
-        'ritual_ZN26QCanvasImagePatternPrivate16nextSerialNumberEv')
+        'ritual_ZN26QCanvasImagePatternPrivate16nextSerialNumberEv',
+    )
 
   @staticmethod
   @overload(QCanvasImagePattern)
@@ -140,7 +141,8 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN26QCanvasImagePatternPrivate3getEP19QCanvasImagePattern',
-        CuteMixin._addressOf(brush))
+        CuteMixin._addressOf(brush),
+    )
     return QCanvasImagePatternPrivate._cuteAt(address)
 
   @staticmethod
@@ -173,7 +175,8 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN26QCanvasImagePatternPrivate6createEPS_',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
     from . import QCanvasImagePattern
     return QCanvasImagePattern._cuteOwning(address)
 
@@ -208,7 +211,9 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN26QCanvasImagePatternPrivate18getFromCanvasBrushERK12QCan'
-        'vasBrush', CuteMixin._valueOf(brush))
+        'vasBrush',
+        CuteMixin._valueOf(brush),
+    )
     from . import QCanvasImagePattern
     return QCanvasImagePattern._cuteOwning(address)
 
@@ -612,7 +617,8 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     #      QCanvasImagePatternPrivate &a0)
     self._noteCreation(QCanvasImagePatternPrivate, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN26QCanvasImagePatternPrivateC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -626,7 +632,8 @@ class QCanvasImagePatternPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasImagePatternPrivate::QCanvasImagePatternPrivate()
     self._noteCreation(QCanvasImagePatternPrivate, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN26QCanvasImagePatternPrivateC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN26QCanvasImagePatternPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

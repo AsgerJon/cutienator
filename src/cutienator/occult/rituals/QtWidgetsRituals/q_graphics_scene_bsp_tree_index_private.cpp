@@ -676,3 +676,30 @@ void ritual_set_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QSet<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::removedItems
+extern "C" Q_DECL_EXPORT
+QSet<QGraphicsItem *> *ritual_get_33QGraphicsSceneBspTreeIndexPrivate12removedItems(
+    QGraphicsSceneBspTreeIndexPrivate *self) {
+  return &self->removedItems;
+}
+
+//  writes the data member QSet<QGraphicsItem *>
+//      QGraphicsSceneBspTreeIndexPrivate::removedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QGraphicsSceneBspTreeIndexPrivate12removedItems(
+    QGraphicsSceneBspTreeIndexPrivate *self,
+    const QSet<QGraphicsItem *> *value) {
+  self->removedItems = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

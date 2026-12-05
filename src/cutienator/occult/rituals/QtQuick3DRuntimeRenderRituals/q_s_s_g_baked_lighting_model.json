@@ -19,6 +19,15 @@
     ],
     "ritual_set_22QSSGBakedLightingModel11renderables": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QSSGBakedLightingModel": ["address"],
+    "ritual_list_add_QSSGBakedLightingModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGBakedLightingModel": ["long long", "address"],
+    "ritual_list_at_QSSGBakedLightingModel": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGBakedLightingModel": ["nothing", "address"]
   }
 }

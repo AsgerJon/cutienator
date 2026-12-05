@@ -130,7 +130,8 @@ class ResolveElementWrapperData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ResolveElementWrapperData::ResolveElementWrapperData()
     self._noteCreation(ResolveElementWrapperData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap25ResolveElementWrapperDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap25ResolveElementWrapperDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ResolveElementWrapperData) -> None:
@@ -154,7 +155,8 @@ class ResolveElementWrapperData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ResolveElementWrapperData &other)
     self._noteCreation(ResolveElementWrapperData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap25ResolveElementWrapperDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ResolveElementWrapperData')))
+        self._valueOf(other, 'QV4::Heap::ResolveElementWrapperData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

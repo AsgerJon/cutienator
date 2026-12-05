@@ -171,8 +171,9 @@ class QMdiArea(QAbstractScrollArea):
     """
     #  QString QMdiArea::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QMdiArea2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN8QMdiArea2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -695,7 +696,8 @@ class QMdiArea(QAbstractScrollArea):
     #  QMdiArea::QMdiArea(QWidget *parent)
     self._noteCreation(QMdiArea, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QMdiAreaC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -292,7 +292,8 @@ class QUtf32Codec(QTextCodec):
     """
     #  QUtf32Codec::QUtf32Codec()
     self._noteCreation(QUtf32Codec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QUtf32CodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN11QUtf32CodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class EnableInternalData(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::EnableInternalData::EnableInternalData()
     self._noteCreation(EnableInternalData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate18EnableInternalDataC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate18EnableInternalDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: EnableInternalData) -> None:
@@ -156,7 +157,8 @@ class EnableInternalData(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::EnableInternalData &other)
     self._noteCreation(EnableInternalData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate18EnableInternalDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,8 +135,9 @@ class QDragManager(QObject):
     """
     #  QString QDragManager::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QDragManager2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN12QDragManager2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def self() -> Optional[QDragManager]:
@@ -346,7 +347,8 @@ class QDragManager(QObject):
     """
     #  QDragManager::QDragManager()
     self._noteCreation(QDragManager, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QDragManagerC1Ev'))
+        'QtGui', 'ritual_ZN12QDragManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

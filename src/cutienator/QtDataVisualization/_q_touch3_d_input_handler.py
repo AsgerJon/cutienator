@@ -123,7 +123,8 @@ class QTouch3DInputHandler(Q3DInputHandler):
     #  QString QTouch3DInputHandler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN20QTouch3DInputHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,7 +210,8 @@ class QTouch3DInputHandler(Q3DInputHandler):
     #  QTouch3DInputHandler::QTouch3DInputHandler(QObject *parent)
     self._noteCreation(QTouch3DInputHandler, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN20QTouch3DInputHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

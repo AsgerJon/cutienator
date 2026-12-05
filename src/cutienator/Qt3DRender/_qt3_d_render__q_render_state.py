@@ -121,7 +121,8 @@ class QRenderState(Qt3DCore.QNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender12QRenderState2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,7 +219,9 @@ class QRenderState(Qt3DCore.QNode):
     self._noteCreation(QRenderState, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender12QRenderStateC1ERNS_19QRenderStatePrivateEPN'
-        '8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        '8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +268,7 @@ class QRenderState(Qt3DCore.QNode):
 #  Qt3DRender::QRenderState, which 'QList[QRenderState]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DRender::QRenderState.
-QList.createKind(
+QList.createSpecialization(
     QRenderState, 'address',
     make='ritual_list_make_Qt3DRender__QRenderState_ptr',
     add='ritual_list_add_Qt3DRender__QRenderState_ptr',

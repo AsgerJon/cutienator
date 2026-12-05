@@ -25,6 +25,7 @@
     ],
     "ritual_set_20QMetaObjectPublisher10ObjectInfo14isBeingWrapped": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN20QMetaObjectPublisher10ObjectInfoD1Ev": ["nothing", "address"]
   }
 }

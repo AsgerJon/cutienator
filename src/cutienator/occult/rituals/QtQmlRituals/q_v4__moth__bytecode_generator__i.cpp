@@ -161,3 +161,14 @@ void ritual_list_drop_QV4__Moth__BytecodeGenerator__I(
     QList<QV4::Moth::BytecodeGenerator::I> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QV4::Moth::BytecodeGenerator::I::~I()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Moth17BytecodeGenerator1ID1Ev(
+    QV4::Moth::BytecodeGenerator::I *self) {
+  delete self;
+}

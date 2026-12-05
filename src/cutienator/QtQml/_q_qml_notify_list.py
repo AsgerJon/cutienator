@@ -230,7 +230,8 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlNotifyList::QQmlNotifyList()
     self._noteCreation(QQmlNotifyList, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlNotifyListC1Ev'))
+        'QtQml', 'ritual_ZN14QQmlNotifyListC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlNotifyList) -> None:
@@ -249,7 +250,8 @@ class QQmlNotifyList(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlNotifyList::QQmlNotifyList(const QQmlNotifyList &other)
     self._noteCreation(QQmlNotifyList, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlNotifyListC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN14QQmlNotifyListC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

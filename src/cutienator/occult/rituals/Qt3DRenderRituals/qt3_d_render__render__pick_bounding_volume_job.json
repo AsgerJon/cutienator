@@ -60,6 +60,18 @@
     ],
     "ritual_ZN10Qt3DRender6Render21PickBoundingVolumeJob9runHelperEv": [
       "bool", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render21PickBoundingVolumeJob14hoveredPickersEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render21PickBoundingVolumeJob18dispatchPickEventsEPK11QMouseEventRKSt6vectorINS_10RayCasting21QCollisionQueryResult3HitESaIS8_EENS_10QPickEvent7ButtonsEiibN8Qt3DCore7QNodeIdE": [
+      "nothing", "address", "address", "address", "int", "int", "int", "bool", "address"
+    ],
+    "ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__Qt3DRender_Render_HObjectPicker": [
+      "nothing", "address"
+    ],
+    "ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__QList_Qt3DRender_Render_HObjectPicker": [
+      "nothing", "address"
     ]
   }
 }

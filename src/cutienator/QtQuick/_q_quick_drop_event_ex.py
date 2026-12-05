@@ -162,7 +162,9 @@ class QQuickDropEventEx(QDropEvent):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN17QQuickDropEventEx17setProposedActionEP10QDropEventN2Qt1'
-        '0DropActionE', CuteMixin._addressOf(event), action.value)
+        '0DropActionE',
+        CuteMixin._addressOf(event), action.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,7 +210,8 @@ class QQuickDropEventEx(QDropEvent):
     #  QQuickDropEventEx::QQuickDropEventEx(const QQuickDropEventEx &other)
     self._noteCreation(QQuickDropEventEx, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickDropEventExC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,4 +279,5 @@ class QQuickDropEventEx(QDropEvent):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN17QQuickDropEventEx11copyActionsEP10QDropEventRKS0_',
-        CuteMixin._addressOf(to), CuteMixin._valueOf(from_))
+        CuteMixin._addressOf(to), CuteMixin._valueOf(from_),
+    )

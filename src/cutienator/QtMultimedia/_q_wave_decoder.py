@@ -209,7 +209,8 @@ class QWaveDecoder(QIODevice):
       #  QWaveDecoder::CombinedHeader::CombinedHeader()
       self._noteCreation(
           QWaveDecoder.CombinedHeader, lambda: Rituals.callFrom(
-              'QtMultimedia', 'ritual_ZN12QWaveDecoder14CombinedHeaderC1Ev'))
+              'QtMultimedia', 'ritual_ZN12QWaveDecoder14CombinedHeaderC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QWaveDecoder.CombinedHeader) -> None:
@@ -235,7 +236,8 @@ class QWaveDecoder(QIODevice):
           QWaveDecoder.CombinedHeader, lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN12QWaveDecoder14CombinedHeaderC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,7 +369,8 @@ class QWaveDecoder(QIODevice):
       """
       #  QWaveDecoder::DATAHeader::DATAHeader()
       self._noteCreation(QWaveDecoder.DATAHeader, lambda: Rituals.callFrom(
-          'QtMultimedia', 'ritual_ZN12QWaveDecoder10DATAHeaderC1Ev'))
+          'QtMultimedia', 'ritual_ZN12QWaveDecoder10DATAHeaderC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QWaveDecoder.DATAHeader) -> None:
@@ -390,7 +393,8 @@ class QWaveDecoder(QIODevice):
       #      &other)
       self._noteCreation(QWaveDecoder.DATAHeader, lambda: Rituals.callFrom(
           'QtMultimedia', 'ritual_ZN12QWaveDecoder10DATAHeaderC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,7 +526,8 @@ class QWaveDecoder(QIODevice):
       """
       #  QWaveDecoder::RIFFHeader::RIFFHeader()
       self._noteCreation(QWaveDecoder.RIFFHeader, lambda: Rituals.callFrom(
-          'QtMultimedia', 'ritual_ZN12QWaveDecoder10RIFFHeaderC1Ev'))
+          'QtMultimedia', 'ritual_ZN12QWaveDecoder10RIFFHeaderC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QWaveDecoder.RIFFHeader) -> None:
@@ -545,7 +550,8 @@ class QWaveDecoder(QIODevice):
       #      &other)
       self._noteCreation(QWaveDecoder.RIFFHeader, lambda: Rituals.callFrom(
           'QtMultimedia', 'ritual_ZN12QWaveDecoder10RIFFHeaderC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -836,7 +842,8 @@ class QWaveDecoder(QIODevice):
       """
       #  QWaveDecoder::WAVEHeader::WAVEHeader()
       self._noteCreation(QWaveDecoder.WAVEHeader, lambda: Rituals.callFrom(
-          'QtMultimedia', 'ritual_ZN12QWaveDecoder10WAVEHeaderC1Ev'))
+          'QtMultimedia', 'ritual_ZN12QWaveDecoder10WAVEHeaderC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QWaveDecoder.WAVEHeader) -> None:
@@ -859,7 +866,8 @@ class QWaveDecoder(QIODevice):
       #      &other)
       self._noteCreation(QWaveDecoder.WAVEHeader, lambda: Rituals.callFrom(
           'QtMultimedia', 'ritual_ZN12QWaveDecoder10WAVEHeaderC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1010,7 +1018,8 @@ class QWaveDecoder(QIODevice):
       """
       #  QWaveDecoder::chunk::chunk()
       self._noteCreation(QWaveDecoder.chunk, lambda: Rituals.callFrom(
-          'QtMultimedia', 'ritual_ZN12QWaveDecoder5chunkC1Ev'))
+          'QtMultimedia', 'ritual_ZN12QWaveDecoder5chunkC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QWaveDecoder.chunk) -> None:
@@ -1030,7 +1039,8 @@ class QWaveDecoder(QIODevice):
       #  QWaveDecoder::chunk::chunk(const QWaveDecoder::chunk &other)
       self._noteCreation(QWaveDecoder.chunk, lambda: Rituals.callFrom(
           'QtMultimedia', 'ritual_ZN12QWaveDecoder5chunkC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1096,7 +1106,8 @@ class QWaveDecoder(QIODevice):
     #  QString QWaveDecoder::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QWaveDecoder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def headerLength() -> int:
@@ -1107,7 +1118,8 @@ class QWaveDecoder(QIODevice):
     """
     #  qint64 QWaveDecoder::headerLength()
     return Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN12QWaveDecoder12headerLengthEv')
+        'QtMultimedia', 'ritual_ZN12QWaveDecoder12headerLengthEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1446,7 +1458,8 @@ class QWaveDecoder(QIODevice):
     #  QWaveDecoder::QWaveDecoder(QIODevice *device, QObject *parent)
     self._noteCreation(QWaveDecoder, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QWaveDecoderC1EP9QIODeviceP7QObject',
-        self._addressOf(device), self._addressOf(parent, 'QObject')))
+        self._addressOf(device), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QIODevice, QAudioFormat)
   @overload(NoneType, QAudioFormat)
@@ -1488,7 +1501,8 @@ class QWaveDecoder(QIODevice):
         'QtMultimedia',
         'ritual_ZN12QWaveDecoderC1EP9QIODeviceRK12QAudioFormatP7QObject',
         self._addressOf(device), self._valueOf(format),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

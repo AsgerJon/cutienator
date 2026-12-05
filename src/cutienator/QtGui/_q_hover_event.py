@@ -293,7 +293,8 @@ class QHoverEvent(QSinglePointEvent):
     """
     #  QHoverEvent::QHoverEvent(const QHoverEvent &a0)
     self._noteCreation(QHoverEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QHoverEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN11QHoverEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QEvent.Type, QPointF, QPointF, QPointF)
   @overload(QEvent.Type, QPointF, QPointF, QPointF, Qt.KeyboardModifiers)
@@ -357,11 +358,11 @@ class QHoverEvent(QSinglePointEvent):
     self._noteCreation(QHoverEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QHoverEventC1EN6QEvent4TypeERK7QPointFS4_S4_6QFlagsIN2Q'
-        't16KeyboardModifierEEPK15QPointingDevice', type.value,
-        self._valueOf(scenePos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'),
-        self._valueOf(oldPos, 'QPointF'), modifiers.value,
-        self._addressOf(device)))
+        't16KeyboardModifierEEPK15QPointingDevice',
+        type.value, self._valueOf(scenePos, 'QPointF'),
+        self._valueOf(globalPos, 'QPointF'), self._valueOf(oldPos,
+        'QPointF'), modifiers.value, self._addressOf(device),
+    ))
 
   @overload(QEvent.Type, QPointF, QPointF)
   @overload(QEvent.Type, QPointF, QPointF, Qt.KeyboardModifiers)
@@ -416,9 +417,10 @@ class QHoverEvent(QSinglePointEvent):
     self._noteCreation(QHoverEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QHoverEventC1EN6QEvent4TypeERK7QPointFS4_6QFlagsIN2Qt16'
-        'KeyboardModifierEEPK15QPointingDevice', type.value,
-        self._valueOf(pos, 'QPointF'), self._valueOf(oldPos, 'QPointF'),
-        modifiers.value, self._addressOf(device)))
+        'KeyboardModifierEEPK15QPointingDevice',
+        type.value, self._valueOf(pos, 'QPointF'), self._valueOf(oldPos,
+        'QPointF'), modifiers.value, self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

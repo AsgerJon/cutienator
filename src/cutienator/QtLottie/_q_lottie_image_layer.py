@@ -166,7 +166,8 @@ class QLottieImageLayer(QLottieLayer):
     """
     #  QLottieImageLayer::QLottieImageLayer()
     self._noteCreation(QLottieImageLayer, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN17QLottieImageLayerC1Ev'))
+        'QtLottie', 'ritual_ZN17QLottieImageLayerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieImageLayer) -> None:
@@ -188,7 +189,8 @@ class QLottieImageLayer(QLottieLayer):
     #  QLottieImageLayer::QLottieImageLayer(const QLottieImageLayer &other)
     self._noteCreation(QLottieImageLayer, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN17QLottieImageLayerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

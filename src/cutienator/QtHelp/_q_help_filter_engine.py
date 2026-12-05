@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVersionNumber
   from . import QHelpCollectionHandler, QHelpEngineCore, QHelpFilterData
@@ -46,13 +46,14 @@ class QHelpFilterEngine(QObject):
   -----------
 
   Every function of Qt's QHelpFilterEngine that has a ritual and that Python
-  can call so far, 15 names in all: 'metaObject', 'tr', 'namespaceToVersion',
-  'filters', 'activeFilter', 'setActiveFilter', 'availableComponents',
-  'availableVersions', 'filterData', 'setFilterData', 'removeFilter',
-  'namespacesForFilter', 'indices', 'filterActivated',
-  'setCollectionHandler'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QHelpFilterEngine that Python can read
-  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  can call so far, 16 names in all: 'metaObject', 'tr',
+  'namespaceToComponent', 'namespaceToVersion', 'filters', 'activeFilter',
+  'setActiveFilter', 'availableComponents', 'availableVersions',
+  'filterData', 'setFilterData', 'removeFilter', 'namespacesForFilter',
+  'indices', 'filterActivated', 'setCollectionHandler'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QHelpFilterEngine that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +62,6 @@ class QHelpFilterEngine(QObject):
     own inner workings.
   - Qt's 'int QHelpFilterEngine::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QMap<QString, QString> QHelpFilterEngine::namespaceToComponent()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QHelpFilterEngine::~QHelpFilterEngine()': the destructor: Python
     never removes a C++ QHelpFilterEngine.
   - Qt's 'writes the data member QHelpFilterEnginePrivate *
@@ -88,9 +87,6 @@ class QHelpFilterEngine(QObject):
   - Qt tells when it has removed the C++ QHelpFilterEngine. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QHelpFilterEngine that has no cute function yet,
-    'namespaceToComponent', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,7 +133,8 @@ class QHelpFilterEngine(QObject):
     #  QString QHelpFilterEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN17QHelpFilterEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +197,26 @@ class QHelpFilterEngine(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def namespaceToComponent(self) -> QMap[str, str]:
+    """
+    Calls Qt's 'QMap<QString, QString>
+    QHelpFilterEngine::namespaceToComponent() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpfilterengine.html#namespaceToComponent
+
+    Returns
+    -------
+
+    QMap[str, str]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMap<QString, QString> QHelpFilterEngine::namespaceToComponent() const
+    address = self.uglySide.call(
+        'ritual_ZNK17QHelpFilterEngine20namespaceToComponentEv',
+    )
+    return QMap[str, str]._cuteOwning(address)
 
   def namespaceToVersion(self) -> QMap[str, QVersionNumber]:
     """
@@ -517,7 +534,8 @@ class QHelpFilterEngine(QObject):
     #  QHelpFilterEngine::QHelpFilterEngine(QHelpEngineCore *helpEngine)
     self._noteCreation(QHelpFilterEngine, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN17QHelpFilterEngineC1EP15QHelpEngineCore',
-        self._addressOf(helpEngine)))
+        self._addressOf(helpEngine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -579,15 +597,3 @@ class QHelpFilterEngine(QObject):
         'ritual_ZN17QHelpFilterEngine15filterActivatedERK7QString',
         newFilter,
     )
-
-  @staticmethod
-  def namespaceToComponent(*__, **_) -> Never:
-    """
-    Qt's 'QMap<QString, QString> QHelpFilterEngine::namespaceToComponent()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpFilterEngine.namespaceToComponent' has no cute function yet. "
-        "Qt's 'QMap<QString, QString> "
-        "QHelpFilterEngine::namespaceToComponent() const': gives a type "
-        "Python has no way to take yet.")

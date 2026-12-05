@@ -130,7 +130,8 @@ class LintPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::LintPlugin::LintPlugin()
     self._noteCreation(LintPlugin, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlSA10LintPluginC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA10LintPluginC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

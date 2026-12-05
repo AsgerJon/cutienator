@@ -220,7 +220,8 @@ class ClassSignal(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectInternalTypes::ClassSignal::ClassSignal()
     self._noteCreation(ClassSignal, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN26QRemoteObjectInternalTypes11ClassSignalC1Ev'))
+        'ritual_ZN26QRemoteObjectInternalTypes11ClassSignalC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ClassSignal) -> None:
@@ -245,7 +246,8 @@ class ClassSignal(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ClassSignal, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes11ClassSignalC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +274,7 @@ class ClassSignal(CuteMixin, metaclass=MetaCute):
 #  QRemoteObjectInternalTypes::ClassSignal, which 'QList[ClassSignal]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QRemoteObjectInternalTypes::ClassSignal.
-QList.createKind(
+QList.createSpecialization(
     ClassSignal, 'value',
     make='ritual_list_make_QRemoteObjectInternalTypes__ClassSignal',
     add='ritual_list_add_QRemoteObjectInternalTypes__ClassSignal',

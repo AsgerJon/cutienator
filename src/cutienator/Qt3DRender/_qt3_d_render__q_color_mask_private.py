@@ -236,7 +236,8 @@ class QColorMaskPrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QColorMaskPrivate::QColorMaskPrivate()
     self._noteCreation(QColorMaskPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QColorMaskPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QColorMaskPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

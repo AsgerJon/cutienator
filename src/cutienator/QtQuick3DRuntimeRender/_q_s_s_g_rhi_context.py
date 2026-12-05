@@ -272,7 +272,8 @@ class QSSGRhiContext(CuteMixin, metaclass=MetaCute):
     #  QSSGRhiContext::QSSGRhiContext(QRhi *rhi)
     self._noteCreation(QSSGRhiContext, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRhiContextC1EP4QRhi',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

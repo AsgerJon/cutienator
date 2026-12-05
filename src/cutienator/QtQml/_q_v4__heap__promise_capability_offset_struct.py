@@ -134,8 +134,8 @@ class PromiseCapabilityOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      PromiseCapabilityOffsetStruct()
     self._noteCreation(
         PromiseCapabilityOffsetStruct, lambda: Rituals.callFrom(
-            'QtQml',
-            'ritual_ZN3QV44Heap29PromiseCapabilityOffsetStructC1Ev'))
+            'QtQml', 'ritual_ZN3QV44Heap29PromiseCapabilityOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: PromiseCapabilityOffsetStruct) -> None:
@@ -162,7 +162,8 @@ class PromiseCapabilityOffsetStruct(CuteMixin, metaclass=MetaCute):
         PromiseCapabilityOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap29PromiseCapabilityOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::PromiseCapabilityOffsetStruct')))
+            self._valueOf(other, 'QV4::Heap::PromiseCapabilityOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

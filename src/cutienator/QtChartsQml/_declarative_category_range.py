@@ -124,7 +124,8 @@ class DeclarativeCategoryRange(QObject):
     #      n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN24DeclarativeCategoryRange2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,7 +299,8 @@ class DeclarativeCategoryRange(QObject):
     #  DeclarativeCategoryRange::DeclarativeCategoryRange(QObject *parent)
     self._noteCreation(DeclarativeCategoryRange, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN24DeclarativeCategoryRangeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

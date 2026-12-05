@@ -93,7 +93,8 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlatformCursorImage::createSystemCursor(int id)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QPlatformCursorImage18createSystemCursorEi', id)
+        'QtGui', 'ritual_ZN20QPlatformCursorImage18createSystemCursorEi', id,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,7 +253,8 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPlatformCursorImage, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20QPlatformCursorImageC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(object, object, int, int, int, int)
   def __init__(
@@ -307,8 +309,9 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     mask = self._memoryOf(mask, ctypes.c_ubyte, False)
     self._noteCreation(QPlatformCursorImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QPlatformCursorImageC1EPKhS1_iiii', data[0],
-        mask[0], width, height, hotX, hotY))
+        'QtGui', 'ritual_ZN20QPlatformCursorImageC1EPKhS1_iiii',
+        data[0], mask[0], width, height, hotX, hotY,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

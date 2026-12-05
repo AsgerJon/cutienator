@@ -119,7 +119,8 @@ class QTapSensor(QSensor):
     #  QString QTapSensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN10QTapSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QTapSensor(QSensor):
     #  QTapSensor::QTapSensor(QObject *parent)
     self._noteCreation(QTapSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN10QTapSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

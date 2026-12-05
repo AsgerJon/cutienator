@@ -248,7 +248,9 @@ class DataStreamPacket(QDataStream):
     #  QRemoteObjectPackets::DataStreamPacket::DataStreamPacket(quint16 id)
     self._noteCreation(DataStreamPacket, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN20QRemoteObjectPackets16DataStreamPacketC1Et', id))
+        'ritual_ZN20QRemoteObjectPackets16DataStreamPacketC1Et',
+        id,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

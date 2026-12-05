@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QRhiCommandBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,15 +55,15 @@ class QVkCommandBuffer(QRhiCommandBuffer):
   can call so far, 6 names in all: 'destroy', 'nativeHandles', 'resetState',
   'resetPerPassState', 'resetCommands', 'resetPools'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's QVkCommandBuffer
-  that Python can read are attributes, 20 in all: 'cb',
+  that Python can read are attributes, 21 in all: 'cb',
   'nativeHandlesStruct', 'recordingPass', 'passUsesSecondaryCb',
   'lastGpuTime', 'currentTarget', 'currentGraphicsPipeline',
   'currentComputePipeline', 'currentPipelineGeneration',
   'currentGraphicsSrb', 'currentComputeSrb', 'currentSrbGeneration',
   'currentDescSetSlot', 'currentIndexBuffer', 'currentIndexOffset',
   'inExternal', 'hasShadingRateSet', 'hasCustomScissorSet',
-  'currentViewport', 'currentPassResTrackerIndex'; see the section
-  'NAMESPACE'.
+  'currentViewport', 'passResTrackers', 'currentPassResTrackerIndex'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +75,6 @@ class QVkCommandBuffer(QRhiCommandBuffer):
   - Qt's 'writes the data member VkBuffer
     QVkCommandBuffer::currentIndexBuffer': a data member of a type Python has
     no way to hand over yet.
-  - Qt's 'reads the data member QVector<QRhiPassResourceTracker>
-    QVkCommandBuffer::passResTrackers': a list of 'QRhiPassResourceTracker',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
 
   What to expect
   --------------
@@ -299,7 +296,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         #  QVkCommandBuffer::Command::Args::Args()
         self._noteCreation(
             QVkCommandBuffer.Command.Args, lambda: Rituals.callFrom(
-                'QtGui', 'ritual_ZN16QVkCommandBuffer7Command4ArgsC1Ev'))
+                'QtGui', 'ritual_ZN16QVkCommandBuffer7Command4ArgsC1Ev',
+            ))
 
       @overload(THIS)
       def __init__(self, other: QVkCommandBuffer.Command.Args) -> None:
@@ -324,7 +322,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         self._noteCreation(
             QVkCommandBuffer.Command.Args, lambda: Rituals.callFrom(
                 'QtGui', 'ritual_ZN16QVkCommandBuffer7Command4ArgsC1ERKS1_',
-                self._valueOf(other)))
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,7 +445,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       """
       #  QVkCommandBuffer::Command::Command()
       self._noteCreation(QVkCommandBuffer.Command, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN16QVkCommandBuffer7CommandC1Ev'))
+          'QtGui', 'ritual_ZN16QVkCommandBuffer7CommandC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVkCommandBuffer.Command) -> None:
@@ -469,7 +469,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       #      &other)
       self._noteCreation(QVkCommandBuffer.Command, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN16QVkCommandBuffer7CommandC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,7 +730,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
             lambda: Rituals.callFrom(
                 'QtGui',
                 'ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlags'
-                'AndIsNewC1Ev'))
+                'AndIsNewC1Ev',
+            ))
 
       @overload(THIS)
       def __init__(
@@ -763,7 +765,9 @@ class QVkCommandBuffer(QRhiCommandBuffer):
             lambda: Rituals.callFrom(
                 'QtGui',
                 'ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlags'
-                'AndIsNewC1ERKS1_', self._valueOf(other)))
+                'AndIsNewC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -855,7 +859,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
       #  QVkCommandBuffer::ComputePassState::ComputePassState()
       self._noteCreation(
           QVkCommandBuffer.ComputePassState, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN16QVkCommandBuffer16ComputePassStateC1Ev'))
+              'QtGui', 'ritual_ZN16QVkCommandBuffer16ComputePassStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QVkCommandBuffer.ComputePassState) -> None:
@@ -881,7 +886,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
           QVkCommandBuffer.ComputePassState, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN16QVkCommandBuffer16ComputePassStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -967,6 +973,7 @@ class QVkCommandBuffer(QRhiCommandBuffer):
   hasShadingRateSet = Field()
   hasCustomScissorSet = Field()
   currentViewport = Field()
+  passResTrackers = Field()
   currentPassResTrackerIndex = Field()
 
   #  Virtual Variables
@@ -1191,6 +1198,22 @@ class QVkCommandBuffer(QRhiCommandBuffer):
     )
     from . import QRhiViewport
     return QRhiViewport._cuteInside(address, self)
+
+  @passResTrackers.GET
+  def _getPassResTrackers(self) -> QList[QRhiPassResourceTracker]:
+    """
+    Reads Qt's data member 'QVector<QRhiPassResourceTracker>
+    QVkCommandBuffer::passResTrackers' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QVkCommandBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QRhiPassResourceTracker>
+    #      QVkCommandBuffer::passResTrackers
+    address = self.uglySide.call(
+        'ritual_get_16QVkCommandBuffer15passResTrackers',
+    )
+    from . import QRhiPassResourceTracker
+    return QList[QRhiPassResourceTracker]._cuteInside(address, self)
 
   @currentPassResTrackerIndex.GET
   def _getCurrentPassResTrackerIndex(self) -> int:
@@ -1464,6 +1487,29 @@ class QVkCommandBuffer(QRhiCommandBuffer):
         self._valueOf(value),
     )
 
+  @passResTrackers.SET
+  def _setPassResTrackers(
+      self,
+      value: QList[QRhiPassResourceTracker],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QRhiPassResourceTracker>
+    QVkCommandBuffer::passResTrackers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiPassResourceTracker
+    if isinstance(value, (list, tuple)):
+      value = QList[QRhiPassResourceTracker](value)
+    if not isinstance(value, QList[QRhiPassResourceTracker]):
+      raise TypeException(
+          'passResTrackers', value, QList[QRhiPassResourceTracker])
+    #  writes the data member QVector<QRhiPassResourceTracker>
+    #      QVkCommandBuffer::passResTrackers
+    self.uglySide.call(
+        'ritual_set_16QVkCommandBuffer15passResTrackers',
+        self._valueOf(value),
+    )
+
   @currentPassResTrackerIndex.SET
   def _setCurrentPassResTrackerIndex(self, value: int) -> None:
     """
@@ -1512,7 +1558,8 @@ class QVkCommandBuffer(QRhiCommandBuffer):
     #  QVkCommandBuffer::QVkCommandBuffer(QRhiImplementation *rhi)
     self._noteCreation(QVkCommandBuffer, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QVkCommandBufferC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

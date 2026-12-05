@@ -132,7 +132,8 @@ class QWaylandMouseTracker(CuteMixin, metaclass=MetaCute):
     #  QString QWaylandMouseTracker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN20QWaylandMouseTracker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,7 +293,8 @@ class QWaylandMouseTracker(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandMouseTracker, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandMouseTrackerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

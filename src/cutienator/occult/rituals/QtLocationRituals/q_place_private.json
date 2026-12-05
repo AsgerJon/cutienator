@@ -65,6 +65,10 @@
     ],
     "ritual_drop_QPlacePrivate__QMap_QString_QList_QPlaceContactDetail": [
       "nothing", "address"
+    ],
+    "ritual_get_13QPlacePrivate15m_contentCounts": ["address", "address"],
+    "ritual_set_13QPlacePrivate15m_contentCounts": [
+      "nothing", "address", "address"
     ]
   }
 }

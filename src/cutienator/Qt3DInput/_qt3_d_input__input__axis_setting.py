@@ -250,7 +250,8 @@ class AxisSetting(Qt3DInput.Input.BackendNode):
     """
     #  Qt3DInput::Input::AxisSetting::AxisSetting()
     self._noteCreation(AxisSetting, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input11AxisSettingC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input11AxisSettingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

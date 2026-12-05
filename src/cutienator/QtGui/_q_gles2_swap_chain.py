@@ -266,7 +266,8 @@ class QGles2SwapChain(QRhiSwapChain):
     #  QGles2SwapChain::QGles2SwapChain(QRhiImplementation *rhi)
     self._noteCreation(QGles2SwapChain, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QGles2SwapChainC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

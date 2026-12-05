@@ -190,7 +190,8 @@ class AtlasTexture(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DExtras::AtlasTexture::AtlasTexture()
     self._noteCreation(AtlasTexture, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras12AtlasTextureC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras12AtlasTextureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AtlasTexture) -> None:
@@ -213,7 +214,8 @@ class AtlasTexture(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(AtlasTexture, lambda: Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras12AtlasTextureC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,7 +125,9 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueType6createERK8QJSValu'
-        'e', CuteMixin._valueOf(params))
+        'e',
+        CuteMixin._valueOf(params),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -727,7 +729,8 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QQuick3DColorValueType::QQuick3DColorValueType()
     self._noteCreation(QQuick3DColorValueType, lambda: Rituals.callFrom(
-        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeC1Ev'))
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DColorValueType) -> None:
@@ -752,7 +755,8 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DColorValueType, lambda: Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

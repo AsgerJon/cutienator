@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QMultiHash, QObject
 from ..QtNetwork import QAbstractSocket
 from . import QMqttClient, QMqttControlPacket
 
@@ -65,11 +65,12 @@ class QMqttConnection(QObject):
   'isPendingUnsubscribe', 'findActiveSubscription'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QMqttConnection that Python can read are
-  attributes, 14 in all: 'm_transportType', 'm_transportIsSet',
+  attributes, 17 in all: 'm_transportType', 'm_transportIsSet',
   'm_connectedTransport', 'm_clientPrivate', 'm_sslConfiguration',
   'm_readBuffer', 'm_readPosition', 'm_missingData', 'm_currentPublish',
-  'm_currentPacket', 'm_internalState', 'm_pingTimeout', 'm_receiveAliases',
-  'm_publishAliases'; see the section 'NAMESPACE'.
+  'm_currentPacket', 'm_pendingSubscriptionAck', 'm_pendingUnsubscriptions',
+  'm_activeSubscriptions', 'm_internalState', 'm_pingTimeout',
+  'm_receiveAliases', 'm_publishAliases'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -331,7 +332,8 @@ class QMqttConnection(QObject):
       #  QMqttConnection::PublishData::PublishData()
       self._noteCreation(
           QMqttConnection.PublishData, lambda: Rituals.callFrom(
-              'QtMqtt', 'ritual_ZN15QMqttConnection11PublishDataC1Ev'))
+              'QtMqtt', 'ritual_ZN15QMqttConnection11PublishDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QMqttConnection.PublishData) -> None:
@@ -356,7 +358,8 @@ class QMqttConnection(QObject):
       self._noteCreation(
           QMqttConnection.PublishData, lambda: Rituals.callFrom(
               'QtMqtt', 'ritual_ZN15QMqttConnection11PublishDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,6 +418,9 @@ class QMqttConnection(QObject):
   m_missingData = Field()
   m_currentPublish = Field()
   m_currentPacket = Field()
+  m_pendingSubscriptionAck = Field()
+  m_pendingUnsubscriptions = Field()
+  m_activeSubscriptions = Field()
   m_internalState = Field()
   m_pingTimeout = Field()
   m_receiveAliases = Field()
@@ -544,6 +550,60 @@ class QMqttConnection(QObject):
     return QMqttControlPacket.PacketType(self.uglySide.call(
         'ritual_get_15QMqttConnection15m_currentPacket',
     ))
+
+  @m_pendingSubscriptionAck.GET
+  def _getM_pendingSubscriptionAck(
+      self,
+  ) -> QHash['quint16', QMqttSubscription]:
+    """
+    Reads Qt's data member 'QHash<quint16, QMqttSubscription *>
+    QMqttConnection::m_pendingSubscriptionAck' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMqttConnection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<quint16, QMqttSubscription *>
+    #      QMqttConnection::m_pendingSubscriptionAck
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection24m_pendingSubscriptionAck',
+    )
+    from . import QMqttSubscription
+    return QHash['quint16', QMqttSubscription]._cuteInside(address, self)
+
+  @m_pendingUnsubscriptions.GET
+  def _getM_pendingUnsubscriptions(
+      self,
+  ) -> QHash['quint16', QMqttSubscription]:
+    """
+    Reads Qt's data member 'QHash<quint16, QMqttSubscription *>
+    QMqttConnection::m_pendingUnsubscriptions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMqttConnection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<quint16, QMqttSubscription *>
+    #      QMqttConnection::m_pendingUnsubscriptions
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection24m_pendingUnsubscriptions',
+    )
+    from . import QMqttSubscription
+    return QHash['quint16', QMqttSubscription]._cuteInside(address, self)
+
+  @m_activeSubscriptions.GET
+  def _getM_activeSubscriptions(
+      self,
+  ) -> QMultiHash[QMqttTopicFilter, QMqttSubscription]:
+    """
+    Reads Qt's data member 'QMultiHash<QMqttTopicFilter, QMqttSubscription *>
+    QMqttConnection::m_activeSubscriptions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMqttConnection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QMqttTopicFilter, QMqttSubscription
+    #      *> QMqttConnection::m_activeSubscriptions
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection21m_activeSubscriptions',
+    )
+    from . import QMqttSubscription
+    return QMultiHash[QMqttTopicFilter, QMqttSubscription]._cuteInside(address, self)
 
   @m_internalState.GET
   def _getM_internalState(self) -> InternalConnectionState:
@@ -877,6 +937,75 @@ class QMqttConnection(QObject):
     #      QMqttConnection::m_currentPacket
     self.uglySide.call(
         'ritual_set_15QMqttConnection15m_currentPacket', value.value,
+    )
+
+  @m_pendingSubscriptionAck.SET
+  def _setM_pendingSubscriptionAck(
+      self,
+      value: QHash['quint16', QMqttSubscription],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quint16, QMqttSubscription *>
+    QMqttConnection::m_pendingSubscriptionAck'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMqttSubscription
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint16', QMqttSubscription](value)
+    if not isinstance(value, QHash['quint16', QMqttSubscription]):
+      raise TypeException(
+          'm_pendingSubscriptionAck', value, QHash['quint16', QMqttSubscription])
+    #  writes the data member QHash<quint16, QMqttSubscription *>
+    #      QMqttConnection::m_pendingSubscriptionAck
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection24m_pendingSubscriptionAck',
+        self._valueOf(value),
+    )
+
+  @m_pendingUnsubscriptions.SET
+  def _setM_pendingUnsubscriptions(
+      self,
+      value: QHash['quint16', QMqttSubscription],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quint16, QMqttSubscription *>
+    QMqttConnection::m_pendingUnsubscriptions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMqttSubscription
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint16', QMqttSubscription](value)
+    if not isinstance(value, QHash['quint16', QMqttSubscription]):
+      raise TypeException(
+          'm_pendingUnsubscriptions', value, QHash['quint16', QMqttSubscription])
+    #  writes the data member QHash<quint16, QMqttSubscription *>
+    #      QMqttConnection::m_pendingUnsubscriptions
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection24m_pendingUnsubscriptions',
+        self._valueOf(value),
+    )
+
+  @m_activeSubscriptions.SET
+  def _setM_activeSubscriptions(
+      self,
+      value: QMultiHash[QMqttTopicFilter, QMqttSubscription],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QMqttTopicFilter, QMqttSubscription
+    *> QMqttConnection::m_activeSubscriptions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMqttSubscription
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QMqttTopicFilter, QMqttSubscription](value)
+    if not isinstance(value, QMultiHash[QMqttTopicFilter, QMqttSubscription]):
+      raise TypeException(
+          'm_activeSubscriptions', value, QMultiHash[QMqttTopicFilter, QMqttSubscription])
+    #  writes the data member QMultiHash<QMqttTopicFilter, QMqttSubscription
+    #      *> QMqttConnection::m_activeSubscriptions
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection21m_activeSubscriptions',
+        self._valueOf(value),
     )
 
   @m_internalState.SET

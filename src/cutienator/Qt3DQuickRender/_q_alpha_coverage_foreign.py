@@ -133,7 +133,8 @@ class QAlphaCoverageForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAlphaCoverageForeign::QAlphaCoverageForeign()
     self._noteCreation(QAlphaCoverageForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN21QAlphaCoverageForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN21QAlphaCoverageForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAlphaCoverageForeign) -> None:
@@ -156,7 +157,8 @@ class QAlphaCoverageForeign(CuteMixin, metaclass=MetaCute):
     #      QAlphaCoverageForeign &other)
     self._noteCreation(QAlphaCoverageForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN21QAlphaCoverageForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

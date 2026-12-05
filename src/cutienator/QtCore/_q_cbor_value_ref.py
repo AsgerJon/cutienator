@@ -140,7 +140,8 @@ class QCborValueRef(QCborValueConstRef):
     #  QCborValue QCborValueRef::concrete(QCborValueRef that)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN13QCborValueRef8concreteES_',
-        CuteMixin._valueOf(that))
+        CuteMixin._valueOf(that),
+    )
     return QCborValue._cuteOwning(address)
 
   @overload()
@@ -187,7 +188,8 @@ class QCborValueRef(QCborValueConstRef):
     #  QCborValue::Type QCborValueRef::concreteType(QCborValueRef self_)
     return QCborValue.Type(Rituals.callFrom(
         'QtCore', 'ritual_ZN13QCborValueRef12concreteTypeES_',
-        CuteMixin._valueOf(self_)))
+        CuteMixin._valueOf(self_),
+    ))
 
   @overload()
   def concreteType(self) -> QCborValue.Type:
@@ -233,7 +235,8 @@ class QCborValueRef(QCborValueConstRef):
     #      &other)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN13QCborValueRef6assignES_RK10QCborValue',
-        CuteMixin._valueOf(that), CuteMixin._valueOf(other))
+        CuteMixin._valueOf(that), CuteMixin._valueOf(other),
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -259,7 +262,8 @@ class QCborValueRef(QCborValueConstRef):
     #      other)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN13QCborValueRef6assignES_S_',
-        CuteMixin._valueOf(that), CuteMixin._valueOf(other))
+        CuteMixin._valueOf(that), CuteMixin._valueOf(other),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1096,7 +1100,8 @@ class QCborValueRef(QCborValueConstRef):
     """
     #  QCborValueRef::QCborValueRef(const QCborValueRef &a0)
     self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRefC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN13QCborValueRefC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -1108,7 +1113,8 @@ class QCborValueRef(QCborValueConstRef):
     """
     #  QCborValueRef::QCborValueRef()
     self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QCborValueRefC1Ev'))
+        'QtCore', 'ritual_ZN13QCborValueRefC1Ev',
+    ))
 
   @overload(QCborContainerPrivate, int)
   @overload(NoneType, int)
@@ -1133,7 +1139,8 @@ class QCborValueRef(QCborValueConstRef):
     #  QCborValueRef::QCborValueRef(QCborContainerPrivate *dd, qsizetype ii)
     self._noteCreation(QCborValueRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QCborValueRefC1EP21QCborContainerPrivatex',
-        self._addressOf(dd), ii))
+        self._addressOf(dd), ii,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

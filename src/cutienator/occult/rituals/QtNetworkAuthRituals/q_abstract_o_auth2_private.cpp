@@ -830,3 +830,66 @@ void ritual_set_22QAbstractOAuth2Private13tokenLifetime(
     qlonglong value) {
   self->tokenLifetime = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QByteArray>
+//      QAbstractOAuth2Private::requestedScopeTokens
+extern "C" Q_DECL_EXPORT
+QSet<QByteArray> *ritual_get_22QAbstractOAuth2Private20requestedScopeTokens(
+    QAbstractOAuth2Private *self) {
+  return &self->requestedScopeTokens;
+}
+
+//  writes the data member QSet<QByteArray>
+//      QAbstractOAuth2Private::requestedScopeTokens
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private20requestedScopeTokens(
+    QAbstractOAuth2Private *self,
+    const QSet<QByteArray> *value) {
+  self->requestedScopeTokens = *value;
+}
+
+//  reads the data member QSet<QByteArray>
+//      QAbstractOAuth2Private::grantedScopeTokens
+extern "C" Q_DECL_EXPORT
+QSet<QByteArray> *ritual_get_22QAbstractOAuth2Private18grantedScopeTokens(
+    QAbstractOAuth2Private *self) {
+  return &self->grantedScopeTokens;
+}
+
+//  writes the data member QSet<QByteArray>
+//      QAbstractOAuth2Private::grantedScopeTokens
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private18grantedScopeTokens(
+    QAbstractOAuth2Private *self,
+    const QSet<QByteArray> *value) {
+  self->grantedScopeTokens = *value;
+}
+
+#if !defined(QT_NO_SSL)
+//  reads the data member std::optional<QSslConfiguration>
+//      QAbstractOAuth2Private::sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_22QAbstractOAuth2Private16sslConfiguration(
+    QAbstractOAuth2Private *self) {
+  return [](std::optional<QSslConfiguration> given) -> QSslConfiguration * {
+    return given ? new QSslConfiguration(std::move(*given)) : nullptr;
+  }(self->sslConfiguration);
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member std::optional<QSslConfiguration>
+//      QAbstractOAuth2Private::sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractOAuth2Private16sslConfiguration(
+    QAbstractOAuth2Private *self,
+    const QSslConfiguration *value) {
+  self->sslConfiguration = value ? std::optional<QSslConfiguration>(*value) : std::optional<QSslConfiguration>();
+}
+#endif  // !defined(QT_NO_SSL)

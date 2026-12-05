@@ -352,7 +352,8 @@ class QSvgImage(QSvgNode):
         'QtSvg',
         'ritual_ZN9QSvgImageC1EP8QSvgNodeRK6QImageRK7QStringRK6QRectF',
         self._addressOf(parent), self._valueOf(image), filename,
-        self._valueOf(bounds)))
+        self._valueOf(bounds),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

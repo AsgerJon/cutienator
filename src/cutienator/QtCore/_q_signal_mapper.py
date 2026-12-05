@@ -118,7 +118,8 @@ class QSignalMapper(QObject):
     #  QString QSignalMapper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSignalMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +364,8 @@ class QSignalMapper(QObject):
     #  QSignalMapper::QSignalMapper(QObject *parent)
     self._noteCreation(QSignalMapper, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSignalMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

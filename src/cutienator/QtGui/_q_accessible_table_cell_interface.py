@@ -282,7 +282,8 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
     #  QAccessibleTableCellInterface::QAccessibleTableCellInterface()
     self._noteCreation(
         QAccessibleTableCellInterface, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN29QAccessibleTableCellInterfaceC1Ev'))
+            'QtGui', 'ritual_ZN29QAccessibleTableCellInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

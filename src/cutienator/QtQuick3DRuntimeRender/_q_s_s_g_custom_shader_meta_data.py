@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QHash, QSet
 
 
 class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
@@ -268,7 +268,8 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGCustomShaderMetaData::QSSGCustomShaderMetaData()
     self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGCustomShaderMetaDataC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGCustomShaderMetaDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGCustomShaderMetaData) -> None:
@@ -291,7 +292,9 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
     #      QSSGCustomShaderMetaData &other)
     self._noteCreation(QSSGCustomShaderMetaData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN24QSSGCustomShaderMetaDataC1ERKS_', self._valueOf(other)))
+        'ritual_ZN24QSSGCustomShaderMetaDataC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,3 +315,21 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QByteArray, QSSGCustomShaderMetaData>', which
+#  'QHash[QByteArray, QSSGCustomShaderMetaData]' gives. It is completed here,
+#  in the file of the class whose rituals it has.
+from ..QtCore import QByteArray
+QHash.createSpecialization(
+    QByteArray, QSSGCustomShaderMetaData, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QByteArray_QSSGCustomShaderMetaData',
+    put='ritual_map_put_QHash_QByteArray_QSSGCustomShaderMetaData',
+    size='ritual_map_size_QHash_QByteArray_QSSGCustomShaderMetaData',
+    key='ritual_map_key_QHash_QByteArray_QSSGCustomShaderMetaData',
+    value='ritual_map_value_QHash_QByteArray_QSSGCustomShaderMetaData',
+    has='ritual_map_has_QHash_QByteArray_QSSGCustomShaderMetaData',
+    get='ritual_map_get_QHash_QByteArray_QSSGCustomShaderMetaData',
+    drop='ritual_map_drop_QHash_QByteArray_QSSGCustomShaderMetaData',
+)

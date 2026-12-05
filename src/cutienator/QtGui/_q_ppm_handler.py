@@ -225,7 +225,8 @@ class QPpmHandler(QImageIOHandler):
     #  bool QPpmHandler::canRead(QIODevice *device, QByteArray *subType)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN11QPpmHandler7canReadEP9QIODeviceP10QByteArray',
-        CuteMixin._addressOf(device), CuteMixin._addressOf(subType))
+        CuteMixin._addressOf(device), CuteMixin._addressOf(subType),
+    )
 
   @overload(QImageIOHandler.ImageOption)
   def option(self, option: QImageIOHandler.ImageOption) -> QVariant:
@@ -396,7 +397,8 @@ class QPpmHandler(QImageIOHandler):
     """
     #  QPpmHandler::QPpmHandler()
     self._noteCreation(QPpmHandler, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QPpmHandlerC1Ev'))
+        'QtGui', 'ritual_ZN11QPpmHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

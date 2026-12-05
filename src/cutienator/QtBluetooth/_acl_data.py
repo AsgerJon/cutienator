@@ -209,7 +209,8 @@ class AclData(CuteMixin, metaclass=MetaCute):
     """
     #  AclData::AclData()
     self._noteCreation(AclData, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN7AclDataC1Ev'))
+        'QtBluetooth', 'ritual_ZN7AclDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AclData) -> None:
@@ -228,7 +229,8 @@ class AclData(CuteMixin, metaclass=MetaCute):
     """
     #  AclData::AclData(const AclData &other)
     self._noteCreation(AclData, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN7AclDataC1ERKS_', self._valueOf(other)))
+        'QtBluetooth', 'ritual_ZN7AclDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

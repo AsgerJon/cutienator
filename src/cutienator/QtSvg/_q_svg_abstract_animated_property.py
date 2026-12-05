@@ -128,7 +128,9 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtSvg',
         'ritual_ZN28QSvgAbstractAnimatedProperty22createAnimatedPropertyERK'
-        '7QString', name)
+        '7QString',
+        name,
+    )
     return QSvgAbstractAnimatedProperty._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +499,8 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
         QSvgAbstractAnimatedProperty, lambda: Rituals.callFrom(
             'QtSvg',
             'ritual_ZN28QSvgAbstractAnimatedPropertyC1ERK7QStringNS_4TypeE',
-            name, type.value))
+            name, type.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,7 +587,7 @@ class QSvgAbstractAnimatedProperty(CuteMixin, metaclass=MetaCute):
 #  QSvgAbstractAnimatedProperty, which 'QList[QSvgAbstractAnimatedProperty]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSvgAbstractAnimatedProperty.
-QList.createKind(
+QList.createSpecialization(
     QSvgAbstractAnimatedProperty, 'address',
     make='ritual_list_make_QSvgAbstractAnimatedProperty_ptr',
     add='ritual_list_add_QSvgAbstractAnimatedProperty_ptr',

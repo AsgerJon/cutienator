@@ -292,7 +292,8 @@ class QTransposeProxyModelPrivate(QAbstractProxyModelPrivate):
     """
     #  QTransposeProxyModelPrivate::QTransposeProxyModelPrivate()
     self._noteCreation(QTransposeProxyModelPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN27QTransposeProxyModelPrivateC1Ev'))
+        'QtCore', 'ritual_ZN27QTransposeProxyModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

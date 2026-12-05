@@ -193,7 +193,8 @@ class QSensorFilter(CuteMixin, metaclass=MetaCute):
     """
     #  QSensorFilter::QSensorFilter()
     self._noteCreation(QSensorFilter, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN13QSensorFilterC1Ev'))
+        'QtSensors', 'ritual_ZN13QSensorFilterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +240,7 @@ class QSensorFilter(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSensorFilter *>': the list of QSensorFilter, which
 #  'QList[QSensorFilter]' gives. It is made here, so that there is one as
 #  soon as there can be a QSensorFilter. Qt has a name of its own for it.
-QFilterList = QList.createKind(
+QFilterList = QList.createSpecialization(
     QSensorFilter, 'address',
     name='QFilterList',
     make='ritual_list_make_QSensorFilter_ptr',

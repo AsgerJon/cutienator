@@ -46,12 +46,13 @@ class QRhiShaderResourceBindings(QRhiResource):
   -----------
 
   Every function of Qt's QRhiShaderResourceBindings that has a ritual and
-  that Python can call so far, 8 names in all: 'resourceType',
+  that Python can call so far, 9 names in all: 'resourceType',
   'cbeginBindings', 'cendBindings', 'bindingAt', 'bindingCount',
-  'isLayoutCompatible', 'create', 'updateResources'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QRhiShaderResourceBindings that Python can read are attributes, 2 in all:
-  'm_layoutDescHash', 'm_layoutDesc'; see the section 'NAMESPACE'.
+  'isLayoutCompatible', 'serializedLayoutDescription', 'create',
+  'updateResources'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QRhiShaderResourceBindings that Python can read
+  are attributes, 2 in all: 'm_layoutDescHash', 'm_layoutDesc'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +60,6 @@ class QRhiShaderResourceBindings(QRhiResource):
   - Qt's 'void QRhiShaderResourceBindings::setBindings(std::
     initializer_list<QRhiShaderResourceBinding> list)': takes a type Python
     has no way to hand over yet.
-  - Qt's 'QVector<quint32>
-    QRhiShaderResourceBindings::serializedLayoutDescription() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug a0, const QRhiShaderResourceBindings
     &a1)': an operator between other classes, written inside this one.
 
@@ -82,8 +80,8 @@ class QRhiShaderResourceBindings(QRhiResource):
     is as in C++.
   - Python never removes the C++ QRhiShaderResourceBindings.
   - Each name of Qt's QRhiShaderResourceBindings that has no cute function
-    yet, 'serializedLayoutDescription', 'setBindings', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'setBindings', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QRhiShaderResourceBindings, each a class in
@@ -329,6 +327,28 @@ class QRhiShaderResourceBindings(QRhiResource):
         self._addressOf(other),
     )
 
+  def serializedLayoutDescription(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QVector<quint32>
+    QRhiShaderResourceBindings::serializedLayoutDescription() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhishaderresourcebindings.html
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<quint32>
+    #      QRhiShaderResourceBindings::serializedLayoutDescription() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QRhiShaderResourceBindings27serializedLayoutDescriptio'
+        'nEv',
+    )
+    return QList['quint32']._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,7 +421,8 @@ class QRhiShaderResourceBindings(QRhiResource):
     self._noteCreation(QRhiShaderResourceBindings, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QRhiShaderResourceBindingsC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,19 +474,6 @@ class QRhiShaderResourceBindings(QRhiResource):
     flags : UpdateFlags
       Passed on as its number.
     """
-
-  @staticmethod
-  def serializedLayoutDescription(*__, **_) -> Never:
-    """
-    Qt's 'QVector<quint32>
-    QRhiShaderResourceBindings::serializedLayoutDescription() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRhiShaderResourceBindings.serializedLayoutDescription' has no "
-        "cute function yet. Qt's 'QVector<quint32> "
-        "QRhiShaderResourceBindings::serializedLayoutDescription() const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def setBindings(*__, **_) -> Never:

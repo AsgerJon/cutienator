@@ -224,7 +224,8 @@ class AssignmentInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::AssignmentInfo::AssignmentInfo()
     self._noteCreation(AssignmentInfo, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AssignmentInfo) -> None:
@@ -249,7 +250,8 @@ class AssignmentInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(AssignmentInfo, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN23QScxmlExecutableContent14AssignmentInfoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,7 +278,7 @@ class AssignmentInfo(CuteMixin, metaclass=MetaCute):
 #  QScxmlExecutableContent::AssignmentInfo, which 'QList[AssignmentInfo]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QScxmlExecutableContent::AssignmentInfo.
-QList.createKind(
+QList.createSpecialization(
     AssignmentInfo, 'value',
     make='ritual_list_make_QScxmlExecutableContent__AssignmentInfo',
     add='ritual_list_add_QScxmlExecutableContent__AssignmentInfo',

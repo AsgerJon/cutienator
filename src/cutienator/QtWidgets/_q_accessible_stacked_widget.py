@@ -259,7 +259,8 @@ class QAccessibleStackedWidget(QAccessibleWidgetV2):
     #  QAccessibleStackedWidget::QAccessibleStackedWidget(QWidget *widget)
     self._noteCreation(QAccessibleStackedWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN24QAccessibleStackedWidgetC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

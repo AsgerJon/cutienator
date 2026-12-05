@@ -234,7 +234,8 @@ class QDockWidgetItem(QWidgetItem):
     #  QDockWidgetItem::QDockWidgetItem(QDockWidget *dockWidget)
     self._noteCreation(QDockWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QDockWidgetItemC1EP11QDockWidget',
-        self._addressOf(dockWidget)))
+        self._addressOf(dockWidget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -108,7 +108,8 @@ class QDtlsPrivate(QObjectPrivate):
     """
     #  QDtlsPrivate::QDtlsPrivate()
     self._noteCreation(QDtlsPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QDtlsPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN12QDtlsPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

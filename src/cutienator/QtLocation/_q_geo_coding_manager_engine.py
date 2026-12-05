@@ -134,7 +134,8 @@ class QGeoCodingManagerEngine(QObject):
     #      n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN23QGeoCodingManagerEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,8 +421,9 @@ class QGeoCodingManagerEngine(QObject):
     self._noteCreation(QGeoCodingManagerEngine, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN23QGeoCodingManagerEngineC1ERK4QMapI7QString8QVariantEP7Q'
-        'Object', self._valueOf(parameters),
-        self._addressOf(parent, 'QObject')))
+        'Object',
+        self._valueOf(parameters), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

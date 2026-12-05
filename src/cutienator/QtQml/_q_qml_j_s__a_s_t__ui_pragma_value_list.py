@@ -280,7 +280,8 @@ class UiPragmaValueList(QQmlJS.AST.Node):
     #  QQmlJS::AST::UiPragmaValueList::UiPragmaValueList(QStringView value)
     self._noteCreation(UiPragmaValueList, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST17UiPragmaValueListC1E11QStringView',
-        self._addressOf(pool), value))
+        self._addressOf(pool), value,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, str)
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str)
@@ -319,7 +320,8 @@ class UiPragmaValueList(QQmlJS.AST.Node):
     self._noteCreation(UiPragmaValueList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17UiPragmaValueListC1EPS1_11QStringView',
-        self._addressOf(pool), self._addressOf(previous), value))
+        self._addressOf(pool), self._addressOf(previous), value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

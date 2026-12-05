@@ -935,3 +935,49 @@ void ritual_set_5HPack16FieldLookupTable8dummyDst(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+
+//  bool HPack::FieldLookupTable::prependField(const QByteArray &name, const
+//      QByteArray &value)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN5HPack16FieldLookupTable12prependFieldERK10QByteArrayS3_(
+    HPack::FieldLookupTable *self,
+    const QByteArray *name,
+    const QByteArray *value) {
+  return self->prependField(*name, *value);
+}
+
+//  void HPack::FieldLookupTable::evictEntry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN5HPack16FieldLookupTable10evictEntryEv(
+    HPack::FieldLookupTable *self) {
+  self->evictEntry();
+}
+
+//  bool HPack::FieldLookupTable::updateDynamicTableSize(quint32 size)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN5HPack16FieldLookupTable22updateDynamicTableSizeEj(
+    HPack::FieldLookupTable *self,
+    quint32 size) {
+  return self->updateDynamicTableSize(size);
+}
+
+//  std::vector<HeaderField>::const_iterator
+//      HPack::FieldLookupTable::findInStaticPart(const HeaderField &field,
+//      CompareMode mode)
+extern "C" Q_DECL_EXPORT
+std::vector<HPack::HeaderField>::const_iterator *ritual_ZN5HPack16FieldLookupTable16findInStaticPartERKNS_11HeaderFieldENS0_11CompareModeE(
+    const HPack::HeaderField *field,
+    HPack::FieldLookupTable::CompareMode mode) {
+  return new std::vector<HPack::HeaderField>::const_iterator(
+      HPack::FieldLookupTable::findInStaticPart(
+          *field,
+          mode));
+}
+
+#endif  // QT_CONFIG(http)

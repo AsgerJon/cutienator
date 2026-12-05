@@ -315,7 +315,8 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QTextLength &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK11QTextLength',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -342,7 +343,8 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLength::QTextLength()
     self._noteCreation(QTextLength, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextLengthC1Ev'))
+        'QtGui', 'ritual_ZN11QTextLengthC1Ev',
+    ))
 
   @overload(Type, float)
   def __init__(self, type: Type, value: float) -> None:
@@ -363,7 +365,8 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLength::QTextLength(Type type, qreal value)
     self._noteCreation(QTextLength, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextLengthC1ENS_4TypeEd', type.value, value))
+        'QtGui', 'ritual_ZN11QTextLengthC1ENS_4TypeEd', type.value, value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextLength) -> None:
@@ -382,7 +385,8 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLength::QTextLength(const QTextLength &other)
     self._noteCreation(QTextLength, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextLengthC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QTextLengthC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,7 +412,7 @@ class QTextLength(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTextLength>': the list of QTextLength, which
 #  'QList[QTextLength]' gives. It is made here, so that there is one as soon
 #  as there can be a QTextLength.
-QList.createKind(
+QList.createSpecialization(
     QTextLength, 'value',
     make='ritual_list_make_QTextLength',
     add='ritual_list_add_QTextLength',

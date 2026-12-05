@@ -147,7 +147,8 @@ class QAccessibleToolBox(QAccessibleWidgetV2):
     #  QAccessibleToolBox::QAccessibleToolBox(QWidget *widget)
     self._noteCreation(QAccessibleToolBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QAccessibleToolBoxC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

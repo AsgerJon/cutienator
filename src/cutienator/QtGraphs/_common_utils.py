@@ -133,7 +133,8 @@ class CommonUtils(CuteMixin, metaclass=MetaCute):
     """
     #  CommonUtils::CommonUtils()
     self._noteCreation(CommonUtils, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN11CommonUtilsC1Ev'))
+        'QtGraphs', 'ritual_ZN11CommonUtilsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CommonUtils) -> None:
@@ -152,7 +153,8 @@ class CommonUtils(CuteMixin, metaclass=MetaCute):
     """
     #  CommonUtils::CommonUtils(const CommonUtils &other)
     self._noteCreation(CommonUtils, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN11CommonUtilsC1ERKS_', self._valueOf(other)))
+        'QtGraphs', 'ritual_ZN11CommonUtilsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

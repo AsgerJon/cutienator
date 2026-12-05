@@ -125,7 +125,8 @@ class Quick3DRayCasterPrivate(Qt3DRender.QAbstractRayCasterPrivate):
     #      Quick3DRayCasterPrivate()
     self._noteCreation(Quick3DRayCasterPrivate, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
-        'ritual_ZN10Qt3DRender6Render5Quick23Quick3DRayCasterPrivateC1Ev'))
+        'ritual_ZN10Qt3DRender6Render5Quick23Quick3DRayCasterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

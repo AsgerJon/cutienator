@@ -238,7 +238,8 @@ class QButtonAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
     """
     #  Qt3DInput::QButtonAxisInputPrivate::QButtonAxisInputPrivate()
     self._noteCreation(QButtonAxisInputPrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput23QButtonAxisInputPrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput23QButtonAxisInputPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -221,7 +221,8 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::ParameterInfo::ParameterInfo()
     self._noteCreation(ParameterInfo, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent13ParameterInfoC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent13ParameterInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ParameterInfo) -> None:
@@ -246,7 +247,8 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ParameterInfo, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN23QScxmlExecutableContent13ParameterInfoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,7 +275,7 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
 #  QScxmlExecutableContent::ParameterInfo, which 'QList[ParameterInfo]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QScxmlExecutableContent::ParameterInfo.
-QList.createKind(
+QList.createSpecialization(
     ParameterInfo, 'value',
     make='ritual_list_make_QScxmlExecutableContent__ParameterInfo',
     add='ritual_list_add_QScxmlExecutableContent__ParameterInfo',

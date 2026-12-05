@@ -238,8 +238,9 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCtfTracePointEvent, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QCtfTracePointEventC1ERK22QCtfTracePointProviderRK7QStr'
-        'ingS5_ib', self._valueOf(provider), name, metadata, size,
-        variableSize))
+        'ingS5_ib',
+        self._valueOf(provider), name, metadata, size, variableSize,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCtfTracePointEvent) -> None:
@@ -262,7 +263,8 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QCtfTracePointEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QCtfTracePointEventC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

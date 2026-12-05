@@ -99,3 +99,26 @@ void ritual_set_14QQsbCollection9EntryDesc10fragShader(
     const QShader *value) {
   self->fragShader = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member FeatureSet QQsbCollection::EntryDesc::featureSet
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, bool> *ritual_get_14QQsbCollection9EntryDesc10featureSet(
+    QQsbCollection::EntryDesc *self) {
+  return &self->featureSet;
+}
+
+//  writes the data member FeatureSet QQsbCollection::EntryDesc::featureSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQsbCollection9EntryDesc10featureSet(
+    QQsbCollection::EntryDesc *self,
+    const QMap<QByteArray, bool> *value) {
+  self->featureSet = *value;
+}

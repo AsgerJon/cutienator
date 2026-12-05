@@ -129,7 +129,8 @@ class QModbusRtuSerialClient(QModbusClient):
     #      n)
     return Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN22QModbusRtuSerialClient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +289,8 @@ class QModbusRtuSerialClient(QModbusClient):
     #  QModbusRtuSerialClient::QModbusRtuSerialClient(QObject *parent)
     self._noteCreation(QModbusRtuSerialClient, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN22QModbusRtuSerialClientC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QModbusRtuSerialClientPrivate)
   @overload(QModbusRtuSerialClientPrivate, QObject)
@@ -323,8 +325,9 @@ class QModbusRtuSerialClient(QModbusClient):
     self._noteCreation(QModbusRtuSerialClient, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN22QModbusRtuSerialClientC1ER29QModbusRtuSerialClientPriva'
-        'teP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'teP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

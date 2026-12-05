@@ -227,7 +227,8 @@ class QPropertyProxyBindingData(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyProxyBindingData::QPropertyProxyBindingData()
     self._noteCreation(QPropertyProxyBindingData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QPropertyProxyBindingDataC1Ev'))
+        'QtCore', 'ritual_ZN25QPropertyProxyBindingDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPropertyProxyBindingData) -> None:
@@ -250,7 +251,8 @@ class QPropertyProxyBindingData(CuteMixin, metaclass=MetaCute):
     #      QPropertyProxyBindingData &other)
     self._noteCreation(QPropertyProxyBindingData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN25QPropertyProxyBindingDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,7 +143,8 @@ class WidgetDataBase(QDesignerWidgetDataBaseInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14WidgetDataBase2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface)
@@ -178,7 +179,9 @@ class WidgetDataBase(QDesignerWidgetDataBaseInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14WidgetDataBase17formWidgetClassesEP'
-        'K28QDesignerFormEditorInterface', CuteMixin._addressOf(core))
+        'K28QDesignerFormEditorInterface',
+        CuteMixin._addressOf(core),
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -214,7 +217,9 @@ class WidgetDataBase(QDesignerWidgetDataBaseInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14WidgetDataBase23customFormWidgetCla'
-        'ssesEPK28QDesignerFormEditorInterface', CuteMixin._addressOf(core))
+        'ssesEPK28QDesignerFormEditorInterface',
+        CuteMixin._addressOf(core),
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -260,7 +265,8 @@ class WidgetDataBase(QDesignerWidgetDataBaseInterface):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14WidgetDataBase12formTemplateEPK28QD'
         'esignerFormEditorInterfaceRK7QStringS6_',
-        CuteMixin._addressOf(core), className, objectName)
+        CuteMixin._addressOf(core), className, objectName,
+    )
 
   @staticmethod
   @overload(str, QSize, bool)
@@ -296,7 +302,9 @@ class WidgetDataBase(QDesignerWidgetDataBaseInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14WidgetDataBase17scaleFormTemplateER'
-        'K7QStringRK5QSizeb', xml, CuteMixin._valueOf(size), fixed)
+        'K7QStringRK5QSizeb',
+        xml, CuteMixin._valueOf(size), fixed,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,8 +507,9 @@ class WidgetDataBase(QDesignerWidgetDataBaseInterface):
     self._noteCreation(WidgetDataBase, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14WidgetDataBaseC1EP28QDesignerFormEd'
-        'itorInterfaceP7QObject', self._addressOf(core),
-        self._addressOf(parent, 'QObject')))
+        'itorInterfaceP7QObject',
+        self._addressOf(core), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

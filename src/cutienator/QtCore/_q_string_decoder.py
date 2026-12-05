@@ -161,7 +161,8 @@ class QStringDecoder(QStringConverter):
     self._noteCreation(QStringDecoder, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStringDecoderC1EPKN16QStringConverter9InterfaceE',
-        self._addressOf(i)))
+        self._addressOf(i),
+    ))
 
   @overload(QStringConverter.Encoding)
   @overload(QStringConverter.Encoding, QStringConverterBase.Flags)
@@ -190,7 +191,9 @@ class QStringDecoder(QStringConverter):
     self._noteCreation(QStringDecoder, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStringDecoderC1EN16QStringConverter8EncodingE6QFlagsIN'
-        '20QStringConverterBase4FlagEE', encoding.value, flags.value))
+        '20QStringConverterBase4FlagEE',
+        encoding.value, flags.value,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -202,7 +205,8 @@ class QStringDecoder(QStringConverter):
     """
     #  QStringDecoder::QStringDecoder()
     self._noteCreation(QStringDecoder, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QStringDecoderC1Ev'))
+        'QtCore', 'ritual_ZN14QStringDecoderC1Ev',
+    ))
 
   @overload(str)
   @overload(str, QStringConverterBase.Flags)
@@ -232,7 +236,9 @@ class QStringDecoder(QStringConverter):
     self._noteCreation(QStringDecoder, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStringDecoderC1E14QAnyStringView6QFlagsIN20QStringConv'
-        'erterBase4FlagEE', name, f.value))
+        'erterBase4FlagEE',
+        name, f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

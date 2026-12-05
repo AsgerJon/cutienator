@@ -262,7 +262,9 @@ class InsertWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(InsertWidgetCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19InsertWidgetCommandC1EP28QDesignerF'
-        'ormWindowInterface', self._addressOf(formWindow)))
+        'ormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -159,7 +159,8 @@ class QUtf32LECodec(QUtf32Codec):
     """
     #  QUtf32LECodec::QUtf32LECodec()
     self._noteCreation(QUtf32LECodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN13QUtf32LECodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN13QUtf32LECodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

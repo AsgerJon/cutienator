@@ -129,8 +129,9 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QFileSystemEngine17getJunctionTargetERK16QFileSystemEnt'
-        'ryR19QFileSystemMetaData', CuteMixin._valueOf(link),
-        CuteMixin._addressOf(data))
+        'ryR19QFileSystemMetaData',
+        CuteMixin._valueOf(link), CuteMixin._addressOf(data),
+    )
     from . import QFileSystemEntry
     return QFileSystemEntry._cuteOwning(address)
 
@@ -157,7 +158,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QString QFileSystemEngine::resolveUserName(uint userId)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QFileSystemEngine15resolveUserNameEj', userId)
+        'QtCore', 'ritual_ZN17QFileSystemEngine15resolveUserNameEj', userId,
+    )
 
   @staticmethod
   @overload(int)
@@ -183,7 +185,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     #  QString QFileSystemEngine::resolveGroupName(uint groupId)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN17QFileSystemEngine16resolveGroupNameEj',
-        groupId)
+        groupId,
+    )
 
   @staticmethod
   @overload(QFileSystemEntry)
@@ -211,7 +214,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QFileSystemEngine10bundleNameERK16QFileSystemEntry',
-        CuteMixin._valueOf(entry))
+        CuteMixin._valueOf(entry),
+    )
 
   @staticmethod
   @overload(int, int, QFileSystemMetaData)
@@ -252,7 +256,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     return QAbstractFileEngine.TriStateResult(Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QFileSystemEngine9cloneFileEiiRK19QFileSystemMetaData',
-        srcfd, dstfd, CuteMixin._valueOf(knownData)))
+        srcfd, dstfd, CuteMixin._valueOf(knownData),
+    ))
 
   @staticmethod
   @overload(int)
@@ -276,7 +281,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QFileSystemEngine::id(int fd)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QFileSystemEngine2idEi', fd)
+        'QtCore', 'ritual_ZN17QFileSystemEngine2idEi', fd,
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -316,8 +322,10 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QFileSystemEngine11setFileTimeEiRK9QDateTimeN11QFileDev'
-        'ice8FileTimeER12QSystemError', fd, CuteMixin._valueOf(newDate),
-        whatTime.value, CuteMixin._addressOf(error))
+        'ice8FileTimeER12QSystemError',
+        fd, CuteMixin._valueOf(newDate), whatTime.value,
+        CuteMixin._addressOf(error),
+    )
 
   @staticmethod
   @overload(int, QFileDevice.Permissions, QSystemError)
@@ -351,8 +359,9 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QFileSystemEngine14setPermissionsEi6QFlagsIN11QFileDevi'
-        'ce10PermissionEER12QSystemError', fd, permissions.value,
-        CuteMixin._addressOf(error))
+        'ce10PermissionEER12QSystemError',
+        fd, permissions.value, CuteMixin._addressOf(error),
+    )
 
   @staticmethod
   @overload(str)
@@ -379,7 +388,9 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     #  QString QFileSystemEngine::slowCanonicalized(const QString &path)
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN17QFileSystemEngine17slowCanonicalizedERK7QString', path)
+        'ritual_ZN17QFileSystemEngine17slowCanonicalizedERK7QString',
+        path,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,7 +456,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QFileSystemEngine::QFileSystemEngine()
     self._noteCreation(QFileSystemEngine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QFileSystemEngineC1Ev'))
+        'QtCore', 'ritual_ZN17QFileSystemEngineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFileSystemEngine) -> None:
@@ -467,7 +479,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     #  QFileSystemEngine::QFileSystemEngine(const QFileSystemEngine &other)
     self._noteCreation(QFileSystemEngine, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QFileSystemEngineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

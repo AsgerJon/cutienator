@@ -132,7 +132,8 @@ class DeclarativeBarSet(QBarSet):
     #  QString DeclarativeBarSet::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN17DeclarativeBarSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,7 +365,8 @@ class DeclarativeBarSet(QBarSet):
     #  DeclarativeBarSet::DeclarativeBarSet(QObject *parent)
     self._noteCreation(DeclarativeBarSet, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN17DeclarativeBarSetC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -869,7 +869,8 @@ class QOpcUaNodeCreationAttributesPrivate(QSharedData):
     #      QOpcUaNodeCreationAttributesPrivate()
     self._noteCreation(
         QOpcUaNodeCreationAttributesPrivate, lambda: Rituals.callFrom(
-            'QtOpcUa', 'ritual_ZN35QOpcUaNodeCreationAttributesPrivateC1Ev'))
+            'QtOpcUa', 'ritual_ZN35QOpcUaNodeCreationAttributesPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaNodeCreationAttributesPrivate) -> None:
@@ -896,7 +897,8 @@ class QOpcUaNodeCreationAttributesPrivate(QSharedData):
         QOpcUaNodeCreationAttributesPrivate, lambda: Rituals.callFrom(
             'QtOpcUa',
             'ritual_ZN35QOpcUaNodeCreationAttributesPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -289,7 +289,8 @@ class Surface3DController(Abstract3DController):
       self._noteCreation(
           Surface3DController.ChangeItem, lambda: Rituals.callFrom(
               'QtDataVisualization',
-              'ritual_ZN19Surface3DController10ChangeItemC1Ev'))
+              'ritual_ZN19Surface3DController10ChangeItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Surface3DController.ChangeItem) -> None:
@@ -315,7 +316,8 @@ class Surface3DController(Abstract3DController):
           Surface3DController.ChangeItem, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN19Surface3DController10ChangeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,7 +343,7 @@ class Surface3DController(Abstract3DController):
   #  Surface3DController::ChangeItem, which 'QList[ChangeItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  Surface3DController::ChangeItem.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeItem, 'value',
       make='ritual_list_make_Surface3DController__ChangeItem',
       add='ritual_list_add_Surface3DController__ChangeItem',
@@ -523,7 +525,8 @@ class Surface3DController(Abstract3DController):
       self._noteCreation(
           Surface3DController.ChangeRow, lambda: Rituals.callFrom(
               'QtDataVisualization',
-              'ritual_ZN19Surface3DController9ChangeRowC1Ev'))
+              'ritual_ZN19Surface3DController9ChangeRowC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Surface3DController.ChangeRow) -> None:
@@ -549,7 +552,8 @@ class Surface3DController(Abstract3DController):
           Surface3DController.ChangeRow, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN19Surface3DController9ChangeRowC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,7 +579,7 @@ class Surface3DController(Abstract3DController):
   #  Surface3DController::ChangeRow, which 'QList[ChangeRow]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  Surface3DController::ChangeRow.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeRow, 'value',
       make='ritual_list_make_Surface3DController__ChangeRow',
       add='ritual_list_add_Surface3DController__ChangeRow',
@@ -628,7 +632,8 @@ class Surface3DController(Abstract3DController):
     #  QString Surface3DController::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN19Surface3DController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -647,7 +652,8 @@ class Surface3DController(Abstract3DController):
     #  QPoint Surface3DController::invalidSelectionPosition()
     address = Rituals.callFrom(
         'QtDataVisualization',
-        'ritual_ZN19Surface3DController24invalidSelectionPositionEv')
+        'ritual_ZN19Surface3DController24invalidSelectionPositionEv',
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1164,7 +1170,8 @@ class Surface3DController(Abstract3DController):
     self._noteCreation(Surface3DController, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN19Surface3DControllerC1E5QRectP8Q3DScene',
-        self._valueOf(rect), self._addressOf(scene)))
+        self._valueOf(rect), self._addressOf(scene),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

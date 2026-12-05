@@ -163,7 +163,8 @@ class QNdefNfcTypeRecord(QNdefRecord):
     """
     #  QNdefNfcTypeRecord::QNdefNfcTypeRecord()
     self._noteCreation(QNdefNfcTypeRecord, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN18QNdefNfcTypeRecordC1Ev'))
+        'QtNfc', 'ritual_ZN18QNdefNfcTypeRecordC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNdefNfcTypeRecord) -> None:
@@ -186,7 +187,8 @@ class QNdefNfcTypeRecord(QNdefRecord):
     #      &other)
     self._noteCreation(QNdefNfcTypeRecord, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN18QNdefNfcTypeRecordC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QNdefRecord)
   def __init__(self, other: QNdefRecord) -> None:
@@ -208,7 +210,8 @@ class QNdefNfcTypeRecord(QNdefRecord):
     #  QNdefNfcTypeRecord::QNdefNfcTypeRecord(const QNdefRecord &other)
     self._noteCreation(QNdefNfcTypeRecord, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN18QNdefNfcTypeRecordC1ERK11QNdefRecord',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

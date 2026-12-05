@@ -199,7 +199,8 @@ class QPlaceManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceManagerEnginePrivate::QPlaceManagerEnginePrivate()
     self._noteCreation(QPlaceManagerEnginePrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN26QPlaceManagerEnginePrivateC1Ev'))
+        'QtLocation', 'ritual_ZN26QPlaceManagerEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

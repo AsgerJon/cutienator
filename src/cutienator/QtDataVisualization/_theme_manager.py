@@ -134,7 +134,9 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager30setPredefinedPropertiesToThemeEP8Q3DTheme'
-        'NS0_5ThemeE', CuteMixin._addressOf(theme), type.value)
+        'NS0_5ThemeE',
+        CuteMixin._addressOf(theme), type.value,
+    )
 
   @staticmethod
   @overload(QColor, float)
@@ -167,7 +169,8 @@ class ThemeManager(QObject):
     address = Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager14createGradientERK6QColorf',
-        CuteMixin._valueOf(color), colorLevel)
+        CuteMixin._valueOf(color), colorLevel,
+    )
     from ..QtGui import QLinearGradient
     return QLinearGradient._cuteOwning(address)
 
@@ -201,7 +204,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager13setBaseColorsEP8Q3DThemeRK5QListI6QColorE',
-        CuteMixin._addressOf(theme), CuteMixin._valueOf(colors))
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(colors),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -230,7 +234,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager18setBackgroundColorEP8Q3DThemeRK6QColor',
-        CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -258,7 +263,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager14setWindowColorEP8Q3DThemeRK6QColor',
-        CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -285,7 +291,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager12setTextColorEP8Q3DThemeRK6QColor',
-        CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -317,7 +324,9 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager22setTextBackgroundColorEP8Q3DThemeRK6QColo'
-        'r', CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        'r',
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -345,7 +354,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager16setGridLineColorEP8Q3DThemeRK6QColor',
-        CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -377,7 +387,9 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager23setSingleHighlightColorEP8Q3DThemeRK6QCol'
-        'or', CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        'or',
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -409,7 +421,9 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager22setMultiHighlightColorEP8Q3DThemeRK6QColo'
-        'r', CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        'r',
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QColor)
@@ -436,7 +450,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager13setLightColorEP8Q3DThemeRK6QColor',
-        CuteMixin._addressOf(theme), CuteMixin._valueOf(color))
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(color),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QList[QLinearGradient])
@@ -468,8 +483,9 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager16setBaseGradientsEP8Q3DThemeRK5QListI15QLi'
-        'nearGradientE', CuteMixin._addressOf(theme),
-        CuteMixin._valueOf(gradients))
+        'nearGradientE',
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(gradients),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QLinearGradient)
@@ -501,8 +517,9 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager26setSingleHighlightGradientEP8Q3DThemeRK15'
-        'QLinearGradient', CuteMixin._addressOf(theme),
-        CuteMixin._valueOf(gradient))
+        'QLinearGradient',
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(gradient),
+    )
 
   @staticmethod
   @overload(Q3DTheme, QLinearGradient)
@@ -534,8 +551,9 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager25setMultiHighlightGradientEP8Q3DThemeRK15Q'
-        'LinearGradient', CuteMixin._addressOf(theme),
-        CuteMixin._valueOf(gradient))
+        'LinearGradient',
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(gradient),
+    )
 
   @staticmethod
   @overload(Q3DTheme, float)
@@ -561,7 +579,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager16setLightStrengthEP8Q3DThemef',
-        CuteMixin._addressOf(theme), strength)
+        CuteMixin._addressOf(theme), strength,
+    )
 
   @staticmethod
   @overload(Q3DTheme, float)
@@ -592,7 +611,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager23setAmbientLightStrengthEP8Q3DThemef',
-        CuteMixin._addressOf(theme), strength)
+        CuteMixin._addressOf(theme), strength,
+    )
 
   @staticmethod
   @overload(Q3DTheme, float)
@@ -623,7 +643,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager25setHighlightLightStrengthEP8Q3DThemef',
-        CuteMixin._addressOf(theme), strength)
+        CuteMixin._addressOf(theme), strength,
+    )
 
   @staticmethod
   @overload(Q3DTheme, bool)
@@ -654,7 +675,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager21setLabelBorderEnabledEP8Q3DThemeb',
-        CuteMixin._addressOf(theme), enabled)
+        CuteMixin._addressOf(theme), enabled,
+    )
 
   @staticmethod
   @overload(Q3DTheme, QFont)
@@ -680,7 +702,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager7setFontEP8Q3DThemeRK5QFont',
-        CuteMixin._addressOf(theme), CuteMixin._valueOf(font))
+        CuteMixin._addressOf(theme), CuteMixin._valueOf(font),
+    )
 
   @staticmethod
   @overload(Q3DTheme, bool)
@@ -707,7 +730,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager20setBackgroundEnabledEP8Q3DThemeb',
-        CuteMixin._addressOf(theme), enabled)
+        CuteMixin._addressOf(theme), enabled,
+    )
 
   @staticmethod
   @overload(Q3DTheme, bool)
@@ -733,7 +757,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager14setGridEnabledEP8Q3DThemeb',
-        CuteMixin._addressOf(theme), enabled)
+        CuteMixin._addressOf(theme), enabled,
+    )
 
   @staticmethod
   @overload(Q3DTheme, bool)
@@ -764,7 +789,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager25setLabelBackgroundEnabledEP8Q3DThemeb',
-        CuteMixin._addressOf(theme), enabled)
+        CuteMixin._addressOf(theme), enabled,
+    )
 
   @staticmethod
   @overload(Q3DTheme, Q3DTheme.ColorStyle)
@@ -794,7 +820,8 @@ class ThemeManager(QObject):
     Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12ThemeManager13setColorStyleEP8Q3DThemeNS0_10ColorStyleE',
-        CuteMixin._addressOf(theme), style.value)
+        CuteMixin._addressOf(theme), style.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

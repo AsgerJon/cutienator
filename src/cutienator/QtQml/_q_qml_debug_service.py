@@ -148,7 +148,8 @@ class QQmlDebugService(QObject):
     #  QString QQmlDebugService::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN16QQmlDebugService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def objectsForIds() -> QHash[int, QObject]:
@@ -167,7 +168,8 @@ class QQmlDebugService(QObject):
     """
     #  const QHash<int, QObject *> &QQmlDebugService::objectsForIds()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlDebugService13objectsForIdsEv')
+        'QtQml', 'ritual_ZN16QQmlDebugService13objectsForIdsEv',
+    )
     return QHash[int, QObject]._cuteOwning(address)
 
   @staticmethod
@@ -189,7 +191,8 @@ class QQmlDebugService(QObject):
     #  int QQmlDebugService::idForObject(QObject *a0)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN16QQmlDebugService11idForObjectEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -214,7 +217,8 @@ class QQmlDebugService(QObject):
     """
     #  QObject *QQmlDebugService::objectForId(int id)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlDebugService11objectForIdEi', id)
+        'QtQml', 'ritual_ZN16QQmlDebugService11objectForIdEi', id,
+    )
     return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,8 +437,9 @@ class QQmlDebugService(QObject):
     #  QQmlDebugService::QQmlDebugService(const QString &a0, float version,
     #      QObject *parent)
     self._noteCreation(QQmlDebugService, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlDebugServiceC1ERK7QStringfP7QObject', name,
-        version, self._addressOf(parent, 'QObject')))
+        'QtQml', 'ritual_ZN16QQmlDebugServiceC1ERK7QStringfP7QObject',
+        name, version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

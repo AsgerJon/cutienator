@@ -534,3 +534,22 @@ void ritual_set_16QXYSeriesPrivate13m_colorByData(
     const QList<double> *value) {
   self->m_colorByData = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<int> QXYSeriesPrivate::m_selectedPoints
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_16QXYSeriesPrivate16m_selectedPoints(
+    QXYSeriesPrivate *self) {
+  return &self->m_selectedPoints;
+}
+
+//  writes the data member QSet<int> QXYSeriesPrivate::m_selectedPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate16m_selectedPoints(
+    QXYSeriesPrivate *self,
+    const QSet<int> *value) {
+  self->m_selectedPoints = *value;
+}

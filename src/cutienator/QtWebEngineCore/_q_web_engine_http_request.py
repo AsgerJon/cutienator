@@ -16,11 +16,9 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray, QUrl
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -43,10 +41,10 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineHttpRequest that has a ritual and that
-  Python can call so far, 14 names in all: 'swap', '__eq__', '__ne__',
-  'method', 'setMethod', 'url', 'setUrl', 'postData', 'setPostData',
-  'hasHeader', 'headers', 'header', 'setHeader', 'unsetHeader'. It can be
-  made from Python, in 1 way; see '__init__'.
+  Python can call so far, 15 names in all: 'postRequest', 'swap', '__eq__',
+  '__ne__', 'method', 'setMethod', 'url', 'setUrl', 'postData',
+  'setPostData', 'hasHeader', 'headers', 'header', 'setHeader',
+  'unsetHeader'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +61,6 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebEngineHttpRequest &QWebEngineHttpRequest::operator=(const
     QWebEngineHttpRequest &other)': assignment: Python binds a name and has
     no operator for it.
-  - Qt's 'QWebEngineHttpRequest QWebEngineHttpRequest::postRequest(const QUrl
-    &url, const QMap<QString, QString> &postData)': names 'QMap<QString,
-    QString>', which has no cute class yet.
 
   What to expect
   --------------
@@ -79,9 +74,6 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QWebEngineHttpRequest back gives a copy the ritual
     made for Python, in a new cute QWebEngineHttpRequest.
-  - Each name of Qt's QWebEngineHttpRequest that has no cute function yet,
-    'postRequest', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEngineHttpRequest, each a class in here
@@ -99,6 +91,48 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QUrl, QMap[str, str])
+  def postRequest(
+      url: QUrl,
+      postData: QMap[str, str],
+  ) -> QWebEngineHttpRequest:
+    """
+    Calls Qt's 'QWebEngineHttpRequest
+    QWebEngineHttpRequest::postRequest(const QUrl &url, const QMap<QString,
+    QString> &postData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehttprequest.html#postRequest
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    postData : QMap[str, str]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    QWebEngineHttpRequest
+      A new cute QWebEngineHttpRequest around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QWebEngineHttpRequest QWebEngineHttpRequest::postRequest(const QUrl
+    #      &url, const QMap<QString, QString> &postData)
+    address = Rituals.callFrom(
+        'QtWebEngineCore',
+        'ritual_ZN21QWebEngineHttpRequest11postRequestERK4QUrlRK4QMapI7QStr'
+        'ingS4_E',
+        CuteMixin._valueOf(url), CuteMixin._valueOf(postData),
+    )
+    return QWebEngineHttpRequest._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,7 +487,8 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
     #      QWebEngineHttpRequest &other)
     self._noteCreation(QWebEngineHttpRequest, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN21QWebEngineHttpRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,16 +551,3 @@ class QWebEngineHttpRequest(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QWebEngineHttpRequest11unsetHeaderERK10QByteArray',
         self._valueOf(headerName),
     )
-
-  @staticmethod
-  def postRequest(*__, **_) -> Never:
-    """
-    Qt's 'QWebEngineHttpRequest QWebEngineHttpRequest::postRequest(const QUrl
-    &url, const QMap<QString, QString> &postData)': names 'QMap<QString,
-    QString>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineHttpRequest.postRequest' has no cute function yet. Qt's "
-        "'QWebEngineHttpRequest QWebEngineHttpRequest::postRequest(const "
-        "QUrl &url, const QMap<QString, QString> &postData)': names "
-        "'QMap<QString, QString>', which has no cute class yet.")

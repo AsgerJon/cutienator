@@ -148,7 +148,8 @@ class QQuickState(QObject):
     #  QString QQuickState::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -581,7 +582,8 @@ class QQuickState(QObject):
     #  QQuickState::QQuickState(QObject *parent)
     self._noteCreation(QQuickState, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickStateC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -869,7 +871,7 @@ class QQuickState(QObject):
 #  Qt's 'QList<QQuickState *>': the list of QQuickState, which
 #  'QList[QQuickState]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuickState.
-QList.createKind(
+QList.createSpecialization(
     QQuickState, 'address',
     make='ritual_list_make_QQuickState_ptr',
     add='ritual_list_add_QQuickState_ptr',

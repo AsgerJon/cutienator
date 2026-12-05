@@ -172,7 +172,8 @@ class QPostEventList(CuteMixin, metaclass=MetaCute):
     """
     #  QPostEventList::QPostEventList()
     self._noteCreation(QPostEventList, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QPostEventListC1Ev'))
+        'QtCore', 'ritual_ZN14QPostEventListC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

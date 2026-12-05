@@ -314,7 +314,8 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13QSSGRhiBufferC1ER14QSSGRhiContextN10QRhiBuffer4TypeE6QF'
         'lagsINS2_9UsageFlagEEjxN17QRhiCommandBuffer11IndexFormatE',
         self._addressOf(context), type.value, usageMask.value, stride, size,
-        indexFormat.value))
+        indexFormat.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

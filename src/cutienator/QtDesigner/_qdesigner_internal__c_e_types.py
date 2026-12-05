@@ -382,7 +382,9 @@ class CETypes(CuteMixin, metaclass=MetaCute):
       self._noteCreation(CETypes.EndPoint, lambda: Rituals.callFrom(
           'QtDesigner',
           'ritual_ZN18qdesigner_internal7CETypes8EndPointC1EPNS_10Connectio'
-          'nENS1_4TypeE', self._addressOf(_con), _type.value))
+          'nENS1_4TypeE',
+          self._addressOf(_con), _type.value,
+      ))
 
     @overload(THIS)
     def __init__(self, other: CETypes.EndPoint) -> None:
@@ -407,7 +409,8 @@ class CETypes(CuteMixin, metaclass=MetaCute):
       self._noteCreation(CETypes.EndPoint, lambda: Rituals.callFrom(
           'QtDesigner',
           'ritual_ZN18qdesigner_internal7CETypes8EndPointC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +500,8 @@ class CETypes(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::CETypes::CETypes()
     self._noteCreation(CETypes, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18qdesigner_internal7CETypesC1Ev'))
+        'QtDesigner', 'ritual_ZN18qdesigner_internal7CETypesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CETypes) -> None:
@@ -520,7 +524,8 @@ class CETypes(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(CETypes, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal7CETypesC1ERKS0_',
-        self._valueOf(other, 'qdesigner_internal::CETypes')))
+        self._valueOf(other, 'qdesigner_internal::CETypes'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

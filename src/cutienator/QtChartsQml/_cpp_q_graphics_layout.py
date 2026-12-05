@@ -132,7 +132,8 @@ class CppQGraphicsLayout(CuteMixin, metaclass=MetaCute):
     """
     #  CppQGraphicsLayout::CppQGraphicsLayout()
     self._noteCreation(CppQGraphicsLayout, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN18CppQGraphicsLayoutC1Ev'))
+        'QtChartsQml', 'ritual_ZN18CppQGraphicsLayoutC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQGraphicsLayout) -> None:
@@ -155,7 +156,8 @@ class CppQGraphicsLayout(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(CppQGraphicsLayout, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN18CppQGraphicsLayoutC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

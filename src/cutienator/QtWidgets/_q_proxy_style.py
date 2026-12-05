@@ -144,7 +144,8 @@ class QProxyStyle(QCommonStyle):
     #  QString QProxyStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QProxyStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -959,7 +960,8 @@ class QProxyStyle(QCommonStyle):
     #  QProxyStyle::QProxyStyle(QStyle *style)
     self._noteCreation(QProxyStyle, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QProxyStyleC1EP6QStyle',
-        self._addressOf(style)))
+        self._addressOf(style),
+    ))
 
   @overload(str)
   def __init__(self, key: str) -> None:
@@ -977,7 +979,8 @@ class QProxyStyle(QCommonStyle):
     """
     #  QProxyStyle::QProxyStyle(const QString &key)
     self._noteCreation(QProxyStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QProxyStyleC1ERK7QString', key))
+        'QtWidgets', 'ritual_ZN11QProxyStyleC1ERK7QString', key,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

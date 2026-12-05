@@ -272,7 +272,8 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
     #  DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode()
     self._noteCreation(
         DeclarativeAbstractRenderNode, lambda: Rituals.callFrom(
-            'QtChartsQml', 'ritual_ZN29DeclarativeAbstractRenderNodeC1Ev'))
+            'QtChartsQml', 'ritual_ZN29DeclarativeAbstractRenderNodeC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

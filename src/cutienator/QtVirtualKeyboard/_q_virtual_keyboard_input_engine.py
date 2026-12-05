@@ -191,7 +191,7 @@ class QVirtualKeyboardInputEngine(QObject):
   #  QVirtualKeyboardInputEngine::InputMode, which 'QList[InputMode]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QVirtualKeyboardInputEngine::InputMode.
-  QList.createKind(
+  QList.createSpecialization(
       InputMode, 'enum',
       make='ritual_list_make_QVirtualKeyboardInputEngine__InputMode',
       add='ritual_list_add_QVirtualKeyboardInputEngine__InputMode',
@@ -205,7 +205,7 @@ class QVirtualKeyboardInputEngine(QObject):
   #  'QList[PatternRecognitionMode]' gives. It is made here, so that there is
   #  one as soon as there can be a
   #  QVirtualKeyboardInputEngine::PatternRecognitionMode.
-  QList.createKind(
+  QList.createSpecialization(
       PatternRecognitionMode, 'enum',
       make='ritual_list_make_QVirtualKeyboardInputEngine__PatternRecognitionMode',
       add='ritual_list_add_QVirtualKeyboardInputEngine__PatternRecognitionMode',
@@ -261,7 +261,8 @@ class QVirtualKeyboardInputEngine(QObject):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN27QVirtualKeyboardInputEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,7 +595,9 @@ class QVirtualKeyboardInputEngine(QObject):
     self._noteCreation(QVirtualKeyboardInputEngine, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN27QVirtualKeyboardInputEngineC1EP28QVirtualKeyboardInputC'
-        'ontext', self._addressOf(parent)))
+        'ontext',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

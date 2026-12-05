@@ -120,7 +120,8 @@ class QAbstractActionInput(Qt3DCore.QNode):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput20QAbstractActionInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,8 +219,9 @@ class QAbstractActionInput(Qt3DCore.QNode):
     self._noteCreation(QAbstractActionInput, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput20QAbstractActionInputC1ERNS_27QAbstractActionI'
-        'nputPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'nputPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,7 +248,7 @@ class QAbstractActionInput(Qt3DCore.QNode):
 #  Qt3DInput::QAbstractActionInput, which 'QList[QAbstractActionInput]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Qt3DInput::QAbstractActionInput.
-QList.createKind(
+QList.createSpecialization(
     QAbstractActionInput, 'address',
     make='ritual_list_make_Qt3DInput__QAbstractActionInput_ptr',
     add='ritual_list_add_Qt3DInput__QAbstractActionInput_ptr',

@@ -132,7 +132,8 @@ class QQmlLocaleEnums(QQmlLocale):
     """
     #  QQmlLocaleEnums::QQmlLocaleEnums()
     self._noteCreation(QQmlLocaleEnums, lambda: Rituals.callFrom(
-        'QtQmlMeta', 'ritual_ZN15QQmlLocaleEnumsC1Ev'))
+        'QtQmlMeta', 'ritual_ZN15QQmlLocaleEnumsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlLocaleEnums) -> None:
@@ -153,7 +154,8 @@ class QQmlLocaleEnums(QQmlLocale):
     #  QQmlLocaleEnums::QQmlLocaleEnums(const QQmlLocaleEnums &other)
     self._noteCreation(QQmlLocaleEnums, lambda: Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN15QQmlLocaleEnumsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -159,7 +159,8 @@ class QModelIndexListForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QModelIndexListForeign::QModelIndexListForeign()
     self._noteCreation(QModelIndexListForeign, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN22QModelIndexListForeignC1Ev'))
+        'QtQmlModels', 'ritual_ZN22QModelIndexListForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModelIndexListForeign) -> None:
@@ -182,7 +183,8 @@ class QModelIndexListForeign(CuteMixin, metaclass=MetaCute):
     #      QModelIndexListForeign &other)
     self._noteCreation(QModelIndexListForeign, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN22QModelIndexListForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

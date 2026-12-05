@@ -5,6 +5,9 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev": ["address"]
+    "ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev": ["address"],
+    "ritual_ZN22QQuick3DXrActionMapper10HapticDataD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

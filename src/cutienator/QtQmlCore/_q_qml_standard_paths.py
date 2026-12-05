@@ -137,7 +137,8 @@ class QQmlStandardPaths(QObject):
     #  QString QQmlStandardPaths::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlCore', 'ritual_ZN17QQmlStandardPaths2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -157,7 +158,8 @@ class QQmlStandardPaths(QObject):
     """
     #  const QMetaObject *QQmlStandardPaths::qmlExtendedNamespace()
     address = Rituals.callFrom(
-        'QtQmlCore', 'ritual_ZN17QQmlStandardPaths20qmlExtendedNamespaceEv')
+        'QtQmlCore', 'ritual_ZN17QQmlStandardPaths20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -482,7 +484,8 @@ class QQmlStandardPaths(QObject):
     #  QQmlStandardPaths::QQmlStandardPaths(QObject *parent)
     self._noteCreation(QQmlStandardPaths, lambda: Rituals.callFrom(
         'QtQmlCore', 'ritual_ZN17QQmlStandardPathsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

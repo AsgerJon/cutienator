@@ -99,7 +99,8 @@ class ObjectPickerManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::ObjectPickerManager::ObjectPickerManager()
     self._noteCreation(ObjectPickerManager, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render19ObjectPickerManagerC1Ev'))
+        'ritual_ZN10Qt3DRender6Render19ObjectPickerManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

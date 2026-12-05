@@ -103,8 +103,9 @@ class ArrayIteratorObject(QV4.Heap.Object, QV4.Heap.ArrayIteratorObjectData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap19ArrayIteratorObject11markObjectsEPNS0_4BaseEPN'
-        'S_9MarkStackE', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(stack))
+        'S_9MarkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

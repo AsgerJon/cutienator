@@ -162,7 +162,8 @@ class QCloseEvent(QEvent):
     """
     #  QCloseEvent::QCloseEvent(const QCloseEvent &a0)
     self._noteCreation(QCloseEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QCloseEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN11QCloseEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -174,7 +175,8 @@ class QCloseEvent(QEvent):
     """
     #  QCloseEvent::QCloseEvent()
     self._noteCreation(QCloseEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QCloseEventC1Ev'))
+        'QtGui', 'ritual_ZN11QCloseEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

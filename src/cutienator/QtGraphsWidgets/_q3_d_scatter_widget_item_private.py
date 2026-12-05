@@ -119,7 +119,8 @@ class Q3DScatterWidgetItemPrivate(Q3DGraphsWidgetItemPrivate):
     """
     #  Q3DScatterWidgetItemPrivate::Q3DScatterWidgetItemPrivate()
     self._noteCreation(Q3DScatterWidgetItemPrivate, lambda: Rituals.callFrom(
-        'QtGraphsWidgets', 'ritual_ZN27Q3DScatterWidgetItemPrivateC1Ev'))
+        'QtGraphsWidgets', 'ritual_ZN27Q3DScatterWidgetItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

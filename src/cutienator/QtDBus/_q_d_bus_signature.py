@@ -200,7 +200,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusSignature::QDBusSignature()
     self._noteCreation(QDBusSignature, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN14QDBusSignatureC1Ev'))
+        'QtDBus', 'ritual_ZN14QDBusSignatureC1Ev',
+    ))
 
   @overload(str)
   @overload(NoneType)
@@ -220,7 +221,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     #  QDBusSignature::QDBusSignature(const char *signature)
     self._noteCreation(QDBusSignature, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN14QDBusSignatureC1EPKc',
-        self._bytesOf(signature)))
+        self._bytesOf(signature),
+    ))
 
   @overload(QLatin1String)
   def __init__(self, signature: QLatin1String) -> None:
@@ -241,7 +243,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     #  QDBusSignature::QDBusSignature(QLatin1StringView signature)
     self._noteCreation(QDBusSignature, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN14QDBusSignatureC1E13QLatin1String',
-        self._valueOf(signature)))
+        self._valueOf(signature),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusSignature) -> None:
@@ -260,7 +263,8 @@ class QDBusSignature(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusSignature::QDBusSignature(const QDBusSignature &other)
     self._noteCreation(QDBusSignature, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN14QDBusSignatureC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN14QDBusSignatureC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

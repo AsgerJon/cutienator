@@ -100,7 +100,8 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
     #  QFixedPoint QFixedPoint::fromPointF(const QPointF &p)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN11QFixedPoint10fromPointFERK7QPointF',
-        CuteMixin._valueOf(p, 'QPointF'))
+        CuteMixin._valueOf(p, 'QPointF'),
+    )
     return QFixedPoint._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +266,8 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QFixedPoint::QFixedPoint()
     self._noteCreation(QFixedPoint, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QFixedPointC1Ev'))
+        'QtGui', 'ritual_ZN11QFixedPointC1Ev',
+    ))
 
   @overload(QFixed, QFixed)
   def __init__(self, _x: QFixed, _y: QFixed) -> None:
@@ -288,8 +290,9 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QFixedPoint::QFixedPoint(QFixed _x, QFixed _y)
     self._noteCreation(QFixedPoint, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QFixedPointC1E6QFixedS0_', self._valueOf(_x),
-        self._valueOf(_y)))
+        'QtGui', 'ritual_ZN11QFixedPointC1E6QFixedS0_',
+        self._valueOf(_x), self._valueOf(_y),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFixedPoint) -> None:
@@ -308,7 +311,8 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QFixedPoint::QFixedPoint(const QFixedPoint &other)
     self._noteCreation(QFixedPoint, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QFixedPointC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QFixedPointC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,7 +338,7 @@ class QFixedPoint(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QFixedPoint>': the list of QFixedPoint, which
 #  'QList[QFixedPoint]' gives. It is made here, so that there is one as soon
 #  as there can be a QFixedPoint.
-QList.createKind(
+QList.createSpecialization(
     QFixedPoint, 'value',
     make='ritual_list_make_QFixedPoint',
     add='ritual_list_add_QFixedPoint',

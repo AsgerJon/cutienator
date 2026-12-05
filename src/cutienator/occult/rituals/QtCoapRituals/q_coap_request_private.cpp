@@ -279,3 +279,21 @@ void ritual_set_19QCoapRequestPrivate6method(
     QtCoap::Method value) {
   self->method = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QUrl QCoapRequestPrivate::adjustedUrl(const QUrl &url, bool secure)
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_ZN19QCoapRequestPrivate11adjustedUrlERK4QUrlb(
+    const QUrl *url,
+    bool secure) {
+  return new QUrl(QCoapRequestPrivate::adjustedUrl(*url, secure));
+}
+
+//  bool QCoapRequestPrivate::isUrlValid(const QUrl &url)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN19QCoapRequestPrivate10isUrlValidERK4QUrl(const QUrl *url) {
+  return QCoapRequestPrivate::isUrlValid(*url);
+}

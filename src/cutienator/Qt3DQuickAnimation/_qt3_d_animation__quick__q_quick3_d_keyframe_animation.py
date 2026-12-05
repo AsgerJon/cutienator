@@ -137,7 +137,9 @@ class QQuick3DKeyframeAnimation(QObject):
     return Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick25QQuick3DKeyframeAnimation2trEPKcS3'
-        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        '_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,7 +266,9 @@ class QQuick3DKeyframeAnimation(QObject):
     self._noteCreation(QQuick3DKeyframeAnimation, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick25QQuick3DKeyframeAnimationC1EP7QObj'
-        'ect', self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

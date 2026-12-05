@@ -106,7 +106,8 @@ class ScopedPointer(DarwinBluetooth.StrongReference):
     """
     #  DarwinBluetooth::ScopedPointer::ScopedPointer()
     self._noteCreation(ScopedPointer, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN15DarwinBluetooth13ScopedPointerC1Ev'))
+        'QtBluetooth', 'ritual_ZN15DarwinBluetooth13ScopedPointerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

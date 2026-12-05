@@ -233,7 +233,8 @@ class QDragMoveEvent(QDropEvent):
     """
     #  QDragMoveEvent::QDragMoveEvent(const QDragMoveEvent &a0)
     self._noteCreation(QDragMoveEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QDragMoveEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN14QDragMoveEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(
       QPoint, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -299,8 +300,10 @@ class QDragMoveEvent(QDropEvent):
         'QtGui',
         'ritual_ZN14QDragMoveEventC1ERK6QPoint6QFlagsIN2Qt10DropActionEEPK9'
         'QMimeDataS3_INS4_11MouseButtonEES3_INS4_16KeyboardModifierEEN6QEve'
-        'nt4TypeE', self._valueOf(pos), actions.value, self._addressOf(data),
-        buttons.value, modifiers.value, type.value))
+        'nt4TypeE',
+        self._valueOf(pos), actions.value, self._addressOf(data),
+        buttons.value, modifiers.value, type.value,
+    ))
 
   @overload(
       QPointF, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -366,8 +369,10 @@ class QDragMoveEvent(QDropEvent):
         'QtGui',
         'ritual_ZN14QDragMoveEventC1E7QPointF6QFlagsIN2Qt10DropActionEEPK9Q'
         'MimeDataS1_INS2_11MouseButtonEES1_INS2_16KeyboardModifierEEN6QEven'
-        't4TypeE', self._valueOf(pos, 'QPointF'), actions.value,
-        self._addressOf(data), buttons.value, modifiers.value, type.value))
+        't4TypeE',
+        self._valueOf(pos, 'QPointF'), actions.value, self._addressOf(data),
+        buttons.value, modifiers.value, type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -374,7 +374,8 @@ class Frustum(CuteMixin, metaclass=MetaCute):
     """
     #  Frustum::Frustum()
     self._noteCreation(Frustum, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN7FrustumC1Ev'))
+        'QtLocation', 'ritual_ZN7FrustumC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Frustum) -> None:
@@ -393,7 +394,8 @@ class Frustum(CuteMixin, metaclass=MetaCute):
     """
     #  Frustum::Frustum(const Frustum &other)
     self._noteCreation(Frustum, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN7FrustumC1ERKS_', self._valueOf(other)))
+        'QtLocation', 'ritual_ZN7FrustumC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,7 +126,8 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate3getEP15QQuickContainer',
-        CuteMixin._addressOf(container))
+        CuteMixin._addressOf(container),
+    )
     return QQuickContainerPrivate._cuteAt(address)
 
   @staticmethod
@@ -163,7 +164,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate18contentData_appendEP16QQmlListP'
-        'ropertyI7QObjectEPS1_', prop, CuteMixin._addressOf(obj, 'QObject'))
+        'ropertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(obj, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -190,7 +193,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate17contentData_countEP16QQmlListPr'
-        'opertyI7QObjectE', prop)
+        'opertyI7QObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -228,7 +233,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate14contentData_atEP16QQmlListPrope'
-        'rtyI7QObjectEx', prop, index)
+        'rtyI7QObjectEx',
+        prop, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -257,7 +264,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate17contentData_clearEP16QQmlListPr'
-        'opertyI7QObjectE', prop)
+        'opertyI7QObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, QQuickItem)
@@ -292,7 +301,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate22contentChildren_appendEP16QQmlL'
-        'istPropertyI10QQuickItemEPS1_', prop, CuteMixin._addressOf(obj))
+        'istPropertyI10QQuickItemEPS1_',
+        prop, CuteMixin._addressOf(obj),
+    )
 
   @staticmethod
   @overload(int)
@@ -318,7 +329,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate21contentChildren_countEP16QQmlLi'
-        'stPropertyI10QQuickItemE', prop)
+        'stPropertyI10QQuickItemE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -358,7 +371,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate18contentChildren_atEP16QQmlListP'
-        'ropertyI10QQuickItemEx', prop, index)
+        'ropertyI10QQuickItemEx',
+        prop, index,
+    )
     from ..QtQuick import QQuickItem
     return QQuickItem._cuteAt(address)
 
@@ -386,7 +401,9 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickContainerPrivate21contentChildren_clearEP16QQmlLi'
-        'stPropertyI10QQuickItemE', prop)
+        'stPropertyI10QQuickItemE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,7 +786,8 @@ class QQuickContainerPrivate(QQuickControlPrivate):
     """
     #  QQuickContainerPrivate::QQuickContainerPrivate()
     self._noteCreation(QQuickContainerPrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN22QQuickContainerPrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN22QQuickContainerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,6 +4,7 @@
     "QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QCameraPermission9ShortDataC1Ev": ["address"]
+    "ritual_ZN17QCameraPermission9ShortDataC1Ev": ["address"],
+    "ritual_ZN17QCameraPermission9ShortDataD1Ev": ["nothing", "address"]
   }
 }

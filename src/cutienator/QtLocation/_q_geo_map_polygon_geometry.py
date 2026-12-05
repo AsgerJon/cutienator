@@ -19,14 +19,21 @@ from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum
+from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QGeoMapItemGeometry
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtGui import QPainterPath
+  from ..QtPositioning import QDoubleVector2D
+  from . import QGeoMap
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDoubleVector2D = WAIT['QDoubleVector2D']
+  QGeoMap = WAIT['QGeoMap']
 
 
 class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
@@ -42,18 +49,11 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
   -----------
 
   Every function of Qt's QGeoMapPolygonGeometry that has a ritual and that
-  Python can call so far, 3 names in all: 'setAssumeSimple', 'srcPath',
-  'maxCoord'. It can be made from Python, in 1 way; see '__init__'. The data
-  members of Qt's QGeoMapPolygonGeometry that Python can read are attributes,
-  3 in all: 'srcPath_', 'maxCoord_', 'assumeSimple_'; see the section
-  'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void QGeoMapPolygonGeometry::updateSourcePoints(const QGeoMap &map,
-    const QList<QList<QDoubleVector2D>> &path, MapBorderBehaviour wrapping)':
-    names 'QList<QList<QDoubleVector2D>>', which has no cute class yet.
+  Python can call so far, 4 names in all: 'setAssumeSimple',
+  'updateSourcePoints', 'srcPath', 'maxCoord'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QGeoMapPolygonGeometry that
+  Python can read are attributes, 3 in all: 'srcPath_', 'maxCoord_',
+  'assumeSimple_'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -66,9 +66,6 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoMapPolygonGeometry.
-  - Each name of Qt's QGeoMapPolygonGeometry that has no cute function yet,
-    'updateSourcePoints', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QGeoMapPolygonGeometry, each a class in here
@@ -275,7 +272,8 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
     """
     #  QGeoMapPolygonGeometry::QGeoMapPolygonGeometry()
     self._noteCreation(QGeoMapPolygonGeometry, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN22QGeoMapPolygonGeometryC1Ev'))
+        'QtLocation', 'ritual_ZN22QGeoMapPolygonGeometryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,16 +295,43 @@ class QGeoMapPolygonGeometry(QGeoMapItemGeometry):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def updateSourcePoints(*__, **_) -> Never:
+  @overload(QGeoMap, QList[QList[QDoubleVector2D]])
+  @overload(QGeoMap, QList[QList[QDoubleVector2D]], MapBorderBehaviour)
+  def updateSourcePoints(
+      self,
+      map: QGeoMap,
+      path: QList[QList[QDoubleVector2D]],
+      wrapping: MapBorderBehaviour = MapBorderBehaviour.Duplicate,
+  ) -> None:
     """
-    Qt's 'void QGeoMapPolygonGeometry::updateSourcePoints(const QGeoMap &map,
-    const QList<QList<QDoubleVector2D>> &path, MapBorderBehaviour wrapping)':
-    names 'QList<QList<QDoubleVector2D>>', which has no cute class yet.
+    Calls Qt's 'void QGeoMapPolygonGeometry::updateSourcePoints(const QGeoMap
+    &map, const QList<QList<QDoubleVector2D>> &path, MapBorderBehaviour
+    wrapping)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomappolygongeometry.html#updateSourcePoints
+
+    Parameters
+    ----------
+
+    map : QGeoMap
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    path : QList[QList[QDoubleVector2D]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    wrapping : MapBorderBehaviour
+      Passed on as its number. May be left out, as in Qt: it is then
+      MapBorderBehaviour.Duplicate.
     """
-    raise NotImplementedError(
-        "'QGeoMapPolygonGeometry.updateSourcePoints' has no cute function "
-        "yet. Qt's 'void QGeoMapPolygonGeometry::updateSourcePoints(const "
-        "QGeoMap &map, const QList<QList<QDoubleVector2D>> &path, "
-        "MapBorderBehaviour wrapping)': names "
-        "'QList<QList<QDoubleVector2D>>', which has no cute class yet.")
+    #  void QGeoMapPolygonGeometry::updateSourcePoints(const QGeoMap &map,
+    #      const QList<QList<QDoubleVector2D>> &path, MapBorderBehaviour
+    #      wrapping)
+    self.uglySide.call(
+        'ritual_ZN22QGeoMapPolygonGeometry18updateSourcePointsERK7QGeoMapRK'
+        '5QListIS3_I15QDoubleVector2DEENS_18MapBorderBehaviourE',
+        self._addressOf(map), self._valueOf(path), wrapping.value,
+    )

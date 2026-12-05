@@ -213,7 +213,8 @@ class Selector(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Selector::Selector()
     self._noteCreation(Selector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss8SelectorC1Ev'))
+        'QtGui', 'ritual_ZN4QCss8SelectorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Selector) -> None:
@@ -232,7 +233,8 @@ class Selector(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Selector::Selector(const QCss::Selector &other)
     self._noteCreation(Selector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss8SelectorC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss8SelectorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +260,7 @@ class Selector(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::Selector>': the list of QCss::Selector, which
 #  'QList[Selector]' gives. It is made here, so that there is one as soon as
 #  there can be a QCss::Selector.
-QList.createKind(
+QList.createSpecialization(
     Selector, 'value',
     make='ritual_list_make_QCss__Selector',
     add='ritual_list_add_QCss__Selector',

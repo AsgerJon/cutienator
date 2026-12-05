@@ -1409,3 +1409,17 @@ void ritual_set_18qdesigner_internal18SelectSignalDialog7m_model(
     QStandardItemModel *value) {
   self->m_model = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void qdesigner_internal::SelectSignalDialog::populateModel(QDesignerFormE
+//      ditorInterface *core, QObject *object)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal18SelectSignalDialog13populateModelEP28QDesignerFormEditorInterfaceP7QObject(
+    qdesigner_internal::SelectSignalDialog *self,
+    QDesignerFormEditorInterface *core,
+    QObject *object) {
+  self->populateModel(core, object);
+}

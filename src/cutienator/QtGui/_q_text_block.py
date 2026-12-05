@@ -415,7 +415,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QTextBlock.iterator, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN10QTextBlock8iteratorC1EPK20QTextDocumentPrivateiii',
-          self._addressOf(priv), begin, end, f))
+          self._addressOf(priv), begin, end, f,
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -428,7 +429,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
       """
       #  QTextBlock::iterator::iterator()
       self._noteCreation(QTextBlock.iterator, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN10QTextBlock8iteratorC1Ev'))
+          'QtGui', 'ritual_ZN10QTextBlock8iteratorC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextBlock.iterator) -> None:
@@ -449,7 +451,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
       #  QTextBlock::iterator::iterator(const QTextBlock::iterator &other)
       self._noteCreation(QTextBlock.iterator, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QTextBlock8iteratorC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1114,7 +1117,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     #  QTextBlock::QTextBlock(QTextDocumentPrivate *priv, int b)
     self._noteCreation(QTextBlock, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QTextBlockC1EP20QTextDocumentPrivatei',
-        self._addressOf(priv), b))
+        self._addressOf(priv), b,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -1126,7 +1130,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBlock::QTextBlock()
     self._noteCreation(QTextBlock, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QTextBlockC1Ev'))
+        'QtGui', 'ritual_ZN10QTextBlockC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, o: QTextBlock) -> None:
@@ -1145,7 +1150,8 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBlock::QTextBlock(const QTextBlock &o)
     self._noteCreation(QTextBlock, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QTextBlockC1ERKS_', self._valueOf(o)))
+        'QtGui', 'ritual_ZN10QTextBlockC1ERKS_', self._valueOf(o),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1180,7 +1186,7 @@ class QTextBlock(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTextBlock>': the list of QTextBlock, which
 #  'QList[QTextBlock]' gives. It is made here, so that there is one as soon
 #  as there can be a QTextBlock.
-QList.createKind(
+QList.createSpecialization(
     QTextBlock, 'value',
     make='ritual_list_make_QTextBlock',
     add='ritual_list_add_QTextBlock',

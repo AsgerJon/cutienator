@@ -108,7 +108,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QCalendarBackend::availableCalendars()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QCalendarBackend18availableCalendarsEv')
+        'QtCore', 'ritual_ZN16QCalendarBackend18availableCalendarsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -137,7 +138,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     #      name)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCalendarBackend8fromNameE14QAnyStringView',
-        name)
+        name,
+    )
     return QCalendarBackend._cuteAt(address)
 
   @staticmethod
@@ -167,7 +169,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     #      id)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCalendarBackend6fromIdEN9QCalendar8SystemIdE',
-        CuteMixin._valueOf(id))
+        CuteMixin._valueOf(id),
+    )
     return QCalendarBackend._cuteAt(address)
 
   @staticmethod
@@ -196,7 +199,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     #      system)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCalendarBackend8fromEnumEN9QCalendar6SystemE',
-        system.value)
+        system.value,
+    )
     return QCalendarBackend._cuteAt(address)
 
   @staticmethod
@@ -215,7 +219,8 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     """
     #  const QCalendarBackend *QCalendarBackend::gregorian()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QCalendarBackend9gregorianEv')
+        'QtCore', 'ritual_ZN16QCalendarBackend9gregorianEv',
+    )
     return QCalendarBackend._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

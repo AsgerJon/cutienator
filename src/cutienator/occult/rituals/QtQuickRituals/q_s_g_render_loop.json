@@ -86,6 +86,8 @@
     ],
     "ritual_own_ZNK13QSGRenderLoop5flagsEv": ["int", "address"],
     "ritual_drop_QSGRenderLoop__QSet_QQuickWindow": ["nothing", "address"],
-    "ritual_ZN13QSGRenderLoopC1Ev": ["address"]
+    "ritual_ZN13QSGRenderLoopC1Ev": ["address"],
+    "ritual_get_13QSGRenderLoop9m_windows": ["address", "address"],
+    "ritual_set_13QSGRenderLoop9m_windows": ["nothing", "address", "address"]
   }
 }

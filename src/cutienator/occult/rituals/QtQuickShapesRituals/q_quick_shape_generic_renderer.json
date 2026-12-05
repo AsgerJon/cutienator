@@ -164,6 +164,22 @@
     ],
     "ritual_own_ZN26QQuickShapeGenericRenderer17setStrokeGradientEiP19QQuickShapeGradient": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_ZN26QQuickShapeGenericRenderer17triangulateStrokeERK12QPainterPathRK4QPenRKNS_8Color4ubEP5QListIN11QSGGeometry14ColoredPoint2DEERK5QSized": [
+      "nothing", "address", "address", "address", "address", "address", "double"
+    ],
+    "ritual_ZN26QQuickShapeGenericRenderer22updateShadowDataInNodeEPNS_13ShapePathDataEP32QQuickShapeGenericStrokeFillNode": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN26QQuickShapeGenericRenderer14updateFillNodeEPNS_13ShapePathDataEP22QQuickShapeGenericNode": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN26QQuickShapeGenericRenderer16updateStrokeNodeEPNS_13ShapePathDataEP22QQuickShapeGenericNode": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeGenericRenderer4m_sp": ["address", "address"],
+    "ritual_set_26QQuickShapeGenericRenderer4m_sp": [
+      "nothing", "address", "address"
     ]
   }
 }

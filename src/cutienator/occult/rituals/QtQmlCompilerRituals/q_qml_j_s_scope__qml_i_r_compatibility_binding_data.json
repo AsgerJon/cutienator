@@ -35,6 +35,9 @@
     ],
     "ritual_list_drop_QQmlJSScope__QmlIRCompatibilityBindingData": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

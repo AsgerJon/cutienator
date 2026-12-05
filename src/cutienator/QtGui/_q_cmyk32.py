@@ -95,7 +95,8 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     """
     #  QCmyk32 QCmyk32::fromCmyk32(uint cmyk)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QCmyk3210fromCmyk32Ej', cmyk)
+        'QtGui', 'ritual_ZN7QCmyk3210fromCmyk32Ej', cmyk,
+    )
     return QCmyk32._cuteOwning(address)
 
   @staticmethod
@@ -146,7 +147,8 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     #  QCmyk32 QCmyk32::fromColor(const QColor &color)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QCmyk329fromColorERK6QColor',
-        CuteMixin._valueOf(color))
+        CuteMixin._valueOf(color),
+    )
     return QCmyk32._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,8 +301,9 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCmyk32 &lhs, const QCmyk32 &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZeqRK7QCmyk32S1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZeqRK7QCmyk32S1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -327,8 +330,9 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCmyk32 &lhs, const QCmyk32 &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZneRK7QCmyk32S1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZneRK7QCmyk32S1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -353,7 +357,8 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     """
     #  QCmyk32::QCmyk32()
     self._noteCreation(QCmyk32, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QCmyk32C1Ev'))
+        'QtGui', 'ritual_ZN7QCmyk32C1Ev',
+    ))
 
   @overload(int, int, int, int)
   def __init__(
@@ -386,7 +391,8 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     """
     #  QCmyk32::QCmyk32(int cyan, int magenta, int yellow, int black)
     self._noteCreation(QCmyk32, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QCmyk32C1Eiiii', cyan, magenta, yellow, black))
+        'QtGui', 'ritual_ZN7QCmyk32C1Eiiii', cyan, magenta, yellow, black,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCmyk32) -> None:
@@ -405,7 +411,8 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     """
     #  QCmyk32::QCmyk32(const QCmyk32 &other)
     self._noteCreation(QCmyk32, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QCmyk32C1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN7QCmyk32C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

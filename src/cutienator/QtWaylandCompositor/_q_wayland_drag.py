@@ -140,7 +140,8 @@ class QWaylandDrag(QObject):
     #  QString QWaylandDrag::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN12QWaylandDrag2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,7 +287,8 @@ class QWaylandDrag(QObject):
     #  QWaylandDrag::QWaylandDrag(QWaylandSeat *seat)
     self._noteCreation(QWaylandDrag, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN12QWaylandDragC1EP12QWaylandSeat',
-        self._addressOf(seat)))
+        self._addressOf(seat),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

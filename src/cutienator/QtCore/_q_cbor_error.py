@@ -191,7 +191,8 @@ class QCborError(CuteMixin, metaclass=MetaCute):
     """
     #  QCborError::QCborError()
     self._noteCreation(QCborError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborErrorC1Ev'))
+        'QtCore', 'ritual_ZN10QCborErrorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCborError) -> None:
@@ -210,7 +211,8 @@ class QCborError(CuteMixin, metaclass=MetaCute):
     """
     #  QCborError::QCborError(const QCborError &other)
     self._noteCreation(QCborError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborErrorC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN10QCborErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

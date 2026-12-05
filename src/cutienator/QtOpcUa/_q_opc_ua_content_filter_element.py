@@ -463,7 +463,8 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     #      QOpcUaContentFilterElement &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK26QOpcUaContentFilterElementS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -494,7 +495,8 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     #      QOpcUaContentFilterElement &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK26QOpcUaContentFilterElementS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -521,7 +523,8 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaContentFilterElement::QOpcUaContentFilterElement()
     self._noteCreation(QOpcUaContentFilterElement, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN26QOpcUaContentFilterElementC1Ev'))
+        'QtOpcUa', 'ritual_ZN26QOpcUaContentFilterElementC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaContentFilterElement) -> None:
@@ -544,7 +547,8 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
     #      QOpcUaContentFilterElement &a0)
     self._noteCreation(QOpcUaContentFilterElement, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN26QOpcUaContentFilterElementC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,7 +587,7 @@ class QOpcUaContentFilterElement(CuteMixin, metaclass=MetaCute):
 #  QOpcUaContentFilterElement, which 'QList[QOpcUaContentFilterElement]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QOpcUaContentFilterElement.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaContentFilterElement, 'value',
     make='ritual_list_make_QOpcUaContentFilterElement',
     add='ritual_list_add_QOpcUaContentFilterElement',

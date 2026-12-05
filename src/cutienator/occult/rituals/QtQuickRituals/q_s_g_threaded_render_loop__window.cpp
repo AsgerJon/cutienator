@@ -216,3 +216,18 @@ void ritual_list_drop_QSGThreadedRenderLoop__Window(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(thread)
+
+//  QSGThreadedRenderLoop::Window::~Window()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QSGThreadedRenderLoop6WindowD1Ev(
+    QSGThreadedRenderLoop::Window *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(thread)

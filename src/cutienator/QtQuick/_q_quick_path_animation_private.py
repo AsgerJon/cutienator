@@ -20,6 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QQuickAbstractAnimationPrivate, QQuickPathAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,9 +46,10 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
   Every function of Qt's QQuickPathAnimationPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickPathAnimationPrivate that Python can read are attributes, 8 in all:
+  QQuickPathAnimationPrivate that Python can read are attributes, 9 in all:
   'path', 'target', 'orientation', 'anchorPoint', 'entryDuration',
-  'exitDuration', 'duration', 'easingCurve'; see the section 'NAMESPACE'.
+  'exitDuration', 'duration', 'easingCurve', 'activeAnimations'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,6 +106,7 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
   exitDuration = Field()
   duration = Field()
   easingCurve = Field()
+  activeAnimations = Field()
 
   #  Virtual Variables
 
@@ -207,6 +210,24 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
     )
     from ..QtCore import QEasingCurve
     return QEasingCurve._cuteInside(address, self)
+
+  @activeAnimations.GET
+  def _getActiveAnimations(
+      self,
+  ) -> QHash[QQuickItem, QQuickPathAnimationAnimator]:
+    """
+    Reads Qt's data member 'QHash<QQuickItem *, QQuickPathAnimationAnimator
+    *> QQuickPathAnimationPrivate::activeAnimations' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickPathAnimationPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QQuickItem *, QQuickPathAnimationAnimator
+    #      *> QQuickPathAnimationPrivate::activeAnimations
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate16activeAnimations',
+    )
+    from . import QQuickPathAnimationAnimator
+    return QHash[QQuickItem, QQuickPathAnimationAnimator]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,6 +353,29 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
         self._valueOf(value),
     )
 
+  @activeAnimations.SET
+  def _setActiveAnimations(
+      self,
+      value: QHash[QQuickItem, QQuickPathAnimationAnimator],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickItem *, QQuickPathAnimationAnimator
+    *> QQuickPathAnimationPrivate::activeAnimations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPathAnimationAnimator
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQuickItem, QQuickPathAnimationAnimator](value)
+    if not isinstance(value, QHash[QQuickItem, QQuickPathAnimationAnimator]):
+      raise TypeException(
+          'activeAnimations', value, QHash[QQuickItem, QQuickPathAnimationAnimator])
+    #  writes the data member QHash<QQuickItem *, QQuickPathAnimationAnimator
+    #      *> QQuickPathAnimationPrivate::activeAnimations
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate16activeAnimations',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +400,8 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
     """
     #  QQuickPathAnimationPrivate::QQuickPathAnimationPrivate()
     self._noteCreation(QQuickPathAnimationPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QQuickPathAnimationPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN26QQuickPathAnimationPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

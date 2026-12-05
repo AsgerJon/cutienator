@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,7 +51,8 @@ class Channel(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 2 names in all: 'read', 'setFromQChannel'.
   It can be made from Python, in 2 ways; see '__init__'. The data members of
   Qt's Qt3DAnimation::Animation::Channel that Python can read are attributes,
-  2 in all: 'name', 'jointIndex'; see the section 'NAMESPACE'.
+  3 in all: 'name', 'jointIndex', 'channelComponents'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +60,6 @@ class Channel(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DAnimation::Animation::Channel::~Channel()': the destructor:
     Python removes its C++ Qt3DAnimation::Animation::Channel by it, and has
     no other use for it.
-  - Qt's 'reads the data member QVector<ChannelComponent>
-    Qt3DAnimation::Animation::Channel::channelComponents': a list of
-    'Qt3DAnimation::Animation::ChannelComponent', whose class has no rituals
-    of that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -107,6 +105,7 @@ class Channel(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   name = Field()
   jointIndex = Field()
+  channelComponents = Field()
 
   #  Virtual Variables
 
@@ -135,6 +134,25 @@ class Channel(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_13Qt3DAnimation9Animation7Channel10jointIndex',
     )
+
+  @channelComponents.GET
+  def _getChannelComponents(
+      self,
+  ) -> QList[Qt3DAnimation.Animation.ChannelComponent]:
+    """
+    Reads Qt's data member
+    'QVector<Qt3DAnimation::Animation::ChannelComponent>
+    Qt3DAnimation::Animation::Channel::channelComponents' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::Channel. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector<ChannelComponent>
+    #      Qt3DAnimation::Animation::Channel::channelComponents
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation7Channel17channelComponents',
+    )
+    return QList[Qt3DAnimation.Animation.ChannelComponent]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +185,29 @@ class Channel(CuteMixin, metaclass=MetaCute):
     #      Qt3DAnimation::Animation::Channel::jointIndex
     self.uglySide.call(
         'ritual_set_13Qt3DAnimation9Animation7Channel10jointIndex', value,
+    )
+
+  @channelComponents.SET
+  def _setChannelComponents(
+      self,
+      value: QList[Qt3DAnimation.Animation.ChannelComponent],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QVector<Qt3DAnimation::Animation::ChannelComponent>
+    Qt3DAnimation::Animation::Channel::channelComponents'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.ChannelComponent](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.ChannelComponent]):
+      raise TypeException(
+          'channelComponents', value, QList[Qt3DAnimation.Animation.ChannelComponent])
+    #  writes the data member QVector<ChannelComponent>
+    #      Qt3DAnimation::Animation::Channel::channelComponents
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation7Channel17channelComponents',
+        self._valueOf(value),
     )
 
   @overload(WAIT['Qt3DAnimation.QChannel'])
@@ -229,7 +270,8 @@ class Channel(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::Channel::Channel()
     self._noteCreation(Channel, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation7ChannelC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation7ChannelC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Channel) -> None:
@@ -254,7 +296,8 @@ class Channel(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Channel, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation7ChannelC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,3 +340,17 @@ class Channel(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation9Animation7Channel4readERK11QJsonObject',
         self._valueOf(json),
     )
+
+
+#  Qt's 'QList<Qt3DAnimation::Animation::Channel>': the list of
+#  Qt3DAnimation::Animation::Channel, which 'QList[Channel]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DAnimation::Animation::Channel.
+QList.createSpecialization(
+    Channel, 'value',
+    make='ritual_list_make_Qt3DAnimation__Animation__Channel',
+    add='ritual_list_add_Qt3DAnimation__Animation__Channel',
+    size='ritual_list_size_Qt3DAnimation__Animation__Channel',
+    at='ritual_list_at_Qt3DAnimation__Animation__Channel',
+    drop='ritual_list_drop_Qt3DAnimation__Animation__Channel',
+)

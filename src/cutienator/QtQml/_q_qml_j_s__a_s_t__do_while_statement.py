@@ -439,8 +439,9 @@ class DoWhileStatement(QQmlJS.AST.Statement):
     self._noteCreation(DoWhileStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST16DoWhileStatementC1EPNS0_9StatementEPNS0_14Ex'
-        'pressionNodeE', self._addressOf(pool), self._addressOf(stmt),
-        self._addressOf(e)))
+        'pressionNodeE',
+        self._addressOf(pool), self._addressOf(stmt), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

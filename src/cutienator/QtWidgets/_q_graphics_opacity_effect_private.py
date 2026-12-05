@@ -276,7 +276,8 @@ class QGraphicsOpacityEffectPrivate(QGraphicsEffectPrivate):
     #  QGraphicsOpacityEffectPrivate::QGraphicsOpacityEffectPrivate()
     self._noteCreation(
         QGraphicsOpacityEffectPrivate, lambda: Rituals.callFrom(
-            'QtWidgets', 'ritual_ZN29QGraphicsOpacityEffectPrivateC1Ev'))
+            'QtWidgets', 'ritual_ZN29QGraphicsOpacityEffectPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

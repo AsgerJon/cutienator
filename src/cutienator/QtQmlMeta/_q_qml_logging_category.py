@@ -146,7 +146,8 @@ class QQmlLoggingCategory(QQmlLoggingCategoryBase, QQmlParserStatus):
     #  QString QQmlLoggingCategory::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN19QQmlLoggingCategory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,7 +410,8 @@ class QQmlLoggingCategory(QQmlLoggingCategoryBase, QQmlParserStatus):
     #  QQmlLoggingCategory::QQmlLoggingCategory(QObject *parent)
     self._noteCreation(QQmlLoggingCategory, lambda: Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN19QQmlLoggingCategoryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

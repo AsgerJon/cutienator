@@ -318,8 +318,9 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QShaderNode.Rule, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERK10QByteArrayRK5QList'
-          'IS2_E', self._valueOf(substitution),
-          self._valueOf(headerSnippets)))
+          'IS2_E',
+          self._valueOf(substitution), self._valueOf(headerSnippets),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QShaderNode.Rule) -> None:
@@ -343,7 +344,8 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
       #      Qt3DRender::QShaderNode::Rule &other)
       self._noteCreation(QShaderNode.Rule, lambda: Rituals.callFrom(
           'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderNode4RuleC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -809,7 +811,8 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderNode::QShaderNode()
     self._noteCreation(QShaderNode, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderNodeC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderNodeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderNode) -> None:
@@ -832,7 +835,8 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QShaderNode, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender11QShaderNodeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -976,7 +980,7 @@ class QShaderNode(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::QShaderNode, which 'QList[QShaderNode]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DRender::QShaderNode.
-QList.createKind(
+QList.createSpecialization(
     QShaderNode, 'value',
     make='ritual_list_make_Qt3DRender__QShaderNode',
     add='ritual_list_add_Qt3DRender__QShaderNode',

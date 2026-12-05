@@ -193,7 +193,8 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickParticleDataHeapNode::QQuickParticleDataHeapNode()
     self._noteCreation(QQuickParticleDataHeapNode, lambda: Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN26QQuickParticleDataHeapNodeC1Ev'))
+        'QtQuickParticles', 'ritual_ZN26QQuickParticleDataHeapNodeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickParticleDataHeapNode) -> None:
@@ -216,7 +217,8 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
     #      QQuickParticleDataHeapNode &other)
     self._noteCreation(QQuickParticleDataHeapNode, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN26QQuickParticleDataHeapNodeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,7 +245,7 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
 #  QQuickParticleDataHeapNode, which 'QList[QQuickParticleDataHeapNode]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QQuickParticleDataHeapNode.
-QList.createKind(
+QList.createSpecialization(
     QQuickParticleDataHeapNode, 'value',
     make='ritual_list_make_QQuickParticleDataHeapNode',
     add='ritual_list_add_QQuickParticleDataHeapNode',

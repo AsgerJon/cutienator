@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -147,7 +147,8 @@ class QAbstractButton(QWidget):
     #  QString QAbstractButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QAbstractButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,7 +635,8 @@ class QAbstractButton(QWidget):
     #  QAbstractButton::QAbstractButton(QWidget *parent)
     self._noteCreation(QAbstractButton, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QAbstractButtonC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QAbstractButtonPrivate)
   @overload(QAbstractButtonPrivate, QWidget)
@@ -668,7 +670,8 @@ class QAbstractButton(QWidget):
     self._noteCreation(QAbstractButton, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QAbstractButtonC1ER22QAbstractButtonPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1053,11 +1056,28 @@ class QAbstractButton(QWidget):
 #  Qt's 'QList<QAbstractButton *>': the list of QAbstractButton, which
 #  'QList[QAbstractButton]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstractButton.
-QList.createKind(
+QList.createSpecialization(
     QAbstractButton, 'address',
     make='ritual_list_make_QAbstractButton_ptr',
     add='ritual_list_add_QAbstractButton_ptr',
     size='ritual_list_size_QAbstractButton_ptr',
     at='ritual_list_at_QAbstractButton_ptr',
     drop='ritual_list_drop_QAbstractButton_ptr',
+)
+
+
+#  Qt's 'QHash<QAbstractButton *, int>', which 'QHash[QAbstractButton, int]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
+    QAbstractButton, int, 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QAbstractButton_ptr_int',
+    put='ritual_map_put_QHash_QAbstractButton_ptr_int',
+    size='ritual_map_size_QHash_QAbstractButton_ptr_int',
+    key='ritual_map_key_QHash_QAbstractButton_ptr_int',
+    value='ritual_map_value_QHash_QAbstractButton_ptr_int',
+    has='ritual_map_has_QHash_QAbstractButton_ptr_int',
+    get='ritual_map_get_QHash_QAbstractButton_ptr_int',
+    drop='ritual_map_drop_QHash_QAbstractButton_ptr_int',
 )

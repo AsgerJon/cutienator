@@ -178,7 +178,8 @@ class ForInIteratorObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ForInIteratorObjectData::ForInIteratorObjectData()
     self._noteCreation(ForInIteratorObjectData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap23ForInIteratorObjectDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap23ForInIteratorObjectDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ForInIteratorObjectData) -> None:
@@ -202,7 +203,8 @@ class ForInIteratorObjectData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ForInIteratorObjectData &other)
     self._noteCreation(ForInIteratorObjectData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap23ForInIteratorObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ForInIteratorObjectData')))
+        self._valueOf(other, 'QV4::Heap::ForInIteratorObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

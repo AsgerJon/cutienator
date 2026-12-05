@@ -202,7 +202,8 @@ class QTextStreamManipulator(CuteMixin, metaclass=MetaCute):
     #      QTextStreamManipulator &other)
     self._noteCreation(QTextStreamManipulator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN22QTextStreamManipulatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

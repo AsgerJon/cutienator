@@ -126,3 +126,17 @@ QBinaryJsonPrivate::Array *ritual_ZN18QBinaryJsonPrivate5ArrayC1ERKS0_(
     const QBinaryJsonPrivate::Array *other) {
   return new QBinaryJsonPrivate::Array(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QBinaryJsonPrivate::Array::isValidHelper(uint maxSize, IsValidStack
+//      &stack) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK18QBinaryJsonPrivate5Array13isValidHelperEjR15QVarLengthArrayINS_12IsValidFrameELx16EE(
+    const QBinaryJsonPrivate::Array *self,
+    uint maxSize,
+    QBinaryJsonPrivate::IsValidStack *stack) {
+  return self->isValidHelper(maxSize, *stack);
+}

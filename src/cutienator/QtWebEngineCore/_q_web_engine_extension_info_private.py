@@ -374,8 +374,8 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
           QWebEngineExtensionInfoPrivate.ExtensionData,
           lambda: Rituals.callFrom(
               'QtWebEngineCore',
-              'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1E'
-              'v'))
+              'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -406,7 +406,9 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
           lambda: Rituals.callFrom(
               'QtWebEngineCore',
               'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1ER'
-              'KS0_', self._valueOf(other)))
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,7 +655,8 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
         QWebEngineExtensionInfoPrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   @overload(ExtensionData, int)
   @overload(ExtensionData, NoneType)
@@ -685,9 +688,10 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     self._noteCreation(
         QWebEngineExtensionInfoPrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
-            'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKNS_13ExtensionDat'
-            'aEP' 'N15QtWebEngineCore16ExtensionManagerE',
-            self._valueOf(data), manager))
+            'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKNS_13ExtensionDa'
+            'taEPN15QtWebEngineCore16ExtensionManagerE',
+            self._valueOf(data), manager,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -296,7 +296,9 @@ class ReparentWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(ReparentWidgetCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal21ReparentWidgetCommandC1EP28QDesigne'
-        'rFormWindowInterface', self._addressOf(formWindow)))
+        'rFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

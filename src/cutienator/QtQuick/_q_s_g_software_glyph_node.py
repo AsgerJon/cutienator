@@ -450,7 +450,8 @@ class QSGSoftwareGlyphNode(QSGGlyphNode):
     """
     #  QSGSoftwareGlyphNode::QSGSoftwareGlyphNode()
     self._noteCreation(QSGSoftwareGlyphNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QSGSoftwareGlyphNodeC1Ev'))
+        'QtQuick', 'ritual_ZN20QSGSoftwareGlyphNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

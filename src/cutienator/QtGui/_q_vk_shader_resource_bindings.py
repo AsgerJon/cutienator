@@ -195,7 +195,8 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           QVkShaderResourceBindings.BoundResourceData,
           lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1Ev'))
+              'ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -226,7 +227,9 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,7 +410,8 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings23BoundSampledTextureDat'
-              'aC1Ev'))
+              'aC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -440,7 +444,9 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings23BoundSampledTextureDat'
-              'aC1ERKS0_', self._valueOf(other)))
+              'aC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,7 +658,8 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundStorageBufferData'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -685,7 +692,9 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundStorageBufferData'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -895,7 +904,8 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings21BoundStorageImageDataC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -928,7 +938,9 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings21BoundStorageImageDataC'
-              '1ERKS0_', self._valueOf(other)))
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1140,7 +1152,8 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundUniformBufferData'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1173,7 +1186,9 @@ class QVkShaderResourceBindings(QRhiShaderResourceBindings):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QVkShaderResourceBindings22BoundUniformBufferData'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

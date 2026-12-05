@@ -279,7 +279,8 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
           QRayCastingServicePrivate.Query, lambda: Rituals.callFrom(
               'Qt3DRender',
               'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate'
-              '5QueryC1Ev'))
+              '5QueryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QRayCastingServicePrivate.Query) -> None:
@@ -307,7 +308,9 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
           QRayCastingServicePrivate.Query, lambda: Rituals.callFrom(
               'Qt3DRender',
               'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate'
-              '5QueryC1ERKS2_', self._valueOf(other)))
+              '5QueryC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,7 +451,9 @@ class QRayCastingServicePrivate(Qt3DRender.RayCasting.QAbstractCollisionQuerySer
     self._noteCreation(QRayCastingServicePrivate, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivateC1ERK7'
-        'QString', description))
+        'QString',
+        description,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

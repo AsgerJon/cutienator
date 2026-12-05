@@ -420,7 +420,8 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
       #  QV4::ExecutableAllocator::Allocation::Allocation()
       self._noteCreation(
           ExecutableAllocator.Allocation, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV419ExecutableAllocator10AllocationC1Ev'))
+              'QtQml', 'ritual_ZN3QV419ExecutableAllocator10AllocationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: ExecutableAllocator.Allocation) -> None:
@@ -446,7 +447,8 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
           ExecutableAllocator.Allocation, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV419ExecutableAllocator10AllocationC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -741,7 +743,8 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           ExecutableAllocator.ChunkOfPages, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1Ev'))
+              'ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: ExecutableAllocator.ChunkOfPages) -> None:
@@ -767,7 +770,8 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
           ExecutableAllocator.ChunkOfPages, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV419ExecutableAllocator12ChunkOfPagesC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,7 +922,8 @@ class ExecutableAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ExecutableAllocator::ExecutableAllocator()
     self._noteCreation(ExecutableAllocator, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV419ExecutableAllocatorC1Ev'))
+        'QtQml', 'ritual_ZN3QV419ExecutableAllocatorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

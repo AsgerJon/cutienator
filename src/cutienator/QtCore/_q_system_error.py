@@ -102,7 +102,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemError QSystemError::stdError(int error)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QSystemError8stdErrorEi', error)
+        'QtCore', 'ritual_ZN12QSystemError8stdErrorEi', error,
+    )
     return QSystemError._cuteOwning(address)
 
   @staticmethod
@@ -132,7 +133,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     #  QString QSystemError::string(ErrorScope errorScope, int errorCode)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN12QSystemError6stringENS_10ErrorScopeEi',
-        errorScope.value, errorCode)
+        errorScope.value, errorCode,
+    )
 
   @staticmethod
   @overload()
@@ -157,7 +159,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     """
     #  QString QSystemError::stdString(int errorCode)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QSystemError9stdStringEi', errorCode)
+        'QtCore', 'ritual_ZN12QSystemError9stdStringEi', errorCode,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,8 +333,9 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemError::QSystemError(int error, ErrorScope scope)
     self._noteCreation(QSystemError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QSystemErrorC1EiNS_10ErrorScopeE', error,
-        scope.value))
+        'QtCore', 'ritual_ZN12QSystemErrorC1EiNS_10ErrorScopeE',
+        error, scope.value,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -343,7 +347,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemError::QSystemError()
     self._noteCreation(QSystemError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QSystemErrorC1Ev'))
+        'QtCore', 'ritual_ZN12QSystemErrorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSystemError) -> None:
@@ -362,7 +367,8 @@ class QSystemError(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemError::QSystemError(const QSystemError &other)
     self._noteCreation(QSystemError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QSystemErrorC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN12QSystemErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

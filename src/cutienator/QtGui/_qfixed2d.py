@@ -197,7 +197,8 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
     """
     #  qfixed2d::qfixed2d()
     self._noteCreation(qfixed2d, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8qfixed2dC1Ev'))
+        'QtGui', 'ritual_ZN8qfixed2dC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: qfixed2d) -> None:
@@ -216,7 +217,8 @@ class qfixed2d(CuteMixin, metaclass=MetaCute):
     """
     #  qfixed2d::qfixed2d(const qfixed2d &other)
     self._noteCreation(qfixed2d, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8qfixed2dC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN8qfixed2dC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

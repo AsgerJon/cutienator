@@ -263,3 +263,33 @@ void ritual_set_25QRestAccessManagerPrivate24deletesRepliesOnFinished(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtNetwork/qnetworkrequest.h>
+
+#if QT_CONFIG(http)
+
+//  QNetworkReply *QRestAccessManagerPrivate::executeRequest(ReqOpRefJson
+//      requestOperation, const QJsonDocument &jsonDoc, const QNetworkRequest
+//      &request, const QObject *context, QtPrivate::QSlotObjectBase
+//      *rawSlot)
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_ZN25QRestAccessManagerPrivate14executeRequestEN3qxp12function_refIJKFP13QNetworkReplyP21QNetworkAccessManagerRK15QNetworkRequestRK10QByteArrayEEEERK13QJsonDocumentS8_PK7QObjectPN9QtPrivate15QSlotObjectBaseE(
+    QRestAccessManagerPrivate *self,
+    const QRestAccessManagerPrivate::ReqOpRefJson *requestOperation,
+    const QJsonDocument *jsonDoc,
+    const QNetworkRequest *request,
+    const QObject *context,
+    QtPrivate::QSlotObjectBase *rawSlot) {
+  return self->executeRequest(
+      *requestOperation,
+      *jsonDoc,
+      *request,
+      context,
+      rawSlot);
+}
+
+#endif  // QT_CONFIG(http)

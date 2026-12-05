@@ -245,7 +245,8 @@ class QNullRenderBuffer(QRhiRenderBuffer):
         'ritual_ZN17QNullRenderBufferC1EP18QRhiImplementationN16QRhiRenderB'
         'uffer4TypeERK5QSizei6QFlagsINS2_4FlagEEN11QRhiTexture6FormatE',
         self._addressOf(rhi), type.value, self._valueOf(pixelSize),
-        sampleCount, flags.value, backingFormatHint.value))
+        sampleCount, flags.value, backingFormatHint.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

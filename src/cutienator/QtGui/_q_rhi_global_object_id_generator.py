@@ -140,7 +140,8 @@ class QRhiGlobalObjectIdGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiGlobalObjectIdGenerator::QRhiGlobalObjectIdGenerator()
     self._noteCreation(QRhiGlobalObjectIdGenerator, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN27QRhiGlobalObjectIdGeneratorC1Ev'))
+        'QtGui', 'ritual_ZN27QRhiGlobalObjectIdGeneratorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiGlobalObjectIdGenerator) -> None:
@@ -163,7 +164,8 @@ class QRhiGlobalObjectIdGenerator(CuteMixin, metaclass=MetaCute):
     #      QRhiGlobalObjectIdGenerator &other)
     self._noteCreation(QRhiGlobalObjectIdGenerator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN27QRhiGlobalObjectIdGeneratorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

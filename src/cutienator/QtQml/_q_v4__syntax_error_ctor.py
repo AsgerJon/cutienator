@@ -99,7 +99,9 @@ class SyntaxErrorCtor(QV4.ErrorCtor):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SyntaxErrorCtor16defaultPrototypeEPNS_15ExecutionEn'
-        'gineE', CuteMixin._addressOf(e))
+        'gineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -45,6 +45,9 @@
     ],
     "ritual_set_20QQmlTypeLoaderThread19m_networkReplyProxy": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK20QQmlTypeLoaderThread17networkReplyProxyEv": [
+      "address", "address"
     ]
   }
 }

@@ -823,7 +823,8 @@ class QSSGRenderImage(QSSGRenderGraphObject):
     self._noteCreation(QSSGRenderImage, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN15QSSGRenderImageC1EN21QSSGRenderGraphObject4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

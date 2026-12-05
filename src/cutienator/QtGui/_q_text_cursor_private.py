@@ -135,7 +135,8 @@ class QTextCursorPrivate(QSharedData):
     #  QTextCursorPrivate *QTextCursorPrivate::getPrivate(QTextCursor *c)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN18QTextCursorPrivate10getPrivateEP11QTextCursor',
-        CuteMixin._addressOf(c))
+        CuteMixin._addressOf(c),
+    )
     return QTextCursorPrivate._cuteAt(address)
 
   @staticmethod
@@ -173,7 +174,9 @@ class QTextCursorPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QTextCursorPrivate12fromPositionEP20QTextDocumentPrivat'
-        'ei', CuteMixin._addressOf(d), pos)
+        'ei',
+        CuteMixin._addressOf(d), pos,
+    )
     return QTextCursor._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,7 +696,8 @@ class QTextCursorPrivate(QSharedData):
     #  QTextCursorPrivate::QTextCursorPrivate(QTextDocumentPrivate *p)
     self._noteCreation(QTextCursorPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QTextCursorPrivateC1EP20QTextDocumentPrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QTextCursorPrivate) -> None:
@@ -714,7 +718,8 @@ class QTextCursorPrivate(QSharedData):
     """
     #  QTextCursorPrivate::QTextCursorPrivate(const QTextCursorPrivate &rhs)
     self._noteCreation(QTextCursorPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QTextCursorPrivateC1ERKS_', self._valueOf(rhs)))
+        'QtGui', 'ritual_ZN18QTextCursorPrivateC1ERKS_', self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -980,7 +985,7 @@ class QTextCursorPrivate(QSharedData):
 #  Qt's 'QSet<QTextCursorPrivate *>': the set of QTextCursorPrivate, which
 #  'QSet[QTextCursorPrivate]' gives. It is made here, so that there is one as
 #  soon as there can be a QTextCursorPrivate.
-QSet.createKind(
+QSet.createSpecialization(
     QTextCursorPrivate, 'address',
     make='ritual_qset_make_QTextCursorPrivate_ptr',
     add='ritual_qset_add_QTextCursorPrivate_ptr',

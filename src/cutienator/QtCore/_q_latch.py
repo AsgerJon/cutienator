@@ -144,7 +144,8 @@ class QLatch(CuteMixin, metaclass=MetaCute):
     """
     #  QLatch::QLatch(int expected)
     self._noteCreation(QLatch, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QLatchC1Ei', expected))
+        'QtCore', 'ritual_ZN6QLatchC1Ei', expected,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

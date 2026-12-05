@@ -122,7 +122,8 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN24QVariantAnimationPrivate3getEP17QVariantAnimation',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QVariantAnimationPrivate._cuteAt(address)
 
   @staticmethod
@@ -137,7 +138,8 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     #  size_t QVariantAnimationPrivate::_qt_property_easing_offset()
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN24QVariantAnimationPrivate26_qt_property_easing_offsetEv')
+        'ritual_ZN24QVariantAnimationPrivate26_qt_property_easing_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_duration_offset() -> int:
@@ -152,7 +154,8 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN24QVariantAnimationPrivate28_qt_property_duration_offsetE'
-        'v')
+        'v',
+    )
 
   @staticmethod
   @overload(int)
@@ -181,7 +184,8 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     #      QVariantAnimationPrivate::getInterpolator(int interpolationType)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN24QVariantAnimationPrivate15getInterpolatorEi',
-        interpolationType)
+        interpolationType,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,7 +468,8 @@ class QVariantAnimationPrivate(QAbstractAnimationPrivate):
     """
     #  QVariantAnimationPrivate::QVariantAnimationPrivate()
     self._noteCreation(QVariantAnimationPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN24QVariantAnimationPrivateC1Ev'))
+        'QtCore', 'ritual_ZN24QVariantAnimationPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

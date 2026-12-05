@@ -11,6 +11,10 @@
     "ritual_get_14QTextCodecData9allCodecs": ["address", "address"],
     "ritual_set_14QTextCodecData9allCodecs": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QTextCodecData10codecCache": ["address", "address"],
+    "ritual_set_14QTextCodecData10codecCache": [
+      "nothing", "address", "address"
     ]
   }
 }

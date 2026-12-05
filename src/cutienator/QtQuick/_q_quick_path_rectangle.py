@@ -280,7 +280,8 @@ class QQuickPathRectangle(QQuickCurve):
       #  QQuickPathRectangle::ExtraData::ExtraData()
       self._noteCreation(
           QQuickPathRectangle.ExtraData, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN19QQuickPathRectangle9ExtraDataC1Ev'))
+              'QtQuick', 'ritual_ZN19QQuickPathRectangle9ExtraDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickPathRectangle.ExtraData) -> None:
@@ -305,7 +306,8 @@ class QQuickPathRectangle(QQuickCurve):
       self._noteCreation(
           QQuickPathRectangle.ExtraData, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN19QQuickPathRectangle9ExtraDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,7 +417,8 @@ class QQuickPathRectangle(QQuickCurve):
     #  QString QQuickPathRectangle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickPathRectangle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1061,7 +1064,8 @@ class QQuickPathRectangle(QQuickCurve):
     #  QQuickPathRectangle::QQuickPathRectangle(QObject *parent)
     self._noteCreation(QQuickPathRectangle, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickPathRectangleC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

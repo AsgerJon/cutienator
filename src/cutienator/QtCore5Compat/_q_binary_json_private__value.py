@@ -124,7 +124,9 @@ class Value(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate5Value15requiredStorageERK16QBinaryJs'
-        'onValuePb', CuteMixin._addressOf(v), ctypes.addressof(compressed))
+        'onValuePb',
+        CuteMixin._addressOf(v), ctypes.addressof(compressed),
+    )
     return given, compressed.value
 
   @staticmethod
@@ -152,7 +154,9 @@ class Value(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate5Value12valueToStoreERK16QBinaryJsonV'
-        'aluej', CuteMixin._addressOf(v), offset)
+        'aluej',
+        CuteMixin._addressOf(v), offset,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,7 +607,8 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::Value::Value()
     self._noteCreation(Value, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5ValueC1Ev'))
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5ValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Value) -> None:
@@ -625,7 +630,8 @@ class Value(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Value, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate5ValueC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

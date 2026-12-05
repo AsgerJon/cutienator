@@ -264,7 +264,9 @@ class PreDecrementExpression(QQmlJS.AST.ExpressionNode):
     self._noteCreation(PreDecrementExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST22PreDecrementExpressionC1EPNS0_14ExpressionNo'
-        'deE', self._addressOf(pool), self._addressOf(e)))
+        'deE',
+        self._addressOf(pool), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

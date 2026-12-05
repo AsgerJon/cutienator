@@ -58,6 +58,7 @@ __all__ = (
     'QModbusRtuSerialClient',
     'QModbusTcpClient',
     'QModbusTcpServer',
+    'QModbusDataUnitMap',
     'Coil',
     'Diagnostics',
     'EncapsulatedInterfaceTransport',
@@ -109,6 +110,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_modbus_rtu_serial_client import QModbusRtuSerialClient
   from ._q_modbus_tcp_client import QModbusTcpClient
   from ._q_modbus_tcp_server import QModbusTcpServer
+  from ._q_modbus_data_unit import QModbusDataUnitMap
   from ._top_enums import Coil
   from . import Diagnostics
   from . import EncapsulatedInterfaceTransport
@@ -159,6 +161,7 @@ else:
       'QModbusRtuSerialClient': '_q_modbus_rtu_serial_client',
       'QModbusTcpClient': '_q_modbus_tcp_client',
       'QModbusTcpServer': '_q_modbus_tcp_server',
+      'QModbusDataUnitMap': '_q_modbus_data_unit',
       'Coil': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.

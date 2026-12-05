@@ -125,7 +125,8 @@ class QRenderPass(Qt3DCore.QNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender11QRenderPass2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,7 +326,8 @@ class QRenderPass(Qt3DCore.QNode):
     self._noteCreation(QRenderPass, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender11QRenderPassC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QRenderPassPrivate'])
   @overload(WAIT['Qt3DRender.QRenderPassPrivate'], Qt3DCore.QNode)
@@ -359,7 +361,9 @@ class QRenderPass(Qt3DCore.QNode):
     self._noteCreation(QRenderPass, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender11QRenderPassC1ERNS_18QRenderPassPrivateEPN8Q'
-        't3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -581,7 +585,7 @@ class QRenderPass(Qt3DCore.QNode):
 #  Qt3DRender::QRenderPass, which 'QList[QRenderPass]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DRender::QRenderPass.
-QList.createKind(
+QList.createSpecialization(
     QRenderPass, 'address',
     make='ritual_list_make_Qt3DRender__QRenderPass_ptr',
     add='ritual_list_add_Qt3DRender__QRenderPass_ptr',

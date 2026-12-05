@@ -158,7 +158,8 @@ class QPrintPreviewWidget(QWidget):
     #  QString QPrintPreviewWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN19QPrintPreviewWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,8 +542,9 @@ class QPrintPreviewWidget(QWidget):
     self._noteCreation(QPrintPreviewWidget, lambda: Rituals.callFrom(
         'QtPrintSupport',
         'ritual_ZN19QPrintPreviewWidgetC1EP8QPrinterP7QWidget6QFlagsIN2Qt10'
-        'WindowTypeEE', self._addressOf(printer), self._addressOf(parent),
-        flags.value))
+        'WindowTypeEE',
+        self._addressOf(printer), self._addressOf(parent), flags.value,
+    ))
 
   @overload()
   @overload(QWidget)
@@ -577,7 +579,9 @@ class QPrintPreviewWidget(QWidget):
     self._noteCreation(QPrintPreviewWidget, lambda: Rituals.callFrom(
         'QtPrintSupport',
         'ritual_ZN19QPrintPreviewWidgetC1EP7QWidget6QFlagsIN2Qt10WindowType'
-        'EE', self._addressOf(parent), flags.value))
+        'EE',
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

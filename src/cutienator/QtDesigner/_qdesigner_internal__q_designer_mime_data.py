@@ -149,7 +149,8 @@ class QDesignerMimeData(QMimeData):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QList[QDesignerDnDItemInterface], QWidget)
@@ -191,8 +192,9 @@ class QDesignerMimeData(QMimeData):
     return Qt.DropAction(Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData8execDragERK5QList'
-        'IP25QDesignerDnDItemInterfaceEP7QWidget', CuteMixin._valueOf(items),
-        CuteMixin._addressOf(dragSource)))
+        'IP25QDesignerDnDItemInterfaceEP7QWidget',
+        CuteMixin._valueOf(items), CuteMixin._addressOf(dragSource),
+    ))
 
   @staticmethod
   @overload(QList[QDesignerDnDItemInterface])
@@ -221,7 +223,8 @@ class QDesignerMimeData(QMimeData):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData32removeMovedWidge'
         'tsFromSourceFormERK5QListIP25QDesignerDnDItemInterfaceE',
-        CuteMixin._valueOf(items))
+        CuteMixin._valueOf(items),
+    )
 
   @staticmethod
   @overload(Qt.DropAction, QDropEvent)
@@ -253,8 +256,9 @@ class QDesignerMimeData(QMimeData):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData21acceptEventWithA'
-        'ctionEN2Qt10DropActionEP10QDropEvent', desiredAction.value,
-        CuteMixin._addressOf(e))
+        'ctionEN2Qt10DropActionEP10QDropEvent',
+        desiredAction.value, CuteMixin._addressOf(e),
+    )
 
   @staticmethod
   @overload(QImage, int)
@@ -283,7 +287,9 @@ class QDesignerMimeData(QMimeData):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeData20setImageTranspar'
-        'encyER6QImagei', CuteMixin._addressOf(image), alpha)
+        'encyER6QImagei',
+        CuteMixin._addressOf(image), alpha,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,8 +548,9 @@ class QDesignerMimeData(QMimeData):
     self._noteCreation(QDesignerMimeData, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerMimeDataC1ERK5QListIP25QDe'
-        'signerDnDItemInterfaceEP5QDrag', self._valueOf(items),
-        self._addressOf(drag)))
+        'signerDnDItemInterfaceEP5QDrag',
+        self._valueOf(items), self._addressOf(drag),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

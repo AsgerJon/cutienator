@@ -152,7 +152,8 @@ class QSGRenderLoop(QObject):
     #  QString QSGRenderLoop::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QSGRenderLoop2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QSGRenderLoop]:
@@ -170,7 +171,8 @@ class QSGRenderLoop(QObject):
     """
     #  QSGRenderLoop *QSGRenderLoop::instance()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGRenderLoop8instanceEv')
+        'QtQuick', 'ritual_ZN13QSGRenderLoop8instanceEv',
+    )
     return QSGRenderLoop._cuteAt(address)
 
   @staticmethod
@@ -192,7 +194,8 @@ class QSGRenderLoop(QObject):
     #  void QSGRenderLoop::setInstance(QSGRenderLoop *instance)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QSGRenderLoop11setInstanceEPS_',
-        CuteMixin._addressOf(instance))
+        CuteMixin._addressOf(instance),
+    )
 
   @staticmethod
   def cleanup() -> None:
@@ -560,7 +563,8 @@ class QSGRenderLoop(QObject):
     """
     #  QSGRenderLoop::QSGRenderLoop()
     self._noteCreation(QSGRenderLoop, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGRenderLoopC1Ev'))
+        'QtQuick', 'ritual_ZN13QSGRenderLoopC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

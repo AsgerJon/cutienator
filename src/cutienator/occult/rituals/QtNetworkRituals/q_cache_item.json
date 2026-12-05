@@ -19,6 +19,31 @@
     "ritual_get_10QCacheItem8metaData": ["address", "address"],
     "ritual_set_10QCacheItem8metaData": ["nothing", "address", "address"],
     "ritual_get_10QCacheItem4file": ["address", "address"],
-    "ritual_set_10QCacheItem4file": ["nothing", "address", "address"]
+    "ritual_set_10QCacheItem4file": ["nothing", "address", "address"],
+    "ritual_ZN10QCacheItem4readEP11QFileDeviceb": [
+      "bool", "address", "address", "bool"
+    ],
+    "ritual_map_make_QHash_QIODevice_ptr_QCacheItem_ptr": ["address"],
+    "ritual_map_put_QHash_QIODevice_ptr_QCacheItem_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QIODevice_ptr_QCacheItem_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QIODevice_ptr_QCacheItem_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QIODevice_ptr_QCacheItem_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QIODevice_ptr_QCacheItem_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QIODevice_ptr_QCacheItem_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QIODevice_ptr_QCacheItem_ptr": [
+      "nothing", "address"
+    ]
   }
 }

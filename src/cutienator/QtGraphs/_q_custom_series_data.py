@@ -254,7 +254,7 @@ class QCustomSeriesData(QObject):
 #  Qt's 'QList<QCustomSeriesData *>': the list of QCustomSeriesData, which
 #  'QList[QCustomSeriesData]' gives. It is made here, so that there is one as
 #  soon as there can be a QCustomSeriesData.
-QList.createKind(
+QList.createSpecialization(
     QCustomSeriesData, 'address',
     make='ritual_list_make_QCustomSeriesData_ptr',
     add='ritual_list_add_QCustomSeriesData_ptr',

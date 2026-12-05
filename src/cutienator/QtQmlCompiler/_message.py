@@ -246,7 +246,8 @@ class Message(QQmlJS.DiagnosticMessage):
     """
     #  Message::Message()
     self._noteCreation(Message, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN7MessageC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN7MessageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Message) -> None:
@@ -265,7 +266,8 @@ class Message(QQmlJS.DiagnosticMessage):
     """
     #  Message::Message(const Message &other)
     self._noteCreation(Message, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN7MessageC1ERKS_', self._valueOf(other)))
+        'QtQmlCompiler', 'ritual_ZN7MessageC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,7 +292,7 @@ class Message(QQmlJS.DiagnosticMessage):
 
 #  Qt's 'QList<Message>': the list of Message, which 'QList[Message]' gives.
 #  It is made here, so that there is one as soon as there can be a Message.
-QList.createKind(
+QList.createSpecialization(
     Message, 'value',
     make='ritual_list_make_Message',
     add='ritual_list_add_Message',

@@ -66,6 +66,10 @@
     "ritual_get_25QSpatialAudioSoundPrivate5m_url": ["address", "address"],
     "ritual_set_25QSpatialAudioSoundPrivate5m_url": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QSpatialAudioSoundPrivate8m_buffer": ["address", "address"],
+    "ritual_set_25QSpatialAudioSoundPrivate8m_buffer": [
+      "nothing", "address", "address"
     ]
   }
 }

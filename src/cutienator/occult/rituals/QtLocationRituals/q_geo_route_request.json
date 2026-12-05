@@ -78,6 +78,30 @@
     "ritual_list_at_QGeoRouteRequest__FeatureType": [
       "int", "address", "long long"
     ],
-    "ritual_list_drop_QGeoRouteRequest__FeatureType": ["nothing", "address"]
+    "ritual_list_drop_QGeoRouteRequest__FeatureType": ["nothing", "address"],
+    "ritual_map_make_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "address"
+    ],
+    "ritual_map_put_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "nothing", "address", "int", "int"
+    ],
+    "ritual_map_size_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "int", "address", "int"
+    ],
+    "ritual_map_drop_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "nothing", "address"
+    ]
   }
 }

@@ -165,7 +165,8 @@ class QUnsortedModelEngine(QCompletionEngine):
     self._noteCreation(QUnsortedModelEngine, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN20QUnsortedModelEngineC1EP17QCompleterPrivate',
-        self._addressOf(c)))
+        self._addressOf(c),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUnsortedModelEngine) -> None:
@@ -188,7 +189,8 @@ class QUnsortedModelEngine(QCompletionEngine):
     #      &other)
     self._noteCreation(QUnsortedModelEngine, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QUnsortedModelEngineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

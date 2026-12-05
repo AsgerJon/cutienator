@@ -701,3 +701,45 @@ void ritual_set_13Qt3DAnimation9Animation6FCurve13m_rangeFinder(
     const Qt3DAnimation::Animation::FunctionRangeFinder *value) {
   self->m_rangeFinder = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float localTime)
+//      const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEf(
+    const Qt3DAnimation::Animation::FCurve *self,
+    float localTime) {
+  return self->evaluateAtTime(localTime);
+}
+
+//  float Qt3DAnimation::Animation::FCurve::evaluateAtTime(float localTime,
+//      int lowerBound) const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEfi(
+    const Qt3DAnimation::Animation::FCurve *self,
+    float localTime,
+    int lowerBound) {
+  return self->evaluateAtTime(localTime, lowerBound);
+}
+
+//  float Qt3DAnimation::Animation::FCurve::evaluateAtTimeAsSlerp(float
+//      localTime, int lowerBound, float halfTheta, float sinHalfTheta, float
+//      reverseQ1) const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK13Qt3DAnimation9Animation6FCurve21evaluateAtTimeAsSlerpEfifff(
+    const Qt3DAnimation::Animation::FCurve *self,
+    float localTime,
+    int lowerBound,
+    float halfTheta,
+    float sinHalfTheta,
+    float reverseQ1) {
+  return self->evaluateAtTimeAsSlerp(
+      localTime,
+      lowerBound,
+      halfTheta,
+      sinHalfTheta,
+      reverseQ1);
+}

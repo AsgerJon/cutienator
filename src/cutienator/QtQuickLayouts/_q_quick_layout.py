@@ -205,7 +205,8 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     #  QString QQuickLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN12QQuickLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -239,7 +240,8 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN12QQuickLayout21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickLayoutAttached
     return QQuickLayoutAttached._cuteAt(address)
 
@@ -290,9 +292,10 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN12QQuickLayout25effectiveSizeHints_helperEP10QQuickItemP6'
-        'QSizeFPP20QQuickLayoutAttachedb', CuteMixin._addressOf(item),
-        CuteMixin._addressOf(cachedSizeHints), info[0],
-        useFallbackToWidthOrHeight)
+        'QSizeFPP20QQuickLayoutAttachedb',
+        CuteMixin._addressOf(item), CuteMixin._addressOf(cachedSizeHints),
+        info[0], useFallbackToWidthOrHeight,
+    )
 
   @staticmethod
   @overload(QQuickItem, Qt.Orientation, QQuickLayoutAttached)
@@ -340,7 +343,8 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQuickLayout26effectiveSizePolicy_helperEP10QQuickItemN'
         '2Qt11OrientationEP20QQuickLayoutAttached',
         CuteMixin._addressOf(item), orientation.value,
-        CuteMixin._addressOf(info)))
+        CuteMixin._addressOf(info),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -727,7 +731,8 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickLayout, lambda: Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN12QQuickLayoutC1ER19QQuickLayoutPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

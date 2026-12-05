@@ -398,7 +398,8 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMimeGlobPattern, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QMimeGlobPatternC1ERK7QStringS2_jN2Qt15CaseSensitivityE',
-        thePattern, theMimeType, theWeight, s.value))
+        thePattern, theMimeType, theWeight, s.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMimeGlobPattern) -> None:
@@ -418,8 +419,8 @@ class QMimeGlobPattern(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeGlobPattern::QMimeGlobPattern(const QMimeGlobPattern &other)
     self._noteCreation(QMimeGlobPattern, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMimeGlobPatternC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QMimeGlobPatternC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

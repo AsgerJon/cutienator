@@ -139,7 +139,8 @@ class Instruction(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Instruction, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Moth11InstructionC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

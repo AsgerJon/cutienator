@@ -65,6 +65,9 @@
     ],
     "ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData12cachedResult": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

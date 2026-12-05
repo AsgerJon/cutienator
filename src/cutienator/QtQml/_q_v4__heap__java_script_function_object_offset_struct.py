@@ -188,7 +188,8 @@ class JavaScriptFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         JavaScriptFunctionObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV44Heap36JavaScriptFunctionObjectOffsetStructC1Ev'))
+            'ritual_ZN3QV44Heap36JavaScriptFunctionObjectOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: JavaScriptFunctionObjectOffsetStruct) -> None:
@@ -218,7 +219,9 @@ class JavaScriptFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
             'QtQml',
             'ritual_ZN3QV44Heap36JavaScriptFunctionObjectOffsetStructC1ERKS'
             '1_',
-            self._valueOf(other, 'QV4::Heap::JavaScriptFunctionObjectOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::JavaScriptFunctionObjectOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

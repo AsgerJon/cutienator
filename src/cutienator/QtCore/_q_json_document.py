@@ -136,7 +136,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     #  QJsonDocument QJsonDocument::fromVariant(const QVariant &variant)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonDocument11fromVariantERK8QVariant',
-        CuteMixin._valueOf(variant))
+        CuteMixin._valueOf(variant),
+    )
     return QJsonDocument._cuteOwning(address)
 
   @staticmethod
@@ -175,7 +176,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QJsonDocument8fromJsonERK10QByteArrayP15QJsonParseError',
-        CuteMixin._valueOf(json), CuteMixin._addressOf(error))
+        CuteMixin._valueOf(json), CuteMixin._addressOf(error),
+    )
     return QJsonDocument._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,7 +501,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QJsonDocument &a1)
     address = Rituals.callFrom(
         'QtCore', 'ritual_Zls6QDebugRK13QJsonDocument',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -529,8 +532,9 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QJsonDocument &lhs, const QJsonDocument &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK13QJsonDocumentS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK13QJsonDocumentS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -558,8 +562,9 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QJsonDocument &lhs, const QJsonDocument &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK13QJsonDocumentS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK13QJsonDocumentS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -584,7 +589,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonDocument::QJsonDocument()
     self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QJsonDocumentC1Ev'))
+        'QtCore', 'ritual_ZN13QJsonDocumentC1Ev',
+    ))
 
   @overload(QJsonObject)
   def __init__(self, object: QJsonObject) -> None:
@@ -604,7 +610,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     #  QJsonDocument::QJsonDocument(const QJsonObject &object)
     self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonDocumentC1ERK11QJsonObject',
-        self._valueOf(object)))
+        self._valueOf(object),
+    ))
 
   @overload(QJsonArray)
   def __init__(self, array: QJsonArray) -> None:
@@ -624,7 +631,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     #  QJsonDocument::QJsonDocument(const QJsonArray &array)
     self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonDocumentC1ERK10QJsonArray',
-        self._valueOf(array)))
+        self._valueOf(array),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJsonDocument) -> None:
@@ -643,7 +651,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonDocument::QJsonDocument(const QJsonDocument &other)
     self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QJsonDocumentC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QJsonDocumentC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QCborValue)
   def __init__(self, data: QCborValue) -> None:
@@ -663,7 +672,8 @@ class QJsonDocument(CuteMixin, metaclass=MetaCute):
     #  QJsonDocument::QJsonDocument(QCborValue data)
     self._noteCreation(QJsonDocument, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QJsonDocumentC1E10QCborValue',
-        self._valueOf(data)))
+        self._valueOf(data),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

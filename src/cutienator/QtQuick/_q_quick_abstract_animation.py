@@ -194,7 +194,8 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickAbstractAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -636,7 +637,8 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     #  QQuickAbstractAnimation::QQuickAbstractAnimation(QObject *parent)
     self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickAbstractAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQuickAbstractAnimationPrivate, QObject)
   @overload(QQuickAbstractAnimationPrivate, NoneType)
@@ -670,8 +672,9 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
     self._noteCreation(QQuickAbstractAnimation, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN23QQuickAbstractAnimationC1ER30QQuickAbstractAnimationPri'
-        'vateP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'vateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1077,7 +1080,7 @@ class QQuickAbstractAnimation(QObject, QQmlPropertyValueSource, QQmlParserStatus
 #  QQuickAbstractAnimation, which 'QList[QQuickAbstractAnimation]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QQuickAbstractAnimation.
-QList.createKind(
+QList.createSpecialization(
     QQuickAbstractAnimation, 'address',
     make='ritual_list_make_QQuickAbstractAnimation_ptr',
     add='ritual_list_add_QQuickAbstractAnimation_ptr',

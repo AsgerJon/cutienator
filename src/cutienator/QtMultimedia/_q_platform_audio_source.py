@@ -150,7 +150,8 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     #  QString QPlatformAudioSource::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN20QPlatformAudioSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QAudioSource)
@@ -180,7 +181,8 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN20QPlatformAudioSource3getERK12QAudioSource',
-        CuteMixin._addressOf(source))
+        CuteMixin._addressOf(source),
+    )
     return QPlatformAudioSource._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,8 +455,10 @@ class QPlatformAudioSource(QPlatformAudioEndpointBase):
     self._noteCreation(QPlatformAudioSource, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN20QPlatformAudioSourceC1E12QAudioDeviceRK12QAudioFormatP7'
-        'QObject', self._valueOf(device), self._valueOf(format),
-        self._addressOf(parent, 'QObject')))
+        'QObject',
+        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

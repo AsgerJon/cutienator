@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QList, QSet
 from ..QtQuick3DUtils import QSSGRenderDrawMode, QSSGRenderWinding
 
 
@@ -34,15 +34,8 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGRenderMesh yet. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QSSGRenderMesh that Python
-  can read are attributes, 3 in all: 'drawMode', 'winding',
+  can read are attributes, 4 in all: 'subsets', 'drawMode', 'winding',
   'lightmapSizeHint'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'reads the data member QVector<QSSGRenderSubset>
-    QSSGRenderMesh::subsets': a list of 'QSSGRenderSubset', whose class has
-    no rituals of that list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -84,6 +77,7 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  subsets = Field()
   drawMode = Field()
   winding = Field()
   lightmapSizeHint = Field()
@@ -93,6 +87,20 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subsets.GET
+  def _getSubsets(self) -> QList[QSSGRenderSubset]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderSubset>
+    QSSGRenderMesh::subsets' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGRenderMesh. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGRenderSubset>
+    #      QSSGRenderMesh::subsets
+    address = self.uglySide.call('ritual_get_14QSSGRenderMesh7subsets')
+    from . import QSSGRenderSubset
+    return QList[QSSGRenderSubset]._cuteInside(address, self)
 
   @drawMode.GET
   def _getDrawMode(self) -> QSSGRenderDrawMode:
@@ -131,6 +139,24 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subsets.SET
+  def _setSubsets(self, value: QList[QSSGRenderSubset]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderSubset>
+    QSSGRenderMesh::subsets'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSSGRenderSubset
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderSubset](value)
+    if not isinstance(value, QList[QSSGRenderSubset]):
+      raise TypeException('subsets', value, QList[QSSGRenderSubset])
+    #  writes the data member QVector<QSSGRenderSubset>
+    #      QSSGRenderMesh::subsets
+    self.uglySide.call(
+        'ritual_set_14QSSGRenderMesh7subsets', self._valueOf(value),
+    )
 
   @drawMode.SET
   def _setDrawMode(self, value: QSSGRenderDrawMode) -> None:
@@ -208,7 +234,9 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderMesh, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGRenderMeshC1E18QSSGRenderDrawMode17QSSGRenderWindin'
-        'g', inDrawMode.value, inWinding.value))
+        'g',
+        inDrawMode.value, inWinding.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,7 +262,7 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QSet<QSSGRenderMesh *>': the set of QSSGRenderMesh, which
 #  'QSet[QSSGRenderMesh]' gives. It is made here, so that there is one as
 #  soon as there can be a QSSGRenderMesh.
-QSet.createKind(
+QSet.createSpecialization(
     QSSGRenderMesh, 'address',
     make='ritual_qset_make_QSSGRenderMesh_ptr',
     add='ritual_qset_add_QSSGRenderMesh_ptr',

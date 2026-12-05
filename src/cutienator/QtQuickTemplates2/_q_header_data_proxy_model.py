@@ -138,7 +138,8 @@ class QHeaderDataProxyModel(QAbstractItemModel):
     #  QString QHeaderDataProxyModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QHeaderDataProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -680,7 +681,8 @@ class QHeaderDataProxyModel(QAbstractItemModel):
     #  QHeaderDataProxyModel::QHeaderDataProxyModel(QObject *parent)
     self._noteCreation(QHeaderDataProxyModel, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QHeaderDataProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

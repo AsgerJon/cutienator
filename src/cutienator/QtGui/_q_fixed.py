@@ -132,7 +132,8 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  QFixed QFixed::fromFixed(int fixed)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QFixed9fromFixedEi', fixed)
+        'QtGui', 'ritual_ZN6QFixed9fromFixedEi', fixed,
+    )
     return QFixed._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -629,8 +630,9 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QFixed lhs, QFixed rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zeq6QFixedS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_Zeq6QFixedS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -657,8 +659,9 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(QFixed lhs, QFixed rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zne6QFixedS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_Zne6QFixedS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -685,8 +688,9 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(QFixed lhs, QFixed rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zlt6QFixedS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_Zlt6QFixedS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -713,8 +717,9 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(QFixed lhs, QFixed rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zgt6QFixedS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_Zgt6QFixedS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -741,8 +746,9 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(QFixed lhs, QFixed rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zle6QFixedS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_Zle6QFixedS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -769,8 +775,9 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(QFixed lhs, QFixed rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zge6QFixedS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_Zge6QFixedS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1116,7 +1123,8 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  QFixed::QFixed(int val, int a1)
     self._noteCreation(QFixed, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QFixedC1Eii', val, a1))
+        'QtGui', 'ritual_ZN6QFixedC1Eii', val, a1,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -1128,7 +1136,8 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  QFixed::QFixed()
     self._noteCreation(QFixed, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QFixedC1Ev'))
+        'QtGui', 'ritual_ZN6QFixedC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -1146,7 +1155,8 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  QFixed::QFixed(int i)
     self._noteCreation(QFixed, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QFixedC1Ei', i))
+        'QtGui', 'ritual_ZN6QFixedC1Ei', i,
+    ))
 
   @overload(float)
   def __init__(self, i: float) -> None:
@@ -1164,7 +1174,8 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  QFixed::QFixed(qreal i)
     self._noteCreation(QFixed, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QFixedC1Ed', i))
+        'QtGui', 'ritual_ZN6QFixedC1Ed', i,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFixed) -> None:
@@ -1183,7 +1194,8 @@ class QFixed(CuteMixin, metaclass=MetaCute):
     """
     #  QFixed::QFixed(const QFixed &other)
     self._noteCreation(QFixed, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QFixedC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN6QFixedC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1208,7 +1220,7 @@ class QFixed(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QFixed>': the list of QFixed, which 'QList[QFixed]' gives. It
 #  is made here, so that there is one as soon as there can be a QFixed.
-QList.createKind(
+QList.createSpecialization(
     QFixed, 'value',
     make='ritual_list_make_QFixed',
     add='ritual_list_add_QFixed',

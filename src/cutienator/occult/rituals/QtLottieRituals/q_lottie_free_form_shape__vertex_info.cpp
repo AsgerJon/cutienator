@@ -54,3 +54,14 @@ void ritual_list_drop_QLottieFreeFormShape__VertexInfo(
     QList<QLottieFreeFormShape::VertexInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QLottieFreeFormShape::VertexInfo::~VertexInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QLottieFreeFormShape10VertexInfoD1Ev(
+    QLottieFreeFormShape::VertexInfo *self) {
+  delete self;
+}

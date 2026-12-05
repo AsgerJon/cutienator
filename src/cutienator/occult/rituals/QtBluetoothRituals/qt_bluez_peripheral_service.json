@@ -30,6 +30,28 @@
     ],
     "ritual_set_24QtBluezPeripheralService18m_includedServices": [
       "nothing", "address", "address"
+    ],
+    "ritual_map_make_QMap_quint16_QtBluezPeripheralService_ptr": ["address"],
+    "ritual_map_put_QMap_quint16_QtBluezPeripheralService_ptr": [
+      "nothing", "address", "unsigned short", "address"
+    ],
+    "ritual_map_size_QMap_quint16_QtBluezPeripheralService_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMap_quint16_QtBluezPeripheralService_ptr": [
+      "unsigned short", "address", "long long"
+    ],
+    "ritual_map_value_QMap_quint16_QtBluezPeripheralService_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_quint16_QtBluezPeripheralService_ptr": [
+      "bool", "address", "unsigned short"
+    ],
+    "ritual_map_get_QMap_quint16_QtBluezPeripheralService_ptr": [
+      "address", "address", "unsigned short"
+    ],
+    "ritual_map_drop_QMap_quint16_QtBluezPeripheralService_ptr": [
+      "nothing", "address"
     ]
   }
 }

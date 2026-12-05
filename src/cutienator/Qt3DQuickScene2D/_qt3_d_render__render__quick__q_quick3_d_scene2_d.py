@@ -134,7 +134,8 @@ class QQuick3DScene2D(QObject):
     return Rituals.callFrom(
         'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender6Render5Quick15QQuick3DScene2D2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QQuick3DScene2D(QObject):
     self._noteCreation(QQuick3DScene2D, lambda: Rituals.callFrom(
         'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender6Render5Quick15QQuick3DScene2DC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

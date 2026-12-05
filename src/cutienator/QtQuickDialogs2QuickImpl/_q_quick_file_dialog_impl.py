@@ -159,8 +159,9 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
     #  QString QQuickFileDialogImpl::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
-        'ritual_ZN20QQuickFileDialogImpl2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN20QQuickFileDialogImpl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -194,7 +195,8 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN20QQuickFileDialogImpl21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickFileDialogImplAttached
     return QQuickFileDialogImplAttached._cuteAt(address)
 
@@ -536,7 +538,8 @@ class QQuickFileDialogImpl(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickFileDialogImpl, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN20QQuickFileDialogImplC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

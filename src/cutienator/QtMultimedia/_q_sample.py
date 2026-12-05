@@ -385,7 +385,8 @@ class QSample(CuteMixin, metaclass=MetaCute):
     #  QSample::QSample(QUrl url, QSampleCache *parent)
     self._noteCreation(QSample, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN7QSampleC1E4QUrlP12QSampleCache',
-        self._valueOf(url), self._addressOf(parent)))
+        self._valueOf(url), self._addressOf(parent),
+    ))
 
   @overload(QByteArray, QAudioFormat)
   def __init__(self, data: QByteArray, format: QAudioFormat) -> None:
@@ -409,7 +410,8 @@ class QSample(CuteMixin, metaclass=MetaCute):
     #  QSample::QSample(QByteArray data, QAudioFormat format)
     self._noteCreation(QSample, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN7QSampleC1E10QByteArray12QAudioFormat',
-        self._valueOf(data), self._valueOf(format)))
+        self._valueOf(data), self._valueOf(format),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -421,7 +423,8 @@ class QSample(CuteMixin, metaclass=MetaCute):
     """
     #  QSample::QSample()
     self._noteCreation(QSample, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN7QSampleC1Ev'))
+        'QtMultimedia', 'ritual_ZN7QSampleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSample) -> None:
@@ -440,7 +443,8 @@ class QSample(CuteMixin, metaclass=MetaCute):
     """
     #  QSample::QSample(const QSample &other)
     self._noteCreation(QSample, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN7QSampleC1ERKS_', self._valueOf(other)))
+        'QtMultimedia', 'ritual_ZN7QSampleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

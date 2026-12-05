@@ -128,7 +128,8 @@ class QQuickRoundButton(QQuickButton):
     #  QString QQuickRoundButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickRoundButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +237,8 @@ class QQuickRoundButton(QQuickButton):
     #  QQuickRoundButton::QQuickRoundButton(QQuickItem *parent)
     self._noteCreation(QQuickRoundButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickRoundButtonC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -87,7 +87,8 @@ class Sequence(QV4.ReferenceObject):
     """
     #  const QV4::VTable *QV4::Sequence::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48Sequence12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV48Sequence12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -120,7 +121,8 @@ class Sequence(QV4.ReferenceObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Sequence16defaultPrototypeEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -142,7 +144,8 @@ class Sequence(QV4.ReferenceObject):
     #  void QV4::Sequence::virtualDestroy(QV4::Heap::Base *b)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Sequence14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -188,8 +191,10 @@ class Sequence(QV4.ReferenceObject):
     given = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Sequence10virtualGetEPKNS_7ManagedENS_11PropertyKeyE'
-        'PKNS_5ValueEPb', CuteMixin._addressOf(that), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty))
+        'PKNS_5ValueEPb',
+        CuteMixin._addressOf(that), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -211,7 +216,8 @@ class Sequence(QV4.ReferenceObject):
     #  qint64 QV4::Sequence::virtualGetLength(const Managed *m)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Sequence16virtualGetLengthEPKNS_7ManagedE',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -254,9 +260,10 @@ class Sequence(QV4.ReferenceObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Sequence10virtualPutEPNS_7ManagedENS_11PropertyKeyER'
-        'KNS_5ValueEPS4_', CuteMixin._addressOf(that),
-        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
-        CuteMixin._addressOf(receiver))
+        'KNS_5ValueEPS4_',
+        CuteMixin._addressOf(that), CuteMixin._valueOf(id),
+        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'])
@@ -288,7 +295,9 @@ class Sequence(QV4.ReferenceObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Sequence21virtualDeletePropertyEPNS_7ManagedENS_11Pr'
-        'opertyKeyE', CuteMixin._addressOf(that), CuteMixin._valueOf(id))
+        'opertyKeyE',
+        CuteMixin._addressOf(that), CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   @overload(QV4.Managed, QV4.Managed)
@@ -319,7 +328,8 @@ class Sequence(QV4.ReferenceObject):
     #  bool QV4::Sequence::virtualIsEqualTo(Managed *that, Managed *other)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Sequence16virtualIsEqualToEPNS_7ManagedES2_',
-        CuteMixin._addressOf(that), CuteMixin._addressOf(other))
+        CuteMixin._addressOf(that), CuteMixin._addressOf(other),
+    )
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -361,7 +371,9 @@ class Sequence(QV4.ReferenceObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Sequence22virtualOwnPropertyKeysEPKNS_6ObjectEPNS_5V'
-        'alueE', CuteMixin._addressOf(m), CuteMixin._addressOf(target))
+        'alueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   @staticmethod
@@ -405,7 +417,9 @@ class Sequence(QV4.ReferenceObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Sequence15virtualMetacallEPNS_6ObjectEN11QMetaObject'
-        '4CallEiPPv', CuteMixin._addressOf(object), call.value, index, a[0])
+        '4CallEiPPv',
+        CuteMixin._addressOf(object), call.value, index, a[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

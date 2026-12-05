@@ -162,7 +162,8 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaElementOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK20QOpcUaElementOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -193,7 +194,8 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaElementOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK20QOpcUaElementOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -220,7 +222,8 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaElementOperand::QOpcUaElementOperand()
     self._noteCreation(QOpcUaElementOperand, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1Ev'))
+        'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QOpcUaElementOperand) -> None:
@@ -243,7 +246,8 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QOpcUaElementOperand, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(int)
   def __init__(self, index: int) -> None:
@@ -263,7 +267,8 @@ class QOpcUaElementOperand(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaElementOperand::QOpcUaElementOperand(quint32 index)
     self._noteCreation(QOpcUaElementOperand, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1Ej', index))
+        'QtOpcUa', 'ritual_ZN20QOpcUaElementOperandC1Ej', index,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

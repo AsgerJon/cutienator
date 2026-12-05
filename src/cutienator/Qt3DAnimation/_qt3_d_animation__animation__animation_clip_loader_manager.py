@@ -102,8 +102,8 @@ class AnimationClipLoaderManager(CuteMixin, metaclass=MetaCute):
     #      AnimationClipLoaderManager()
     self._noteCreation(AnimationClipLoaderManager, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation26AnimationClipLoaderManagerC1E'
-        'v'))
+        'ritual_ZN13Qt3DAnimation9Animation26AnimationClipLoaderManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

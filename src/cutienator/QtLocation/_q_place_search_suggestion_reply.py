@@ -124,7 +124,8 @@ class QPlaceSearchSuggestionReply(QPlaceReply):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QPlaceSearchSuggestionReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +279,8 @@ class QPlaceSearchSuggestionReply(QPlaceReply):
     #      *parent)
     self._noteCreation(QPlaceSearchSuggestionReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QPlaceSearchSuggestionReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

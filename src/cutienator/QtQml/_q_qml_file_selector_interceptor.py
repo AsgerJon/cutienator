@@ -213,7 +213,9 @@ class QQmlFileSelectorInterceptor(QQmlAbstractUrlInterceptor):
     self._noteCreation(QQmlFileSelectorInterceptor, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN27QQmlFileSelectorInterceptorC1EP23QQmlFileSelectorPrivat'
-        'e', self._addressOf(pd)))
+        'e',
+        self._addressOf(pd),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlFileSelectorInterceptor) -> None:
@@ -236,7 +238,8 @@ class QQmlFileSelectorInterceptor(QQmlAbstractUrlInterceptor):
     #      QQmlFileSelectorInterceptor &other)
     self._noteCreation(QQmlFileSelectorInterceptor, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN27QQmlFileSelectorInterceptorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

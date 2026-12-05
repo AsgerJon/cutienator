@@ -578,7 +578,8 @@ class QCalendarLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendarLocale::QCalendarLocale()
     self._noteCreation(QCalendarLocale, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QCalendarLocaleC1Ev'))
+        'QtCore', 'ritual_ZN15QCalendarLocaleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCalendarLocale) -> None:
@@ -598,7 +599,8 @@ class QCalendarLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendarLocale::QCalendarLocale(const QCalendarLocale &other)
     self._noteCreation(QCalendarLocale, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QCalendarLocaleC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN15QCalendarLocaleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

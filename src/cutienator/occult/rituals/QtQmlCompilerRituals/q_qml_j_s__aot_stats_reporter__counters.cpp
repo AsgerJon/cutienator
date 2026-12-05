@@ -57,3 +57,14 @@ void ritual_set_6QQmlJS16AotStatsReporter8Counters8codegens(
     int value) {
   self->codegens = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJS::AotStatsReporter::Counters::~Counters()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN6QQmlJS16AotStatsReporter8CountersD1Ev(
+    QQmlJS::AotStatsReporter::Counters *self) {
+  delete self;
+}

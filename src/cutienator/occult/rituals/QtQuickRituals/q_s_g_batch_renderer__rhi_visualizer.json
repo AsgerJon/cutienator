@@ -44,6 +44,12 @@
     ],
     "ritual_set_16QSGBatchRenderer13RhiVisualizer17m_randomGenerator": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13RhiVisualizer11m_pipelines": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13RhiVisualizer11m_pipelines": [
+      "nothing", "address", "address"
     ]
   }
 }

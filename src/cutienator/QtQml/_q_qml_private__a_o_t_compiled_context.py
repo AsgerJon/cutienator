@@ -144,8 +144,10 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate18AOTCompiledContext4markEP7QObjectPN3QV49Ma'
-        'rkStackE', CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(markStack))
+        'rkStackE',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(markStack),
+    )
 
   @staticmethod
   @overload(QVariant, WAIT['QV4.MarkStack'])
@@ -174,8 +176,9 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate18AOTCompiledContext4markERK8QVariantPN3QV49'
-        'MarkStackE', CuteMixin._valueOf(variant),
-        CuteMixin._addressOf(markStack))
+        'MarkStackE',
+        CuteMixin._valueOf(variant), CuteMixin._addressOf(markStack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1611,7 +1614,8 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::AOTCompiledContext::AOTCompiledContext()
     self._noteCreation(AOTCompiledContext, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlPrivate18AOTCompiledContextC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlPrivate18AOTCompiledContextC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AOTCompiledContext) -> None:
@@ -1635,7 +1639,8 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::AOTCompiledContext &other)
     self._noteCreation(AOTCompiledContext, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlPrivate18AOTCompiledContextC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

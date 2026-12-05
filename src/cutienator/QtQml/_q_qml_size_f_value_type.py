@@ -218,7 +218,8 @@ class QQmlSizeFValueType(QSizeF):
     """
     #  QQmlSizeFValueType::QQmlSizeFValueType()
     self._noteCreation(QQmlSizeFValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlSizeFValueTypeC1Ev'))
+        'QtQml', 'ritual_ZN18QQmlSizeFValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlSizeFValueType) -> None:
@@ -241,7 +242,8 @@ class QQmlSizeFValueType(QSizeF):
     #      &other)
     self._noteCreation(QQmlSizeFValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlSizeFValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QSizeF)
   def __init__(self, size: QSizeF) -> None:
@@ -263,7 +265,8 @@ class QQmlSizeFValueType(QSizeF):
     #  QQmlSizeFValueType::QQmlSizeFValueType(const QSizeF &size)
     self._noteCreation(QQmlSizeFValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlSizeFValueTypeC1ERK6QSizeF',
-        self._valueOf(size)))
+        self._valueOf(size),
+    ))
 
   @overload(QSize)
   def __init__(self, size: QSize) -> None:
@@ -284,7 +287,8 @@ class QQmlSizeFValueType(QSizeF):
     #  QQmlSizeFValueType::QQmlSizeFValueType(const QSize &size)
     self._noteCreation(QQmlSizeFValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlSizeFValueTypeC1ERK5QSize',
-        self._valueOf(size)))
+        self._valueOf(size),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

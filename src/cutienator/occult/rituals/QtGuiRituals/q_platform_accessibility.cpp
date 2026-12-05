@@ -253,3 +253,33 @@ void ritual_set_22QPlatformAccessibility8m_active(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member std::optional<bool>
+//      QPlatformAccessibility::m_activeNotificationState
+extern "C" Q_DECL_EXPORT
+bool *ritual_get_22QPlatformAccessibility25m_activeNotificationState(
+    QPlatformAccessibility *self) {
+  static thread_local bool held;
+  return [](const std::optional<bool> &given) -> bool * {
+    if (!given) return nullptr;
+    held = static_cast<bool>(*given);
+    return &held;
+  }(self->m_activeNotificationState);
+}
+
+//  writes the data member std::optional<bool>
+//      QPlatformAccessibility::m_activeNotificationState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformAccessibility25m_activeNotificationState(
+    QPlatformAccessibility *self,
+    const bool *value) {
+  self->m_activeNotificationState = value ? std::optional<bool>(static_cast<bool>(*value)) : std::optional<bool>();
+}
+
+#endif  // QT_CONFIG(accessibility)

@@ -542,3 +542,22 @@ void ritual_set_11QQmlImports16m_unqualifiedset(
     const QQmlImportNamespace *value) {
   self->m_unqualifiedset = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QTypeRevision QQmlImports::addImplicitImport(QQmlTypeLoader *typeLoader,
+//      QString *localQmldir, QList<QQmlError> *errors)
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_ZN11QQmlImports17addImplicitImportEP14QQmlTypeLoaderP7QStringP5QListI9QQmlErrorE(
+    QQmlImports *self,
+    QQmlTypeLoader *typeLoader,
+    QString *localQmldir,
+    QList<QQmlError> *errors) {
+  return new QTypeRevision(
+      self->addImplicitImport(
+          typeLoader,
+          localQmldir,
+          errors));
+}

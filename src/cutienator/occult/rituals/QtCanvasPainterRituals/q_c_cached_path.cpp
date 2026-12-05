@@ -68,3 +68,72 @@ void ritual_set_12QCCachedPath13commandsCount(
     int value) {
   self->commandsCount = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<uint, QCCachedPath>: QHash<uint, QCCachedPath>()
+extern "C" Q_DECL_EXPORT
+QHash<uint, QCCachedPath> *ritual_map_make_QHash_quint32_QCCachedPath() {
+  return new QHash<uint, QCCachedPath>();
+}
+
+//  QHash<uint, QCCachedPath>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint32_QCCachedPath(
+    QHash<uint, QCCachedPath> *self,
+    uint key,
+    const QCCachedPath *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<uint, QCCachedPath>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint32_QCCachedPath(
+    const QHash<uint, QCCachedPath> *self) {
+  return self->size();
+}
+
+//  QHash<uint, QCCachedPath>: the key at a place
+extern "C" Q_DECL_EXPORT
+uint ritual_map_key_QHash_quint32_QCCachedPath(
+    const QHash<uint, QCCachedPath> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<uint, QCCachedPath>: the value at a place
+extern "C" Q_DECL_EXPORT
+QCCachedPath *ritual_map_value_QHash_quint32_QCCachedPath(
+    const QHash<uint, QCCachedPath> *self,
+    long long index) {
+  return new QCCachedPath(*std::next(self->constBegin(), index));
+}
+
+//  QHash<uint, QCCachedPath>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint32_QCCachedPath(
+    const QHash<uint, QCCachedPath> *self,
+    uint key) {
+  return self->contains(key);
+}
+
+//  QHash<uint, QCCachedPath>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QCCachedPath *ritual_map_get_QHash_quint32_QCCachedPath(
+    const QHash<uint, QCCachedPath> *self,
+    uint key) {
+  return new QCCachedPath(self->value(key));
+}
+
+//  QHash<uint, QCCachedPath>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint32_QCCachedPath(
+    QHash<uint, QCCachedPath> *self) {
+  delete self;
+}

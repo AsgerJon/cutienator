@@ -125,6 +125,12 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation13AnimationClip27m_dependingBlendedAnimators": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation13AnimationClip13loadAnimationEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation13AnimationClip20loadAnimationFromUrlEv": [
+      "nothing", "address"
     ]
   }
 }

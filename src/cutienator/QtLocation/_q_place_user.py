@@ -216,7 +216,8 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QPlaceUser &lhs, const QPlaceUser &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK10QPlaceUserS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -245,7 +246,8 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QPlaceUser &lhs, const QPlaceUser &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK10QPlaceUserS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -270,7 +272,8 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceUser::QPlaceUser()
     self._noteCreation(QPlaceUser, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN10QPlaceUserC1Ev'))
+        'QtLocation', 'ritual_ZN10QPlaceUserC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceUser) -> None:
@@ -289,7 +292,8 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceUser::QPlaceUser(const QPlaceUser &other)
     self._noteCreation(QPlaceUser, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN10QPlaceUserC1ERKS_', self._valueOf(other)))
+        'QtLocation', 'ritual_ZN10QPlaceUserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,10 +335,9 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     )
 
 
-#  Qt's 'QMap<QString, QPlaceUser>': the QMap from text to QPlaceUser, which
-#  'QMap[str, QPlaceUser]' gives. It is completed here, in the file of the
-#  class of its values.
-QMap.createKind(
+#  Qt's 'QMap<QString, QPlaceUser>', which 'QMap[str, QPlaceUser]' gives. It
+#  is completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     str, QPlaceUser, 'value',
     make='ritual_map_make_QMap_QString_QPlaceUser',
     put='ritual_map_put_QMap_QString_QPlaceUser',

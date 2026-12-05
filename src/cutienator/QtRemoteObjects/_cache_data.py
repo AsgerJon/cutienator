@@ -318,7 +318,9 @@ class CacheData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CacheData, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN9CacheDataC1EP39QAbstractItemModelReplicaImplementationPS'
-        '_', self._addressOf(model), self._addressOf(parentItem)))
+        '_',
+        self._addressOf(model), self._addressOf(parentItem),
+    ))
 
   @overload(THIS)
   def __init__(self, other: CacheData) -> None:
@@ -338,7 +340,8 @@ class CacheData(CuteMixin, metaclass=MetaCute):
     #  CacheData::CacheData(const CacheData &other)
     self._noteCreation(CacheData, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN9CacheDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

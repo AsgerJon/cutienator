@@ -132,7 +132,8 @@ class QPlaceSearchSuggestionReplyUnsupported(QPlaceSearchSuggestionReply):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN38QPlaceSearchSuggestionReplyUnsupported2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +231,9 @@ class QPlaceSearchSuggestionReplyUnsupported(QPlaceSearchSuggestionReply):
         QPlaceSearchSuggestionReplyUnsupported, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN38QPlaceSearchSuggestionReplyUnsupportedC1EP19QPlaceM'
-            'anagerEngine', self._addressOf(parent)))
+            'anagerEngine',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

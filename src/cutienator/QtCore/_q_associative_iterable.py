@@ -230,7 +230,8 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     """
     #  QAssociativeIterable::QAssociativeIterable()
     self._noteCreation(QAssociativeIterable, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QAssociativeIterableC1Ev'))
+        'QtCore', 'ritual_ZN20QAssociativeIterableC1Ev',
+    ))
 
   @overload(QMetaAssociation, QMetaType, object)
   def __init__(
@@ -272,8 +273,9 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAssociativeIterable, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QAssociativeIterableC1ERK16QMetaAssociationRK9QMetaType'
-        'Pv', self._valueOf(metaAssociation), self._valueOf(metaType),
-        iterable[0]))
+        'Pv',
+        self._valueOf(metaAssociation), self._valueOf(metaType), iterable[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

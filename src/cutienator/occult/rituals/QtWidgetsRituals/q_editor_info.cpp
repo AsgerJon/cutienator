@@ -59,3 +59,80 @@ void ritual_set_11QEditorInfo8isStatic(QEditorInfo *self, bool value) {
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: QHash<QPersistentModelIndex,
+//      QEditorInfo>()
+extern "C" Q_DECL_EXPORT
+QHash<QPersistentModelIndex, QEditorInfo> *ritual_map_make_QHash_QPersistentModelIndex_QEditorInfo() {
+  return new QHash<QPersistentModelIndex, QEditorInfo>();
+}
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QPersistentModelIndex_QEditorInfo(
+    QHash<QPersistentModelIndex, QEditorInfo> *self,
+    const QPersistentModelIndex *key,
+    const QEditorInfo *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QPersistentModelIndex_QEditorInfo(
+    const QHash<QPersistentModelIndex, QEditorInfo> *self) {
+  return self->size();
+}
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: the key at a place
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_map_key_QHash_QPersistentModelIndex_QEditorInfo(
+    const QHash<QPersistentModelIndex, QEditorInfo> *self,
+    long long index) {
+  return new QPersistentModelIndex(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: the value at a place
+extern "C" Q_DECL_EXPORT
+QEditorInfo *ritual_map_value_QHash_QPersistentModelIndex_QEditorInfo(
+    const QHash<QPersistentModelIndex, QEditorInfo> *self,
+    long long index) {
+  return new QEditorInfo(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QPersistentModelIndex_QEditorInfo(
+    const QHash<QPersistentModelIndex, QEditorInfo> *self,
+    const QPersistentModelIndex *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QEditorInfo *ritual_map_get_QHash_QPersistentModelIndex_QEditorInfo(
+    const QHash<QPersistentModelIndex, QEditorInfo> *self,
+    const QPersistentModelIndex *key) {
+  return new QEditorInfo(self->value(*key));
+}
+
+//  QHash<QPersistentModelIndex, QEditorInfo>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QPersistentModelIndex_QEditorInfo(
+    QHash<QPersistentModelIndex, QEditorInfo> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

@@ -1668,3 +1668,35 @@ void ritual_own_ZN14QQmlPartsModel15setWatchedRolesERK5QListI10QByteArrayE(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QMultiHash<QObject *, QQuickPackage *>
+//      QQmlPartsModel::m_packaged
+extern "C" Q_DECL_EXPORT
+QMultiHash<QObject *, QQuickPackage *> *ritual_get_14QQmlPartsModel10m_packaged(
+    QQmlPartsModel *self) {
+  return &self->m_packaged;
+}
+
+//  writes the data member QMultiHash<QObject *, QQuickPackage *>
+//      QQmlPartsModel::m_packaged
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel10m_packaged(
+    QQmlPartsModel *self,
+    const QMultiHash<QObject *, QQuickPackage *> *value) {
+  self->m_packaged = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

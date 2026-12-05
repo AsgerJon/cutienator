@@ -420,7 +420,8 @@ class QSGGeometryNode(QSGBasicGeometryNode):
     """
     #  QSGGeometryNode::QSGGeometryNode()
     self._noteCreation(QSGGeometryNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN15QSGGeometryNodeC1Ev'))
+        'QtQuick', 'ritual_ZN15QSGGeometryNodeC1Ev',
+    ))
 
   @overload(QSGGeometryNodePrivate)
   def __init__(self, dd: QSGGeometryNodePrivate) -> None:
@@ -442,7 +443,8 @@ class QSGGeometryNode(QSGBasicGeometryNode):
     #  QSGGeometryNode::QSGGeometryNode(QSGGeometryNodePrivate &dd)
     self._noteCreation(QSGGeometryNode, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QSGGeometryNodeC1ER22QSGGeometryNodePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,10 +467,10 @@ class QSGGeometryNode(QSGBasicGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<int, QSGGeometryNode *>': the QHash from a number to
-#  QSGGeometryNode, which 'QHash[int, QSGGeometryNode]' gives. It is
-#  completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QSGGeometryNode *>', which 'QHash[int, QSGGeometryNode]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
     int, QSGGeometryNode, 'address',
     make='ritual_map_make_QHash_int_QSGGeometryNode_ptr',
     put='ritual_map_put_QHash_int_QSGGeometryNode_ptr',

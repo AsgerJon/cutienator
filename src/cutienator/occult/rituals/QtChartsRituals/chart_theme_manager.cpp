@@ -423,3 +423,57 @@ void ritual_set_17ChartThemeManager7m_chart(
     QChart *value) {
   self->m_chart = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCharts/qabstractseries.h>
+#include <QtCharts/qabstractaxis.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  int ChartThemeManager::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN17ChartThemeManager11qt_metacallEN11QMetaObject4CallEiPPv(
+    ChartThemeManager *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap() const
+extern "C" Q_DECL_EXPORT
+QHash<QAbstractSeries *, int> *ritual_ZNK17ChartThemeManager9seriesMapEv(
+    const ChartThemeManager *self) {
+  return new QHash<QAbstractSeries *, int>(self->seriesMap());
+}
+
+//  reads the data member QHash<QAbstractSeries *, int>
+//      ChartThemeManager::m_seriesMap
+extern "C" Q_DECL_EXPORT
+QHash<QAbstractSeries *, int> *ritual_get_17ChartThemeManager11m_seriesMap(
+    ChartThemeManager *self) {
+  return &self->m_seriesMap;
+}
+
+//  writes the data member QHash<QAbstractSeries *, int>
+//      ChartThemeManager::m_seriesMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ChartThemeManager11m_seriesMap(
+    ChartThemeManager *self,
+    const QHash<QAbstractSeries *, int> *value) {
+  self->m_seriesMap = *value;
+}
+
+//  writes the data member QList<QAbstractAxis *>
+//      ChartThemeManager::m_axisList
+extern "C" Q_DECL_EXPORT
+void ritual_set_17ChartThemeManager10m_axisList(
+    ChartThemeManager *self,
+    const QList<QAbstractAxis *> *value) {
+  self->m_axisList = *value;
+}

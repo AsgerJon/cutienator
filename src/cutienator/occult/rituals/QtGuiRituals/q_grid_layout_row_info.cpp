@@ -121,3 +121,16 @@ void ritual_set_18QGridLayoutRowInfo5boxes(
     const QList<QGridLayoutBox> *value) {
   self->boxes = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QGridLayoutRowInfo::insertOrRemoveRows(int row, int delta)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QGridLayoutRowInfo18insertOrRemoveRowsEii(
+    QGridLayoutRowInfo *self,
+    int row,
+    int delta) {
+  self->insertOrRemoveRows(row, delta);
+}

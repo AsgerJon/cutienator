@@ -138,7 +138,8 @@ class QXmlLocator(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlLocator::QXmlLocator()
     self._noteCreation(QXmlLocator, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QXmlLocatorC1Ev'))
+        'QtCore5Compat', 'ritual_ZN11QXmlLocatorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

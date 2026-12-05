@@ -130,7 +130,8 @@ class QQuickFrameAnimation(QObject, QQmlParserStatus):
     #  QString QQuickFrameAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickFrameAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,7 +373,8 @@ class QQuickFrameAnimation(QObject, QQmlParserStatus):
     #  QQuickFrameAnimation::QQuickFrameAnimation(QObject *parent)
     self._noteCreation(QQuickFrameAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickFrameAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

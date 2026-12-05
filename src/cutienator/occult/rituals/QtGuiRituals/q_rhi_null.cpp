@@ -4301,3 +4301,56 @@ QList<QSize> *ritual_own_ZNK8QRhiNull21supportedShadingRatesEi(
       self->QRhiNull::supportedShadingRates(
           sampleCount));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QRhi::FrameOpResult QRhiNull::beginOffscreenFrame(QRhiCommandBuffer **cb,
+//      QRhi::BeginFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN8QRhiNull19beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE(
+    QRhiNull *self,
+    QRhiCommandBuffer **cb,
+    int flags) {
+  return self->beginOffscreenFrame(
+      cb,
+      QFlags<QRhi::BeginFrameFlag>::fromInt(flags));
+}
+
+//  void QRhiNull::setShaderResources(QRhiCommandBuffer *cb,
+//      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+//      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8QRhiNull18setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE(
+    QRhiNull *self,
+    QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb,
+    int dynamicOffsetCount,
+    const QRhiCommandBuffer::DynamicOffset *dynamicOffsets) {
+  self->setShaderResources(cb, srb, dynamicOffsetCount, dynamicOffsets);
+}
+
+//  void QRhiNull::setVertexInput(QRhiCommandBuffer *cb, int startBinding,
+//      int bindingCount, const QRhiCommandBuffer::VertexInput *bindings,
+//      QRhiBuffer *indexBuf, quint32 indexOffset,
+//      QRhiCommandBuffer::IndexFormat indexFormat)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8QRhiNull14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE(
+    QRhiNull *self,
+    QRhiCommandBuffer *cb,
+    int startBinding,
+    int bindingCount,
+    const QRhiCommandBuffer::VertexInput *bindings,
+    QRhiBuffer *indexBuf,
+    quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat) {
+  self->setVertexInput(
+      cb,
+      startBinding,
+      bindingCount,
+      bindings,
+      indexBuf,
+      indexOffset,
+      indexFormat);
+}

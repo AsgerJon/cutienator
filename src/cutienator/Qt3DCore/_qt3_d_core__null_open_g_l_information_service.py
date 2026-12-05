@@ -146,7 +146,8 @@ class NullOpenGLInformationService(Qt3DCore.QOpenGLInformationService):
     self._noteCreation(
         NullOpenGLInformationService, lambda: Rituals.callFrom(
             'Qt3DCore',
-            'ritual_ZN8Qt3DCore28NullOpenGLInformationServiceC1Ev'))
+            'ritual_ZN8Qt3DCore28NullOpenGLInformationServiceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

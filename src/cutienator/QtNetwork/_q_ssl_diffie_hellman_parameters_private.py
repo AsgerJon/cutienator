@@ -220,8 +220,8 @@ class QSslDiffieHellmanParametersPrivate(QSharedData):
     #      QSslDiffieHellmanParametersPrivate()
     self._noteCreation(
         QSslDiffieHellmanParametersPrivate, lambda: Rituals.callFrom(
-            'QtNetwork',
-            'ritual_ZN34QSslDiffieHellmanParametersPrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN34QSslDiffieHellmanParametersPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSslDiffieHellmanParametersPrivate) -> None:
@@ -248,7 +248,8 @@ class QSslDiffieHellmanParametersPrivate(QSharedData):
         QSslDiffieHellmanParametersPrivate, lambda: Rituals.callFrom(
             'QtNetwork',
             'ritual_ZN34QSslDiffieHellmanParametersPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

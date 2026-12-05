@@ -78,7 +78,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QGenericPluginFactory::keys()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QGenericPluginFactory4keysEv')
+        'QtGui', 'ritual_ZN21QGenericPluginFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -110,7 +111,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     #      QString &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN21QGenericPluginFactory6createERK7QStringS2_',
-        key, specification)
+        key, specification,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -179,7 +181,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QGenericPluginFactory::QGenericPluginFactory()
     self._noteCreation(QGenericPluginFactory, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QGenericPluginFactoryC1Ev'))
+        'QtGui', 'ritual_ZN21QGenericPluginFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGenericPluginFactory) -> None:
@@ -202,7 +205,8 @@ class QGenericPluginFactory(CuteMixin, metaclass=MetaCute):
     #      QGenericPluginFactory &other)
     self._noteCreation(QGenericPluginFactory, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QGenericPluginFactoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

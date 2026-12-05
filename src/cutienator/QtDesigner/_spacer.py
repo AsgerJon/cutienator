@@ -146,8 +146,9 @@ class Spacer(QWidget):
     """
     #  QString Spacer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN6Spacer2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtDesigner', 'ritual_ZN6Spacer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,7 +536,8 @@ class Spacer(QWidget):
     #  Spacer::Spacer(QWidget *parent)
     self._noteCreation(Spacer, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN6SpacerC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

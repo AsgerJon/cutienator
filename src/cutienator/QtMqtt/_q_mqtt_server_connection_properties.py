@@ -376,7 +376,8 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
     #  QMqttServerConnectionProperties::QMqttServerConnectionProperties()
     self._noteCreation(
         QMqttServerConnectionProperties, lambda: Rituals.callFrom(
-            'QtMqtt', 'ritual_ZN31QMqttServerConnectionPropertiesC1Ev'))
+            'QtMqtt', 'ritual_ZN31QMqttServerConnectionPropertiesC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, rhs: QMqttServerConnectionProperties) -> None:
@@ -400,7 +401,8 @@ class QMqttServerConnectionProperties(QMqttConnectionProperties):
     self._noteCreation(
         QMqttServerConnectionProperties, lambda: Rituals.callFrom(
             'QtMqtt', 'ritual_ZN31QMqttServerConnectionPropertiesC1ERKS_',
-            self._valueOf(rhs)))
+            self._valueOf(rhs),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

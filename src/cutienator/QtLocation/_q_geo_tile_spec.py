@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList, QSet
+from ..QtCore import QHash, QList, QSet
 
 
 class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
@@ -329,7 +329,8 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QGeoTileSpec &lhs, const QGeoTileSpec &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK12QGeoTileSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -358,7 +359,8 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QGeoTileSpec &lhs, const QGeoTileSpec &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK12QGeoTileSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -387,7 +389,8 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QGeoTileSpec &lhs, const QGeoTileSpec &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZltRK12QGeoTileSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -412,7 +415,8 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoTileSpec::QGeoTileSpec()
     self._noteCreation(QGeoTileSpec, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN12QGeoTileSpecC1Ev'))
+        'QtLocation', 'ritual_ZN12QGeoTileSpecC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoTileSpec) -> None:
@@ -431,8 +435,8 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoTileSpec::QGeoTileSpec(const QGeoTileSpec &other)
     self._noteCreation(QGeoTileSpec, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN12QGeoTileSpecC1ERKS_',
-        self._valueOf(other)))
+        'QtLocation', 'ritual_ZN12QGeoTileSpecC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str, int, int, int, int)
   @overload(str, int, int, int, int, int)
@@ -476,8 +480,9 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     #  QGeoTileSpec::QGeoTileSpec(const QString &plugin, int mapId, int zoom,
     #      int x, int y, int version)
     self._noteCreation(QGeoTileSpec, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN12QGeoTileSpecC1ERK7QStringiiiii', plugin,
-        mapId, zoom, x, y, version))
+        'QtLocation', 'ritual_ZN12QGeoTileSpecC1ERK7QStringiiiii',
+        plugin, mapId, zoom, x, y, version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,7 +527,7 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QSet<QGeoTileSpec>': the set of QGeoTileSpec, which
 #  'QSet[QGeoTileSpec]' gives. It is made here, so that there is one as soon
 #  as there can be a QGeoTileSpec.
-QSet.createKind(
+QSet.createSpecialization(
     QGeoTileSpec, 'value',
     make='ritual_qset_make_QGeoTileSpec',
     add='ritual_qset_add_QGeoTileSpec',
@@ -535,11 +540,47 @@ QSet.createKind(
 #  Qt's 'QList<QGeoTileSpec>': the list of QGeoTileSpec, which
 #  'QList[QGeoTileSpec]' gives. It is made here, so that there is one as soon
 #  as there can be a QGeoTileSpec.
-QList.createKind(
+QList.createSpecialization(
     QGeoTileSpec, 'value',
     make='ritual_list_make_QGeoTileSpec',
     add='ritual_list_add_QGeoTileSpec',
     size='ritual_list_size_QGeoTileSpec',
     at='ritual_list_at_QGeoTileSpec',
     drop='ritual_list_drop_QGeoTileSpec',
+)
+
+
+#  Qt's 'QHash<QGeoTileSpec, QSGImageNode *>', which 'QHash[QGeoTileSpec,
+#  QSGImageNode]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from ..QtQuick import QSGImageNode
+QHash.createSpecialization(
+    QGeoTileSpec, QSGImageNode, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QGeoTileSpec_QSGImageNode_ptr',
+    put='ritual_map_put_QHash_QGeoTileSpec_QSGImageNode_ptr',
+    size='ritual_map_size_QHash_QGeoTileSpec_QSGImageNode_ptr',
+    key='ritual_map_key_QHash_QGeoTileSpec_QSGImageNode_ptr',
+    value='ritual_map_value_QHash_QGeoTileSpec_QSGImageNode_ptr',
+    has='ritual_map_has_QHash_QGeoTileSpec_QSGImageNode_ptr',
+    get='ritual_map_get_QHash_QGeoTileSpec_QSGImageNode_ptr',
+    drop='ritual_map_drop_QHash_QGeoTileSpec_QSGImageNode_ptr',
+)
+
+
+#  Qt's 'QHash<QGeoTileSpec, QSGTexture *>', which 'QHash[QGeoTileSpec,
+#  QSGTexture]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from ..QtQuick import QSGTexture
+QHash.createSpecialization(
+    QGeoTileSpec, QSGTexture, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QGeoTileSpec_QSGTexture_ptr',
+    put='ritual_map_put_QHash_QGeoTileSpec_QSGTexture_ptr',
+    size='ritual_map_size_QHash_QGeoTileSpec_QSGTexture_ptr',
+    key='ritual_map_key_QHash_QGeoTileSpec_QSGTexture_ptr',
+    value='ritual_map_value_QHash_QGeoTileSpec_QSGTexture_ptr',
+    has='ritual_map_has_QHash_QGeoTileSpec_QSGTexture_ptr',
+    get='ritual_map_get_QHash_QGeoTileSpec_QSGTexture_ptr',
+    drop='ritual_map_drop_QHash_QGeoTileSpec_QSGTexture_ptr',
 )

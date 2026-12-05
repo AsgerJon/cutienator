@@ -474,7 +474,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
           QOpcUaMonitoringParameters.DataChangeFilter,
           lambda: Rituals.callFrom(
               'QtOpcUa',
-              'ritual_ZN26QOpcUaMonitoringParameters16DataChangeFilterC1Ev'))
+              'ritual_ZN26QOpcUaMonitoringParameters16DataChangeFilterC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -504,7 +505,9 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtOpcUa',
               'ritual_ZN26QOpcUaMonitoringParameters16DataChangeFilterC1ERK'
-              'S0_', self._valueOf(rhs)))
+              'S0_',
+              self._valueOf(rhs),
+          ))
 
     @overload(DataChangeTrigger, DeadbandType, float)
     def __init__(
@@ -542,8 +545,9 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtOpcUa',
               'ritual_ZN26QOpcUaMonitoringParameters16DataChangeFilterC1ENS'
-              '0_17DataChangeTriggerENS0_12DeadbandTypeEd', trigger.value,
-              deadbandType.value, deadbandValue))
+              '0_17DataChangeTriggerENS0_12DeadbandTypeEd',
+              trigger.value, deadbandType.value, deadbandValue,
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -925,7 +929,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QOpcUaMonitoringParameters.EventFilter, lambda: Rituals.callFrom(
               'QtOpcUa',
-              'ritual_ZN26QOpcUaMonitoringParameters11EventFilterC1Ev'))
+              'ritual_ZN26QOpcUaMonitoringParameters11EventFilterC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, rhs: QOpcUaMonitoringParameters.EventFilter) -> None:
@@ -950,7 +955,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
           QOpcUaMonitoringParameters.EventFilter, lambda: Rituals.callFrom(
               'QtOpcUa',
               'ritual_ZN26QOpcUaMonitoringParameters11EventFilterC1ERKS0_',
-              self._valueOf(rhs)))
+              self._valueOf(rhs),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1792,7 +1798,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaMonitoringParameters::QOpcUaMonitoringParameters()
     self._noteCreation(QOpcUaMonitoringParameters, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN26QOpcUaMonitoringParametersC1Ev'))
+        'QtOpcUa', 'ritual_ZN26QOpcUaMonitoringParametersC1Ev',
+    ))
 
   @overload(float)
   @overload(float, SubscriptionType)
@@ -1831,7 +1838,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaMonitoringParameters, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN26QOpcUaMonitoringParametersC1EdNS_16SubscriptionTypeEj',
-        publishingInterval, subscriptionType.value, subscriptionId))
+        publishingInterval, subscriptionType.value, subscriptionId,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaMonitoringParameters) -> None:
@@ -1854,7 +1862,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
     #      QOpcUaMonitoringParameters &other)
     self._noteCreation(QOpcUaMonitoringParameters, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN26QOpcUaMonitoringParametersC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

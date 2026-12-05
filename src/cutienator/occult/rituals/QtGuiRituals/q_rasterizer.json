@@ -8,6 +8,18 @@
     "ritual_ZN11QRasterizerD1Ev": ["nothing", "address"],
     "ritual_ZN11QRasterizerC1ERKS_": ["address", "address"],
     "ritual_get_11QRasterizer1d": ["address", "address"],
-    "ritual_set_11QRasterizer1d": ["nothing", "address", "address"]
+    "ritual_set_11QRasterizer1d": ["nothing", "address", "address"],
+    "ritual_ZN11QRasterizer14setAntialiasedEb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_ZN11QRasterizer11setClipRectERK5QRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN11QRasterizer10initializeEPFviPK11QT_FT_Span_PvES3_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN11QRasterizer13rasterizeLineERK7QPointFS2_db": [
+      "nothing", "address", "address", "address", "double", "bool"
+    ]
   }
 }

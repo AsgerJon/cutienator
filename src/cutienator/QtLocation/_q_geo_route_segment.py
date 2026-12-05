@@ -367,7 +367,8 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK16QGeoRouteSegmentS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -397,7 +398,8 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK16QGeoRouteSegmentS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -423,7 +425,8 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoRouteSegment::QGeoRouteSegment()
     self._noteCreation(QGeoRouteSegment, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN16QGeoRouteSegmentC1Ev'))
+        'QtLocation', 'ritual_ZN16QGeoRouteSegmentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteSegment) -> None:
@@ -444,7 +447,8 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
     #  QGeoRouteSegment::QGeoRouteSegment(const QGeoRouteSegment &other)
     self._noteCreation(QGeoRouteSegment, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN16QGeoRouteSegmentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,7 +493,7 @@ class QGeoRouteSegment(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGeoRouteSegment>': the list of QGeoRouteSegment, which
 #  'QList[QGeoRouteSegment]' gives. It is made here, so that there is one as
 #  soon as there can be a QGeoRouteSegment.
-QList.createKind(
+QList.createSpecialization(
     QGeoRouteSegment, 'value',
     make='ritual_list_make_QGeoRouteSegment',
     add='ritual_list_add_QGeoRouteSegment',

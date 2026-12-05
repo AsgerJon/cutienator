@@ -371,7 +371,8 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  ConeGeometry::GeometryData::GeometryData()
       self._noteCreation(ConeGeometry.GeometryData, lambda: Rituals.callFrom(
-          'QtQuick3DHelpers', 'ritual_ZN12ConeGeometry12GeometryDataC1Ev'))
+          'QtQuick3DHelpers', 'ritual_ZN12ConeGeometry12GeometryDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: ConeGeometry.GeometryData) -> None:
@@ -395,7 +396,8 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(ConeGeometry.GeometryData, lambda: Rituals.callFrom(
           'QtQuick3DHelpers',
           'ritual_ZN12ConeGeometry12GeometryDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +463,8 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
     #  QString ConeGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN12ConeGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(float, float, float, int, int)
@@ -510,8 +513,9 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
     #      slices)
     address = Rituals.callFrom(
         'QtQuick3DHelpers',
-        'ritual_ZN12ConeGeometry20generateConeGeometryEfffii', topRadius,
-        bottomRadius, length, rings, slices)
+        'ritual_ZN12ConeGeometry20generateConeGeometryEfffii',
+        topRadius, bottomRadius, length, rings, slices,
+    )
     return ConeGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -969,7 +973,8 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
     #  ConeGeometry::ConeGeometry(QQuick3DObject *parent)
     self._noteCreation(ConeGeometry, lambda: Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN12ConeGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

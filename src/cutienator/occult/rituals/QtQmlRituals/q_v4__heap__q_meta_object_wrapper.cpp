@@ -173,3 +173,30 @@ void ritual_set_3QV44Heap18QMetaObjectWrapper14m_constructors(
     const QQmlPropertyData *value) {
   self->m_constructors = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  const QQmlPropertyData
+//      *QV4::Heap::QMetaObjectWrapper::ensureConstructorsCache(const
+//      QMetaObject *metaObject, QMetaType metaType)
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_ZN3QV44Heap18QMetaObjectWrapper23ensureConstructorsCacheEPK11QMetaObject9QMetaType(
+    QV4::Heap::QMetaObjectWrapper *self,
+    const QMetaObject *metaObject,
+    const QMetaType *metaType) {
+  return self->ensureConstructorsCache(metaObject, *metaType);
+}
+
+//  const QQmlPropertyData
+//      *QV4::Heap::QMetaObjectWrapper::createConstructors(const QMetaObject
+//      *metaObject, QMetaType metaType)
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyData *ritual_ZN3QV44Heap18QMetaObjectWrapper18createConstructorsEPK11QMetaObject9QMetaType(
+    const QMetaObject *metaObject,
+    const QMetaType *metaType) {
+  return QV4::Heap::QMetaObjectWrapper::createConstructors(
+      metaObject,
+      *metaType);
+}

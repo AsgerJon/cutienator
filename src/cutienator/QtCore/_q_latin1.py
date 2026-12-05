@@ -124,7 +124,9 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QLatin118convertFromUnicodeEPc11QStringViewPN20QStringCo'
-        'nverterBase5StateE', out[0], in_, state)
+        'nverterBase5StateE',
+        out[0], in_, state,
+    )
 
   @staticmethod
   @overload(object, str)
@@ -159,7 +161,8 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
     out = CuteMixin._memoryOf(out, ctypes.c_char, True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLatin118convertFromUnicodeEPc11QStringView',
-        out[0], in_)
+        out[0], in_,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,7 +225,8 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1::QLatin1()
     self._noteCreation(QLatin1, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QLatin1C1Ev'))
+        'QtCore', 'ritual_ZN7QLatin1C1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLatin1) -> None:
@@ -241,7 +245,8 @@ class QLatin1(CuteMixin, metaclass=MetaCute):
     """
     #  QLatin1::QLatin1(const QLatin1 &other)
     self._noteCreation(QLatin1, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QLatin1C1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN7QLatin1C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

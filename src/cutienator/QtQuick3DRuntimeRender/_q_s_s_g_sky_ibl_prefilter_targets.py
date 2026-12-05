@@ -202,7 +202,8 @@ class QSSGSkyIblPrefilterTargets(CuteMixin, metaclass=MetaCute):
     #  QSSGSkyIblPrefilterTargets::QSSGSkyIblPrefilterTargets()
     self._noteCreation(QSSGSkyIblPrefilterTargets, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN26QSSGSkyIblPrefilterTargetsC1Ev'))
+        'ritual_ZN26QSSGSkyIblPrefilterTargetsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGSkyIblPrefilterTargets) -> None:
@@ -226,7 +227,8 @@ class QSSGSkyIblPrefilterTargets(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGSkyIblPrefilterTargets, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGSkyIblPrefilterTargetsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

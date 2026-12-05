@@ -110,7 +110,8 @@ class QDBusMenuRegistrarInterface(CuteMixin, metaclass=MetaCute):
     #  const char *QDBusMenuRegistrarInterface::staticInterfaceName()
     chars = Rituals.callFrom(
         'QtGui',
-        'ritual_ZN27QDBusMenuRegistrarInterface19staticInterfaceNameEv')
+        'ritual_ZN27QDBusMenuRegistrarInterface19staticInterfaceNameEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

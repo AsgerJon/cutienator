@@ -256,8 +256,9 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QRhiViewport &a, const QRhiViewport &b)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZeqRK12QRhiViewportS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(b))
+        'QtGui', 'ritual_ZeqRK12QRhiViewportS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -285,8 +286,9 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QRhiViewport &a, const QRhiViewport &b)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZneRK12QRhiViewportS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(b))
+        'QtGui', 'ritual_ZneRK12QRhiViewportS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -311,7 +313,8 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiViewport::QRhiViewport()
     self._noteCreation(QRhiViewport, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QRhiViewportC1Ev'))
+        'QtGui', 'ritual_ZN12QRhiViewportC1Ev',
+    ))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, float)
@@ -356,8 +359,9 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
     #  QRhiViewport::QRhiViewport(float x, float y, float w, float h, float
     #      minDepth, float maxDepth)
     self._noteCreation(QRhiViewport, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QRhiViewportC1Effffff', x, y, w, h, minDepth,
-        maxDepth))
+        'QtGui', 'ritual_ZN12QRhiViewportC1Effffff',
+        x, y, w, h, minDepth, maxDepth,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiViewport) -> None:
@@ -376,7 +380,8 @@ class QRhiViewport(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiViewport::QRhiViewport(const QRhiViewport &other)
     self._noteCreation(QRhiViewport, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QRhiViewportC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QRhiViewportC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

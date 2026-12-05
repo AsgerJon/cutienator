@@ -345,8 +345,9 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QMimeType &lhs, const QMimeType &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK9QMimeTypeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK9QMimeTypeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -373,8 +374,9 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QMimeType &lhs, const QMimeType &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK9QMimeTypeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK9QMimeTypeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -399,7 +401,8 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeType::QMimeType()
     self._noteCreation(QMimeType, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMimeTypeC1Ev'))
+        'QtCore', 'ritual_ZN9QMimeTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMimeType) -> None:
@@ -418,7 +421,8 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeType::QMimeType(const QMimeType &other)
     self._noteCreation(QMimeType, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMimeTypeC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QMimeTypeC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QMimeTypePrivate)
   def __init__(self, dd: QMimeTypePrivate) -> None:
@@ -438,7 +442,8 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
     #  QMimeType::QMimeType(const QMimeTypePrivate &dd)
     self._noteCreation(QMimeType, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMimeTypeC1ERK16QMimeTypePrivate',
-        self._valueOf(dd)))
+        self._valueOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,7 +488,7 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QMimeType>': the list of QMimeType, which 'QList[QMimeType]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QMimeType.
-QList.createKind(
+QList.createSpecialization(
     QMimeType, 'value',
     make='ritual_list_make_QMimeType',
     add='ritual_list_add_QMimeType',

@@ -137,7 +137,8 @@ class QQuick3DAnimationGroup(QObject):
     return Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick22QQuick3DAnimationGroup2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,7 +254,8 @@ class QQuick3DAnimationGroup(QObject):
     self._noteCreation(QQuick3DAnimationGroup, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick22QQuick3DAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

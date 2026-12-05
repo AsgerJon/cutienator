@@ -23,11 +23,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QJsonDocument, QJsonObject
 else:
@@ -58,14 +58,14 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::GLTFImporter that has a
-  ritual and that Python can call so far, 20 names in all: 'load',
+  ritual and that Python can call so far, 21 names in all: 'load',
   'animations', 'createAnimationData', 'accessorTypeFromJSON',
   'accessorTypeSize', 'accessorDataSizeFromJson', 'setBasePath', 'setJSON',
-  'parse', 'parseGLTF2', 'cleanup', 'processJSONBuffer',
-  'processJSONBufferView', 'processJSONAccessor', 'processJSONSkin',
-  'processJSONAnimation', 'processJSONNode', 'setupNodeParentLinks',
-  'resolveLocalData', 'accessorData'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's
+  'parse', 'parseGLTF2', 'cleanup', 'createNodeIndexToJointIndexMap',
+  'processJSONBuffer', 'processJSONBufferView', 'processJSONAccessor',
+  'processJSONSkin', 'processJSONAnimation', 'processJSONNode',
+  'setupNodeParentLinks', 'resolveLocalData', 'accessorData'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::GLTFImporter that Python can read are attributes,
   8 in all: 'm_json', 'm_basePath', 'm_bufferDatas', 'm_bufferViews',
   'm_accessors', 'm_skins', 'm_animations', 'm_nodes'; see the section
@@ -74,9 +74,6 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHash<qsizetype, qsizetype>
-    Qt3DAnimation::Animation::GLTFImporter::createNodeIndexToJointIndexMap(
-    const Skin &skin) const': gives a type Python has no way to take yet.
   - Qt's 'Qt3DAnimation::Animation::GLTFImporter::~GLTFImporter()': the
     destructor: Python removes its C++ Qt3DAnimation::Animation::GLTFImporter
     by it, and has no other use for it.
@@ -94,9 +91,6 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DAnimation::Animation::GLTFImporter back gives a
     copy the ritual made for Python, in a new cute
     Qt3DAnimation::Animation::GLTFImporter.
-  - Each name of Qt's Qt3DAnimation::Animation::GLTFImporter that has no cute
-    function yet, 'createNodeIndexToJointIndexMap', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside Qt3DAnimation::Animation::GLTFImporter,
@@ -427,7 +421,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.AccessorData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter12AccessorDataC1'
-          'Ev'))
+          'Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -451,7 +446,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.AccessorData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter12AccessorDataC1'
-          'ERK11QJsonObject', self._valueOf(json)))
+          'ERK11QJsonObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.AccessorData) -> None:
@@ -478,7 +475,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.AccessorData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter12AccessorDataC1'
-          'ERKS2_', self._valueOf(other)))
+          'ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,7 +504,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  'QList[AccessorData]' gives. It is made here, so that there is one as
   #  soon as there can be a
   #  Qt3DAnimation::Animation::GLTFImporter::AccessorData.
-  QList.createKind(
+  QList.createSpecialization(
       AccessorData, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__AccessorData',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__AccessorData',
@@ -687,7 +686,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::Animation::Animation()
       self._noteCreation(GLTFImporter.Animation, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationC1Ev'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -711,7 +711,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Animation, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationC1ERK1'
-          '1QJsonObject', self._valueOf(json)))
+          '1QJsonObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.Animation) -> None:
@@ -737,7 +739,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Animation, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationC1ERKS'
-          '2_', self._valueOf(other)))
+          '2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -763,7 +767,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  list of Qt3DAnimation::Animation::GLTFImporter::Animation, which
   #  'QList[Animation]' gives. It is made here, so that there is one as soon
   #  as there can be a Qt3DAnimation::Animation::GLTFImporter::Animation.
-  QList.createKind(
+  QList.createSpecialization(
       Animation, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Animation',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Animation',
@@ -793,8 +797,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels yet. It
     can be made from Python, in 2 ways; see '__init__'. The data members of
     Qt's Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels
-    that Python can read are attributes, 1 in all: 'name'; see the section
-    'NAMESPACE'.
+    that Python can read are attributes, 2 in all: 'name', 'channels'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -804,11 +808,6 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       ~AnimationNameAndChannels()': the destructor: Python removes its C++
       Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels by it,
       and has no other use for it.
-    - Qt's 'reads the data member QVector<Qt3DAnimation::Animation::Channel>
-      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::
-      channels': a list of 'Qt3DAnimation::Animation::Channel', whose class
-      has no rituals of that list, so its cute class makes no kind of list of
-      it.
 
     What to expect
     --------------
@@ -862,6 +861,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
     name = Field()
+    channels = Field()
 
     #  Virtual Variables
 
@@ -883,6 +883,25 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           'eAndChannels4name',
       )
 
+    @channels.GET
+    def _getChannels(self) -> QList[Qt3DAnimation.Animation.Channel]:
+      """
+      Reads Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::channels'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QVector<Qt3DAnimation::Animation::Channel>
+      #      Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::channels
+      address = self.uglySide.call(
+          'ritual_get_13Qt3DAnimation9Animation12GLTFImporter24AnimationNam'
+          'eAndChannels8channels',
+      )
+      return QList[Qt3DAnimation.Animation.Channel]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -903,6 +922,30 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           'ritual_set_13Qt3DAnimation9Animation12GLTFImporter24AnimationNam'
           'eAndChannels4name',
           value,
+      )
+
+    @channels.SET
+    def _setChannels(
+        self,
+        value: QList[Qt3DAnimation.Animation.Channel],
+    ) -> None:
+      """
+      Writes Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+      Qt3DAnimation::Animation::GLTFImporter::AnimationNameAndChannels::channels'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[Qt3DAnimation.Animation.Channel](value)
+      if not isinstance(value, QList[Qt3DAnimation.Animation.Channel]):
+        raise TypeException(
+            'channels', value, QList[Qt3DAnimation.Animation.Channel])
+      #  writes the data member QVector<Qt3DAnimation::Animation::Channel>
+      #      Qt3DAnimation::Animation::GLTFImporter::
+      #      AnimationNameAndChannels::channels
+      self.uglySide.call(
+          'ritual_set_13Qt3DAnimation9Animation12GLTFImporter24AnimationNam'
+          'eAndChannels8channels',
+          self._valueOf(value),
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -947,7 +990,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           GLTFImporter.AnimationNameAndChannels, lambda: Rituals.callFrom(
               'Qt3DAnimation',
               'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24AnimationN'
-              'ameAndChannelsC1Ev'))
+              'ameAndChannelsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.AnimationNameAndChannels) -> None:
@@ -977,7 +1021,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
           GLTFImporter.AnimationNameAndChannels, lambda: Rituals.callFrom(
               'Qt3DAnimation',
               'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24AnimationN'
-              'ameAndChannelsC1ERKS2_', self._valueOf(other)))
+              'ameAndChannelsC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1229,8 +1275,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::BufferData::BufferData()
       self._noteCreation(GLTFImporter.BufferData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferDataC1E'
-          'v'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferDataC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -1254,7 +1300,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.BufferData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferDataC1ER'
-          'K11QJsonObject', self._valueOf(json)))
+          'K11QJsonObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.BufferData) -> None:
@@ -1280,7 +1328,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.BufferData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferDataC1ER'
-          'KS2_', self._valueOf(other)))
+          'KS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1306,7 +1356,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  list of Qt3DAnimation::Animation::GLTFImporter::BufferData, which
   #  'QList[BufferData]' gives. It is made here, so that there is one as soon
   #  as there can be a Qt3DAnimation::Animation::GLTFImporter::BufferData.
-  QList.createKind(
+  QList.createSpecialization(
       BufferData, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__BufferData',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__BufferData',
@@ -1570,8 +1620,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::BufferView::BufferView()
       self._noteCreation(GLTFImporter.BufferView, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1E'
-          'v'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -1595,7 +1645,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.BufferView, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1ER'
-          'K11QJsonObject', self._valueOf(json)))
+          'K11QJsonObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.BufferView) -> None:
@@ -1621,7 +1673,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.BufferView, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1ER'
-          'KS2_', self._valueOf(other)))
+          'KS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1647,7 +1701,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  list of Qt3DAnimation::Animation::GLTFImporter::BufferView, which
   #  'QList[BufferView]' gives. It is made here, so that there is one as soon
   #  as there can be a Qt3DAnimation::Animation::GLTFImporter::BufferView.
-  QList.createKind(
+  QList.createSpecialization(
       BufferView, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__BufferView',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__BufferView',
@@ -1878,7 +1932,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::Channel::Channel()
       self._noteCreation(GLTFImporter.Channel, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7ChannelC1Ev'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7ChannelC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -1902,7 +1957,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Channel, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7ChannelC1ERK11Q'
-          'JsonObject', self._valueOf(json)))
+          'JsonObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.Channel) -> None:
@@ -1928,7 +1985,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Channel, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7ChannelC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1954,7 +2012,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  of Qt3DAnimation::Animation::GLTFImporter::Channel, which
   #  'QList[Channel]' gives. It is made here, so that there is one as soon as
   #  there can be a Qt3DAnimation::Animation::GLTFImporter::Channel.
-  QList.createKind(
+  QList.createSpecialization(
       Channel, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Channel',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Channel',
@@ -2316,7 +2374,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::Node::Node()
       self._noteCreation(GLTFImporter.Node, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1Ev'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -2340,7 +2399,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Node, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1ERK11QJso'
-          'nObject', self._valueOf(json)))
+          'nObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.Node) -> None:
@@ -2366,7 +2427,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Node, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2392,7 +2454,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  Qt3DAnimation::Animation::GLTFImporter::Node, which 'QList[Node]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  Qt3DAnimation::Animation::GLTFImporter::Node.
-  QList.createKind(
+  QList.createSpecialization(
       Node, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Node',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Node',
@@ -2585,7 +2647,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::RawData::RawData()
       self._noteCreation(GLTFImporter.RawData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7RawDataC1Ev'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7RawDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.RawData) -> None:
@@ -2611,7 +2674,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.RawData, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7RawDataC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2904,7 +2968,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::Sampler::Sampler()
       self._noteCreation(GLTFImporter.Sampler, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7SamplerC1Ev'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7SamplerC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -2928,7 +2993,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Sampler, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7SamplerC1ERK11Q'
-          'JsonObject', self._valueOf(json)))
+          'JsonObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.Sampler) -> None:
@@ -2954,7 +3021,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Sampler, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7SamplerC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2980,7 +3048,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  of Qt3DAnimation::Animation::GLTFImporter::Sampler, which
   #  'QList[Sampler]' gives. It is made here, so that there is one as soon as
   #  there can be a Qt3DAnimation::Animation::GLTFImporter::Sampler.
-  QList.createKind(
+  QList.createSpecialization(
       Sampler, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Sampler',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Sampler',
@@ -3215,7 +3283,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       #  Qt3DAnimation::Animation::GLTFImporter::Skin::Skin()
       self._noteCreation(GLTFImporter.Skin, lambda: Rituals.callFrom(
           'Qt3DAnimation',
-          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1Ev'))
+          'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -3239,7 +3308,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Skin, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1ERK11QJso'
-          'nObject', self._valueOf(json)))
+          'nObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFImporter.Skin) -> None:
@@ -3265,7 +3336,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFImporter.Skin, lambda: Rituals.callFrom(
           'Qt3DAnimation',
           'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3291,7 +3363,7 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
   #  Qt3DAnimation::Animation::GLTFImporter::Skin, which 'QList[Skin]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  Qt3DAnimation::Animation::GLTFImporter::Skin.
-  QList.createKind(
+  QList.createSpecialization(
       Skin, 'value',
       make='ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Skin',
       add='ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Skin',
@@ -3337,7 +3409,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     return Qt3DCore.QAttribute.VertexBaseType(Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter20accessorTypeFrom'
-        'JSONEi', componentType))
+        'JSONEi',
+        componentType,
+    ))
 
   @staticmethod
   @overload(Qt3DCore.QAttribute.VertexBaseType)
@@ -3363,7 +3437,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter16accessorTypeSize'
-        'EN8Qt3DCore10QAttribute14VertexBaseTypeE', componentType.value)
+        'EN8Qt3DCore10QAttribute14VertexBaseTypeE',
+        componentType.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -3387,7 +3463,9 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter24accessorDataSize'
-        'FromJsonERK7QString', type)
+        'FromJsonERK7QString',
+        type,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3623,6 +3701,41 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
         animationIndex, animationName,
     )
     return Qt3DAnimation.Animation.GLTFImporter.AnimationNameAndChannels._cuteOwning(address)
+
+  @overload(Skin)
+  def createNodeIndexToJointIndexMap(
+      self,
+      skin: Skin,
+  ) -> QHash['qsizetype', 'qsizetype']:
+    """
+    Calls Qt's 'QHash<qsizetype, qsizetype>
+    Qt3DAnimation::Animation::GLTFImporter::createNodeIndexToJointIndexMap(
+    const Skin &skin) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-gltfimporter.html
+
+    Parameters
+    ----------
+
+    skin : Skin
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::GLTFImporter::Skin, which stays Python's own.
+
+    Returns
+    -------
+
+    QHash['qsizetype', 'qsizetype']
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<qsizetype, qsizetype> Qt3DAnimation::Animation::GLTFImporter::
+    #      createNodeIndexToJointIndexMap(const Skin &skin) const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation12GLTFImporter30createNodeIndex'
+        'ToJointIndexMapERKNS1_4SkinE',
+        self._valueOf(skin),
+    )
+    return QHash['qsizetype', 'qsizetype']._cuteOwning(address)
 
   @overload(str)
   def resolveLocalData(self, path: str) -> QByteArray:
@@ -3933,7 +4046,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::GLTFImporter::GLTFImporter()
     self._noteCreation(GLTFImporter, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation12GLTFImporterC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation12GLTFImporterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GLTFImporter) -> None:
@@ -3958,7 +4072,8 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GLTFImporter, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation12GLTFImporterC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4203,17 +4318,3 @@ class GLTFImporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation9Animation12GLTFImporter20setupNodeParentL'
         'inksEv',
     )
-
-  @staticmethod
-  def createNodeIndexToJointIndexMap(*__, **_) -> Never:
-    """
-    Qt's 'QHash<qsizetype, qsizetype>
-    Qt3DAnimation::Animation::GLTFImporter::createNodeIndexToJointIndexMap(
-    const Skin &skin) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.GLTFImporter.createNodeIndexToJointIndexMa"
-        "p' has no cute function yet. Qt's 'QHash<qsizetype, qsizetype> "
-        "Qt3DAnimation::Animation::GLTFImporter::createNodeIndexToJointIndex"
-        "Map(const Skin &skin) const': gives a type Python has no way to "
-        "take yet.")

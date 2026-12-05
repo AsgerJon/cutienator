@@ -161,8 +161,9 @@ class EntityCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColl
     self._noteCreation(
         EntityCollisionGathererFunctor, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGath'
-            'ere' 'rFunctorC1Ev'))
+            'ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGat'
+            'hererFunctorC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: EntityCollisionGathererFunctor) -> None:
@@ -192,8 +193,10 @@ class EntityCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColl
     self._noteCreation(
         EntityCollisionGathererFunctor, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGath'
-            'ere' 'rFunctorC1ERKS2_', self._valueOf(other)))
+            'ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGat'
+            'hererFunctorC1ERKS2_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -300,6 +300,97 @@
     "ritual_get_23QXmlSimpleReaderPrivate5q_ptr": ["address", "address"],
     "ritual_set_23QXmlSimpleReaderPrivate5q_ptr": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate19resumeSuspendedCallEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate10stringAddCE5QChar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate4nameEv": ["text", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate8nameAddCE5QChar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate3refEv": ["text", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate7refAddCE5QChar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate6eat_wsEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate11next_eat_wsEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate20parseBeginOrContinueEib": [
+      "bool", "address", "int", "bool"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate17parseNestedFramesENS_9FrameTypeE": [
+      "bool", "address", "int"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate17parseElementFrameERi": [
+      "int", "address", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate17parseContentFrameERi": [
+      "int", "address", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate19parseChoiceSeqFrameERi": [
+      "int", "address", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate11parsePrologEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate12parseElementEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate24processElementETagBegin2Ev": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate9parseMiscEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate12parseContentEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate7parsePIEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate12parseDoctypeEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate12parseCommentEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate9parseNameEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate12parseNmtokenEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate14parseAttributeEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate14parseReferenceEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate15parseExternalIDEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate16parsePEReferenceEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate15parseMarkupdeclEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate16parseAttlistDeclEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate12parseAttTypeEv": ["bool", "address"],
+    "ritual_ZN23QXmlSimpleReaderPrivate13parseAttValueEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate16parseElementDeclEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate17parseNotationDeclEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate14parseChoiceSeqEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate15parseEntityDeclEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate16parseEntityValueEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate11parseStringEv": ["bool", "address"],
+    "ritual_get_23QXmlSimpleReaderPrivate17parameterEntities": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate17parameterEntities": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8entities": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8entities": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -56,6 +56,45 @@
     ],
     "ritual_set_20QModbusServerPrivate15m_serverOptions": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate9readBytesERK10QModbusPduN15QModbusDataUnit12RegisterTypeE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_ZN20QModbusServerPrivate11writeSingleERK10QModbusPduN15QModbusDataUnit12RegisterTypeE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_ZN20QModbusServerPrivate33processReadExceptionStatusRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate33processGetCommEventCounterRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate29processGetCommEventLogRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate36processWriteMultipleRegistersRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate28processReportServerIdRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate31processMaskWriteRegisterRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate40processReadWriteMultipleRegistersRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate27processReadFifoQueueRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusServerPrivate44processEncapsulatedInterfaceTransportRequestERK14QModbusRequest": [
+      "address", "address", "address"
+    ],
+    "ritual_get_20QModbusServerPrivate19m_modbusDataUnitMap": [
+      "address", "address"
+    ],
+    "ritual_set_20QModbusServerPrivate19m_modbusDataUnitMap": [
+      "nothing", "address", "address"
     ]
   }
 }

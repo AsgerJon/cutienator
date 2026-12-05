@@ -543,3 +543,25 @@ void ritual_ZN18qdesigner_internal14PreviewManager19updatePreviewClosedEP7QWidge
     QWidget *w) {
   self->updatePreviewClosed(w);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int qdesigner_internal::PreviewManager::qt_metacall(QMetaObject::Call a0,
+//      int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN18qdesigner_internal14PreviewManager11qt_metacallEN11QMetaObject4CallEiPPv(
+    qdesigner_internal::PreviewManager *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  qdesigner_internal::PreviewManager::~PreviewManager()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal14PreviewManagerD1Ev(
+    qdesigner_internal::PreviewManager *self) {
+  delete self;
+}

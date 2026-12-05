@@ -129,7 +129,8 @@ class QmlContextOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::QmlContextOffsetStruct::QmlContextOffsetStruct()
     self._noteCreation(QmlContextOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap22QmlContextOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap22QmlContextOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QmlContextOffsetStruct) -> None:
@@ -153,7 +154,8 @@ class QmlContextOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::QmlContextOffsetStruct &other)
     self._noteCreation(QmlContextOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap22QmlContextOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::QmlContextOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::QmlContextOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

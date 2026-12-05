@@ -121,7 +121,8 @@ class QTaskInterface(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree14QTaskInterface2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,7 +197,8 @@ class QTaskInterface(QObject):
     """
     #  QtTaskTree::QTaskInterface::QTaskInterface()
     self._noteCreation(QTaskInterface, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree14QTaskInterfaceC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree14QTaskInterfaceC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -219,7 +221,8 @@ class QTaskInterface(QObject):
     #  QtTaskTree::QTaskInterface::QTaskInterface(QObject *parent)
     self._noteCreation(QTaskInterface, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree14QTaskInterfaceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

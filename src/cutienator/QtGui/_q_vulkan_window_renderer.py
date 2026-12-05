@@ -152,7 +152,8 @@ class QVulkanWindowRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QVulkanWindowRenderer::QVulkanWindowRenderer()
     self._noteCreation(QVulkanWindowRenderer, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QVulkanWindowRendererC1Ev'))
+        'QtGui', 'ritual_ZN21QVulkanWindowRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

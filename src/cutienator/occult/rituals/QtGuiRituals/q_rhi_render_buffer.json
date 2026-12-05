@@ -50,6 +50,13 @@
     "ritual_get_16QRhiRenderBuffer19m_backingFormatHint": ["int", "address"],
     "ritual_set_16QRhiRenderBuffer19m_backingFormatHint": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_list_make_QRhiRenderBuffer_ptr": ["address"],
+    "ritual_list_add_QRhiRenderBuffer_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QRhiRenderBuffer_ptr": ["long long", "address"],
+    "ritual_list_at_QRhiRenderBuffer_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRhiRenderBuffer_ptr": ["nothing", "address"]
   }
 }

@@ -1098,3 +1098,14 @@ void ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_renderers(
     const QList<Qt3DExtras::DistanceFieldTextRenderer *> *value) {
   self->m_renderers = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DExtras::QText2DEntityPrivate::clearCurrentGlyphRuns()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DExtras20QText2DEntityPrivate21clearCurrentGlyphRunsEv(
+    Qt3DExtras::QText2DEntityPrivate *self) {
+  self->clearCurrentGlyphRuns();
+}

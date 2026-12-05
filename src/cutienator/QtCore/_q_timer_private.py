@@ -91,7 +91,8 @@ class QTimerPrivate(QObjectPrivate):
     """
     #  size_t QTimerPrivate::_qt_property_inter_offset()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QTimerPrivate25_qt_property_inter_offsetEv')
+        'QtCore', 'ritual_ZN13QTimerPrivate25_qt_property_inter_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_intervalDuration_offset() -> int:
@@ -105,7 +106,8 @@ class QTimerPrivate(QObjectPrivate):
     #  size_t QTimerPrivate::_qt_property_intervalDuration_offset()
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN13QTimerPrivate36_qt_property_intervalDuration_offsetEv')
+        'ritual_ZN13QTimerPrivate36_qt_property_intervalDuration_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_single_offset() -> int:
@@ -117,7 +119,8 @@ class QTimerPrivate(QObjectPrivate):
     """
     #  size_t QTimerPrivate::_qt_property_single_offset()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QTimerPrivate26_qt_property_single_offsetEv')
+        'QtCore', 'ritual_ZN13QTimerPrivate26_qt_property_single_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_type_offset() -> int:
@@ -129,7 +132,8 @@ class QTimerPrivate(QObjectPrivate):
     """
     #  size_t QTimerPrivate::_qt_property_type_offset()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QTimerPrivate24_qt_property_type_offsetEv')
+        'QtCore', 'ritual_ZN13QTimerPrivate24_qt_property_type_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_isActiveData_offset() -> int:
@@ -142,7 +146,8 @@ class QTimerPrivate(QObjectPrivate):
     #  size_t QTimerPrivate::_qt_property_isActiveData_offset()
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN13QTimerPrivate32_qt_property_isActiveData_offsetEv')
+        'ritual_ZN13QTimerPrivate32_qt_property_isActiveData_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,8 +321,8 @@ class QTimerPrivate(QObjectPrivate):
     """
     #  QTimerPrivate::QTimerPrivate(QTimer *qq)
     self._noteCreation(QTimerPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QTimerPrivateC1EP6QTimer',
-        self._addressOf(qq)))
+        'QtCore', 'ritual_ZN13QTimerPrivateC1EP6QTimer', self._addressOf(qq),
+    ))
 
   @overload(int, QChronoTimer)
   @overload(int, NoneType)
@@ -345,7 +350,9 @@ class QTimerPrivate(QObjectPrivate):
     self._noteCreation(QTimerPrivate, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QTimerPrivateC1ENSt6chrono8durationIlSt5ratioILl1ELl100'
-        '0000000EEEEP12QChronoTimer', nsec, self._addressOf(qq)))
+        '0000000EEEEP12QChronoTimer',
+        nsec, self._addressOf(qq),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

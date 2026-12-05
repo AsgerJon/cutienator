@@ -154,7 +154,8 @@ class QGraphicsApiFilter(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QGraphicsApiFilter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,7 +482,8 @@ class QGraphicsApiFilter(QObject):
     self._noteCreation(QGraphicsApiFilter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QGraphicsApiFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

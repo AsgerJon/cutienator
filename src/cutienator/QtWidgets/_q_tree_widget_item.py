@@ -70,8 +70,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   'emitDataChanged', 'childrenCheckState', 'itemChanged',
   'executePendingSort', 'treeModel'. It can be made from Python, in 8 ways;
   see '__init__'. The data members of Qt's QTreeWidgetItem that Python can
-  read are attributes, 6 in all: 'rtti', 'view', 'd', 'par', 'children',
-  'itemFlags'; see the section 'NAMESPACE'.
+  read are attributes, 7 in all: 'rtti', 'values', 'view', 'd', 'par',
+  'children', 'itemFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -200,6 +200,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   rtti = Field()
+  values = Field()
   view = Field()
   d = Field()
   par = Field()
@@ -219,6 +220,20 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QTreeWidgetItem::rtti
     return self.uglySide.call('ritual_get_15QTreeWidgetItem4rtti')
+
+  @values.GET
+  def _getValues(self) -> QList[QList[QWidgetItemData]]:
+    """
+    Reads Qt's data member 'QList<QList<QWidgetItemData>>
+    QTreeWidgetItem::values' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTreeWidgetItem. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QList<QWidgetItemData>>
+    #      QTreeWidgetItem::values
+    address = self.uglySide.call('ritual_get_15QTreeWidgetItem6values')
+    from . import QWidgetItemData
+    return QList[QList[QWidgetItemData]]._cuteInside(address, self)
 
   @view.GET
   def _getView(self) -> Optional[QTreeWidget]:
@@ -866,6 +881,24 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QTreeWidgetItem::rtti
     self.uglySide.call('ritual_set_15QTreeWidgetItem4rtti', value)
 
+  @values.SET
+  def _setValues(self, value: QList[QList[QWidgetItemData]]) -> None:
+    """
+    Writes Qt's data member 'QList<QList<QWidgetItemData>>
+    QTreeWidgetItem::values'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QWidgetItemData
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QWidgetItemData]](value)
+    if not isinstance(value, QList[QList[QWidgetItemData]]):
+      raise TypeException('values', value, QList[QList[QWidgetItemData]])
+    #  writes the data member QList<QList<QWidgetItemData>>
+    #      QTreeWidgetItem::values
+    self.uglySide.call(
+        'ritual_set_15QTreeWidgetItem6values', self._valueOf(value),
+    )
+
   @view.SET
   def _setView(self, value: QTreeWidget) -> None:
     """
@@ -1433,7 +1466,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeWidgetItem::QTreeWidgetItem(int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1Ei', type))
+        'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1Ei', type,
+    ))
 
   @overload(QStringList)
   @overload(QStringList, int)
@@ -1459,7 +1493,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QTreeWidgetItem::QTreeWidgetItem(const QStringList &strings, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1ERK5QListI7QStringEi',
-        self._valueOf(strings), type))
+        self._valueOf(strings), type,
+    ))
 
   @overload(QTreeWidget)
   @overload(NoneType)
@@ -1487,7 +1522,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidget *treeview, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgeti',
-        self._addressOf(treeview), type))
+        self._addressOf(treeview), type,
+    ))
 
   @overload(QTreeWidget, QStringList)
   @overload(NoneType, QStringList)
@@ -1527,7 +1563,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetRK5QListI7QStringEi',
-        self._addressOf(treeview), self._valueOf(strings), type))
+        self._addressOf(treeview), self._valueOf(strings), type,
+    ))
 
   @overload(QTreeWidget, THIS)
   @overload(QTreeWidget, NoneType)
@@ -1569,7 +1606,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #      QTreeWidgetItem *after, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EP11QTreeWidgetPS_i',
-        self._addressOf(treeview), self._addressOf(after), type))
+        self._addressOf(treeview), self._addressOf(after), type,
+    ))
 
   @overload(THIS)
   @overload(THIS, int)
@@ -1599,7 +1637,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QTreeWidgetItem::QTreeWidgetItem(QTreeWidgetItem *parent, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_i',
-        self._addressOf(parent), type))
+        self._addressOf(parent), type,
+    ))
 
   @overload(THIS, QStringList)
   @overload(THIS, QStringList, int)
@@ -1636,7 +1675,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #      QStringList &strings, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_RK5QListI7QStringEi',
-        self._addressOf(parent), self._valueOf(strings), type))
+        self._addressOf(parent), self._valueOf(strings), type,
+    ))
 
   @overload(THIS, THIS)
   @overload(THIS, NoneType)
@@ -1674,7 +1714,8 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
     #      QTreeWidgetItem *after, int type)
     self._noteCreation(QTreeWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QTreeWidgetItemC1EPS_S0_i',
-        self._addressOf(parent), self._addressOf(after), type))
+        self._addressOf(parent), self._addressOf(after), type,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1992,7 +2033,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTreeWidgetItem *>': the list of QTreeWidgetItem, which
 #  'QList[QTreeWidgetItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QTreeWidgetItem.
-QList.createKind(
+QList.createSpecialization(
     QTreeWidgetItem, 'address',
     make='ritual_list_make_QTreeWidgetItem_ptr',
     add='ritual_list_add_QTreeWidgetItem_ptr',

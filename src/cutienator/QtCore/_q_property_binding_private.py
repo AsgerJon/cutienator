@@ -134,7 +134,8 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     #  size_t QPropertyBindingPrivate::getSizeEnsuringAlignment()
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN23QPropertyBindingPrivate24getSizeEnsuringAlignmentEv')
+        'ritual_ZN23QPropertyBindingPrivate24getSizeEnsuringAlignmentEv',
+    )
 
   @staticmethod
   @overload(QUntypedPropertyBinding)
@@ -166,7 +167,8 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QPropertyBindingPrivate3getERK23QUntypedPropertyBinding',
-        CuteMixin._valueOf(binding))
+        CuteMixin._valueOf(binding),
+    )
     return QPropertyBindingPrivate._cuteAt(address)
 
   @staticmethod
@@ -200,7 +202,8 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     #      QPropertyBindingPrivate::makeUntyped(QPropertyBindingPrivate *d)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN23QPropertyBindingPrivate11makeUntypedEPS_',
-        CuteMixin._addressOf(d))
+        CuteMixin._addressOf(d),
+    )
     from . import QUntypedPropertyBinding
     return QUntypedPropertyBinding._cuteOwning(address)
 
@@ -224,7 +227,8 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     #      *QPropertyBindingPrivate::currentlyEvaluatingBinding()
     address = Rituals.callFrom(
         'QtCore',
-        'ritual_ZN23QPropertyBindingPrivate26currentlyEvaluatingBindingEv')
+        'ritual_ZN23QPropertyBindingPrivate26currentlyEvaluatingBindingEv',
+    )
     return QPropertyBindingPrivate._cuteAt(address)
 
   @staticmethod
@@ -251,7 +255,8 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QPropertyBindingPrivate20destroyAndFreeMemoryEPS_',
-        CuteMixin._addressOf(priv))
+        CuteMixin._addressOf(priv),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -888,7 +893,8 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
         'ritual_ZN23QPropertyBindingPrivateC1E9QMetaTypePKN9QtPrivate21Bind'
         'ingFunctionVTableERK30QPropertyBindingSourceLocationb',
         self._valueOf(metaType), self._addressOf(vtable),
-        self._valueOf(location), isQQmlPropertyBinding))
+        self._valueOf(location), isQQmlPropertyBinding,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

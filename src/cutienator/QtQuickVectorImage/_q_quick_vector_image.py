@@ -173,7 +173,8 @@ class QQuickVectorImage(CuteMixin, metaclass=MetaCute):
     #  QString QQuickVectorImage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickVectorImage', 'ritual_ZN17QQuickVectorImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -562,7 +563,8 @@ class QQuickVectorImage(CuteMixin, metaclass=MetaCute):
     #  QQuickVectorImage::QQuickVectorImage(QQuickItem *parent)
     self._noteCreation(QQuickVectorImage, lambda: Rituals.callFrom(
         'QtQuickVectorImage', 'ritual_ZN17QQuickVectorImageC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

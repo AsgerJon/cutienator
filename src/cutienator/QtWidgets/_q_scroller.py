@@ -163,8 +163,9 @@ class QScroller(QObject):
     """
     #  QString QScroller::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QScroller2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QScroller2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -185,7 +186,8 @@ class QScroller(QObject):
     #  bool QScroller::hasScroller(QObject *target)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller11hasScrollerEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'))
+        CuteMixin._addressOf(target, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -213,7 +215,8 @@ class QScroller(QObject):
     #  QScroller *QScroller::scroller(QObject *target)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller8scrollerEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'))
+        CuteMixin._addressOf(target, 'QObject'),
+    )
     return QScroller._cuteAt(address)
 
   @staticmethod
@@ -255,7 +258,9 @@ class QScroller(QObject):
     return Qt.GestureType(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN9QScroller11grabGestureEP7QObjectNS_19ScrollerGestureType'
-        'E', CuteMixin._addressOf(target, 'QObject'), gestureType.value))
+        'E',
+        CuteMixin._addressOf(target, 'QObject'), gestureType.value,
+    ))
 
   @staticmethod
   @overload(QObject)
@@ -284,7 +289,8 @@ class QScroller(QObject):
     #  Qt::GestureType QScroller::grabbedGesture(QObject *target)
     return Qt.GestureType(Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller14grabbedGestureEP7QObject',
-        CuteMixin._addressOf(target, 'QObject')))
+        CuteMixin._addressOf(target, 'QObject'),
+    ))
 
   @staticmethod
   @overload(QObject)
@@ -305,7 +311,8 @@ class QScroller(QObject):
     #  void QScroller::ungrabGesture(QObject *target)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScroller13ungrabGestureEP7QObject',
-        CuteMixin._addressOf(target, 'QObject'))
+        CuteMixin._addressOf(target, 'QObject'),
+    )
 
   @staticmethod
   def activeScrollers() -> QList[QScroller]:
@@ -322,7 +329,8 @@ class QScroller(QObject):
     """
     #  QList<QScroller *> QScroller::activeScrollers()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QScroller15activeScrollersEv')
+        'QtWidgets', 'ritual_ZN9QScroller15activeScrollersEv',
+    )
     return QList[QScroller]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -651,7 +659,8 @@ class QScroller(QObject):
     #  QScroller::QScroller(QObject *target)
     self._noteCreation(QScroller, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QScrollerC1EP7QObject',
-        self._addressOf(target, 'QObject')))
+        self._addressOf(target, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -903,7 +912,7 @@ class QScroller(QObject):
 #  Qt's 'QList<QScroller *>': the list of QScroller, which 'QList[QScroller]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QScroller.
-QList.createKind(
+QList.createSpecialization(
     QScroller, 'address',
     make='ritual_list_make_QScroller_ptr',
     add='ritual_list_add_QScroller_ptr',

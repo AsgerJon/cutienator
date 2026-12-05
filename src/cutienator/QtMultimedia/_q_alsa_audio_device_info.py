@@ -141,7 +141,9 @@ class QAlsaAudioDeviceInfo(QAudioDevicePrivate):
     self._noteCreation(QAlsaAudioDeviceInfo, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN20QAlsaAudioDeviceInfoC1ERK10QByteArrayRK7QStringN12QAudi'
-        'oDevice4ModeE', self._valueOf(dev), description, mode.value))
+        'oDevice4ModeE',
+        self._valueOf(dev), description, mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

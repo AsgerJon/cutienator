@@ -160,7 +160,8 @@ class QQuick3DShaderUtilsRenderPassTexture(QQuick3DObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN36QQuick3DShaderUtilsRenderPassTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(TextureFormat)
@@ -192,7 +193,9 @@ class QQuick3DShaderUtilsRenderPassTexture(QQuick3DObject):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN36QQuick3DShaderUtilsRenderPassTexture21asRenderTextureFo'
-        'rmatENS_13TextureFormatE', fmt.value)
+        'rmatENS_13TextureFormatE',
+        fmt.value,
+    )
     from ..QtQuick3DUtils import QSSGRenderTextureFormat
     return QSSGRenderTextureFormat._cuteOwning(address)
 
@@ -225,10 +228,13 @@ class QQuick3DShaderUtilsRenderPassTexture(QQuick3DObject):
     #  QQuick3DShaderUtilsRenderPassTexture::TextureFormat
     #      QQuick3DShaderUtilsRenderPassTexture::fromRenderTextureFormat(
     #      QSSGRenderTextureFormat fmt)
-    return QQuick3DShaderUtilsRenderPassTexture.TextureFormat(Rituals.callFrom(
-        'QtQuick3D',
-        'ritual_ZN36QQuick3DShaderUtilsRenderPassTexture23fromRenderTexture'
-        'FormatE23QSSGRenderTextureFormat', CuteMixin._valueOf(fmt)))
+    return QQuick3DShaderUtilsRenderPassTexture.TextureFormat(
+        Rituals.callFrom(
+            'QtQuick3D',
+            'ritual_ZN36QQuick3DShaderUtilsRenderPassTexture23fromRenderTex'
+            'tureFormatE23QSSGRenderTextureFormat',
+            CuteMixin._valueOf(fmt),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +361,8 @@ class QQuick3DShaderUtilsRenderPassTexture(QQuick3DObject):
     self._noteCreation(
         QQuick3DShaderUtilsRenderPassTexture, lambda: Rituals.callFrom(
             'QtQuick3D',
-            'ritual_ZN36QQuick3DShaderUtilsRenderPassTextureC1Ev'))
+            'ritual_ZN36QQuick3DShaderUtilsRenderPassTextureC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

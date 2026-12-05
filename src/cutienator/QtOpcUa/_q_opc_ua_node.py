@@ -152,8 +152,9 @@ class QOpcUaNode(QObject):
     """
     #  QString QOpcUaNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN10QOpcUaNode2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtOpcUa', 'ritual_ZN10QOpcUaNode2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def mandatoryBaseAttributes() -> QOpcUa.NodeAttributes:
@@ -172,7 +173,8 @@ class QOpcUaNode(QObject):
     """
     #  QOpcUa::NodeAttributes QOpcUaNode::mandatoryBaseAttributes()
     return QOpcUa.NodeAttributes(Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN10QOpcUaNode23mandatoryBaseAttributesEv'))
+        'QtOpcUa', 'ritual_ZN10QOpcUaNode23mandatoryBaseAttributesEv',
+    ))
 
   @staticmethod
   def allBaseAttributes() -> QOpcUa.NodeAttributes:
@@ -189,7 +191,8 @@ class QOpcUaNode(QObject):
     """
     #  QOpcUa::NodeAttributes QOpcUaNode::allBaseAttributes()
     return QOpcUa.NodeAttributes(Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN10QOpcUaNode17allBaseAttributesEv'))
+        'QtOpcUa', 'ritual_ZN10QOpcUaNode17allBaseAttributesEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,7 +497,8 @@ class QOpcUaNode(QObject):
         'QtOpcUa',
         'ritual_ZN10QOpcUaNodeC1EP14QOpcUaNodeImplP12QOpcUaClientP7QObject',
         self._addressOf(impl), self._addressOf(client),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

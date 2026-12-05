@@ -80,6 +80,12 @@
     ],
     "ritual_set_28VDMAbstractItemModelDataType12signalOffset": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_28VDMAbstractItemModelDataType9roleNames": [
+      "address", "address"
+    ],
+    "ritual_set_28VDMAbstractItemModelDataType9roleNames": [
+      "nothing", "address", "address"
     ]
   }
 }

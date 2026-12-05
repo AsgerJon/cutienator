@@ -145,7 +145,7 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
   #  QVirtualKeyboardSelectionListModel::Type, which 'QList[Type]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QVirtualKeyboardSelectionListModel::Type.
-  QList.createKind(
+  QList.createSpecialization(
       Type, 'enum',
       make='ritual_list_make_QVirtualKeyboardSelectionListModel__Type',
       add='ritual_list_add_QVirtualKeyboardSelectionListModel__Type',
@@ -201,7 +201,8 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN34QVirtualKeyboardSelectionListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,7 +493,8 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
         QVirtualKeyboardSelectionListModel, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
             'ritual_ZN34QVirtualKeyboardSelectionListModelC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

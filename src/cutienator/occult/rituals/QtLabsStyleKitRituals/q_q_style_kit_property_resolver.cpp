@@ -548,3 +548,32 @@ QQStyleKitPropertyResolver *ritual_ZN26QQStyleKitPropertyResolverC1ERKS_(
     const QQStyleKitPropertyResolver *other) {
   return new QQStyleKitPropertyResolver(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+
+//  bool QQStyleKitPropertyResolver::writeStyleProperty(const
+//      QQStyleKitPropertyGroup *group, const QQSK::Property property, const
+//      QVariant &value)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN26QQStyleKitPropertyResolver18writeStylePropertyEPK23QQStyleKitPropertyGroupN4QQSK8PropertyERK8QVariant(
+    const QQStyleKitPropertyGroup *group,
+    const QQSK::Property *property,
+    const QVariant *value) {
+  return QQStyleKitPropertyResolver::writeStyleProperty(
+      group,
+      *property,
+      *value);
+}
+
+//  bool QQStyleKitPropertyResolver::hasLocalStyleProperty(const
+//      QQStyleKitPropertyGroup *group, const QQSK::Property property)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN26QQStyleKitPropertyResolver21hasLocalStylePropertyEPK23QQStyleKitPropertyGroupN4QQSK8PropertyE(
+    const QQStyleKitPropertyGroup *group,
+    const QQSK::Property *property) {
+  return QQStyleKitPropertyResolver::hasLocalStyleProperty(group, *property);
+}

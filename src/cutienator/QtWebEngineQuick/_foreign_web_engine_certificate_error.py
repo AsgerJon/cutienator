@@ -139,7 +139,8 @@ class ForeignWebEngineCertificateError(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         ForeignWebEngineCertificateError, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN32ForeignWebEngineCertificateErrorC1Ev'))
+            'ritual_ZN32ForeignWebEngineCertificateErrorC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEngineCertificateError) -> None:
@@ -166,7 +167,8 @@ class ForeignWebEngineCertificateError(CuteMixin, metaclass=MetaCute):
         ForeignWebEngineCertificateError, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN32ForeignWebEngineCertificateErrorC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

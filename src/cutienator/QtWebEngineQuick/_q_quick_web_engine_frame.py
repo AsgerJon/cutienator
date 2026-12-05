@@ -162,7 +162,8 @@ class QQuickWebEngineFrame(QWebEngineFrame):
     #      &other)
     self._noteCreation(QQuickWebEngineFrame, lambda: Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN20QQuickWebEngineFrameC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,7 @@ class QQuickWebEngineFrame(QWebEngineFrame):
 #  Qt's 'QList<QQuickWebEngineFrame>': the list of QQuickWebEngineFrame,
 #  which 'QList[QQuickWebEngineFrame]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickWebEngineFrame.
-QList.createKind(
+QList.createSpecialization(
     QQuickWebEngineFrame, 'value',
     make='ritual_list_make_QQuickWebEngineFrame',
     add='ritual_list_add_QQuickWebEngineFrame',

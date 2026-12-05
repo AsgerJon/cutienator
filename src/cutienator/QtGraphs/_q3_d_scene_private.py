@@ -651,7 +651,8 @@ class Q3DScenePrivate(QObjectPrivate):
     """
     #  Q3DScenePrivate::Q3DScenePrivate()
     self._noteCreation(Q3DScenePrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN15Q3DScenePrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN15Q3DScenePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

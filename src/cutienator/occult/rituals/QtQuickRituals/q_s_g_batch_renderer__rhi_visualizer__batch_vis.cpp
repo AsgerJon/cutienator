@@ -259,3 +259,14 @@ void ritual_set_16QSGBatchRenderer13RhiVisualizer8BatchVis3srb(
     QRhiShaderResourceBindings *value) {
   self->srb = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGBatchRenderer::RhiVisualizer::BatchVis::~BatchVis()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVisD1Ev(
+    QSGBatchRenderer::RhiVisualizer::BatchVis *self) {
+  delete self;
+}

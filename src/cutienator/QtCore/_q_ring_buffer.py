@@ -409,7 +409,8 @@ class QRingBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QRingBuffer::QRingBuffer(int growth)
     self._noteCreation(QRingBuffer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QRingBufferC1Ei', growth))
+        'QtCore', 'ritual_ZN11QRingBufferC1Ei', growth,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -636,7 +636,8 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
     self._noteCreation(MetaDataBaseItem, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16MetaDataBaseItemC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

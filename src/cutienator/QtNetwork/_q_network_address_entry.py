@@ -525,7 +525,8 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkAddressEntry::QNetworkAddressEntry()
     self._noteCreation(QNetworkAddressEntry, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN20QNetworkAddressEntryC1Ev'))
+        'QtNetwork', 'ritual_ZN20QNetworkAddressEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkAddressEntry) -> None:
@@ -548,7 +549,8 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QNetworkAddressEntry, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN20QNetworkAddressEntryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,7 +608,7 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QNetworkAddressEntry>': the list of QNetworkAddressEntry,
 #  which 'QList[QNetworkAddressEntry]' gives. It is made here, so that there
 #  is one as soon as there can be a QNetworkAddressEntry.
-QList.createKind(
+QList.createSpecialization(
     QNetworkAddressEntry, 'value',
     make='ritual_list_make_QNetworkAddressEntry',
     add='ritual_list_add_QNetworkAddressEntry',

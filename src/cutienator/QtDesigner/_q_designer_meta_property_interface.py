@@ -474,7 +474,8 @@ class QDesignerMetaPropertyInterface(CuteMixin, metaclass=MetaCute):
     #  QDesignerMetaPropertyInterface::QDesignerMetaPropertyInterface()
     self._noteCreation(
         QDesignerMetaPropertyInterface, lambda: Rituals.callFrom(
-            'QtDesigner', 'ritual_ZN30QDesignerMetaPropertyInterfaceC1Ev'))
+            'QtDesigner', 'ritual_ZN30QDesignerMetaPropertyInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

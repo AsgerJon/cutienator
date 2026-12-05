@@ -92,3 +92,72 @@ void ritual_set_11QShaderCode12m_entryPoint(
     const QByteArray *value) {
   self->m_entryPoint = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMap<QShaderKey, QShaderCode>: QMap<QShaderKey, QShaderCode>()
+extern "C" Q_DECL_EXPORT
+QMap<QShaderKey, QShaderCode> *ritual_map_make_QMap_QShaderKey_QShaderCode() {
+  return new QMap<QShaderKey, QShaderCode>();
+}
+
+//  QMap<QShaderKey, QShaderCode>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QShaderKey_QShaderCode(
+    QMap<QShaderKey, QShaderCode> *self,
+    const QShaderKey *key,
+    const QShaderCode *value) {
+  self->insert(*key, *value);
+}
+
+//  QMap<QShaderKey, QShaderCode>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QShaderKey_QShaderCode(
+    const QMap<QShaderKey, QShaderCode> *self) {
+  return self->size();
+}
+
+//  QMap<QShaderKey, QShaderCode>: the key at a place
+extern "C" Q_DECL_EXPORT
+QShaderKey *ritual_map_key_QMap_QShaderKey_QShaderCode(
+    const QMap<QShaderKey, QShaderCode> *self,
+    long long index) {
+  return new QShaderKey(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QShaderKey, QShaderCode>: the value at a place
+extern "C" Q_DECL_EXPORT
+QShaderCode *ritual_map_value_QMap_QShaderKey_QShaderCode(
+    const QMap<QShaderKey, QShaderCode> *self,
+    long long index) {
+  return new QShaderCode(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QShaderKey, QShaderCode>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QShaderKey_QShaderCode(
+    const QMap<QShaderKey, QShaderCode> *self,
+    const QShaderKey *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QShaderKey, QShaderCode>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QShaderCode *ritual_map_get_QMap_QShaderKey_QShaderCode(
+    const QMap<QShaderKey, QShaderCode> *self,
+    const QShaderKey *key) {
+  return new QShaderCode(self->value(*key));
+}
+
+//  QMap<QShaderKey, QShaderCode>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QShaderKey_QShaderCode(
+    QMap<QShaderKey, QShaderCode> *self) {
+  delete self;
+}

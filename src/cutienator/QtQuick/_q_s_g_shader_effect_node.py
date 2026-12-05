@@ -309,7 +309,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       #  QSGShaderEffectNode::ShaderData::ShaderData()
       self._noteCreation(
           QSGShaderEffectNode.ShaderData, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN19QSGShaderEffectNode10ShaderDataC1Ev'))
+              'QtQuick', 'ritual_ZN19QSGShaderEffectNode10ShaderDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGShaderEffectNode.ShaderData) -> None:
@@ -335,7 +336,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
           QSGShaderEffectNode.ShaderData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN19QSGShaderEffectNode10ShaderDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,7 +578,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
             lambda: Rituals.callFrom(
                 'QtQuick',
                 'ritual_ZN19QSGShaderEffectNode8SyncData14ShaderSyncDataC1E'
-                'v'))
+                'v',
+            ))
 
       @overload(THIS)
       def __init__(
@@ -607,7 +610,9 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
             lambda: Rituals.callFrom(
                 'QtQuick',
                 'ritual_ZN19QSGShaderEffectNode8SyncData14ShaderSyncDataC1E'
-                'RKS1_', self._valueOf(other)))
+                'RKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -837,7 +842,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       #  QSGShaderEffectNode::SyncData::SyncData()
       self._noteCreation(
           QSGShaderEffectNode.SyncData, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN19QSGShaderEffectNode8SyncDataC1Ev'))
+              'QtQuick', 'ritual_ZN19QSGShaderEffectNode8SyncDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGShaderEffectNode.SyncData) -> None:
@@ -862,7 +868,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       self._noteCreation(
           QSGShaderEffectNode.SyncData, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN19QSGShaderEffectNode8SyncDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1112,7 +1119,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
       #  QSGShaderEffectNode::VariableData::VariableData()
       self._noteCreation(
           QSGShaderEffectNode.VariableData, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN19QSGShaderEffectNode12VariableDataC1Ev'))
+              'QtQuick', 'ritual_ZN19QSGShaderEffectNode12VariableDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGShaderEffectNode.VariableData) -> None:
@@ -1138,7 +1146,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
           QSGShaderEffectNode.VariableData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN19QSGShaderEffectNode12VariableDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1164,7 +1173,7 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
   #  QSGShaderEffectNode::VariableData, which 'QList[VariableData]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QSGShaderEffectNode::VariableData.
-  QList.createKind(
+  QList.createSpecialization(
       VariableData, 'value',
       make='ritual_list_make_QSGShaderEffectNode__VariableData',
       add='ritual_list_add_QSGShaderEffectNode__VariableData',
@@ -1217,7 +1226,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     #  QString QSGShaderEffectNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QSGShaderEffectNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1326,7 +1336,8 @@ class QSGShaderEffectNode(QObject, QSGVisitableNode):
     """
     #  QSGShaderEffectNode::QSGShaderEffectNode()
     self._noteCreation(QSGShaderEffectNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN19QSGShaderEffectNodeC1Ev'))
+        'QtQuick', 'ritual_ZN19QSGShaderEffectNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -160,7 +160,8 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
     #      int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN25QAbstractBarSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

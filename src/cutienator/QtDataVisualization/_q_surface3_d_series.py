@@ -152,7 +152,8 @@ class QSurface3DSeries(QAbstract3DSeries):
     #  QString QSurface3DSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QSurface3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -171,7 +172,8 @@ class QSurface3DSeries(QAbstract3DSeries):
     #  QPoint QSurface3DSeries::invalidSelectionPosition()
     address = Rituals.callFrom(
         'QtDataVisualization',
-        'ritual_ZN16QSurface3DSeries24invalidSelectionPositionEv')
+        'ritual_ZN16QSurface3DSeries24invalidSelectionPositionEv',
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -575,7 +577,8 @@ class QSurface3DSeries(QAbstract3DSeries):
     self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN16QSurface3DSeriesC1EP17QSurfaceDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QSurface3DSeriesPrivate)
   @overload(QSurface3DSeriesPrivate, QObject)
@@ -609,7 +612,8 @@ class QSurface3DSeries(QAbstract3DSeries):
     self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN16QSurface3DSeriesC1EP23QSurface3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -633,7 +637,8 @@ class QSurface3DSeries(QAbstract3DSeries):
     #  QSurface3DSeries::QSurface3DSeries(QObject *parent)
     self._noteCreation(QSurface3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QSurface3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -849,7 +854,7 @@ class QSurface3DSeries(QAbstract3DSeries):
 #  Qt's 'QList<QSurface3DSeries *>': the list of QSurface3DSeries, which
 #  'QList[QSurface3DSeries]' gives. It is made here, so that there is one as
 #  soon as there can be a QSurface3DSeries.
-QList.createKind(
+QList.createSpecialization(
     QSurface3DSeries, 'address',
     make='ritual_list_make_QSurface3DSeries_ptr',
     add='ritual_list_add_QSurface3DSeries_ptr',

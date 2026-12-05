@@ -545,3 +545,37 @@ void ritual_set_12QQuick3DSkin30m_updatedByNewInverseBindPoses(
     int value) {
   self->m_updatedByNewInverseBindPoses = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QQuick3DNode *> QQuick3DSkin::m_dirtyJoints
+extern "C" Q_DECL_EXPORT
+QSet<QQuick3DNode *> *ritual_get_12QQuick3DSkin13m_dirtyJoints(
+    QQuick3DSkin *self) {
+  return &self->m_dirtyJoints;
+}
+
+//  writes the data member QSet<QQuick3DNode *> QQuick3DSkin::m_dirtyJoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuick3DSkin13m_dirtyJoints(
+    QQuick3DSkin *self,
+    const QSet<QQuick3DNode *> *value) {
+  self->m_dirtyJoints = *value;
+}
+
+//  reads the data member QSet<QQuick3DNode *> QQuick3DSkin::m_removedJoints
+extern "C" Q_DECL_EXPORT
+QSet<QQuick3DNode *> *ritual_get_12QQuick3DSkin15m_removedJoints(
+    QQuick3DSkin *self) {
+  return &self->m_removedJoints;
+}
+
+//  writes the data member QSet<QQuick3DNode *> QQuick3DSkin::m_removedJoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuick3DSkin15m_removedJoints(
+    QQuick3DSkin *self,
+    const QSet<QQuick3DNode *> *value) {
+  self->m_removedJoints = *value;
+}

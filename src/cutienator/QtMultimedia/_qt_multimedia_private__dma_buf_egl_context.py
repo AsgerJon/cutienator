@@ -297,7 +297,8 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DmaBufEglContext, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate16DmaBufEglContextC1EP4QRhi',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   @overload(THIS)
   def __init__(self, other: DmaBufEglContext) -> None:
@@ -322,7 +323,8 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DmaBufEglContext, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate16DmaBufEglContextC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -183,7 +183,8 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     #  QString ChartAxisElement::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16ChartAxisElement2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1297,7 +1298,8 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
         'QtCharts',
         'ritual_ZN16ChartAxisElementC1EP13QAbstractAxisP13QGraphicsItemb',
         self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis))
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2271,7 +2273,7 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
 #  Qt's 'QList<ChartAxisElement *>': the list of ChartAxisElement, which
 #  'QList[ChartAxisElement]' gives. It is made here, so that there is one as
 #  soon as there can be a ChartAxisElement.
-QList.createKind(
+QList.createSpecialization(
     ChartAxisElement, 'address',
     make='ritual_list_make_ChartAxisElement_ptr',
     add='ritual_list_add_ChartAxisElement_ptr',

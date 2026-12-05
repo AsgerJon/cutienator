@@ -897,3 +897,19 @@ QDebug *ritual_Zls6QDebugRK9QDateTime(
   return new QDebug(operator<<(*a0, *a1));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM) && QT_CONFIG(datestring)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member Data QDateTime::d
+extern "C" Q_DECL_EXPORT
+QDateTime::Data *ritual_get_9QDateTime1d(QDateTime *self) {
+  return &self->d;
+}
+
+//  writes the data member Data QDateTime::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QDateTime1d(QDateTime *self, const QDateTime::Data *value) {
+  self->d = *value;
+}

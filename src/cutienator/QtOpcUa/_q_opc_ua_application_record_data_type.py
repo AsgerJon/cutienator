@@ -502,7 +502,8 @@ class QOpcUaApplicationRecordDataType(CuteMixin, metaclass=MetaCute):
     #  QOpcUaApplicationRecordDataType::QOpcUaApplicationRecordDataType()
     self._noteCreation(
         QOpcUaApplicationRecordDataType, lambda: Rituals.callFrom(
-            'QtOpcUa', 'ritual_ZN31QOpcUaApplicationRecordDataTypeC1Ev'))
+            'QtOpcUa', 'ritual_ZN31QOpcUaApplicationRecordDataTypeC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaApplicationRecordDataType) -> None:
@@ -526,7 +527,8 @@ class QOpcUaApplicationRecordDataType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaApplicationRecordDataType, lambda: Rituals.callFrom(
             'QtOpcUa', 'ritual_ZN31QOpcUaApplicationRecordDataTypeC1ERKS_',
-            self._valueOf(rhs)))
+            self._valueOf(rhs),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

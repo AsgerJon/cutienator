@@ -100,7 +100,8 @@ class QQuickUniversalTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Universal',
         'ritual_ZN20QQuickUniversalTheme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
 
   @staticmethod
   @overload(QQuickUniversalStyle)
@@ -125,7 +126,9 @@ class QQuickUniversalTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Universal',
         'ritual_ZN20QQuickUniversalTheme19registerSystemStyleEP20QQuickUniv'
-        'ersalStyle', CuteMixin._addressOf(style))
+        'ersalStyle',
+        CuteMixin._addressOf(style),
+    )
 
   @staticmethod
   @overload(QQuickUniversalStyle)
@@ -151,7 +154,9 @@ class QQuickUniversalTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Universal',
         'ritual_ZN20QQuickUniversalTheme21unregisterSystemStyleEP20QQuickUn'
-        'iversalStyle', CuteMixin._addressOf(style))
+        'iversalStyle',
+        CuteMixin._addressOf(style),
+    )
 
   @staticmethod
   def updateTheme() -> None:
@@ -164,7 +169,8 @@ class QQuickUniversalTheme(CuteMixin, metaclass=MetaCute):
     #  void QQuickUniversalTheme::updateTheme()
     Rituals.callFrom(
         'QtQuickControls2Universal',
-        'ritual_ZN20QQuickUniversalTheme11updateThemeEv')
+        'ritual_ZN20QQuickUniversalTheme11updateThemeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +237,8 @@ class QQuickUniversalTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickUniversalTheme::QQuickUniversalTheme()
     self._noteCreation(QQuickUniversalTheme, lambda: Rituals.callFrom(
-        'QtQuickControls2Universal', 'ritual_ZN20QQuickUniversalThemeC1Ev'))
+        'QtQuickControls2Universal', 'ritual_ZN20QQuickUniversalThemeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickUniversalTheme) -> None:
@@ -254,7 +261,9 @@ class QQuickUniversalTheme(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickUniversalTheme, lambda: Rituals.callFrom(
         'QtQuickControls2Universal',
-        'ritual_ZN20QQuickUniversalThemeC1ERKS_', self._valueOf(other)))
+        'ritual_ZN20QQuickUniversalThemeC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

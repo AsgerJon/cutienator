@@ -74,6 +74,9 @@
     ],
     "ritual_list_drop_QSGCurveFillNode__CurveNodeVertex": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSGCurveFillNode15CurveNodeVertexD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -996,3 +996,26 @@ void ritual_own_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QListIjE(
     const QList<quint32> *glyphs) {
   self->QSGDistanceFieldGlyphNode::invalidateGlyphs(*glyphs);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<quint32>
+//      QSGDistanceFieldGlyphNode::m_allGlyphIndexesLookup
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_25QSGDistanceFieldGlyphNode23m_allGlyphIndexesLookup(
+    QSGDistanceFieldGlyphNode *self) {
+  return &self->m_allGlyphIndexesLookup;
+}
+
+//  writes the data member QSet<quint32>
+//      QSGDistanceFieldGlyphNode::m_allGlyphIndexesLookup
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGDistanceFieldGlyphNode23m_allGlyphIndexesLookup(
+    QSGDistanceFieldGlyphNode *self,
+    const QSet<unsigned int> *value) {
+  self->m_allGlyphIndexesLookup = *value;
+}

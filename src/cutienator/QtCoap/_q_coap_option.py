@@ -371,7 +371,8 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
       opaqueValue = QByteArray()
     self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameERK10QByteArray',
-        name.value, self._valueOf(opaqueValue)))
+        name.value, self._valueOf(opaqueValue),
+    ))
 
   @overload(OptionName, str)
   def __init__(self, name: OptionName, stringValue: str) -> None:
@@ -393,7 +394,8 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     #  QCoapOption::QCoapOption(OptionName name, const QString &stringValue)
     self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameERK7QString',
-        name.value, stringValue))
+        name.value, stringValue,
+    ))
 
   @overload(OptionName, int)
   def __init__(self, name: OptionName, intValue: int) -> None:
@@ -414,8 +416,9 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapOption::QCoapOption(OptionName name, quint32 intValue)
     self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameEj', name.value,
-        intValue))
+        'QtCoap', 'ritual_ZN11QCoapOptionC1ENS_10OptionNameEj',
+        name.value, intValue,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCoapOption) -> None:
@@ -434,7 +437,8 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapOption::QCoapOption(const QCoapOption &other)
     self._noteCreation(QCoapOption, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN11QCoapOptionC1ERKS_', self._valueOf(other)))
+        'QtCoap', 'ritual_ZN11QCoapOptionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +501,7 @@ class QCoapOption(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCoapOption>': the list of QCoapOption, which
 #  'QList[QCoapOption]' gives. It is made here, so that there is one as soon
 #  as there can be a QCoapOption.
-QList.createKind(
+QList.createSpecialization(
     QCoapOption, 'value',
     make='ritual_list_make_QCoapOption',
     add='ritual_list_add_QCoapOption',

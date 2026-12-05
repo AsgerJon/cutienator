@@ -222,7 +222,9 @@ class MoveToolBoxPageCommand(qdesigner_internal.ToolBoxCommand):
     self._noteCreation(MoveToolBoxPageCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22MoveToolBoxPageCommandC1EP28QDesign'
-        'erFormWindowInterface', self._addressOf(formWindow)))
+        'erFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

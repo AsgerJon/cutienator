@@ -197,7 +197,8 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
     #      *threadData)
     self._noteCreation(QScopedScopeLevelCounter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QScopedScopeLevelCounterC1EP11QThreadData',
-        self._addressOf(threadData)))
+        self._addressOf(threadData),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScopedScopeLevelCounter) -> None:
@@ -220,7 +221,8 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
     #      QScopedScopeLevelCounter &other)
     self._noteCreation(QScopedScopeLevelCounter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QScopedScopeLevelCounterC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

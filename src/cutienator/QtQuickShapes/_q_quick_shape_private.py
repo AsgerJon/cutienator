@@ -111,7 +111,8 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickShapePrivate *QQuickShapePrivate::get(QQuickShape *item)
     address = Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN18QQuickShapePrivate3getEP11QQuickShape',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     return QQuickShapePrivate._cuteAt(address)
 
   @staticmethod
@@ -137,7 +138,8 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
     data = CuteMixin._memoryOf(data, None, True)
     Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN18QQuickShapePrivate15asyncShapeReadyEPv',
-        data[0])
+        data[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -731,7 +733,8 @@ class QQuickShapePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapePrivate::QQuickShapePrivate()
     self._noteCreation(QQuickShapePrivate, lambda: Rituals.callFrom(
-        'QtQuickShapes', 'ritual_ZN18QQuickShapePrivateC1Ev'))
+        'QtQuickShapes', 'ritual_ZN18QQuickShapePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

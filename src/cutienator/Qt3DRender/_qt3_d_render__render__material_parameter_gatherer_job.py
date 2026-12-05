@@ -407,8 +407,8 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
     self._noteCreation(
         MaterialParameterGathererJob, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJobC1E'
-            'v'))
+            'ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJobC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

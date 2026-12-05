@@ -127,7 +127,8 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceService2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,7 +250,8 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
         QAbstractFrameAdvanceService, lambda: Rituals.callFrom(
             'Qt3DCore',
             'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERK7QString',
-            description))
+            description,
+        ))
 
   @overload(WAIT['Qt3DCore.QAbstractFrameAdvanceServicePrivate'])
   def __init__(
@@ -278,8 +280,10 @@ class QAbstractFrameAdvanceService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(
         QAbstractFrameAdvanceService, lambda: Rituals.callFrom(
             'Qt3DCore',
-            'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERNS_35QAbstr'
-            'act' 'FrameAdvanceServicePrivateE', self._addressOf(dd)))
+            'ritual_ZN8Qt3DCore28QAbstractFrameAdvanceServiceC1ERNS_35QAbst'
+            'ractFrameAdvanceServicePrivateE',
+            self._addressOf(dd),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

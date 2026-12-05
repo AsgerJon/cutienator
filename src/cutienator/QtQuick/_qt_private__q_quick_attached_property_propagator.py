@@ -146,7 +146,8 @@ class QQuickAttachedPropertyPropagator(QObject):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN9QtPrivate32QQuickAttachedPropertyPropagator2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QMetaObject, QObject)
@@ -199,7 +200,8 @@ class QQuickAttachedPropertyPropagator(QObject):
         'ritual_ZN9QtPrivate32QQuickAttachedPropertyPropagator14attachedObj'
         'ectEPK11QMetaObjectP7QObjectb',
         CuteMixin._addressOf(attachedType, 'QMetaObject'),
-        CuteMixin._addressOf(attachee, 'QObject'), create)
+        CuteMixin._addressOf(attachee, 'QObject'), create,
+    )
     return QQuickAttachedPropertyPropagator._cuteAt(address)
 
   @staticmethod
@@ -246,7 +248,8 @@ class QQuickAttachedPropertyPropagator(QObject):
         'ritual_ZN9QtPrivate32QQuickAttachedPropertyPropagator22fallbackAtt'
         'achedObjectEPK11QMetaObjectP7QObject',
         CuteMixin._addressOf(attachedType, 'QMetaObject'),
-        CuteMixin._addressOf(attachee, 'QObject'))
+        CuteMixin._addressOf(attachee, 'QObject'),
+    )
     return QQuickAttachedPropertyPropagator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,7 +409,9 @@ class QQuickAttachedPropertyPropagator(QObject):
         QQuickAttachedPropertyPropagator, lambda: Rituals.callFrom(
             'QtQuick',
             'ritual_ZN9QtPrivate32QQuickAttachedPropertyPropagatorC1EP7QObj'
-            'ect', self._addressOf(parent, 'QObject')))
+            'ect',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(
       WAIT['QtPrivate.QQuickAttachedPropertyPropagatorPrivate'], QObject,
@@ -447,7 +452,8 @@ class QQuickAttachedPropertyPropagator(QObject):
             'QtQuick',
             'ritual_ZN9QtPrivate32QQuickAttachedPropertyPropagatorC1ERNS_39'
             'QQuickAttachedPropertyPropagatorPrivateEP7QObject',
-            self._addressOf(dd), self._addressOf(parent, 'QObject')))
+            self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,7 +563,7 @@ class QQuickAttachedPropertyPropagator(QObject):
 #  'QList[QQuickAttachedPropertyPropagator]' gives. It is made here, so that
 #  there is one as soon as there can be a
 #  QtPrivate::QQuickAttachedPropertyPropagator.
-QList.createKind(
+QList.createSpecialization(
     QQuickAttachedPropertyPropagator, 'address',
     make='ritual_list_make_QtPrivate__QQuickAttachedPropertyPropagator_ptr',
     add='ritual_list_add_QtPrivate__QQuickAttachedPropertyPropagator_ptr',

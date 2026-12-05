@@ -152,7 +152,8 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QAbstractRayCaster2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,7 +368,8 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
     self._noteCreation(QAbstractRayCaster, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QAbstractRayCasterC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'])
   @overload(WAIT['Qt3DRender.QAbstractRayCasterPrivate'], Qt3DCore.QNode)
@@ -402,8 +404,9 @@ class QAbstractRayCaster(Qt3DCore.QComponent):
     self._noteCreation(QAbstractRayCaster, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QAbstractRayCasterC1ERNS_25QAbstractRayCast'
-        'erPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'erPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

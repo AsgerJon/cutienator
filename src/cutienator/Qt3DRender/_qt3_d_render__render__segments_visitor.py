@@ -230,7 +230,9 @@ class SegmentsVisitor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SegmentsVisitor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15SegmentsVisitorC1EPNS0_12NodeManager'
-        'sE', self._addressOf(manager)))
+        'sE',
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

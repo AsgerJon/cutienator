@@ -131,7 +131,8 @@ class QQuickShear(QQuickTransform):
     #  QString QQuickShear::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickShear2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +357,8 @@ class QQuickShear(QQuickTransform):
     #  QQuickShear::QQuickShear(QObject *parent)
     self._noteCreation(QQuickShear, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickShearC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -556,7 +556,8 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
     """
     #  DomActionGroup::DomActionGroup()
     self._noteCreation(DomActionGroup, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN14DomActionGroupC1Ev'))
+        'QtDesigner', 'ritual_ZN14DomActionGroupC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,7 +640,7 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomActionGroup *>': the list of DomActionGroup, which
 #  'QList[DomActionGroup]' gives. It is made here, so that there is one as
 #  soon as there can be a DomActionGroup.
-QList.createKind(
+QList.createSpecialization(
     DomActionGroup, 'address',
     make='ritual_list_make_DomActionGroup_ptr',
     add='ritual_list_add_DomActionGroup_ptr',

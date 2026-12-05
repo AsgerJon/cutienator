@@ -211,7 +211,8 @@ class QSSGColorAttachment(QSSGCommand):
     self._noteCreation(QSSGColorAttachment, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGColorAttachmentC1ERK10QByteArray',
-        self._valueOf(name)))
+        self._valueOf(name),
+    ))
 
   @overload(QByteArray, CommandType)
   def __init__(self, name: QByteArray, type: CommandType) -> None:
@@ -238,7 +239,8 @@ class QSSGColorAttachment(QSSGCommand):
     self._noteCreation(QSSGColorAttachment, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGColorAttachmentC1ERK10QByteArray11CommandType',
-        self._valueOf(name), type.value))
+        self._valueOf(name), type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGColorAttachment) -> None:
@@ -261,7 +263,8 @@ class QSSGColorAttachment(QSSGCommand):
     #      &other)
     self._noteCreation(QSSGColorAttachment, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGColorAttachmentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

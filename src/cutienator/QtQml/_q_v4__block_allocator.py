@@ -100,7 +100,8 @@ class BlockAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  size_t QV4::BlockAllocator::binForSlots(size_t nSlots)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV414BlockAllocator11binForSlotsEm', nSlots)
+        'QtQml', 'ritual_ZN3QV414BlockAllocator11binForSlotsEm', nSlots,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +306,8 @@ class BlockAllocator(CuteMixin, metaclass=MetaCute):
     #  QV4::BlockAllocator::BlockAllocator(const QV4::BlockAllocator &other)
     self._noteCreation(BlockAllocator, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV414BlockAllocatorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

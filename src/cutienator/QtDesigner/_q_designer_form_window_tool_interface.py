@@ -134,7 +134,8 @@ class QDesignerFormWindowToolInterface(QObject):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN32QDesignerFormWindowToolInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,7 +369,8 @@ class QDesignerFormWindowToolInterface(QObject):
         QDesignerFormWindowToolInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN32QDesignerFormWindowToolInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

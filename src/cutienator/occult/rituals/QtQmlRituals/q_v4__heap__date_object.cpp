@@ -647,3 +647,94 @@ void ritual_set_3QV44Heap10DateObject6m_date(
     const QV4::Date *value) {
   self->m_date = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QV4::Heap::DateObject::init(double dateTime)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap10DateObject4initEd(
+    QV4::Heap::DateObject *self,
+    double dateTime) {
+  self->init(dateTime);
+}
+
+//  void QV4::Heap::DateObject::init(const QDateTime &dateTime)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap10DateObject4initERK9QDateTime(
+    QV4::Heap::DateObject *self,
+    const QDateTime *dateTime) {
+  self->init(*dateTime);
+}
+
+//  void QV4::Heap::DateObject::init(const QDateTime &dateTime, Heap::Object
+//      *parent, int property, Flags flags)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap10DateObject4initERK9QDateTimePNS0_6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE(
+    QV4::Heap::DateObject *self,
+    const QDateTime *dateTime,
+    QV4::Heap::Object *parent,
+    int property,
+    int flags) {
+  self->init(
+      *dateTime,
+      parent,
+      property,
+      QFlags<QV4::Heap::ReferenceObject::Flag>::fromInt(flags));
+}
+
+//  void QV4::Heap::DateObject::init(QDate date, Heap::Object *parent, int
+//      property, Flags flags)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap10DateObject4initE5QDatePNS0_6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE(
+    QV4::Heap::DateObject *self,
+    const QDate *date,
+    QV4::Heap::Object *parent,
+    int property,
+    int flags) {
+  self->init(
+      *date,
+      parent,
+      property,
+      QFlags<QV4::Heap::ReferenceObject::Flag>::fromInt(flags));
+}
+
+//  void QV4::Heap::DateObject::init(QTime time, Heap::Object *parent, int
+//      property, Flags flags)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap10DateObject4initE5QTimePNS0_6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE(
+    QV4::Heap::DateObject *self,
+    const QTime *time,
+    QV4::Heap::Object *parent,
+    int property,
+    int flags) {
+  self->init(
+      *time,
+      parent,
+      property,
+      QFlags<QV4::Heap::ReferenceObject::Flag>::fromInt(flags));
+}
+
+//  bool QV4::Heap::DateObject::setVariant(const QVariant &variant)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN3QV44Heap10DateObject10setVariantERK8QVariant(
+    QV4::Heap::DateObject *self,
+    const QVariant *variant) {
+  return self->setVariant(*variant);
+}
+
+//  void QV4::Heap::DateObject::setDate(double newDate)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap10DateObject7setDateEd(
+    QV4::Heap::DateObject *self,
+    double newDate) {
+  self->setDate(newDate);
+}
+
+//  bool QV4::Heap::DateObject::readReference()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN3QV44Heap10DateObject13readReferenceEv(
+    QV4::Heap::DateObject *self) {
+  return self->readReference();
+}

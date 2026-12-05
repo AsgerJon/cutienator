@@ -71,7 +71,8 @@ class QQuickShapesModule(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickShapesModule::defineModule()
     Rituals.callFrom(
-        'QtQuickShapes', 'ritual_ZN18QQuickShapesModule12defineModuleEv')
+        'QtQuickShapes', 'ritual_ZN18QQuickShapesModule12defineModuleEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,7 +139,8 @@ class QQuickShapesModule(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapesModule::QQuickShapesModule()
     self._noteCreation(QQuickShapesModule, lambda: Rituals.callFrom(
-        'QtQuickShapes', 'ritual_ZN18QQuickShapesModuleC1Ev'))
+        'QtQuickShapes', 'ritual_ZN18QQuickShapesModuleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickShapesModule) -> None:
@@ -161,7 +163,8 @@ class QQuickShapesModule(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickShapesModule, lambda: Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN18QQuickShapesModuleC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

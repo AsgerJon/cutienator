@@ -140,7 +140,8 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QRenderAspect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,7 +248,8 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     #  Qt3DRender::QRenderAspect::QRenderAspect(QObject *parent)
     self._noteCreation(QRenderAspect, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QRenderAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(SubmissionType)
   @overload(SubmissionType, QObject)
@@ -280,7 +282,9 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     self._noteCreation(QRenderAspect, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QRenderAspectC1ENS0_14SubmissionTypeEP7QObj'
-        'ect', submissionType.value, self._addressOf(parent, 'QObject')))
+        'ect',
+        submissionType.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(WAIT['Qt3DRender.QRenderAspectPrivate'], QObject)
   @overload(WAIT['Qt3DRender.QRenderAspectPrivate'], NoneType)
@@ -313,8 +317,9 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     self._noteCreation(QRenderAspect, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QRenderAspectC1ERNS_20QRenderAspectPrivateE'
-        'P7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'P7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

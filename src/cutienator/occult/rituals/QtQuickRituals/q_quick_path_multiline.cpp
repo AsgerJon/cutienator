@@ -112,3 +112,30 @@ void ritual_ZN19QQuickPathMultiline12startChangedEv(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QList<QList<QPointF>> QQuickPathMultiline::m_paths
+extern "C" Q_DECL_EXPORT
+QList<QList<QPointF>> *ritual_get_19QQuickPathMultiline7m_paths(
+    QQuickPathMultiline *self) {
+  return &self->m_paths;
+}
+
+//  writes the data member QList<QList<QPointF>> QQuickPathMultiline::m_paths
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickPathMultiline7m_paths(
+    QQuickPathMultiline *self,
+    const QList<QList<QPointF>> *value) {
+  self->m_paths = *value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

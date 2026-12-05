@@ -369,7 +369,8 @@ class QQuick3DGeometry(QQuick3DObject):
       #  QQuick3DGeometry::Attribute::Attribute()
       self._noteCreation(
           QQuick3DGeometry.Attribute, lambda: Rituals.callFrom(
-              'QtQuick3D', 'ritual_ZN16QQuick3DGeometry9AttributeC1Ev'))
+              'QtQuick3D', 'ritual_ZN16QQuick3DGeometry9AttributeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DGeometry.Attribute) -> None:
@@ -393,7 +394,8 @@ class QQuick3DGeometry(QQuick3DObject):
       self._noteCreation(
           QQuick3DGeometry.Attribute, lambda: Rituals.callFrom(
               'QtQuick3D', 'ritual_ZN16QQuick3DGeometry9AttributeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,7 +591,8 @@ class QQuick3DGeometry(QQuick3DObject):
       self._noteCreation(
           QQuick3DGeometry.TargetAttribute, lambda: Rituals.callFrom(
               'QtQuick3D',
-              'ritual_ZN16QQuick3DGeometry15TargetAttributeC1Ev'))
+              'ritual_ZN16QQuick3DGeometry15TargetAttributeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DGeometry.TargetAttribute) -> None:
@@ -615,7 +618,8 @@ class QQuick3DGeometry(QQuick3DObject):
           QQuick3DGeometry.TargetAttribute, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN16QQuick3DGeometry15TargetAttributeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -681,7 +685,8 @@ class QQuick3DGeometry(QQuick3DObject):
     #  QString QQuick3DGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN16QQuick3DGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1294,7 +1299,8 @@ class QQuick3DGeometry(QQuick3DObject):
     #  QQuick3DGeometry::QQuick3DGeometry(QQuick3DObject *parent)
     self._noteCreation(QQuick3DGeometry, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN16QQuick3DGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1508,7 +1514,7 @@ class QQuick3DGeometry(QQuick3DObject):
 #  Qt's 'QList<QQuick3DGeometry *>': the list of QQuick3DGeometry, which
 #  'QList[QQuick3DGeometry]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuick3DGeometry.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DGeometry, 'address',
     make='ritual_list_make_QQuick3DGeometry_ptr',
     add='ritual_list_add_QQuick3DGeometry_ptr',

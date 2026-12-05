@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,8 +51,8 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QHttpServerRouterPrivate yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QHttpServerRouterPrivate that Python can read are attributes, 1 in all:
-  'server'; see the section 'NAMESPACE'.
+  QHttpServerRouterPrivate that Python can read are attributes, 2 in all:
+  'converters', 'server'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,6 +119,7 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  converters = Field()
   server = Field()
 
   #  Virtual Variables
@@ -125,6 +127,22 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @converters.GET
+  def _getConverters(self) -> QHash[QMetaType, str]:
+    """
+    Reads Qt's data member 'QHash<QMetaType, QString>
+    QHttpServerRouterPrivate::converters' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpServerRouterPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QMetaType, QString>
+    #      QHttpServerRouterPrivate::converters
+    address = self.uglySide.call(
+        'ritual_get_24QHttpServerRouterPrivate10converters',
+    )
+    from ..QtCore import QMetaType
+    return QHash[QMetaType, str]._cuteInside(address, self)
 
   @server.GET
   def _getServer(self) -> Optional[QAbstractHttpServer]:
@@ -143,6 +161,25 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @converters.SET
+  def _setConverters(self, value: QHash[QMetaType, str]) -> None:
+    """
+    Writes Qt's data member 'QHash<QMetaType, QString>
+    QHttpServerRouterPrivate::converters'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if isinstance(value, (list, tuple)):
+      value = QHash[QMetaType, str](value)
+    if not isinstance(value, QHash[QMetaType, str]):
+      raise TypeException('converters', value, QHash[QMetaType, str])
+    #  writes the data member QHash<QMetaType, QString>
+    #      QHttpServerRouterPrivate::converters
+    self.uglySide.call(
+        'ritual_set_24QHttpServerRouterPrivate10converters',
+        self._valueOf(value),
+    )
 
   @server.SET
   def _setServer(self, value: QAbstractHttpServer) -> None:
@@ -196,7 +233,8 @@ class QHttpServerRouterPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerRouterPrivate, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN24QHttpServerRouterPrivateC1EP19QAbstractHttpServer',
-        self._addressOf(server)))
+        self._addressOf(server),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

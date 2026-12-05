@@ -133,7 +133,8 @@ class QNoDepthMaskForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QNoDepthMaskForeign::QNoDepthMaskForeign()
     self._noteCreation(QNoDepthMaskForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN19QNoDepthMaskForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN19QNoDepthMaskForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNoDepthMaskForeign) -> None:
@@ -156,7 +157,8 @@ class QNoDepthMaskForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QNoDepthMaskForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN19QNoDepthMaskForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

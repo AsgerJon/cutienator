@@ -33,6 +33,8 @@
     ],
     "ritual_own_ZNK20QQuickDayOfWeekModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_ZNK20QQuickDayOfWeekModel6localeEv": ["address", "address"],
+    "ritual_ZNK20QQuickDayOfWeekModel5dayAtEi": ["int", "address", "int"]
   }
 }

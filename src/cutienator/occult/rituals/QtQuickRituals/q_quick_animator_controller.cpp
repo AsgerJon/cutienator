@@ -744,3 +744,34 @@ void ritual_set_24QQuickAnimatorController8m_window(
     QQuickWindow *value) {
   self->m_window = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickanimatorjob_p.h>
+#include <QtCore/qlist.h>
+
+//  void QQuickAnimatorController::windowNodesDestroyed()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QQuickAnimatorController20windowNodesDestroyedEv(
+    QQuickAnimatorController *self) {
+  self->windowNodesDestroyed();
+}
+
+//  reads the data member QSet<QQuickAnimatorJob *>
+//      QQuickAnimatorController::m_runningAnimators
+extern "C" Q_DECL_EXPORT
+QSet<QQuickAnimatorJob *> *ritual_get_24QQuickAnimatorController18m_runningAnimators(
+    QQuickAnimatorController *self) {
+  return &self->m_runningAnimators;
+}
+
+//  writes the data member QSet<QQuickAnimatorJob *>
+//      QQuickAnimatorController::m_runningAnimators
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAnimatorController18m_runningAnimators(
+    QQuickAnimatorController *self,
+    const QSet<QQuickAnimatorJob *> *value) {
+  self->m_runningAnimators = *value;
+}

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QHash
 from ..QtWidgets import QGraphicsItem, QGraphicsObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -147,7 +147,8 @@ class PieSliceItem(QGraphicsObject):
     #  QString PieSliceItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN12PieSliceItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QPointF, float, QPieSlice)
@@ -189,7 +190,8 @@ class PieSliceItem(QGraphicsObject):
         'QtCharts',
         'ritual_ZN12PieSliceItem11sliceCenterE7QPointFdP9QPieSlice',
         CuteMixin._valueOf(point, 'QPointF'), radius,
-        CuteMixin._addressOf(slice))
+        CuteMixin._addressOf(slice),
+    )
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
@@ -551,7 +553,8 @@ class PieSliceItem(QGraphicsObject):
     #  PieSliceItem::PieSliceItem(QGraphicsItem *parent)
     self._noteCreation(PieSliceItem, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN12PieSliceItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -980,3 +983,21 @@ class PieSliceItem(QGraphicsObject):
     )
     from ..QtGui import QPainterPath
     return QPainterPath._cuteOwning(address)
+
+
+#  Qt's 'QHash<QPieSlice *, PieSliceItem *>', which 'QHash[QPieSlice,
+#  PieSliceItem]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from . import QPieSlice
+QHash.createSpecialization(
+    QPieSlice, PieSliceItem, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+    put='ritual_map_put_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+    size='ritual_map_size_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+    key='ritual_map_key_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+    value='ritual_map_value_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+    has='ritual_map_has_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+    get='ritual_map_get_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+    drop='ritual_map_drop_QHash_QPieSlice_ptr_PieSliceItem_ptr',
+)

@@ -174,7 +174,8 @@ class QFileSystemModel(QAbstractItemModel):
     #  QString QFileSystemModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN16QFileSystemModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1402,7 +1403,8 @@ class QFileSystemModel(QAbstractItemModel):
     #  QFileSystemModel::QFileSystemModel(QObject *parent)
     self._noteCreation(QFileSystemModel, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QFileSystemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QFileSystemModelPrivate)
   @overload(QFileSystemModelPrivate, QObject)
@@ -1436,7 +1438,8 @@ class QFileSystemModel(QAbstractItemModel):
     self._noteCreation(QFileSystemModel, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QFileSystemModelC1ER23QFileSystemModelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

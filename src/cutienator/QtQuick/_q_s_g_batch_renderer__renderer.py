@@ -110,6 +110,10 @@ class Renderer(QSGRenderer):
   - Qt's 'writes the data member ShaderManager::Shader *
     QSGBatchRenderer::Renderer::m_currentShader': a data member of a type
     Python has no way to hand over yet.
+  - Qt's 'reads the data member QHash<QSGSamplerDescription, QRhiSampler *>
+    QSGBatchRenderer::Renderer::m_samplers': a map of
+    'QHash<QSGSamplerDescription, QRhiSampler *>', whose class has no rituals
+    of that map, so its cute class makes no kind of map of it.
 
   What has no ritual
   ------------------
@@ -328,7 +332,8 @@ class Renderer(QSGRenderer):
           Renderer.PreparedRenderBatch, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1E'
-              'v'))
+              'v',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Renderer.PreparedRenderBatch) -> None:
@@ -355,8 +360,10 @@ class Renderer(QSGRenderer):
       self._noteCreation(
           Renderer.PreparedRenderBatch, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1ER'
-              'KS1' '_', self._valueOf(other)))
+              'ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchC1E'
+              'RKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -752,7 +759,8 @@ class Renderer(QSGRenderer):
       self._noteCreation(
           Renderer.RenderPassContext, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1Ev'))
+              'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Renderer.RenderPassContext) -> None:
@@ -779,8 +787,10 @@ class Renderer(QSGRenderer):
       self._noteCreation(
           Renderer.RenderPassContext, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1ERKS'
-              '1_', self._valueOf(other)))
+              'ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextC1ERK'
+              'S1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1134,7 +1144,8 @@ class Renderer(QSGRenderer):
           Renderer.StencilClipCommonData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Renderer.StencilClipCommonData) -> None:
@@ -1163,7 +1174,9 @@ class Renderer(QSGRenderer):
           Renderer.StencilClipCommonData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataC'
-              '1ERKS1_', self._valueOf(other)))
+              '1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2377,8 +2390,9 @@ class Renderer(QSGRenderer):
     self._noteCreation(Renderer, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN16QSGBatchRenderer8RendererC1EP23QSGDefaultRenderContextN'
-        '20QSGRendererInterface10RenderModeE', self._addressOf(ctx),
-        renderMode.value))
+        '20QSGRendererInterface10RenderModeE',
+        self._addressOf(ctx), renderMode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

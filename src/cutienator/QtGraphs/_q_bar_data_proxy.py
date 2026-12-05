@@ -14,11 +14,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QStringList
 from . import QAbstractDataProxy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
   from . import QBar3DSeries, QBarDataItem, QBarDataProxyPrivate
@@ -48,12 +48,12 @@ class QBarDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QBarDataProxy that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'd_func', 'series',
+  call so far, 26 names in all: 'metaObject', 'tr', 'd_func', 'series',
   'rowCount', 'colCount', 'rowAt', 'itemAt', 'resetArray', 'setRow',
-  'setItem', 'addRow', 'insertRow', 'removeRows', 'arrayReset', 'rowsAdded',
-  'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
-  'rowCountChanged', 'colCountChanged', 'seriesChanged'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'setRows', 'setItem', 'addRow', 'addRows', 'insertRow', 'insertRows',
+  'removeRows', 'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved',
+  'rowsInserted', 'itemChanged', 'rowCountChanged', 'colCountChanged',
+  'seriesChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,24 +68,6 @@ class QBarDataProxy(QAbstractDataProxy):
     inner workings.
   - Qt's 'QBarDataProxy::~QBarDataProxy()': the destructor: Python never
     removes a C++ QBarDataProxy.
-  - Qt's 'void QBarDataProxy::resetArray(QBarDataArray newArray)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'void QBarDataProxy::resetArray(QBarDataArray newArray, QStringList
-    rowLabels, QStringList columnLabels)': takes a type Python has no way to
-    hand over yet.
-  - Qt's 'void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray
-    rows)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows,
-    QStringList labels)': takes a type Python has no way to hand over yet.
-  - Qt's 'qsizetype QBarDataProxy::addRows(QBarDataArray rows)': takes a type
-    Python has no way to hand over yet.
-  - Qt's 'qsizetype QBarDataProxy::addRows(QBarDataArray rows, QStringList
-    labels)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray
-    rows)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray
-    rows, QStringList labels)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -106,9 +88,6 @@ class QBarDataProxy(QAbstractDataProxy):
   - Qt tells when it has removed the C++ QBarDataProxy. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QBarDataProxy that has no cute function yet, 'addRows',
-    'insertRows', 'setRows', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QBarDataProxy, each a class in here as in
@@ -177,7 +156,8 @@ class QBarDataProxy(QAbstractDataProxy):
     #  QString QBarDataProxy::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QBarDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,6 +396,68 @@ class QBarDataProxy(QAbstractDataProxy):
         rowIndex, self._valueOf(row), label,
     )
 
+  @overload(int, QList[QList[QBarDataItem]])
+  def setRows(self, rowIndex: int, rows: QList[QList[QBarDataItem]]) -> None:
+    """
+    Calls Qt's 'void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray
+    rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#setRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows)
+    self.uglySide.call(
+        'ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEE',
+        rowIndex, self._valueOf(rows),
+    )
+
+  @overload(int, QList[QList[QBarDataItem]], QStringList)
+  def setRows(
+      self,
+      rowIndex: int,
+      rows: QList[QList[QBarDataItem]],
+      labels: QStringList,
+  ) -> None:
+    """
+    Calls Qt's 'void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray
+    rows, QStringList labels)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#setRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    labels : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows,
+    #      QStringList labels)
+    self.uglySide.call(
+        'ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEES0_I7'
+        'QStringE',
+        rowIndex, self._valueOf(rows), self._valueOf(labels),
+    )
+
   @overload(int, int, QBarDataItem)
   def setItem(
       self,
@@ -506,7 +548,8 @@ class QBarDataProxy(QAbstractDataProxy):
     #  QBarDataProxy::QBarDataProxy(QObject *parent)
     self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QBarDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QBarDataProxyPrivate)
   @overload(QBarDataProxyPrivate, QObject)
@@ -538,7 +581,8 @@ class QBarDataProxy(QAbstractDataProxy):
     self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN13QBarDataProxyC1ER20QBarDataProxyPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,6 +622,7 @@ class QBarDataProxy(QAbstractDataProxy):
     from . import QBarDataProxyPrivate
     return QBarDataProxyPrivate._cuteAt(address)
 
+  @overload()
   def resetArray(self) -> None:
     """
     Calls Qt's 'void QBarDataProxy::resetArray()'.
@@ -586,6 +631,67 @@ class QBarDataProxy(QAbstractDataProxy):
     """
     #  void QBarDataProxy::resetArray()
     self.uglySide.call('ritual_ZN13QBarDataProxy10resetArrayEv')
+
+  @overload(QList[QList[QBarDataItem]])
+  def resetArray(self, newArray: QList[QList[QBarDataItem]]) -> None:
+    """
+    Calls Qt's 'void QBarDataProxy::resetArray(QBarDataArray newArray)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#resetArray
+
+    Parameters
+    ----------
+
+    newArray : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarDataProxy::resetArray(QBarDataArray newArray)
+    self.uglySide.call(
+        'ritual_ZN13QBarDataProxy10resetArrayE5QListIS0_I12QBarDataItemEE',
+        self._valueOf(newArray),
+    )
+
+  @overload(QList[QList[QBarDataItem]], QStringList, QStringList)
+  def resetArray(
+      self,
+      newArray: QList[QList[QBarDataItem]],
+      rowLabels: QStringList,
+      columnLabels: QStringList,
+  ) -> None:
+    """
+    Calls Qt's 'void QBarDataProxy::resetArray(QBarDataArray newArray,
+    QStringList rowLabels, QStringList columnLabels)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#resetArray
+
+    Parameters
+    ----------
+
+    newArray : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    rowLabels : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    columnLabels : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarDataProxy::resetArray(QBarDataArray newArray, QStringList
+    #      rowLabels, QStringList columnLabels)
+    self.uglySide.call(
+        'ritual_ZN13QBarDataProxy10resetArrayE5QListIS0_I12QBarDataItemEES0'
+        '_I7QStringES5_',
+        self._valueOf(newArray), self._valueOf(rowLabels),
+        self._valueOf(columnLabels),
+    )
 
   @overload(QList[QBarDataItem])
   def addRow(self, row: QList[QBarDataItem]) -> int:
@@ -631,6 +737,60 @@ class QBarDataProxy(QAbstractDataProxy):
     return self.uglySide.call(
         'ritual_ZN13QBarDataProxy6addRowE5QListI12QBarDataItemE7QString',
         self._valueOf(row), label,
+    )
+
+  @overload(QList[QList[QBarDataItem]])
+  def addRows(self, rows: QList[QList[QBarDataItem]]) -> int:
+    """
+    Calls Qt's 'qsizetype QBarDataProxy::addRows(QBarDataArray rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#addRows
+
+    Parameters
+    ----------
+
+    rows : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  qsizetype QBarDataProxy::addRows(QBarDataArray rows)
+    return self.uglySide.call(
+        'ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEE',
+        self._valueOf(rows),
+    )
+
+  @overload(QList[QList[QBarDataItem]], QStringList)
+  def addRows(
+      self,
+      rows: QList[QList[QBarDataItem]],
+      labels: QStringList,
+  ) -> int:
+    """
+    Calls Qt's 'qsizetype QBarDataProxy::addRows(QBarDataArray rows,
+    QStringList labels)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#addRows
+
+    Parameters
+    ----------
+
+    rows : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    labels : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  qsizetype QBarDataProxy::addRows(QBarDataArray rows, QStringList
+    #      labels)
+    return self.uglySide.call(
+        'ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEES0_I7Q'
+        'StringE',
+        self._valueOf(rows), self._valueOf(labels),
     )
 
   @overload(int, QList[QBarDataItem])
@@ -690,6 +850,72 @@ class QBarDataProxy(QAbstractDataProxy):
     self.uglySide.call(
         'ritual_ZN13QBarDataProxy9insertRowEx5QListI12QBarDataItemE7QString',
         rowIndex, self._valueOf(row), label,
+    )
+
+  @overload(int, QList[QList[QBarDataItem]])
+  def insertRows(
+      self,
+      rowIndex: int,
+      rows: QList[QList[QBarDataItem]],
+  ) -> None:
+    """
+    Calls Qt's 'void QBarDataProxy::insertRows(qsizetype rowIndex,
+    QBarDataArray rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#insertRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows)
+    self.uglySide.call(
+        'ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEE',
+        rowIndex, self._valueOf(rows),
+    )
+
+  @overload(int, QList[QList[QBarDataItem]], QStringList)
+  def insertRows(
+      self,
+      rowIndex: int,
+      rows: QList[QList[QBarDataItem]],
+      labels: QStringList,
+  ) -> None:
+    """
+    Calls Qt's 'void QBarDataProxy::insertRows(qsizetype rowIndex,
+    QBarDataArray rows, QStringList labels)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbardataproxy.html#insertRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    labels : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows,
+    #      QStringList labels)
+    self.uglySide.call(
+        'ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEES'
+        '0_I7QStringE',
+        rowIndex, self._valueOf(rows), self._valueOf(labels),
     )
 
   @overload(int, int)
@@ -899,52 +1125,3 @@ class QBarDataProxy(QAbstractDataProxy):
         'ritual_ZN13QBarDataProxy13seriesChangedEP12QBar3DSeries',
         self._addressOf(series),
     )
-
-  @staticmethod
-  def addRows(*__, **_) -> Never:
-    """
-    - Qt's 'qsizetype QBarDataProxy::addRows(QBarDataArray rows)': takes a
-      type Python has no way to hand over yet.
-    - Qt's 'qsizetype QBarDataProxy::addRows(QBarDataArray rows, QStringList
-      labels)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QBarDataProxy.addRows' has no cute function yet. Qt's 'qsizetype "
-        "QBarDataProxy::addRows(QBarDataArray rows)': takes a type Python "
-        "has no way to hand over yet. Qt's 'qsizetype "
-        "QBarDataProxy::addRows(QBarDataArray rows, QStringList labels)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def insertRows(*__, **_) -> Never:
-    """
-    - Qt's 'void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray
-      rows)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray
-      rows, QStringList labels)': takes a type Python has no way to hand over
-      yet.
-    """
-    raise NotImplementedError(
-        "'QBarDataProxy.insertRows' has no cute function yet. Qt's 'void "
-        "QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray "
-        "rows)': takes a type Python has no way to hand over yet. Qt's "
-        "'void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray "
-        "rows, QStringList labels)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def setRows(*__, **_) -> Never:
-    """
-    - Qt's 'void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray
-      rows)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray
-      rows, QStringList labels)': takes a type Python has no way to hand over
-      yet.
-    """
-    raise NotImplementedError(
-        "'QBarDataProxy.setRows' has no cute function yet. Qt's 'void "
-        "QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows)': "
-        "takes a type Python has no way to hand over yet. Qt's 'void "
-        "QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows, "
-        "QStringList labels)': takes a type Python has no way to hand over "
-        "yet.")

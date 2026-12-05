@@ -116,7 +116,8 @@ class QSimpleDrag(QBasicDrag):
     """
     #  QSimpleDrag::QSimpleDrag()
     self._noteCreation(QSimpleDrag, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QSimpleDragC1Ev'))
+        'QtGui', 'ritual_ZN11QSimpleDragC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,19 +21,23 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtNetwork import QNetworkReply
+from ..QtCore import QMultiMap
+from ..QtNetwork import QNetworkAccessManager, QNetworkReply
 from . import QAbstractOAuthPrivate, QOAuth1
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QUrl, QVariant
   from . import QOAuth1Signature
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QOAuth1Signature = WAIT['QOAuth1Signature']
+  QUrl = WAIT['QUrl']
+  QVariant = WAIT['QVariant']
 
 
 class QOAuth1Private(QAbstractOAuthPrivate):
@@ -48,13 +52,14 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   -----------
 
   Every function of Qt's QOAuth1Private that has a ritual and that Python can
-  call so far, 4 names in all: 'q_func', 'signatureMethodString',
-  'formatSignature', '_q_onTokenRequestError'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QOAuth1Private that Python can read are attributes, 8 in
-  all: 'clientIdentifierSharedKey', 'tokenSecret', 'verifier',
-  'temporaryCredentialsUrl', 'tokenCredentialsUrl', 'signatureMethod',
-  'oauthVersion', 'tokenRequested'; see the section 'NAMESPACE'.
+  call so far, 5 names in all: 'q_func', 'signatureMethodString',
+  'generateSignature', 'formatSignature', '_q_onTokenRequestError'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QOAuth1Private that Python can
+  read are attributes, 8 in all: 'clientIdentifierSharedKey', 'tokenSecret',
+  'verifier', 'temporaryCredentialsUrl', 'tokenCredentialsUrl',
+  'signatureMethod', 'oauthVersion', 'tokenRequested'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,14 +69,6 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   - Qt's 'QOAuth1Private::QOAuth1Private(const std::pair<QString, QString>
     &clientCredentials, QNetworkAccessManager *networkAccessManager)': names
     'std::pair<QString, QString>', which has no cute class yet.
-  - Qt's 'QByteArray QOAuth1Private::generateSignature(const
-    QMultiMap<QString, QVariant> &parameters, const QUrl &url,
-    QNetworkAccessManager::Operation operation) const': names
-    'QMultiMap<QString, QVariant>', which has no cute class yet.
-  - Qt's 'QByteArray QOAuth1Private::generateSignature(const
-    QMultiMap<QString, QVariant> &parameters, const QUrl &url, const
-    QByteArray &verb) const': names 'QMultiMap<QString, QVariant>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -91,9 +88,8 @@ class QOAuth1Private(QAbstractOAuthPrivate):
   - Python never removes the C++ QOAuth1Private.
   - Each name of Qt's QOAuth1Private that has no cute function yet,
     '__init__', '_q_tokensReceived', 'appendCommonHeaders',
-    'appendSignature', 'createOAuthBaseParams', 'generateSignature',
-    'requestToken', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'appendSignature', 'createOAuthBaseParams', 'requestToken', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QOAuth1Private, each a class in here as in
@@ -208,7 +204,8 @@ class QOAuth1Private(QAbstractOAuthPrivate):
       self._noteCreation(
           QOAuth1Private.OAuth1KeyString, lambda: Rituals.callFrom(
               'QtNetworkAuth',
-              'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1Ev'))
+              'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QOAuth1Private.OAuth1KeyString) -> None:
@@ -234,7 +231,8 @@ class QOAuth1Private(QAbstractOAuthPrivate):
           QOAuth1Private.OAuth1KeyString, lambda: Rituals.callFrom(
               'QtNetworkAuth',
               'ritual_ZN14QOAuth1Private15OAuth1KeyStringC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,6 +399,99 @@ class QOAuth1Private(QAbstractOAuthPrivate):
     return self.uglySide.call(
         'ritual_ZNK14QOAuth1Private21signatureMethodStringEv',
     )
+
+  @overload(QMultiMap[str, QVariant], QUrl, QNetworkAccessManager.Operation)
+  def generateSignature(
+      self,
+      parameters: QMultiMap[str, QVariant],
+      url: QUrl,
+      operation: QNetworkAccessManager.Operation,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QOAuth1Private::generateSignature(const
+    QMultiMap<QString, QVariant> &parameters, const QUrl &url,
+    QNetworkAccessManager::Operation operation) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1private.html#generateSignature
+
+    Parameters
+    ----------
+
+    parameters : QMultiMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    operation : QNetworkAccessManager.Operation
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QOAuth1Private::generateSignature(const QMultiMap<QString,
+    #      QVariant> &parameters, const QUrl &url,
+    #      QNetworkAccessManager::Operation operation) const
+    address = self.uglySide.call(
+        'ritual_ZNK14QOAuth1Private17generateSignatureERK9QMultiMapI7QStrin'
+        'g8QVariantERK4QUrlN21QNetworkAccessManager9OperationE',
+        self._valueOf(parameters), self._valueOf(url), operation.value,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(QMultiMap[str, QVariant], QUrl, QByteArray)
+  def generateSignature(
+      self,
+      parameters: QMultiMap[str, QVariant],
+      url: QUrl,
+      verb: QByteArray,
+  ) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QOAuth1Private::generateSignature(const
+    QMultiMap<QString, QVariant> &parameters, const QUrl &url, const
+    QByteArray &verb) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1private.html#generateSignature
+
+    Parameters
+    ----------
+
+    parameters : QMultiMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    verb : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QOAuth1Private::generateSignature(const QMultiMap<QString,
+    #      QVariant> &parameters, const QUrl &url, const QByteArray &verb)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK14QOAuth1Private17generateSignatureERK9QMultiMapI7QStrin'
+        'g8QVariantERK4QUrlRK10QByteArray',
+        self._valueOf(parameters), self._valueOf(url), self._valueOf(verb),
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   @overload(QOAuth1Signature)
   def formatSignature(self, signature: QOAuth1Signature) -> QByteArray:
@@ -683,29 +774,6 @@ class QOAuth1Private(QAbstractOAuthPrivate):
         "leans on 'QOAuth1Private::OAuth1KeyString::oauthNonce', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
-
-  @staticmethod
-  def generateSignature(*__, **_) -> Never:
-    """
-    - Qt's 'QByteArray QOAuth1Private::generateSignature(const
-      QMultiMap<QString, QVariant> &parameters, const QUrl &url,
-      QNetworkAccessManager::Operation operation) const': names
-      'QMultiMap<QString, QVariant>', which has no cute class yet.
-    - Qt's 'QByteArray QOAuth1Private::generateSignature(const
-      QMultiMap<QString, QVariant> &parameters, const QUrl &url, const
-      QByteArray &verb) const': names 'QMultiMap<QString, QVariant>', which
-      has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOAuth1Private.generateSignature' has no cute function yet. Qt's "
-        "'QByteArray QOAuth1Private::generateSignature(const "
-        "QMultiMap<QString, QVariant> &parameters, const QUrl &url, "
-        "QNetworkAccessManager::Operation operation) const': names "
-        "'QMultiMap<QString, QVariant>', which has no cute class yet. Qt's "
-        "'QByteArray QOAuth1Private::generateSignature(const "
-        "QMultiMap<QString, QVariant> &parameters, const QUrl &url, const "
-        "QByteArray &verb) const': names 'QMultiMap<QString, QVariant>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def requestToken(*__, **_) -> Never:

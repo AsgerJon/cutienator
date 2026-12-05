@@ -118,7 +118,8 @@ class QBufferCapturePrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QBufferCapturePrivate::QBufferCapturePrivate()
     self._noteCreation(QBufferCapturePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21QBufferCapturePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QBufferCapturePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

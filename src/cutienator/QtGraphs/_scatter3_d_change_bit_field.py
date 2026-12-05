@@ -189,7 +189,8 @@ class Scatter3DChangeBitField(CuteMixin, metaclass=MetaCute):
     """
     #  Scatter3DChangeBitField::Scatter3DChangeBitField()
     self._noteCreation(Scatter3DChangeBitField, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN23Scatter3DChangeBitFieldC1Ev'))
+        'QtGraphs', 'ritual_ZN23Scatter3DChangeBitFieldC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Scatter3DChangeBitField) -> None:
@@ -212,7 +213,8 @@ class Scatter3DChangeBitField(CuteMixin, metaclass=MetaCute):
     #      Scatter3DChangeBitField &other)
     self._noteCreation(Scatter3DChangeBitField, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN23Scatter3DChangeBitFieldC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

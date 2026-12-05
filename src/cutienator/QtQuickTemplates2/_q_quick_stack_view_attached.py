@@ -130,7 +130,8 @@ class QQuickStackViewAttached(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN23QQuickStackViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +306,8 @@ class QQuickStackViewAttached(QObject):
     self._noteCreation(QQuickStackViewAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN23QQuickStackViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

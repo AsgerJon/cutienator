@@ -644,7 +644,8 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     #      QOpcUaDiagnosticInfo &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK20QOpcUaDiagnosticInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -675,7 +676,8 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     #      QOpcUaDiagnosticInfo &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK20QOpcUaDiagnosticInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -702,7 +704,8 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaDiagnosticInfo::QOpcUaDiagnosticInfo()
     self._noteCreation(QOpcUaDiagnosticInfo, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN20QOpcUaDiagnosticInfoC1Ev'))
+        'QtOpcUa', 'ritual_ZN20QOpcUaDiagnosticInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaDiagnosticInfo) -> None:
@@ -725,7 +728,8 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpcUaDiagnosticInfo, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN20QOpcUaDiagnosticInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

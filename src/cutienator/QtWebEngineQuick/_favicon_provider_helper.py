@@ -138,7 +138,8 @@ class FaviconProviderHelper(QObject):
     #  QString FaviconProviderHelper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[FaviconProviderHelper]:
@@ -157,7 +158,8 @@ class FaviconProviderHelper(QObject):
     """
     #  FaviconProviderHelper *FaviconProviderHelper::instance()
     address = Rituals.callFrom(
-        'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelper8instanceEv')
+        'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelper8instanceEv',
+    )
     return FaviconProviderHelper._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +232,8 @@ class FaviconProviderHelper(QObject):
     """
     #  FaviconProviderHelper::FaviconProviderHelper()
     self._noteCreation(FaviconProviderHelper, lambda: Rituals.callFrom(
-        'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelperC1Ev'))
+        'QtWebEngineQuick', 'ritual_ZN21FaviconProviderHelperC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

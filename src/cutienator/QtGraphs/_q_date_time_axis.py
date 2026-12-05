@@ -134,7 +134,8 @@ class QDateTimeAxis(QAbstractAxis):
     #  QString QDateTimeAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QDateTimeAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,7 +604,8 @@ class QDateTimeAxis(QAbstractAxis):
     #  QDateTimeAxis::QDateTimeAxis(QObject *parent)
     self._noteCreation(QDateTimeAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QDateTimeAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QDateTimeAxisPrivate)
   @overload(QDateTimeAxisPrivate, QObject)
@@ -635,7 +637,8 @@ class QDateTimeAxis(QAbstractAxis):
     self._noteCreation(QDateTimeAxis, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN13QDateTimeAxisC1ER20QDateTimeAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

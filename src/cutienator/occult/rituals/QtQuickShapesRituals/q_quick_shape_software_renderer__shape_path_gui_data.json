@@ -70,6 +70,9 @@
     ],
     "ritual_list_drop_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

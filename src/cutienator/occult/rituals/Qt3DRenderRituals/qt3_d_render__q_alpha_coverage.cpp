@@ -289,3 +289,25 @@ Qt3DRender::QAlphaCoverage *ritual_ZN10Qt3DRender14QAlphaCoverageC1EPN8Qt3DCore5
     Qt3DCore::QNode *parent) {
   return new CuteQt3DRender_QAlphaCoverage(parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int Qt3DRender::QAlphaCoverage::qt_metacall(QMetaObject::Call a0, int a1,
+//      void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender14QAlphaCoverage11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::QAlphaCoverage *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  Qt3DRender::QAlphaCoverage::~QAlphaCoverage()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender14QAlphaCoverageD1Ev(
+    Qt3DRender::QAlphaCoverage *self) {
+  delete self;
+}

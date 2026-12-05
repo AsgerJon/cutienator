@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -45,7 +47,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   call so far, 13 names in all: 'value', 'insert', 'remove', 'keys',
   '__getitem__', 'clear', 'isEmpty', 'stringValue', 'metaDataKeyToString',
   '__rlshift__', '__eq__', '__ne__', 'keyType'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QMediaMetaData that
+  Python can read are attributes, 1 in all: 'data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,7 +120,7 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QMediaMetaData::Key>': the list of QMediaMetaData::Key,
   #  which 'QList[Key]' gives. It is made here, so that there is one as soon
   #  as there can be a QMediaMetaData::Key.
-  QList.createKind(
+  QList.createSpecialization(
       Key, 'enum',
       make='ritual_list_make_QMediaMetaData__Key',
       add='ritual_list_add_QMediaMetaData__Key',
@@ -153,7 +157,9 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     #  QString QMediaMetaData::metaDataKeyToString(Key k)
     return Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN14QMediaMetaData19metaDataKeyToStringENS_3KeyE', k.value)
+        'ritual_ZN14QMediaMetaData19metaDataKeyToStringENS_3KeyE',
+        k.value,
+    )
 
   @staticmethod
   @overload(Key)
@@ -178,7 +184,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     #  QMetaType QMediaMetaData::keyType(Key key)
     address = Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN14QMediaMetaData7keyTypeENS_3KeyE',
-        key.value)
+        key.value,
+    )
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
 
@@ -200,12 +207,31 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaMetaData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> QHash[Key, QVariant]:
+    """
+    Reads Qt's data member 'QHash<QMediaMetaData::Key, QVariant>
+    QMediaMetaData::data' in place: what it gives stands for the member
+    itself, and a change made through it changes this QMediaMetaData. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<Key, QVariant> QMediaMetaData::data
+    address = self.uglySide.call('ritual_get_14QMediaMetaData4data')
+    from ..QtCore import QVariant
+    return QHash[QMediaMetaData.Key, QVariant]._cuteInside(address, self)
 
   @overload(Key)
   def value(self, k: Key) -> QVariant:
@@ -286,6 +312,23 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.SET
+  def _setData(self, value: QHash[Key, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QHash<QMediaMetaData::Key, QVariant>
+    QMediaMetaData::data'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[QMediaMetaData.Key, QVariant](value)
+    if not isinstance(value, QHash[QMediaMetaData.Key, QVariant]):
+      raise TypeException('data', value, QHash[QMediaMetaData.Key, QVariant])
+    #  writes the data member QHash<Key, QVariant> QMediaMetaData::data
+    self.uglySide.call(
+        'ritual_set_14QMediaMetaData4data', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +399,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QMediaMetaData &a1)
     address = Rituals.callFrom(
         'QtMultimedia', 'ritual_Zls6QDebugRK14QMediaMetaData',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -387,7 +431,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QMediaMetaData &a, const QMediaMetaData &b)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZeqRK14QMediaMetaDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -416,7 +461,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QMediaMetaData &a, const QMediaMetaData &b)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZneRK14QMediaMetaDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -441,7 +487,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QMediaMetaData::QMediaMetaData()
     self._noteCreation(QMediaMetaData, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN14QMediaMetaDataC1Ev'))
+        'QtMultimedia', 'ritual_ZN14QMediaMetaDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMediaMetaData) -> None:
@@ -461,7 +508,8 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
     #  QMediaMetaData::QMediaMetaData(const QMediaMetaData &other)
     self._noteCreation(QMediaMetaData, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN14QMediaMetaDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,11 +594,29 @@ class QMediaMetaData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QMediaMetaData>': the list of QMediaMetaData, which
 #  'QList[QMediaMetaData]' gives. It is made here, so that there is one as
 #  soon as there can be a QMediaMetaData.
-QList.createKind(
+QList.createSpecialization(
     QMediaMetaData, 'value',
     make='ritual_list_make_QMediaMetaData',
     add='ritual_list_add_QMediaMetaData',
     size='ritual_list_size_QMediaMetaData',
     at='ritual_list_at_QMediaMetaData',
     drop='ritual_list_drop_QMediaMetaData',
+)
+
+
+#  Qt's 'QHash<QMediaMetaData::Key, QVariant>', which
+#  'QHash[QMediaMetaData.Key, QVariant]' gives. It is completed here, in the
+#  file of the class whose rituals it has.
+from ..QtCore import QVariant
+QHash.createSpecialization(
+    QMediaMetaData.Key, QVariant, 'value',
+    keyCrossing='enum',
+    make='ritual_map_make_QHash_QMediaMetaData__Key_QVariant',
+    put='ritual_map_put_QHash_QMediaMetaData__Key_QVariant',
+    size='ritual_map_size_QHash_QMediaMetaData__Key_QVariant',
+    key='ritual_map_key_QHash_QMediaMetaData__Key_QVariant',
+    value='ritual_map_value_QHash_QMediaMetaData__Key_QVariant',
+    has='ritual_map_has_QHash_QMediaMetaData__Key_QVariant',
+    get='ritual_map_get_QHash_QMediaMetaData__Key_QVariant',
+    drop='ritual_map_drop_QHash_QMediaMetaData__Key_QVariant',
 )

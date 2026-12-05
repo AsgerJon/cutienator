@@ -204,7 +204,9 @@ class GenericDeviceBackendNode(Qt3DInput.QAbstractPhysicalDeviceBackendNode):
     self._noteCreation(GenericDeviceBackendNode, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input24GenericDeviceBackendNodeC1EN8Qt3DCore12'
-        'QBackendNode4ModeE', mode.value))
+        'QBackendNode4ModeE',
+        mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

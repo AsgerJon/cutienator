@@ -64,3 +64,14 @@ void ritual_set_21QOpenGL2GradientCache9CacheInfo17interpolationMode(
     QGradient::InterpolationMode value) {
   self->interpolationMode = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QOpenGL2GradientCache::CacheInfo::~CacheInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QOpenGL2GradientCache9CacheInfoD1Ev(
+    QOpenGL2GradientCache::CacheInfo *self) {
+  delete self;
+}

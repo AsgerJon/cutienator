@@ -900,3 +900,30 @@ void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessManager(
     QRestAccessManager *value) {
   self->restAccessManager = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QOAuth2DeviceAuthorizationFlowPrivate::authorizationReplyFinished(QR
+//      estReply &reply)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate26authorizationReplyFinishedER10QRestReply(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    QRestReply *reply) {
+  self->authorizationReplyFinished(*reply);
+}
+
+//  bool QOAuth2DeviceAuthorizationFlowPrivate::startTokenPolling()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate17startTokenPollingEv(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  return self->startTokenPolling();
+}
+
+//  void QOAuth2DeviceAuthorizationFlowPrivate::reset()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate5resetEv(
+    QOAuth2DeviceAuthorizationFlowPrivate *self) {
+  self->reset();
+}

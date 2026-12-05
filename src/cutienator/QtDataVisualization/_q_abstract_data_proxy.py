@@ -137,7 +137,8 @@ class QAbstractDataProxy(QObject):
     #  QString QAbstractDataProxy::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN18QAbstractDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,7 +256,9 @@ class QAbstractDataProxy(QObject):
     self._noteCreation(QAbstractDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN18QAbstractDataProxyC1EP25QAbstractDataProxyPrivateP7QObj'
-        'ect', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

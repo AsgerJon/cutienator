@@ -549,7 +549,8 @@ class BlitFramebuffer(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::BlitFramebuffer::BlitFramebuffer()
     self._noteCreation(BlitFramebuffer, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15BlitFramebufferC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15BlitFramebufferC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

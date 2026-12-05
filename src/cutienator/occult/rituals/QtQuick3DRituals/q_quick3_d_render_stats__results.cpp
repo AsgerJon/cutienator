@@ -288,3 +288,52 @@ void ritual_set_19QQuick3DRenderStats7Results8rhiStats(
     const QRhiStats *value) {
   self->rhiStats = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermesh_p.h>
+#include <QtCore/qlist.h>
+
+//  QQuick3DRenderStats::Results::~Results()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuick3DRenderStats7ResultsD1Ev(
+    QQuick3DRenderStats::Results *self) {
+  delete self;
+}
+
+//  reads the data member QSet<QRhiTexture *>
+//      QQuick3DRenderStats::Results::activeTextures
+extern "C" Q_DECL_EXPORT
+QSet<QRhiTexture *> *ritual_get_19QQuick3DRenderStats7Results14activeTextures(
+    QQuick3DRenderStats::Results *self) {
+  return &self->activeTextures;
+}
+
+//  writes the data member QSet<QRhiTexture *>
+//      QQuick3DRenderStats::Results::activeTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats7Results14activeTextures(
+    QQuick3DRenderStats::Results *self,
+    const QSet<QRhiTexture *> *value) {
+  self->activeTextures = *value;
+}
+
+//  reads the data member QSet<QSSGRenderMesh *>
+//      QQuick3DRenderStats::Results::activeMeshes
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderMesh *> *ritual_get_19QQuick3DRenderStats7Results12activeMeshes(
+    QQuick3DRenderStats::Results *self) {
+  return &self->activeMeshes;
+}
+
+//  writes the data member QSet<QSSGRenderMesh *>
+//      QQuick3DRenderStats::Results::activeMeshes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats7Results12activeMeshes(
+    QQuick3DRenderStats::Results *self,
+    const QSet<QSSGRenderMesh *> *value) {
+  self->activeMeshes = *value;
+}

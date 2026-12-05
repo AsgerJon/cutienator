@@ -371,7 +371,8 @@ class QDesktopUnixServices(QPlatformServices):
     """
     #  QDesktopUnixServices::QDesktopUnixServices()
     self._noteCreation(QDesktopUnixServices, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QDesktopUnixServicesC1Ev'))
+        'QtGui', 'ritual_ZN20QDesktopUnixServicesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

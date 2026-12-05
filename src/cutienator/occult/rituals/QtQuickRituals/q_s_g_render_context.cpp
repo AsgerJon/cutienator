@@ -975,3 +975,82 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QSGRenderContext_ptr(QSet<QSGRenderContext *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+#include <QtQuick/qsgtexture.h>
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  reads the data member QHash<QObject *, QSGTexture *>
+//      QSGRenderContext::m_textures
+extern "C" Q_DECL_EXPORT
+QHash<QObject *, QSGTexture *> *ritual_get_16QSGRenderContext10m_textures(
+    QSGRenderContext *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member QHash<QObject *, QSGTexture *>
+//      QSGRenderContext::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGRenderContext10m_textures(
+    QSGRenderContext *self,
+    const QHash<QObject *, QSGTexture *> *value) {
+  self->m_textures = *value;
+}
+
+//  reads the data member QSet<QSGTexture *>
+//      QSGRenderContext::m_texturesToDelete
+extern "C" Q_DECL_EXPORT
+QSet<QSGTexture *> *ritual_get_16QSGRenderContext18m_texturesToDelete(
+    QSGRenderContext *self) {
+  return &self->m_texturesToDelete;
+}
+
+//  writes the data member QSet<QSGTexture *>
+//      QSGRenderContext::m_texturesToDelete
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGRenderContext18m_texturesToDelete(
+    QSGRenderContext *self,
+    const QSet<QSGTexture *> *value) {
+  self->m_texturesToDelete = *value;
+}
+
+//  reads the data member QHash<FontKey, QSGDistanceFieldGlyphCache *>
+//      QSGRenderContext::m_glyphCaches
+extern "C" Q_DECL_EXPORT
+QHash<QSGRenderContext::FontKey, QSGDistanceFieldGlyphCache *> *ritual_get_16QSGRenderContext13m_glyphCaches(
+    QSGRenderContext *self) {
+  return &self->m_glyphCaches;
+}
+
+//  writes the data member QHash<FontKey, QSGDistanceFieldGlyphCache *>
+//      QSGRenderContext::m_glyphCaches
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGRenderContext13m_glyphCaches(
+    QSGRenderContext *self,
+    const QHash<QSGRenderContext::FontKey, QSGDistanceFieldGlyphCache *> *value) {
+  self->m_glyphCaches = *value;
+}
+
+//  reads the data member QHash<QFontEngine *, int>
+//      QSGRenderContext::m_fontEnginesToClean
+extern "C" Q_DECL_EXPORT
+QHash<QFontEngine *, int> *ritual_get_16QSGRenderContext20m_fontEnginesToClean(
+    QSGRenderContext *self) {
+  return &self->m_fontEnginesToClean;
+}
+
+//  writes the data member QHash<QFontEngine *, int>
+//      QSGRenderContext::m_fontEnginesToClean
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGRenderContext20m_fontEnginesToClean(
+    QSGRenderContext *self,
+    const QHash<QFontEngine *, int> *value) {
+  self->m_fontEnginesToClean = *value;
+}

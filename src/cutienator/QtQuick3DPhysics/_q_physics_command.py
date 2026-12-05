@@ -131,7 +131,8 @@ class QPhysicsCommand(CuteMixin, metaclass=MetaCute):
     """
     #  QPhysicsCommand::QPhysicsCommand()
     self._noteCreation(QPhysicsCommand, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN15QPhysicsCommandC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN15QPhysicsCommandC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

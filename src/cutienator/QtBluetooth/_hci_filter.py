@@ -169,7 +169,8 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
     """
     #  hci_filter::hci_filter()
     self._noteCreation(hci_filter, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN10hci_filterC1Ev'))
+        'QtBluetooth', 'ritual_ZN10hci_filterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: hci_filter) -> None:
@@ -188,7 +189,8 @@ class hci_filter(CuteMixin, metaclass=MetaCute):
     """
     #  hci_filter::hci_filter(const hci_filter &other)
     self._noteCreation(hci_filter, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN10hci_filterC1ERKS_', self._valueOf(other)))
+        'QtBluetooth', 'ritual_ZN10hci_filterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

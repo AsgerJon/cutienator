@@ -40,6 +40,9 @@
     ],
     "ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream8m_format": [
       "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream20m_nativePeriodFrames": [
+      "address", "address"
     ]
   }
 }

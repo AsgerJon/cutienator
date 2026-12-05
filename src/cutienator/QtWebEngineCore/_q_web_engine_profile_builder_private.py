@@ -380,7 +380,8 @@ class QWebEngineProfileBuilderPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWebEngineProfileBuilderPrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
-            'ritual_ZN31QWebEngineProfileBuilderPrivateC1Ev'))
+            'ritual_ZN31QWebEngineProfileBuilderPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineProfileBuilderPrivate) -> None:
@@ -406,7 +407,8 @@ class QWebEngineProfileBuilderPrivate(CuteMixin, metaclass=MetaCute):
         QWebEngineProfileBuilderPrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN31QWebEngineProfileBuilderPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

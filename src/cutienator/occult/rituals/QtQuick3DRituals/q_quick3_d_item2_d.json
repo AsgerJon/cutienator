@@ -52,6 +52,9 @@
     "ritual_get_14QQuick3DItem2D14m_pickingDirty": ["bool", "address"],
     "ritual_set_14QQuick3DItem2D14m_pickingDirty": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN14QQuick3DItem2D12addChildItemEP10QQuickItem": [
+      "nothing", "address", "address"
     ]
   }
 }

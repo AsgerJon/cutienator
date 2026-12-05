@@ -97,7 +97,8 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN29QGeoPositionInfoSourcePrivate28_qt_property_interval_of'
-        'fsetEv')
+        'fsetEv',
+    )
 
   @staticmethod
   def _qt_property_methods_offset() -> int:
@@ -112,7 +113,8 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN29QGeoPositionInfoSourcePrivate27_qt_property_methods_off'
-        'setEv')
+        'setEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +229,8 @@ class QGeoPositionInfoSourcePrivate(QObjectPrivate):
     #  QGeoPositionInfoSourcePrivate::QGeoPositionInfoSourcePrivate()
     self._noteCreation(
         QGeoPositionInfoSourcePrivate, lambda: Rituals.callFrom(
-            'QtPositioning', 'ritual_ZN29QGeoPositionInfoSourcePrivateC1Ev'))
+            'QtPositioning', 'ritual_ZN29QGeoPositionInfoSourcePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

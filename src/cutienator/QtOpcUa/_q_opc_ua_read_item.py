@@ -240,7 +240,8 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QOpcUaReadItem &lhs, const QOpcUaReadItem &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK14QOpcUaReadItemS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -269,7 +270,8 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QOpcUaReadItem &lhs, const QOpcUaReadItem &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK14QOpcUaReadItemS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -294,7 +296,8 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaReadItem::QOpcUaReadItem()
     self._noteCreation(QOpcUaReadItem, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN14QOpcUaReadItemC1Ev'))
+        'QtOpcUa', 'ritual_ZN14QOpcUaReadItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaReadItem) -> None:
@@ -313,7 +316,8 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaReadItem::QOpcUaReadItem(const QOpcUaReadItem &other)
     self._noteCreation(QOpcUaReadItem, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN14QOpcUaReadItemC1ERKS_', self._valueOf(other)))
+        'QtOpcUa', 'ritual_ZN14QOpcUaReadItemC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str)
   @overload(str, QOpcUa.NodeAttribute)
@@ -350,7 +354,8 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaReadItem, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN14QOpcUaReadItemC1ERK7QStringN6QOpcUa13NodeAttributeES2_',
-        nodeId, attr.value, indexRange))
+        nodeId, attr.value, indexRange,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,7 +381,7 @@ class QOpcUaReadItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaReadItem>': the list of QOpcUaReadItem, which
 #  'QList[QOpcUaReadItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpcUaReadItem.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaReadItem, 'value',
     make='ritual_list_make_QOpcUaReadItem',
     add='ritual_list_add_QOpcUaReadItem',

@@ -136,7 +136,8 @@ class QPropertyObserverBase(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyObserverBase::QPropertyObserverBase()
     self._noteCreation(QPropertyObserverBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QPropertyObserverBaseC1Ev'))
+        'QtCore', 'ritual_ZN21QPropertyObserverBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPropertyObserverBase) -> None:
@@ -159,7 +160,8 @@ class QPropertyObserverBase(CuteMixin, metaclass=MetaCute):
     #      QPropertyObserverBase &other)
     self._noteCreation(QPropertyObserverBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QPropertyObserverBaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

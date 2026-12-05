@@ -194,7 +194,8 @@ class QQStyleKitPropertyGroupSpace(CuteMixin, metaclass=MetaCute):
     #  QQStyleKitPropertyGroupSpace::QQStyleKitPropertyGroupSpace()
     self._noteCreation(
         QQStyleKitPropertyGroupSpace, lambda: Rituals.callFrom(
-            'QtLabsStyleKit', 'ritual_ZN28QQStyleKitPropertyGroupSpaceC1Ev'))
+            'QtLabsStyleKit', 'ritual_ZN28QQStyleKitPropertyGroupSpaceC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQStyleKitPropertyGroupSpace) -> None:
@@ -219,7 +220,8 @@ class QQStyleKitPropertyGroupSpace(CuteMixin, metaclass=MetaCute):
         QQStyleKitPropertyGroupSpace, lambda: Rituals.callFrom(
             'QtLabsStyleKit',
             'ritual_ZN28QQStyleKitPropertyGroupSpaceC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

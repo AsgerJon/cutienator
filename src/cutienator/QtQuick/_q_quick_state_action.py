@@ -462,7 +462,8 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStateAction::QQuickStateAction()
     self._noteCreation(QQuickStateAction, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QQuickStateActionC1Ev'))
+        'QtQuick', 'ritual_ZN17QQuickStateActionC1Ev',
+    ))
 
   @overload(QObject, str, QVariant)
   @overload(NoneType, str, QVariant)
@@ -500,7 +501,8 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN17QQuickStateActionC1EP7QObjectRK7QStringRK8QVariant',
         self._addressOf(target, 'QObject'), propertyName,
-        self._valueOf(value)))
+        self._valueOf(value),
+    ))
 
   @overload(QObject, QQmlProperty, str, QVariant)
   @overload(NoneType, QQmlProperty, str, QVariant)
@@ -543,8 +545,10 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickStateAction, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN17QQuickStateActionC1EP7QObjectRK12QQmlPropertyRK7QString'
-        'RK8QVariant', self._addressOf(target, 'QObject'),
-        self._valueOf(property), propertyName, self._valueOf(value)))
+        'RK8QVariant',
+        self._addressOf(target, 'QObject'), self._valueOf(property),
+        propertyName, self._valueOf(value),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickStateAction) -> None:
@@ -566,7 +570,8 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
     #  QQuickStateAction::QQuickStateAction(const QQuickStateAction &other)
     self._noteCreation(QQuickStateAction, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickStateActionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,7 +607,7 @@ class QQuickStateAction(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickStateAction>': the list of QQuickStateAction, which
 #  'QList[QQuickStateAction]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickStateAction. Qt has a name of its own for it.
-QQuickStateActions = QList.createKind(
+QQuickStateActions = QList.createSpecialization(
     QQuickStateAction, 'value',
     name='QQuickStateActions',
     make='ritual_list_make_QQuickStateAction',

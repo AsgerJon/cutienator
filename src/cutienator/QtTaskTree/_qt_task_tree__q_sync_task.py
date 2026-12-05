@@ -142,7 +142,8 @@ class QSyncTask(QtTaskTree.ExecutableItem):
     #  QtTaskTree::QSyncTask::QSyncTask(const QtTaskTree::QSyncTask &other)
     self._noteCreation(QSyncTask, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree9QSyncTaskC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

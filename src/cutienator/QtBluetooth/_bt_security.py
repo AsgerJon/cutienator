@@ -169,7 +169,8 @@ class bt_security(CuteMixin, metaclass=MetaCute):
     """
     #  bt_security::bt_security()
     self._noteCreation(bt_security, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN11bt_securityC1Ev'))
+        'QtBluetooth', 'ritual_ZN11bt_securityC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: bt_security) -> None:
@@ -188,8 +189,8 @@ class bt_security(CuteMixin, metaclass=MetaCute):
     """
     #  bt_security::bt_security(const bt_security &other)
     self._noteCreation(bt_security, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN11bt_securityC1ERKS_',
-        self._valueOf(other)))
+        'QtBluetooth', 'ritual_ZN11bt_securityC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

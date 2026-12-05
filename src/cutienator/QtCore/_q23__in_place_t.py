@@ -123,7 +123,8 @@ class in_place_t(CuteMixin, metaclass=MetaCute):
     """
     #  q23::in_place_t::in_place_t()
     self._noteCreation(in_place_t, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q2310in_place_tC1Ev'))
+        'QtCore', 'ritual_ZN3q2310in_place_tC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: in_place_t) -> None:
@@ -142,7 +143,8 @@ class in_place_t(CuteMixin, metaclass=MetaCute):
     """
     #  q23::in_place_t::in_place_t(const q23::in_place_t &other)
     self._noteCreation(in_place_t, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q2310in_place_tC1ERKS0_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN3q2310in_place_tC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

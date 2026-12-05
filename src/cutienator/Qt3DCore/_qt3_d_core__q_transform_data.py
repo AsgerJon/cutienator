@@ -228,7 +228,8 @@ class QTransformData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QTransformData::QTransformData()
     self._noteCreation(QTransformData, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore14QTransformDataC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14QTransformDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTransformData) -> None:
@@ -251,7 +252,8 @@ class QTransformData(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::QTransformData &other)
     self._noteCreation(QTransformData, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore14QTransformDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

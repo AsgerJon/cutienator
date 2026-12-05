@@ -803,3 +803,78 @@ void ritual_set_15QMqttConnection16m_publishAliases(
     const QList<QMqttTopicName> *value) {
   self->m_publishAliases = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMqtt/qmqttsubscription.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member PublishData QMqttConnection::m_currentPublish
+extern "C" Q_DECL_EXPORT
+QMqttConnection::PublishData *ritual_get_15QMqttConnection16m_currentPublish(
+    QMqttConnection *self) {
+  return &self->m_currentPublish;
+}
+
+//  writes the data member PublishData QMqttConnection::m_currentPublish
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection16m_currentPublish(
+    QMqttConnection *self,
+    const QMqttConnection::PublishData *value) {
+  self->m_currentPublish = *value;
+}
+
+//  reads the data member QHash<quint16, QMqttSubscription *>
+//      QMqttConnection::m_pendingSubscriptionAck
+extern "C" Q_DECL_EXPORT
+QHash<unsigned short, QMqttSubscription *> *ritual_get_15QMqttConnection24m_pendingSubscriptionAck(
+    QMqttConnection *self) {
+  return &self->m_pendingSubscriptionAck;
+}
+
+//  writes the data member QHash<quint16, QMqttSubscription *>
+//      QMqttConnection::m_pendingSubscriptionAck
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection24m_pendingSubscriptionAck(
+    QMqttConnection *self,
+    const QHash<unsigned short, QMqttSubscription *> *value) {
+  self->m_pendingSubscriptionAck = *value;
+}
+
+//  reads the data member QHash<quint16, QMqttSubscription *>
+//      QMqttConnection::m_pendingUnsubscriptions
+extern "C" Q_DECL_EXPORT
+QHash<unsigned short, QMqttSubscription *> *ritual_get_15QMqttConnection24m_pendingUnsubscriptions(
+    QMqttConnection *self) {
+  return &self->m_pendingUnsubscriptions;
+}
+
+//  writes the data member QHash<quint16, QMqttSubscription *>
+//      QMqttConnection::m_pendingUnsubscriptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection24m_pendingUnsubscriptions(
+    QMqttConnection *self,
+    const QHash<unsigned short, QMqttSubscription *> *value) {
+  self->m_pendingUnsubscriptions = *value;
+}
+
+//  reads the data member QMultiHash<QMqttTopicFilter, QMqttSubscription *>
+//      QMqttConnection::m_activeSubscriptions
+extern "C" Q_DECL_EXPORT
+QMultiHash<QMqttTopicFilter, QMqttSubscription *> *ritual_get_15QMqttConnection21m_activeSubscriptions(
+    QMqttConnection *self) {
+  return &self->m_activeSubscriptions;
+}
+
+//  writes the data member QMultiHash<QMqttTopicFilter, QMqttSubscription *>
+//      QMqttConnection::m_activeSubscriptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection21m_activeSubscriptions(
+    QMqttConnection *self,
+    const QMultiHash<QMqttTopicFilter, QMqttSubscription *> *value) {
+  self->m_activeSubscriptions = *value;
+}

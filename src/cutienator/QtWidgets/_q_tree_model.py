@@ -278,7 +278,8 @@ class QTreeModel(QAbstractItemModel):
       #  QTreeModel::SkipSorting::SkipSorting(const QTreeModel *m)
       self._noteCreation(QTreeModel.SkipSorting, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN10QTreeModel11SkipSortingC1EPKS_',
-          self._addressOf(m)))
+          self._addressOf(m),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTreeModel.SkipSorting) -> None:
@@ -301,7 +302,8 @@ class QTreeModel(QAbstractItemModel):
       #      &other)
       self._noteCreation(QTreeModel.SkipSorting, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN10QTreeModel11SkipSortingC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

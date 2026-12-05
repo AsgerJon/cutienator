@@ -238,7 +238,8 @@ class QMemoryVideoBuffer(QAbstractVideoBuffer):
     #      bytesPerLine)
     self._noteCreation(QMemoryVideoBuffer, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN18QMemoryVideoBufferC1E10QByteArrayi',
-        self._valueOf(data), bytesPerLine))
+        self._valueOf(data), bytesPerLine,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMemoryVideoBuffer) -> None:
@@ -261,7 +262,8 @@ class QMemoryVideoBuffer(QAbstractVideoBuffer):
     #      &other)
     self._noteCreation(QMemoryVideoBuffer, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN18QMemoryVideoBufferC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

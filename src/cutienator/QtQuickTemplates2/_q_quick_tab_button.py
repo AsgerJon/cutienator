@@ -125,7 +125,8 @@ class QQuickTabButton(QQuickAbstractButton):
     #  QString QQuickTabButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickTabButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,7 +245,8 @@ class QQuickTabButton(QQuickAbstractButton):
     #  QQuickTabButton::QQuickTabButton(QQuickItem *parent)
     self._noteCreation(QQuickTabButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickTabButtonC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

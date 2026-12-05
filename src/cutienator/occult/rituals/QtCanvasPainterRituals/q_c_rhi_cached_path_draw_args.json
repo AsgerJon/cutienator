@@ -19,6 +19,9 @@
     ],
     "ritual_get_23QCRhiCachedPathDrawArgs13pathTransform": [
       "address", "address"
+    ],
+    "ritual_get_23QCRhiCachedPathDrawArgs10updateData": [
+      "address", "address"
     ]
   }
 }

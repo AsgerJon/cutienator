@@ -82,6 +82,9 @@
     ],
     "ritual_set_10Qt3DExtras20QText2DEntityPrivate11m_renderers": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DExtras20QText2DEntityPrivate21clearCurrentGlyphRunsEv": [
+      "nothing", "address"
     ]
   }
 }

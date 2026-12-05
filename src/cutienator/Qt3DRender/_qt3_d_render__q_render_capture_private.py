@@ -254,7 +254,8 @@ class QRenderCapturePrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QRenderCapturePrivate::QRenderCapturePrivate()
     self._noteCreation(QRenderCapturePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21QRenderCapturePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QRenderCapturePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

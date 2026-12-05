@@ -237,7 +237,9 @@ class QTlsfMemoryResource(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTlsfMemoryResource, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate19QTlsfMemoryResourceC1EmPNSt3pmr15m'
-        'emory_resourceE', preallocatedBytes, upstream))
+        'emory_resourceE',
+        preallocatedBytes, upstream,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

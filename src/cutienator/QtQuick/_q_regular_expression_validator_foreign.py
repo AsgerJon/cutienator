@@ -139,7 +139,8 @@ class QRegularExpressionValidatorForeign(CuteMixin, metaclass=MetaCute):
     #      QRegularExpressionValidatorForeign()
     self._noteCreation(
         QRegularExpressionValidatorForeign, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN34QRegularExpressionValidatorForeignC1Ev'))
+            'QtQuick', 'ritual_ZN34QRegularExpressionValidatorForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QRegularExpressionValidatorForeign) -> None:
@@ -166,7 +167,8 @@ class QRegularExpressionValidatorForeign(CuteMixin, metaclass=MetaCute):
         QRegularExpressionValidatorForeign, lambda: Rituals.callFrom(
             'QtQuick',
             'ritual_ZN34QRegularExpressionValidatorForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

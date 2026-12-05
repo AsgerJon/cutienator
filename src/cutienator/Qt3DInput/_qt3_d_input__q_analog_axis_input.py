@@ -122,7 +122,8 @@ class QAnalogAxisInput(Qt3DInput.QAbstractAxisInput):
     #      int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput16QAnalogAxisInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,7 +245,8 @@ class QAnalogAxisInput(Qt3DInput.QAbstractAxisInput):
     self._noteCreation(QAnalogAxisInput, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput16QAnalogAxisInputC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

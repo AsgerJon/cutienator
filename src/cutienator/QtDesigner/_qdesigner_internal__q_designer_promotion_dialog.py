@@ -162,7 +162,8 @@ class QDesignerPromotionDialog(QDialog):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24QDesignerPromotionDialog14baseClass'
         'NamesEPK27QDesignerPromotionInterface',
-        CuteMixin._addressOf(promotion))
+        CuteMixin._addressOf(promotion),
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

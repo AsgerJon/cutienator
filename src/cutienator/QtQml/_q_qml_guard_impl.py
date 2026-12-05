@@ -254,7 +254,8 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlGuardImpl::QQmlGuardImpl()
     self._noteCreation(QQmlGuardImpl, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlGuardImplC1Ev'))
+        'QtQml', 'ritual_ZN13QQmlGuardImplC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -275,7 +276,8 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
     #  QQmlGuardImpl::QQmlGuardImpl(QObject *a0)
     self._noteCreation(QQmlGuardImpl, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlGuardImplC1EP7QObject',
-        self._addressOf(a0, 'QObject')))
+        self._addressOf(a0, 'QObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QQmlGuardImpl) -> None:
@@ -294,7 +296,8 @@ class QQmlGuardImpl(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlGuardImpl::QQmlGuardImpl(const QQmlGuardImpl &a0)
     self._noteCreation(QQmlGuardImpl, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlGuardImplC1ERKS_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN13QQmlGuardImplC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

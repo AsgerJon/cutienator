@@ -200,7 +200,8 @@ class QQmlIncubationController(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlIncubationController::QQmlIncubationController()
     self._noteCreation(QQmlIncubationController, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN24QQmlIncubationControllerC1Ev'))
+        'QtQml', 'ritual_ZN24QQmlIncubationControllerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

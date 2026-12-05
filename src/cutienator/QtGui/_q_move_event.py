@@ -264,7 +264,8 @@ class QMoveEvent(QEvent):
     """
     #  QMoveEvent::QMoveEvent(const QMoveEvent &a0)
     self._noteCreation(QMoveEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QMoveEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN10QMoveEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QPoint, QPoint)
   def __init__(self, pos: QPoint, oldPos: QPoint) -> None:
@@ -287,8 +288,9 @@ class QMoveEvent(QEvent):
     """
     #  QMoveEvent::QMoveEvent(const QPoint &pos, const QPoint &oldPos)
     self._noteCreation(QMoveEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QMoveEventC1ERK6QPointS2_', self._valueOf(pos),
-        self._valueOf(oldPos)))
+        'QtGui', 'ritual_ZN10QMoveEventC1ERK6QPointS2_',
+        self._valueOf(pos), self._valueOf(oldPos),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

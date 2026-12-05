@@ -128,3 +128,20 @@ void ritual_list_drop_QQuickPath__AttributePoint(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  QQuickPath::AttributePoint::~AttributePoint()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QQuickPath14AttributePointD1Ev(
+    QQuickPath::AttributePoint *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

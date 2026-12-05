@@ -121,7 +121,8 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
     #  QPushButtonPrivate *QPushButtonPrivate::get(QPushButton *b)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QPushButtonPrivate3getEP11QPushButton',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
     return QPushButtonPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +364,8 @@ class QPushButtonPrivate(QAbstractButtonPrivate):
     """
     #  QPushButtonPrivate::QPushButtonPrivate()
     self._noteCreation(QPushButtonPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QPushButtonPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QPushButtonPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

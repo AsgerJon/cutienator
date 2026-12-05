@@ -129,7 +129,8 @@ class QCommandLinkButton(QPushButton):
     #  QString QCommandLinkButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QCommandLinkButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,7 +315,8 @@ class QCommandLinkButton(QPushButton):
     #  QCommandLinkButton::QCommandLinkButton(QWidget *parent)
     self._noteCreation(QCommandLinkButton, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QCommandLinkButtonC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -342,7 +344,8 @@ class QCommandLinkButton(QPushButton):
     #      *parent)
     self._noteCreation(QCommandLinkButton, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QCommandLinkButtonC1ERK7QStringP7QWidget',
-        text, self._addressOf(parent)))
+        text, self._addressOf(parent),
+    ))
 
   @overload(str, str)
   @overload(str, str, QWidget)
@@ -379,8 +382,9 @@ class QCommandLinkButton(QPushButton):
     #      QString &description, QWidget *parent)
     self._noteCreation(QCommandLinkButton, lambda: Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN18QCommandLinkButtonC1ERK7QStringS2_P7QWidget', text,
-        description, self._addressOf(parent)))
+        'ritual_ZN18QCommandLinkButtonC1ERK7QStringS2_P7QWidget',
+        text, description, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

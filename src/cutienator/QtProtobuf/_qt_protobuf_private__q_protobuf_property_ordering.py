@@ -410,7 +410,8 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
           QProtobufPropertyOrdering.Data, lambda: Rituals.callFrom(
               'QtProtobuf',
               'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering4Data'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QProtobufPropertyOrdering.Data) -> None:
@@ -437,7 +438,9 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
           QProtobufPropertyOrdering.Data, lambda: Rituals.callFrom(
               'QtProtobuf',
               'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering4Data'
-              'C1ERKS1_', self._valueOf(other)))
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -580,7 +583,8 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
           QProtobufPropertyOrdering.NonConstTag, lambda: Rituals.callFrom(
               'QtProtobuf',
               'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering11Non'
-              'ConstTagC1Ev'))
+              'ConstTagC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QProtobufPropertyOrdering.NonConstTag) -> None:
@@ -610,7 +614,9 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
           QProtobufPropertyOrdering.NonConstTag, lambda: Rituals.callFrom(
               'QtProtobuf',
               'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering11Non'
-              'ConstTagC1ERKS1_', self._valueOf(other)))
+              'ConstTagC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -948,7 +954,8 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
     #      QProtobufPropertyOrdering()
     self._noteCreation(QProtobufPropertyOrdering, lambda: Rituals.callFrom(
         'QtProtobuf',
-        'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1Ev'))
+        'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProtobufPropertyOrdering) -> None:
@@ -974,7 +981,8 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QProtobufPropertyOrdering, lambda: Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

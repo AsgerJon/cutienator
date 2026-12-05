@@ -415,7 +415,8 @@ class PickConfiguration(CuteMixin, metaclass=MetaCute):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationC1EPN'
         'S0_14FrameGraphNodeEPNS0_14RenderSettingsE',
-        self._addressOf(frameGraphRoot), self._addressOf(renderSettings)))
+        self._addressOf(frameGraphRoot), self._addressOf(renderSettings),
+    ))
 
   @overload(THIS)
   def __init__(self, other: PickConfiguration) -> None:
@@ -442,7 +443,9 @@ class PickConfiguration(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PickConfiguration, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationC1ERK'
-        'S2_', self._valueOf(other)))
+        'S2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -194,7 +194,8 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
       self._noteCreation(
           QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev'))
+              'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQueuedMetaCallEvent.ArgValueStorage) -> None:
@@ -220,7 +221,8 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
           QQueuedMetaCallEvent.ArgValueStorage, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,7 +269,8 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QQueuedMetaCallEvent15typeFitsInPlaceE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,9 +388,9 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
         'QtCore',
         'ritual_ZN20QQueuedMetaCallEventC1EttPFvP7QObjectN11QMetaObject4Cal'
         'lEiPPvEPKS0_iiPKPKN9QtPrivate18QMetaTypeInterfaceEPKPKv',
-        method_offset, method_relative, callFunction,
-        self._addressOf(sender, 'QObject'), signalId, argCount, argTypes[0],
-        argValues[0]))
+        method_offset, method_relative, callFunction, self._addressOf(sender,
+        'QObject'), signalId, argCount, argTypes[0], argValues[0],
+    ))
 
   @overload(
       WAIT['QtPrivate.QSlotObjectBase'], QObject, int, int, object, object,
@@ -459,7 +462,8 @@ class QQueuedMetaCallEvent(QMetaCallEvent):
         '7QObjectiiPKPKNS0_18QMetaTypeInterfaceEPKPKv',
         self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
         self._addressOf(sender, 'QObject'), signalId, argCount, argTypes[0],
-        argValues[0]))
+        argValues[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

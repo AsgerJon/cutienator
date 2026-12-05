@@ -237,7 +237,8 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     #  quint64 QPixelFormat::set(Field offset, FieldWidth width, uchar value)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPixelFormat3setENS_5FieldENS_10FieldWidthEh',
-        offset.value, width.value, value)
+        offset.value, width.value, value,
+    )
 
   @staticmethod
   @overload(ByteOrder)
@@ -263,7 +264,8 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     #  ByteOrder QPixelFormat::resolveByteOrder(ByteOrder bo)
     return QPixelFormat.ByteOrder(Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPixelFormat16resolveByteOrderENS_9ByteOrderE',
-        bo.value))
+        bo.value,
+    ))
 
   @staticmethod
   @overload(ByteOrder, TypeInterpretation)
@@ -295,7 +297,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     return QPixelFormat.ByteOrder(Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QPixelFormat16resolveByteOrderENS_9ByteOrderENS_18TypeI'
-        'nterpretationE', bo.value, ti.value))
+        'nterpretationE',
+        bo.value, ti.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -675,8 +679,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QPixelFormat fmt1, QPixelFormat fmt2)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zeq12QPixelFormatS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(fmt2))
+        'QtGui', 'ritual_Zeq12QPixelFormatS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(fmt2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -703,8 +708,9 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(QPixelFormat fmt1, QPixelFormat fmt2)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zne12QPixelFormatS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(fmt2))
+        'QtGui', 'ritual_Zne12QPixelFormatS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(fmt2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -738,7 +744,8 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QPixelFormat &format)
     address = Rituals.callFrom(
         'QtGui', 'ritual_Zls6QDebugRK12QPixelFormat',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -765,7 +772,8 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QPixelFormat::QPixelFormat()
     self._noteCreation(QPixelFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixelFormatC1Ev'))
+        'QtGui', 'ritual_ZN12QPixelFormatC1Ev',
+    ))
 
   @overload(
       ColorModel, int, int, int, int, int, int, AlphaUsage, AlphaPosition,
@@ -858,10 +866,12 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN12QPixelFormatC1ENS_10ColorModelEhhhhhhNS_10AlphaUsageENS'
         '_13AlphaPositionENS_18AlphaPremultipliedENS_18TypeInterpretationEN'
-        'S_9ByteOrderEh', colorModel.value, firstSize, secondSize, thirdSize,
-        fourthSize, fifthSize, alphaSize, alphaUsage.value,
-        alphaPosition.value, premultiplied.value, typeInterpretation.value,
-        byteOrder.value, subEnum))
+        'S_9ByteOrderEh',
+        colorModel.value, firstSize, secondSize, thirdSize, fourthSize,
+        fifthSize, alphaSize, alphaUsage.value, alphaPosition.value,
+        premultiplied.value, typeInterpretation.value, byteOrder.value,
+        subEnum,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPixelFormat) -> None:
@@ -880,7 +890,8 @@ class QPixelFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QPixelFormat::QPixelFormat(const QPixelFormat &other)
     self._noteCreation(QPixelFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixelFormatC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QPixelFormatC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

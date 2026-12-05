@@ -127,7 +127,8 @@ class QExtrudedTextMesh(Qt3DRender.QGeometryRenderer):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras17QExtrudedTextMesh2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +330,8 @@ class QExtrudedTextMesh(Qt3DRender.QGeometryRenderer):
     self._noteCreation(QExtrudedTextMesh, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras17QExtrudedTextMeshC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

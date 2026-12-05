@@ -229,7 +229,8 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
     #  QCAreaAllocator::QCAreaAllocator(QSize size)
     self._noteCreation(QCAreaAllocator, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN15QCAreaAllocatorC1E5QSize',
-        self._valueOf(size)))
+        self._valueOf(size),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCAreaAllocator) -> None:
@@ -250,7 +251,8 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
     #  QCAreaAllocator::QCAreaAllocator(const QCAreaAllocator &other)
     self._noteCreation(QCAreaAllocator, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN15QCAreaAllocatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

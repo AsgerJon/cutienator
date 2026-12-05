@@ -162,7 +162,8 @@ class QFormDataBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QFormDataBuilder::QFormDataBuilder()
     self._noteCreation(QFormDataBuilder, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN16QFormDataBuilderC1Ev'))
+        'QtNetwork', 'ritual_ZN16QFormDataBuilderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

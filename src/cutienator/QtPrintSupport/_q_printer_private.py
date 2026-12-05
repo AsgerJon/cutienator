@@ -125,7 +125,8 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     #  QPrinterPrivate *QPrinterPrivate::get(QPrinter *printer)
     address = Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN15QPrinterPrivate3getEP8QPrinter',
-        CuteMixin._addressOf(printer))
+        CuteMixin._addressOf(printer),
+    )
     return QPrinterPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,7 +657,8 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     #  QPrinterPrivate::QPrinterPrivate(QPrinter *printer)
     self._noteCreation(QPrinterPrivate, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN15QPrinterPrivateC1EP8QPrinter',
-        self._addressOf(printer)))
+        self._addressOf(printer),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPrinterPrivate) -> None:
@@ -677,7 +679,8 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     #  QPrinterPrivate::QPrinterPrivate(const QPrinterPrivate &other)
     self._noteCreation(QPrinterPrivate, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN15QPrinterPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -308,7 +308,8 @@ class QSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QSurface::QSurface(SurfaceClass type)
     self._noteCreation(QSurface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QSurfaceC1ENS_12SurfaceClassE', type.value))
+        'QtGui', 'ritual_ZN8QSurfaceC1ENS_12SurfaceClassE', type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

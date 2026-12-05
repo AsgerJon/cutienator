@@ -145,7 +145,8 @@ class QQmlPropertyValueSource(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyValueSource::QQmlPropertyValueSource()
     self._noteCreation(QQmlPropertyValueSource, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlPropertyValueSourceC1Ev'))
+        'QtQml', 'ritual_ZN23QQmlPropertyValueSourceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

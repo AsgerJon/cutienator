@@ -153,7 +153,8 @@ class DeleteContainerWidgetPageCommand(qdesigner_internal.ContainerWidgetCommand
             'QtDesigner',
             'ritual_ZN18qdesigner_internal32DeleteContainerWidgetPageComman'
             'dC1EP28QDesignerFormWindowInterface',
-            self._addressOf(formWindow)))
+            self._addressOf(formWindow),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

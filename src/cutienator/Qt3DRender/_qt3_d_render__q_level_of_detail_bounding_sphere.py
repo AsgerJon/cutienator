@@ -285,8 +285,10 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QLevelOfDetailBoundingSphere, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1E9QVector3'
-            'Df', self._valueOf(center), radius))
+            'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1E9QVector'
+            '3Df',
+            self._valueOf(center), radius,
+        ))
 
   @overload(THIS)
   def __init__(self, other: QLevelOfDetailBoundingSphere) -> None:
@@ -313,7 +315,8 @@ class QLevelOfDetailBoundingSphere(CuteMixin, metaclass=MetaCute):
         QLevelOfDetailBoundingSphere, lambda: Rituals.callFrom(
             'Qt3DRender',
             'ritual_ZN10Qt3DRender28QLevelOfDetailBoundingSphereC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

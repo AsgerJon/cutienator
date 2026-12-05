@@ -100,7 +100,8 @@ class ChannelMapperManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ChannelMapperManager::ChannelMapperManager()
     self._noteCreation(ChannelMapperManager, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation20ChannelMapperManagerC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation20ChannelMapperManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

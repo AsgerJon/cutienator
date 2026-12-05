@@ -266,3 +266,41 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_7QPointF2yp(QPointF *self, qreal value) {
   self->yp = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QList<QPointF>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QPointF>> *ritual_list_make_QList_QPointF() {
+  return new QList<QList<QPointF>>();
+}
+
+//  void QList<QList<QPointF>>::append(const QList<QPointF> &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QPointF(
+    QList<QList<QPointF>> *self,
+    const QList<QPointF> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QPointF>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QPointF(const QList<QList<QPointF>> *self) {
+  return self->size();
+}
+
+//  const QList<QPointF> &QList<QList<QPointF>>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_list_at_QList_QPointF(
+    const QList<QList<QPointF>> *self,
+    long long index) {
+  return new QList<QPointF>(self->at(index));
+}
+
+//  QList<QList<QPointF>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QPointF(QList<QList<QPointF>> *self) {
+  delete self;
+}

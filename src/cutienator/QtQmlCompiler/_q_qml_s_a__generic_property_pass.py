@@ -150,7 +150,8 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
         'ertyPassERKNS_7ElementERK7QStringRKNS_7BindingES5_S5_',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
         CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
-        CuteMixin._valueOf(a5))
+        CuteMixin._valueOf(a5),
+    )
 
   @staticmethod
   @overload(
@@ -206,7 +207,8 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
         'ritual_ZN6QQmlSA19GenericPropertyPass13onReadDefaultEPNS_12Propert'
         'yPassERKNS_7ElementERK7QStringS5_NS_14SourceLocationE',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4))
+        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
+    )
 
   @staticmethod
   @overload(
@@ -262,7 +264,8 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
         'ritual_ZN6QQmlSA19GenericPropertyPass13onCallDefaultEPNS_12Propert'
         'yPassERKNS_7ElementERK7QStringS5_NS_14SourceLocationE',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
-        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4))
+        CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
+    )
 
   @staticmethod
   @overload(
@@ -325,7 +328,8 @@ class GenericPropertyPass(QQmlSA.PropertyPass):
         'tyPassERKNS_7ElementERK7QStringS5_S5_NS_14SourceLocationE',
         CuteMixin._addressOf(a0), CuteMixin._valueOf(a1), a2,
         CuteMixin._valueOf(a3), CuteMixin._valueOf(a4),
-        CuteMixin._valueOf(a5))
+        CuteMixin._valueOf(a5),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

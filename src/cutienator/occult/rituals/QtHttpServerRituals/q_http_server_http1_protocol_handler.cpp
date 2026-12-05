@@ -708,3 +708,17 @@ void ritual_set_31QHttpServerHttp1ProtocolHandler9keepAlive(
     bool value) {
   self->keepAlive = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QHttpServerHttp1ProtocolHandler::writeStatusAndHeaders(QHttpServerRe
+//      sponder::StatusCode status, const QHttpHeaders &headers)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN31QHttpServerHttp1ProtocolHandler21writeStatusAndHeadersEN20QHttpServerResponder10StatusCodeERK12QHttpHeaders(
+    QHttpServerHttp1ProtocolHandler *self,
+    QHttpServerResponder::StatusCode status,
+    const QHttpHeaders *headers) {
+  self->writeStatusAndHeaders(status, *headers);
+}

@@ -409,7 +409,8 @@ class QXYModelMapperPrivate(QObjectPrivate):
     """
     #  QXYModelMapperPrivate::QXYModelMapperPrivate()
     self._noteCreation(QXYModelMapperPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN21QXYModelMapperPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN21QXYModelMapperPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

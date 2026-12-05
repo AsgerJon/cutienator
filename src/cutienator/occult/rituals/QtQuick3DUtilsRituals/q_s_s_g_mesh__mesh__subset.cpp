@@ -123,3 +123,45 @@ void ritual_set_8QSSGMesh4Mesh6Subset4lods(
     const QList<QSSGMesh::Mesh::Lod> *value) {
   self->lods = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSSGMesh::Mesh::Subset>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::Mesh::Subset> *ritual_list_make_QSSGMesh__Mesh__Subset() {
+  return new QList<QSSGMesh::Mesh::Subset>();
+}
+
+//  void QList<QSSGMesh::Mesh::Subset>::append(const QSSGMesh::Mesh::Subset
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGMesh__Mesh__Subset(
+    QList<QSSGMesh::Mesh::Subset> *self,
+    const QSSGMesh::Mesh::Subset *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGMesh::Mesh::Subset>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGMesh__Mesh__Subset(
+    const QList<QSSGMesh::Mesh::Subset> *self) {
+  return self->size();
+}
+
+//  const QSSGMesh::Mesh::Subset &QList<QSSGMesh::Mesh::Subset>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::Subset *ritual_list_at_QSSGMesh__Mesh__Subset(
+    const QList<QSSGMesh::Mesh::Subset> *self,
+    long long index) {
+  return new QSSGMesh::Mesh::Subset(self->at(index));
+}
+
+//  QList<QSSGMesh::Mesh::Subset>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGMesh__Mesh__Subset(
+    QList<QSSGMesh::Mesh::Subset> *self) {
+  delete self;
+}

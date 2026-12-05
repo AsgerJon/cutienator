@@ -136,7 +136,8 @@ class QCustom3DItem(QObject):
     #  QString QCustom3DItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QCustom3DItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,7 +592,8 @@ class QCustom3DItem(QObject):
     #  QCustom3DItem::QCustom3DItem(QObject *parent)
     self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QCustom3DItemC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, QVector3D, QVector3D, QQuaternion, QImage)
   @overload(str, QVector3D, QVector3D, QQuaternion, QImage, QObject)
@@ -645,9 +647,11 @@ class QCustom3DItem(QObject):
     self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN13QCustom3DItemC1ERK7QString9QVector3DS3_RK11QQuaternionR'
-        'K6QImageP7QObject', meshFile, self._valueOf(position),
-        self._valueOf(scaling), self._valueOf(rotation),
-        self._valueOf(texture), self._addressOf(parent, 'QObject')))
+        'K6QImageP7QObject',
+        meshFile, self._valueOf(position), self._valueOf(scaling),
+        self._valueOf(rotation), self._valueOf(texture),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QCustom3DItemPrivate)
   @overload(QCustom3DItemPrivate, QObject)
@@ -679,7 +683,8 @@ class QCustom3DItem(QObject):
     self._noteCreation(QCustom3DItem, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN13QCustom3DItemC1ER20QCustom3DItemPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -949,7 +954,7 @@ class QCustom3DItem(QObject):
 #  Qt's 'QList<QCustom3DItem *>': the list of QCustom3DItem, which
 #  'QList[QCustom3DItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QCustom3DItem.
-QList.createKind(
+QList.createSpecialization(
     QCustom3DItem, 'address',
     make='ritual_list_make_QCustom3DItem_ptr',
     add='ritual_list_add_QCustom3DItem_ptr',

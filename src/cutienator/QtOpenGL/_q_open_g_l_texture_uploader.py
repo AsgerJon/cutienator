@@ -133,8 +133,10 @@ class QOpenGLTextureUploader(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN22QOpenGLTextureUploader12textureImageEjRK6QImage6QFlagsI'
-        'NS_10BindOptionEE5QSize', target, CuteMixin._valueOf(image),
-        options.value, CuteMixin._valueOf(maxSize))
+        'NS_10BindOptionEE5QSize',
+        target, CuteMixin._valueOf(image), options.value,
+        CuteMixin._valueOf(maxSize),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,7 +203,8 @@ class QOpenGLTextureUploader(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLTextureUploader::QOpenGLTextureUploader()
     self._noteCreation(QOpenGLTextureUploader, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN22QOpenGLTextureUploaderC1Ev'))
+        'QtOpenGL', 'ritual_ZN22QOpenGLTextureUploaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLTextureUploader) -> None:
@@ -224,7 +227,8 @@ class QOpenGLTextureUploader(CuteMixin, metaclass=MetaCute):
     #      QOpenGLTextureUploader &other)
     self._noteCreation(QOpenGLTextureUploader, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN22QOpenGLTextureUploaderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

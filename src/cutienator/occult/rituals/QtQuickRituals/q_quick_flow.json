@@ -36,6 +36,9 @@
     "ritual_ZN10QQuickFlow22layoutDirectionChangedEv": ["nothing", "address"],
     "ritual_ZN10QQuickFlow31effectiveLayoutDirectionChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN10QQuickFlow11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

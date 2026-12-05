@@ -276,8 +276,9 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTaskLogger, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore11QTaskLoggerC1EPNS_25QSystemInformationServiceE'
-        'RKNS_5JobIdENS0_4TypeE', self._addressOf(service),
-        self._valueOf(jobId), type.value))
+        'RKNS_5JobIdENS0_4TypeE',
+        self._addressOf(service), self._valueOf(jobId), type.value,
+    ))
 
   @overload(WAIT['Qt3DCore.QSystemInformationService'], int, int)
   @overload(NoneType, int, int)
@@ -321,8 +322,9 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTaskLogger, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore11QTaskLoggerC1EPNS_25QSystemInformationServiceE'
-        'jjNS0_4TypeE', self._addressOf(service), jobType, instance,
-        type.value))
+        'jjNS0_4TypeE',
+        self._addressOf(service), jobType, instance, type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTaskLogger) -> None:
@@ -343,7 +345,8 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QTaskLogger::QTaskLogger(const Qt3DCore::QTaskLogger &other)
     self._noteCreation(QTaskLogger, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore11QTaskLoggerC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

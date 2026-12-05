@@ -204,7 +204,8 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QXdgDBusImageStruct::QXdgDBusImageStruct()
     self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QXdgDBusImageStructC1Ev'))
+        'QtGui', 'ritual_ZN19QXdgDBusImageStructC1Ev',
+    ))
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -227,7 +228,8 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QXdgDBusImageStruct::QXdgDBusImageStruct(int w, int h)
     self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QXdgDBusImageStructC1Eii', w, h))
+        'QtGui', 'ritual_ZN19QXdgDBusImageStructC1Eii', w, h,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QXdgDBusImageStruct) -> None:
@@ -250,7 +252,8 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QXdgDBusImageStructC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,7 +280,7 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
 #  'QList[QXdgDBusImageStruct]' gives. It is made here, so that there is one
 #  as soon as there can be a QXdgDBusImageStruct. Qt has a name of its own
 #  for it.
-QXdgDBusImageVector = QList.createKind(
+QXdgDBusImageVector = QList.createSpecialization(
     QXdgDBusImageStruct, 'value',
     name='QXdgDBusImageVector',
     make='ritual_list_make_QXdgDBusImageStruct',

@@ -67,6 +67,7 @@ __all__ = (
     'QXmlReader',
     'QXmlSimpleReader',
     'QXmlSimpleReaderPrivate',
+    'QTextCodecCache',
     'QBinaryJson',
     'QBinaryJsonPrivate',
 )
@@ -125,6 +126,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_xml_reader import QXmlReader
   from ._q_xml_simple_reader import QXmlSimpleReader
   from ._q_xml_simple_reader_private import QXmlSimpleReaderPrivate
+  from ._q_text_codec import QTextCodecCache
   from . import QBinaryJson
   from . import QBinaryJsonPrivate
 else:
@@ -182,6 +184,7 @@ else:
       'QXmlReader': '_q_xml_reader',
       'QXmlSimpleReader': '_q_xml_simple_reader',
       'QXmlSimpleReaderPrivate': '_q_xml_simple_reader_private',
+      'QTextCodecCache': '_q_text_codec',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QBinaryJson', 'QBinaryJsonPrivate',)
@@ -190,7 +193,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtCore5Compat import QXmlSimpleReaderPrivate'. Python calls
+    as by 'from cutienator.QtCore5Compat import QTextCodecCache'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

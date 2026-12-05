@@ -253,7 +253,8 @@ class QSGClipNode(QSGBasicGeometryNode):
     """
     #  QSGClipNode::QSGClipNode()
     self._noteCreation(QSGClipNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN11QSGClipNodeC1Ev'))
+        'QtQuick', 'ritual_ZN11QSGClipNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

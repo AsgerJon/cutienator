@@ -124,7 +124,8 @@ class QDesignerResourceBrowserInterface(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN33QDesignerResourceBrowserInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,7 +277,8 @@ class QDesignerResourceBrowserInterface(QWidget):
         QDesignerResourceBrowserInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN33QDesignerResourceBrowserInterfaceC1EP7QWidget',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

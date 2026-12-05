@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QHash, QSet
 from ..QtGui import QRhiTexture
 from ..QtQuick3DUtils import QSSGRenderTextureFormat
 
@@ -71,10 +71,10 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   'addTextureToShaderPipeline', 'findTexture', 'getTexture',
   'releaseTexture', 'releaseTextures'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QSSGRhiEffectSystem that Python
-  can read are attributes, 9 in all: 'm_outSize', 'm_depthTexture',
+  can read are attributes, 10 in all: 'm_outSize', 'm_depthTexture',
   'm_normalTexture', 'm_motionVectorTexture', 'm_cameraClipRange',
   'm_currentUbufIndex', 'm_currentShaderPipeline', 'm_currentUBufData',
-  'm_pendingClears'; see the section 'NAMESPACE'.
+  'm_currentTextures', 'm_pendingClears'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,7 +151,9 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     return QSSGRenderTextureFormat.Format(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRhiEffectSystem22overriddenOutputFormatEPK16QSSGRen'
-        'derEffect', CuteMixin._addressOf(inEffect)))
+        'derEffect',
+        CuteMixin._addressOf(inEffect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +186,7 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   m_currentUbufIndex = Field()
   m_currentShaderPipeline = Field()
   m_currentUBufData = Field()
+  m_currentTextures = Field()
   m_pendingClears = Field()
 
   #  Virtual Variables
@@ -294,6 +297,22 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_19QSSGRhiEffectSystem17m_currentUBufData',
     )
+
+  @m_currentTextures.GET
+  def _getM_currentTextures(self) -> QHash[QByteArray, QSSGRhiTexture]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, QSSGRhiTexture>
+    QSSGRhiEffectSystem::m_currentTextures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGRhiEffectSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QByteArray, QSSGRhiTexture>
+    #      QSSGRhiEffectSystem::m_currentTextures
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem17m_currentTextures',
+    )
+    from . import QSSGRhiTexture
+    return QHash[QByteArray, QSSGRhiTexture]._cuteInside(address, self)
 
   @m_pendingClears.GET
   def _getM_pendingClears(self) -> QSet[QRhiTextureRenderTarget]:
@@ -429,6 +448,29 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @m_currentTextures.SET
+  def _setM_currentTextures(
+      self,
+      value: QHash[QByteArray, QSSGRhiTexture],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, QSSGRhiTexture>
+    QSSGRhiEffectSystem::m_currentTextures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiTexture
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QSSGRhiTexture](value)
+    if not isinstance(value, QHash[QByteArray, QSSGRhiTexture]):
+      raise TypeException(
+          'm_currentTextures', value, QHash[QByteArray, QSSGRhiTexture])
+    #  writes the data member QHash<QByteArray, QSSGRhiTexture>
+    #      QSSGRhiEffectSystem::m_currentTextures
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem17m_currentTextures',
+        self._valueOf(value),
+    )
+
   @m_pendingClears.SET
   def _setM_pendingClears(
       self,
@@ -497,7 +539,8 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGRhiEffectSystem, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiEffectSystemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

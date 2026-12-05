@@ -172,3 +172,44 @@ void ritual_set_20QPrivateLinearBuffer8capacity(
     size_t value) {
   self->capacity = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QPrivateLinearBuffer::makeSpace(size_t required, FreeSpacePos where)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QPrivateLinearBuffer9makeSpaceEmNS_12FreeSpacePosE(
+    QPrivateLinearBuffer *self,
+    size_t required,
+    QPrivateLinearBuffer::FreeSpacePos where) {
+  self->makeSpace(required, where);
+}
+
+//  reads the data member char * QPrivateLinearBuffer::first
+extern "C" Q_DECL_EXPORT
+char *ritual_get_20QPrivateLinearBuffer5first(QPrivateLinearBuffer *self) {
+  return self->first;
+}
+
+//  writes the data member char * QPrivateLinearBuffer::first
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPrivateLinearBuffer5first(
+    QPrivateLinearBuffer *self,
+    char *value) {
+  self->first = value;
+}
+
+//  reads the data member char * QPrivateLinearBuffer::buf
+extern "C" Q_DECL_EXPORT
+char *ritual_get_20QPrivateLinearBuffer3buf(QPrivateLinearBuffer *self) {
+  return self->buf;
+}
+
+//  writes the data member char * QPrivateLinearBuffer::buf
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPrivateLinearBuffer3buf(
+    QPrivateLinearBuffer *self,
+    char *value) {
+  self->buf = value;
+}

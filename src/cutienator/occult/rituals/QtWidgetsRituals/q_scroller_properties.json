@@ -19,6 +19,9 @@
     ],
     "ritual_ZN19QScrollerProperties15setScrollMetricENS_12ScrollMetricERK8QVariant": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_ZN19QScrollerPropertiesaSERKS_": [
+      "address", "address", "address"
     ]
   }
 }

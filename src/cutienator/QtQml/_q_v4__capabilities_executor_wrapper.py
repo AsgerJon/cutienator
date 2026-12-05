@@ -116,8 +116,10 @@ class CapabilitiesExecutorWrapper(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV427CapabilitiesExecutorWrapper11virtualCallEPKNS_14Fun'
-        'ctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ctionObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

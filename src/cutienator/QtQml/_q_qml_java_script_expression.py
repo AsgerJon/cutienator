@@ -378,7 +378,8 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
           QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN24QQmlJavaScriptExpression13DeleteWatcherC1EPS_',
-              self._addressOf(a0, 'QQmlJavaScriptExpression')))
+              self._addressOf(a0, 'QQmlJavaScriptExpression'),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -407,7 +408,8 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
           QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN24QQmlJavaScriptExpression13DeleteWatcherC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1080,7 +1082,8 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJavaScriptExpression::QQmlJavaScriptExpression()
     self._noteCreation(QQmlJavaScriptExpression, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN24QQmlJavaScriptExpressionC1Ev'))
+        'QtQml', 'ritual_ZN24QQmlJavaScriptExpressionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

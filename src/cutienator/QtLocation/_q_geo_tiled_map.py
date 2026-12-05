@@ -152,7 +152,8 @@ class QGeoTiledMap(QGeoMap):
     #  QString QGeoTiledMap::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN12QGeoTiledMap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +324,9 @@ class QGeoTiledMap(QGeoMap):
     self._noteCreation(QGeoTiledMap, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN12QGeoTiledMapC1EP29QGeoTiledMappingManagerEngineP7QObjec'
-        't', self._addressOf(engine), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(engine), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGeoTiledMapPrivate, QGeoTiledMappingManagerEngine, QObject)
   @overload(QGeoTiledMapPrivate, QGeoTiledMappingManagerEngine, NoneType)
@@ -363,8 +366,10 @@ class QGeoTiledMap(QGeoMap):
     self._noteCreation(QGeoTiledMap, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN12QGeoTiledMapC1ER19QGeoTiledMapPrivateP29QGeoTiledMappin'
-        'gManagerEngineP7QObject', self._addressOf(dd),
-        self._addressOf(engine), self._addressOf(parent, 'QObject')))
+        'gManagerEngineP7QObject',
+        self._addressOf(dd), self._addressOf(engine), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

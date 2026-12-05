@@ -197,7 +197,8 @@ class QSortedModelEngine(QCompletionEngine):
     #  QSortedModelEngine::QSortedModelEngine(QCompleterPrivate *c)
     self._noteCreation(QSortedModelEngine, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QSortedModelEngineC1EP17QCompleterPrivate',
-        self._addressOf(c)))
+        self._addressOf(c),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSortedModelEngine) -> None:
@@ -220,7 +221,8 @@ class QSortedModelEngine(QCompletionEngine):
     #      &other)
     self._noteCreation(QSortedModelEngine, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QSortedModelEngineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -750,3 +750,57 @@ void ritual_set_10QHstsCache9hstsStore(QHstsCache *self, QHstsStore *value) {
   self->hstsStore = value;
 }
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QHstsCache::updateFromHeaders(const QHttpHeaders &headers, const
+//      QUrl &url)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QHstsCache17updateFromHeadersERK12QHttpHeadersRK4QUrl(
+    QHstsCache *self,
+    const QHttpHeaders *headers,
+    const QUrl *url) {
+  self->updateFromHeaders(*headers, *url);
+}
+
+//  void QHstsCache::updateFromPolicies(const QList<QHstsPolicy> &hosts)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QHstsCache18updateFromPoliciesERK5QListI11QHstsPolicyE(
+    QHstsCache *self,
+    const QList<QHstsPolicy> *hosts) {
+  self->updateFromPolicies(*hosts);
+}
+
+//  void QHstsCache::updateKnownHost(const QUrl &url, const QDateTime
+//      &expires, bool includeSubDomains)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QHstsCache15updateKnownHostERK4QUrlRK9QDateTimeb(
+    QHstsCache *self,
+    const QUrl *url,
+    const QDateTime *expires,
+    bool includeSubDomains) {
+  self->updateKnownHost(*url, *expires, includeSubDomains);
+}
+
+#if QT_CONFIG(settings)
+//  void QHstsCache::setStore(class QHstsStore *store)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QHstsCache8setStoreEP10QHstsStore(
+    QHstsCache *self,
+    class QHstsStore *store) {
+  self->setStore(store);
+}
+#endif  // QT_CONFIG(settings)
+
+//  void QHstsCache::updateKnownHost(const QString &hostName, const QDateTime
+//      &expires, bool includeSubDomains)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QHstsCache15updateKnownHostERK7QStringRK9QDateTimeb(
+    QHstsCache *self,
+    const QString *hostName,
+    const QDateTime *expires,
+    bool includeSubDomains) {
+  self->updateKnownHost(*hostName, *expires, includeSubDomains);
+}

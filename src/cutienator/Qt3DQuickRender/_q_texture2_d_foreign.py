@@ -133,7 +133,8 @@ class QTexture2DForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QTexture2DForeign::QTexture2DForeign()
     self._noteCreation(QTexture2DForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN17QTexture2DForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN17QTexture2DForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTexture2DForeign) -> None:
@@ -155,7 +156,8 @@ class QTexture2DForeign(CuteMixin, metaclass=MetaCute):
     #  QTexture2DForeign::QTexture2DForeign(const QTexture2DForeign &other)
     self._noteCreation(QTexture2DForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN17QTexture2DForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

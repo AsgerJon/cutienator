@@ -387,3 +387,52 @@ QAccessibleCache *ritual_ZN16QAccessibleCacheC1Ev() {
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qaccessible.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QHash<QAccessible::Id, QAccessibleInterface *>
+//      QAccessibleCache::idToInterface
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QAccessibleInterface *> *ritual_get_16QAccessibleCache13idToInterface(
+    QAccessibleCache *self) {
+  return &self->idToInterface;
+}
+
+//  writes the data member QHash<QAccessible::Id, QAccessibleInterface *>
+//      QAccessibleCache::idToInterface
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QAccessibleCache13idToInterface(
+    QAccessibleCache *self,
+    const QHash<unsigned int, QAccessibleInterface *> *value) {
+  self->idToInterface = *value;
+}
+
+//  reads the data member QHash<QAccessibleInterface *, QAccessible::Id>
+//      QAccessibleCache::interfaceToId
+extern "C" Q_DECL_EXPORT
+QHash<QAccessibleInterface *, unsigned int> *ritual_get_16QAccessibleCache13interfaceToId(
+    QAccessibleCache *self) {
+  return &self->interfaceToId;
+}
+
+//  writes the data member QHash<QAccessibleInterface *, QAccessible::Id>
+//      QAccessibleCache::interfaceToId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QAccessibleCache13interfaceToId(
+    QAccessibleCache *self,
+    const QHash<QAccessibleInterface *, unsigned int> *value) {
+  self->interfaceToId = *value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

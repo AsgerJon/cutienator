@@ -1010,3 +1010,78 @@ void ritual_set_21QRemoteObjectSourceIo9m_address(
     const QUrl *value) {
   self->m_address = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qiodevice.h>
+#include <QtCore/qobject.h>
+
+//  reads the data member QHash<QIODevice *, quint32>
+//      QRemoteObjectSourceIo::m_readSize
+extern "C" Q_DECL_EXPORT
+QHash<QIODevice *, unsigned int> *ritual_get_21QRemoteObjectSourceIo10m_readSize(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_readSize;
+}
+
+//  writes the data member QHash<QIODevice *, quint32>
+//      QRemoteObjectSourceIo::m_readSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo10m_readSize(
+    QRemoteObjectSourceIo *self,
+    const QHash<QIODevice *, unsigned int> *value) {
+  self->m_readSize = *value;
+}
+
+//  reads the data member QSet<QtROIoDeviceBase *>
+//      QRemoteObjectSourceIo::m_connections
+extern "C" Q_DECL_EXPORT
+QSet<QtROIoDeviceBase *> *ritual_get_21QRemoteObjectSourceIo13m_connections(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_connections;
+}
+
+//  writes the data member QSet<QtROIoDeviceBase *>
+//      QRemoteObjectSourceIo::m_connections
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo13m_connections(
+    QRemoteObjectSourceIo *self,
+    const QSet<QtROIoDeviceBase *> *value) {
+  self->m_connections = *value;
+}
+
+//  reads the data member QHash<QObject *, QRemoteObjectRootSource *>
+//      QRemoteObjectSourceIo::m_objectToSourceMap
+extern "C" Q_DECL_EXPORT
+QHash<QObject *, QRemoteObjectRootSource *> *ritual_get_21QRemoteObjectSourceIo19m_objectToSourceMap(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_objectToSourceMap;
+}
+
+//  writes the data member QHash<QObject *, QRemoteObjectRootSource *>
+//      QRemoteObjectSourceIo::m_objectToSourceMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo19m_objectToSourceMap(
+    QRemoteObjectSourceIo *self,
+    const QHash<QObject *, QRemoteObjectRootSource *> *value) {
+  self->m_objectToSourceMap = *value;
+}
+
+//  reads the data member QHash<QtROIoDeviceBase *, QUrl>
+//      QRemoteObjectSourceIo::m_registryMapping
+extern "C" Q_DECL_EXPORT
+QHash<QtROIoDeviceBase *, QUrl> *ritual_get_21QRemoteObjectSourceIo17m_registryMapping(
+    QRemoteObjectSourceIo *self) {
+  return &self->m_registryMapping;
+}
+
+//  writes the data member QHash<QtROIoDeviceBase *, QUrl>
+//      QRemoteObjectSourceIo::m_registryMapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRemoteObjectSourceIo17m_registryMapping(
+    QRemoteObjectSourceIo *self,
+    const QHash<QtROIoDeviceBase *, QUrl> *value) {
+  self->m_registryMapping = *value;
+}

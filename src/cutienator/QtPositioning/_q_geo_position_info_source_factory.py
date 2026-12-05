@@ -94,7 +94,7 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtPositioning:QGeoPositionInfoSource'),
            (
                ('address', 'address', 'QtCore:QObject'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'satelliteInfoSource': (
@@ -103,7 +103,7 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtPositioning:QGeoSatelliteInfoSource'),
            (
                ('address', 'address', 'QtCore:QObject'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'areaMonitor': (
@@ -112,7 +112,7 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtPositioning:QGeoAreaMonitorSource'),
            (
                ('address', 'address', 'QtCore:QObject'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
   }
@@ -158,7 +158,8 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     #  QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()
     self._noteCreation(
         QGeoPositionInfoSourceFactory, lambda: Rituals.callFrom(
-            'QtPositioning', 'ritual_ZN29QGeoPositionInfoSourceFactoryC1Ev'))
+            'QtPositioning', 'ritual_ZN29QGeoPositionInfoSourceFactoryC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

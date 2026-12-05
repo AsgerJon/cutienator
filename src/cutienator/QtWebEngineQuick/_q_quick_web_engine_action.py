@@ -145,7 +145,8 @@ class QQuickWebEngineAction(QObject):
     #  QString QQuickWebEngineAction::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN21QQuickWebEngineAction2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,8 +308,10 @@ class QQuickWebEngineAction(QObject):
     self._noteCreation(QQuickWebEngineAction, lambda: Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN21QQuickWebEngineActionC1ERK8QVariantRK7QStringS5_bP7QObj'
-        'ect', self._valueOf(data), text, iconName, enabled,
-        self._addressOf(parent, 'QObject')))
+        'ect',
+        self._valueOf(data), text, iconName, enabled, self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -331,7 +334,8 @@ class QQuickWebEngineAction(QObject):
     #  QQuickWebEngineAction::QQuickWebEngineAction(QObject *parent)
     self._noteCreation(QQuickWebEngineAction, lambda: Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN21QQuickWebEngineActionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

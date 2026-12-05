@@ -111,7 +111,8 @@ class QTreeModelPrivate(QAbstractItemModelPrivate):
     """
     #  QTreeModelPrivate::QTreeModelPrivate()
     self._noteCreation(QTreeModelPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN17QTreeModelPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN17QTreeModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

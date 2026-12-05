@@ -464,3 +464,46 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QSGDynamicTexture() {
   return &QSGDynamicTexture::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSGDynamicTexture *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGDynamicTexture *> *ritual_list_make_QSGDynamicTexture_ptr() {
+  return new QList<QSGDynamicTexture *>();
+}
+
+//  void QList<QSGDynamicTexture *>::append(const QSGDynamicTexture * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGDynamicTexture_ptr(
+    QList<QSGDynamicTexture *> *self,
+    QSGDynamicTexture *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGDynamicTexture *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGDynamicTexture_ptr(
+    const QList<QSGDynamicTexture *> *self) {
+  return self->size();
+}
+
+//  const QSGDynamicTexture * &QList<QSGDynamicTexture *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSGDynamicTexture *ritual_list_at_QSGDynamicTexture_ptr(
+    const QList<QSGDynamicTexture *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGDynamicTexture *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGDynamicTexture_ptr(
+    QList<QSGDynamicTexture *> *self) {
+  delete self;
+}

@@ -129,7 +129,8 @@ class QNormalDiffuseMapAlphaMaterial(Qt3DExtras.QNormalDiffuseMapMaterial):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras30QNormalDiffuseMapAlphaMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,8 +222,10 @@ class QNormalDiffuseMapAlphaMaterial(Qt3DExtras.QNormalDiffuseMapMaterial):
     self._noteCreation(
         QNormalDiffuseMapAlphaMaterial, lambda: Rituals.callFrom(
             'Qt3DExtras',
-            'ritual_ZN10Qt3DExtras30QNormalDiffuseMapAlphaMaterialC1EPN8Qt3D'
-            'Cor' 'e5QNodeE', self._addressOf(parent)))
+            'ritual_ZN10Qt3DExtras30QNormalDiffuseMapAlphaMaterialC1EPN8Qt3'
+            'DCore5QNodeE',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

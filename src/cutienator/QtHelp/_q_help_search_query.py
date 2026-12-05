@@ -275,7 +275,7 @@ class QHelpSearchQuery(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QHelpSearchQuery>': the list of QHelpSearchQuery, which
 #  'QList[QHelpSearchQuery]' gives. It is made here, so that there is one as
 #  soon as there can be a QHelpSearchQuery.
-QList.createKind(
+QList.createSpecialization(
     QHelpSearchQuery, 'value',
     make='ritual_list_make_QHelpSearchQuery',
     add='ritual_list_add_QHelpSearchQuery',

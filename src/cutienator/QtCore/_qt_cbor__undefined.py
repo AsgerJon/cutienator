@@ -123,7 +123,8 @@ class Undefined(CuteMixin, metaclass=MetaCute):
     """
     #  QtCbor::Undefined::Undefined()
     self._noteCreation(Undefined, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QtCbor9UndefinedC1Ev'))
+        'QtCore', 'ritual_ZN6QtCbor9UndefinedC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Undefined) -> None:
@@ -142,8 +143,8 @@ class Undefined(CuteMixin, metaclass=MetaCute):
     """
     #  QtCbor::Undefined::Undefined(const QtCbor::Undefined &other)
     self._noteCreation(Undefined, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QtCbor9UndefinedC1ERKS0_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN6QtCbor9UndefinedC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

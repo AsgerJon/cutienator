@@ -245,14 +245,10 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     #  QList<Qt3DCore::QNodeId>
     #      Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds()
     #      const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend16allDepende'
-        'ncyIdsEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend16allD'
-          'ependencyIdsEv')
-    address = self.uglySide.call(ritual)
+        'ncyIdsEv',
+    )
     return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def currentDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
@@ -273,14 +269,10 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     #  QList<Qt3DCore::QNodeId>
     #      Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds(
     #      ) const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend20currentDep'
-        'endencyIdsEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend20curr'
-          'entDependencyIdsEv')
-    address = self.uglySide.call(ritual)
+        'endencyIdsEv',
+    )
     return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def duration(self) -> float:
@@ -454,7 +446,8 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     #  Qt3DAnimation::Animation::AdditiveClipBlend::AdditiveClipBlend()
     self._noteCreation(AdditiveClipBlend, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation17AdditiveClipBlendC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation17AdditiveClipBlendC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

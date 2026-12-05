@@ -148,7 +148,8 @@ class QSGRhiLayer(QSGLayer):
     #  QString QSGRhiLayer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QSGRhiLayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1106,7 +1107,8 @@ class QSGRhiLayer(QSGLayer):
     #  QSGRhiLayer::QSGRhiLayer(QSGRenderContext *context)
     self._noteCreation(QSGRhiLayer, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QSGRhiLayerC1EP16QSGRenderContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

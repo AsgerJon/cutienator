@@ -134,7 +134,8 @@ class QQmlSettingsLabs(QObject, QQmlParserStatus):
     #  QString QQmlSettingsLabs::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsSettings', 'ritual_ZN16QQmlSettingsLabs2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,7 +360,8 @@ class QQmlSettingsLabs(QObject, QQmlParserStatus):
     #  QQmlSettingsLabs::QQmlSettingsLabs(QObject *parent)
     self._noteCreation(QQmlSettingsLabs, lambda: Rituals.callFrom(
         'QtLabsSettings', 'ritual_ZN16QQmlSettingsLabsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

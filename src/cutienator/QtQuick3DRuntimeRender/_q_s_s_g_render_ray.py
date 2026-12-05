@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3DUtils import QSSGCullFaceMode
 from . import QSSGRenderBasisPlanes
 
@@ -30,14 +31,17 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtGui import QMatrix4x4, QVector2D, QVector3D
-  from ..QtQuick3DUtils import QSSGBounds3, QSSGPlane
+  from ..QtQuick3DUtils import QSSGBounds3, QSSGMeshBVHNode, QSSGPlane
+  from . import QSSGRenderMesh
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QMatrix4x4 = WAIT['QMatrix4x4']
   QSSGBounds3 = WAIT['QSSGBounds3']
+  QSSGMeshBVHNode = WAIT['QSSGMeshBVHNode']
   QSSGPlane = WAIT['QSSGPlane']
+  QSSGRenderMesh = WAIT['QSSGRenderMesh']
   QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -58,20 +62,16 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderRay that has a ritual and that Python can
-  call so far, 7 names in all: 'intersect', 'triangleIntersect',
+  call so far, 8 names in all: 'intersect', 'triangleIntersect',
   'createRayData', 'createIntersectionResult', 'intersectWithAABBv2',
-  'relative', 'relativeXY'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QSSGRenderRay that Python can read are
-  attributes, 2 in all: 'origin', 'direction'; see the section 'NAMESPACE'.
+  'intersectWithBVH', 'relative', 'relativeXY'. It can be made from Python,
+  in 3 ways; see '__init__'. The data members of Qt's QSSGRenderRay that
+  Python can read are attributes, 2 in all: 'origin', 'direction'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QSSGRenderRay::intersectWithBVH(const RayData &data, const
-    QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh,
-    QVector<IntersectionResult> &intersections, QSSGCullFaceMode cullMode,
-    int depth)': names 'QVector<QSSGRenderRay::IntersectionResult>', which
-    has no cute class yet.
   - Qt's 'QVector<IntersectionResult>
     QSSGRenderRay::intersectWithBVHTriangles(const RayData &data, const
     std::vector<QSSGMeshBVHTriangle> &bvhTriangles, int triangleOffset, int
@@ -93,8 +93,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRenderRay back gives a copy the ritual made for
     Python, in a new cute QSSGRenderRay.
   - Each name of Qt's QSSGRenderRay that has no cute function yet,
-    'intersectWithBVH', 'intersectWithBVHTriangles', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'intersectWithBVHTriangles', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGRenderRay, each a class in here as in
@@ -298,8 +298,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGRenderRay::HitResult::HitResult()
       self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.callFrom(
-          'QtQuick3DRuntimeRender',
-          'ritual_ZN13QSSGRenderRay9HitResultC1Ev'))
+          'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGRenderRay9HitResultC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderRay.HitResult) -> None:
@@ -323,7 +323,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QSSGRenderRay.HitResult, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender',
           'ritual_ZN13QSSGRenderRay9HitResultC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -704,7 +705,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRenderRay.IntersectionResult, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN13QSSGRenderRay18IntersectionResultC1Ev'))
+              'ritual_ZN13QSSGRenderRay18IntersectionResultC1Ev',
+          ))
 
     @overload(float, QVector2D, QVector3D, QVector3D, QVector3D, QVector3D)
     def __init__(
@@ -760,9 +762,11 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
           QSSGRenderRay.IntersectionResult, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN13QSSGRenderRay18IntersectionResultC1EfRK9QVector2D'
-              'RK9QVector3DS6_S6_S6_', rl, self._valueOf(relxy),
-              self._valueOf(scenePosition), self._valueOf(localPosition),
-              self._valueOf(normal), self._valueOf(sceneNormal)))
+              'RK9QVector3DS6_S6_S6_',
+              rl, self._valueOf(relxy), self._valueOf(scenePosition),
+              self._valueOf(localPosition), self._valueOf(normal),
+              self._valueOf(sceneNormal),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderRay.IntersectionResult) -> None:
@@ -788,7 +792,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
           QSSGRenderRay.IntersectionResult, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN13QSSGRenderRay18IntersectionResultC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -809,6 +814,19 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGRenderRay::IntersectionResult>': the list of
+  #  QSSGRenderRay::IntersectionResult, which 'QList[IntersectionResult]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QSSGRenderRay::IntersectionResult.
+  QList.createSpecialization(
+      IntersectionResult, 'value',
+      make='ritual_list_make_QSSGRenderRay__IntersectionResult',
+      add='ritual_list_add_QSSGRenderRay__IntersectionResult',
+      size='ritual_list_size_QSSGRenderRay__IntersectionResult',
+      at='ritual_list_at_QSSGRenderRay__IntersectionResult',
+      drop='ritual_list_drop_QSSGRenderRay__IntersectionResult',
+  )
 
   class RayData(CuteMixin, metaclass=MetaCute):
     """
@@ -1019,7 +1037,9 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
       #  QSSGRenderRay::RayData::RayData(const QSSGRenderRay::RayData &other)
       self._noteCreation(QSSGRenderRay.RayData, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender',
-          'ritual_ZN13QSSGRenderRay7RayDataC1ERKS0_', self._valueOf(other)))
+          'ritual_ZN13QSSGRenderRay7RayDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1080,7 +1100,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay9intersectERK9QSSGPlaneRKS_',
-        CuteMixin._valueOf(inPlane), CuteMixin._valueOf(ray))
+        CuteMixin._valueOf(inPlane), CuteMixin._valueOf(ray),
+    )
     if address is None:
       return None
     from ..QtGui import QVector3D
@@ -1159,10 +1180,11 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay17triangleIntersectERKS_RK9QVector3DS4_S4_'
-        'RfS5_RS2_16QSSGCullFaceMode', CuteMixin._valueOf(ray),
-        CuteMixin._valueOf(v0), CuteMixin._valueOf(v1),
-        CuteMixin._valueOf(v2), ctypes.addressof(u), ctypes.addressof(v),
-        CuteMixin._addressOf(normal), cullMode.value)
+        'RfS5_RS2_16QSSGCullFaceMode',
+        CuteMixin._valueOf(ray), CuteMixin._valueOf(v0),
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2), ctypes.addressof(u),
+        ctypes.addressof(v), CuteMixin._addressOf(normal), cullMode.value,
+    )
     return given, u.value, v.value
 
   @staticmethod
@@ -1200,7 +1222,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay13createRayDataERK10QMatrix4x4RKS_',
-        CuteMixin._valueOf(globalTransform), CuteMixin._valueOf(ray))
+        CuteMixin._valueOf(globalTransform), CuteMixin._valueOf(ray),
+    )
     return QSSGRenderRay.RayData._cuteOwning(address)
 
   @staticmethod
@@ -1240,7 +1263,9 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay24createIntersectionResultERKNS_7RayDataER'
-        'KNS_9HitResultE', CuteMixin._valueOf(data), CuteMixin._valueOf(hit))
+        'KNS_9HitResultE',
+        CuteMixin._valueOf(data), CuteMixin._valueOf(hit),
+    )
     return QSSGRenderRay.IntersectionResult._cuteOwning(address)
 
   @staticmethod
@@ -1276,8 +1301,113 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRay19intersectWithAABBv2ERKNS_7RayDataERK11QS'
-        'SGBounds3', CuteMixin._valueOf(data), CuteMixin._valueOf(bounds))
+        'SGBounds3',
+        CuteMixin._valueOf(data), CuteMixin._valueOf(bounds),
+    )
     return QSSGRenderRay.HitResult._cuteOwning(address)
+
+  @staticmethod
+  @overload(
+      RayData, QSSGMeshBVHNode, QSSGRenderMesh, QList[IntersectionResult],
+  )
+  @overload(RayData, QSSGMeshBVHNode, NoneType, QList[IntersectionResult])
+  @overload(RayData, NoneType, QSSGRenderMesh, QList[IntersectionResult])
+  @overload(RayData, NoneType, NoneType, QList[IntersectionResult])
+  @overload(
+      RayData, QSSGMeshBVHNode, QSSGRenderMesh, QList[IntersectionResult],
+      QSSGCullFaceMode,
+  )
+  @overload(
+      RayData, QSSGMeshBVHNode, NoneType, QList[IntersectionResult],
+      QSSGCullFaceMode,
+  )
+  @overload(
+      RayData, NoneType, QSSGRenderMesh, QList[IntersectionResult],
+      QSSGCullFaceMode,
+  )
+  @overload(
+      RayData, NoneType, NoneType, QList[IntersectionResult],
+      QSSGCullFaceMode,
+  )
+  @overload(
+      RayData, QSSGMeshBVHNode, QSSGRenderMesh, QList[IntersectionResult],
+      QSSGCullFaceMode, int,
+  )
+  @overload(
+      RayData, QSSGMeshBVHNode, NoneType, QList[IntersectionResult],
+      QSSGCullFaceMode, int,
+  )
+  @overload(
+      RayData, NoneType, QSSGRenderMesh, QList[IntersectionResult],
+      QSSGCullFaceMode, int,
+  )
+  @overload(
+      RayData, NoneType, NoneType, QList[IntersectionResult],
+      QSSGCullFaceMode, int,
+  )
+  def intersectWithBVH(
+      data: RayData,
+      bvh: Optional[QSSGMeshBVHNode],
+      mesh: Optional[QSSGRenderMesh],
+      intersections: QList[IntersectionResult],
+      cullMode: QSSGCullFaceMode = QSSGCullFaceMode.Back,
+      depth: int = 0,
+  ) -> QList[IntersectionResult]:
+    """
+    Calls Qt's 'void QSSGRenderRay::intersectWithBVH(const RayData &data,
+    const QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh,
+    QVector<IntersectionResult> &intersections, QSSGCullFaceMode cullMode,
+    int depth)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderray.html#intersectWithBVH
+
+    Parameters
+    ----------
+
+    data : RayData
+      Passed on as a value: Qt reads the C++ QSSGRenderRay::RayData, which
+      stays Python's own.
+
+    bvh : Optional[QSSGMeshBVHNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    mesh : Optional[QSSGRenderMesh]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    intersections : QList[IntersectionResult]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    cullMode : QSSGCullFaceMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGCullFaceMode.Back.
+
+    depth : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    QList[IntersectionResult]
+      What Qt left in 'intersections', in that order.
+    """
+    #  void QSSGRenderRay::intersectWithBVH(const RayData &data, const
+    #      QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh,
+    #      QVector<IntersectionResult> &intersections, QSSGCullFaceMode
+    #      cullMode, int depth)
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN13QSSGRenderRay16intersectWithBVHERKNS_7RayDataEPK15QSSGM'
+        'eshBVHNodePK14QSSGRenderMeshR5QListINS_18IntersectionResultEE16QSS'
+        'GCullFaceModei',
+        CuteMixin._valueOf(data), CuteMixin._addressOf(bvh),
+        CuteMixin._addressOf(mesh), CuteMixin._valueOf(intersections),
+        cullMode.value, depth,
+    )
+    return intersections
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1491,7 +1621,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderRay::QSSGRenderRay()
     self._noteCreation(QSSGRenderRay, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGRenderRayC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGRenderRayC1Ev',
+    ))
 
   @overload(QVector3D, QVector3D)
   def __init__(self, inOrigin: QVector3D, inDirection: QVector3D) -> None:
@@ -1518,7 +1649,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderRay, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGRenderRayC1ERK9QVector3DS2_',
-        self._valueOf(inOrigin), self._valueOf(inDirection)))
+        self._valueOf(inOrigin), self._valueOf(inDirection),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderRay) -> None:
@@ -1538,7 +1670,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderRay::QSSGRenderRay(const QSSGRenderRay &other)
     self._noteCreation(QSSGRenderRay, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGRenderRayC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1559,24 +1692,6 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def intersectWithBVH(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderRay::intersectWithBVH(const RayData &data, const
-    QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh,
-    QVector<IntersectionResult> &intersections, QSSGCullFaceMode cullMode,
-    int depth)': names 'QVector<QSSGRenderRay::IntersectionResult>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderRay.intersectWithBVH' has no cute function yet. Qt's "
-        "'void QSSGRenderRay::intersectWithBVH(const RayData &data, const "
-        "QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh, "
-        "QVector<IntersectionResult> &intersections, QSSGCullFaceMode "
-        "cullMode, int depth)': names "
-        "'QVector<QSSGRenderRay::IntersectionResult>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def intersectWithBVHTriangles(*__, **_) -> Never:

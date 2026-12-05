@@ -148,7 +148,8 @@ class QQuickToolTip(QQuickPopup):
     #  QString QQuickToolTip::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickToolTip2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -182,7 +183,8 @@ class QQuickToolTip(QQuickPopup):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN13QQuickToolTip21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickToolTipAttached
     return QQuickToolTipAttached._cuteAt(address)
 
@@ -403,7 +405,8 @@ class QQuickToolTip(QQuickPopup):
     #  QQuickToolTip::QQuickToolTip(QQuickItem *parent)
     self._noteCreation(QQuickToolTip, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickToolTipC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

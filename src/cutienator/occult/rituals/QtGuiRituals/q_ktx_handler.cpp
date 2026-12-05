@@ -232,3 +232,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QKtxHandler13inverseEndian(QKtxHandler *self, bool value) {
   self->inverseEndian = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QKtxHandler::checkHeader(const KTXHeader &header)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN11QKtxHandler11checkHeaderERK9KTXHeader(
+    QKtxHandler *self,
+    const KTXHeader *header) {
+  return self->checkHeader(*header);
+}

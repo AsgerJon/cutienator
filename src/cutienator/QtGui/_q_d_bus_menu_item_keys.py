@@ -184,7 +184,8 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMenuItemKeys::QDBusMenuItemKeys()
     self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QDBusMenuItemKeysC1Ev'))
+        'QtGui', 'ritual_ZN17QDBusMenuItemKeysC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusMenuItemKeys) -> None:
@@ -205,8 +206,8 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMenuItemKeys::QDBusMenuItemKeys(const QDBusMenuItemKeys &other)
     self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QDBusMenuItemKeysC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QDBusMenuItemKeysC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +233,7 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDBusMenuItemKeys>': the list of QDBusMenuItemKeys, which
 #  'QList[QDBusMenuItemKeys]' gives. It is made here, so that there is one as
 #  soon as there can be a QDBusMenuItemKeys. Qt has a name of its own for it.
-QDBusMenuItemKeysList = QList.createKind(
+QDBusMenuItemKeysList = QList.createSpecialization(
     QDBusMenuItemKeys, 'value',
     name='QDBusMenuItemKeysList',
     make='ritual_list_make_QDBusMenuItemKeys',

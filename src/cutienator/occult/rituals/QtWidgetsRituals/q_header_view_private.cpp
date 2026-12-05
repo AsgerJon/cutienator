@@ -3868,3 +3868,59 @@ QHeaderViewPrivate *ritual_ZN18QHeaderViewPrivateC1Ev() {
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  void QHeaderViewPrivate::flipSortIndicator(int section)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QHeaderViewPrivate17flipSortIndicatorEi(
+    QHeaderViewPrivate *self,
+    int section) {
+  self->flipSortIndicator(section);
+}
+
+//  reads the data member QHash<int, int>
+//      QHeaderViewPrivate::hiddenSectionSize
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_18QHeaderViewPrivate17hiddenSectionSize(
+    QHeaderViewPrivate *self) {
+  return &self->hiddenSectionSize;
+}
+
+//  writes the data member QHash<int, int>
+//      QHeaderViewPrivate::hiddenSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate17hiddenSectionSize(
+    QHeaderViewPrivate *self,
+    const QHash<int, int> *value) {
+  self->hiddenSectionSize = *value;
+}
+
+//  reads the data member QHash<int, int>
+//      QHeaderViewPrivate::cascadingSectionSize
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_18QHeaderViewPrivate20cascadingSectionSize(
+    QHeaderViewPrivate *self) {
+  return &self->cascadingSectionSize;
+}
+
+//  writes the data member QHash<int, int>
+//      QHeaderViewPrivate::cascadingSectionSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHeaderViewPrivate20cascadingSectionSize(
+    QHeaderViewPrivate *self,
+    const QHash<int, int> *value) {
+  self->cascadingSectionSize = *value;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

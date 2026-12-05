@@ -297,3 +297,29 @@ void ritual_set_23QPlatformSurfaceCapture18m_ignoreDropShadow(
     bool value) {
   self->m_ignoreDropShadow = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<qreal>
+//      QPlatformSurfaceCapture::m_frameRate
+extern "C" Q_DECL_EXPORT
+double *ritual_get_23QPlatformSurfaceCapture11m_frameRate(
+    QPlatformSurfaceCapture *self) {
+  static thread_local double held;
+  return [](const std::optional<qreal> &given) -> double * {
+    if (!given) return nullptr;
+    held = static_cast<double>(*given);
+    return &held;
+  }(self->m_frameRate);
+}
+
+//  writes the data member std::optional<qreal>
+//      QPlatformSurfaceCapture::m_frameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSurfaceCapture11m_frameRate(
+    QPlatformSurfaceCapture *self,
+    const double *value) {
+  self->m_frameRate = value ? std::optional<qreal>(static_cast<qreal>(*value)) : std::optional<qreal>();
+}

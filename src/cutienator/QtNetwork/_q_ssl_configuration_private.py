@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QList, QSharedData
+from ..QtCore import QList, QMap, QSharedData
 from . import QSsl, QSslConfiguration, QSslSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,13 +46,14 @@ class QSslConfigurationPrivate(QSharedData):
   Every function of Qt's QSslConfigurationPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'peerSessionWasShared'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSslConfigurationPrivate that Python can read are attributes, 28 in all:
+  QSslConfigurationPrivate that Python can read are attributes, 29 in all:
   'peerCertificate', 'peerCertificateChain', 'localCertificateChain',
   'privateKey', 'sessionCipher', 'sessionProtocol', 'ciphers',
   'caCertificates', 'protocol', 'peerVerifyMode', 'peerVerifyDepth',
   'allowRootCertOnDemandLoading', 'peerSessionShared', 'sslOptions',
-  'ellipticCurves', 'dhParams', 'sslSession', 'sslSessionTicketLifeTimeHint',
-  'ephemeralServerKey', 'preSharedKeyIdentityHint', 'nextAllowedProtocols',
+  'ellipticCurves', 'dhParams', 'backendConfig', 'sslSession',
+  'sslSessionTicketLifeTimeHint', 'ephemeralServerKey',
+  'preSharedKeyIdentityHint', 'nextAllowedProtocols',
   'nextNegotiatedProtocol', 'nextProtocolNegotiationStatus',
   'keyingMaterial', 'dtlsCookieEnabled', 'ocspStaplingEnabled',
   'reportFromCallback', 'missingCertIsFatal'; see the section 'NAMESPACE'.
@@ -116,7 +117,9 @@ class QSslConfigurationPrivate(QSharedData):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN24QSslConfigurationPrivate20peerSessionWasSharedERK17QSsl'
-        'Configuration', CuteMixin._valueOf(configuration))
+        'Configuration',
+        CuteMixin._valueOf(configuration),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +160,7 @@ class QSslConfigurationPrivate(QSharedData):
   sslOptions = Field()
   ellipticCurves = Field()
   dhParams = Field()
+  backendConfig = Field()
   sslSession = Field()
   sslSessionTicketLifeTimeHint = Field()
   ephemeralServerKey = Field()
@@ -400,6 +404,22 @@ class QSslConfigurationPrivate(QSharedData):
     )
     from . import QSslDiffieHellmanParameters
     return QSslDiffieHellmanParameters._cuteInside(address, self)
+
+  @backendConfig.GET
+  def _getBackendConfig(self) -> QMap[QByteArray, QVariant]:
+    """
+    Reads Qt's data member 'QMap<QByteArray, QVariant>
+    QSslConfigurationPrivate::backendConfig' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSslConfigurationPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QByteArray, QVariant>
+    #      QSslConfigurationPrivate::backendConfig
+    address = self.uglySide.call(
+        'ritual_get_24QSslConfigurationPrivate13backendConfig',
+    )
+    from ..QtCore import QVariant
+    return QMap[QByteArray, QVariant]._cuteInside(address, self)
 
   @sslSession.GET
   def _getSslSession(self) -> QByteArray:
@@ -846,6 +866,25 @@ class QSslConfigurationPrivate(QSharedData):
         self._valueOf(value),
     )
 
+  @backendConfig.SET
+  def _setBackendConfig(self, value: QMap[QByteArray, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QMap<QByteArray, QVariant>
+    QSslConfigurationPrivate::backendConfig'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, QVariant](value)
+    if not isinstance(value, QMap[QByteArray, QVariant]):
+      raise TypeException('backendConfig', value, QMap[QByteArray, QVariant])
+    #  writes the data member QMap<QByteArray, QVariant>
+    #      QSslConfigurationPrivate::backendConfig
+    self.uglySide.call(
+        'ritual_set_24QSslConfigurationPrivate13backendConfig',
+        self._valueOf(value),
+    )
+
   @sslSession.SET
   def _setSslSession(self, value: QByteArray) -> None:
     """
@@ -1095,7 +1134,8 @@ class QSslConfigurationPrivate(QSharedData):
     #      QSslConfigurationPrivate &other)
     self._noteCreation(QSslConfigurationPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN24QSslConfigurationPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

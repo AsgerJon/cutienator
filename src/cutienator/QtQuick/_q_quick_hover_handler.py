@@ -141,7 +141,8 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
     #  QString QQuickHoverHandler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickHoverHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +354,8 @@ class QQuickHoverHandler(QQuickSinglePointHandler):
     #  QQuickHoverHandler::QQuickHoverHandler(QQuickItem *parent)
     self._noteCreation(QQuickHoverHandler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickHoverHandlerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -48,3 +48,14 @@ void ritual_set_25QSGDistanceFieldGlyphNode9GlyphInfo9positions(
     const QList<QPointF> *value) {
   self->positions = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGDistanceFieldGlyphNode::GlyphInfo::~GlyphInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoD1Ev(
+    QSGDistanceFieldGlyphNode::GlyphInfo *self) {
+  delete self;
+}

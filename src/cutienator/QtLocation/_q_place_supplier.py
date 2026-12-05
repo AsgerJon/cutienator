@@ -313,7 +313,8 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QPlaceSupplier &lhs, const QPlaceSupplier &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK14QPlaceSupplierS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -342,7 +343,8 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QPlaceSupplier &lhs, const QPlaceSupplier &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK14QPlaceSupplierS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -367,7 +369,8 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceSupplier::QPlaceSupplier()
     self._noteCreation(QPlaceSupplier, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN14QPlaceSupplierC1Ev'))
+        'QtLocation', 'ritual_ZN14QPlaceSupplierC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceSupplier) -> None:
@@ -387,7 +390,8 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     #  QPlaceSupplier::QPlaceSupplier(const QPlaceSupplier &other)
     self._noteCreation(QPlaceSupplier, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN14QPlaceSupplierC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,10 +433,10 @@ class QPlaceSupplier(CuteMixin, metaclass=MetaCute):
     )
 
 
-#  Qt's 'QMap<QString, QPlaceSupplier>': the QMap from text to
-#  QPlaceSupplier, which 'QMap[str, QPlaceSupplier]' gives. It is completed
-#  here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<QString, QPlaceSupplier>', which 'QMap[str, QPlaceSupplier]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QMap.createSpecialization(
     str, QPlaceSupplier, 'value',
     make='ritual_map_make_QMap_QString_QPlaceSupplier',
     put='ritual_map_put_QMap_QString_QPlaceSupplier',

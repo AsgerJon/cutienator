@@ -145,7 +145,8 @@ class QQuickWebViewLoadRequest(QObject):
     #      n)
     return Rituals.callFrom(
         'QtWebViewQuick', 'ritual_ZN24QQuickWebViewLoadRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,7 +291,8 @@ class QQuickWebViewLoadRequest(QObject):
     self._noteCreation(QQuickWebViewLoadRequest, lambda: Rituals.callFrom(
         'QtWebViewQuick',
         'ritual_ZN24QQuickWebViewLoadRequestC1ERK19QWebViewLoadingInfo',
-        self._valueOf(d)))
+        self._valueOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

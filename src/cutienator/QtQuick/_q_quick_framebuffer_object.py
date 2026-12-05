@@ -267,7 +267,8 @@ class QQuickFramebufferObject(QQuickItem):
       #  QQuickFramebufferObject::Renderer::Renderer()
       self._noteCreation(
           QQuickFramebufferObject.Renderer, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN23QQuickFramebufferObject8RendererC1Ev'))
+              'QtQuick', 'ritual_ZN23QQuickFramebufferObject8RendererC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,7 +442,8 @@ class QQuickFramebufferObject(QQuickItem):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickFramebufferObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

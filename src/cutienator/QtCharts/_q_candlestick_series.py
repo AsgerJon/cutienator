@@ -141,7 +141,8 @@ class QCandlestickSeries(QAbstractSeries):
     #  QString QCandlestickSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN18QCandlestickSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -630,7 +631,8 @@ class QCandlestickSeries(QAbstractSeries):
     #  QCandlestickSeries::QCandlestickSeries(QObject *parent)
     self._noteCreation(QCandlestickSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN18QCandlestickSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

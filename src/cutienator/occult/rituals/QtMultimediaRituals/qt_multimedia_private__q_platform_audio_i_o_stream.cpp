@@ -286,3 +286,20 @@ QAudioFormat *ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream8m_format(
     QtMultimediaPrivate::QPlatformAudioIOStream *self) {
   return new QAudioFormat(self->m_format);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member const std::optional<NativePeriodFrames>
+//      QtMultimediaPrivate::QPlatformAudioIOStream::m_nativePeriodFrames
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream20m_nativePeriodFrames(
+    QtMultimediaPrivate::QPlatformAudioIOStream *self) {
+  static thread_local long long held;
+  return [](const std::optional<QtMultimediaPrivate::NativePeriodFrames> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_nativePeriodFrames);
+}

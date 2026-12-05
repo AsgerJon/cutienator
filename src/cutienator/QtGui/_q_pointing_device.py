@@ -169,7 +169,8 @@ class QPointingDevice(QInputDevice):
     #  QString QPointingDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPointingDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload()
@@ -201,7 +202,8 @@ class QPointingDevice(QInputDevice):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPointingDevice21primaryPointingDeviceERK7QString',
-        seatName)
+        seatName,
+    )
     return QPointingDevice._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +439,8 @@ class QPointingDevice(QInputDevice):
     #  QPointingDevice::QPointingDevice(QObject *parent)
     self._noteCreation(QPointingDevice, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPointingDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(
       str, int, QInputDevice.DeviceType, PointerType,
@@ -532,9 +535,11 @@ class QPointingDevice(QInputDevice):
         'QtGui',
         'ritual_ZN15QPointingDeviceC1ERK7QStringxN12QInputDevice10DeviceTyp'
         'eENS_11PointerTypeE6QFlagsINS3_10CapabilityEEiiS2_23QPointingDevic'
-        'eUniqueIdP7QObject', name, systemId, devType.value, pType.value,
-        caps.value, maxPoints, buttonCount, seatName,
-        self._valueOf(uniqueId), self._addressOf(parent, 'QObject')))
+        'eUniqueIdP7QObject',
+        name, systemId, devType.value, pType.value, caps.value, maxPoints,
+        buttonCount, seatName, self._valueOf(uniqueId),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QPointingDevicePrivate, QObject)
   @overload(QPointingDevicePrivate, NoneType)
@@ -567,7 +572,8 @@ class QPointingDevice(QInputDevice):
     self._noteCreation(QPointingDevice, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPointingDeviceC1ER22QPointingDevicePrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

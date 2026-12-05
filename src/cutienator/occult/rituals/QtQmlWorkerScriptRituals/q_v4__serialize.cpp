@@ -308,3 +308,18 @@ QV4::Serialize *ritual_ZN3QV49SerializeC1ERKS0_(
     const QV4::Serialize *other) {
   return new QV4::Serialize(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+
+//  ReturnedValue QV4::Serialize::deserialize(const QByteArray &a0,
+//      ExecutionEngine *a1)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV49Serialize11deserializeERK10QByteArrayPNS_15ExecutionEngineE(
+    const QByteArray *a0,
+    QV4::ExecutionEngine *a1) {
+  return QV4::Serialize::deserialize(*a0, a1);
+}

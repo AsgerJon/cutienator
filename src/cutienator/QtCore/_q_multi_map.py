@@ -36,9 +36,10 @@ class QMultiMap(CuteMap):
   ------------------------------------
 
   A specialization is completed at the end of the file of the class whose
-  rituals it has, by 'QMultiMap.createKind', as for 'QMap'. The template
-  class of numbers and text alone, 'QMultiMap[int, str]', is completed here,
-  its rituals being QtCore's by hand ('q_map_of_numbers_and_text.cpp').
+  rituals it has, by 'QMultiMap.createSpecialization', as for 'QMap'. The
+  template class of numbers and text alone, 'QMultiMap[int, str]', is
+  completed here, its rituals being QtCore's by hand
+  ('q_map_of_numbers_and_text.cpp').
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -52,7 +53,7 @@ class QMultiMap(CuteMap):
 
 
 #  Qt's 'QMultiMap<int, QString>', whose rituals QtCore has by hand.
-QMultiMap.createKind(
+QMultiMap.createSpecialization(
     int, str, 'text',
     make='ritual_map_make_QMultiMap_int_QString',
     put='ritual_map_put_QMultiMap_int_QString',

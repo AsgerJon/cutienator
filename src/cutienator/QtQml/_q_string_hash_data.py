@@ -204,7 +204,8 @@ class QStringHashData(CuteMixin, metaclass=MetaCute):
     """
     #  QStringHashData::QStringHashData()
     self._noteCreation(QStringHashData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QStringHashDataC1Ev'))
+        'QtQml', 'ritual_ZN15QStringHashDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

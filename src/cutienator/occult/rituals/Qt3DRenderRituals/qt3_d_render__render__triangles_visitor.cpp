@@ -624,3 +624,26 @@ Qt3DRender::Render::TrianglesVisitor *ritual_ZN10Qt3DRender6Render16TrianglesVis
     Qt3DRender::Render::NodeManagers *manager) {
   return new CuteQt3DRender_Render_TrianglesVisitor(manager);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DRender::Render::TrianglesVisitor::apply(const Qt3DCore::QEntity
+//      *entity)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKN8Qt3DCore7QEntityE(
+    Qt3DRender::Render::TrianglesVisitor *self,
+    const Qt3DCore::QEntity *entity) {
+  self->apply(entity);
+}
+
+//  void Qt3DRender::Render::TrianglesVisitor::apply(const GeometryRenderer
+//      *renderer, const Qt3DCore::QNodeId id)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKNS0_16GeometryRendererEN8Qt3DCore7QNodeIdE(
+    Qt3DRender::Render::TrianglesVisitor *self,
+    const Qt3DRender::Render::GeometryRenderer *renderer,
+    const Qt3DCore::QNodeId *id) {
+  self->apply(renderer, *id);
+}

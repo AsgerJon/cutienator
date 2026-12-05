@@ -12,6 +12,11 @@
       "address", "address"
     ],
     "ritual_get_19QContactsPermission1U1d": ["address", "address"],
-    "ritual_set_19QContactsPermission1U1d": ["nothing", "address", "address"]
+    "ritual_set_19QContactsPermission1U1d": ["nothing", "address", "address"],
+    "ritual_ZN19QContactsPermission1UD1Ev": ["nothing", "address"],
+    "ritual_get_19QContactsPermission1U4data": ["address", "address"],
+    "ritual_set_19QContactsPermission1U4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

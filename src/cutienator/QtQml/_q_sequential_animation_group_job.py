@@ -310,7 +310,8 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
           QSequentialAnimationGroupJob.AnimationIndex,
           lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexC1Ev'))
+              'ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -341,7 +342,9 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,7 +619,8 @@ class QSequentialAnimationGroupJob(QAnimationGroupJob):
     #  QSequentialAnimationGroupJob::QSequentialAnimationGroupJob()
     self._noteCreation(
         QSequentialAnimationGroupJob, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN28QSequentialAnimationGroupJobC1Ev'))
+            'QtQml', 'ritual_ZN28QSequentialAnimationGroupJobC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

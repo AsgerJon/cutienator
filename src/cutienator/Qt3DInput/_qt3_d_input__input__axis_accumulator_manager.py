@@ -98,8 +98,8 @@ class AxisAccumulatorManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::AxisAccumulatorManager::AxisAccumulatorManager()
     self._noteCreation(AxisAccumulatorManager, lambda: Rituals.callFrom(
-        'Qt3DInput',
-        'ritual_ZN9Qt3DInput5Input22AxisAccumulatorManagerC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input22AxisAccumulatorManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

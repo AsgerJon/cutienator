@@ -136,7 +136,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN17QNetworkInterface22interfaceIndexFromNameERK7QString',
-        name)
+        name,
+    )
 
   @staticmethod
   @overload(str)
@@ -165,7 +166,9 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     #      &name)
     address = Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN17QNetworkInterface17interfaceFromNameERK7QString', name)
+        'ritual_ZN17QNetworkInterface17interfaceFromNameERK7QString',
+        name,
+    )
     return QNetworkInterface._cuteOwning(address)
 
   @staticmethod
@@ -194,7 +197,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     #  QNetworkInterface QNetworkInterface::interfaceFromIndex(int index)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QNetworkInterface18interfaceFromIndexEi',
-        index)
+        index,
+    )
     return QNetworkInterface._cuteOwning(address)
 
   @staticmethod
@@ -222,7 +226,9 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     #  QString QNetworkInterface::interfaceNameFromIndex(int index)
     return Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN17QNetworkInterface22interfaceNameFromIndexEi', index)
+        'ritual_ZN17QNetworkInterface22interfaceNameFromIndexEi',
+        index,
+    )
 
   @staticmethod
   def allInterfaces() -> QList[QNetworkInterface]:
@@ -240,7 +246,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QNetworkInterface> QNetworkInterface::allInterfaces()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QNetworkInterface13allInterfacesEv')
+        'QtNetwork', 'ritual_ZN17QNetworkInterface13allInterfacesEv',
+    )
     return QList[QNetworkInterface]._cuteOwning(address)
 
   @staticmethod
@@ -259,7 +266,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QHostAddress> QNetworkInterface::allAddresses()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QNetworkInterface12allAddressesEv')
+        'QtNetwork', 'ritual_ZN17QNetworkInterface12allAddressesEv',
+    )
     from . import QHostAddress
     return QList[QHostAddress]._cuteOwning(address)
 
@@ -465,7 +473,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkInterface::QNetworkInterface()
     self._noteCreation(QNetworkInterface, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QNetworkInterfaceC1Ev'))
+        'QtNetwork', 'ritual_ZN17QNetworkInterfaceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkInterface) -> None:
@@ -487,7 +496,8 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
     #  QNetworkInterface::QNetworkInterface(const QNetworkInterface &other)
     self._noteCreation(QNetworkInterface, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QNetworkInterfaceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,7 +542,7 @@ class QNetworkInterface(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QNetworkInterface>': the list of QNetworkInterface, which
 #  'QList[QNetworkInterface]' gives. It is made here, so that there is one as
 #  soon as there can be a QNetworkInterface.
-QList.createKind(
+QList.createSpecialization(
     QNetworkInterface, 'value',
     make='ritual_list_make_QNetworkInterface',
     add='ritual_list_add_QNetworkInterface',

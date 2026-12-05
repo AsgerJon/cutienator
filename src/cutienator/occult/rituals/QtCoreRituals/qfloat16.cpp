@@ -1542,3 +1542,199 @@ extern "C" Q_DECL_EXPORT
 qfloat16 *ritual_ZN8qfloat16C1ERKS_(const qfloat16 *other) {
   return new qfloat16(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator==(const qfloat16 &lhs, const qint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqRK8qfloat16RKn(const qfloat16 *lhs, const qint128 *rhs) {
+  return operator==(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator!=(const qfloat16 &lhs, const qint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZneRK8qfloat16RKn(const qfloat16 *lhs, const qint128 *rhs) {
+  return operator!=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<(const qfloat16 &lhs, const qint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZltRK8qfloat16RKn(const qfloat16 *lhs, const qint128 *rhs) {
+  return operator<(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>(const qfloat16 &lhs, const qint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgtRK8qfloat16RKn(const qfloat16 *lhs, const qint128 *rhs) {
+  return operator>(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<=(const qfloat16 &lhs, const qint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZleRK8qfloat16RKn(const qfloat16 *lhs, const qint128 *rhs) {
+  return operator<=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>=(const qfloat16 &lhs, const qint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgeRK8qfloat16RKn(const qfloat16 *lhs, const qint128 *rhs) {
+  return operator>=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator==(const qint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqRKnRK8qfloat16(const qint128 *lhs, const qfloat16 *rhs) {
+  return operator==(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator!=(const qint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZneRKnRK8qfloat16(const qint128 *lhs, const qfloat16 *rhs) {
+  return operator!=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<(const qint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZltRKnRK8qfloat16(const qint128 *lhs, const qfloat16 *rhs) {
+  return operator<(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>(const qint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgtRKnRK8qfloat16(const qint128 *lhs, const qfloat16 *rhs) {
+  return operator>(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<=(const qint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZleRKnRK8qfloat16(const qint128 *lhs, const qfloat16 *rhs) {
+  return operator<=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>=(const qint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgeRKnRK8qfloat16(const qint128 *lhs, const qfloat16 *rhs) {
+  return operator>=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator==(const qfloat16 &lhs, const quint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqRK8qfloat16RKo(const qfloat16 *lhs, const quint128 *rhs) {
+  return operator==(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator!=(const qfloat16 &lhs, const quint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZneRK8qfloat16RKo(const qfloat16 *lhs, const quint128 *rhs) {
+  return operator!=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<(const qfloat16 &lhs, const quint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZltRK8qfloat16RKo(const qfloat16 *lhs, const quint128 *rhs) {
+  return operator<(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>(const qfloat16 &lhs, const quint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgtRK8qfloat16RKo(const qfloat16 *lhs, const quint128 *rhs) {
+  return operator>(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<=(const qfloat16 &lhs, const quint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZleRK8qfloat16RKo(const qfloat16 *lhs, const quint128 *rhs) {
+  return operator<=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>=(const qfloat16 &lhs, const quint128 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgeRK8qfloat16RKo(const qfloat16 *lhs, const quint128 *rhs) {
+  return operator>=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator==(const quint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqRKoRK8qfloat16(const quint128 *lhs, const qfloat16 *rhs) {
+  return operator==(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator!=(const quint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZneRKoRK8qfloat16(const quint128 *lhs, const qfloat16 *rhs) {
+  return operator!=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<(const quint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZltRKoRK8qfloat16(const quint128 *lhs, const qfloat16 *rhs) {
+  return operator<(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>(const quint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgtRKoRK8qfloat16(const quint128 *lhs, const qfloat16 *rhs) {
+  return operator>(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator<=(const quint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZleRKoRK8qfloat16(const quint128 *lhs, const qfloat16 *rhs) {
+  return operator<=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  bool operator>=(const quint128 &lhs, const qfloat16 &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZgeRKoRK8qfloat16(const quint128 *lhs, const qfloat16 *rhs) {
+  return operator>=(*lhs, *rhs);
+}
+#endif  // defined(QT_SUPPORTS_INT128)

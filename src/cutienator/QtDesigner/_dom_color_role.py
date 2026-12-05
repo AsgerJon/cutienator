@@ -322,7 +322,8 @@ class DomColorRole(CuteMixin, metaclass=MetaCute):
     """
     #  DomColorRole::DomColorRole()
     self._noteCreation(DomColorRole, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN12DomColorRoleC1Ev'))
+        'QtDesigner', 'ritual_ZN12DomColorRoleC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,7 +436,7 @@ class DomColorRole(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomColorRole *>': the list of DomColorRole, which
 #  'QList[DomColorRole]' gives. It is made here, so that there is one as soon
 #  as there can be a DomColorRole.
-QList.createKind(
+QList.createSpecialization(
     DomColorRole, 'address',
     make='ritual_list_make_DomColorRole_ptr',
     add='ritual_list_add_DomColorRole_ptr',

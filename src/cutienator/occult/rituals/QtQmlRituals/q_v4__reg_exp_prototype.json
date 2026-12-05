@@ -34,6 +34,9 @@
     ],
     "ritual_ZN3QV415RegExpPrototype4execEPNS_15ExecutionEngineEPKNS_6ObjectEPKNS_6StringE": [
       "unsigned long long", "address", "address", "address"
+    ],
+    "ritual_ZN3QV415RegExpPrototype12method_splitEPKNS_14FunctionObjectEPKNS_5ValueES6_i": [
+      "unsigned long long", "address", "address", "address", "int"
     ]
   }
 }

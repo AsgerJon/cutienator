@@ -37,6 +37,9 @@
     ],
     "ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService12addEntityHitERNS0_21QCollisionQueryResultEN8Qt3DCore7QNodeIdERK9QVector3DfS8_": [
       "nothing", "address", "address", "address", "address", "float", "address"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

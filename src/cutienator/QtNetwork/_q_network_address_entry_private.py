@@ -364,7 +364,8 @@ class QNetworkAddressEntryPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkAddressEntryPrivate::QNetworkAddressEntryPrivate()
     self._noteCreation(QNetworkAddressEntryPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN27QNetworkAddressEntryPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN27QNetworkAddressEntryPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkAddressEntryPrivate) -> None:
@@ -387,7 +388,8 @@ class QNetworkAddressEntryPrivate(CuteMixin, metaclass=MetaCute):
     #      QNetworkAddressEntryPrivate &other)
     self._noteCreation(QNetworkAddressEntryPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN27QNetworkAddressEntryPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

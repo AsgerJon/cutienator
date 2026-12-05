@@ -736,3 +736,76 @@ void ritual_own_ZNK15QListWidgetItem5writeER11QDataStream(
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+//  QHash<QListWidgetItem *, QString>: QHash<QListWidgetItem *, QString>()
+extern "C" Q_DECL_EXPORT
+QHash<QListWidgetItem *, QString> *ritual_map_make_QHash_QListWidgetItem_ptr_QString() {
+  return new QHash<QListWidgetItem *, QString>();
+}
+
+//  QHash<QListWidgetItem *, QString>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QListWidgetItem_ptr_QString(
+    QHash<QListWidgetItem *, QString> *self,
+    QListWidgetItem *key,
+    const QString *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QListWidgetItem *, QString>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QListWidgetItem_ptr_QString(
+    const QHash<QListWidgetItem *, QString> *self) {
+  return self->size();
+}
+
+//  QHash<QListWidgetItem *, QString>: the key at a place
+extern "C" Q_DECL_EXPORT
+QListWidgetItem *ritual_map_key_QHash_QListWidgetItem_ptr_QString(
+    const QHash<QListWidgetItem *, QString> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QListWidgetItem *, QString>: the value at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_value_QHash_QListWidgetItem_ptr_QString(
+    const QHash<QListWidgetItem *, QString> *self,
+    long long index) {
+  return new QString(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QListWidgetItem *, QString>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QListWidgetItem_ptr_QString(
+    const QHash<QListWidgetItem *, QString> *self,
+    QListWidgetItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QListWidgetItem *, QString>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_get_QHash_QListWidgetItem_ptr_QString(
+    const QHash<QListWidgetItem *, QString> *self,
+    QListWidgetItem *key) {
+  return new QString(self->value(key));
+}
+
+//  QHash<QListWidgetItem *, QString>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QListWidgetItem_ptr_QString(
+    QHash<QListWidgetItem *, QString> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

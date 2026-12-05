@@ -358,8 +358,9 @@ class Document(CuteMixin, metaclass=MetaCute):
     #  QmlIR::Document::Document(const QString &fileName, const QString
     #      &finalUrl, bool debugMode)
     self._noteCreation(Document, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR8DocumentC1ERK7QStringS3_b', fileName,
-        finalUrl, debugMode))
+        'QtQml', 'ritual_ZN5QmlIR8DocumentC1ERK7QStringS3_b',
+        fileName, finalUrl, debugMode,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

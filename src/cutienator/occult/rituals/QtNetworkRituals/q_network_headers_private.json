@@ -62,6 +62,37 @@
     ],
     "ritual_set_22QNetworkHeadersPrivate11httpHeaders": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivate12setRawHeaderERK10QByteArrayS2_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivate15setCookedHeaderEN15QNetworkRequest12KnownHeadersERK8QVariant": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivate10setHeadersERK12QHttpHeaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivate10setHeadersEO12QHttpHeaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivate17setCookedFromHttpERK12QHttpHeaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivate17parseAndSetHeaderE14QByteArrayViewS0_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN22QNetworkHeadersPrivate17parseAndSetHeaderEN15QNetworkRequest12KnownHeadersE14QByteArrayView": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_get_22QNetworkHeadersPrivate13cookedHeaders": [
+      "address", "address"
+    ],
+    "ritual_set_22QNetworkHeadersPrivate13cookedHeaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QNetworkHeadersPrivate10attributes": ["address", "address"],
+    "ritual_set_22QNetworkHeadersPrivate10attributes": [
+      "nothing", "address", "address"
     ]
   }
 }

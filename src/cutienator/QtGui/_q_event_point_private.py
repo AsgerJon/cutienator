@@ -670,8 +670,9 @@ class QEventPointPrivate(QSharedData):
     #  QEventPointPrivate::QEventPointPrivate(int id, const QPointingDevice
     #      *device)
     self._noteCreation(QEventPointPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QEventPointPrivateC1EiPK15QPointingDevice', id,
-        self._addressOf(device)))
+        'QtGui', 'ritual_ZN18QEventPointPrivateC1EiPK15QPointingDevice',
+        id, self._addressOf(device),
+    ))
 
   @overload(int, QEventPoint.State, QPointF, QPointF)
   def __init__(
@@ -713,8 +714,10 @@ class QEventPointPrivate(QSharedData):
     self._noteCreation(QEventPointPrivate, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QEventPointPrivateC1EiN11QEventPoint5StateERK7QPointFS4'
-        '_', pointId, state.value, self._valueOf(scenePosition, 'QPointF'),
-        self._valueOf(globalPosition, 'QPointF')))
+        '_',
+        pointId, state.value, self._valueOf(scenePosition, 'QPointF'),
+        self._valueOf(globalPosition, 'QPointF'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QEventPointPrivate) -> None:
@@ -737,7 +740,8 @@ class QEventPointPrivate(QSharedData):
     #      &other)
     self._noteCreation(QEventPointPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QEventPointPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

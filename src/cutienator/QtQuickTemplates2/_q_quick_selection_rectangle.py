@@ -156,7 +156,8 @@ class QQuickSelectionRectangle(QQuickControl):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN24QQuickSelectionRectangle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -190,7 +191,9 @@ class QQuickSelectionRectangle(QQuickControl):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN24QQuickSelectionRectangle21qmlAttachedPropertiesEP7QObje'
-        'ct', CuteMixin._addressOf(obj, 'QObject'))
+        'ct',
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQuickSelectionRectangleAttached
     return QQuickSelectionRectangleAttached._cuteAt(address)
 
@@ -467,7 +470,8 @@ class QQuickSelectionRectangle(QQuickControl):
     self._noteCreation(QQuickSelectionRectangle, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN24QQuickSelectionRectangleC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

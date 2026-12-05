@@ -166,7 +166,7 @@ class QCanBusDevice(QObject):
   #  QCanBusDevice::ConfigurationKey, which 'QList[ConfigurationKey]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QCanBusDevice::ConfigurationKey.
-  QList.createKind(
+  QList.createSpecialization(
       ConfigurationKey, 'enum',
       make='ritual_list_make_QCanBusDevice__ConfigurationKey',
       add='ritual_list_add_QCanBusDevice__ConfigurationKey',
@@ -416,7 +416,8 @@ class QCanBusDevice(QObject):
       #  bool operator==(const Filter &a, const Filter &b)
       return Rituals.callFrom(
           'QtSerialBus', 'ritual_ZeqRKN13QCanBusDevice6FilterES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -445,7 +446,8 @@ class QCanBusDevice(QObject):
       #  bool operator!=(const Filter &a, const Filter &b)
       return Rituals.callFrom(
           'QtSerialBus', 'ritual_ZneRKN13QCanBusDevice6FilterES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -470,7 +472,8 @@ class QCanBusDevice(QObject):
       """
       #  QCanBusDevice::Filter::Filter()
       self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.callFrom(
-          'QtSerialBus', 'ritual_ZN13QCanBusDevice6FilterC1Ev'))
+          'QtSerialBus', 'ritual_ZN13QCanBusDevice6FilterC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCanBusDevice.Filter) -> None:
@@ -490,7 +493,8 @@ class QCanBusDevice(QObject):
       #  QCanBusDevice::Filter::Filter(const QCanBusDevice::Filter &other)
       self._noteCreation(QCanBusDevice.Filter, lambda: Rituals.callFrom(
           'QtSerialBus', 'ritual_ZN13QCanBusDevice6FilterC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -556,7 +560,8 @@ class QCanBusDevice(QObject):
     #  QString QCanBusDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QCanBusDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str, str, bool, bool)
@@ -601,8 +606,9 @@ class QCanBusDevice(QObject):
     #      isFlexibleDataRateCapable)
     address = Rituals.callFrom(
         'QtSerialBus',
-        'ritual_ZN13QCanBusDevice16createDeviceInfoERK7QStringS2_bb', plugin,
-        name, isVirtual, isFlexibleDataRateCapable)
+        'ritual_ZN13QCanBusDevice16createDeviceInfoERK7QStringS2_bb',
+        plugin, name, isVirtual, isFlexibleDataRateCapable,
+    )
     from . import QCanBusDeviceInfo
     return QCanBusDeviceInfo._cuteOwning(address)
 
@@ -668,8 +674,10 @@ class QCanBusDevice(QObject):
     address = Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN13QCanBusDevice16createDeviceInfoERK7QStringS2_S2_S2_S2_i'
-        'bb', plugin, name, serialNumber, description, alias, channel,
-        isVirtual, isFlexibleDataRateCapable)
+        'bb',
+        plugin, name, serialNumber, description, alias, channel, isVirtual,
+        isFlexibleDataRateCapable,
+    )
     from . import QCanBusDeviceInfo
     return QCanBusDeviceInfo._cuteOwning(address)
 
@@ -1078,7 +1086,8 @@ class QCanBusDevice(QObject):
     #  QCanBusDevice::QCanBusDevice(QObject *parent)
     self._noteCreation(QCanBusDevice, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QCanBusDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

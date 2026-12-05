@@ -171,7 +171,8 @@ class QBluetoothLocalDevice(QObject):
     #  QString QBluetoothLocalDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN21QBluetoothLocalDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def allDevices() -> QList[QBluetoothHostInfo]:
@@ -190,7 +191,8 @@ class QBluetoothLocalDevice(QObject):
     """
     #  QList<QBluetoothHostInfo> QBluetoothLocalDevice::allDevices()
     address = Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN21QBluetoothLocalDevice10allDevicesEv')
+        'QtBluetooth', 'ritual_ZN21QBluetoothLocalDevice10allDevicesEv',
+    )
     from . import QBluetoothHostInfo
     return QList[QBluetoothHostInfo]._cuteOwning(address)
 
@@ -441,7 +443,8 @@ class QBluetoothLocalDevice(QObject):
     #  QBluetoothLocalDevice::QBluetoothLocalDevice(QObject *parent)
     self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN21QBluetoothLocalDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QBluetoothAddress)
   @overload(QBluetoothAddress, QObject)
@@ -475,7 +478,8 @@ class QBluetoothLocalDevice(QObject):
     self._noteCreation(QBluetoothLocalDevice, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN21QBluetoothLocalDeviceC1ERK17QBluetoothAddressP7QObject',
-        self._valueOf(address), self._addressOf(parent, 'QObject')))
+        self._valueOf(address), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

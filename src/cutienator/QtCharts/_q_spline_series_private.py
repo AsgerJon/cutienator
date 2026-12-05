@@ -131,7 +131,8 @@ class QSplineSeriesPrivate(QLineSeriesPrivate):
     #  QString QSplineSeriesPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QSplineSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,7 +218,8 @@ class QSplineSeriesPrivate(QLineSeriesPrivate):
     #  QSplineSeriesPrivate::QSplineSeriesPrivate(QSplineSeries *q)
     self._noteCreation(QSplineSeriesPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QSplineSeriesPrivateC1EP13QSplineSeries',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

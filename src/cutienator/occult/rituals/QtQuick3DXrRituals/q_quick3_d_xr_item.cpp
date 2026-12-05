@@ -914,3 +914,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuick3DXrItem_ptr(QList<QQuick3DXrItem *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qcolor.h>
+
+//  QQuickItem *QQuick3DXrItem::contentItem() const
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_ZNK14QQuick3DXrItem11contentItemEv(
+    const QQuick3DXrItem *self) {
+  return self->contentItem();
+}
+
+//  qreal QQuick3DXrItem::pixelsPerUnit() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK14QQuick3DXrItem13pixelsPerUnitEv(
+    const QQuick3DXrItem *self) {
+  return self->pixelsPerUnit();
+}
+
+//  bool QQuick3DXrItem::manualPixelsPerUnit() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK14QQuick3DXrItem19manualPixelsPerUnitEv(
+    const QQuick3DXrItem *self) {
+  return self->manualPixelsPerUnit();
+}
+
+//  qreal QQuick3DXrItem::width() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK14QQuick3DXrItem5widthEv(const QQuick3DXrItem *self) {
+  return self->width();
+}
+
+//  qreal QQuick3DXrItem::height() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK14QQuick3DXrItem6heightEv(const QQuick3DXrItem *self) {
+  return self->height();
+}
+
+//  QColor QQuick3DXrItem::color() const
+extern "C" Q_DECL_EXPORT
+QColor *ritual_ZNK14QQuick3DXrItem5colorEv(const QQuick3DXrItem *self) {
+  return new QColor(self->color());
+}
+
+//  bool QQuick3DXrItem::automaticHeight() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK14QQuick3DXrItem15automaticHeightEv(
+    const QQuick3DXrItem *self) {
+  return self->automaticHeight();
+}
+
+//  bool QQuick3DXrItem::automaticWidth() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK14QQuick3DXrItem14automaticWidthEv(
+    const QQuick3DXrItem *self) {
+  return self->automaticWidth();
+}

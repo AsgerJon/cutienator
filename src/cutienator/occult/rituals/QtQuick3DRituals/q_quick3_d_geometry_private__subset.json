@@ -37,6 +37,19 @@
     ],
     "ritual_set_23QQuick3DGeometryPrivate6Subset5count": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QQuick3DGeometryPrivate__Subset": ["address"],
+    "ritual_list_add_QQuick3DGeometryPrivate__Subset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DGeometryPrivate__Subset": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DGeometryPrivate__Subset": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DGeometryPrivate__Subset": [
+      "nothing", "address"
     ]
   }
 }

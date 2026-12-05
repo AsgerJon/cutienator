@@ -215,7 +215,8 @@ class QTransformImageVertex(CuteMixin, metaclass=MetaCute):
     """
     #  QTransformImageVertex::QTransformImageVertex()
     self._noteCreation(QTransformImageVertex, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QTransformImageVertexC1Ev'))
+        'QtGui', 'ritual_ZN21QTransformImageVertexC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTransformImageVertex) -> None:
@@ -238,7 +239,8 @@ class QTransformImageVertex(CuteMixin, metaclass=MetaCute):
     #      QTransformImageVertex &other)
     self._noteCreation(QTransformImageVertex, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QTransformImageVertexC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

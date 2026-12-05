@@ -126,7 +126,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     #  QString QVoice::genderName(QVoice::Gender gender)
     return Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN6QVoice10genderNameENS_6GenderE',
-        gender.value)
+        gender.value,
+    )
 
   @staticmethod
   @overload(Age)
@@ -150,7 +151,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     """
     #  QString QVoice::ageName(QVoice::Age age)
     return Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZN6QVoice7ageNameENS_3AgeE', age.value)
+        'QtTextToSpeech', 'ritual_ZN6QVoice7ageNameENS_3AgeE', age.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,8 +363,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QVoice &lhs, const QVoice &rhs)
     return Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZeqRK6QVoiceS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtTextToSpeech', 'ritual_ZeqRK6QVoiceS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -389,8 +392,9 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QVoice &lhs, const QVoice &rhs)
     return Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZneRK6QVoiceS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtTextToSpeech', 'ritual_ZneRK6QVoiceS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -426,7 +430,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &str, const QVoice &voice)
     address = Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZlsR11QDataStreamRK6QVoice',
-        CuteMixin._addressOf(str), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(str), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -453,7 +458,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QVoice &a1)
     address = Rituals.callFrom(
         'QtTextToSpeech', 'ritual_Zls6QDebugRK6QVoice',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -480,7 +486,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     """
     #  QVoice::QVoice()
     self._noteCreation(QVoice, lambda: Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZN6QVoiceC1Ev'))
+        'QtTextToSpeech', 'ritual_ZN6QVoiceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVoice) -> None:
@@ -499,7 +506,8 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     """
     #  QVoice::QVoice(const QVoice &other)
     self._noteCreation(QVoice, lambda: Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZN6QVoiceC1ERKS_', self._valueOf(other)))
+        'QtTextToSpeech', 'ritual_ZN6QVoiceC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str, QLocale, Gender, Age, QVariant)
   def __init__(
@@ -542,8 +550,10 @@ class QVoice(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVoice, lambda: Rituals.callFrom(
         'QtTextToSpeech',
         'ritual_ZN6QVoiceC1ERK7QStringRK7QLocaleNS_6GenderENS_3AgeERK8QVari'
-        'ant', name, self._valueOf(loc), gender.value, age.value,
-        self._valueOf(data)))
+        'ant',
+        name, self._valueOf(loc), gender.value, age.value,
+        self._valueOf(data),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,7 +623,7 @@ class QVoice(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QVoice>': the list of QVoice, which 'QList[QVoice]' gives. It
 #  is made here, so that there is one as soon as there can be a QVoice.
-QList.createKind(
+QList.createSpecialization(
     QVoice, 'value',
     make='ritual_list_make_QVoice',
     add='ritual_list_add_QVoice',

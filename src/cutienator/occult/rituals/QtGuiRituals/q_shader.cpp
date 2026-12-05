@@ -305,3 +305,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QShader__Variant(QList<QShader::Variant> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QShader::Stage, QString>: QHash<QShader::Stage, QString>()
+extern "C" Q_DECL_EXPORT
+QHash<QShader::Stage, QString> *ritual_map_make_QHash_QShader__Stage_QString() {
+  return new QHash<QShader::Stage, QString>();
+}
+
+//  QHash<QShader::Stage, QString>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QShader__Stage_QString(
+    QHash<QShader::Stage, QString> *self,
+    QShader::Stage key,
+    const QString *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QShader::Stage, QString>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QShader__Stage_QString(
+    const QHash<QShader::Stage, QString> *self) {
+  return self->size();
+}
+
+//  QHash<QShader::Stage, QString>: the key at a place
+extern "C" Q_DECL_EXPORT
+QShader::Stage ritual_map_key_QHash_QShader__Stage_QString(
+    const QHash<QShader::Stage, QString> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QShader::Stage, QString>: the value at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_value_QHash_QShader__Stage_QString(
+    const QHash<QShader::Stage, QString> *self,
+    long long index) {
+  return new QString(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QShader::Stage, QString>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QShader__Stage_QString(
+    const QHash<QShader::Stage, QString> *self,
+    QShader::Stage key) {
+  return self->contains(key);
+}
+
+//  QHash<QShader::Stage, QString>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_get_QHash_QShader__Stage_QString(
+    const QHash<QShader::Stage, QString> *self,
+    QShader::Stage key) {
+  return new QString(self->value(key));
+}
+
+//  QHash<QShader::Stage, QString>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QShader__Stage_QString(
+    QHash<QShader::Stage, QString> *self) {
+  delete self;
+}

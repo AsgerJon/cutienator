@@ -13,11 +13,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMultiMap
 from ..QtWidgets import QListView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QModelIndex, QUrl
   from . import QHelpLink
@@ -46,10 +46,10 @@ class QHelpIndexWidget(QListView):
   -----------
 
   Every function of Qt's QHelpIndexWidget that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'linkActivated',
-  'documentActivated', 'documentsActivated', 'filterIndices',
-  'activateCurrentItem', 'showLink'. It can be made from Python, in 1 way;
-  see '__init__'.
+  can call so far, 9 names in all: 'metaObject', 'tr', 'linkActivated',
+  'linksActivated', 'documentActivated', 'documentsActivated',
+  'filterIndices', 'activateCurrentItem', 'showLink'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +58,6 @@ class QHelpIndexWidget(QListView):
     own inner workings.
   - Qt's 'int QHelpIndexWidget::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QHelpIndexWidget::linksActivated(const QMultiMap<QString,
-    QUrl> &links, const QString &keyword)': names 'QMultiMap<QString, QUrl>',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -81,9 +78,6 @@ class QHelpIndexWidget(QListView):
   - Qt tells when it has removed the C++ QHelpIndexWidget. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QHelpIndexWidget that has no cute function yet,
-    'linksActivated', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,7 +124,8 @@ class QHelpIndexWidget(QListView):
     #  QString QHelpIndexWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN16QHelpIndexWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,7 +200,8 @@ class QHelpIndexWidget(QListView):
     """
     #  QHelpIndexWidget::QHelpIndexWidget()
     self._noteCreation(QHelpIndexWidget, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN16QHelpIndexWidgetC1Ev'))
+        'QtHelp', 'ritual_ZN16QHelpIndexWidgetC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,6 +246,38 @@ class QHelpIndexWidget(QListView):
     self.uglySide.call(
         'ritual_ZN16QHelpIndexWidget13linkActivatedERK4QUrlRK7QString',
         self._valueOf(link), keyword,
+    )
+
+  @overload(QMultiMap[str, QUrl], str)
+  def linksActivated(
+      self,
+      links: QMultiMap[str, QUrl],
+      keyword: str,
+  ) -> None:
+    """
+    Calls Qt's 'void QHelpIndexWidget::linksActivated(const
+    QMultiMap<QString, QUrl> &links, const QString &keyword)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpindexwidget.html#linksActivated
+
+    Parameters
+    ----------
+
+    links : QMultiMap[str, QUrl]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    keyword : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QHelpIndexWidget::linksActivated(const QMultiMap<QString, QUrl>
+    #      &links, const QString &keyword)
+    self.uglySide.call(
+        'ritual_ZN16QHelpIndexWidget14linksActivatedERK9QMultiMapI7QString4'
+        'QUrlERKS1_',
+        self._valueOf(links), keyword,
     )
 
   @overload(QHelpLink, str)
@@ -367,16 +395,3 @@ class QHelpIndexWidget(QListView):
         'ritual_ZN16QHelpIndexWidget8showLinkERK11QModelIndex',
         self._valueOf(index),
     )
-
-  @staticmethod
-  def linksActivated(*__, **_) -> Never:
-    """
-    Qt's 'void QHelpIndexWidget::linksActivated(const QMultiMap<QString,
-    QUrl> &links, const QString &keyword)': names 'QMultiMap<QString, QUrl>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHelpIndexWidget.linksActivated' has no cute function yet. Qt's "
-        "'void QHelpIndexWidget::linksActivated(const QMultiMap<QString, "
-        "QUrl> &links, const QString &keyword)': names 'QMultiMap<QString, "
-        "QUrl>', which has no cute class yet.")

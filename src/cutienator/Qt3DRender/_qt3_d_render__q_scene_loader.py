@@ -158,7 +158,8 @@ class QSceneLoader(Qt3DCore.QComponent):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender12QSceneLoader2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,7 +396,8 @@ class QSceneLoader(Qt3DCore.QComponent):
     self._noteCreation(QSceneLoader, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender12QSceneLoaderC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'])
   @overload(WAIT['Qt3DRender.QSceneLoaderPrivate'], Qt3DCore.QNode)
@@ -429,7 +431,9 @@ class QSceneLoader(Qt3DCore.QComponent):
     self._noteCreation(QSceneLoader, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender12QSceneLoaderC1ERNS_19QSceneLoaderPrivateEPN'
-        '8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        '8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

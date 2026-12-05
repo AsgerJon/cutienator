@@ -188,7 +188,8 @@ class QInputSettingsPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DInput::QInputSettingsPrivate::QInputSettingsPrivate()
     self._noteCreation(QInputSettingsPrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput21QInputSettingsPrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput21QInputSettingsPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

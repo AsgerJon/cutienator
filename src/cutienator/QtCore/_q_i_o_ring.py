@@ -235,7 +235,9 @@ class QIORing(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtCore',
           'ritual_ZN7QIORing18GenericRequestType12cleanupExtraEN9QtPrivate9'
-          'OperationEPv', op.value, extra[0])
+          'OperationEPv',
+          op.value, extra[0],
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,7 +486,8 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     """
     #  QIORing *QIORing::sharedInstance()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QIORing14sharedInstanceEv')
+        'QtCore', 'ritual_ZN7QIORing14sharedInstanceEv',
+    )
     return QIORing._cuteAt(address)
 
   @staticmethod
@@ -505,7 +508,8 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QIORing17supportsOperationEN9QtPrivate9OperationE',
-        op.value)
+        op.value,
+    )
 
   @staticmethod
   @overload(GenericRequestType, QFileDevice.FileError)
@@ -534,7 +538,9 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QIORing18setFileErrorResultERNS_18GenericRequestTypeEN11'
-        'QFileDevice9FileErrorE', CuteMixin._addressOf(req), error.value)
+        'QFileDevice9FileErrorE',
+        CuteMixin._addressOf(req), error.value,
+    )
 
   @staticmethod
   @overload(GenericRequestType, QFileDevice.FileError)
@@ -564,7 +570,9 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QIORing22finishRequestWithErrorERNS_18GenericRequestType'
-        'EN11QFileDevice9FileErrorE', CuteMixin._addressOf(req), error.value)
+        'EN11QFileDevice9FileErrorE',
+        CuteMixin._addressOf(req), error.value,
+    )
 
   @staticmethod
   @overload(int)
@@ -582,7 +590,8 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     """
     #  bool QIORing::isResultFailure(NativeResultType result)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QIORing15isResultFailureEi', result)
+        'QtCore', 'ritual_ZN7QIORing15isResultFailureEi', result,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -935,8 +944,9 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     #  QIORing::QIORing(quint32 submissionQueueSize, quint32
     #      completionQueueSize)
     self._noteCreation(QIORing, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QIORingC1Ejj', submissionQueueSize,
-        completionQueueSize))
+        'QtCore', 'ritual_ZN7QIORingC1Ejj',
+        submissionQueueSize, completionQueueSize,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1184,17 +1194,15 @@ class QIORing(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'RequestPrepResult QIORing::prepareRequest(io_uring_sqe *sqe,
     GenericRequestType &request)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: function
-    'getVectoredOpAddressAndSize<QSpan<std::byte>>' with deduced return type
-    cannot be used before it is defined.
+    code in Qt's source does not compile apart from its file: member access
+    into incomplete type 'io_uring_sqe'.
     """
     raise NotImplementedError(
         "'QIORing.prepareRequest' has no cute function yet. Qt's "
         "'RequestPrepResult QIORing::prepareRequest(io_uring_sqe *sqe, "
         "GenericRequestType &request)': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
-        "function 'getVectoredOpAddressAndSize<QSpan<std::byte>>' with "
-        "deduced return type cannot be used before it is defined.")
+        "member access into incomplete type 'io_uring_sqe'.")
 
   @staticmethod
   def prepareRequests(*__, **_) -> Never:

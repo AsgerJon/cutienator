@@ -109,7 +109,8 @@ class QPkmHandler(QTextureFileHandler):
     #      &block)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN11QPkmHandler7canReadERK10QByteArrayS2_',
-        CuteMixin._valueOf(suffix), CuteMixin._valueOf(block))
+        CuteMixin._valueOf(suffix), CuteMixin._valueOf(block),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

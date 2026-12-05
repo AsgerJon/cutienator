@@ -184,6 +184,9 @@
     "ritual_get_22QHelpCollectionHandler10m_readOnly": ["bool", "address"],
     "ritual_set_22QHelpCollectionHandler10m_readOnly": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN22QHelpCollectionHandler18registerIndexTableERKN13QHelpDBReader10IndexTableEiiRK7QString": [
+      "bool", "address", "address", "int", "int", "text"
     ]
   }
 }

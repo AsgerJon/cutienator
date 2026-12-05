@@ -264,6 +264,18 @@
     ],
     "ritual_set_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadius": [
       "nothing", "address", "float"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle22m_triangleParticleData": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle22m_triangleParticleData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuick3DParticleModelBlendParticle18n_noPerEmitterData": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuick3DParticleModelBlendParticle18n_noPerEmitterData": [
+      "nothing", "address", "address"
     ]
   }
 }

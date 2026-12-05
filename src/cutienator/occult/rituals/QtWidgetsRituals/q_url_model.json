@@ -69,6 +69,8 @@
     "ritual_own_ZNK9QUrlModel9mimeTypesEv": ["address", "address"],
     "ritual_own_ZNK9QUrlModel8mimeDataERK5QListI11QModelIndexE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_9QUrlModel8watching": ["address", "address"],
+    "ritual_set_9QUrlModel8watching": ["nothing", "address", "address"]
   }
 }

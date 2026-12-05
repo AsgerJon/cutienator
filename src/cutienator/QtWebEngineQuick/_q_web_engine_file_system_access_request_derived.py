@@ -146,7 +146,8 @@ class QWebEngineFileSystemAccessRequestDerived(QWebEngineFileSystemAccessRequest
     self._noteCreation(
         QWebEngineFileSystemAccessRequestDerived, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN40QWebEngineFileSystemAccessRequestDerivedC1Ev'))
+            'ritual_ZN40QWebEngineFileSystemAccessRequestDerivedC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(
@@ -177,7 +178,8 @@ class QWebEngineFileSystemAccessRequestDerived(QWebEngineFileSystemAccessRequest
         QWebEngineFileSystemAccessRequestDerived, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN40QWebEngineFileSystemAccessRequestDerivedC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

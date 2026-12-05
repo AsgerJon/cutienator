@@ -1118,3 +1118,60 @@ void ritual_set_28QQuick3DParticleLineParticle14m_texcoordMode(
     QQuick3DParticleLineParticle::TexcoordMode value) {
   self->m_texcoordMode = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<LineDataHeader>
+//      QQuick3DParticleLineParticle::m_lineHeaderData
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleLineParticle::LineDataHeader> *ritual_get_28QQuick3DParticleLineParticle16m_lineHeaderData(
+    QQuick3DParticleLineParticle *self) {
+  return &self->m_lineHeaderData;
+}
+
+//  writes the data member QVector<LineDataHeader>
+//      QQuick3DParticleLineParticle::m_lineHeaderData
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle16m_lineHeaderData(
+    QQuick3DParticleLineParticle *self,
+    const QList<QQuick3DParticleLineParticle::LineDataHeader> *value) {
+  self->m_lineHeaderData = *value;
+}
+
+//  reads the data member QVector<LineData>
+//      QQuick3DParticleLineParticle::m_lineData
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleLineParticle::LineData> *ritual_get_28QQuick3DParticleLineParticle10m_lineData(
+    QQuick3DParticleLineParticle *self) {
+  return &self->m_lineData;
+}
+
+//  writes the data member QVector<LineData>
+//      QQuick3DParticleLineParticle::m_lineData
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle10m_lineData(
+    QQuick3DParticleLineParticle *self,
+    const QList<QQuick3DParticleLineParticle::LineData> *value) {
+  self->m_lineData = *value;
+}
+
+//  reads the data member QVector<FadeOutLineData>
+//      QQuick3DParticleLineParticle::m_fadeOutData
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleLineParticle::FadeOutLineData> *ritual_get_28QQuick3DParticleLineParticle13m_fadeOutData(
+    QQuick3DParticleLineParticle *self) {
+  return &self->m_fadeOutData;
+}
+
+//  writes the data member QVector<FadeOutLineData>
+//      QQuick3DParticleLineParticle::m_fadeOutData
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleLineParticle13m_fadeOutData(
+    QQuick3DParticleLineParticle *self,
+    const QList<QQuick3DParticleLineParticle::FadeOutLineData> *value) {
+  self->m_fadeOutData = *value;
+}

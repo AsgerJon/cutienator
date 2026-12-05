@@ -129,7 +129,8 @@ class QQmlComponentAttached(QObject):
     #  QString QQmlComponentAttached::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlComponentAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,7 +286,8 @@ class QQmlComponentAttached(QObject):
     #  QQmlComponentAttached::QQmlComponentAttached(QObject *parent)
     self._noteCreation(QQmlComponentAttached, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlComponentAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

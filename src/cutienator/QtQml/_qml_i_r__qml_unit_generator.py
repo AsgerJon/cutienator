@@ -141,7 +141,8 @@ class QmlUnitGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::QmlUnitGenerator::QmlUnitGenerator()
     self._noteCreation(QmlUnitGenerator, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR16QmlUnitGeneratorC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR16QmlUnitGeneratorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QmlUnitGenerator) -> None:
@@ -164,7 +165,8 @@ class QmlUnitGenerator(CuteMixin, metaclass=MetaCute):
     #      QmlIR::QmlUnitGenerator &other)
     self._noteCreation(QmlUnitGenerator, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN5QmlIR16QmlUnitGeneratorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

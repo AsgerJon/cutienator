@@ -149,7 +149,8 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  QString QScatterDataProxy::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN17QScatterDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,7 +376,8 @@ class QScatterDataProxy(QAbstractDataProxy):
     #  QScatterDataProxy::QScatterDataProxy(QObject *parent)
     self._noteCreation(QScatterDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN17QScatterDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QScatterDataProxyPrivate)
   @overload(QScatterDataProxyPrivate, QObject)
@@ -409,7 +411,9 @@ class QScatterDataProxy(QAbstractDataProxy):
     self._noteCreation(QScatterDataProxy, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN17QScatterDataProxyC1ER24QScatterDataProxyPrivateP7QObjec'
-        't', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

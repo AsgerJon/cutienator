@@ -209,7 +209,8 @@ class TextureHelper(QOpenGLFunctions):
     #  TextureHelper::TextureHelper(const TextureHelper &other)
     self._noteCreation(TextureHelper, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13TextureHelperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

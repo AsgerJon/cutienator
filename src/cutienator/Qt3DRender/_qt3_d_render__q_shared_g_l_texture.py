@@ -120,7 +120,8 @@ class QSharedGLTexture(Qt3DRender.QAbstractTexture):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender16QSharedGLTexture2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,7 +244,8 @@ class QSharedGLTexture(Qt3DRender.QAbstractTexture):
     self._noteCreation(QSharedGLTexture, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender16QSharedGLTextureC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

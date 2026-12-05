@@ -303,8 +303,10 @@ class QSvgCssCubicBezierEasing(QSvgCssEasing):
     self._noteCreation(QSvgCssCubicBezierEasing, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN24QSvgCssCubicBezierEasingC1EN13QSvgCssValues14EasingFunc'
-        'tionE7QPointFS2_', easingFunction.value,
-        self._valueOf(c1, 'QPointF'), self._valueOf(c2, 'QPointF')))
+        'tionE7QPointFS2_',
+        easingFunction.value, self._valueOf(c1, 'QPointF'), self._valueOf(c2,
+        'QPointF'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

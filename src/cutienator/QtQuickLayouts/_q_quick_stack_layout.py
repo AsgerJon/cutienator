@@ -222,8 +222,8 @@ class QQuickStackLayout(QQuickLayout):
       #  QQuickStackLayout::SizeHints::SizeHints()
       self._noteCreation(
           QQuickStackLayout.SizeHints, lambda: Rituals.callFrom(
-              'QtQuickLayouts',
-              'ritual_ZN17QQuickStackLayout9SizeHintsC1Ev'))
+              'QtQuickLayouts', 'ritual_ZN17QQuickStackLayout9SizeHintsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickStackLayout.SizeHints) -> None:
@@ -249,7 +249,8 @@ class QQuickStackLayout(QQuickLayout):
           QQuickStackLayout.SizeHints, lambda: Rituals.callFrom(
               'QtQuickLayouts',
               'ritual_ZN17QQuickStackLayout9SizeHintsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,7 +379,8 @@ class QQuickStackLayout(QQuickLayout):
     #  QString QQuickStackLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN17QQuickStackLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -412,7 +414,8 @@ class QQuickStackLayout(QQuickLayout):
     address = Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN17QQuickStackLayout21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickStackLayoutAttached
     return QQuickStackLayoutAttached._cuteAt(address)
 
@@ -448,8 +451,9 @@ class QQuickStackLayout(QQuickLayout):
     Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN17QQuickStackLayout20collectItemSizeHintsEP10QQuickItemP6'
-        'QSizeF', CuteMixin._addressOf(item),
-        CuteMixin._addressOf(sizeHints))
+        'QSizeF',
+        CuteMixin._addressOf(item), CuteMixin._addressOf(sizeHints),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -820,7 +824,8 @@ class QQuickStackLayout(QQuickLayout):
     #  QQuickStackLayout::QQuickStackLayout(QQuickItem *parent)
     self._noteCreation(QQuickStackLayout, lambda: Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN17QQuickStackLayoutC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

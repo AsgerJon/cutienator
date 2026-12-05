@@ -43,6 +43,15 @@
     ],
     "ritual_ZN10Qt3DRender6Render15SegmentsVisitorC1EPNS0_12NodeManagersE": [
       "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15SegmentsVisitor5applyEPKN8Qt3DCore7QEntityE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15SegmentsVisitor5applyEPKNS0_16GeometryRendererEN8Qt3DCore7QNodeIdE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15SegmentsVisitor5applyEPKNS0_12PickingProxyEN8Qt3DCore7QNodeIdE": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

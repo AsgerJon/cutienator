@@ -375,3 +375,37 @@ bool ritual_ZN10QtTaskTree8QBarrier5eventEP6QEvent(
     QEvent *event) {
   return self->event(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int QtTaskTree::QBarrier::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10QtTaskTree8QBarrier11qt_metacallEN11QMetaObject4CallEiPPv(
+    QtTaskTree::QBarrier *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QtTaskTree::QBarrier::~QBarrier()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree8QBarrierD1Ev(QtTaskTree::QBarrier *self) {
+  delete self;
+}
+
+//  std::optional<DoneResult> QtTaskTree::QBarrier::result() const
+extern "C" Q_DECL_EXPORT
+long long *ritual_ZNK10QtTaskTree8QBarrier6resultEv(
+    const QtTaskTree::QBarrier *self) {
+  static thread_local long long held;
+  return [](const std::optional<QtTaskTree::DoneResult> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->result());
+}

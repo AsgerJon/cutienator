@@ -123,7 +123,8 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
         'QtOpenGL',
         'ritual_ZN31QAbstractOpenGLFunctionsPrivate23insertExternalFunction'
         'sEP14QOpenGLContextP24QAbstractOpenGLFunctions',
-        CuteMixin._addressOf(context), CuteMixin._addressOf(f))
+        CuteMixin._addressOf(context), CuteMixin._addressOf(f),
+    )
 
   @staticmethod
   @overload(QOpenGLContext, QAbstractOpenGLFunctions)
@@ -159,7 +160,8 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
         'QtOpenGL',
         'ritual_ZN31QAbstractOpenGLFunctionsPrivate23removeExternalFunction'
         'sEP14QOpenGLContextP24QAbstractOpenGLFunctions',
-        CuteMixin._addressOf(context), CuteMixin._addressOf(f))
+        CuteMixin._addressOf(context), CuteMixin._addressOf(f),
+    )
 
   @staticmethod
   @overload(QAbstractOpenGLFunctions)
@@ -193,7 +195,9 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN31QAbstractOpenGLFunctionsPrivate3getEP24QAbstractOpenGLF'
-        'unctions', CuteMixin._addressOf(q))
+        'unctions',
+        CuteMixin._addressOf(q),
+    )
     return QAbstractOpenGLFunctionsPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,7 +331,8 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     #  QAbstractOpenGLFunctionsPrivate::QAbstractOpenGLFunctionsPrivate()
     self._noteCreation(
         QAbstractOpenGLFunctionsPrivate, lambda: Rituals.callFrom(
-            'QtOpenGL', 'ritual_ZN31QAbstractOpenGLFunctionsPrivateC1Ev'))
+            'QtOpenGL', 'ritual_ZN31QAbstractOpenGLFunctionsPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QAbstractOpenGLFunctionsPrivate) -> None:
@@ -352,7 +357,8 @@ class QAbstractOpenGLFunctionsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QAbstractOpenGLFunctionsPrivate, lambda: Rituals.callFrom(
             'QtOpenGL', 'ritual_ZN31QAbstractOpenGLFunctionsPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

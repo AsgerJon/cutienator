@@ -196,7 +196,8 @@ class ListView(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::ListView::ListView()
     self._noteCreation(ListView, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8ListViewC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8ListViewC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ListView) -> None:
@@ -218,7 +219,8 @@ class ListView(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(ListView, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8ListViewC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

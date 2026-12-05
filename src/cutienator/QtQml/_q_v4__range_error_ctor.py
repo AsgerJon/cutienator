@@ -99,7 +99,9 @@ class RangeErrorCtor(QV4.ErrorCtor):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414RangeErrorCtor16defaultPrototypeEPNS_15ExecutionEng'
-        'ineE', CuteMixin._addressOf(e))
+        'ineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

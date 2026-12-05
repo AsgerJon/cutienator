@@ -331,3 +331,19 @@ void ritual_set_18QQmlContextPrivate13m_notifyIndex(
     int value) {
   self->m_notifyIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qstring.h>
+
+//  void QQmlContextPrivate::dropDestroyedQObject(const QString &name,
+//      QObject *destroyed)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQmlContextPrivate20dropDestroyedQObjectERK7QStringP7QObject(
+    QQmlContextPrivate *self,
+    const QString *name,
+    QObject *destroyed) {
+  self->dropDestroyedQObject(*name, destroyed);
+}

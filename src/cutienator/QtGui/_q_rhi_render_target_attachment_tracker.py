@@ -255,7 +255,8 @@ class QRhiRenderTargetAttachmentTracker(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QRhiRenderTargetAttachmentTracker.ResId, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN33QRhiRenderTargetAttachmentTracker5ResIdC1Ev'))
+              'ritual_ZN33QRhiRenderTargetAttachmentTracker5ResIdC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -284,7 +285,8 @@ class QRhiRenderTargetAttachmentTracker(CuteMixin, metaclass=MetaCute):
           QRhiRenderTargetAttachmentTracker.ResId, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN33QRhiRenderTargetAttachmentTracker5ResIdC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,7 +378,8 @@ class QRhiRenderTargetAttachmentTracker(CuteMixin, metaclass=MetaCute):
     #  QRhiRenderTargetAttachmentTracker::QRhiRenderTargetAttachmentTracker()
     self._noteCreation(
         QRhiRenderTargetAttachmentTracker, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN33QRhiRenderTargetAttachmentTrackerC1Ev'))
+            'QtGui', 'ritual_ZN33QRhiRenderTargetAttachmentTrackerC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QRhiRenderTargetAttachmentTracker) -> None:
@@ -402,7 +405,8 @@ class QRhiRenderTargetAttachmentTracker(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QRhiRenderTargetAttachmentTracker, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN33QRhiRenderTargetAttachmentTrackerC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

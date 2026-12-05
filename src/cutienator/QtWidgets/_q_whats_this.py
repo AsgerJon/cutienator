@@ -88,7 +88,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     """
     #  void QWhatsThis::enterWhatsThisMode()
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN10QWhatsThis18enterWhatsThisModeEv')
+        'QtWidgets', 'ritual_ZN10QWhatsThis18enterWhatsThisModeEv',
+    )
 
   @staticmethod
   def inWhatsThisMode() -> bool:
@@ -99,7 +100,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     """
     #  bool QWhatsThis::inWhatsThisMode()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN10QWhatsThis15inWhatsThisModeEv')
+        'QtWidgets', 'ritual_ZN10QWhatsThis15inWhatsThisModeEv',
+    )
 
   @staticmethod
   def leaveWhatsThisMode() -> None:
@@ -110,7 +112,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     """
     #  void QWhatsThis::leaveWhatsThisMode()
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN10QWhatsThis18leaveWhatsThisModeEv')
+        'QtWidgets', 'ritual_ZN10QWhatsThis18leaveWhatsThisModeEv',
+    )
 
   @staticmethod
   @overload(QPoint, str)
@@ -142,7 +145,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN10QWhatsThis8showTextERK6QPointRK7QStringP7QWidget',
-        CuteMixin._valueOf(pos), text, CuteMixin._addressOf(w))
+        CuteMixin._valueOf(pos), text, CuteMixin._addressOf(w),
+    )
 
   @staticmethod
   def hideText() -> None:
@@ -181,7 +185,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     #  QAction *QWhatsThis::createAction(QObject *parent)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QWhatsThis12createActionEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(parent, 'QObject'),
+    )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
@@ -253,7 +258,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
     """
     #  QWhatsThis::QWhatsThis(const QWhatsThis &other)
     self._noteCreation(QWhatsThis, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN10QWhatsThisC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN10QWhatsThisC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

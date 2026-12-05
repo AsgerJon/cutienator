@@ -85,6 +85,12 @@
     "ritual_get_17QQuickPathPrivate13useCustomPath": ["bool", "address"],
     "ritual_set_17QQuickPathPrivate13useCustomPath": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickPathPrivate16_attributePoints": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickPathPrivate16_attributePoints": [
+      "nothing", "address", "address"
     ]
   }
 }

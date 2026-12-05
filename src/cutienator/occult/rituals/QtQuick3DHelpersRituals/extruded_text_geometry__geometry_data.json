@@ -29,6 +29,9 @@
     ],
     "ritual_set_20ExtrudedTextGeometry12GeometryData9boundsMax": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20ExtrudedTextGeometry12GeometryDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

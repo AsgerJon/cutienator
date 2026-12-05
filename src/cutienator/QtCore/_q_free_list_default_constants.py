@@ -126,7 +126,8 @@ class QFreeListDefaultConstants(CuteMixin, metaclass=MetaCute):
     """
     #  QFreeListDefaultConstants::QFreeListDefaultConstants()
     self._noteCreation(QFreeListDefaultConstants, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QFreeListDefaultConstantsC1Ev'))
+        'QtCore', 'ritual_ZN25QFreeListDefaultConstantsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFreeListDefaultConstants) -> None:
@@ -149,7 +150,8 @@ class QFreeListDefaultConstants(CuteMixin, metaclass=MetaCute):
     #      QFreeListDefaultConstants &other)
     self._noteCreation(QFreeListDefaultConstants, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN25QFreeListDefaultConstantsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

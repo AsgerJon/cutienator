@@ -234,7 +234,8 @@ class QPlatformOffscreenSurface(QPlatformSurface):
     self._noteCreation(QPlatformOffscreenSurface, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN25QPlatformOffscreenSurfaceC1EP17QOffscreenSurface',
-        self._addressOf(offscreenSurface)))
+        self._addressOf(offscreenSurface),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

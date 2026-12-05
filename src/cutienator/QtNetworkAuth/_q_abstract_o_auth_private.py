@@ -20,13 +20,13 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObjectPrivate
+from ..QtCore import QMap, QMultiMap, QObjectPrivate
 from . import QAbstractOAuth
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QByteArray, QUrl, QVariant
+  from ..QtCore import QByteArray, QUrl, QUrlQuery, QVariant
   from ..QtNetwork import QNetworkAccessManager, QNetworkRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -54,13 +54,13 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QAbstractOAuthPrivate that has a ritual and that
-  Python can call so far, 7 names in all: 'q_func', 'networkAccessManager',
+  Python can call so far, 8 names in all: 'q_func', 'networkAccessManager',
   'setStatus', 'generateRandomBase64String', 'setExtraTokens',
-  'convertParameters', 'addContentTypeHeaders'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QAbstractOAuthPrivate
-  that Python can read are attributes, 6 in all: 'clientIdentifier', 'token',
-  'authorizationUrl', 'extraTokens', 'status', 'contentType'; see the section
-  'NAMESPACE'.
+  'convertParameters', 'addContentTypeHeaders', 'createQuery'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractOAuthPrivate that Python can read are attributes, 6 in all:
+  'clientIdentifier', 'token', 'authorizationUrl', 'extraTokens', 'status',
+  'contentType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,6 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     in Python what 'QAbstractOAuth *QAbstractOAuthPrivate::q_func()' takes.
   - Qt's 'QAbstractOAuthPrivate::~QAbstractOAuthPrivate()': the destructor:
     Python never removes a C++ QAbstractOAuthPrivate.
-  - Qt's 'QUrlQuery QAbstractOAuthPrivate::createQuery(const
-    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
-    QVariant>', which has no cute class yet.
 
   What to expect
   --------------
@@ -84,9 +81,6 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAbstractOAuthPrivate.
-  - Each name of Qt's QAbstractOAuthPrivate that has no cute function yet,
-    'createQuery', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,9 +114,45 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN21QAbstractOAuthPrivate26generateRandomBase64StringEh',
-        length)
+        length,
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(QMultiMap[str, QVariant])
+  def createQuery(parameters: QMultiMap[str, QVariant]) -> QUrlQuery:
+    """
+    Calls Qt's 'QUrlQuery QAbstractOAuthPrivate::createQuery(const
+    QMultiMap<QString, QVariant> &parameters)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauthprivate.html#createQuery
+
+    Parameters
+    ----------
+
+    parameters : QMultiMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    QUrlQuery
+      A new cute QUrlQuery around the copy Qt gave back. Python owns it.
+    """
+    #  QUrlQuery QAbstractOAuthPrivate::createQuery(const QMultiMap<QString,
+    #      QVariant> &parameters)
+    address = Rituals.callFrom(
+        'QtNetworkAuth',
+        'ritual_ZN21QAbstractOAuthPrivate11createQueryERK9QMultiMapI7QStrin'
+        'g8QVariantE',
+        CuteMixin._valueOf(parameters),
+    )
+    from ..QtCore import QUrlQuery
+    return QUrlQuery._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,9 +454,10 @@ class QAbstractOAuthPrivate(QObjectPrivate):
     self._noteCreation(QAbstractOAuthPrivate, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN21QAbstractOAuthPrivateC1EPKcRK4QUrlRK7QStringP21QNetwork'
-        'AccessManager', self._bytesOf(loggingCategory),
-        self._valueOf(authorizationUrl), clientIdentifier,
-        self._addressOf(manager)))
+        'AccessManager',
+        self._bytesOf(loggingCategory), self._valueOf(authorizationUrl),
+        clientIdentifier, self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,16 +578,3 @@ class QAbstractOAuthPrivate(QObjectPrivate):
         'kRequest',
         self._addressOf(request),
     )
-
-  @staticmethod
-  def createQuery(*__, **_) -> Never:
-    """
-    Qt's 'QUrlQuery QAbstractOAuthPrivate::createQuery(const
-    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
-    QVariant>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuthPrivate.createQuery' has no cute function yet. Qt's "
-        "'QUrlQuery QAbstractOAuthPrivate::createQuery(const "
-        "QMultiMap<QString, QVariant> &parameters)': names "
-        "'QMultiMap<QString, QVariant>', which has no cute class yet.")

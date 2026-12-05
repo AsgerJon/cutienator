@@ -113,7 +113,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferFunction QColorTransferFunction::fromGamma(float gamma)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransferFunction9fromGammaEf', gamma)
+        'QtGui', 'ritual_ZN22QColorTransferFunction9fromGammaEf', gamma,
+    )
     return QColorTransferFunction._cuteOwning(address)
 
   @staticmethod
@@ -133,7 +134,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferFunction QColorTransferFunction::fromSRgb()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransferFunction8fromSRgbEv')
+        'QtGui', 'ritual_ZN22QColorTransferFunction8fromSRgbEv',
+    )
     return QColorTransferFunction._cuteOwning(address)
 
   @staticmethod
@@ -154,7 +156,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferFunction QColorTransferFunction::fromProPhotoRgb()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransferFunction15fromProPhotoRgbEv')
+        'QtGui', 'ritual_ZN22QColorTransferFunction15fromProPhotoRgbEv',
+    )
     return QColorTransferFunction._cuteOwning(address)
 
   @staticmethod
@@ -174,7 +177,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferFunction QColorTransferFunction::fromBt2020()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransferFunction10fromBt2020Ev')
+        'QtGui', 'ritual_ZN22QColorTransferFunction10fromBt2020Ev',
+    )
     return QColorTransferFunction._cuteOwning(address)
 
   @staticmethod
@@ -198,8 +202,9 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     """
     #  bool QColorTransferFunction::paramCompare(float p1, float p2)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransferFunction12paramCompareEff', p1,
-        p2)
+        'QtGui', 'ritual_ZN22QColorTransferFunction12paramCompareEff',
+        p1, p2,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,7 +538,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     #      QColorTransferFunction &f2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK22QColorTransferFunctionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(f2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(f2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -564,7 +570,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     #      QColorTransferFunction &f2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK22QColorTransferFunctionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(f2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(f2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -591,7 +598,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferFunction::QColorTransferFunction()
     self._noteCreation(QColorTransferFunction, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransferFunctionC1Ev'))
+        'QtGui', 'ritual_ZN22QColorTransferFunctionC1Ev',
+    ))
 
   @overload(float, float, float, float, float, float, float)
   def __init__(
@@ -640,8 +648,9 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     #  QColorTransferFunction::QColorTransferFunction(float a, float b, float
     #      c, float d, float e, float f, float g)
     self._noteCreation(QColorTransferFunction, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransferFunctionC1Efffffff', a, b, c, d,
-        e, f, g))
+        'QtGui', 'ritual_ZN22QColorTransferFunctionC1Efffffff',
+        a, b, c, d, e, f, g,
+    ))
 
   @overload(float, float, float, float, float, float, float, Hints)
   def __init__(
@@ -695,8 +704,9 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     #      c, float d, float e, float f, float g, Hints flags)
     self._noteCreation(QColorTransferFunction, lambda: Rituals.callFrom(
         'QtGui',
-        'ritual_ZN22QColorTransferFunctionC1Efffffff6QFlagsINS_4HintEE', a,
-        b, c, d, e, f, g, flags.value))
+        'ritual_ZN22QColorTransferFunctionC1Efffffff6QFlagsINS_4HintEE',
+        a, b, c, d, e, f, g, flags.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColorTransferFunction) -> None:
@@ -719,7 +729,8 @@ class QColorTransferFunction(CuteMixin, metaclass=MetaCute):
     #      QColorTransferFunction &other)
     self._noteCreation(QColorTransferFunction, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QColorTransferFunctionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

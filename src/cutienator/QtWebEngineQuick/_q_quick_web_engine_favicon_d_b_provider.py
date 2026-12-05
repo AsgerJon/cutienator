@@ -129,7 +129,8 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN32QQuickWebEngineFaviconDBProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def identifier() -> str:
@@ -148,7 +149,8 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     #  QString QQuickWebEngineFaviconDBProvider::identifier()
     return Rituals.callFrom(
         'QtWebEngineQuick',
-        'ritual_ZN32QQuickWebEngineFaviconDBProvider10identifierEv')
+        'ritual_ZN32QQuickWebEngineFaviconDBProvider10identifierEv',
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -177,7 +179,9 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     address = Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN32QQuickWebEngineFaviconDBProvider18faviconProviderUrlERK'
-        '4QUrl', CuteMixin._valueOf(url))
+        '4QUrl',
+        CuteMixin._valueOf(url),
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -272,7 +276,8 @@ class QQuickWebEngineFaviconDBProvider(QQuickWebEngineFaviconProvider):
     self._noteCreation(
         QQuickWebEngineFaviconDBProvider, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN32QQuickWebEngineFaviconDBProviderC1Ev'))
+            'ritual_ZN32QQuickWebEngineFaviconDBProviderC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

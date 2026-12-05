@@ -457,7 +457,8 @@ class QGraphicsLineItem(QGraphicsItem):
     #  QGraphicsLineItem::QGraphicsLineItem(QGraphicsItem *parent)
     self._noteCreation(QGraphicsLineItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QGraphicsLineItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(QLineF)
   @overload(QLineF, QGraphicsItem)
@@ -491,7 +492,8 @@ class QGraphicsLineItem(QGraphicsItem):
     self._noteCreation(QGraphicsLineItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QGraphicsLineItemC1ERK6QLineFP13QGraphicsItem',
-        self._valueOf(line), self._addressOf(parent, 'QGraphicsItem')))
+        self._valueOf(line), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QGraphicsItem)
@@ -535,7 +537,8 @@ class QGraphicsLineItem(QGraphicsItem):
     #      qreal y2, QGraphicsItem *parent)
     self._noteCreation(QGraphicsLineItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QGraphicsLineItemC1EddddP13QGraphicsItem',
-        x1, y1, x2, y2, self._addressOf(parent, 'QGraphicsItem')))
+        x1, y1, x2, y2, self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

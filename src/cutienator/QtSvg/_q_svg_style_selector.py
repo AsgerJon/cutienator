@@ -551,7 +551,8 @@ class QSvgStyleSelector(QCss.StyleSelector):
     """
     #  QSvgStyleSelector::QSvgStyleSelector()
     self._noteCreation(QSvgStyleSelector, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN17QSvgStyleSelectorC1Ev'))
+        'QtSvg', 'ritual_ZN17QSvgStyleSelectorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgStyleSelector) -> None:
@@ -572,8 +573,8 @@ class QSvgStyleSelector(QCss.StyleSelector):
     """
     #  QSvgStyleSelector::QSvgStyleSelector(const QSvgStyleSelector &other)
     self._noteCreation(QSvgStyleSelector, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN17QSvgStyleSelectorC1ERKS_',
-        self._valueOf(other)))
+        'QtSvg', 'ritual_ZN17QSvgStyleSelectorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

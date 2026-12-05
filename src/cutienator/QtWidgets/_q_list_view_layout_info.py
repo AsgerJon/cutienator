@@ -314,7 +314,8 @@ class QListViewLayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QListViewLayoutInfo::QListViewLayoutInfo()
     self._noteCreation(QListViewLayoutInfo, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QListViewLayoutInfoC1Ev'))
+        'QtWidgets', 'ritual_ZN19QListViewLayoutInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QListViewLayoutInfo) -> None:
@@ -337,7 +338,8 @@ class QListViewLayoutInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QListViewLayoutInfo, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QListViewLayoutInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

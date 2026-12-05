@@ -593,7 +593,8 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
     self._noteCreation(
         QSSGPipelineStateOverrideCommand, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN32QSSGPipelineStateOverrideCommandC1Ev'))
+            'ritual_ZN32QSSGPipelineStateOverrideCommandC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGPipelineStateOverrideCommand) -> None:
@@ -620,7 +621,8 @@ class QSSGPipelineStateOverrideCommand(QSSGCommand):
         QSSGPipelineStateOverrideCommand, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN32QSSGPipelineStateOverrideCommandC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

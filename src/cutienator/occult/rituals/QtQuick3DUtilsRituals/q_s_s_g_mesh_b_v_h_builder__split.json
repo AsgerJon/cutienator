@@ -13,6 +13,7 @@
     "ritual_get_18QSSGMeshBVHBuilder5Split3pos": ["float", "address"],
     "ritual_set_18QSSGMeshBVHBuilder5Split3pos": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_ZN18QSSGMeshBVHBuilder5SplitD1Ev": ["nothing", "address"]
   }
 }

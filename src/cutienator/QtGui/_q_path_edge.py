@@ -427,7 +427,8 @@ class QPathEdge(CuteMixin, metaclass=MetaCute):
     """
     #  QPathEdge::QPathEdge(int a, int b)
     self._noteCreation(QPathEdge, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QPathEdgeC1Eii', a, b))
+        'QtGui', 'ritual_ZN9QPathEdgeC1Eii', a, b,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPathEdge) -> None:
@@ -446,7 +447,8 @@ class QPathEdge(CuteMixin, metaclass=MetaCute):
     """
     #  QPathEdge::QPathEdge(const QPathEdge &other)
     self._noteCreation(QPathEdge, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QPathEdgeC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QPathEdgeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

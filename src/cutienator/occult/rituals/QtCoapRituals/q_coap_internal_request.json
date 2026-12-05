@@ -95,6 +95,12 @@
     "ritual_own_ZNK20QCoapInternalRequest7isValidEv": ["bool", "address"],
     "ritual_own_ZN20QCoapInternalRequest9addOptionERK11QCoapOption": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK20QCoapInternalRequest12toQByteArrayEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK20QCoapInternalRequest11blockOptionEN11QCoapOption10OptionNameEjj": [
+      "address", "address", "int", "unsigned int", "unsigned int"
     ]
   }
 }

@@ -83,6 +83,21 @@
     ],
     "ritual_set_20QDesktopUnixServices37m_hasScreenshotPortalWithColorPicking": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN20QDesktopUnixServices13launchProcessENS_10LaunchTypeERK4QUrlRK7QString": [
+      "bool", "address", "int", "address", "text"
+    ],
+    "ritual_ZN20QDesktopUnixServices25openDocumentWithoutPortalERK4QUrlRK7QString": [
+      "bool", "address", "address", "text"
+    ],
+    "ritual_ZN20QDesktopUnixServices22openDocumentWithPortalERK4QUrlRK7QString": [
+      "bool", "address", "address", "text"
+    ],
+    "ritual_ZN20QDesktopUnixServices20openUrlWithoutPortalERK4QUrlRK7QString": [
+      "bool", "address", "address", "text"
+    ],
+    "ritual_ZN20QDesktopUnixServices17openUrlWithPortalERK4QUrlRK7QString": [
+      "bool", "address", "address", "text"
     ]
   }
 }

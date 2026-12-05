@@ -266,7 +266,8 @@ class Signal(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Signal::Signal()
     self._noteCreation(Signal, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR6SignalC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR6SignalC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Signal) -> None:
@@ -285,7 +286,8 @@ class Signal(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Signal::Signal(const QmlIR::Signal &other)
     self._noteCreation(Signal, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR6SignalC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR6SignalC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

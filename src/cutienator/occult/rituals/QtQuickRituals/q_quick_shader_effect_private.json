@@ -138,6 +138,27 @@
     "ritual_get_25QQuickShaderEffectPrivate7m_dirty": ["int", "address"],
     "ritual_set_25QQuickShaderEffectPrivate7m_dirty": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN25QQuickShaderEffectPrivate15propertyChangedEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN25QQuickShaderEffectPrivate17disconnectSignalsENS_6ShaderE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN25QQuickShaderEffectPrivate12clearMappersENS_6ShaderE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK25QQuickShaderEffectPrivate26findMappedShaderVariableIdERK10QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK25QQuickShaderEffectPrivate26findMappedShaderVariableIdERK10QByteArrayNS_6ShaderE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_get_25QQuickShaderEffectPrivate22m_destroyedConnections": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShaderEffectPrivate22m_destroyedConnections": [
+      "nothing", "address", "address"
     ]
   }
 }

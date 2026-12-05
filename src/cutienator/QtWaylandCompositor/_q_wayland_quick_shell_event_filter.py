@@ -139,7 +139,8 @@ class QWaylandQuickShellEventFilter(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN29QWaylandQuickShellEventFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def cancelFilter() -> None:
@@ -152,7 +153,8 @@ class QWaylandQuickShellEventFilter(QObject):
     #  void QWaylandQuickShellEventFilter::cancelFilter()
     Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN29QWaylandQuickShellEventFilter12cancelFilterEv')
+        'ritual_ZN29QWaylandQuickShellEventFilter12cancelFilterEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,7 +308,8 @@ class QWaylandQuickShellEventFilter(QObject):
         QWaylandQuickShellEventFilter, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN29QWaylandQuickShellEventFilterC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

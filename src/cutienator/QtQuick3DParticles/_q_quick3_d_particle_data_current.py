@@ -296,7 +296,8 @@ class QQuick3DParticleDataCurrent(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DParticleDataCurrent::QQuick3DParticleDataCurrent()
     self._noteCreation(QQuick3DParticleDataCurrent, lambda: Rituals.callFrom(
-        'QtQuick3DParticles', 'ritual_ZN27QQuick3DParticleDataCurrentC1Ev'))
+        'QtQuick3DParticles', 'ritual_ZN27QQuick3DParticleDataCurrentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DParticleDataCurrent) -> None:
@@ -320,7 +321,8 @@ class QQuick3DParticleDataCurrent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DParticleDataCurrent, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN27QQuick3DParticleDataCurrentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

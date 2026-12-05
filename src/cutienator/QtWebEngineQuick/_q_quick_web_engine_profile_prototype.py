@@ -138,7 +138,8 @@ class QQuickWebEngineProfilePrototype(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN31QQuickWebEngineProfilePrototype2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -609,7 +610,8 @@ class QQuickWebEngineProfilePrototype(QObject, QQmlParserStatus):
         QQuickWebEngineProfilePrototype, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN31QQuickWebEngineProfilePrototypeC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

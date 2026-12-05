@@ -129,7 +129,8 @@ class QtROClientIoDevice(QtROIoDeviceBase):
     #  QString QtROClientIoDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN18QtROClientIoDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +309,8 @@ class QtROClientIoDevice(QtROIoDeviceBase):
     #  QtROClientIoDevice::QtROClientIoDevice(QObject *parent)
     self._noteCreation(QtROClientIoDevice, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN18QtROClientIoDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,7 +413,7 @@ class QtROClientIoDevice(QtROIoDeviceBase):
 #  Qt's 'QSet<QtROClientIoDevice *>': the set of QtROClientIoDevice, which
 #  'QSet[QtROClientIoDevice]' gives. It is made here, so that there is one as
 #  soon as there can be a QtROClientIoDevice.
-QSet.createKind(
+QSet.createSpecialization(
     QtROClientIoDevice, 'address',
     make='ritual_qset_make_QtROClientIoDevice_ptr',
     add='ritual_qset_add_QtROClientIoDevice_ptr',

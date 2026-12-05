@@ -286,7 +286,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       """
       #  QPlatformScreen::Mode::Mode()
       self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN15QPlatformScreen4ModeC1Ev'))
+          'QtGui', 'ritual_ZN15QPlatformScreen4ModeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QPlatformScreen.Mode) -> None:
@@ -306,7 +307,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       #  QPlatformScreen::Mode::Mode(const QPlatformScreen::Mode &other)
       self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN15QPlatformScreen4ModeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,7 +333,7 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QPlatformScreen::Mode>': the list of QPlatformScreen::Mode,
   #  which 'QList[Mode]' gives. It is made here, so that there is one as soon
   #  as there can be a QPlatformScreen::Mode.
-  QList.createKind(
+  QList.createSpecialization(
       Mode, 'value',
       make='ritual_list_make_QPlatformScreen__Mode',
       add='ritual_list_add_QPlatformScreen__Mode',
@@ -376,7 +378,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformScreen23platformScreenForWindowEPK7QWindow',
-        CuteMixin._addressOf(window))
+        CuteMixin._addressOf(window),
+    )
     return QPlatformScreen._cuteAt(address)
 
   @staticmethod
@@ -402,7 +405,9 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformScreen12angleBetweenEN2Qt17ScreenOrientationES'
-        '1_', a.value, b.value)
+        '1_',
+        a.value, b.value,
+    )
 
   @staticmethod
   @overload(Qt.ScreenOrientation, Qt.ScreenOrientation, QRect)
@@ -442,7 +447,9 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformScreen16transformBetweenEN2Qt17ScreenOrientati'
-        'onES1_RK5QRect', a.value, b.value, CuteMixin._valueOf(target))
+        'onES1_RK5QRect',
+        a.value, b.value, CuteMixin._valueOf(target),
+    )
     from . import QTransform
     return QTransform._cuteOwning(address)
 
@@ -482,7 +489,9 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformScreen10mapBetweenEN2Qt17ScreenOrientationES1_'
-        'RK5QRect', a.value, b.value, CuteMixin._valueOf(rect))
+        'RK5QRect',
+        a.value, b.value, CuteMixin._valueOf(rect),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -1246,7 +1255,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformScreen::QPlatformScreen()
     self._noteCreation(QPlatformScreen, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QPlatformScreenC1Ev'))
+        'QtGui', 'ritual_ZN15QPlatformScreenC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1335,7 +1345,7 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPlatformScreen *>': the list of QPlatformScreen, which
 #  'QList[QPlatformScreen]' gives. It is made here, so that there is one as
 #  soon as there can be a QPlatformScreen.
-QList.createKind(
+QList.createSpecialization(
     QPlatformScreen, 'address',
     make='ritual_list_make_QPlatformScreen_ptr',
     add='ritual_list_add_QPlatformScreen_ptr',

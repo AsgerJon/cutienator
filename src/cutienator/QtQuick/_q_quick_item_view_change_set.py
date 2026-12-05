@@ -308,7 +308,8 @@ class QQuickItemViewChangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickItemViewChangeSet::QQuickItemViewChangeSet()
     self._noteCreation(QQuickItemViewChangeSet, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN23QQuickItemViewChangeSetC1Ev'))
+        'QtQuick', 'ritual_ZN23QQuickItemViewChangeSetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickItemViewChangeSet) -> None:
@@ -331,7 +332,8 @@ class QQuickItemViewChangeSet(CuteMixin, metaclass=MetaCute):
     #      QQuickItemViewChangeSet &other)
     self._noteCreation(QQuickItemViewChangeSet, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickItemViewChangeSetC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

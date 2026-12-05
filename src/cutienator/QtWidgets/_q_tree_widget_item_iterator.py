@@ -350,7 +350,8 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     #      QTreeWidgetItemIterator &it)
     self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QTreeWidgetItemIteratorC1ERKS_',
-        self._valueOf(it)))
+        self._valueOf(it),
+    ))
 
   @overload(QTreeWidget)
   @overload(NoneType)
@@ -385,7 +386,9 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN23QTreeWidgetItemIteratorC1EP11QTreeWidget6QFlagsINS_12It'
-        'eratorFlagEE', self._addressOf(widget), flags.value))
+        'eratorFlagEE',
+        self._addressOf(widget), flags.value,
+    ))
 
   @overload(QTreeWidgetItem)
   @overload(QTreeWidgetItem, IteratorFlags)
@@ -418,7 +421,9 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTreeWidgetItemIterator, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN23QTreeWidgetItemIteratorC1EP15QTreeWidgetItem6QFlagsINS_'
-        '12IteratorFlagEE', self._addressOf(item), flags.value))
+        '12IteratorFlagEE',
+        self._addressOf(item), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,7 +472,7 @@ class QTreeWidgetItemIterator(CuteMixin, metaclass=MetaCute):
 #  QTreeWidgetItemIterator, which 'QList[QTreeWidgetItemIterator]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QTreeWidgetItemIterator.
-QList.createKind(
+QList.createSpecialization(
     QTreeWidgetItemIterator, 'address',
     make='ritual_list_make_QTreeWidgetItemIterator_ptr',
     add='ritual_list_add_QTreeWidgetItemIterator_ptr',

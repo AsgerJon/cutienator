@@ -136,7 +136,9 @@ class AddToolBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(AddToolBarCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17AddToolBarCommandC1EP28QDesignerFor'
-        'mWindowInterface', self._addressOf(formWindow)))
+        'mWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

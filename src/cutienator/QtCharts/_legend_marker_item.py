@@ -177,7 +177,8 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
     #  QString LegendMarkerItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16LegendMarkerItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1298,7 +1299,9 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
     self._noteCreation(LegendMarkerItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16LegendMarkerItemC1EP20QLegendMarkerPrivateP15QGraphicsO'
-        'bject', self._addressOf(marker), self._addressOf(parent)))
+        'bject',
+        self._addressOf(marker), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

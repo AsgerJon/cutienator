@@ -254,7 +254,8 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeTypeXMLData::QMimeTypeXMLData()
     self._noteCreation(QMimeTypeXMLData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMimeTypeXMLDataC1Ev'))
+        'QtCore', 'ritual_ZN16QMimeTypeXMLDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMimeTypeXMLData) -> None:
@@ -274,8 +275,8 @@ class QMimeTypeXMLData(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeTypeXMLData::QMimeTypeXMLData(const QMimeTypeXMLData &other)
     self._noteCreation(QMimeTypeXMLData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMimeTypeXMLDataC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QMimeTypeXMLDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

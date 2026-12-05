@@ -171,7 +171,8 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QTextObjectHandler::QTextObjectHandler()
     self._noteCreation(QTextObjectHandler, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QTextObjectHandlerC1Ev'))
+        'QtGui', 'ritual_ZN18QTextObjectHandlerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextObjectHandler) -> None:
@@ -194,7 +195,8 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTextObjectHandler, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QTextObjectHandlerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,11 +219,10 @@ class QTextObjectHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<int, QTextObjectHandler>': the QHash from a number to
-#  QTextObjectHandler, which 'QHash[int, QTextObjectHandler]' gives. It is
-#  completed here, in the file of the class of its values. Qt has a name of
-#  its own for it.
-HandlerHash = QHash.createKind(
+#  Qt's 'QHash<int, QTextObjectHandler>', which 'QHash[int,
+#  QTextObjectHandler]' gives. It is completed here, in the file of the class
+#  whose rituals it has. Qt has a name of its own for it.
+HandlerHash = QHash.createSpecialization(
     int, QTextObjectHandler, 'value',
     name='HandlerHash',
     make='ritual_map_make_QHash_int_QTextObjectHandler',

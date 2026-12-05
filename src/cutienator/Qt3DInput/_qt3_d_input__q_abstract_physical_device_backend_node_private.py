@@ -362,7 +362,9 @@ class QAbstractPhysicalDeviceBackendNodePrivate(Qt3DCore.QBackendNodePrivate):
         QAbstractPhysicalDeviceBackendNodePrivate, lambda: Rituals.callFrom(
             'Qt3DInput',
             'ritual_ZN9Qt3DInput41QAbstractPhysicalDeviceBackendNodePrivate'
-            'C1EN8Qt3DCore12QBackendNode4ModeE', mode.value))
+            'C1EN8Qt3DCore12QBackendNode4ModeE',
+            mode.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

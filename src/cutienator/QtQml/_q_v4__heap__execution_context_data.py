@@ -128,7 +128,8 @@ class ExecutionContextData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ExecutionContextData::ExecutionContextData()
     self._noteCreation(ExecutionContextData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap20ExecutionContextDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap20ExecutionContextDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ExecutionContextData) -> None:
@@ -152,7 +153,8 @@ class ExecutionContextData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ExecutionContextData &other)
     self._noteCreation(ExecutionContextData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap20ExecutionContextDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ExecutionContextData')))
+        self._valueOf(other, 'QV4::Heap::ExecutionContextData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

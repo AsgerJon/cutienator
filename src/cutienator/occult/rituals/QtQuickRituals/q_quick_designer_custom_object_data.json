@@ -41,6 +41,24 @@
     ],
     "ritual_set_30QQuickDesignerCustomObjectData8m_object": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickDesignerCustomObjectData16m_resetValueHash": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickDesignerCustomObjectData16m_resetValueHash": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickDesignerCustomObjectData18m_resetBindingHash": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickDesignerCustomObjectData18m_resetBindingHash": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickDesignerCustomObjectData16m_hasBindingHash": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickDesignerCustomObjectData16m_hasBindingHash": [
+      "nothing", "address", "address"
     ]
   }
 }

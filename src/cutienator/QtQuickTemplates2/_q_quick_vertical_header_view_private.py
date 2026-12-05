@@ -163,7 +163,8 @@ class QQuickVerticalHeaderViewPrivate(QQuickHeaderViewBasePrivate):
     self._noteCreation(
         QQuickVerticalHeaderViewPrivate, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN31QQuickVerticalHeaderViewPrivateC1Ev'))
+            'ritual_ZN31QQuickVerticalHeaderViewPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

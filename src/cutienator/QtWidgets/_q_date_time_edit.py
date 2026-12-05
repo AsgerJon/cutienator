@@ -182,7 +182,8 @@ class QDateTimeEdit(QAbstractSpinBox):
     #  QString QDateTimeEdit::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QDateTimeEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1211,7 +1212,8 @@ class QDateTimeEdit(QAbstractSpinBox):
     #  QDateTimeEdit::QDateTimeEdit(QWidget *parent)
     self._noteCreation(QDateTimeEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QDateTimeEditC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QDateTime)
   @overload(QDateTime, QWidget)
@@ -1241,7 +1243,8 @@ class QDateTimeEdit(QAbstractSpinBox):
     #  QDateTimeEdit::QDateTimeEdit(const QDateTime &dt, QWidget *parent)
     self._noteCreation(QDateTimeEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QDateTimeEditC1ERK9QDateTimeP7QWidget',
-        self._valueOf(dt), self._addressOf(parent)))
+        self._valueOf(dt), self._addressOf(parent),
+    ))
 
   @overload(QDate)
   @overload(QDate, QWidget)
@@ -1266,7 +1269,8 @@ class QDateTimeEdit(QAbstractSpinBox):
     #  QDateTimeEdit::QDateTimeEdit(QDate d, QWidget *parent)
     self._noteCreation(QDateTimeEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QDateTimeEditC1E5QDateP7QWidget',
-        self._valueOf(d), self._addressOf(parent)))
+        self._valueOf(d), self._addressOf(parent),
+    ))
 
   @overload(QTime)
   @overload(QTime, QWidget)
@@ -1291,7 +1295,8 @@ class QDateTimeEdit(QAbstractSpinBox):
     #  QDateTimeEdit::QDateTimeEdit(QTime t, QWidget *parent)
     self._noteCreation(QDateTimeEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QDateTimeEditC1E5QTimeP7QWidget',
-        self._valueOf(t), self._addressOf(parent)))
+        self._valueOf(t), self._addressOf(parent),
+    ))
 
   @overload(QVariant, QMetaType.Type)
   @overload(QVariant, QMetaType.Type, QWidget)
@@ -1328,7 +1333,8 @@ class QDateTimeEdit(QAbstractSpinBox):
     self._noteCreation(QDateTimeEdit, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN13QDateTimeEditC1ERK8QVariantN9QMetaType4TypeEP7QWidget',
-        self._valueOf(val), parserType.value, self._addressOf(parent)))
+        self._valueOf(val), parserType.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

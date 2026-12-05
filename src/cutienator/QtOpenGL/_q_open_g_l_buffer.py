@@ -291,7 +291,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLBuffer::QOpenGLBuffer()
     self._noteCreation(QOpenGLBuffer, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1Ev'))
+        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1Ev',
+    ))
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -310,7 +311,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLBuffer::QOpenGLBuffer(QOpenGLBuffer::Type type)
     self._noteCreation(QOpenGLBuffer, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1ENS_4TypeE', type.value))
+        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1ENS_4TypeE', type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLBuffer) -> None:
@@ -329,7 +331,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLBuffer::QOpenGLBuffer(const QOpenGLBuffer &other)
     self._noteCreation(QOpenGLBuffer, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1ERKS_', self._valueOf(other)))
+        'QtOpenGL', 'ritual_ZN13QOpenGLBufferC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,7 +426,8 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  void QOpenGLBuffer::release(QOpenGLBuffer::Type type)
     Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN13QOpenGLBuffer7releaseENS_4TypeE', type.value)
+        'QtOpenGL', 'ritual_ZN13QOpenGLBuffer7releaseENS_4TypeE', type.value,
+    )
 
   @overload(int, object, int)
   def read(self, offset: int, data: object, count: int) -> bool:

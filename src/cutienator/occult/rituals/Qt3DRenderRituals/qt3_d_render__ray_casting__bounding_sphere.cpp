@@ -147,3 +147,14 @@ extern "C" Q_DECL_EXPORT
 Qt3DRender::RayCasting::BoundingSphere *ritual_ZN10Qt3DRender10RayCasting14BoundingSphereC1Ev() {
   return new CuteQt3DRender_RayCasting_BoundingSphere();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::RayCasting::BoundingSphere::~BoundingSphere()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender10RayCasting14BoundingSphereD1Ev(
+    Qt3DRender::RayCasting::BoundingSphere *self) {
+  delete self;
+}

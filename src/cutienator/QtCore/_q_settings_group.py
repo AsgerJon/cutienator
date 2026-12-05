@@ -265,7 +265,8 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
     """
     #  QSettingsGroup::QSettingsGroup()
     self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QSettingsGroupC1Ev'))
+        'QtCore', 'ritual_ZN14QSettingsGroupC1Ev',
+    ))
 
   @overload(builtins.str)
   def __init__(self, s: str) -> None:
@@ -283,7 +284,8 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
     """
     #  QSettingsGroup::QSettingsGroup(const QString &s)
     self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QSettingsGroupC1ERK7QString', s))
+        'QtCore', 'ritual_ZN14QSettingsGroupC1ERK7QString', s,
+    ))
 
   @overload(builtins.str, bool)
   def __init__(self, s: str, guessArraySize: bool) -> None:
@@ -304,8 +306,9 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
     """
     #  QSettingsGroup::QSettingsGroup(const QString &s, bool guessArraySize)
     self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QSettingsGroupC1ERK7QStringb', s,
-        guessArraySize))
+        'QtCore', 'ritual_ZN14QSettingsGroupC1ERK7QStringb',
+        s, guessArraySize,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSettingsGroup) -> None:
@@ -324,7 +327,8 @@ class QSettingsGroup(CuteMixin, metaclass=MetaCute):
     """
     #  QSettingsGroup::QSettingsGroup(const QSettingsGroup &other)
     self._noteCreation(QSettingsGroup, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QSettingsGroupC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QSettingsGroupC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

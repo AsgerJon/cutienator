@@ -77,3 +77,72 @@ void ritual_set_14QSSGRhiTexture11samplerDesc(
     const QSSGRhiSamplerDescription *value) {
   self->samplerDesc = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QByteArray, QSSGRhiTexture>: QHash<QByteArray, QSSGRhiTexture>()
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QSSGRhiTexture> *ritual_map_make_QHash_QByteArray_QSSGRhiTexture() {
+  return new QHash<QByteArray, QSSGRhiTexture>();
+}
+
+//  QHash<QByteArray, QSSGRhiTexture>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QByteArray_QSSGRhiTexture(
+    QHash<QByteArray, QSSGRhiTexture> *self,
+    const QByteArray *key,
+    const QSSGRhiTexture *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QByteArray, QSSGRhiTexture>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QByteArray_QSSGRhiTexture(
+    const QHash<QByteArray, QSSGRhiTexture> *self) {
+  return self->size();
+}
+
+//  QHash<QByteArray, QSSGRhiTexture>: the key at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_key_QHash_QByteArray_QSSGRhiTexture(
+    const QHash<QByteArray, QSSGRhiTexture> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QByteArray, QSSGRhiTexture>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSSGRhiTexture *ritual_map_value_QHash_QByteArray_QSSGRhiTexture(
+    const QHash<QByteArray, QSSGRhiTexture> *self,
+    long long index) {
+  return new QSSGRhiTexture(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QByteArray, QSSGRhiTexture>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QByteArray_QSSGRhiTexture(
+    const QHash<QByteArray, QSSGRhiTexture> *self,
+    const QByteArray *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QByteArray, QSSGRhiTexture>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSSGRhiTexture *ritual_map_get_QHash_QByteArray_QSSGRhiTexture(
+    const QHash<QByteArray, QSSGRhiTexture> *self,
+    const QByteArray *key) {
+  return new QSSGRhiTexture(self->value(*key));
+}
+
+//  QHash<QByteArray, QSSGRhiTexture>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QByteArray_QSSGRhiTexture(
+    QHash<QByteArray, QSSGRhiTexture> *self) {
+  delete self;
+}

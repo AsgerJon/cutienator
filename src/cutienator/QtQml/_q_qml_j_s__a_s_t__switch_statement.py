@@ -373,8 +373,9 @@ class SwitchStatement(QQmlJS.AST.Statement):
     self._noteCreation(SwitchStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15SwitchStatementC1EPNS0_14ExpressionNodeEPNS0'
-        '_9CaseBlockE', self._addressOf(pool), self._addressOf(e),
-        self._addressOf(b)))
+        '_9CaseBlockE',
+        self._addressOf(pool), self._addressOf(e), self._addressOf(b),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

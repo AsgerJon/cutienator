@@ -406,3 +406,72 @@ bool ritual_own_ZN16QEventTransition5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(qeventtransition)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qeventtransition)
+
+//  void *QEventTransition::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN16QEventTransition11qt_metacastEPKc(
+    QEventTransition *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QEventTransition::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN16QEventTransition11qt_metacallEN11QMetaObject4CallEiPPv(
+    QEventTransition *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QBindable<QObject *> QEventTransition::bindableEventSource()
+extern "C" Q_DECL_EXPORT
+QBindable<QObject *> *ritual_ZN16QEventTransition19bindableEventSourceEv(
+    QEventTransition *self) {
+  return new QBindable<QObject *>(self->bindableEventSource());
+}
+
+//  QBindable<QEvent::Type> QEventTransition::bindableEventType()
+extern "C" Q_DECL_EXPORT
+QBindable<QEvent::Type> *ritual_ZN16QEventTransition17bindableEventTypeEv(
+    QEventTransition *self) {
+  return new QBindable<QEvent::Type>(self->bindableEventType());
+}
+
+//  QEventTransitionPrivate *QEventTransition::d_func()
+extern "C" Q_DECL_EXPORT
+QEventTransitionPrivate *ritual_ZN16QEventTransition6d_funcEv(
+    QEventTransition *self) {
+  return self->d_func();
+}
+
+//  const QEventTransitionPrivate *QEventTransition::d_func() const
+extern "C" Q_DECL_EXPORT
+const QEventTransitionPrivate *ritual_ZNK16QEventTransition6d_funcEv(
+    const QEventTransition *self) {
+  return self->d_func();
+}
+
+//  a QBindable<QObject *> a ritual of QEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QEventTransition__QBindable_QObject(
+    QBindable<QObject *> *self) {
+  delete self;
+}
+
+//  a QBindable<QEvent::Type> a ritual of QEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QEventTransition__QBindable_QEvent_Type(
+    QBindable<QEvent::Type> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qeventtransition)

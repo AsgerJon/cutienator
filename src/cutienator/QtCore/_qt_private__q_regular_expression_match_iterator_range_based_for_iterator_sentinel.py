@@ -147,7 +147,8 @@ class QRegularExpressionMatchIteratorRangeBasedForIteratorSentinel(CuteMixin, me
         lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN9QtPrivate60QRegularExpressionMatchIteratorRangeBased'
-            'ForIteratorSentinelC1Ev'))
+            'ForIteratorSentinelC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(
@@ -183,7 +184,9 @@ class QRegularExpressionMatchIteratorRangeBasedForIteratorSentinel(CuteMixin, me
         lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN9QtPrivate60QRegularExpressionMatchIteratorRangeBased'
-            'ForIteratorSentinelC1ERKS0_', self._valueOf(other)))
+            'ForIteratorSentinelC1ERKS0_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

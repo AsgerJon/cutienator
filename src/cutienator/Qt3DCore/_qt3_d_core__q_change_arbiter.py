@@ -130,7 +130,8 @@ class QChangeArbiter(QObject):
     #      n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore14QChangeArbiter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +374,8 @@ class QChangeArbiter(QObject):
     #  Qt3DCore::QChangeArbiter::QChangeArbiter(QObject *parent)
     self._noteCreation(QChangeArbiter, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore14QChangeArbiterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -145,7 +145,8 @@ class QAccelerometerPrivate(QSensorPrivate):
     """
     #  QAccelerometerPrivate::QAccelerometerPrivate()
     self._noteCreation(QAccelerometerPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN21QAccelerometerPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN21QAccelerometerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

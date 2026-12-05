@@ -75,3 +75,14 @@ void ritual_set_24QStringTokenizerBaseBase15tokenizer_state5extra(
     qsizetype value) {
   self->extra = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QStringTokenizerBaseBase::tokenizer_state::~tokenizer_state()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateD1Ev(
+    QStringTokenizerBaseBase::tokenizer_state *self) {
+  delete self;
+}

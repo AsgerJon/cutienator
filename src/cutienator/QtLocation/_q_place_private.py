@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QMap, QSharedData
-from . import QLocation
+from . import QLocation, QPlaceContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,7 +58,9 @@ class QPlacePrivate(QSharedData):
   'attribution', 'setAttribution', 'visibility', 'setVisibility', 'icon',
   'setIcon', 'detailsFetched', 'setDetailsFetched', 'extendedAttributes',
   'extendedAttribute'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QPlacePrivate that Python can read are attributes, 1 in all:
+  'm_contentCounts'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -262,7 +266,7 @@ class QPlacePrivate(QSharedData):
       ),
       'extendedAttributes': (
           ('_ZNK13QPlacePrivate18extendedAttributesEv',
-           ('address', 'map', 'QMap|str|QtLocation:QPlaceAttribute'),
+           ('address', 'map', 'QMap|text|QtLocation:QPlaceAttribute'),
            ()),
       ),
       'extendedAttribute': (
@@ -279,12 +283,33 @@ class QPlacePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlacePrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_contentCounts = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_contentCounts.GET
+  def _getM_contentCounts(self) -> QMap[QPlaceContent.Type, int]:
+    """
+    Reads Qt's data member 'QMap<QPlaceContent::Type, int>
+    QPlacePrivate::m_contentCounts' in place: what it gives stands for the
+    member itself, and a change made through it changes this QPlacePrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QPlaceContent::Type, int>
+    #      QPlacePrivate::m_contentCounts
+    address = self.uglySide.call(
+        'ritual_get_13QPlacePrivate15m_contentCounts',
+    )
+    return QMap[QPlaceContent.Type, int]._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -515,6 +540,27 @@ class QPlacePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_contentCounts.SET
+  def _setM_contentCounts(
+      self,
+      value: QMap[QPlaceContent.Type, int],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QPlaceContent::Type, int>
+    QPlacePrivate::m_contentCounts'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[QPlaceContent.Type, int](value)
+    if not isinstance(value, QMap[QPlaceContent.Type, int]):
+      raise TypeException(
+          'm_contentCounts', value, QMap[QPlaceContent.Type, int])
+    #  writes the data member QMap<QPlaceContent::Type, int>
+    #      QPlacePrivate::m_contentCounts
+    self.uglySide.call(
+        'ritual_set_13QPlacePrivate15m_contentCounts', self._valueOf(value),
+    )
 
   @overload(QList[QPlaceCategory])
   @abstract

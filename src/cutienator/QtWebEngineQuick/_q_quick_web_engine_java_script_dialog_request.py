@@ -172,7 +172,8 @@ class QQuickWebEngineJavaScriptDialogRequest(QObject):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN38QQuickWebEngineJavaScriptDialogRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

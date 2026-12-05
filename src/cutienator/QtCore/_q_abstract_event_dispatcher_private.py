@@ -111,7 +111,8 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
     #  Qt::TimerId QAbstractEventDispatcherPrivate::allocateTimerId()
     return Qt.TimerId(Rituals.callFrom(
         'QtCore',
-        'ritual_ZN31QAbstractEventDispatcherPrivate15allocateTimerIdEv'))
+        'ritual_ZN31QAbstractEventDispatcherPrivate15allocateTimerIdEv',
+    ))
 
   @staticmethod
   @overload(int)
@@ -132,7 +133,9 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
     #  void QAbstractEventDispatcherPrivate::releaseTimerId(int id)
     Rituals.callFrom(
         'QtCore',
-        'ritual_ZN31QAbstractEventDispatcherPrivate14releaseTimerIdEi', id)
+        'ritual_ZN31QAbstractEventDispatcherPrivate14releaseTimerIdEi',
+        id,
+    )
 
   @staticmethod
   @overload(Qt.TimerId)
@@ -154,7 +157,9 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN31QAbstractEventDispatcherPrivate14releaseTimerIdEN2Qt7Ti'
-        'merIdE', id.value)
+        'merIdE',
+        id.value,
+    )
 
   @staticmethod
   @overload(QAbstractEventDispatcher)
@@ -188,7 +193,9 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN31QAbstractEventDispatcherPrivate3getEP24QAbstractEventDi'
-        'spatcher', CuteMixin._addressOf(o))
+        'spatcher',
+        CuteMixin._addressOf(o),
+    )
     return QAbstractEventDispatcherPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,7 +322,8 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
     #  QAbstractEventDispatcherPrivate::QAbstractEventDispatcherPrivate()
     self._noteCreation(
         QAbstractEventDispatcherPrivate, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN31QAbstractEventDispatcherPrivateC1Ev'))
+            'QtCore', 'ritual_ZN31QAbstractEventDispatcherPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

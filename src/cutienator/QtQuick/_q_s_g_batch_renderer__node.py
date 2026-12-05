@@ -584,7 +584,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::Node::Node()
     self._noteCreation(Node, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGBatchRenderer4NodeC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer4NodeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Node) -> None:
@@ -604,7 +605,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     #  QSGBatchRenderer::Node::Node(const QSGBatchRenderer::Node &other)
     self._noteCreation(Node, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGBatchRenderer4NodeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -672,7 +674,7 @@ class Node(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QSet<QSGBatchRenderer::Node *>': the set of QSGBatchRenderer::Node,
 #  which 'QSet[Node]' gives. It is made here, so that there is one as soon as
 #  there can be a QSGBatchRenderer::Node.
-QSet.createKind(
+QSet.createSpecialization(
     Node, 'address',
     make='ritual_qset_make_QSGBatchRenderer__Node_ptr',
     add='ritual_qset_add_QSGBatchRenderer__Node_ptr',

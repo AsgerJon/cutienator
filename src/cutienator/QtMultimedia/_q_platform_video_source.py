@@ -128,7 +128,8 @@ class QPlatformVideoSource(QObject):
     #  QString QPlatformVideoSource::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN20QPlatformVideoSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,7 +388,8 @@ class QPlatformVideoSource(QObject):
     """
     #  QPlatformVideoSource::QPlatformVideoSource()
     self._noteCreation(QPlatformVideoSource, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN20QPlatformVideoSourceC1Ev'))
+        'QtMultimedia', 'ritual_ZN20QPlatformVideoSourceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

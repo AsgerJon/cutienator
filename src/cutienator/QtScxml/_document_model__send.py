@@ -435,7 +435,8 @@ class Send(DocumentModel.Instruction):
     #  DocumentModel::Send::Send(const XmlLocation &xmlLocation)
     self._noteCreation(Send, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel4SendC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

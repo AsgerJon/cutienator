@@ -102,7 +102,8 @@ class QScopedPropertyUpdateGroup(CuteMixin, metaclass=MetaCute):
     """
     #  QScopedPropertyUpdateGroup::QScopedPropertyUpdateGroup()
     self._noteCreation(QScopedPropertyUpdateGroup, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN26QScopedPropertyUpdateGroupC1Ev'))
+        'QtCore', 'ritual_ZN26QScopedPropertyUpdateGroupC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

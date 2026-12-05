@@ -50,6 +50,12 @@
     ],
     "ritual_set_26QOpenGLContextGroupPrivate17m_pendingDeletion": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLContextGroupPrivate11m_resources": [
+      "address", "address"
+    ],
+    "ritual_set_26QOpenGLContextGroupPrivate11m_resources": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -324,7 +324,8 @@ class QSGMaterial(CuteMixin, metaclass=MetaCute):
     """
     #  QSGMaterial::QSGMaterial()
     self._noteCreation(QSGMaterial, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN11QSGMaterialC1Ev'))
+        'QtQuick', 'ritual_ZN11QSGMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

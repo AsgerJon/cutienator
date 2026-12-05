@@ -12,3 +12,15 @@ extern "C" Q_DECL_EXPORT
 QtMultimediaPrivate::QRtAudioEngine::StopNotification *ritual_ZN19QtMultimediaPrivate14QRtAudioEngine16StopNotificationC1Ev() {
   return new QtMultimediaPrivate::QRtAudioEngine::StopNotification();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QtMultimediaPrivate::QRtAudioEngine::StopNotification::~StopNotification(
+//      )
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QtMultimediaPrivate14QRtAudioEngine16StopNotificationD1Ev(
+    QtMultimediaPrivate::QRtAudioEngine::StopNotification *self) {
+  delete self;
+}

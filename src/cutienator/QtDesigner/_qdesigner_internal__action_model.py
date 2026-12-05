@@ -168,7 +168,8 @@ class ActionModel(QStandardItemModel):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11ActionModel2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QAction)
@@ -200,7 +201,9 @@ class ActionModel(QStandardItemModel):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11ActionModel17associatedWidgetsEPK7Q'
-        'Action', CuteMixin._addressOf(action))
+        'Action',
+        CuteMixin._addressOf(action),
+    )
     from ..QtWidgets import QWidget
     return QList[QWidget]._cuteOwning(address)
 
@@ -245,8 +248,9 @@ class ActionModel(QStandardItemModel):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11ActionModel14actionShortCutEP28QDes'
-        'ignerFormEditorInterfaceP7QAction', CuteMixin._addressOf(core),
-        CuteMixin._addressOf(action))
+        'ignerFormEditorInterfaceP7QAction',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(action),
+    )
     return qdesigner_internal.PropertySheetKeySequenceValue._cuteOwning(address)
 
   @staticmethod
@@ -284,7 +288,8 @@ class ActionModel(QStandardItemModel):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11ActionModel14actionShortCutEPK31QDe'
         'signerPropertySheetExtension',
-        CuteMixin._addressOf(ps, 'QDesignerPropertySheetExtension'))
+        CuteMixin._addressOf(ps, 'QDesignerPropertySheetExtension'),
+    )
     return qdesigner_internal.PropertySheetKeySequenceValue._cuteOwning(address)
 
   @staticmethod
@@ -342,7 +347,8 @@ class ActionModel(QStandardItemModel):
         'ritual_ZN18qdesigner_internal11ActionModel8setItemsEP28QDesignerFo'
         'rmEditorInterfaceP7QActionRK5QIconR5QListIP13QStandardItemE',
         CuteMixin._addressOf(core), CuteMixin._addressOf(a),
-        CuteMixin._valueOf(defaultIcon), CuteMixin._valueOf(sl))
+        CuteMixin._valueOf(defaultIcon), CuteMixin._valueOf(sl),
+    )
     return sl
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,7 +659,8 @@ class ActionModel(QStandardItemModel):
     self._noteCreation(ActionModel, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11ActionModelC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

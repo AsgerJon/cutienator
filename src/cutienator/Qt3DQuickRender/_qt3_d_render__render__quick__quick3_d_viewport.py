@@ -126,7 +126,8 @@ class Quick3DViewport(QObject):
     return Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick15Quick3DViewport2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,7 +217,8 @@ class Quick3DViewport(QObject):
     self._noteCreation(Quick3DViewport, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick15Quick3DViewportC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

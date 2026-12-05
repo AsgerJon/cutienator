@@ -45,6 +45,15 @@
     "ritual_get_11QDomBuilder10entityName": ["text", "address"],
     "ritual_set_11QDomBuilder10entityName": ["nothing", "address", "text"],
     "ritual_get_11QDomBuilder12parseOptions": ["int", "address"],
-    "ritual_set_11QDomBuilder12parseOptions": ["nothing", "address", "int"]
+    "ritual_set_11QDomBuilder12parseOptions": ["nothing", "address", "int"],
+    "ritual_ZN11QDomBuilder18externalEntityDeclERK7QStringS2_S2_": [
+      "bool", "address", "text", "text", "text"
+    ],
+    "ritual_ZN11QDomBuilder12notationDeclERK7QStringS2_S2_": [
+      "bool", "address", "text", "text", "text"
+    ],
+    "ritual_ZN11QDomBuilder18unparsedEntityDeclERK7QStringS2_S2_S2_": [
+      "bool", "address", "text", "text", "text", "text"
+    ]
   }
 }

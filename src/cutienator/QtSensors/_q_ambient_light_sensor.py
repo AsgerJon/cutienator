@@ -117,7 +117,8 @@ class QAmbientLightSensor(QSensor):
     #  QString QAmbientLightSensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN19QAmbientLightSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +222,8 @@ class QAmbientLightSensor(QSensor):
     #  QAmbientLightSensor::QAmbientLightSensor(QObject *parent)
     self._noteCreation(QAmbientLightSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN19QAmbientLightSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

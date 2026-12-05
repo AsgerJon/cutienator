@@ -149,7 +149,8 @@ class QQuickPalette(QQuickColorGroup):
     #  QString QQuickPalette::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QQuickPalette2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def defaultCurrentGroup() -> QPalette.ColorGroup:
@@ -169,7 +170,8 @@ class QQuickPalette(QQuickColorGroup):
     """
     #  QPalette::ColorGroup QQuickPalette::defaultCurrentGroup()
     return QPalette.ColorGroup(Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QQuickPalette19defaultCurrentGroupEv'))
+        'QtQuick', 'ritual_ZN13QQuickPalette19defaultCurrentGroupEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,7 +505,8 @@ class QQuickPalette(QQuickColorGroup):
     #  QQuickPalette::QQuickPalette(QObject *parent)
     self._noteCreation(QQuickPalette, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QQuickPaletteC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

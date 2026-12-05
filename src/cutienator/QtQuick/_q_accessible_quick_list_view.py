@@ -273,7 +273,8 @@ class QAccessibleQuickListView(QAccessibleQuickItem, QAccessibleViewportInterfac
     #      *listView)
     self._noteCreation(QAccessibleQuickListView, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QAccessibleQuickListViewC1EP14QQuickListView',
-        self._addressOf(listView)))
+        self._addressOf(listView),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

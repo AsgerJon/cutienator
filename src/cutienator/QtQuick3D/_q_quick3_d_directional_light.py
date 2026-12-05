@@ -139,7 +139,8 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
     #      n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN24QQuick3DDirectionalLight2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -586,7 +587,8 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
     #      *parent)
     self._noteCreation(QQuick3DDirectionalLight, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN24QQuick3DDirectionalLightC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

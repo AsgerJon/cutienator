@@ -127,7 +127,7 @@ class QWaylandXdgToplevel(QObject):
   #  QWaylandXdgToplevel::State, which 'QList[State]' gives. It is made here,
   #  so that there is one as soon as there can be a
   #  QWaylandXdgToplevel::State.
-  QList.createKind(
+  QList.createSpecialization(
       State, 'enum',
       make='ritual_list_make_QWaylandXdgToplevel__State',
       add='ritual_list_add_QWaylandXdgToplevel__State',
@@ -180,7 +180,8 @@ class QWaylandXdgToplevel(QObject):
     #  QString QWaylandXdgToplevel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN19QWaylandXdgToplevel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def role() -> Optional[QWaylandSurfaceRole]:
@@ -198,7 +199,8 @@ class QWaylandXdgToplevel(QObject):
     """
     #  QWaylandSurfaceRole *QWaylandXdgToplevel::role()
     address = Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN19QWaylandXdgToplevel4roleEv')
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandXdgToplevel4roleEv',
+    )
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
@@ -232,7 +234,8 @@ class QWaylandXdgToplevel(QObject):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgToplevel12fromResourceEP11wl_resource',
-        resource)
+        resource,
+    )
     return QWaylandXdgToplevel._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -651,7 +654,9 @@ class QWaylandXdgToplevel(QObject):
     self._noteCreation(QWaylandXdgToplevel, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandXdgToplevelC1EP18QWaylandXdgSurfaceR16QWaylandR'
-        'esource', self._addressOf(xdgSurface), self._addressOf(resource)))
+        'esource',
+        self._addressOf(xdgSurface), self._addressOf(resource),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

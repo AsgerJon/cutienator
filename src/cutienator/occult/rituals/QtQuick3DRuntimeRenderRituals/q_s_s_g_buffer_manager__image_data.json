@@ -19,6 +19,12 @@
     ],
     "ritual_set_17QSSGBufferManager9ImageData7version": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QSSGBufferManager9ImageData11usageCounts": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGBufferManager9ImageData11usageCounts": [
+      "nothing", "address", "address"
     ]
   }
 }

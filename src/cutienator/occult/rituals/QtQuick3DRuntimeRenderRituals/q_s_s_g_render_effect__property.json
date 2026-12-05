@@ -32,6 +32,15 @@
     "ritual_get_16QSSGRenderEffect8Property3pid": ["int", "address"],
     "ritual_set_16QSSGRenderEffect8Property3pid": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_list_make_QSSGRenderEffect__Property": ["address"],
+    "ritual_list_add_QSSGRenderEffect__Property": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGRenderEffect__Property": ["long long", "address"],
+    "ritual_list_at_QSSGRenderEffect__Property": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGRenderEffect__Property": ["nothing", "address"]
   }
 }

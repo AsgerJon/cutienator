@@ -79,6 +79,9 @@
     ],
     "ritual_ZN3QV414ArrayPrototype18method_get_speciesEPKNS_14FunctionObjectEPKNS_5ValueES6_i": [
       "unsigned long long", "address", "address", "address", "int"
+    ],
+    "ritual_ZN3QV414ArrayPrototype11method_sortEPKNS_14FunctionObjectEPKNS_5ValueES6_i": [
+      "unsigned long long", "address", "address", "address", "int"
     ]
   }
 }

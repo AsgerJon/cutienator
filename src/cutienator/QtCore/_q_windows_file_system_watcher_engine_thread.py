@@ -133,7 +133,8 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN37QWindowsFileSystemWatcherEngineThread2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,8 +247,8 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
     #      QWindowsFileSystemWatcherEngineThread()
     self._noteCreation(
         QWindowsFileSystemWatcherEngineThread, lambda: Rituals.callFrom(
-            'QtCore',
-            'ritual_ZN37QWindowsFileSystemWatcherEngineThreadC1Ev'))
+            'QtCore', 'ritual_ZN37QWindowsFileSystemWatcherEngineThreadC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,7 +366,7 @@ class QWindowsFileSystemWatcherEngineThread(QThread):
 #  'QList[QWindowsFileSystemWatcherEngineThread]' gives. It is made here, so
 #  that there is one as soon as there can be a
 #  QWindowsFileSystemWatcherEngineThread.
-QList.createKind(
+QList.createSpecialization(
     QWindowsFileSystemWatcherEngineThread, 'address',
     make='ritual_list_make_QWindowsFileSystemWatcherEngineThread_ptr',
     add='ritual_list_add_QWindowsFileSystemWatcherEngineThread_ptr',

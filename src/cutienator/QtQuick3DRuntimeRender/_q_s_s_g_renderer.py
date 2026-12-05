@@ -540,7 +540,8 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderer::QSSGRenderer()
     self._noteCreation(QSSGRenderer, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN12QSSGRendererC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN12QSSGRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

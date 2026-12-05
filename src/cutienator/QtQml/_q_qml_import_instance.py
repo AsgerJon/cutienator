@@ -138,7 +138,8 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN18QQmlImportInstance19getVersionedScriptsERK5QListIN13QQm'
         'lDirParser6ScriptEE13QTypeRevision',
-        CuteMixin._valueOf(qmldirscripts), CuteMixin._valueOf(version))
+        CuteMixin._valueOf(qmldirscripts), CuteMixin._valueOf(version),
+    )
     return QList[QQmlDirParser.Script]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,7 +402,8 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlImportInstance::QQmlImportInstance()
     self._noteCreation(QQmlImportInstance, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlImportInstanceC1Ev'))
+        'QtQml', 'ritual_ZN18QQmlImportInstanceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlImportInstance) -> None:
@@ -424,7 +426,8 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlImportInstance, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlImportInstanceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,7 +492,7 @@ class QQmlImportInstance(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlImportInstance *>': the list of QQmlImportInstance, which
 #  'QList[QQmlImportInstance]' gives. It is made here, so that there is one
 #  as soon as there can be a QQmlImportInstance.
-QList.createKind(
+QList.createSpecialization(
     QQmlImportInstance, 'address',
     make='ritual_list_make_QQmlImportInstance_ptr',
     add='ritual_list_add_QQmlImportInstance_ptr',

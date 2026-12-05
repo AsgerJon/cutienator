@@ -265,8 +265,9 @@ class QOpenGLCachedTexture(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLCachedTexture, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN20QOpenGLCachedTextureC1Ej6QFlagsIN22QOpenGLTextureUpload'
-        'er10BindOptionEEP14QOpenGLContext', id, options.value,
-        self._addressOf(context)))
+        'er10BindOptionEEP14QOpenGLContext',
+        id, options.value, self._addressOf(context),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLCachedTexture) -> None:
@@ -289,7 +290,8 @@ class QOpenGLCachedTexture(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpenGLCachedTexture, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN20QOpenGLCachedTextureC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

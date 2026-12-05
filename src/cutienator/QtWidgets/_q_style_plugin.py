@@ -116,7 +116,8 @@ class QStylePlugin(QObject):
     #  QString QStylePlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QStylePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,7 +212,8 @@ class QStylePlugin(QObject):
     #  QStylePlugin::QStylePlugin(QObject *parent)
     self._noteCreation(QStylePlugin, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QStylePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

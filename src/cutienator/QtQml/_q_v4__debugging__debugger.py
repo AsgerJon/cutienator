@@ -123,7 +123,8 @@ class Debugger(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49Debugging8Debugger2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,7 +246,8 @@ class Debugger(QObject):
     """
     #  QV4::Debugging::Debugger::Debugger()
     self._noteCreation(Debugger, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV49Debugging8DebuggerC1Ev'))
+        'QtQml', 'ritual_ZN3QV49Debugging8DebuggerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

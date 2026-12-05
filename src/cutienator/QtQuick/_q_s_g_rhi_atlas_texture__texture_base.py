@@ -391,7 +391,7 @@ class TextureBase(QSGTexture):
 #  QSGRhiAtlasTexture::TextureBase, which 'QList[TextureBase]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QSGRhiAtlasTexture::TextureBase.
-QList.createKind(
+QList.createSpecialization(
     TextureBase, 'address',
     make='ritual_list_make_QSGRhiAtlasTexture__TextureBase_ptr',
     add='ritual_list_add_QSGRhiAtlasTexture__TextureBase_ptr',

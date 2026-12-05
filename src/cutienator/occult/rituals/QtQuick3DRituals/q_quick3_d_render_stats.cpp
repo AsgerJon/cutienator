@@ -742,3 +742,37 @@ void ritual_set_19QQuick3DRenderStats17m_graphicsApiName(
     const QString *value) {
   self->m_graphicsApiName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member Results QQuick3DRenderStats::m_results
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderStats::Results *ritual_get_19QQuick3DRenderStats9m_results(
+    QQuick3DRenderStats *self) {
+  return &self->m_results;
+}
+
+//  writes the data member Results QQuick3DRenderStats::m_results
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats9m_results(
+    QQuick3DRenderStats *self,
+    const QQuick3DRenderStats::Results *value) {
+  self->m_results = *value;
+}
+
+//  reads the data member Results QQuick3DRenderStats::m_notifiedResults
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderStats::Results *ritual_get_19QQuick3DRenderStats17m_notifiedResults(
+    QQuick3DRenderStats *self) {
+  return &self->m_notifiedResults;
+}
+
+//  writes the data member Results QQuick3DRenderStats::m_notifiedResults
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DRenderStats17m_notifiedResults(
+    QQuick3DRenderStats *self,
+    const QQuick3DRenderStats::Results *value) {
+  self->m_notifiedResults = *value;
+}

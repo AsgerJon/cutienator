@@ -598,3 +598,26 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_14QQmlJSImporter7m_flags(QQmlJSImporter *self, int value) {
   self->m_flags = QFlags<QQmlJSImporterFlag>::fromInt(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<AvailableTypes>
+//      QQmlJSImporter::m_builtins
+extern "C" Q_DECL_EXPORT
+QQmlJSImporter::AvailableTypes *ritual_get_14QQmlJSImporter10m_builtins(
+    QQmlJSImporter *self) {
+  return [](std::optional<QQmlJSImporter::AvailableTypes> given) -> QQmlJSImporter::AvailableTypes * {
+    return given ? new QQmlJSImporter::AvailableTypes(std::move(*given)) : nullptr;
+  }(self->m_builtins);
+}
+
+//  writes the data member std::optional<AvailableTypes>
+//      QQmlJSImporter::m_builtins
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter10m_builtins(
+    QQmlJSImporter *self,
+    const QQmlJSImporter::AvailableTypes *value) {
+  self->m_builtins = value ? std::optional<QQmlJSImporter::AvailableTypes>(*value) : std::optional<QQmlJSImporter::AvailableTypes>();
+}

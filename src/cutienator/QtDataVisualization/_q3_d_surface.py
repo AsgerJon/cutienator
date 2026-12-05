@@ -129,7 +129,8 @@ class Q3DSurface(QAbstract3DGraph):
     #  QString Q3DSurface::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN10Q3DSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,7 +446,8 @@ class Q3DSurface(QAbstract3DGraph):
     self._noteCreation(Q3DSurface, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN10Q3DSurfaceC1EPK14QSurfaceFormatP7QWindow',
-        self._addressOf(format), self._addressOf(parent)))
+        self._addressOf(format), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

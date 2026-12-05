@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DMaterial, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -334,7 +335,8 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
     #      int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN26QQuick3DPrincipledMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(float)
@@ -355,7 +357,9 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
     #  float QQuick3DPrincipledMaterial::ensureNormalized(float val)
     return Rituals.callFrom(
         'QtQuick3D',
-        'ritual_ZN26QQuick3DPrincipledMaterial16ensureNormalizedEf', val)
+        'ritual_ZN26QQuick3DPrincipledMaterial16ensureNormalizedEf',
+        val,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5592,7 +5596,8 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
     self._noteCreation(QQuick3DPrincipledMaterial, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN26QQuick3DPrincipledMaterialC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7486,3 +7491,17 @@ class QQuick3DPrincipledMaterial(QQuick3DMaterial):
         "&QQuick3DPrincipledMaterial::thicknessChannel() const': gives "
         "'QQuick3DMaterial::TextureChannelMapping', which has no cute class "
         "yet.")
+
+
+#  Qt's 'QList<QQuick3DPrincipledMaterial *>': the list of
+#  QQuick3DPrincipledMaterial, which 'QList[QQuick3DPrincipledMaterial]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QQuick3DPrincipledMaterial.
+QList.createSpecialization(
+    QQuick3DPrincipledMaterial, 'address',
+    make='ritual_list_make_QQuick3DPrincipledMaterial_ptr',
+    add='ritual_list_add_QQuick3DPrincipledMaterial_ptr',
+    size='ritual_list_size_QQuick3DPrincipledMaterial_ptr',
+    at='ritual_list_at_QQuick3DPrincipledMaterial_ptr',
+    drop='ritual_list_drop_QQuick3DPrincipledMaterial_ptr',
+)

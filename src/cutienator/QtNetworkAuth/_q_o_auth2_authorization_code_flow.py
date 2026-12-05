@@ -15,13 +15,13 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMultiMap, QObject
 from . import QAbstractOAuth2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject, QUrl
+  from ..QtCore import QMetaObject, QUrl, QVariant
   from ..QtNetwork import QNetworkAccessManager
   from . import QOAuth2AuthorizationCodeFlowPrivate
 else:
@@ -30,6 +30,7 @@ else:
   #  see 'WAIT'.
   QNetworkAccessManager = WAIT['QNetworkAccessManager']
   QUrl = WAIT['QUrl']
+  QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,11 +50,12 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   -----------
 
   Every function of Qt's QOAuth2AuthorizationCodeFlow that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject', 'tr',
+  that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'accessTokenUrl', 'setAccessTokenUrl', 'setPkceMethod', 'pkceMethod',
   'grant', 'refreshAccessToken', 'refreshTokensImplementation',
-  'requestAccessToken', 'accessTokenUrlChanged', 'd_func'. It can be made
-  from Python, in 5 ways; see '__init__'.
+  'buildAuthenticateUrl', 'requestAccessToken', 'resourceOwnerAuthorization',
+  'accessTokenUrlChanged', 'd_func'. It can be made from Python, in 5 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,12 +66,6 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QOAuth2AuthorizationCodeFlow::~QOAuth2AuthorizationCodeFlow()': the
     destructor: Python never removes a C++ QOAuth2AuthorizationCodeFlow.
-  - Qt's 'QUrl QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const
-    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
-    QVariant>', which has no cute class yet.
-  - Qt's 'void QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(const
-    QUrl &url, const QMultiMap<QString, QVariant> &parameters)': names
-    'QMultiMap<QString, QVariant>', which has no cute class yet.
   - Qt's 'const QOAuth2AuthorizationCodeFlowPrivate
     *QOAuth2AuthorizationCodeFlow::d_func() const': takes in Python what
     'QOAuth2AuthorizationCodeFlowPrivate
@@ -94,9 +90,6 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
   - Qt tells when it has removed the C++ QOAuth2AuthorizationCodeFlow. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QOAuth2AuthorizationCodeFlow that has no cute function
-    yet, 'buildAuthenticateUrl', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOAuth2AuthorizationCodeFlow, each a class in
@@ -161,7 +154,8 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     return Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN28QOAuth2AuthorizationCodeFlow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,9 +347,10 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     self._noteCreation(
         QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP21QNetworkAccessMana'
-            'ger' 'P7QObject', self._addressOf(manager),
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP21QNetworkAccessMan'
+            'agerP7QObject',
+            self._addressOf(manager), self._addressOf(parent, 'QObject'),
+        ))
 
   @overload()
   @overload(QObject)
@@ -382,7 +377,8 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
         QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN28QOAuth2AuthorizationCodeFlowC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(str, QNetworkAccessManager)
   @overload(str, NoneType)
@@ -425,9 +421,11 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     self._noteCreation(
         QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringP21QNetwork'
-            'Acc' 'essManagerP7QObject', clientIdentifier,
-            self._addressOf(manager), self._addressOf(parent, 'QObject')))
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringP21QNetwor'
+            'kAccessManagerP7QObject',
+            clientIdentifier, self._addressOf(manager),
+            self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(QUrl, QUrl, QNetworkAccessManager)
   @overload(QUrl, QUrl, NoneType)
@@ -474,10 +472,11 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     self._noteCreation(
         QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK4QUrlS2_P21QNetwork'
-            'Acc' 'essManagerP7QObject', self._valueOf(authorizationUrl),
-            self._valueOf(accessTokenUrl), self._addressOf(manager),
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK4QUrlS2_P21QNetwor'
+            'kAccessManagerP7QObject',
+            self._valueOf(authorizationUrl), self._valueOf(accessTokenUrl),
+            self._addressOf(manager), self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(str, QUrl, QUrl, QNetworkAccessManager)
   @overload(str, QUrl, QUrl, NoneType)
@@ -530,10 +529,12 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     self._noteCreation(
         QOAuth2AuthorizationCodeFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringRK4QUrlS5_P'
-            '21Q' 'NetworkAccessManagerP7QObject', clientIdentifier,
-            self._valueOf(authorizationUrl), self._valueOf(accessTokenUrl),
-            self._addressOf(manager), self._addressOf(parent, 'QObject')))
+            'ritual_ZN28QOAuth2AuthorizationCodeFlowC1ERK7QStringRK4QUrlS5_'
+            'P21QNetworkAccessManagerP7QObject',
+            clientIdentifier, self._valueOf(authorizationUrl),
+            self._valueOf(accessTokenUrl), self._addressOf(manager),
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,6 +595,47 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
         'onEv',
     )
 
+  @overload()
+  @overload(QMultiMap[str, QVariant])
+  def buildAuthenticateUrl(
+      self,
+      parameters: Optional[QMultiMap[str, QVariant]] = None,
+  ) -> QUrl:
+    """
+    Calls Qt's 'QUrl QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const
+    QMultiMap<QString, QVariant> &parameters)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html
+
+    Parameters
+    ----------
+
+    parameters : Optional[QMultiMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new 'QMultiMap[str,
+      QVariant]()' is then passed on.
+
+    Returns
+    -------
+
+    QUrl
+      A new cute QUrl around the copy Qt gave back. Python owns it.
+    """
+    #  QUrl QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const
+    #      QMultiMap<QString, QVariant> &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMultiMap[str, QVariant]()
+    address = self.uglySide.call(
+        'ritual_ZN28QOAuth2AuthorizationCodeFlow20buildAuthenticateUrlERK9Q'
+        'MultiMapI7QString8QVariantE',
+        self._valueOf(parameters),
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteOwning(address)
+
   @overload(str)
   def requestAccessToken(self, code: str) -> None:
     """
@@ -616,6 +658,47 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
         'ring',
         code,
     )
+
+  @overload(QUrl)
+  @overload(QUrl, QMultiMap[str, QVariant])
+  def resourceOwnerAuthorization(
+      self,
+      url: QUrl,
+      parameters: Optional[QMultiMap[str, QVariant]] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(const QUrl &url,
+    const QMultiMap<QString, QVariant> &parameters)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth2authorizationcodeflow.html
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : Optional[QMultiMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new 'QMultiMap[str,
+      QVariant]()' is then passed on.
+    """
+    #  void QOAuth2AuthorizationCodeFlow::resourceOwnerAuthorization(const
+    #      QUrl &url, const QMultiMap<QString, QVariant> &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMultiMap[str, QVariant]()
+    ritual = (
+        'ritual_ZN28QOAuth2AuthorizationCodeFlow26resourceOwnerAuthorizatio'
+        'nERK4QUrlRK9QMultiMapI7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QOAuth2AuthorizationCodeFlow26resourceOwnerAuthor'
+          'izationERK4QUrlRK9QMultiMapI7QString8QVariantE')
+    self.uglySide.call(ritual, self._valueOf(url), self._valueOf(parameters))
 
   @overload(QUrl)
   def accessTokenUrlChanged(self, accessTokenUrl: QUrl) -> None:
@@ -663,17 +746,3 @@ class QOAuth2AuthorizationCodeFlow(QAbstractOAuth2):
     )
     from . import QOAuth2AuthorizationCodeFlowPrivate
     return QOAuth2AuthorizationCodeFlowPrivate._cuteAt(address)
-
-  @staticmethod
-  def buildAuthenticateUrl(*__, **_) -> Never:
-    """
-    Qt's 'QUrl QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const
-    QMultiMap<QString, QVariant> &parameters)': names 'QMultiMap<QString,
-    QVariant>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOAuth2AuthorizationCodeFlow.buildAuthenticateUrl' has no cute "
-        "function yet. Qt's 'QUrl "
-        "QOAuth2AuthorizationCodeFlow::buildAuthenticateUrl(const "
-        "QMultiMap<QString, QVariant> &parameters)': names "
-        "'QMultiMap<QString, QVariant>', which has no cute class yet.")

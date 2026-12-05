@@ -278,7 +278,8 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
     #      QPairVariantInterfaceImpl()
     self._noteCreation(QPairVariantInterfaceImpl, lambda: Rituals.callFrom(
         'QtCore',
-        'ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImplC1Ev'))
+        'ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImplC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPairVariantInterfaceImpl) -> None:
@@ -304,7 +305,8 @@ class QPairVariantInterfaceImpl(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPairVariantInterfaceImpl, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImplC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

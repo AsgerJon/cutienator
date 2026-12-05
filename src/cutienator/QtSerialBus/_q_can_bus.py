@@ -117,8 +117,9 @@ class QCanBus(QObject):
     """
     #  QString QCanBus::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN7QCanBus2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtSerialBus', 'ritual_ZN7QCanBus2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QCanBus]:
@@ -352,7 +353,8 @@ class QCanBus(QObject):
     #  QCanBus::QCanBus(QObject *parent)
     self._noteCreation(QCanBus, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN7QCanBusC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

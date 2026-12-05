@@ -150,7 +150,8 @@ class QQmlRefCount(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlRefCount::QQmlRefCount()
     self._noteCreation(QQmlRefCount, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlRefCountC1Ev'))
+        'QtQml', 'ritual_ZN12QQmlRefCountC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

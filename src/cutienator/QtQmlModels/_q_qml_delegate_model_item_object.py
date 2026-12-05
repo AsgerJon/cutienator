@@ -91,7 +91,9 @@ class QQmlDelegateModelItemObject(QV4.Object):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN27QQmlDelegateModelItemObject14virtualDestroyEPN3QV44Heap'
-        '4BaseE', CuteMixin._addressOf(b))
+        '4BaseE',
+        CuteMixin._addressOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

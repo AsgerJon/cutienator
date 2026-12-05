@@ -167,7 +167,8 @@ class QMdiSubWindow(QWidget):
     #  QString QMdiSubWindow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QMdiSubWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,7 +559,8 @@ class QMdiSubWindow(QWidget):
     self._noteCreation(QMdiSubWindow, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN13QMdiSubWindowC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value))
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1110,7 +1112,7 @@ class QMdiSubWindow(QWidget):
 #  Qt's 'QList<QMdiSubWindow *>': the list of QMdiSubWindow, which
 #  'QList[QMdiSubWindow]' gives. It is made here, so that there is one as
 #  soon as there can be a QMdiSubWindow.
-QList.createKind(
+QList.createSpecialization(
     QMdiSubWindow, 'address',
     make='ritual_list_make_QMdiSubWindow_ptr',
     add='ritual_list_add_QMdiSubWindow_ptr',

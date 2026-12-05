@@ -177,3 +177,14 @@ void ritual_list_drop_QQmlDelayedCallQueue__DelayedFunctionCall(
     QList<QQmlDelayedCallQueue::DelayedFunctionCall> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlDelayedCallQueue::DelayedFunctionCall::~DelayedFunctionCall()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallD1Ev(
+    QQmlDelayedCallQueue::DelayedFunctionCall *self) {
+  delete self;
+}

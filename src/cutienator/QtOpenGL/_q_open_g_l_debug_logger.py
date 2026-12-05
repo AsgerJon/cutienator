@@ -135,7 +135,8 @@ class QOpenGLDebugLogger(QObject):
     #  QString QOpenGLDebugLogger::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN18QOpenGLDebugLogger2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,7 +285,8 @@ class QOpenGLDebugLogger(QObject):
     #  QOpenGLDebugLogger::QOpenGLDebugLogger(QObject *parent)
     self._noteCreation(QOpenGLDebugLogger, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN18QOpenGLDebugLoggerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

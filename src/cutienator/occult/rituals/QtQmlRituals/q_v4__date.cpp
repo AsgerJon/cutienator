@@ -508,3 +508,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_3QV44Date7storage(QV4::Date *self, quint64 value) {
   self->storage = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QV4::Date::init(QTime time, ExecutionEngine *engine)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Date4initE5QTimePNS_15ExecutionEngineE(
+    QV4::Date *self,
+    const QTime *time,
+    QV4::ExecutionEngine *engine) {
+  self->init(*time, engine);
+}

@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QHash
 
 
 class QPixmapStylePixmap(CuteMixin, metaclass=MetaCute):
@@ -191,7 +192,8 @@ class QPixmapStylePixmap(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapStylePixmap::QPixmapStylePixmap()
     self._noteCreation(QPixmapStylePixmap, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QPixmapStylePixmapC1Ev'))
+        'QtWidgets', 'ritual_ZN18QPixmapStylePixmapC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPixmapStylePixmap) -> None:
@@ -214,7 +216,8 @@ class QPixmapStylePixmap(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPixmapStylePixmap, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QPixmapStylePixmapC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,3 +238,21 @@ class QPixmapStylePixmap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>', which
+#  'QHash[QPixmapStyle.ControlPixmap, QPixmapStylePixmap]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from . import QPixmapStyle
+QHash.createSpecialization(
+    QPixmapStyle.ControlPixmap, QPixmapStylePixmap, 'value',
+    keyCrossing='enum',
+    make='ritual_map_make_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+    put='ritual_map_put_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+    size='ritual_map_size_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+    key='ritual_map_key_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+    value='ritual_map_value_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+    has='ritual_map_has_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+    get='ritual_map_get_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+    drop='ritual_map_drop_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap',
+)

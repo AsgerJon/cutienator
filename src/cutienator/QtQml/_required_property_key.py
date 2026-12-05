@@ -211,7 +211,8 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     #      RequiredPropertyKey &b)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZeqRK19RequiredPropertyKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -238,7 +239,8 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  RequiredPropertyKey::RequiredPropertyKey()
     self._noteCreation(RequiredPropertyKey, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN19RequiredPropertyKeyC1Ev'))
+        'QtQml', 'ritual_ZN19RequiredPropertyKeyC1Ev',
+    ))
 
   @overload(QObject, QQmlPropertyData)
   @overload(QObject, NoneType)
@@ -273,7 +275,8 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(RequiredPropertyKey, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN19RequiredPropertyKeyC1EPK7QObjectPK16QQmlPropertyData',
-        self._addressOf(object, 'QObject'), self._addressOf(data)))
+        self._addressOf(object, 'QObject'), self._addressOf(data),
+    ))
 
   @overload(THIS)
   def __init__(self, other: RequiredPropertyKey) -> None:
@@ -296,7 +299,8 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(RequiredPropertyKey, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19RequiredPropertyKeyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

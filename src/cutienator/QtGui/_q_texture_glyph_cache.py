@@ -340,7 +340,8 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       """
       #  QTextureGlyphCache::Coord::Coord()
       self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN18QTextureGlyphCache5CoordC1Ev'))
+          'QtGui', 'ritual_ZN18QTextureGlyphCache5CoordC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextureGlyphCache.Coord) -> None:
@@ -362,7 +363,8 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
       #      &other)
       self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN18QTextureGlyphCache5CoordC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -630,7 +632,9 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1EjR'
-              'K11QFixedPoint', g, self._valueOf(spp)))
+              'K11QFixedPoint',
+              g, self._valueOf(spp),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -663,7 +667,9 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1088,8 +1094,9 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     self._noteCreation(QTextureGlyphCache, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QTextureGlyphCacheC1EN11QFontEngine11GlyphFormatERK10QT'
-        'ransformRK6QColor', format.value, self._valueOf(matrix),
-        self._valueOf(color)))
+        'ransformRK6QColor',
+        format.value, self._valueOf(matrix), self._valueOf(color),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

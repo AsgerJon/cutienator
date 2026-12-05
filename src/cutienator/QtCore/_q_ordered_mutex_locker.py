@@ -227,7 +227,8 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
     #      *m2)
     self._noteCreation(QOrderedMutexLocker, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QOrderedMutexLockerC1EP11QBasicMutexS1_',
-        self._addressOf(m1), self._addressOf(m2)))
+        self._addressOf(m1), self._addressOf(m2),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +308,8 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
     #  bool QOrderedMutexLocker::relock(QBasicMutex *mtx1, QBasicMutex *mtx2)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN19QOrderedMutexLocker6relockEP11QBasicMutexS1_',
-        CuteMixin._addressOf(mtx1), CuteMixin._addressOf(mtx2))
+        CuteMixin._addressOf(mtx1), CuteMixin._addressOf(mtx2),
+    )
 
   def dismiss(self) -> None:
     """

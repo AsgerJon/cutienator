@@ -19,6 +19,9 @@
     "ritual_get_17SkyboxCubeMapPass15skipTonemapping": ["bool", "address"],
     "ritual_set_17SkyboxCubeMapPass15skipTonemapping": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN17SkyboxCubeMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

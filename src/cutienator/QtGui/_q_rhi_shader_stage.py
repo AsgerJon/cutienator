@@ -337,7 +337,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QRhiShaderStage &a, const QRhiShaderStage &b)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK15QRhiShaderStageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -366,7 +367,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QRhiShaderStage &a, const QRhiShaderStage &b)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK15QRhiShaderStageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -392,7 +394,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderStage::QRhiShaderStage()
     self._noteCreation(QRhiShaderStage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QRhiShaderStageC1Ev'))
+        'QtGui', 'ritual_ZN15QRhiShaderStageC1Ev',
+    ))
 
   @overload(Type, QShader)
   @overload(Type, QShader, QShader.Variant)
@@ -429,7 +432,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRhiShaderStage, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QRhiShaderStageC1ENS_4TypeERK7QShaderNS1_7VariantE',
-        type.value, self._valueOf(shader), v.value))
+        type.value, self._valueOf(shader), v.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiShaderStage) -> None:
@@ -449,7 +453,8 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiShaderStage::QRhiShaderStage(const QRhiShaderStage &other)
     self._noteCreation(QRhiShaderStage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QRhiShaderStageC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN15QRhiShaderStageC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,7 +480,7 @@ class QRhiShaderStage(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QRhiShaderStage>': the list of QRhiShaderStage, which
 #  'QList[QRhiShaderStage]' gives. It is made here, so that there is one as
 #  soon as there can be a QRhiShaderStage.
-QList.createKind(
+QList.createSpecialization(
     QRhiShaderStage, 'value',
     make='ritual_list_make_QRhiShaderStage',
     add='ritual_list_add_QRhiShaderStage',

@@ -368,7 +368,8 @@ class QCustom3DLabelPrivate(QCustom3DItemPrivate):
     """
     #  QCustom3DLabelPrivate::QCustom3DLabelPrivate()
     self._noteCreation(QCustom3DLabelPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN21QCustom3DLabelPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN21QCustom3DLabelPrivateC1Ev',
+    ))
 
   @overload(str, QFont, QVector3D, QVector3D, QQuaternion)
   def __init__(
@@ -415,9 +416,10 @@ class QCustom3DLabelPrivate(QCustom3DItemPrivate):
     self._noteCreation(QCustom3DLabelPrivate, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN21QCustom3DLabelPrivateC1ERK7QStringRK5QFont9QVector3DS6_'
-        'RK11QQuaternion', text, self._valueOf(font),
-        self._valueOf(position), self._valueOf(scaling),
-        self._valueOf(rotation)))
+        'RK11QQuaternion',
+        text, self._valueOf(font), self._valueOf(position),
+        self._valueOf(scaling), self._valueOf(rotation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

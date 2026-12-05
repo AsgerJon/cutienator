@@ -320,7 +320,8 @@ class ArrayVTable(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ArrayVTable::ArrayVTable(const QV4::ArrayVTable &other)
     self._noteCreation(ArrayVTable, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV411ArrayVTableC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV411ArrayVTableC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -241,7 +241,8 @@ class DomButtonGroups(CuteMixin, metaclass=MetaCute):
     """
     #  DomButtonGroups::DomButtonGroups()
     self._noteCreation(DomButtonGroups, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN15DomButtonGroupsC1Ev'))
+        'QtDesigner', 'ritual_ZN15DomButtonGroupsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

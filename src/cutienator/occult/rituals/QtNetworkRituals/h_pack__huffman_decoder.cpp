@@ -568,3 +568,21 @@ void ritual_set_5HPack14HuffmanDecoder13minCodeLength(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+
+//  bool HPack::HuffmanDecoder::decodeStream(BitIStream &inputStream,
+//      QByteArray &outputBuffer)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN5HPack14HuffmanDecoder12decodeStreamERNS_10BitIStreamER10QByteArray(
+    HPack::HuffmanDecoder *self,
+    HPack::BitIStream *inputStream,
+    QByteArray *outputBuffer) {
+  return self->decodeStream(*inputStream, *outputBuffer);
+}
+
+#endif  // QT_CONFIG(http)

@@ -176,7 +176,8 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           SymbolsResolver.SymbolsMarker, lambda: Rituals.callFrom(
               'QtMultimedia',
-              'ritual_ZN15SymbolsResolver13SymbolsMarkerC1Ev'))
+              'ritual_ZN15SymbolsResolver13SymbolsMarkerC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: SymbolsResolver.SymbolsMarker) -> None:
@@ -202,7 +203,8 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
           SymbolsResolver.SymbolsMarker, lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN15SymbolsResolver13SymbolsMarkerC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,7 +240,8 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
     """
     #  bool SymbolsResolver::isLazyLoadEnabled()
     return Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN15SymbolsResolver17isLazyLoadEnabledEv')
+        'QtMultimedia', 'ritual_ZN15SymbolsResolver17isLazyLoadEnabledEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +366,8 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SymbolsResolver, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN15SymbolsResolverC1EPKcS1_S1_',
         self._bytesOf(libName), self._bytesOf(version),
-        self._bytesOf(libLoggingName)))
+        self._bytesOf(libLoggingName),
+    ))
 
   @overload(str, int)
   @overload(NoneType, int)
@@ -396,7 +400,9 @@ class SymbolsResolver(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SymbolsResolver, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN15SymbolsResolverC1EPKcPFSt10unique_ptrI8QLibrarySt14defa'
-        'ult_deleteIS3_EEvE', self._bytesOf(libLoggingName), loader))
+        'ult_deleteIS3_EEvE',
+        self._bytesOf(libLoggingName), loader,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

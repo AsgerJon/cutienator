@@ -191,7 +191,8 @@ class QSSGRhiDrawCallDataKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiDrawCallDataKey::QSSGRhiDrawCallDataKey()
     self._noteCreation(QSSGRhiDrawCallDataKey, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDrawCallDataKeyC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDrawCallDataKeyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiDrawCallDataKey) -> None:
@@ -214,7 +215,8 @@ class QSSGRhiDrawCallDataKey(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiDrawCallDataKey &other)
     self._noteCreation(QSSGRhiDrawCallDataKey, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDrawCallDataKeyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

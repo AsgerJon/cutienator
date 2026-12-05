@@ -132,7 +132,8 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     #      int n)
     return Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN27QOAuthUriSchemeReplyHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,7 +285,8 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     """
     #  QOAuthUriSchemeReplyHandler::QOAuthUriSchemeReplyHandler()
     self._noteCreation(QOAuthUriSchemeReplyHandler, lambda: Rituals.callFrom(
-        'QtNetworkAuth', 'ritual_ZN27QOAuthUriSchemeReplyHandlerC1Ev'))
+        'QtNetworkAuth', 'ritual_ZN27QOAuthUriSchemeReplyHandlerC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -309,7 +311,8 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     self._noteCreation(QOAuthUriSchemeReplyHandler, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN27QOAuthUriSchemeReplyHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QUrl)
   @overload(QUrl, QObject)
@@ -342,7 +345,8 @@ class QOAuthUriSchemeReplyHandler(QOAuthOobReplyHandler):
     self._noteCreation(QOAuthUriSchemeReplyHandler, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN27QOAuthUriSchemeReplyHandlerC1ERK4QUrlP7QObject',
-        self._valueOf(redirectUrl), self._addressOf(parent, 'QObject')))
+        self._valueOf(redirectUrl), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

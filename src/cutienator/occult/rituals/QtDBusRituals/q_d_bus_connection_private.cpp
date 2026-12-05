@@ -1647,3 +1647,99 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QString_QDBusConnectionPrivate_ptr(QHash<QString, QDBusConnectionPrivate::ArgMatchRules *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+
+#if !defined(QT_NO_DBUS)
+//  void QDBusConnectionPrivate::checkThread()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QDBusConnectionPrivate11checkThreadEv(
+    QDBusConnectionPrivate *self) {
+  self->checkThread();
+}
+#endif  // !defined(QT_NO_DBUS)
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+//  int QDBusConnectionPrivate::findSlot(QObject *obj, const QByteArray
+//      &normalizedName, QList<QMetaType> &params, QString &errorMsg)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN22QDBusConnectionPrivate8findSlotEP7QObjectRK10QByteArrayR5QListI9QMetaTypeER7QString(
+    QObject *obj,
+    const QByteArray *normalizedName,
+    QList<QMetaType> *params,
+    QString *errorMsg) {
+  return QDBusConnectionPrivate::findSlot(
+      obj,
+      *normalizedName,
+      *params,
+      *errorMsg);
+}
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+//  bool
+//      QDBusConnectionPrivate::prepareHook(QDBusConnectionPrivate::SignalHoo
+//      k &hook, QString &key, const QString &service, const QString &path,
+//      const QString &interface, const QString &name, const ArgMatchRules
+//      &argMatch, QObject *receiver, const char *signal, int minMIdx, bool
+//      buildSignature, QString &errorMsg)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QDBusConnectionPrivate11prepareHookERNS_10SignalHookER7QStringRKS2_S5_S5_S5_RKNS_13ArgMatchRulesEP7QObjectPKcibS3_(
+    QDBusConnectionPrivate::SignalHook *hook,
+    QString *key,
+    const QString *service,
+    const QString *path,
+    const QString *interface,
+    const QString *name,
+    const QDBusConnectionPrivate::ArgMatchRules *argMatch,
+    QObject *receiver,
+    const char *signal,
+    int minMIdx,
+    bool buildSignature,
+    QString *errorMsg) {
+  return QDBusConnectionPrivate::prepareHook(
+      *hook,
+      *key,
+      *service,
+      *path,
+      *interface,
+      *name,
+      *argMatch,
+      receiver,
+      signal,
+      minMIdx,
+      buildSignature,
+      *errorMsg);
+}
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)
+
+//  reads the data member MatchRefCountHash
+//      QDBusConnectionPrivate::matchRefCounts
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, int> *ritual_get_22QDBusConnectionPrivate14matchRefCounts(
+    QDBusConnectionPrivate *self) {
+  return &self->matchRefCounts;
+}
+
+//  writes the data member MatchRefCountHash
+//      QDBusConnectionPrivate::matchRefCounts
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate14matchRefCounts(
+    QDBusConnectionPrivate *self,
+    const QHash<QByteArray, int> *value) {
+  self->matchRefCounts = *value;
+}
+
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)

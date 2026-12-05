@@ -119,7 +119,9 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN30QQuickScrollBarAttachedPrivate3getEP23QQuickScrollBarAt'
-        'tached', CuteMixin._addressOf(attached))
+        'tached',
+        CuteMixin._addressOf(attached),
+    )
     return QQuickScrollBarAttachedPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,7 +347,8 @@ class QQuickScrollBarAttachedPrivate(QObjectPrivate):
     self._noteCreation(
         QQuickScrollBarAttachedPrivate, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN30QQuickScrollBarAttachedPrivateC1Ev'))
+            'ritual_ZN30QQuickScrollBarAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

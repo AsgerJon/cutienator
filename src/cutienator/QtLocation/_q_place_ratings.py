@@ -238,7 +238,8 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QPlaceRatings &lhs, const QPlaceRatings &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK13QPlaceRatingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -267,7 +268,8 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QPlaceRatings &lhs, const QPlaceRatings &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK13QPlaceRatingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -292,7 +294,8 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceRatings::QPlaceRatings()
     self._noteCreation(QPlaceRatings, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN13QPlaceRatingsC1Ev'))
+        'QtLocation', 'ritual_ZN13QPlaceRatingsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceRatings) -> None:
@@ -312,7 +315,8 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
     #  QPlaceRatings::QPlaceRatings(const QPlaceRatings &other)
     self._noteCreation(QPlaceRatings, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN13QPlaceRatingsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

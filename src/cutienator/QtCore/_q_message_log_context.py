@@ -224,7 +224,8 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
     """
     #  QMessageLogContext::QMessageLogContext()
     self._noteCreation(QMessageLogContext, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QMessageLogContextC1Ev'))
+        'QtCore', 'ritual_ZN18QMessageLogContextC1Ev',
+    ))
 
   @overload(str, int, str, str)
   @overload(str, int, str, NoneType)
@@ -270,7 +271,8 @@ class QMessageLogContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMessageLogContext, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QMessageLogContextC1EPKciS1_S1_',
         self._bytesOf(fileName), lineNumber, self._bytesOf(functionName),
-        self._bytesOf(categoryName)))
+        self._bytesOf(categoryName),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

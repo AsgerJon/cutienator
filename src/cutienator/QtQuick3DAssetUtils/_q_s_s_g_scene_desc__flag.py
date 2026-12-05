@@ -180,7 +180,8 @@ class Flag(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::Flag::Flag()
     self._noteCreation(Flag, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc4FlagC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc4FlagC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Flag) -> None:
@@ -200,7 +201,8 @@ class Flag(CuteMixin, metaclass=MetaCute):
     #  QSSGSceneDesc::Flag::Flag(const QSSGSceneDesc::Flag &other)
     self._noteCreation(Flag, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc4FlagC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

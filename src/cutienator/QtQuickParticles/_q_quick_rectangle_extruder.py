@@ -132,7 +132,8 @@ class QQuickRectangleExtruder(QQuickParticleExtruder):
     #      n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN23QQuickRectangleExtruder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,7 +274,8 @@ class QQuickRectangleExtruder(QQuickParticleExtruder):
     #  QQuickRectangleExtruder::QQuickRectangleExtruder(QObject *parent)
     self._noteCreation(QQuickRectangleExtruder, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN23QQuickRectangleExtruderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

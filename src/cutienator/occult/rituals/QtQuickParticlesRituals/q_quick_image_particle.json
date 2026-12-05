@@ -443,6 +443,10 @@
     "ritual_get_19QQuickImageParticle16m_previousActive": ["bool", "address"],
     "ritual_set_19QQuickImageParticle16m_previousActive": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickImageParticle11m_idxStarts": ["address", "address"],
+    "ritual_set_19QQuickImageParticle11m_idxStarts": [
+      "nothing", "address", "address"
     ]
   }
 }

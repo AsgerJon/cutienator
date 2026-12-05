@@ -522,7 +522,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Add::instr_Add()
       self._noteCreation(Instr.instr_Add, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_AddC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_AddC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Add) -> None:
@@ -545,7 +546,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Add &other)
       self._noteCreation(Instr.instr_Add, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_AddC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -701,7 +703,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_As::instr_As()
       self._noteCreation(Instr.instr_As, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr8instr_AsC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr8instr_AsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_As) -> None:
@@ -724,7 +727,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_As &other)
       self._noteCreation(Instr.instr_As, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr8instr_AsC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -885,7 +889,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_BitAnd::instr_BitAnd()
       self._noteCreation(Instr.instr_BitAnd, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_BitAndC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_BitAndC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_BitAnd) -> None:
@@ -909,7 +914,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_BitAnd &other)
       self._noteCreation(Instr.instr_BitAnd, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_BitAndC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1070,7 +1076,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_BitAndConst::instr_BitAndConst()
       self._noteCreation(Instr.instr_BitAndConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_BitAndConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_BitAndConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_BitAndConst) -> None:
@@ -1094,7 +1101,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_BitAndConst &other)
       self._noteCreation(Instr.instr_BitAndConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_BitAndConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1254,7 +1262,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_BitOr::instr_BitOr()
       self._noteCreation(Instr.instr_BitOr, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_BitOrC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_BitOrC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_BitOr) -> None:
@@ -1278,7 +1287,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_BitOr &other)
       self._noteCreation(Instr.instr_BitOr, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_BitOrC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1439,7 +1449,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_BitOrConst::instr_BitOrConst()
       self._noteCreation(Instr.instr_BitOrConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_BitOrConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_BitOrConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_BitOrConst) -> None:
@@ -1463,7 +1474,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_BitOrConst &other)
       self._noteCreation(Instr.instr_BitOrConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_BitOrConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1624,7 +1636,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_BitXor::instr_BitXor()
       self._noteCreation(Instr.instr_BitXor, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_BitXorC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_BitXorC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_BitXor) -> None:
@@ -1648,7 +1661,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_BitXor &other)
       self._noteCreation(Instr.instr_BitXor, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_BitXorC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1809,7 +1823,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_BitXorConst::instr_BitXorConst()
       self._noteCreation(Instr.instr_BitXorConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_BitXorConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_BitXorConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_BitXorConst) -> None:
@@ -1833,7 +1848,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_BitXorConst &other)
       self._noteCreation(Instr.instr_BitXorConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_BitXorConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2062,7 +2078,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CallGlobalLookup, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallGlobalLookup) -> None:
@@ -2089,7 +2106,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CallGlobalLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2298,7 +2316,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CallName::instr_CallName()
       self._noteCreation(Instr.instr_CallName, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CallNameC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CallNameC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallName) -> None:
@@ -2322,7 +2341,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CallName &other)
       self._noteCreation(Instr.instr_CallName, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CallNameC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2526,7 +2546,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CallPossiblyDirectEval, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalC1Ev'))
+              'ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallPossiblyDirectEval) -> None:
@@ -2555,7 +2576,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CallPossiblyDirectEval, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr28instr_CallPossiblyDirectEvalC1ERKS'
-              '2_', self._valueOf(other)))
+              '2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2802,7 +2825,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CallProperty::instr_CallProperty()
       self._noteCreation(Instr.instr_CallProperty, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_CallPropertyC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_CallPropertyC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallProperty) -> None:
@@ -2826,7 +2850,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CallProperty &other)
       self._noteCreation(Instr.instr_CallProperty, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_CallPropertyC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3087,7 +3112,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CallPropertyLookup, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr24instr_CallPropertyLookupC1Ev'))
+              'ritual_ZN3QV44Moth5Instr24instr_CallPropertyLookupC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallPropertyLookup) -> None:
@@ -3114,7 +3140,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CallPropertyLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr24instr_CallPropertyLookupC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3360,7 +3387,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CallQmlContextPropertyLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr34instr_CallQmlContextPropertyLookup'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -3392,7 +3420,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CallQmlContextPropertyLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr34instr_CallQmlContextPropertyLookup'
-              'C1ERKS2_', self._valueOf(other)))
+              'C1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3601,7 +3631,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CallValue::instr_CallValue()
       self._noteCreation(Instr.instr_CallValue, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CallValueC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CallValueC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallValue) -> None:
@@ -3625,7 +3656,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CallValue &other)
       self._noteCreation(Instr.instr_CallValue, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CallValueC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3883,7 +3915,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CallWithReceiver, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_CallWithReceiverC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_CallWithReceiverC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallWithReceiver) -> None:
@@ -3910,7 +3943,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CallWithReceiver, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_CallWithReceiverC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4165,7 +4199,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_CallWithSpread::instr_CallWithSpread()
       self._noteCreation(
           Instr.instr_CallWithSpread, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_CallWithSpreadC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_CallWithSpreadC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CallWithSpread) -> None:
@@ -4191,7 +4226,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CallWithSpread, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr20instr_CallWithSpreadC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4324,7 +4360,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_CheckException::instr_CheckException()
       self._noteCreation(
           Instr.instr_CheckException, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_CheckExceptionC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_CheckExceptionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CheckException) -> None:
@@ -4350,7 +4387,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CheckException, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr20instr_CheckExceptionC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4486,7 +4524,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CloneBlockContext, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_CloneBlockContextC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_CloneBlockContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CloneBlockContext) -> None:
@@ -4513,7 +4552,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CloneBlockContext, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_CloneBlockContextC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4673,7 +4713,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpEq::instr_CmpEq()
       self._noteCreation(Instr.instr_CmpEq, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpEqC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpEqC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpEq) -> None:
@@ -4697,7 +4738,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpEq &other)
       self._noteCreation(Instr.instr_CmpEq, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpEqC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4858,7 +4900,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpEqInt::instr_CmpEqInt()
       self._noteCreation(Instr.instr_CmpEqInt, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CmpEqIntC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CmpEqIntC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpEqInt) -> None:
@@ -4882,7 +4925,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpEqInt &other)
       self._noteCreation(Instr.instr_CmpEqInt, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CmpEqIntC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5011,7 +5055,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpEqNull::instr_CmpEqNull()
       self._noteCreation(Instr.instr_CmpEqNull, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CmpEqNullC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CmpEqNullC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpEqNull) -> None:
@@ -5035,7 +5080,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpEqNull &other)
       self._noteCreation(Instr.instr_CmpEqNull, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CmpEqNullC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5195,7 +5241,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpGe::instr_CmpGe()
       self._noteCreation(Instr.instr_CmpGe, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpGeC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpGeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpGe) -> None:
@@ -5219,7 +5266,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpGe &other)
       self._noteCreation(Instr.instr_CmpGe, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpGeC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5379,7 +5427,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpGt::instr_CmpGt()
       self._noteCreation(Instr.instr_CmpGt, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpGtC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpGtC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpGt) -> None:
@@ -5403,7 +5452,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpGt &other)
       self._noteCreation(Instr.instr_CmpGt, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpGtC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5563,7 +5613,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpIn::instr_CmpIn()
       self._noteCreation(Instr.instr_CmpIn, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpInC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpInC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpIn) -> None:
@@ -5587,7 +5638,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpIn &other)
       self._noteCreation(Instr.instr_CmpIn, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpInC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5754,7 +5806,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpInstanceOf::instr_CmpInstanceOf()
       self._noteCreation(Instr.instr_CmpInstanceOf, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpInstanceOf) -> None:
@@ -5778,7 +5831,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpInstanceOf &other)
       self._noteCreation(Instr.instr_CmpInstanceOf, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_CmpInstanceOfC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5938,7 +5992,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpLe::instr_CmpLe()
       self._noteCreation(Instr.instr_CmpLe, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpLeC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpLeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpLe) -> None:
@@ -5962,7 +6017,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpLe &other)
       self._noteCreation(Instr.instr_CmpLe, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpLeC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6122,7 +6178,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpLt::instr_CmpLt()
       self._noteCreation(Instr.instr_CmpLt, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpLtC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpLtC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpLt) -> None:
@@ -6146,7 +6203,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpLt &other)
       self._noteCreation(Instr.instr_CmpLt, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpLtC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6306,7 +6364,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpNe::instr_CmpNe()
       self._noteCreation(Instr.instr_CmpNe, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpNeC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpNeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpNe) -> None:
@@ -6330,7 +6389,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpNe &other)
       self._noteCreation(Instr.instr_CmpNe, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_CmpNeC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6491,7 +6551,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpNeInt::instr_CmpNeInt()
       self._noteCreation(Instr.instr_CmpNeInt, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CmpNeIntC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CmpNeIntC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpNeInt) -> None:
@@ -6515,7 +6576,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpNeInt &other)
       self._noteCreation(Instr.instr_CmpNeInt, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_CmpNeIntC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6644,7 +6706,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CmpNeNull::instr_CmpNeNull()
       self._noteCreation(Instr.instr_CmpNeNull, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CmpNeNullC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CmpNeNullC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpNeNull) -> None:
@@ -6668,7 +6731,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CmpNeNull &other)
       self._noteCreation(Instr.instr_CmpNeNull, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_CmpNeNullC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6837,7 +6901,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_CmpStrictEqual::instr_CmpStrictEqual()
       self._noteCreation(
           Instr.instr_CmpStrictEqual, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpStrictEqual) -> None:
@@ -6863,7 +6928,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CmpStrictEqual, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr20instr_CmpStrictEqualC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7035,7 +7101,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CmpStrictNotEqual, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CmpStrictNotEqual) -> None:
@@ -7062,7 +7129,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CmpStrictNotEqual, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7271,7 +7339,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Construct::instr_Construct()
       self._noteCreation(Instr.instr_Construct, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_ConstructC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_ConstructC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Construct) -> None:
@@ -7295,7 +7364,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Construct &other)
       self._noteCreation(Instr.instr_Construct, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_ConstructC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7527,7 +7597,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_ConstructWithSpread, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr25instr_ConstructWithSpreadC1Ev'))
+              'ritual_ZN3QV44Moth5Instr25instr_ConstructWithSpreadC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_ConstructWithSpread) -> None:
@@ -7556,7 +7627,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_ConstructWithSpread, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr25instr_ConstructWithSpreadC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7692,7 +7764,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_ConvertThisToObject, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr25instr_ConvertThisToObjectC1Ev'))
+              'ritual_ZN3QV44Moth5Instr25instr_ConvertThisToObjectC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_ConvertThisToObject) -> None:
@@ -7721,7 +7794,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_ConvertThisToObject, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr25instr_ConvertThisToObjectC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -7857,7 +7931,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CreateCallContext, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_CreateCallContextC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_CreateCallContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CreateCallContext) -> None:
@@ -7884,7 +7959,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CreateCallContext, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_CreateCallContextC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8107,7 +8183,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_CreateClass::instr_CreateClass()
       self._noteCreation(Instr.instr_CreateClass, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_CreateClassC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_CreateClassC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CreateClass) -> None:
@@ -8131,7 +8208,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_CreateClass &other)
       self._noteCreation(Instr.instr_CreateClass, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_CreateClassC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8271,7 +8349,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CreateMappedArgumentsObject, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr33instr_CreateMappedArgumentsObjectC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -8303,7 +8382,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CreateMappedArgumentsObject, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr33instr_CreateMappedArgumentsObjectC'
-              '1ERKS2_', self._valueOf(other)))
+              '1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8476,7 +8557,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_CreateRestParameter, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1Ev'))
+              'ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_CreateRestParameter) -> None:
@@ -8505,7 +8587,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_CreateRestParameter, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8649,7 +8732,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr35instr_CreateUnmappedArgumentsObjec'
-              'tC1Ev'))
+              'tC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -8682,7 +8766,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr35instr_CreateUnmappedArgumentsObjec'
-              'tC1ERKS2_', self._valueOf(other)))
+              'tC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -8855,7 +8941,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_DeadTemporalZoneCheck, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr27instr_DeadTemporalZoneCheckC1Ev'))
+              'ritual_ZN3QV44Moth5Instr27instr_DeadTemporalZoneCheckC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_DeadTemporalZoneCheck) -> None:
@@ -8884,7 +8971,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_DeadTemporalZoneCheck, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr27instr_DeadTemporalZoneCheckC1ERKS2'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9012,7 +9101,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Debug::instr_Debug()
       self._noteCreation(Instr.instr_Debug, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_DebugC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_DebugC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Debug) -> None:
@@ -9036,7 +9126,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Debug &other)
       self._noteCreation(Instr.instr_Debug, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_DebugC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9229,7 +9320,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_DeclareVar::instr_DeclareVar()
       self._noteCreation(Instr.instr_DeclareVar, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_DeclareVarC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_DeclareVarC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_DeclareVar) -> None:
@@ -9253,7 +9345,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_DeclareVar &other)
       self._noteCreation(Instr.instr_DeclareVar, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_DeclareVarC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9382,7 +9475,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Decrement::instr_Decrement()
       self._noteCreation(Instr.instr_Decrement, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_DecrementC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_DecrementC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Decrement) -> None:
@@ -9406,7 +9500,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Decrement &other)
       self._noteCreation(Instr.instr_Decrement, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_DecrementC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9593,7 +9688,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_DefineArray::instr_DefineArray()
       self._noteCreation(Instr.instr_DefineArray, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_DefineArrayC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_DefineArrayC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_DefineArray) -> None:
@@ -9617,7 +9713,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_DefineArray &other)
       self._noteCreation(Instr.instr_DefineArray, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_DefineArrayC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -9851,7 +9948,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_DefineObjectLiteral, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr25instr_DefineObjectLiteralC1Ev'))
+              'ritual_ZN3QV44Moth5Instr25instr_DefineObjectLiteralC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_DefineObjectLiteral) -> None:
@@ -9880,7 +9978,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_DefineObjectLiteral, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr25instr_DefineObjectLiteralC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10041,7 +10140,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_DeleteName::instr_DeleteName()
       self._noteCreation(Instr.instr_DeleteName, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_DeleteNameC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_DeleteNameC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_DeleteName) -> None:
@@ -10065,7 +10165,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_DeleteName &other)
       self._noteCreation(Instr.instr_DeleteName, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_DeleteNameC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10262,7 +10363,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_DeleteProperty::instr_DeleteProperty()
       self._noteCreation(
           Instr.instr_DeleteProperty, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_DeletePropertyC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_DeletePropertyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_DeleteProperty) -> None:
@@ -10288,7 +10390,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_DeleteProperty, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr20instr_DeletePropertyC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10425,7 +10528,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_DestructureRestElement, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr28instr_DestructureRestElementC1Ev'))
+              'ritual_ZN3QV44Moth5Instr28instr_DestructureRestElementC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_DestructureRestElement) -> None:
@@ -10454,7 +10558,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_DestructureRestElement, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr28instr_DestructureRestElementC1ERKS'
-              '2_', self._valueOf(other)))
+              '2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10610,7 +10716,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Div::instr_Div()
       self._noteCreation(Instr.instr_Div, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_DivC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_DivC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Div) -> None:
@@ -10633,7 +10740,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Div &other)
       self._noteCreation(Instr.instr_Div, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_DivC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10789,7 +10897,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Exp::instr_Exp()
       self._noteCreation(Instr.instr_Exp, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ExpC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ExpC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Exp) -> None:
@@ -10812,7 +10921,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Exp &other)
       self._noteCreation(Instr.instr_Exp, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ExpC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -10943,7 +11053,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_GetException::instr_GetException()
       self._noteCreation(Instr.instr_GetException, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_GetExceptionC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_GetExceptionC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_GetException) -> None:
@@ -10967,7 +11078,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_GetException &other)
       self._noteCreation(Instr.instr_GetException, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_GetExceptionC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11132,7 +11244,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_GetIterator::instr_GetIterator()
       self._noteCreation(Instr.instr_GetIterator, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_GetIteratorC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_GetIteratorC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_GetIterator) -> None:
@@ -11156,7 +11269,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_GetIterator &other)
       self._noteCreation(Instr.instr_GetIterator, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_GetIteratorC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11317,7 +11431,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_GetLookup::instr_GetLookup()
       self._noteCreation(Instr.instr_GetLookup, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_GetLookupC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_GetLookupC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_GetLookup) -> None:
@@ -11341,7 +11456,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_GetLookup &other)
       self._noteCreation(Instr.instr_GetLookup, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_GetLookupC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11542,7 +11658,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_GetOptionalLookup, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_GetOptionalLookupC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_GetOptionalLookupC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_GetOptionalLookup) -> None:
@@ -11569,7 +11686,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_GetOptionalLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_GetOptionalLookupC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11741,7 +11859,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_GetTemplateObject, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_GetTemplateObject) -> None:
@@ -11768,7 +11887,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_GetTemplateObject, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_GetTemplateObjectC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -11897,7 +12017,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Increment::instr_Increment()
       self._noteCreation(Instr.instr_Increment, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_IncrementC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_IncrementC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Increment) -> None:
@@ -11921,7 +12042,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Increment &other)
       self._noteCreation(Instr.instr_Increment, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_IncrementC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12140,7 +12262,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZ'
-              'oneC1Ev'))
+              'oneC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -12173,7 +12296,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr37instr_InitializeBlockDeadTemporalZ'
-              'oneC1ERKS2_', self._valueOf(other)))
+              'oneC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12305,7 +12430,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_IteratorClose::instr_IteratorClose()
       self._noteCreation(Instr.instr_IteratorClose, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_IteratorCloseC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_IteratorCloseC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_IteratorClose) -> None:
@@ -12329,7 +12455,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_IteratorClose &other)
       self._noteCreation(Instr.instr_IteratorClose, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_IteratorCloseC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12524,7 +12651,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_IteratorNext::instr_IteratorNext()
       self._noteCreation(Instr.instr_IteratorNext, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_IteratorNextC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_IteratorNextC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_IteratorNext) -> None:
@@ -12548,7 +12676,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_IteratorNext &other)
       self._noteCreation(Instr.instr_IteratorNext, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_IteratorNextC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12789,8 +12918,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_IteratorNextForYieldStar, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr30instr_IteratorNextForYieldStarC1E'
-              'v'))
+              'ritual_ZN3QV44Moth5Instr30instr_IteratorNextForYieldStarC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_IteratorNextForYieldStar) -> None:
@@ -12819,7 +12948,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_IteratorNextForYieldStar, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr30instr_IteratorNextForYieldStarC1ER'
-              'KS2_', self._valueOf(other)))
+              'KS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -12979,7 +13110,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Jump::instr_Jump()
       self._noteCreation(Instr.instr_Jump, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_JumpC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_JumpC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Jump) -> None:
@@ -13003,7 +13135,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Jump &other)
       self._noteCreation(Instr.instr_Jump, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_JumpC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13165,7 +13298,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_JumpFalse::instr_JumpFalse()
       self._noteCreation(Instr.instr_JumpFalse, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_JumpFalseC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_JumpFalseC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_JumpFalse) -> None:
@@ -13189,7 +13323,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_JumpFalse &other)
       self._noteCreation(Instr.instr_JumpFalse, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_JumpFalseC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13359,8 +13494,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_JumpNoException::instr_JumpNoException()
       self._noteCreation(
           Instr.instr_JumpNoException, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN3QV44Moth5Instr21instr_JumpNoExceptionC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr21instr_JumpNoExceptionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_JumpNoException) -> None:
@@ -13386,7 +13521,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_JumpNoException, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr21instr_JumpNoExceptionC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13558,7 +13694,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_JumpNotUndefined, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_JumpNotUndefined) -> None:
@@ -13585,7 +13722,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_JumpNotUndefined, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13746,7 +13884,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_JumpTrue::instr_JumpTrue()
       self._noteCreation(Instr.instr_JumpTrue, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_JumpTrueC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_JumpTrueC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_JumpTrue) -> None:
@@ -13770,7 +13909,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_JumpTrue &other)
       self._noteCreation(Instr.instr_JumpTrue, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_JumpTrueC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -13934,7 +14074,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadClosure::instr_LoadClosure()
       self._noteCreation(Instr.instr_LoadClosure, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_LoadClosureC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_LoadClosureC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadClosure) -> None:
@@ -13958,7 +14099,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadClosure &other)
       self._noteCreation(Instr.instr_LoadClosure, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_LoadClosureC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14119,7 +14261,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadConst::instr_LoadConst()
       self._noteCreation(Instr.instr_LoadConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadConst) -> None:
@@ -14143,7 +14286,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadConst &other)
       self._noteCreation(Instr.instr_LoadConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14305,7 +14449,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadElement::instr_LoadElement()
       self._noteCreation(Instr.instr_LoadElement, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_LoadElementC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_LoadElementC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadElement) -> None:
@@ -14329,7 +14474,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadElement &other)
       self._noteCreation(Instr.instr_LoadElement, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_LoadElementC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14458,7 +14604,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadFalse::instr_LoadFalse()
       self._noteCreation(Instr.instr_LoadFalse, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadFalseC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadFalseC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadFalse) -> None:
@@ -14482,7 +14629,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadFalse &other)
       self._noteCreation(Instr.instr_LoadFalse, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadFalseC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14654,7 +14802,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_LoadGlobalLookup, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadGlobalLookup) -> None:
@@ -14681,7 +14830,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadGlobalLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14843,7 +14993,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadImport::instr_LoadImport()
       self._noteCreation(Instr.instr_LoadImport, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_LoadImportC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_LoadImportC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadImport) -> None:
@@ -14867,7 +15018,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadImport &other)
       self._noteCreation(Instr.instr_LoadImport, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_LoadImportC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15028,7 +15180,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadInt::instr_LoadInt()
       self._noteCreation(Instr.instr_LoadInt, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_LoadIntC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_LoadIntC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadInt) -> None:
@@ -15052,7 +15205,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadInt &other)
       self._noteCreation(Instr.instr_LoadInt, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_LoadIntC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15213,7 +15367,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadLocal::instr_LoadLocal()
       self._noteCreation(Instr.instr_LoadLocal, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadLocalC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadLocalC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadLocal) -> None:
@@ -15237,7 +15392,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadLocal &other)
       self._noteCreation(Instr.instr_LoadLocal, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_LoadLocalC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15398,7 +15554,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadName::instr_LoadName()
       self._noteCreation(Instr.instr_LoadName, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadNameC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadNameC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadName) -> None:
@@ -15422,7 +15579,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadName &other)
       self._noteCreation(Instr.instr_LoadName, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadNameC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15551,7 +15709,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadNull::instr_LoadNull()
       self._noteCreation(Instr.instr_LoadNull, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadNullC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadNullC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadNull) -> None:
@@ -15575,7 +15734,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadNull &other)
       self._noteCreation(Instr.instr_LoadNull, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadNullC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15777,7 +15937,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_LoadOptionalProperty, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr26instr_LoadOptionalPropertyC1Ev'))
+              'ritual_ZN3QV44Moth5Instr26instr_LoadOptionalPropertyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadOptionalProperty) -> None:
@@ -15806,7 +15967,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadOptionalProperty, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr26instr_LoadOptionalPropertyC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -15972,7 +16134,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadProperty::instr_LoadProperty()
       self._noteCreation(Instr.instr_LoadProperty, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_LoadPropertyC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_LoadPropertyC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadProperty) -> None:
@@ -15996,7 +16159,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadProperty &other)
       self._noteCreation(Instr.instr_LoadProperty, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_LoadPropertyC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16180,7 +16344,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadQmlContextPropertyLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -16212,7 +16377,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadQmlContextPropertyLookup, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr34instr_LoadQmlContextPropertyLookup'
-              'C1ERKS2_', self._valueOf(other)))
+              'C1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16373,7 +16540,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadReg::instr_LoadReg()
       self._noteCreation(Instr.instr_LoadReg, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_LoadRegC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_LoadRegC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadReg) -> None:
@@ -16397,7 +16565,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadReg &other)
       self._noteCreation(Instr.instr_LoadReg, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_LoadRegC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16570,7 +16739,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_LoadRuntimeString, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_LoadRuntimeStringC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_LoadRuntimeStringC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadRuntimeString) -> None:
@@ -16597,7 +16767,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadRuntimeString, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_LoadRuntimeStringC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16795,8 +16966,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_LoadScopedLocal::instr_LoadScopedLocal()
       self._noteCreation(
           Instr.instr_LoadScopedLocal, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadScopedLocal) -> None:
@@ -16822,7 +16993,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadScopedLocal, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr21instr_LoadScopedLocalC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -16958,7 +17130,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_LoadSuperConstructor, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorC1Ev'))
+              'ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadSuperConstructor) -> None:
@@ -16987,7 +17160,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadSuperConstructor, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr26instr_LoadSuperConstructorC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17160,7 +17334,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_LoadSuperProperty, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadSuperProperty) -> None:
@@ -17187,7 +17362,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_LoadSuperProperty, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17316,7 +17492,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadTrue::instr_LoadTrue()
       self._noteCreation(Instr.instr_LoadTrue, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadTrueC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadTrueC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadTrue) -> None:
@@ -17340,7 +17517,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadTrue &other)
       self._noteCreation(Instr.instr_LoadTrue, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadTrueC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17472,7 +17650,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadUndefined::instr_LoadUndefined()
       self._noteCreation(Instr.instr_LoadUndefined, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadUndefined) -> None:
@@ -17496,7 +17675,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadUndefined &other)
       self._noteCreation(Instr.instr_LoadUndefined, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17625,7 +17805,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_LoadZero::instr_LoadZero()
       self._noteCreation(Instr.instr_LoadZero, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadZeroC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadZeroC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_LoadZero) -> None:
@@ -17649,7 +17830,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_LoadZero &other)
       self._noteCreation(Instr.instr_LoadZero, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_LoadZeroC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -17805,7 +17987,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Mod::instr_Mod()
       self._noteCreation(Instr.instr_Mod, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ModC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ModC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Mod) -> None:
@@ -17828,7 +18011,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Mod &other)
       self._noteCreation(Instr.instr_Mod, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ModC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18021,7 +18205,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_MoveConst::instr_MoveConst()
       self._noteCreation(Instr.instr_MoveConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_MoveConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_MoveConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_MoveConst) -> None:
@@ -18045,7 +18230,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_MoveConst &other)
       self._noteCreation(Instr.instr_MoveConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_MoveConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18230,7 +18416,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_MoveReg::instr_MoveReg()
       self._noteCreation(Instr.instr_MoveReg, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_MoveRegC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_MoveRegC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_MoveReg) -> None:
@@ -18254,7 +18441,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_MoveReg &other)
       self._noteCreation(Instr.instr_MoveReg, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr13instr_MoveRegC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18447,7 +18635,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_MoveRegExp::instr_MoveRegExp()
       self._noteCreation(Instr.instr_MoveRegExp, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_MoveRegExpC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_MoveRegExpC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_MoveRegExp) -> None:
@@ -18471,7 +18660,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_MoveRegExp &other)
       self._noteCreation(Instr.instr_MoveRegExp, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_MoveRegExpC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18627,7 +18817,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Mul::instr_Mul()
       self._noteCreation(Instr.instr_Mul, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_MulC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_MulC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Mul) -> None:
@@ -18650,7 +18841,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Mul &other)
       self._noteCreation(Instr.instr_Mul, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_MulC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18778,7 +18970,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Nop::instr_Nop()
       self._noteCreation(Instr.instr_Nop, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_NopC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_NopC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Nop) -> None:
@@ -18801,7 +18994,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Nop &other)
       self._noteCreation(Instr.instr_Nop, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_NopC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -18930,7 +19124,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_PopContext::instr_PopContext()
       self._noteCreation(Instr.instr_PopContext, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_PopContextC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_PopContextC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_PopContext) -> None:
@@ -18954,7 +19149,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_PopContext &other)
       self._noteCreation(Instr.instr_PopContext, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_PopContextC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -19090,7 +19286,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_PopScriptContext, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_PopScriptContextC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_PopScriptContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_PopScriptContext) -> None:
@@ -19117,7 +19314,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_PopScriptContext, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_PopScriptContextC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -19289,7 +19487,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_PushBlockContext, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_PushBlockContextC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_PushBlockContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_PushBlockContext) -> None:
@@ -19316,7 +19515,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_PushBlockContext, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_PushBlockContextC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -19516,7 +19716,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_PushCatchContext, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_PushCatchContextC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_PushCatchContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_PushCatchContext) -> None:
@@ -19543,7 +19744,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_PushCatchContext, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_PushCatchContextC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -19715,7 +19917,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_PushScriptContext, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr23instr_PushScriptContextC1Ev'))
+              'ritual_ZN3QV44Moth5Instr23instr_PushScriptContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_PushScriptContext) -> None:
@@ -19742,7 +19945,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_PushScriptContext, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr23instr_PushScriptContextC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -19876,8 +20080,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_PushWithContext::instr_PushWithContext()
       self._noteCreation(
           Instr.instr_PushWithContext, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN3QV44Moth5Instr21instr_PushWithContextC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr21instr_PushWithContextC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_PushWithContext) -> None:
@@ -19903,7 +20107,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_PushWithContext, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr21instr_PushWithContextC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -20064,7 +20269,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Resume::instr_Resume()
       self._noteCreation(Instr.instr_Resume, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_ResumeC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_ResumeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Resume) -> None:
@@ -20088,7 +20294,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Resume &other)
       self._noteCreation(Instr.instr_Resume, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_ResumeC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -20216,7 +20423,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Ret::instr_Ret()
       self._noteCreation(Instr.instr_Ret, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_RetC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_RetC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Ret) -> None:
@@ -20239,7 +20447,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Ret &other)
       self._noteCreation(Instr.instr_Ret, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_RetC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -20370,7 +20579,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_SetException::instr_SetException()
       self._noteCreation(Instr.instr_SetException, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_SetExceptionC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_SetExceptionC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_SetException) -> None:
@@ -20394,7 +20604,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_SetException &other)
       self._noteCreation(Instr.instr_SetException, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_SetExceptionC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -20579,7 +20790,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_SetLookup::instr_SetLookup()
       self._noteCreation(Instr.instr_SetLookup, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_SetLookupC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_SetLookupC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_SetLookup) -> None:
@@ -20603,7 +20815,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_SetLookup &other)
       self._noteCreation(Instr.instr_SetLookup, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_SetLookupC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -20775,7 +20988,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_SetUnwindHandler, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_SetUnwindHandler) -> None:
@@ -20802,7 +21016,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_SetUnwindHandler, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_SetUnwindHandlerC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -20958,7 +21173,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Shl::instr_Shl()
       self._noteCreation(Instr.instr_Shl, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ShlC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ShlC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Shl) -> None:
@@ -20981,7 +21197,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Shl &other)
       self._noteCreation(Instr.instr_Shl, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ShlC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -21142,7 +21359,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_ShlConst::instr_ShlConst()
       self._noteCreation(Instr.instr_ShlConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ShlConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ShlConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_ShlConst) -> None:
@@ -21166,7 +21384,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_ShlConst &other)
       self._noteCreation(Instr.instr_ShlConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ShlConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -21322,7 +21541,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Shr::instr_Shr()
       self._noteCreation(Instr.instr_Shr, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ShrC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ShrC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Shr) -> None:
@@ -21345,7 +21565,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Shr &other)
       self._noteCreation(Instr.instr_Shr, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_ShrC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -21506,7 +21727,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_ShrConst::instr_ShrConst()
       self._noteCreation(Instr.instr_ShrConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ShrConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ShrConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_ShrConst) -> None:
@@ -21530,7 +21752,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_ShrConst &other)
       self._noteCreation(Instr.instr_ShrConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ShrConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -21724,7 +21947,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_StoreElement::instr_StoreElement()
       self._noteCreation(Instr.instr_StoreElement, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_StoreElementC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_StoreElementC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreElement) -> None:
@@ -21748,7 +21972,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_StoreElement &other)
       self._noteCreation(Instr.instr_StoreElement, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr18instr_StoreElementC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -21910,7 +22135,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_StoreLocal::instr_StoreLocal()
       self._noteCreation(Instr.instr_StoreLocal, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_StoreLocalC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_StoreLocalC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreLocal) -> None:
@@ -21934,7 +22160,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_StoreLocal &other)
       self._noteCreation(Instr.instr_StoreLocal, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_StoreLocalC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -22104,8 +22331,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_StoreNameSloppy::instr_StoreNameSloppy()
       self._noteCreation(
           Instr.instr_StoreNameSloppy, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN3QV44Moth5Instr21instr_StoreNameSloppyC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr21instr_StoreNameSloppyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreNameSloppy) -> None:
@@ -22131,7 +22358,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_StoreNameSloppy, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr21instr_StoreNameSloppyC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -22301,8 +22529,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_StoreNameStrict::instr_StoreNameStrict()
       self._noteCreation(
           Instr.instr_StoreNameStrict, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN3QV44Moth5Instr21instr_StoreNameStrictC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr21instr_StoreNameStrictC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreNameStrict) -> None:
@@ -22328,7 +22556,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_StoreNameStrict, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr21instr_StoreNameStrictC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -22524,7 +22753,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_StoreProperty::instr_StoreProperty()
       self._noteCreation(Instr.instr_StoreProperty, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_StorePropertyC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_StorePropertyC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreProperty) -> None:
@@ -22548,7 +22778,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_StoreProperty &other)
       self._noteCreation(Instr.instr_StoreProperty, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_StorePropertyC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -22709,7 +22940,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_StoreReg::instr_StoreReg()
       self._noteCreation(Instr.instr_StoreReg, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_StoreRegC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_StoreRegC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreReg) -> None:
@@ -22733,7 +22965,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_StoreReg &other)
       self._noteCreation(Instr.instr_StoreReg, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_StoreRegC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -22933,7 +23166,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_StoreScopedLocal, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr22instr_StoreScopedLocalC1Ev'))
+              'ritual_ZN3QV44Moth5Instr22instr_StoreScopedLocalC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreScopedLocal) -> None:
@@ -22960,7 +23194,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_StoreScopedLocal, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr22instr_StoreScopedLocalC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -23134,7 +23369,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_StoreSuperProperty, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr24instr_StoreSuperPropertyC1Ev'))
+              'ritual_ZN3QV44Moth5Instr24instr_StoreSuperPropertyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_StoreSuperProperty) -> None:
@@ -23161,7 +23397,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_StoreSuperProperty, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr24instr_StoreSuperPropertyC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -23317,7 +23554,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Sub::instr_Sub()
       self._noteCreation(Instr.instr_Sub, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_SubC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_SubC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Sub) -> None:
@@ -23340,7 +23578,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Sub &other)
       self._noteCreation(Instr.instr_Sub, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr9instr_SubC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -23578,7 +23817,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_TailCall::instr_TailCall()
       self._noteCreation(Instr.instr_TailCall, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_TailCallC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_TailCallC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_TailCall) -> None:
@@ -23602,7 +23842,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_TailCall &other)
       self._noteCreation(Instr.instr_TailCall, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_TailCallC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -23735,7 +23976,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_ThrowException::instr_ThrowException()
       self._noteCreation(
           Instr.instr_ThrowException, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_ThrowExceptionC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_ThrowExceptionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_ThrowException) -> None:
@@ -23761,7 +24003,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_ThrowException, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr20instr_ThrowExceptionC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -23898,7 +24141,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Instr.instr_ThrowOnNullOrUndefined, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1Ev'))
+              'ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_ThrowOnNullOrUndefined) -> None:
@@ -23927,7 +24171,9 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_ThrowOnNullOrUndefined, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1ERKS'
-              '2_', self._valueOf(other)))
+              '2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -24056,7 +24302,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_ToObject::instr_ToObject()
       self._noteCreation(Instr.instr_ToObject, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ToObjectC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ToObjectC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_ToObject) -> None:
@@ -24080,7 +24327,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_ToObject &other)
       self._noteCreation(Instr.instr_ToObject, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr14instr_ToObjectC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -24241,7 +24489,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_TypeofName::instr_TypeofName()
       self._noteCreation(Instr.instr_TypeofName, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_TypeofNameC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_TypeofNameC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_TypeofName) -> None:
@@ -24265,7 +24514,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_TypeofName &other)
       self._noteCreation(Instr.instr_TypeofName, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr16instr_TypeofNameC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -24394,7 +24644,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_TypeofValue::instr_TypeofValue()
       self._noteCreation(Instr.instr_TypeofValue, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_TypeofValueC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_TypeofValueC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_TypeofValue) -> None:
@@ -24418,7 +24669,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_TypeofValue &other)
       self._noteCreation(Instr.instr_TypeofValue, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr17instr_TypeofValueC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -24547,7 +24799,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_UCompl::instr_UCompl()
       self._noteCreation(Instr.instr_UCompl, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_UComplC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_UComplC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UCompl) -> None:
@@ -24571,7 +24824,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_UCompl &other)
       self._noteCreation(Instr.instr_UCompl, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_UComplC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -24700,7 +24954,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_UMinus::instr_UMinus()
       self._noteCreation(Instr.instr_UMinus, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_UMinusC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_UMinusC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UMinus) -> None:
@@ -24724,7 +24979,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_UMinus &other)
       self._noteCreation(Instr.instr_UMinus, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr12instr_UMinusC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -24852,7 +25108,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_UNot::instr_UNot()
       self._noteCreation(Instr.instr_UNot, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_UNotC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_UNotC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UNot) -> None:
@@ -24876,7 +25133,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_UNot &other)
       self._noteCreation(Instr.instr_UNot, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_UNotC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -25004,7 +25262,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_UPlus::instr_UPlus()
       self._noteCreation(Instr.instr_UPlus, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_UPlusC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_UPlusC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UPlus) -> None:
@@ -25028,7 +25287,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_UPlus &other)
       self._noteCreation(Instr.instr_UPlus, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_UPlusC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -25184,7 +25444,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_UShr::instr_UShr()
       self._noteCreation(Instr.instr_UShr, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_UShrC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_UShrC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UShr) -> None:
@@ -25208,7 +25469,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_UShr &other)
       self._noteCreation(Instr.instr_UShr, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr10instr_UShrC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -25369,7 +25631,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_UShrConst::instr_UShrConst()
       self._noteCreation(Instr.instr_UShrConst, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_UShrConstC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_UShrConstC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UShrConst) -> None:
@@ -25393,7 +25656,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_UShrConst &other)
       self._noteCreation(Instr.instr_UShrConst, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_UShrConstC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -25526,7 +25790,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #  QV4::Moth::Instr::instr_UnwindDispatch::instr_UnwindDispatch()
       self._noteCreation(
           Instr.instr_UnwindDispatch, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_UnwindDispatchC1Ev'))
+              'QtQml', 'ritual_ZN3QV44Moth5Instr20instr_UnwindDispatchC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UnwindDispatch) -> None:
@@ -25552,7 +25817,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
           Instr.instr_UnwindDispatch, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Moth5Instr20instr_UnwindDispatchC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -25748,7 +26014,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_UnwindToLabel::instr_UnwindToLabel()
       self._noteCreation(Instr.instr_UnwindToLabel, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_UnwindToLabelC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_UnwindToLabelC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_UnwindToLabel) -> None:
@@ -25772,7 +26039,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_UnwindToLabel &other)
       self._noteCreation(Instr.instr_UnwindToLabel, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr19instr_UnwindToLabelC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -25900,7 +26168,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_Yield::instr_Yield()
       self._noteCreation(Instr.instr_Yield, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_YieldC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_YieldC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_Yield) -> None:
@@ -25924,7 +26193,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_Yield &other)
       self._noteCreation(Instr.instr_Yield, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr11instr_YieldC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -26053,7 +26323,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::Instr::instr_YieldStar::instr_YieldStar()
       self._noteCreation(Instr.instr_YieldStar, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_YieldStarC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_YieldStarC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Instr.instr_YieldStar) -> None:
@@ -26077,7 +26348,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
       #      QV4::Moth::Instr::instr_YieldStar &other)
       self._noteCreation(Instr.instr_YieldStar, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth5Instr15instr_YieldStarC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -26128,7 +26400,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Type QV4::Moth::Instr::wideInstructionType(Type t)
     return Instr.Type(Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Moth5Instr19wideInstructionTypeENS1_4TypeE',
-        t.value))
+        t.value,
+    ))
 
   @staticmethod
   @overload(Type)
@@ -26156,7 +26429,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     return Instr.Type(Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Moth5Instr21narrowInstructionTypeENS1_4TypeE',
-        t.value))
+        t.value,
+    ))
 
   @staticmethod
   @overload(Type)
@@ -26174,7 +26448,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     """
     #  bool QV4::Moth::Instr::isWide(Type t)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth5Instr6isWideENS1_4TypeE', t.value)
+        'QtQml', 'ritual_ZN3QV44Moth5Instr6isWideENS1_4TypeE', t.value,
+    )
 
   @staticmethod
   @overload(Type)
@@ -26192,7 +26467,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     """
     #  bool QV4::Moth::Instr::isNarrow(Type t)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth5Instr8isNarrowENS1_4TypeE', t.value)
+        'QtQml', 'ritual_ZN3QV44Moth5Instr8isNarrowENS1_4TypeE', t.value,
+    )
 
   @staticmethod
   @overload(Type)
@@ -26211,7 +26487,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  int QV4::Moth::Instr::encodedLength(Type t)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Moth5Instr13encodedLengthENS1_4TypeE',
-        t.value)
+        t.value,
+    )
 
   @staticmethod
   @overload(object)
@@ -26241,7 +26518,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     #  Type QV4::Moth::Instr::unpack(const uchar *c)
     c = CuteMixin._memoryOf(c, ctypes.c_ubyte, False)
     return Instr.Type(Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth5Instr6unpackEPKh', c[0]))
+        'QtQml', 'ritual_ZN3QV44Moth5Instr6unpackEPKh', c[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -30300,7 +30578,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::Instr::Instr()
     self._noteCreation(Instr, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth5InstrC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Moth5InstrC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Instr) -> None:
@@ -30319,7 +30598,8 @@ class Instr(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::Instr::Instr(const QV4::Moth::Instr &other)
     self._noteCreation(Instr, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth5InstrC1ERKS1_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV44Moth5InstrC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

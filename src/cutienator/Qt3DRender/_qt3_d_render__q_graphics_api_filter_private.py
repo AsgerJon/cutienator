@@ -112,7 +112,9 @@ class QGraphicsApiFilterPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender25QGraphicsApiFilterPrivate3getEPNS_18QGraphi'
-        'csApiFilterE', CuteMixin._addressOf(q))
+        'csApiFilterE',
+        CuteMixin._addressOf(q),
+    )
     return QGraphicsApiFilterPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,8 +209,8 @@ class QGraphicsApiFilterPrivate(QObjectPrivate):
     """
     #  Qt3DRender::QGraphicsApiFilterPrivate::QGraphicsApiFilterPrivate()
     self._noteCreation(QGraphicsApiFilterPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender25QGraphicsApiFilterPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender25QGraphicsApiFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

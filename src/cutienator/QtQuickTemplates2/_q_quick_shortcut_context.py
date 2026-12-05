@@ -105,7 +105,9 @@ class QQuickShortcutContext(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickShortcutContext7matcherEP7QObjectN2Qt15ShortcutCo'
-        'ntextE', CuteMixin._addressOf(object, 'QObject'), context.value)
+        'ntextE',
+        CuteMixin._addressOf(object, 'QObject'), context.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,7 +174,8 @@ class QQuickShortcutContext(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShortcutContext::QQuickShortcutContext()
     self._noteCreation(QQuickShortcutContext, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN21QQuickShortcutContextC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN21QQuickShortcutContextC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickShortcutContext) -> None:
@@ -195,7 +198,8 @@ class QQuickShortcutContext(CuteMixin, metaclass=MetaCute):
     #      QQuickShortcutContext &other)
     self._noteCreation(QQuickShortcutContext, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickShortcutContextC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -144,7 +144,8 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QDockAreaLayout15constrainedRectE5QRectP7QWidget',
-        CuteMixin._valueOf(rect), CuteMixin._addressOf(widget))
+        CuteMixin._valueOf(rect), CuteMixin._addressOf(widget),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -571,7 +572,8 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     #  QDockAreaLayout::QDockAreaLayout(QMainWindow *win)
     self._noteCreation(QDockAreaLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QDockAreaLayoutC1EP11QMainWindow',
-        self._addressOf(win)))
+        self._addressOf(win),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDockAreaLayout) -> None:
@@ -592,7 +594,8 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     #  QDockAreaLayout::QDockAreaLayout(const QDockAreaLayout &other)
     self._noteCreation(QDockAreaLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QDockAreaLayoutC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

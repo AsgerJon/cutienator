@@ -47,6 +47,11 @@
     "ritual_get_7QPointF2xp": ["double", "address"],
     "ritual_set_7QPointF2xp": ["nothing", "address", "double"],
     "ritual_get_7QPointF2yp": ["double", "address"],
-    "ritual_set_7QPointF2yp": ["nothing", "address", "double"]
+    "ritual_set_7QPointF2yp": ["nothing", "address", "double"],
+    "ritual_list_make_QList_QPointF": ["address"],
+    "ritual_list_add_QList_QPointF": ["nothing", "address", "address"],
+    "ritual_list_size_QList_QPointF": ["long long", "address"],
+    "ritual_list_at_QList_QPointF": ["address", "address", "long long"],
+    "ritual_list_drop_QList_QPointF": ["nothing", "address"]
   }
 }

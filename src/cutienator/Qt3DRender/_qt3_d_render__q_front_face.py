@@ -135,7 +135,8 @@ class QFrontFace(Qt3DRender.QRenderState):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender10QFrontFace2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,7 +269,8 @@ class QFrontFace(Qt3DRender.QRenderState):
     self._noteCreation(QFrontFace, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QFrontFaceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

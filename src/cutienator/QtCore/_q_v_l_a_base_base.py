@@ -200,7 +200,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
       """
       #  QVLABaseBase::free_deleter::free_deleter()
       self._noteCreation(QVLABaseBase.free_deleter, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN12QVLABaseBase12free_deleterC1Ev'))
+          'QtCore', 'ritual_ZN12QVLABaseBase12free_deleterC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVLABaseBase.free_deleter) -> None:
@@ -223,7 +224,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
       #      QVLABaseBase::free_deleter &other)
       self._noteCreation(QVLABaseBase.free_deleter, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN12QVLABaseBase12free_deleterC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,7 +393,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     """
     #  QVLABaseBase::QVLABaseBase()
     self._noteCreation(QVLABaseBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QVLABaseBaseC1Ev'))
+        'QtCore', 'ritual_ZN12QVLABaseBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QVLABaseBase) -> None:
@@ -410,7 +413,8 @@ class QVLABaseBase(CuteMixin, metaclass=MetaCute):
     """
     #  QVLABaseBase::QVLABaseBase(const QVLABaseBase &a0)
     self._noteCreation(QVLABaseBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QVLABaseBaseC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN12QVLABaseBaseC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

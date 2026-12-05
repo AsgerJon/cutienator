@@ -153,7 +153,8 @@ class QQuick3DShaderUtilsRenderablesFilter(QQuick3DShaderUtilsRenderCommand):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN36QQuick3DShaderUtilsRenderablesFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,7 +321,8 @@ class QQuick3DShaderUtilsRenderablesFilter(QQuick3DShaderUtilsRenderCommand):
     self._noteCreation(
         QQuick3DShaderUtilsRenderablesFilter, lambda: Rituals.callFrom(
             'QtQuick3D',
-            'ritual_ZN36QQuick3DShaderUtilsRenderablesFilterC1Ev'))
+            'ritual_ZN36QQuick3DShaderUtilsRenderablesFilterC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

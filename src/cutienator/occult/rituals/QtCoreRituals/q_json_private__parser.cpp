@@ -424,3 +424,19 @@ void ritual_set_12QJsonPrivate6Parser9lastError(
     QJsonParseError::ParseError value) {
   self->lastError = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QJsonPrivate::Parser::eatSpace()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QJsonPrivate6Parser8eatSpaceEv(QJsonPrivate::Parser *self) {
+  return self->eatSpace();
+}
+
+//  char QJsonPrivate::Parser::nextToken()
+extern "C" Q_DECL_EXPORT
+char ritual_ZN12QJsonPrivate6Parser9nextTokenEv(QJsonPrivate::Parser *self) {
+  return self->nextToken();
+}

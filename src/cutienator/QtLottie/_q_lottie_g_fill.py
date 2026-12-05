@@ -271,7 +271,8 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
     """
     #  QLottieGFill::QLottieGFill(const QLottieGFill &other)
     self._noteCreation(QLottieGFill, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN12QLottieGFillC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN12QLottieGFillC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -293,7 +294,8 @@ class QLottieGFill(CuteMixin, metaclass=MetaCute):
     #  QLottieGFill::QLottieGFill(QLottieBase *parent)
     self._noteCreation(QLottieGFill, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN12QLottieGFillC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -92,7 +92,8 @@ class QCachedPainter(CuteMixin, metaclass=MetaCute):
     """
     #  void QCachedPainter::cleanupPixmapCache()
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN14QCachedPainter18cleanupPixmapCacheEv')
+        'QtWidgets', 'ritual_ZN14QCachedPainter18cleanupPixmapCacheEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,9 +387,10 @@ class QCachedPainter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCachedPainter, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QCachedPainterC1EP8QPainterRK7QStringPK12QStyleOption5Q'
-        'Size5QRect', self._addressOf(painter), cachePrefix,
-        self._addressOf(option), self._valueOf(size),
-        self._valueOf(paintRect)))
+        'Size5QRect',
+        self._addressOf(painter), cachePrefix, self._addressOf(option),
+        self._valueOf(size), self._valueOf(paintRect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

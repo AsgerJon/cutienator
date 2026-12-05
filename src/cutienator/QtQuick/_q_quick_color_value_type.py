@@ -113,7 +113,8 @@ class QQuickColorValueType(QColor):
     #  QVariant QQuickColorValueType::create(const QJSValue &params)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickColorValueType6createERK8QJSValue',
-        CuteMixin._valueOf(params))
+        CuteMixin._valueOf(params),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -599,7 +600,8 @@ class QQuickColorValueType(QColor):
     """
     #  QQuickColorValueType::QQuickColorValueType()
     self._noteCreation(QQuickColorValueType, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QQuickColorValueTypeC1Ev'))
+        'QtQuick', 'ritual_ZN20QQuickColorValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickColorValueType) -> None:
@@ -622,7 +624,8 @@ class QQuickColorValueType(QColor):
     #      &other)
     self._noteCreation(QQuickColorValueType, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickColorValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QColor)
   def __init__(self, color: QColor) -> None:
@@ -644,7 +647,8 @@ class QQuickColorValueType(QColor):
     #  QQuickColorValueType::QQuickColorValueType(const QColor &color)
     self._noteCreation(QQuickColorValueType, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickColorValueTypeC1ERK6QColor',
-        self._valueOf(color)))
+        self._valueOf(color),
+    ))
 
   @overload(str)
   def __init__(self, string: str) -> None:
@@ -664,7 +668,8 @@ class QQuickColorValueType(QColor):
     """
     #  QQuickColorValueType::QQuickColorValueType(const QString &string)
     self._noteCreation(QQuickColorValueType, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QQuickColorValueTypeC1ERK7QString', string))
+        'QtQuick', 'ritual_ZN20QQuickColorValueTypeC1ERK7QString', string,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

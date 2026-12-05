@@ -123,7 +123,8 @@ class QFrameGraphNode(Qt3DCore.QNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender15QFrameGraphNode2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,7 +234,8 @@ class QFrameGraphNode(Qt3DCore.QNode):
     self._noteCreation(QFrameGraphNode, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QFrameGraphNodeC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'])
   @overload(WAIT['Qt3DRender.QFrameGraphNodePrivate'], Qt3DCore.QNode)
@@ -267,8 +269,9 @@ class QFrameGraphNode(Qt3DCore.QNode):
     self._noteCreation(QFrameGraphNode, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QFrameGraphNodeC1ERNS_22QFrameGraphNodePriv'
-        'ateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'ateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,7 +342,7 @@ class QFrameGraphNode(Qt3DCore.QNode):
 #  Qt3DRender::QFrameGraphNode, which 'QList[QFrameGraphNode]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DRender::QFrameGraphNode.
-QList.createKind(
+QList.createSpecialization(
     QFrameGraphNode, 'address',
     make='ritual_list_make_Qt3DRender__QFrameGraphNode_ptr',
     add='ritual_list_add_Qt3DRender__QFrameGraphNode_ptr',

@@ -53,6 +53,9 @@
     ],
     "ritual_set_30QQuickRectangularShadowPrivate9ExtraData22isBottomRightRadiusSet": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN30QQuickRectangularShadowPrivate9ExtraDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -237,3 +237,44 @@ void ritual_set_10Qt3DRender10RayCasting25QRayCastingServicePrivate14m_handlesCo
     const QAtomicInt *value) {
   self->m_handlesCount = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qcollisionqueryresult_p.h>
+
+//  QCollisionQueryResult
+//      Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const
+//      QRay3D &ray, QBoundingVolumeProvider *provider,
+//      QAbstractCollisionQueryService::QueryMode mode, const QQueryHandle
+//      &handle)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QCollisionQueryResult *ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8collidesERKNS0_6QRay3DEPNS0_23QBoundingVolumeProviderENS0_30QAbstractCollisionQueryService9QueryModeERKi(
+    Qt3DRender::RayCasting::QRayCastingServicePrivate *self,
+    const Qt3DRender::RayCasting::QRay3D *ray,
+    Qt3DRender::RayCasting::QBoundingVolumeProvider *provider,
+    Qt3DRender::RayCasting::QAbstractCollisionQueryService::QueryMode mode,
+    Qt3DRender::RayCasting::QQueryHandle handle) {
+  return new Qt3DRender::RayCasting::QCollisionQueryResult(
+      self->collides(
+          *ray,
+          provider,
+          mode,
+          handle));
+}
+
+//  QCollisionQueryResult::Hit
+//      Qt3DRender::RayCasting::QRayCastingServicePrivate::collides(const
+//      QRay3D &ray, const QBoundingVolume *volume)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QCollisionQueryResult::Hit *ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8collidesERKNS0_6QRay3DEPKNS0_15QBoundingVolumeE(
+    Qt3DRender::RayCasting::QRayCastingServicePrivate *self,
+    const Qt3DRender::RayCasting::QRay3D *ray,
+    const Qt3DRender::RayCasting::QBoundingVolume *volume) {
+  return new Qt3DRender::RayCasting::QCollisionQueryResult::Hit(
+      self->collides(
+          *ray,
+          volume));
+}

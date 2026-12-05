@@ -171,7 +171,8 @@ class QQuickDial(QQuickControl):
     #  QString QQuickDial::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN10QQuickDial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,7 +629,8 @@ class QQuickDial(QQuickControl):
     #  QQuickDial::QQuickDial(QQuickItem *parent)
     self._noteCreation(QQuickDial, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN10QQuickDialC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

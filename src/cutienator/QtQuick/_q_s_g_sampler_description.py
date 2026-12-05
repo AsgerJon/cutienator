@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -105,7 +106,8 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QSGSamplerDescription11fromTextureEP10QSGTexture',
-        CuteMixin._addressOf(t))
+        CuteMixin._addressOf(t),
+    )
     return QSGSamplerDescription._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +321,8 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QSGSamplerDescription::QSGSamplerDescription()
     self._noteCreation(QSGSamplerDescription, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QSGSamplerDescriptionC1Ev'))
+        'QtQuick', 'ritual_ZN21QSGSamplerDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGSamplerDescription) -> None:
@@ -342,7 +345,8 @@ class QSGSamplerDescription(CuteMixin, metaclass=MetaCute):
     #      QSGSamplerDescription &other)
     self._noteCreation(QSGSamplerDescription, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QSGSamplerDescriptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

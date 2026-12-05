@@ -438,8 +438,10 @@ class QSvgFeComposite(QSvgFeFilterPrimitive):
     self._noteCreation(QSvgFeComposite, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN15QSvgFeCompositeC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectFS4'
-        '_NS_8OperatorERK9QVector4D', self._addressOf(parent), input, result,
-        self._valueOf(rect), input2, op.value, self._valueOf(k)))
+        '_NS_8OperatorERK9QVector4D',
+        self._addressOf(parent), input, result, self._valueOf(rect), input2,
+        op.value, self._valueOf(k),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -114,7 +114,9 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtDBus',
         'ritual_ZN13QDBusMetaType25registerMarshallOperatorsE9QMetaTypePFvR'
-        '13QDBusArgumentPKvEPFvRKS1_PvE', CuteMixin._valueOf(typeId), mf, df)
+        '13QDBusArgumentPKvEPFvRKS1_PvE',
+        CuteMixin._valueOf(typeId), mf, df,
+    )
 
   @staticmethod
   @overload(QDBusArgument, QMetaType, object)
@@ -148,7 +150,8 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDBus',
         'ritual_ZN13QDBusMetaType8marshallER13QDBusArgument9QMetaTypePKv',
-        CuteMixin._addressOf(arg), CuteMixin._valueOf(id), data[0])
+        CuteMixin._addressOf(arg), CuteMixin._valueOf(id), data[0],
+    )
 
   @staticmethod
   @overload(QDBusArgument, QMetaType, object)
@@ -183,7 +186,8 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDBus',
         'ritual_ZN13QDBusMetaType10demarshallERK13QDBusArgument9QMetaTypePv',
-        CuteMixin._valueOf(arg), CuteMixin._valueOf(id), data[0])
+        CuteMixin._valueOf(arg), CuteMixin._valueOf(id), data[0],
+    )
 
   @staticmethod
   @overload(QMetaType, QByteArray)
@@ -211,7 +215,9 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtDBus',
         'ritual_ZN13QDBusMetaType18registerCustomTypeE9QMetaTypeRK10QByteAr'
-        'ray', CuteMixin._valueOf(type), CuteMixin._valueOf(signature))
+        'ray',
+        CuteMixin._valueOf(type), CuteMixin._valueOf(signature),
+    )
 
   @staticmethod
   @overload(str)
@@ -239,7 +245,8 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     #  QMetaType QDBusMetaType::signatureToMetaType(const char *signature)
     address = Rituals.callFrom(
         'QtDBus', 'ritual_ZN13QDBusMetaType19signatureToMetaTypeEPKc',
-        CuteMixin._bytesOf(signature))
+        CuteMixin._bytesOf(signature),
+    )
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
 
@@ -267,7 +274,8 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     #  const char *QDBusMetaType::typeToSignature(QMetaType type)
     chars = Rituals.callFrom(
         'QtDBus', 'ritual_ZN13QDBusMetaType15typeToSignatureE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +340,8 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMetaType::QDBusMetaType()
     self._noteCreation(QDBusMetaType, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN13QDBusMetaTypeC1Ev'))
+        'QtDBus', 'ritual_ZN13QDBusMetaTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusMetaType) -> None:
@@ -351,7 +360,8 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMetaType::QDBusMetaType(const QDBusMetaType &other)
     self._noteCreation(QDBusMetaType, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN13QDBusMetaTypeC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN13QDBusMetaTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

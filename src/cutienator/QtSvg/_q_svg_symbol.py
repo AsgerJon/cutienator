@@ -197,7 +197,8 @@ class QSvgSymbol(QSvgSymbolLike):
         'gSymbolLike19PreserveAspectRatioEENS5_8OverflowE',
         self._addressOf(parent), self._valueOf(bounds),
         self._valueOf(viewBox), self._valueOf(refP, 'QPointF'),
-        pAspectRatios.value, overflow.value))
+        pAspectRatios.value, overflow.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

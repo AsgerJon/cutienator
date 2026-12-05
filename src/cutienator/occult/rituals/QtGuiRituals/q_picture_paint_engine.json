@@ -41,6 +41,9 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZN19QPicturePaintEngine3endEv": ["bool", "address"],
-    "ritual_own_ZNK19QPicturePaintEngine4typeEv": ["int", "address"]
+    "ritual_own_ZNK19QPicturePaintEngine4typeEv": ["int", "address"],
+    "ritual_ZN19QPicturePaintEngine14writeCmdLengthEiRK6QRectFb": [
+      "nothing", "address", "int", "address", "bool"
+    ]
   }
 }

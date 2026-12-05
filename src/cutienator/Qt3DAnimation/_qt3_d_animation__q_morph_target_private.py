@@ -205,8 +205,8 @@ class QMorphTargetPrivate(QObjectPrivate):
     """
     #  Qt3DAnimation::QMorphTargetPrivate::QMorphTargetPrivate()
     self._noteCreation(QMorphTargetPrivate, lambda: Rituals.callFrom(
-        'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation19QMorphTargetPrivateC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation19QMorphTargetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

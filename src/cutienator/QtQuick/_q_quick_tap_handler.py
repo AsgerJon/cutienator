@@ -174,7 +174,8 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     #  QString QQuickTapHandler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickTapHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -778,7 +779,8 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     #  QQuickTapHandler::QQuickTapHandler(QQuickItem *parent)
     self._noteCreation(QQuickTapHandler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickTapHandlerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

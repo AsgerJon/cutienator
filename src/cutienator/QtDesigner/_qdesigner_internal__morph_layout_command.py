@@ -137,7 +137,8 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
         'ritual_ZN18qdesigner_internal18MorphLayoutCommand8canMorphEPK28QDe'
         'signerFormWindowInterfaceP7QWidgetPi',
         CuteMixin._addressOf(formWindow), CuteMixin._addressOf(w),
-        ctypes.addressof(ptrToCurrentType))
+        ctypes.addressof(ptrToCurrentType),
+    )
     return given, ptrToCurrentType.value
 
   @staticmethod
@@ -191,7 +192,8 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
         'ritual_ZN18qdesigner_internal18MorphLayoutCommand17formatDescripti'
         'onEP28QDesignerFormEditorInterfacePK7QWidgetii',
         CuteMixin._addressOf(core), CuteMixin._addressOf(w), oldType,
-        newType)
+        newType,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,7 +443,9 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(MorphLayoutCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18MorphLayoutCommandC1EP28QDesignerFo'
-        'rmWindowInterface', self._addressOf(formWindow)))
+        'rmWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

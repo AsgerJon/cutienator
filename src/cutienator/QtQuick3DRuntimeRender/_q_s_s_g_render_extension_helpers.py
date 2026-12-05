@@ -119,7 +119,8 @@ class QSSGRenderExtensionHelpers(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QSSGRenderExtensionHelpers20registerRenderResultERK13QS'
         'SGFrameData15QSSGExtensionIdP11QRhiTexture',
         CuteMixin._valueOf(frameData), extension.value,
-        CuteMixin._addressOf(texture))
+        CuteMixin._addressOf(texture),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,7 +197,8 @@ class QSSGRenderExtensionHelpers(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderExtensionHelpers, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGRenderExtensionHelpersC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

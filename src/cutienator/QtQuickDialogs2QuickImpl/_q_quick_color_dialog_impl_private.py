@@ -117,7 +117,9 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN28QQuickColorDialogImplPrivate3getEP21QQuickColorDialogIm'
-        'pl', CuteMixin._addressOf(dialog))
+        'pl',
+        CuteMixin._addressOf(dialog),
+    )
     return QQuickColorDialogImplPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,7 +326,8 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickColorDialogImplPrivate, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
-            'ritual_ZN28QQuickColorDialogImplPrivateC1Ev'))
+            'ritual_ZN28QQuickColorDialogImplPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

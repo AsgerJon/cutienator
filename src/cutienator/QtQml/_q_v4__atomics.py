@@ -118,8 +118,10 @@ class Atomics(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV47Atomics17method_isLockFreeEPKNS_14FunctionObjectEPKN'
-        'S_5ValueES6_i', CuteMixin._addressOf(a0),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'S_5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -165,8 +167,10 @@ class Atomics(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV47Atomics11method_waitEPKNS_14FunctionObjectEPKNS_5Val'
-        'ueES6_i', CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc)
+        'ueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -212,8 +216,10 @@ class Atomics(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV47Atomics11method_wakeEPKNS_14FunctionObjectEPKNS_5Val'
-        'ueES6_i', CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
-        CuteMixin._addressOf(argv), argc)
+        'ueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

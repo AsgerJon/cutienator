@@ -146,7 +146,9 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
         QQmlTriviallyDestructibleDebuggingEnabler, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEna'
-            'blerC1Eb', printWarning))
+            'blerC1Eb',
+            printWarning,
+        ))
 
   @overload(THIS)
   def __init__(
@@ -177,7 +179,9 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
         QQmlTriviallyDestructibleDebuggingEnabler, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEna'
-            'blerC1ERKS0_', self._valueOf(other)))
+            'blerC1ERKS0_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -202,7 +202,8 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
             'QtWebEngineCore',
-            'ritual_ZN29QWebEngineDesktopMediaRequestC1Ev'))
+            'ritual_ZN29QWebEngineDesktopMediaRequestC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineDesktopMediaRequest) -> None:
@@ -227,7 +228,8 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
         QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN29QWebEngineDesktopMediaRequestC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   @overload(int)
   @overload(NoneType)
@@ -254,8 +256,10 @@ class QWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWebEngineDesktopMediaRequest, lambda: Rituals.callFrom(
             'QtWebEngineCore',
-            'ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15QtWebEngineCore2'
-            '2De' 'sktopMediaControllerE', controller))
+            'ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15QtWebEngineCore'
+            '22DesktopMediaControllerE',
+            controller,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

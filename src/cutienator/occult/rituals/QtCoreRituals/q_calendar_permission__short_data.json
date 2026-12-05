@@ -10,6 +10,7 @@
     ],
     "ritual_set_19QCalendarPermission9ShortData4mode": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_ZN19QCalendarPermission9ShortDataD1Ev": ["nothing", "address"]
   }
 }

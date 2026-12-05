@@ -140,7 +140,9 @@ class QRandomAccessAsyncFilePrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN29QRandomAccessAsyncFilePrivate3getEP22QRandomAccessAsync'
-        'File', CuteMixin._addressOf(file))
+        'File',
+        CuteMixin._addressOf(file),
+    )
     return QRandomAccessAsyncFilePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,7 +211,8 @@ class QRandomAccessAsyncFilePrivate(QObjectPrivate):
     #  QRandomAccessAsyncFilePrivate::QRandomAccessAsyncFilePrivate()
     self._noteCreation(
         QRandomAccessAsyncFilePrivate, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN29QRandomAccessAsyncFilePrivateC1Ev'))
+            'QtCore', 'ritual_ZN29QRandomAccessAsyncFilePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

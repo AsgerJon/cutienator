@@ -79,6 +79,15 @@
     ],
     "ritual_ZN10Qt3DRender12QTextureData17setComparisonModeENS_16QAbstractTexture14ComparisonModeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZNK10Qt3DRender12QTextureData9imageDataEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QTextureData12addImageDataERK14QSharedPointerINS_17QTextureImageDataEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_Qt3DRender_QTextureData__QList_Qt3DRender_QTextureImageDataPtr": [
+      "nothing", "address"
     ]
   }
 }

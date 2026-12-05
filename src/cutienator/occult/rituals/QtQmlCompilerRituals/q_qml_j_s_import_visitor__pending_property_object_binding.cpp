@@ -115,3 +115,15 @@ void ritual_list_drop_QQmlJSImportVisitor__PendingPropertyObjectBinding(
     QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSImportVisitor::PendingPropertyObjectBinding::~PendingPropertyObject
+//      Binding()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBindingD1Ev(
+    QQmlJSImportVisitor::PendingPropertyObjectBinding *self) {
+  delete self;
+}

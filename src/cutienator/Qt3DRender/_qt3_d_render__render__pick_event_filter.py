@@ -137,7 +137,8 @@ class PickEventFilter(QObject):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15PickEventFilter2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,8 +276,9 @@ class PickEventFilter(QObject):
     self._noteCreation(PickEventFilter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15PickEventFilterC1EPNS_20QRenderAspec'
-        'tPrivateEP7QObject', self._addressOf(aspect),
-        self._addressOf(parent, 'QObject')))
+        'tPrivateEP7QObject',
+        self._addressOf(aspect), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

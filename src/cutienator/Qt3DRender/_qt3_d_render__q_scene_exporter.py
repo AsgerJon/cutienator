@@ -133,7 +133,8 @@ class QSceneExporter(QObject):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneExporter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,7 +165,7 @@ class QSceneExporter(QObject):
                ('address', 'address', 'Qt3DCore:Qt3DCore.QEntity'),
                ('address', 'text', ''),
                ('address', 'text', ''),
-               ('address', 'map', 'QHash|str|QtCore:QVariant'),
+               ('address', 'map', 'QHash|text|QtCore:QVariant'),
            )),
       ),
   }
@@ -288,7 +289,8 @@ class QSceneExporter(QObject):
     """
     #  Qt3DRender::QSceneExporter::QSceneExporter()
     self._noteCreation(QSceneExporter, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneExporterC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneExporterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -99,7 +99,7 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   #  Qt3DRender::QSortPolicy::SortType, which 'QList[SortType]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  Qt3DRender::QSortPolicy::SortType.
-  QList.createKind(
+  QList.createSpecialization(
       SortType, 'enum',
       make='ritual_list_make_Qt3DRender__QSortPolicy__SortType',
       add='ritual_list_add_Qt3DRender__QSortPolicy__SortType',
@@ -153,7 +153,8 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender11QSortPolicy2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,7 +332,8 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QSortPolicy, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender11QSortPolicyC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QSortPolicyPrivate'])
   @overload(WAIT['Qt3DRender.QSortPolicyPrivate'], Qt3DCore.QNode)
@@ -365,7 +367,9 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QSortPolicy, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender11QSortPolicyC1ERNS_18QSortPolicyPrivateEPN8Q'
-        't3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

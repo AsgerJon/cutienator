@@ -82,7 +82,8 @@ class Block(CuteMixin, metaclass=MetaCute):
     #  int QV4::CompiledData::Block::calculateSize(int nLocals)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData5Block13calculateSizeEi',
-        nLocals)
+        nLocals,
+    )
 
   @staticmethod
   @overload(int)
@@ -100,7 +101,8 @@ class Block(CuteMixin, metaclass=MetaCute):
     """
     #  size_t QV4::CompiledData::Block::align(size_t a)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData5Block5alignEm', a)
+        'QtQml', 'ritual_ZN3QV412CompiledData5Block5alignEm', a,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,7 +187,8 @@ class Block(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Block::Block()
     self._noteCreation(Block, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData5BlockC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData5BlockC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Block) -> None:
@@ -205,7 +208,8 @@ class Block(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::Block::Block(const QV4::CompiledData::Block &other)
     self._noteCreation(Block, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData5BlockC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

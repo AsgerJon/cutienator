@@ -148,6 +148,9 @@
     "ritual_ZN18QSerialPortPrivate34_qt_property_isBreakEnabled_offsetEv": [
       "size_t"
     ],
-    "ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi": ["int", "int"]
+    "ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi": ["int", "int"],
+    "ritual_ZN18QSerialPortPrivate12readFromPortEPcx": [
+      "long long", "address", "address", "long long"
+    ]
   }
 }

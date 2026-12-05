@@ -108,6 +108,10 @@
     "ritual_get_12QSSGRenderer13m_scissorRect": ["address", "address"],
     "ritual_set_12QSSGRenderer13m_scissorRect": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12QSSGRenderer20m_materialClearDirty": ["address", "address"],
+    "ritual_set_12QSSGRenderer20m_materialClearDirty": [
+      "nothing", "address", "address"
     ]
   }
 }

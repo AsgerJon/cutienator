@@ -29,6 +29,9 @@
     "ritual_ZNK10QtTaskTree19QThreadFunctionBase13isSyncSkippedEv": [
       "bool", "address"
     ],
-    "ritual_ZN10QtTaskTree19QThreadFunctionBase7syncAllEv": ["nothing"]
+    "ritual_ZN10QtTaskTree19QThreadFunctionBase7syncAllEv": ["nothing"],
+    "ritual_ZN10QtTaskTree19QThreadFunctionBase11storeFutureERK7QFutureIvE": [
+      "nothing", "address", "address"
+    ]
   }
 }

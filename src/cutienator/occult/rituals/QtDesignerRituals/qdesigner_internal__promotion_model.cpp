@@ -484,3 +484,16 @@ void ritual_set_18qdesigner_internal14PromotionModel6m_core(
     QDesignerFormEditorInterface *value) {
   self->m_core = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QModelIndex qdesigner_internal::PromotionModel::indexOfClass(const
+//      QString &className) const
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_ZNK18qdesigner_internal14PromotionModel12indexOfClassERK7QString(
+    const qdesigner_internal::PromotionModel *self,
+    const QString *className) {
+  return new QModelIndex(self->indexOfClass(*className));
+}

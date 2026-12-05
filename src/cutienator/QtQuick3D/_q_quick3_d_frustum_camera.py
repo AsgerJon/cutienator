@@ -132,7 +132,8 @@ class QQuick3DFrustumCamera(QQuick3DPerspectiveCamera):
     #  QString QQuick3DFrustumCamera::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN21QQuick3DFrustumCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,7 +409,8 @@ class QQuick3DFrustumCamera(QQuick3DPerspectiveCamera):
     #  QQuick3DFrustumCamera::QQuick3DFrustumCamera(QQuick3DNode *parent)
     self._noteCreation(QQuick3DFrustumCamera, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN21QQuick3DFrustumCameraC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

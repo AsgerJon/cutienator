@@ -72,7 +72,8 @@ class QMilankovicCalendar(QRomanCalendar):
     """
     #  QStringList QMilankovicCalendar::nameList()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QMilankovicCalendar8nameListEv')
+        'QtCore', 'ritual_ZN19QMilankovicCalendar8nameListEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,7 +238,8 @@ class QMilankovicCalendar(QRomanCalendar):
     """
     #  QMilankovicCalendar::QMilankovicCalendar()
     self._noteCreation(QMilankovicCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QMilankovicCalendarC1Ev'))
+        'QtCore', 'ritual_ZN19QMilankovicCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

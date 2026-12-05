@@ -178,7 +178,8 @@ class LightSource(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::LightSource::LightSource()
     self._noteCreation(LightSource, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11LightSourceC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11LightSourceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: LightSource) -> None:
@@ -202,7 +203,8 @@ class LightSource(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::LightSource &other)
     self._noteCreation(LightSource, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11LightSourceC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

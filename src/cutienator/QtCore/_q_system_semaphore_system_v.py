@@ -114,7 +114,8 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QSystemSemaphoreSystemV8supportsEN13QNativeIpcKey4TypeE',
-        type.value)
+        type.value,
+    )
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -127,7 +128,8 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
     #  bool QSystemSemaphoreSystemV::runtimeSupportCheck()
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN23QSystemSemaphoreSystemV19runtimeSupportCheckEv')
+        'ritual_ZN23QSystemSemaphoreSystemV19runtimeSupportCheckEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +331,8 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemSemaphoreSystemV::QSystemSemaphoreSystemV()
     self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QSystemSemaphoreSystemVC1Ev'))
+        'QtCore', 'ritual_ZN23QSystemSemaphoreSystemVC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSystemSemaphoreSystemV) -> None:
@@ -352,7 +355,8 @@ class QSystemSemaphoreSystemV(CuteMixin, metaclass=MetaCute):
     #      QSystemSemaphoreSystemV &other)
     self._noteCreation(QSystemSemaphoreSystemV, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN23QSystemSemaphoreSystemVC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

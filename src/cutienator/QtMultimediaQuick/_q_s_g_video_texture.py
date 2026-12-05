@@ -274,7 +274,8 @@ class QSGVideoTexture(QSGTexture):
     """
     #  QSGVideoTexture::QSGVideoTexture()
     self._noteCreation(QSGVideoTexture, lambda: Rituals.callFrom(
-        'QtMultimediaQuick', 'ritual_ZN15QSGVideoTextureC1Ev'))
+        'QtMultimediaQuick', 'ritual_ZN15QSGVideoTextureC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

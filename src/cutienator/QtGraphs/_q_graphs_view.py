@@ -228,7 +228,8 @@ class QGraphsView(QQuickItem):
     #  QString QGraphsView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN11QGraphsView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -262,7 +263,9 @@ class QGraphsView(QQuickItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN11QGraphsView16appendSeriesFuncEP16QQmlListPropertyI7QObj'
-        'ectEPS1_', list, CuteMixin._addressOf(series, 'QObject'))
+        'ectEPS1_',
+        list, CuteMixin._addressOf(series, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -287,7 +290,9 @@ class QGraphsView(QQuickItem):
     return Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN11QGraphsView15countSeriesFuncEP16QQmlListPropertyI7QObje'
-        'ctE', list)
+        'ctE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -322,7 +327,9 @@ class QGraphsView(QQuickItem):
     address = Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN11QGraphsView12atSeriesFuncEP16QQmlListPropertyI7QObjectE'
-        'x', list, index)
+        'x',
+        list, index,
+    )
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -347,7 +354,9 @@ class QGraphsView(QQuickItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN11QGraphsView15clearSeriesFuncEP16QQmlListPropertyI7QObje'
-        'ctE', list)
+        'ctE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2396,7 +2405,8 @@ class QGraphsView(QQuickItem):
     #  QGraphsView::QGraphsView(QQuickItem *parent)
     self._noteCreation(QGraphsView, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN11QGraphsViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

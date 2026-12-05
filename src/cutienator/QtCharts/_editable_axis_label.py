@@ -133,7 +133,8 @@ class EditableAxisLabel(QGraphicsTextItem):
     #  QString EditableAxisLabel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN17EditableAxisLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,7 +367,8 @@ class EditableAxisLabel(QGraphicsTextItem):
     #  EditableAxisLabel::EditableAxisLabel(QGraphicsItem *parent)
     self._noteCreation(EditableAxisLabel, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17EditableAxisLabelC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

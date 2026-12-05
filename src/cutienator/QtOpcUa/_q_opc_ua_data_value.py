@@ -370,7 +370,8 @@ class QOpcUaDataValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK15QOpcUaDataValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -400,7 +401,8 @@ class QOpcUaDataValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK15QOpcUaDataValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -426,7 +428,8 @@ class QOpcUaDataValue(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaDataValue::QOpcUaDataValue()
     self._noteCreation(QOpcUaDataValue, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN15QOpcUaDataValueC1Ev'))
+        'QtOpcUa', 'ritual_ZN15QOpcUaDataValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaDataValue) -> None:
@@ -446,8 +449,8 @@ class QOpcUaDataValue(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaDataValue::QOpcUaDataValue(const QOpcUaDataValue &other)
     self._noteCreation(QOpcUaDataValue, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN15QOpcUaDataValueC1ERKS_',
-        self._valueOf(other)))
+        'QtOpcUa', 'ritual_ZN15QOpcUaDataValueC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,7 +495,7 @@ class QOpcUaDataValue(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaDataValue>': the list of QOpcUaDataValue, which
 #  'QList[QOpcUaDataValue]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpcUaDataValue.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaDataValue, 'value',
     make='ritual_list_make_QOpcUaDataValue',
     add='ritual_list_add_QOpcUaDataValue',

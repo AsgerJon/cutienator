@@ -200,7 +200,8 @@ class QColorOutput(CuteMixin, metaclass=MetaCute):
     """
     #  QColorOutput::QColorOutput()
     self._noteCreation(QColorOutput, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN12QColorOutputC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN12QColorOutputC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

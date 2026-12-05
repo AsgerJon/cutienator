@@ -10,6 +10,7 @@
     ],
     "ritual_set_20QBluetoothPermission9ShortData4mode": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_ZN20QBluetoothPermission9ShortDataD1Ev": ["nothing", "address"]
   }
 }

@@ -167,7 +167,8 @@ class QCustomSeriesCanvasRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QCustomSeriesCanvasRenderer::QCustomSeriesCanvasRenderer()
     self._noteCreation(QCustomSeriesCanvasRenderer, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN27QCustomSeriesCanvasRendererC1Ev'))
+        'QtGraphs', 'ritual_ZN27QCustomSeriesCanvasRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

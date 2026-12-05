@@ -113,7 +113,8 @@ class QQmlAllOfFilterPrivate(QQmlCompositeFilterBasePrivate):
     """
     #  QQmlAllOfFilterPrivate::QQmlAllOfFilterPrivate()
     self._noteCreation(QQmlAllOfFilterPrivate, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN22QQmlAllOfFilterPrivateC1Ev'))
+        'QtQmlModels', 'ritual_ZN22QQmlAllOfFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

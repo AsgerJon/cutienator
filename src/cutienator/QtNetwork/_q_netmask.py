@@ -253,8 +253,9 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QNetmask n1, QNetmask n2)
     return Rituals.callFrom(
-        'QtNetwork', 'ritual_Zeq8QNetmaskS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(n2))
+        'QtNetwork', 'ritual_Zeq8QNetmaskS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(n2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -279,7 +280,8 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
     """
     #  QNetmask::QNetmask()
     self._noteCreation(QNetmask, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN8QNetmaskC1Ev'))
+        'QtNetwork', 'ritual_ZN8QNetmaskC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetmask) -> None:
@@ -298,7 +300,8 @@ class QNetmask(CuteMixin, metaclass=MetaCute):
     """
     #  QNetmask::QNetmask(const QNetmask &other)
     self._noteCreation(QNetmask, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN8QNetmaskC1ERKS_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN8QNetmaskC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -219,7 +219,8 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     """
     #  QTemporaryDir::QTemporaryDir()
     self._noteCreation(QTemporaryDir, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QTemporaryDirC1Ev'))
+        'QtCore', 'ritual_ZN13QTemporaryDirC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, templateName: str) -> None:
@@ -237,7 +238,8 @@ class QTemporaryDir(CuteMixin, metaclass=MetaCute):
     """
     #  QTemporaryDir::QTemporaryDir(const QString &templateName)
     self._noteCreation(QTemporaryDir, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QTemporaryDirC1ERK7QString', templateName))
+        'QtCore', 'ritual_ZN13QTemporaryDirC1ERK7QString', templateName,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

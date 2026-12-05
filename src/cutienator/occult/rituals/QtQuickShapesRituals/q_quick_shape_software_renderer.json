@@ -114,6 +114,10 @@
     ],
     "ritual_set_27QQuickShapeSoftwareRenderer10m_accDirty": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer4m_sp": ["address", "address"],
+    "ritual_set_27QQuickShapeSoftwareRenderer4m_sp": [
+      "nothing", "address", "address"
     ]
   }
 }

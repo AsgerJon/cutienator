@@ -141,7 +141,8 @@ class QColorTransformPrivate(QSharedData):
     #      QColorTransform &q)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN22QColorTransformPrivate3getERK15QColorTransform',
-        CuteMixin._valueOf(q))
+        CuteMixin._valueOf(q),
+    )
     return QColorTransformPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +320,8 @@ class QColorTransformPrivate(QSharedData):
     """
     #  QColorTransformPrivate::QColorTransformPrivate()
     self._noteCreation(QColorTransformPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QColorTransformPrivateC1Ev'))
+        'QtGui', 'ritual_ZN22QColorTransformPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColorTransformPrivate) -> None:
@@ -342,7 +344,8 @@ class QColorTransformPrivate(QSharedData):
     #      QColorTransformPrivate &other)
     self._noteCreation(QColorTransformPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QColorTransformPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

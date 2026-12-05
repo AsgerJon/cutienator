@@ -140,7 +140,8 @@ class QQmlLoggingCategoryBase(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN23QQmlLoggingCategoryBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -487,7 +487,8 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlEvent::QScxmlEvent()
     self._noteCreation(QScxmlEvent, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN11QScxmlEventC1Ev'))
+        'QtScxml', 'ritual_ZN11QScxmlEventC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScxmlEvent) -> None:
@@ -506,7 +507,8 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlEvent::QScxmlEvent(const QScxmlEvent &other)
     self._noteCreation(QScxmlEvent, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN11QScxmlEventC1ERKS_', self._valueOf(other)))
+        'QtScxml', 'ritual_ZN11QScxmlEventC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,7 +554,7 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QScxmlEvent *>': the list of QScxmlEvent, which
 #  'QList[QScxmlEvent]' gives. It is made here, so that there is one as soon
 #  as there can be a QScxmlEvent.
-QList.createKind(
+QList.createSpecialization(
     QScxmlEvent, 'address',
     make='ritual_list_make_QScxmlEvent_ptr',
     add='ritual_list_add_QScxmlEvent_ptr',

@@ -376,7 +376,8 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
     #  QGles2RenderTargetData::QGles2RenderTargetData(QRhiImplementation *a0)
     self._noteCreation(QGles2RenderTargetData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QGles2RenderTargetDataC1EP18QRhiImplementation',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGles2RenderTargetData) -> None:
@@ -399,7 +400,8 @@ class QGles2RenderTargetData(CuteMixin, metaclass=MetaCute):
     #      QGles2RenderTargetData &other)
     self._noteCreation(QGles2RenderTargetData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QGles2RenderTargetDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

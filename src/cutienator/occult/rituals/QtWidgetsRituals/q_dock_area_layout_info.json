@@ -97,6 +97,43 @@
     "ritual_get_19QDockAreaLayoutInfo11tabBarShape": ["int", "address"],
     "ritual_set_19QDockAreaLayoutInfo11tabBarShape": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo4plugERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo6unplugERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo6removeERK5QListIiE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo6removeEP7QWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo6unnestEi": ["nothing", "address", "int"],
+    "ritual_ZN19QDockAreaLayoutInfo5splitEiN2Qt11OrientationEP11QLayoutItem": [
+      "nothing", "address", "int", "int", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo4itemERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo4infoERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo14takeWidgetItemEP7QWidget": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo20deleteAllLayoutItemsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo14setTabBarShapeEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZNK19QDockAreaLayoutInfo19tabIndexToListIndexEi": [
+      "int", "address", "int"
+    ],
+    "ritual_ZN19QDockAreaLayoutInfo7moveTabEii": [
+      "nothing", "address", "int", "int"
     ]
   }
 }

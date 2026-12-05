@@ -99,7 +99,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPen &QChartPrivate::defaultPen()
     address = Rituals.callFrom(
-        'QtCharts', 'ritual_ZN13QChartPrivate10defaultPenEv')
+        'QtCharts', 'ritual_ZN13QChartPrivate10defaultPenEv',
+    )
     from ..QtGui import QPen
     return QPen._cuteAt(address)
 
@@ -119,7 +120,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QBrush &QChartPrivate::defaultBrush()
     address = Rituals.callFrom(
-        'QtCharts', 'ritual_ZN13QChartPrivate12defaultBrushEv')
+        'QtCharts', 'ritual_ZN13QChartPrivate12defaultBrushEv',
+    )
     from ..QtGui import QBrush
     return QBrush._cuteAt(address)
 
@@ -139,7 +141,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QFont &QChartPrivate::defaultFont()
     address = Rituals.callFrom(
-        'QtCharts', 'ritual_ZN13QChartPrivate11defaultFontEv')
+        'QtCharts', 'ritual_ZN13QChartPrivate11defaultFontEv',
+    )
     from ..QtGui import QFont
     return QFont._cuteAt(address)
 
@@ -374,7 +377,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     #  QChartPrivate::QChartPrivate(QChart *q, QChart::ChartType type)
     self._noteCreation(QChartPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QChartPrivateC1EP6QChartNS0_9ChartTypeE',
-        self._addressOf(q), type.value))
+        self._addressOf(q), type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QChartPrivate) -> None:
@@ -393,7 +397,8 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QChartPrivate::QChartPrivate(const QChartPrivate &other)
     self._noteCreation(QChartPrivate, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN13QChartPrivateC1ERKS_', self._valueOf(other)))
+        'QtCharts', 'ritual_ZN13QChartPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

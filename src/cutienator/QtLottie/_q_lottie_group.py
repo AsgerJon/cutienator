@@ -194,7 +194,8 @@ class QLottieGroup(QLottieShape):
     """
     #  QLottieGroup::QLottieGroup(const QLottieGroup &other)
     self._noteCreation(QLottieGroup, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN12QLottieGroupC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN12QLottieGroupC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -216,7 +217,8 @@ class QLottieGroup(QLottieShape):
     #  QLottieGroup::QLottieGroup(QLottieBase *parent)
     self._noteCreation(QLottieGroup, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN12QLottieGroupC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

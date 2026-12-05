@@ -271,7 +271,8 @@ class QQuickGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGridLayoutEngine::QQuickGridLayoutEngine()
     self._noteCreation(QQuickGridLayoutEngine, lambda: Rituals.callFrom(
-        'QtQuickLayouts', 'ritual_ZN22QQuickGridLayoutEngineC1Ev'))
+        'QtQuickLayouts', 'ritual_ZN22QQuickGridLayoutEngineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickGridLayoutEngine) -> None:
@@ -294,7 +295,8 @@ class QQuickGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     #      QQuickGridLayoutEngine &other)
     self._noteCreation(QQuickGridLayoutEngine, lambda: Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN22QQuickGridLayoutEngineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

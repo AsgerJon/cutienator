@@ -125,7 +125,8 @@ class QModbusTcpClient(QModbusClient):
     #  QString QModbusTcpClient::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN16QModbusTcpClient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,7 +217,8 @@ class QModbusTcpClient(QModbusClient):
     #  QModbusTcpClient::QModbusTcpClient(QObject *parent)
     self._noteCreation(QModbusTcpClient, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN16QModbusTcpClientC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QModbusTcpClientPrivate)
   @overload(QModbusTcpClientPrivate, QObject)
@@ -250,7 +252,8 @@ class QModbusTcpClient(QModbusClient):
     self._noteCreation(QModbusTcpClient, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN16QModbusTcpClientC1ER23QModbusTcpClientPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

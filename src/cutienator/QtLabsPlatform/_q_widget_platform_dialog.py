@@ -120,7 +120,8 @@ class QWidgetPlatformDialog(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QWidgetPlatformDialog4showEP7QDialog6QFlagsIN2Qt10Windo'
         'wTypeEENS3_14WindowModalityEP7QWindow',
         CuteMixin._addressOf(dialog), flags.value, modality.value,
-        CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(parent),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,7 +188,8 @@ class QWidgetPlatformDialog(CuteMixin, metaclass=MetaCute):
     """
     #  QWidgetPlatformDialog::QWidgetPlatformDialog()
     self._noteCreation(QWidgetPlatformDialog, lambda: Rituals.callFrom(
-        'QtLabsPlatform', 'ritual_ZN21QWidgetPlatformDialogC1Ev'))
+        'QtLabsPlatform', 'ritual_ZN21QWidgetPlatformDialogC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWidgetPlatformDialog) -> None:
@@ -210,7 +212,8 @@ class QWidgetPlatformDialog(CuteMixin, metaclass=MetaCute):
     #      QWidgetPlatformDialog &other)
     self._noteCreation(QWidgetPlatformDialog, lambda: Rituals.callFrom(
         'QtLabsPlatform', 'ritual_ZN21QWidgetPlatformDialogC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

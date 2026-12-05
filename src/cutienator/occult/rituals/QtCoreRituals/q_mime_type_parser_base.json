@@ -27,6 +27,9 @@
     ],
     "ritual_take_QMimeTypeParserBase": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN19QMimeTypeParserBase9nextStateENS_10ParseStateE11QStringView": [
+      "int", "int", "text"
     ]
   }
 }

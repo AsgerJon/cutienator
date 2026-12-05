@@ -97,7 +97,8 @@ class AttributeManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::AttributeManager::AttributeManager()
     self._noteCreation(AttributeManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16AttributeManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16AttributeManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

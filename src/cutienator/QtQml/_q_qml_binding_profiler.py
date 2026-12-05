@@ -165,7 +165,8 @@ class QQmlBindingProfiler(QQmlProfilerHelper):
     self._noteCreation(QQmlBindingProfiler, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN19QQmlBindingProfilerC1EP12QQmlProfilerPN3QV48FunctionE',
-        self._addressOf(profiler), self._addressOf(function)))
+        self._addressOf(profiler), self._addressOf(function),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlBindingProfiler) -> None:
@@ -188,7 +189,8 @@ class QQmlBindingProfiler(QQmlProfilerHelper):
     #      &other)
     self._noteCreation(QQmlBindingProfiler, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlBindingProfilerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

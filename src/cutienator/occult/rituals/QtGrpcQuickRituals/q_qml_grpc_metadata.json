@@ -28,6 +28,10 @@
     "ritual_get_16QQmlGrpcMetadata13m_variantdata": ["address", "address"],
     "ritual_set_16QQmlGrpcMetadata13m_variantdata": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlGrpcMetadata10m_metadata": ["address", "address"],
+    "ritual_set_16QQmlGrpcMetadata10m_metadata": [
+      "nothing", "address", "address"
     ]
   }
 }

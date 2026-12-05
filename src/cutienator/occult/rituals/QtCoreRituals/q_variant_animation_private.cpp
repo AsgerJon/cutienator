@@ -392,3 +392,37 @@ void ritual_set_24QVariantAnimationPrivate20defaultStartEndValue(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  QVariantAnimationPrivate::~QVariantAnimationPrivate()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QVariantAnimationPrivateD1Ev(
+    QVariantAnimationPrivate *self) {
+  delete self;
+}
+
+//  reads the data member QVariantAnimation::Interpolator
+//      QVariantAnimationPrivate::interpolator
+extern "C" Q_DECL_EXPORT
+void *ritual_get_24QVariantAnimationPrivate12interpolator(
+    QVariantAnimationPrivate *self) {
+  return reinterpret_cast<void *>(self->interpolator);
+}
+
+//  writes the data member QVariantAnimation::Interpolator
+//      QVariantAnimationPrivate::interpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QVariantAnimationPrivate12interpolator(
+    QVariantAnimationPrivate *self,
+    void *value) {
+  self->interpolator = reinterpret_cast<QVariantAnimation::Interpolator>(value);
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

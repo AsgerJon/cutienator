@@ -145,7 +145,8 @@ class InstanceModel(QAbstractListModel):
     #  QString InstanceModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN13InstanceModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +481,8 @@ class InstanceModel(QAbstractListModel):
     #  InstanceModel::InstanceModel(QObject *parent)
     self._noteCreation(InstanceModel, lambda: Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN13InstanceModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

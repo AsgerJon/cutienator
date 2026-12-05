@@ -163,7 +163,8 @@ class QQuickTumbler(QQuickControl):
     #  QString QQuickTumbler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickTumbler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -197,7 +198,8 @@ class QQuickTumbler(QQuickControl):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN13QQuickTumbler21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickTumblerAttached
     return QQuickTumblerAttached._cuteAt(address)
 
@@ -535,7 +537,8 @@ class QQuickTumbler(QQuickControl):
     #  QQuickTumbler::QQuickTumbler(QQuickItem *parent)
     self._noteCreation(QQuickTumbler, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickTumblerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

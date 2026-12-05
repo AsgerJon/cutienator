@@ -126,7 +126,8 @@ class QQmlEngineExtensionPlugin(QObject, QQmlEngineExtensionInterface):
     #      int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN25QQmlEngineExtensionPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,7 +223,8 @@ class QQmlEngineExtensionPlugin(QObject, QQmlEngineExtensionInterface):
     #  QQmlEngineExtensionPlugin::QQmlEngineExtensionPlugin(QObject *parent)
     self._noteCreation(QQmlEngineExtensionPlugin, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN25QQmlEngineExtensionPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

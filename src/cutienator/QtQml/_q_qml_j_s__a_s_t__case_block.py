@@ -416,8 +416,10 @@ class CaseBlock(QQmlJS.AST.Node):
     self._noteCreation(CaseBlock, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST9CaseBlockC1EPNS0_11CaseClausesEPNS0_13Default'
-        'ClauseES3_', self._addressOf(pool), self._addressOf(c),
-        self._addressOf(d), self._addressOf(r)))
+        'ClauseES3_',
+        self._addressOf(pool), self._addressOf(c), self._addressOf(d),
+        self._addressOf(r),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

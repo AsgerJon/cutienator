@@ -118,7 +118,8 @@ class QQuick3DXrManager(QObject):
     #  bool QQuick3DXrManager::isMultiviewRenderingDisabled()
     return Rituals.callFrom(
         'QtQuick3DXr',
-        'ritual_ZN17QQuick3DXrManager28isMultiviewRenderingDisabledEv')
+        'ritual_ZN17QQuick3DXrManager28isMultiviewRenderingDisabledEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,10 +18,11 @@ from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QRect
   from . import QWidget
 else:
@@ -41,14 +42,21 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMdi::Rearranger that has a ritual and that Python
-  can call so far, 2 names in all: 'rearrange', 'type'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 2 names in all: 'rearrange', 'type'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMdi::Rearranger::~Rearranger()': the destructor: Python never
     removes a C++ QMdi::Rearranger.
+
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -61,6 +69,9 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMdi::Rearranger.
+  - Each name of Qt's QMdi::Rearranger that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QMdi::Rearranger, each a class in here as in
@@ -160,17 +171,18 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's 'QMdi::Rearranger::Rearranger()', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmdi-rearranger.html#Rearranger
+    Qt's 'QMdi::Rearranger::Rearranger()': the class is abstract, so C++
+    cannot make one, and the Cute++ class does not fill in every function it
+    leaves open.
     """
-    #  QMdi::Rearranger::Rearranger()
-    self._noteCreation(Rearranger, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN4QMdi10RearrangerC1Ev'))
+    raise NotImplementedError(
+        "'QMdi.Rearranger.__init__' has no cute function yet. Qt's "
+        "'QMdi::Rearranger::Rearranger()': the class is abstract, so C++ "
+        "cannot make one, and the Cute++ class does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,17 +205,14 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QWidget], QRect)
-  @abstract
   def rearrange(
       self,
       widgets: QList[QWidget],
       domain: QRect,
   ) -> QList[QWidget]:
     """
-    Qt's 'void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const
-    QRect &domain) const', an abstract method: a class built on Rearranger
-    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
-    object of a class that leaves it unwritten.
+    Calls Qt's 'void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets,
+    const QRect &domain) const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qmdi-rearranger.html#rearrange
 
@@ -221,14 +230,21 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
     -------
 
     QList[QWidget]
-      What 'widgets' are to hold, in that order.
+      What Qt left in 'widgets', in that order.
     """
+    #  void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const
+    #      QRect &domain) const
+    self.uglySide.call(
+        'ritual_ZNK4QMdi10Rearranger9rearrangeER5QListIP7QWidgetERK5QRect',
+        self._valueOf(widgets), self._valueOf(domain),
+    )
+    return widgets
 
 
 #  Qt's 'QList<QMdi::Rearranger *>': the list of QMdi::Rearranger, which
 #  'QList[Rearranger]' gives. It is made here, so that there is one as soon
 #  as there can be a QMdi::Rearranger.
-QList.createKind(
+QList.createSpecialization(
     Rearranger, 'address',
     make='ritual_list_make_QMdi__Rearranger_ptr',
     add='ritual_list_add_QMdi__Rearranger_ptr',

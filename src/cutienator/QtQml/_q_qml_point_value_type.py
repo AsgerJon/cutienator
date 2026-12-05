@@ -233,7 +233,8 @@ class QQmlPointValueType(QPoint):
     """
     #  QQmlPointValueType::QQmlPointValueType()
     self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlPointValueTypeC1Ev'))
+        'QtQml', 'ritual_ZN18QQmlPointValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlPointValueType) -> None:
@@ -256,7 +257,8 @@ class QQmlPointValueType(QPoint):
     #      &other)
     self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlPointValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QPoint)
   def __init__(self, point: QPoint) -> None:
@@ -278,7 +280,8 @@ class QQmlPointValueType(QPoint):
     #  QQmlPointValueType::QQmlPointValueType(const QPoint &point)
     self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlPointValueTypeC1ERK6QPoint',
-        self._valueOf(point)))
+        self._valueOf(point),
+    ))
 
   @overload(QPointF)
   def __init__(self, point: QPointF) -> None:
@@ -300,7 +303,8 @@ class QQmlPointValueType(QPoint):
     #  QQmlPointValueType::QQmlPointValueType(const QPointF &point)
     self._noteCreation(QQmlPointValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlPointValueTypeC1ERK7QPointF',
-        self._valueOf(point, 'QPointF')))
+        self._valueOf(point, 'QPointF'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

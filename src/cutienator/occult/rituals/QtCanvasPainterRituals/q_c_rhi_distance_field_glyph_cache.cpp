@@ -859,3 +859,99 @@ void ritual_set_28QCRhiDistanceFieldGlyphCache24m_solidTileUploadPending(
     bool value) {
   self->m_solidTileUploadPending = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QCRhiDistanceFieldGlyphCache::ensureSolidTile()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QCRhiDistanceFieldGlyphCache15ensureSolidTileEv(
+    QCRhiDistanceFieldGlyphCache *self) {
+  self->ensureSolidTile();
+}
+
+//  reads the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_populatingGlyphs
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_28QCRhiDistanceFieldGlyphCache18m_populatingGlyphs(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_populatingGlyphs;
+}
+
+//  writes the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_populatingGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache18m_populatingGlyphs(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QSet<unsigned int> *value) {
+  self->m_populatingGlyphs = *value;
+}
+
+//  reads the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_unusedGlyphs
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_28QCRhiDistanceFieldGlyphCache14m_unusedGlyphs(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_unusedGlyphs;
+}
+
+//  writes the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_unusedGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache14m_unusedGlyphs(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QSet<unsigned int> *value) {
+  self->m_unusedGlyphs = *value;
+}
+
+//  reads the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_referencedThisFrame
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_28QCRhiDistanceFieldGlyphCache21m_referencedThisFrame(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_referencedThisFrame;
+}
+
+//  writes the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_referencedThisFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache21m_referencedThisFrame(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QSet<unsigned int> *value) {
+  self->m_referencedThisFrame = *value;
+}
+
+//  reads the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_referencedPrevFrame
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_28QCRhiDistanceFieldGlyphCache21m_referencedPrevFrame(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_referencedPrevFrame;
+}
+
+//  writes the data member QSet<glyph_t>
+//      QCRhiDistanceFieldGlyphCache::m_referencedPrevFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache21m_referencedPrevFrame(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QSet<unsigned int> *value) {
+  self->m_referencedPrevFrame = *value;
+}
+
+//  reads the data member ReferenceFont
+//      QCRhiDistanceFieldGlyphCache::m_currentReferenceFont
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::ReferenceFont *ritual_get_28QCRhiDistanceFieldGlyphCache22m_currentReferenceFont(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_currentReferenceFont;
+}
+
+//  writes the data member ReferenceFont
+//      QCRhiDistanceFieldGlyphCache::m_currentReferenceFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache22m_currentReferenceFont(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QCRhiDistanceFieldGlyphCache::ReferenceFont *value) {
+  self->m_currentReferenceFont = *value;
+}

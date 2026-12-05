@@ -4345,3 +4345,108 @@ void ritual_set_17QMainWindowLayout16isInRestoreState(
 
 #endif  // QT_CONFIG(mainwindow)
 #endif  // QT_CONFIG(mainwindow)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(mainwindow)
+
+#if QT_CONFIG(toolbar)
+//  void QMainWindowLayout::addToolBarBreak(Qt::ToolBarArea area)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QMainWindowLayout15addToolBarBreakEN2Qt11ToolBarAreaE(
+    QMainWindowLayout *self,
+    Qt::ToolBarArea area) {
+  self->addToolBarBreak(area);
+}
+#endif  // QT_CONFIG(toolbar)
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(draganddrop)
+//  void QMainWindowLayout::addToolBar(Qt::ToolBarArea area, QToolBar
+//      *toolbar, bool needAddChildWidget)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QMainWindowLayout10addToolBarEN2Qt11ToolBarAreaEP8QToolBarb(
+    QMainWindowLayout *self,
+    Qt::ToolBarArea area,
+    QToolBar *toolbar,
+    bool needAddChildWidget) {
+  self->addToolBar(area, toolbar, needAddChildWidget);
+}
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(toolbar)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  void QMainWindowLayout::unuseTabBar(QTabBar *bar)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QMainWindowLayout11unuseTabBarEP7QTabBar(
+    QMainWindowLayout *self,
+    QTabBar *bar) {
+  self->unuseTabBar(bar);
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+//  void QMainWindowLayout::keepSize(QDockWidget *w)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QMainWindowLayout8keepSizeEP11QDockWidget(
+    QMainWindowLayout *self,
+    QDockWidget *w) {
+  self->keepSize(w);
+}
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  reads the data member QSet<QTabBar *> QMainWindowLayout::usedTabBars
+extern "C" Q_DECL_EXPORT
+QSet<QTabBar *> *ritual_get_17QMainWindowLayout11usedTabBars(
+    QMainWindowLayout *self) {
+  return &self->usedTabBars;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  writes the data member QSet<QTabBar *> QMainWindowLayout::usedTabBars
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout11usedTabBars(
+    QMainWindowLayout *self,
+    const QSet<QTabBar *> *value) {
+  self->usedTabBars = *value;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  reads the data member QSet<QWidget *>
+//      QMainWindowLayout::usedSeparatorWidgets
+extern "C" Q_DECL_EXPORT
+QSet<QWidget *> *ritual_get_17QMainWindowLayout20usedSeparatorWidgets(
+    QMainWindowLayout *self) {
+  return &self->usedSeparatorWidgets;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  writes the data member QSet<QWidget *>
+//      QMainWindowLayout::usedSeparatorWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMainWindowLayout20usedSeparatorWidgets(
+    QMainWindowLayout *self,
+    const QSet<QWidget *> *value) {
+  self->usedSeparatorWidgets = *value;
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#endif  // QT_CONFIG(mainwindow)
+#endif  // QT_CONFIG(mainwindow)

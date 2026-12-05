@@ -142,8 +142,9 @@ class QEventLoop(QObject):
     """
     #  QString QEventLoop::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QEventLoop2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN10QEventLoop2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,7 +234,8 @@ class QEventLoop(QObject):
     #  QEventLoop::QEventLoop(QObject *parent)
     self._noteCreation(QEventLoop, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QEventLoopC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

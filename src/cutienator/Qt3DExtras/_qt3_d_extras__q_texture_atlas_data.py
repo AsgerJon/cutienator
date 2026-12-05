@@ -255,7 +255,8 @@ class QTextureAtlasData(CuteMixin, metaclass=MetaCute):
       #  Qt3DExtras::QTextureAtlasData::Update::Update()
       self._noteCreation(QTextureAtlasData.Update, lambda: Rituals.callFrom(
           'Qt3DExtras',
-          'ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateC1Ev'))
+          'ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextureAtlasData.Update) -> None:
@@ -280,7 +281,8 @@ class QTextureAtlasData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QTextureAtlasData.Update, lambda: Rituals.callFrom(
           'Qt3DExtras',
           'ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,7 +308,7 @@ class QTextureAtlasData(CuteMixin, metaclass=MetaCute):
   #  Qt3DExtras::QTextureAtlasData::Update, which 'QList[Update]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  Qt3DExtras::QTextureAtlasData::Update.
-  QList.createKind(
+  QList.createSpecialization(
       Update, 'value',
       make='ritual_list_make_Qt3DExtras__QTextureAtlasData__Update',
       add='ritual_list_add_Qt3DExtras__QTextureAtlasData__Update',
@@ -475,8 +477,9 @@ class QTextureAtlasData(CuteMixin, metaclass=MetaCute):
     #      QImage::Format fmt)
     self._noteCreation(QTextureAtlasData, lambda: Rituals.callFrom(
         'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras17QTextureAtlasDataC1EiiN6QImage6FormatE', w,
-        h, fmt.value))
+        'ritual_ZN10Qt3DExtras17QTextureAtlasDataC1EiiN6QImage6FormatE',
+        w, h, fmt.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

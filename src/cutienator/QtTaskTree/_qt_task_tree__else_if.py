@@ -123,7 +123,8 @@ class ElseIf(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ElseIf, lambda: Rituals.callFrom(
         'QtTaskTree',
         'ritual_ZN10QtTaskTree6ElseIfC1ERKNS_14ExecutableItemE',
-        self._valueOf(condition)))
+        self._valueOf(condition),
+    ))
 
   @overload(THIS)
   def __init__(self, other: ElseIf) -> None:
@@ -143,7 +144,8 @@ class ElseIf(CuteMixin, metaclass=MetaCute):
     #  QtTaskTree::ElseIf::ElseIf(const ElseIf &other)
     self._noteCreation(ElseIf, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree6ElseIfC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

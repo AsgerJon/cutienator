@@ -258,7 +258,8 @@ class QSGRhiGuiThreadShaderEffectManager(QSGGuiThreadShaderEffectManager):
     #      QSGRhiGuiThreadShaderEffectManager()
     self._noteCreation(
         QSGRhiGuiThreadShaderEffectManager, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN34QSGRhiGuiThreadShaderEffectManagerC1Ev'))
+            'QtQuick', 'ritual_ZN34QSGRhiGuiThreadShaderEffectManagerC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

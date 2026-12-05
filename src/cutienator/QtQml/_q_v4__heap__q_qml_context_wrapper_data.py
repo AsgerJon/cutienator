@@ -129,7 +129,8 @@ class QQmlContextWrapperData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::QQmlContextWrapperData::QQmlContextWrapperData()
     self._noteCreation(QQmlContextWrapperData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap22QQmlContextWrapperDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap22QQmlContextWrapperDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlContextWrapperData) -> None:
@@ -153,7 +154,8 @@ class QQmlContextWrapperData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::QQmlContextWrapperData &other)
     self._noteCreation(QQmlContextWrapperData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap22QQmlContextWrapperDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::QQmlContextWrapperData')))
+        self._valueOf(other, 'QV4::Heap::QQmlContextWrapperData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

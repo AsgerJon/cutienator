@@ -136,7 +136,8 @@ class QQmlIncubatorPrivate(QSharedData):
     #      *incubator)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlIncubatorPrivate3getEP13QQmlIncubator',
-        CuteMixin._addressOf(incubator))
+        CuteMixin._addressOf(incubator),
+    )
     return QQmlIncubatorPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,7 +596,9 @@ class QQmlIncubatorPrivate(QSharedData):
     self._noteCreation(QQmlIncubatorPrivate, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlIncubatorPrivateC1EP13QQmlIncubatorNS0_14Incubation'
-        'ModeE', self._addressOf(q), m.value))
+        'ModeE',
+        self._addressOf(q), m.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

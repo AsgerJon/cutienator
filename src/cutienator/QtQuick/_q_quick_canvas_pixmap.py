@@ -240,7 +240,8 @@ class QQuickCanvasPixmap(CuteMixin, metaclass=MetaCute):
     #  QQuickCanvasPixmap::QQuickCanvasPixmap(const QImage &image)
     self._noteCreation(QQuickCanvasPixmap, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickCanvasPixmapC1ERK6QImage',
-        self._valueOf(image)))
+        self._valueOf(image),
+    ))
 
   @overload(QQuickPixmap)
   @overload(NoneType)
@@ -263,7 +264,8 @@ class QQuickCanvasPixmap(CuteMixin, metaclass=MetaCute):
     #  QQuickCanvasPixmap::QQuickCanvasPixmap(QQuickPixmap *pixmap)
     self._noteCreation(QQuickCanvasPixmap, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickCanvasPixmapC1EP12QQuickPixmap',
-        self._addressOf(pixmap)))
+        self._addressOf(pixmap),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

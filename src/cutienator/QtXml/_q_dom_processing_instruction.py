@@ -224,7 +224,8 @@ class QDomProcessingInstruction(QDomNode):
     """
     #  QDomProcessingInstruction::QDomProcessingInstruction()
     self._noteCreation(QDomProcessingInstruction, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN25QDomProcessingInstructionC1Ev'))
+        'QtXml', 'ritual_ZN25QDomProcessingInstructionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(
@@ -251,7 +252,8 @@ class QDomProcessingInstruction(QDomNode):
     #      QDomProcessingInstruction &processingInstruction)
     self._noteCreation(QDomProcessingInstruction, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN25QDomProcessingInstructionC1ERKS_',
-        self._valueOf(processingInstruction)))
+        self._valueOf(processingInstruction),
+    ))
 
   @overload(QDomProcessingInstructionPrivate)
   @overload(NoneType)
@@ -276,7 +278,9 @@ class QDomProcessingInstruction(QDomNode):
     self._noteCreation(QDomProcessingInstruction, lambda: Rituals.callFrom(
         'QtXml',
         'ritual_ZN25QDomProcessingInstructionC1EP32QDomProcessingInstructio'
-        'nPrivate', self._addressOf(a0)))
+        'nPrivate',
+        self._addressOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -2014,3 +2014,125 @@ void ritual_own_ZN22QQuickStackViewPrivate26viewItemTransitionFinishedEP32QQuick
   self->QQuickStackViewPrivate::viewItemTransitionFinished(item);
 }
 #endif  // QT_CONFIG(quick_viewtransitions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickStackElement *> QQuickStackViewPrivate::parseElements(int
+//      from, QQmlV4FunctionPtr args, QStringList *errors)
+extern "C" Q_DECL_EXPORT
+QList<QQuickStackElement *> *ritual_ZN22QQuickStackViewPrivate13parseElementsEiP14QQmlV4FunctionP5QListI7QStringE(
+    QQuickStackViewPrivate *self,
+    int from,
+    QQmlV4FunctionPtr args,
+    QStringList *errors) {
+  return new QList<QQuickStackElement *>(
+      self->parseElements(
+          from,
+          args,
+          errors));
+}
+
+//  QQuickStackElement *QQuickStackViewPrivate::createElement(const
+//      QV4::Value &value, const QQmlRefPointer<QQmlContextData> &context,
+//      QString *error)
+extern "C" Q_DECL_EXPORT
+QQuickStackElement *ritual_ZN22QQuickStackViewPrivate13createElementERKN3QV45ValueERK14QQmlRefPointerI15QQmlContextDataEP7QString(
+    QQuickStackViewPrivate *self,
+    const QV4::Value *value,
+    const QQmlRefPointer<QQmlContextData> *context,
+    QString *error) {
+  return self->createElement(*value, *context, error);
+}
+
+//  bool QQuickStackViewPrivate::pushElements(QV4::ExecutionEngine *v4, const
+//      QList<QQuickStackElement *> &elements)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QQuickStackViewPrivate12pushElementsEPN3QV415ExecutionEngineERK5QListIP18QQuickStackElementE(
+    QQuickStackViewPrivate *self,
+    QV4::ExecutionEngine *v4,
+    const QList<QQuickStackElement *> *elements) {
+  return self->pushElements(v4, *elements);
+}
+
+//  bool QQuickStackViewPrivate::pushElement(QV4::ExecutionEngine *v4,
+//      QQuickStackElement *element)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QQuickStackViewPrivate11pushElementEPN3QV415ExecutionEngineEP18QQuickStackElement(
+    QQuickStackViewPrivate *self,
+    QV4::ExecutionEngine *v4,
+    QQuickStackElement *element) {
+  return self->pushElement(v4, element);
+}
+
+//  bool QQuickStackViewPrivate::replaceElements(QV4::ExecutionEngine *v4,
+//      QQuickStackElement *element, const QList<QQuickStackElement *>
+//      &elements)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QQuickStackViewPrivate15replaceElementsEPN3QV415ExecutionEngineEP18QQuickStackElementRK5QListIS4_E(
+    QQuickStackViewPrivate *self,
+    QV4::ExecutionEngine *v4,
+    QQuickStackElement *element,
+    const QList<QQuickStackElement *> *elements) {
+  return self->replaceElements(v4, element, *elements);
+}
+
+#if QT_CONFIG(quick_viewtransitions)
+//  QQuickItem *QQuickStackViewPrivate::popToItem(QV4::ExecutionEngine *v4,
+//      QQuickItem *item, QQuickStackView::Operation operation,
+//      CurrentItemPolicy currentItemPolicy)
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_ZN22QQuickStackViewPrivate9popToItemEPN3QV415ExecutionEngineEP10QQuickItemN15QQuickStackView9OperationENS_17CurrentItemPolicyE(
+    QQuickStackViewPrivate *self,
+    QV4::ExecutionEngine *v4,
+    QQuickItem *item,
+    QQuickStackView::Operation operation,
+    QQuickStackViewPrivate::CurrentItemPolicy currentItemPolicy) {
+  return self->popToItem(v4, item, operation, currentItemPolicy);
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  void QQuickStackViewPrivate::startTransition(const QQuickStackTransition
+//      &first, const QQuickStackTransition &second, bool immediate)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QQuickStackViewPrivate15startTransitionERK21QQuickStackTransitionS2_b(
+    QQuickStackViewPrivate *self,
+    const QQuickStackTransition *first,
+    const QQuickStackTransition *second,
+    bool immediate) {
+  self->startTransition(*first, *second, immediate);
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  void QQuickStackViewPrivate::completeTransition(QQuickStackElement
+//      *element, QQuickTransition *transition, QQuickStackView::Status
+//      status)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QQuickStackViewPrivate18completeTransitionEP18QQuickStackElementP16QQuickTransitionN15QQuickStackView6StatusE(
+    QQuickStackViewPrivate *self,
+    QQuickStackElement *element,
+    QQuickTransition *transition,
+    QQuickStackView::Status status) {
+  self->completeTransition(element, transition, status);
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+//  reads the data member QSet<QQuickStackElement *>
+//      QQuickStackViewPrivate::removing
+extern "C" Q_DECL_EXPORT
+QSet<QQuickStackElement *> *ritual_get_22QQuickStackViewPrivate8removing(
+    QQuickStackViewPrivate *self) {
+  return &self->removing;
+}
+
+//  writes the data member QSet<QQuickStackElement *>
+//      QQuickStackViewPrivate::removing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate8removing(
+    QQuickStackViewPrivate *self,
+    const QSet<QQuickStackElement *> *value) {
+  self->removing = *value;
+}

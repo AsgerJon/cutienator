@@ -127,7 +127,8 @@ class QPlaneShape(QAbstractCollisionShape):
     #  QString QPlaneShape::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN11QPlaneShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +227,8 @@ class QPlaneShape(QAbstractCollisionShape):
     """
     #  QPlaneShape::QPlaneShape()
     self._noteCreation(QPlaneShape, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN11QPlaneShapeC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN11QPlaneShapeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

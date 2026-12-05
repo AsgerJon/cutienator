@@ -416,7 +416,9 @@ class ClassData(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectInternalTypes::ClassData::ClassData(bool _isSource)
     self._noteCreation(ClassData, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1Eb', _isSource))
+        'ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1Eb',
+        _isSource,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ClassData) -> None:
@@ -441,7 +443,8 @@ class ClassData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ClassData, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes9ClassDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

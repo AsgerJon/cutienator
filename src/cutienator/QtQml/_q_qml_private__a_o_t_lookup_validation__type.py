@@ -296,7 +296,8 @@ class Type(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidationeqERKNS0_4TypeES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -326,7 +327,8 @@ class Type(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidationneERKNS0_4TypeES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -353,7 +355,8 @@ class Type(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::AOTLookupValidation::Type::Type()
     self._noteCreation(Type, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Type) -> None:
@@ -377,7 +380,8 @@ class Type(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::AOTLookupValidation::Type &other)
     self._noteCreation(Type, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlPrivate19AOTLookupValidation4TypeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

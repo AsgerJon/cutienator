@@ -205,7 +205,8 @@ class QVulkanAdapter(QRhiAdapter):
     """
     #  QVulkanAdapter::QVulkanAdapter()
     self._noteCreation(QVulkanAdapter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QVulkanAdapterC1Ev'))
+        'QtGui', 'ritual_ZN14QVulkanAdapterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVulkanAdapter) -> None:
@@ -224,7 +225,8 @@ class QVulkanAdapter(QRhiAdapter):
     """
     #  QVulkanAdapter::QVulkanAdapter(const QVulkanAdapter &other)
     self._noteCreation(QVulkanAdapter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QVulkanAdapterC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN14QVulkanAdapterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

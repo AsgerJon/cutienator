@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QStringList
+from ..QtCore import Qt, QHash, QList, QStringList
 from ..QtQuick import QQuickItem
 from . import QtGraphs3D, QAbstract3DAxis, QAbstract3DSeries, QGraphsTheme
 
@@ -235,7 +235,7 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   'createSliceFrame', 'updateSliceFrameMaterials', 'updateSubViews',
   'updateCustomVolumes'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickGraphsItem that Python can read
-  are attributes, 134 in all: 'm_targetVisualizer', 'm_graphType', 'm_scene',
+  are attributes, 135 in all: 'm_targetVisualizer', 'm_graphType', 'm_scene',
   'm_axisX', 'm_axisY', 'm_axisZ', 'm_axes', 'm_isDataDirty',
   'm_isCustomDataDirty', 'm_isCustomItemDirty', 'm_isSeriesVisualsDirty',
   'm_renderPending', 'm_graphInitialized', 'm_isPolar',
@@ -267,15 +267,16 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   'm_secondarySubView', 'm_gridUpdated', 'm_gridLineType',
   'm_gridLineTypeDirty', 'm_validVolumeSlice', 'm_labelPosition',
   'm_fontScaled', 'm_labelsNeedupdate', 'm_initialZoomLevel',
-  'm_sliceUseOrthoProjection', 'm_pendingCustomItemList', 'm_currentFps',
-  'm_measureFps', 'm_activePreset', 'm_xRotation', 'm_yRotation',
-  'm_minXRotation', 'm_maxXRotation', 'm_minYRotation', 'm_maxYRotation',
-  'm_wrapXRotation', 'm_wrapYRotation', 'm_zoomLevel', 'm_minZoomLevel',
-  'm_maxZoomLevel', 'm_lightColor', 'm_ambientLightStrength',
-  'm_lightStrength', 'm_shadowStrength', 'm_lightColorDirty',
-  'm_ambientLightStrengthDirty', 'm_lightStrengthDirty',
-  'm_shadowStrengthDirty', 'm_gridUpdate', 'm_requestedTarget',
-  'm_inputHandler', 'm_themes', 'm_activeTheme'; see the section 'NAMESPACE'.
+  'm_sliceUseOrthoProjection', 'm_graphWindowList',
+  'm_pendingCustomItemList', 'm_currentFps', 'm_measureFps',
+  'm_activePreset', 'm_xRotation', 'm_yRotation', 'm_minXRotation',
+  'm_maxXRotation', 'm_minYRotation', 'm_maxYRotation', 'm_wrapXRotation',
+  'm_wrapYRotation', 'm_zoomLevel', 'm_minZoomLevel', 'm_maxZoomLevel',
+  'm_lightColor', 'm_ambientLightStrength', 'm_lightStrength',
+  'm_shadowStrength', 'm_lightColorDirty', 'm_ambientLightStrengthDirty',
+  'm_lightStrengthDirty', 'm_shadowStrengthDirty', 'm_gridUpdate',
+  'm_requestedTarget', 'm_inputHandler', 'm_themes', 'm_activeTheme'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -606,7 +607,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       #  QQuickGraphsItem::MultiAxis::MultiAxis()
       self._noteCreation(
           QQuickGraphsItem.MultiAxis, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN16QQuickGraphsItem9MultiAxisC1Ev'))
+              'QtGraphs', 'ritual_ZN16QQuickGraphsItem9MultiAxisC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsItem.MultiAxis) -> None:
@@ -630,7 +632,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickGraphsItem.MultiAxis, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN16QQuickGraphsItem9MultiAxisC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,7 +659,7 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   #  QQuickGraphsItem::MultiAxis, which 'QList[MultiAxis]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQuickGraphsItem::MultiAxis.
-  QList.createKind(
+  QList.createSpecialization(
       MultiAxis, 'value',
       make='ritual_list_make_QQuickGraphsItem__MultiAxis',
       add='ritual_list_add_QQuickGraphsItem__MultiAxis',
@@ -1208,7 +1211,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       """
       #  QQuickGraphsItem::Volume::Volume()
       self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.callFrom(
-          'QtGraphs', 'ritual_ZN16QQuickGraphsItem6VolumeC1Ev'))
+          'QtGraphs', 'ritual_ZN16QQuickGraphsItem6VolumeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsItem.Volume) -> None:
@@ -1230,7 +1234,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QQuickGraphsItem.Volume, lambda: Rituals.callFrom(
           'QtGraphs', 'ritual_ZN16QQuickGraphsItem6VolumeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1296,7 +1301,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     #  QString QQuickGraphsItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QQuickGraphsItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QCustom3DItem)
@@ -1332,7 +1338,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsItem20appendCustomItemFuncEP16QQmlListPrope'
-        'rtyI13QCustom3DItemEPS1_', list, CuteMixin._addressOf(item))
+        'rtyI13QCustom3DItemEPS1_',
+        list, CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(int)
@@ -1359,7 +1367,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsItem19countCustomItemFuncEP16QQmlListProper'
-        'tyI13QCustom3DItemE', list)
+        'tyI13QCustom3DItemE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1399,7 +1409,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsItem16atCustomItemFuncEP16QQmlListPropertyI'
-        '13QCustom3DItemEx', list, index)
+        '13QCustom3DItemEx',
+        list, index,
+    )
     from . import QCustom3DItem
     return QCustom3DItem._cuteAt(address)
 
@@ -1428,7 +1440,9 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsItem19clearCustomItemFuncEP16QQmlListProper'
-        'tyI13QCustom3DItemE', list)
+        'tyI13QCustom3DItemE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2140,6 +2154,7 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
   m_labelsNeedupdate = Field()
   m_initialZoomLevel = Field()
   m_sliceUseOrthoProjection = Field()
+  m_graphWindowList = Field()
   m_pendingCustomItemList = Field()
   m_currentFps = Field()
   m_measureFps = Field()
@@ -3413,6 +3428,22 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_16QQuickGraphsItem25m_sliceUseOrthoProjection',
     )
+
+  @m_graphWindowList.GET
+  def _getM_graphWindowList(self) -> QHash[QQuickGraphsItem, QQuickWindow]:
+    """
+    Reads Qt's data member 'QHash<QQuickGraphsItem *, QQuickWindow *>
+    QQuickGraphsItem::m_graphWindowList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QQuickGraphsItem *, QQuickWindow *>
+    #      QQuickGraphsItem::m_graphWindowList
+    address = self.uglySide.call(
+        'ritual_get_16QQuickGraphsItem17m_graphWindowList',
+    )
+    from ..QtQuick import QQuickWindow
+    return QHash[QQuickGraphsItem, QQuickWindow]._cuteInside(address, self)
 
   @m_pendingCustomItemList.GET
   def _getM_pendingCustomItemList(self) -> QList[QCustom3DItem]:
@@ -6504,6 +6535,29 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         'ritual_set_16QQuickGraphsItem25m_sliceUseOrthoProjection', value,
     )
 
+  @m_graphWindowList.SET
+  def _setM_graphWindowList(
+      self,
+      value: QHash[QQuickGraphsItem, QQuickWindow],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickGraphsItem *, QQuickWindow *>
+    QQuickGraphsItem::m_graphWindowList'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQuickGraphsItem, QQuickWindow](value)
+    if not isinstance(value, QHash[QQuickGraphsItem, QQuickWindow]):
+      raise TypeException(
+          'm_graphWindowList', value, QHash[QQuickGraphsItem, QQuickWindow])
+    #  writes the data member QHash<QQuickGraphsItem *, QQuickWindow *>
+    #      QQuickGraphsItem::m_graphWindowList
+    self.uglySide.call(
+        'ritual_set_16QQuickGraphsItem17m_graphWindowList',
+        self._valueOf(value),
+    )
+
   @m_pendingCustomItemList.SET
   def _setM_pendingCustomItemList(self, value: QList[QCustom3DItem]) -> None:
     """
@@ -8491,7 +8545,8 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
     #  QQuickGraphsItem::QQuickGraphsItem(QQuickItem *parent)
     self._noteCreation(QQuickGraphsItem, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QQuickGraphsItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -14506,3 +14561,21 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
         "'void QQuickGraphsItem::setGridLineType(const "
         "QtGraphs3D::GridLineType &gridLineType)': names "
         "'QtGraphs3D::GridLineType', which has no cute class yet.")
+
+
+#  Qt's 'QHash<QQuickGraphsItem *, QQuickWindow *>', which
+#  'QHash[QQuickGraphsItem, QQuickWindow]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from ..QtQuick import QQuickWindow
+QHash.createSpecialization(
+    QQuickGraphsItem, QQuickWindow, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+    put='ritual_map_put_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+    size='ritual_map_size_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+    key='ritual_map_key_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+    value='ritual_map_value_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+    has='ritual_map_has_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+    get='ritual_map_get_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+    drop='ritual_map_drop_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr',
+)

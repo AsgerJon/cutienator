@@ -14,7 +14,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QIODeviceBase, QObject
+from . import QHash, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -145,8 +145,9 @@ class QIODevice(QObject, QIODeviceBase):
     """
     #  QString QIODevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QIODevice2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN9QIODevice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1308,3 +1309,20 @@ class QIODevice(QObject, QIODeviceBase):
     address = self.uglySide.call('ritual_ZN9QIODevice6d_funcEv')
     from . import QIODevicePrivate
     return QIODevicePrivate._cuteAt(address)
+
+
+#  Qt's 'QHash<QIODevice *, quint32>', which 'QHash[QIODevice, 'quint32']'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
+    QIODevice, 'quint32', 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QIODevice_ptr_quint32',
+    put='ritual_map_put_QHash_QIODevice_ptr_quint32',
+    size='ritual_map_size_QHash_QIODevice_ptr_quint32',
+    key='ritual_map_key_QHash_QIODevice_ptr_quint32',
+    value='ritual_map_value_QHash_QIODevice_ptr_quint32',
+    has='ritual_map_has_QHash_QIODevice_ptr_quint32',
+    get='ritual_map_get_QHash_QIODevice_ptr_quint32',
+    drop='ritual_map_drop_QHash_QIODevice_ptr_quint32',
+)

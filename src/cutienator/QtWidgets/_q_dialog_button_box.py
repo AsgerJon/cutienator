@@ -197,7 +197,8 @@ class QDialogButtonBox(QWidget):
     #  QString QDialogButtonBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QDialogButtonBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(StandardButton)
@@ -225,7 +226,9 @@ class QDialogButtonBox(QWidget):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QDialogButtonBox18standardButtonTextENS_14StandardButto'
-        'nE', button.value)
+        'nE',
+        button.value,
+    )
 
   @staticmethod
   @overload(StandardButton)
@@ -254,7 +257,9 @@ class QDialogButtonBox(QWidget):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QDialogButtonBox22standardButtonShortcutENS_14StandardB'
-        'uttonE', button.value)
+        'uttonE',
+        button.value,
+    )
     from ..QtGui import QKeySequence
     return QKeySequence._cuteOwning(address)
 
@@ -572,7 +577,8 @@ class QDialogButtonBox(QWidget):
     #  QDialogButtonBox::QDialogButtonBox(QWidget *parent)
     self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QDialogButtonBoxC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QWidget)
@@ -605,7 +611,8 @@ class QDialogButtonBox(QWidget):
     self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QDialogButtonBoxC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent)))
+        orientation.value, self._addressOf(parent),
+    ))
 
   @overload(StandardButtons)
   @overload(StandardButtons, QWidget)
@@ -638,7 +645,9 @@ class QDialogButtonBox(QWidget):
     self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QDialogButtonBoxC1E6QFlagsINS_14StandardButtonEEP7QWidg'
-        'et', buttons.value, self._addressOf(parent)))
+        'et',
+        buttons.value, self._addressOf(parent),
+    ))
 
   @overload(StandardButtons, Qt.Orientation)
   @overload(StandardButtons, Qt.Orientation, QWidget)
@@ -676,8 +685,9 @@ class QDialogButtonBox(QWidget):
     self._noteCreation(QDialogButtonBox, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QDialogButtonBoxC1E6QFlagsINS_14StandardButtonEEN2Qt11O'
-        'rientationEP7QWidget', buttons.value, orientation.value,
-        self._addressOf(parent)))
+        'rientationEP7QWidget',
+        buttons.value, orientation.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

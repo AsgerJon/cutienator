@@ -290,7 +290,8 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLightmapLoader::QSSGLightmapLoader()
     self._noteCreation(QSSGLightmapLoader, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGLightmapLoaderC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGLightmapLoaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

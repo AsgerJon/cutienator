@@ -160,7 +160,8 @@ class QQuickGridView(QQuickItemView):
     #  QString QQuickGridView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickGridView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -194,7 +195,8 @@ class QQuickGridView(QQuickItemView):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickGridView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQuickGridViewAttached
     return QQuickGridViewAttached._cuteAt(address)
 
@@ -457,7 +459,8 @@ class QQuickGridView(QQuickItemView):
     #  QQuickGridView::QQuickGridView(QQuickItem *parent)
     self._noteCreation(QQuickGridView, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickGridViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

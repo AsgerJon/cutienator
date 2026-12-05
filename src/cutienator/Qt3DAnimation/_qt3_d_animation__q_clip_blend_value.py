@@ -124,7 +124,8 @@ class QClipBlendValue(Qt3DAnimation.QAbstractClipBlendNode):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QClipBlendValue2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,7 +267,8 @@ class QClipBlendValue(Qt3DAnimation.QAbstractClipBlendNode):
     self._noteCreation(QClipBlendValue, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QClipBlendValueC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DAnimation.QAbstractAnimationClip'])
   @overload(WAIT['Qt3DAnimation.QAbstractAnimationClip'], Qt3DCore.QNode)
@@ -303,8 +305,9 @@ class QClipBlendValue(Qt3DAnimation.QAbstractClipBlendNode):
     self._noteCreation(QClipBlendValue, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QClipBlendValueC1EPNS_22QAbstractAnimati'
-        'onClipEPN8Qt3DCore5QNodeE', self._addressOf(clip),
-        self._addressOf(parent)))
+        'onClipEPN8Qt3DCore5QNodeE',
+        self._addressOf(clip), self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DAnimation.QClipBlendValuePrivate'])
   @overload(WAIT['Qt3DAnimation.QClipBlendValuePrivate'], Qt3DCore.QNode)
@@ -338,8 +341,9 @@ class QClipBlendValue(Qt3DAnimation.QAbstractClipBlendNode):
     self._noteCreation(QClipBlendValue, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QClipBlendValueC1ERNS_22QClipBlendValueP'
-        'rivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'rivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

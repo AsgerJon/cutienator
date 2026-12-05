@@ -144,7 +144,8 @@ class QRecursiveMutex(CuteMixin, metaclass=MetaCute):
     """
     #  QRecursiveMutex::QRecursiveMutex()
     self._noteCreation(QRecursiveMutex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QRecursiveMutexC1Ev'))
+        'QtCore', 'ritual_ZN15QRecursiveMutexC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -162,8 +162,9 @@ class QDesignerFormEditorCommand(QUndoCommand):
     self._noteCreation(QDesignerFormEditorCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal26QDesignerFormEditorCommandC1ERK7QSt'
-        'ringP28QDesignerFormEditorInterface', description,
-        self._addressOf(core)))
+        'ringP28QDesignerFormEditorInterface',
+        description, self._addressOf(core),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

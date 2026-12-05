@@ -175,7 +175,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     #  void QSurfaceFormat::setDefaultFormat(const QSurfaceFormat &format)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN14QSurfaceFormat16setDefaultFormatERKS_',
-        CuteMixin._valueOf(format))
+        CuteMixin._valueOf(format),
+    )
 
   @staticmethod
   def defaultFormat() -> QSurfaceFormat:
@@ -192,7 +193,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceFormat QSurfaceFormat::defaultFormat()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QSurfaceFormat13defaultFormatEv')
+        'QtGui', 'ritual_ZN14QSurfaceFormat13defaultFormatEv',
+    )
     return QSurfaceFormat._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -898,8 +900,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QSurfaceFormat &lhs, const QSurfaceFormat &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZeqRK14QSurfaceFormatS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZeqRK14QSurfaceFormatS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -927,8 +930,9 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QSurfaceFormat &lhs, const QSurfaceFormat &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZneRK14QSurfaceFormatS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZneRK14QSurfaceFormatS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -962,7 +966,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QSurfaceFormat &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_Zls6QDebugRK14QSurfaceFormat',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -989,7 +994,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceFormat::QSurfaceFormat()
     self._noteCreation(QSurfaceFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QSurfaceFormatC1Ev'))
+        'QtGui', 'ritual_ZN14QSurfaceFormatC1Ev',
+    ))
 
   @overload(FormatOptions)
   def __init__(self, options: FormatOptions) -> None:
@@ -1009,7 +1015,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     #  QSurfaceFormat::QSurfaceFormat(FormatOptions options)
     self._noteCreation(QSurfaceFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QSurfaceFormatC1E6QFlagsINS_12FormatOptionEE',
-        options.value))
+        options.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSurfaceFormat) -> None:
@@ -1028,7 +1035,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceFormat::QSurfaceFormat(const QSurfaceFormat &other)
     self._noteCreation(QSurfaceFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QSurfaceFormatC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN14QSurfaceFormatC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -165,7 +165,8 @@ class QDesignerFormEditorInterface(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN28QDesignerFormEditorInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -193,7 +194,8 @@ class QDesignerFormEditorInterface(QObject):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN28QDesignerFormEditorInterface10createIconERK7QString',
-        name)
+        name,
+    )
     from ..QtGui import QIcon
     return QIcon._cuteOwning(address)
 
@@ -1286,7 +1288,8 @@ class QDesignerFormEditorInterface(QObject):
         QDesignerFormEditorInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN28QDesignerFormEditorInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

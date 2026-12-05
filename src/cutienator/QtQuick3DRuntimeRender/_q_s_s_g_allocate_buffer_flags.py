@@ -172,7 +172,8 @@ class QSSGAllocateBufferFlags(CuteMixin, metaclass=MetaCute):
     #  QSSGAllocateBufferFlags::QSSGAllocateBufferFlags(quint32 inValues)
     self._noteCreation(QSSGAllocateBufferFlags, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN23QSSGAllocateBufferFlagsC1Ej',
-        inValues))
+        inValues,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -186,7 +187,8 @@ class QSSGAllocateBufferFlags(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGAllocateBufferFlags::QSSGAllocateBufferFlags()
     self._noteCreation(QSSGAllocateBufferFlags, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN23QSSGAllocateBufferFlagsC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN23QSSGAllocateBufferFlagsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGAllocateBufferFlags) -> None:
@@ -209,7 +211,9 @@ class QSSGAllocateBufferFlags(CuteMixin, metaclass=MetaCute):
     #      QSSGAllocateBufferFlags &other)
     self._noteCreation(QSSGAllocateBufferFlags, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN23QSSGAllocateBufferFlagsC1ERKS_', self._valueOf(other)))
+        'ritual_ZN23QSSGAllocateBufferFlagsC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

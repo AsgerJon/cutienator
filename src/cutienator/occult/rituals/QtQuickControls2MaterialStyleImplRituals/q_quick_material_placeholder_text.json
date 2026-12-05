@@ -137,6 +137,9 @@
     ],
     "ritual_set_29QQuickMaterialPlaceholderText21m_floatingLeftPadding": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZNK29QQuickMaterialPlaceholderText15floatingTargetYEv": [
+      "double", "address"
     ]
   }
 }

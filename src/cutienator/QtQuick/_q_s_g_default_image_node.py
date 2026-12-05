@@ -671,7 +671,8 @@ class QSGDefaultImageNode(QSGImageNode):
     """
     #  QSGDefaultImageNode::QSGDefaultImageNode()
     self._noteCreation(QSGDefaultImageNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN19QSGDefaultImageNodeC1Ev'))
+        'QtQuick', 'ritual_ZN19QSGDefaultImageNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

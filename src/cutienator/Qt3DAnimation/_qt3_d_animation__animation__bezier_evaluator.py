@@ -112,7 +112,9 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation15BezierEvaluator14findCubicRoot'
-        'sEPKfPf', coefficients[0], ctypes.addressof(roots))
+        'sEPKfPf',
+        coefficients[0], ctypes.addressof(roots),
+    )
     return given, roots.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,8 +356,9 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BezierEvaluator, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation15BezierEvaluatorC1EfRKNS0_8Keyf'
-        'rameEfS4_', time0, self._valueOf(keyframe0), time1,
-        self._valueOf(keyframe1)))
+        'rameEfS4_',
+        time0, self._valueOf(keyframe0), time1, self._valueOf(keyframe1),
+    ))
 
   @overload(THIS)
   def __init__(self, other: BezierEvaluator) -> None:
@@ -380,7 +383,8 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BezierEvaluator, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation15BezierEvaluatorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

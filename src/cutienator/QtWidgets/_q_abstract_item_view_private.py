@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QItemSelectionModel, QList, QMetaObject, QSet
+from ..QtCore import Qt, QHash, QItemSelectionModel, QList, QMetaObject, QSet
 from . import QAbstractItemView, QAbstractScrollAreaPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -89,11 +89,11 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   'delegateRefCount', 'isPersistent', 'selectedDraggableIndexes',
   'maybeStartDrag', 'doDelayedReset', 'visualRect', 'delegateForIndex'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QAbstractItemViewPrivate that Python can read are attributes, 59 in all:
+  QAbstractItemViewPrivate that Python can read are attributes, 61 in all:
   'model', 'ctrlDragSelectionFlag', 'noSelectionOnMousePress',
-  'selectionMode', 'selectionBehavior', 'persistent',
-  'currentlyCommittingEditor', 'lastEditedIndex', 'pressClosedEditor',
-  'waitForIMCommit', 'enteredIndex', 'pressedIndex',
+  'selectionMode', 'selectionBehavior', 'editorIndexHash', 'indexEditorHash',
+  'persistent', 'currentlyCommittingEditor', 'lastEditedIndex',
+  'pressClosedEditor', 'waitForIMCommit', 'enteredIndex', 'pressedIndex',
   'currentSelectionStartIndex', 'pressedModifiers', 'pressedPosition',
   'draggedPosition', 'pressedAlreadySelected', 'releaseFromDoubleClick',
   'viewportEnteredNeeded', 'state', 'stateBeforeAnimation', 'editTriggers',
@@ -342,6 +342,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   noSelectionOnMousePress = Field()
   selectionMode = Field()
   selectionBehavior = Field()
+  editorIndexHash = Field()
+  indexEditorHash = Field()
   persistent = Field()
   currentlyCommittingEditor = Field()
   lastEditedIndex = Field()
@@ -464,6 +466,38 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     return QAbstractItemView.SelectionBehavior(self.uglySide.call(
         'ritual_get_24QAbstractItemViewPrivate17selectionBehavior',
     ))
+
+  @editorIndexHash.GET
+  def _getEditorIndexHash(self) -> QHash[QWidget, QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QEditorIndexHash
+    QAbstractItemViewPrivate::editorIndexHash' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QEditorIndexHash
+    #      QAbstractItemViewPrivate::editorIndexHash
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15editorIndexHash',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QHash[QWidget, QPersistentModelIndex]._cuteInside(address, self)
+
+  @indexEditorHash.GET
+  def _getIndexEditorHash(self) -> QHash[QPersistentModelIndex, QEditorInfo]:
+    """
+    Reads Qt's data member 'QIndexEditorHash
+    QAbstractItemViewPrivate::indexEditorHash' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIndexEditorHash
+    #      QAbstractItemViewPrivate::indexEditorHash
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate15indexEditorHash',
+    )
+    from . import QEditorInfo
+    return QHash[QPersistentModelIndex, QEditorInfo]._cuteInside(address, self)
 
   @persistent.GET
   def _getPersistent(self) -> QSet[QWidget]:
@@ -2165,6 +2199,52 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
         value.value,
     )
 
+  @editorIndexHash.SET
+  def _setEditorIndexHash(
+      self,
+      value: QHash[QWidget, QPersistentModelIndex],
+  ) -> None:
+    """
+    Writes Qt's data member 'QEditorIndexHash
+    QAbstractItemViewPrivate::editorIndexHash'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QHash[QWidget, QPersistentModelIndex](value)
+    if not isinstance(value, QHash[QWidget, QPersistentModelIndex]):
+      raise TypeException(
+          'editorIndexHash', value, QHash[QWidget, QPersistentModelIndex])
+    #  writes the data member QEditorIndexHash
+    #      QAbstractItemViewPrivate::editorIndexHash
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15editorIndexHash',
+        self._valueOf(value),
+    )
+
+  @indexEditorHash.SET
+  def _setIndexEditorHash(
+      self,
+      value: QHash[QPersistentModelIndex, QEditorInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QIndexEditorHash
+    QAbstractItemViewPrivate::indexEditorHash'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QEditorInfo
+    if isinstance(value, (list, tuple)):
+      value = QHash[QPersistentModelIndex, QEditorInfo](value)
+    if not isinstance(value, QHash[QPersistentModelIndex, QEditorInfo]):
+      raise TypeException(
+          'indexEditorHash', value, QHash[QPersistentModelIndex, QEditorInfo])
+    #  writes the data member QIndexEditorHash
+    #      QAbstractItemViewPrivate::indexEditorHash
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate15indexEditorHash',
+        self._valueOf(value),
+    )
+
   @persistent.SET
   def _setPersistent(self, value: QSet[QWidget]) -> None:
     """
@@ -3090,7 +3170,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     """
     #  QAbstractItemViewPrivate::QAbstractItemViewPrivate()
     self._noteCreation(QAbstractItemViewPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN24QAbstractItemViewPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN24QAbstractItemViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

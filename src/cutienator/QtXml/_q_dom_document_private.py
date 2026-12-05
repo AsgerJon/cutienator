@@ -225,7 +225,8 @@ class QDomDocumentPrivate(QDomNodePrivate):
     """
     #  QDomDocumentPrivate::QDomDocumentPrivate()
     self._noteCreation(QDomDocumentPrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN19QDomDocumentPrivateC1Ev'))
+        'QtXml', 'ritual_ZN19QDomDocumentPrivateC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -245,7 +246,8 @@ class QDomDocumentPrivate(QDomNodePrivate):
     """
     #  QDomDocumentPrivate::QDomDocumentPrivate(const QString &name)
     self._noteCreation(QDomDocumentPrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN19QDomDocumentPrivateC1ERK7QString', name))
+        'QtXml', 'ritual_ZN19QDomDocumentPrivateC1ERK7QString', name,
+    ))
 
   @overload(QDomDocumentTypePrivate)
   @overload(NoneType)
@@ -269,7 +271,8 @@ class QDomDocumentPrivate(QDomNodePrivate):
     self._noteCreation(QDomDocumentPrivate, lambda: Rituals.callFrom(
         'QtXml',
         'ritual_ZN19QDomDocumentPrivateC1EP23QDomDocumentTypePrivate',
-        self._addressOf(dt)))
+        self._addressOf(dt),
+    ))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -295,8 +298,9 @@ class QDomDocumentPrivate(QDomNodePrivate):
     #  QDomDocumentPrivate::QDomDocumentPrivate(QDomDocumentPrivate *n, bool
     #      deep)
     self._noteCreation(QDomDocumentPrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN19QDomDocumentPrivateC1EPS_b', self._addressOf(n),
-        deep))
+        'QtXml', 'ritual_ZN19QDomDocumentPrivateC1EPS_b',
+        self._addressOf(n), deep,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDomDocumentPrivate) -> None:
@@ -319,7 +323,8 @@ class QDomDocumentPrivate(QDomNodePrivate):
     #      &other)
     self._noteCreation(QDomDocumentPrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN19QDomDocumentPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

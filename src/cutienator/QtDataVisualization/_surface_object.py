@@ -695,7 +695,8 @@ class SurfaceObject(AbstractObjectHelper):
     self._noteCreation(SurfaceObject, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN13SurfaceObjectC1EP17Surface3DRenderer',
-        self._addressOf(renderer)))
+        self._addressOf(renderer),
+    ))
 
   @overload(THIS)
   def __init__(self, other: SurfaceObject) -> None:
@@ -715,7 +716,8 @@ class SurfaceObject(AbstractObjectHelper):
     #  SurfaceObject::SurfaceObject(const SurfaceObject &other)
     self._noteCreation(SurfaceObject, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13SurfaceObjectC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

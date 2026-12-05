@@ -149,3 +149,65 @@ void ritual_set_24QSSGShaderLibraryManager12m_fragShader(
     const QByteArray *value) {
   self->m_fragShader = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qqsbcollection_p.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member TPathDataMap
+//      QSSGShaderLibraryManager::m_expandedFiles
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QByteArray> *ritual_get_24QSSGShaderLibraryManager15m_expandedFiles(
+    QSSGShaderLibraryManager *self) {
+  return &self->m_expandedFiles;
+}
+
+//  writes the data member TPathDataMap
+//      QSSGShaderLibraryManager::m_expandedFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGShaderLibraryManager15m_expandedFiles(
+    QSSGShaderLibraryManager *self,
+    const QHash<QByteArray, QByteArray> *value) {
+  self->m_expandedFiles = *value;
+}
+
+//  reads the data member QHash<QByteArray, QSSGCustomShaderMetaData>
+//      QSSGShaderLibraryManager::m_metadata
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QSSGCustomShaderMetaData> *ritual_get_24QSSGShaderLibraryManager10m_metadata(
+    QSSGShaderLibraryManager *self) {
+  return &self->m_metadata;
+}
+
+//  writes the data member QHash<QByteArray, QSSGCustomShaderMetaData>
+//      QSSGShaderLibraryManager::m_metadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGShaderLibraryManager10m_metadata(
+    QSSGShaderLibraryManager *self,
+    const QHash<QByteArray, QSSGCustomShaderMetaData> *value) {
+  self->m_metadata = *value;
+}
+
+//  reads the data member QQsbCollection::EntryMap
+//      QSSGShaderLibraryManager::m_preGeneratedShaderEntries
+extern "C" Q_DECL_EXPORT
+QSet<QQsbCollection::Entry> *ritual_get_24QSSGShaderLibraryManager27m_preGeneratedShaderEntries(
+    QSSGShaderLibraryManager *self) {
+  return &self->m_preGeneratedShaderEntries;
+}
+
+//  writes the data member QQsbCollection::EntryMap
+//      QSSGShaderLibraryManager::m_preGeneratedShaderEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGShaderLibraryManager27m_preGeneratedShaderEntries(
+    QSSGShaderLibraryManager *self,
+    const QSet<QQsbCollection::Entry> *value) {
+  self->m_preGeneratedShaderEntries = *value;
+}

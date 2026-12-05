@@ -267,7 +267,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZeqRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -297,7 +298,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZneRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -327,7 +329,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZltRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -357,7 +360,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZgtRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -387,7 +391,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZleRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -417,7 +422,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZgeRK16QPlaybackOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -443,7 +449,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaybackOptions::QPlaybackOptions()
     self._noteCreation(QPlaybackOptions, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN16QPlaybackOptionsC1Ev'))
+        'QtMultimedia', 'ritual_ZN16QPlaybackOptionsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QPlaybackOptions) -> None:
@@ -464,7 +471,8 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
     #  QPlaybackOptions::QPlaybackOptions(const QPlaybackOptions &a0)
     self._noteCreation(QPlaybackOptions, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN16QPlaybackOptionsC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

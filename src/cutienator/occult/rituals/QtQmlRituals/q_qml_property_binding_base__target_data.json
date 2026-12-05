@@ -35,6 +35,9 @@
     ],
     "ritual_set_23QQmlPropertyBindingBase10TargetData11bindingKind": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_ZN23QQmlPropertyBindingBase10TargetDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

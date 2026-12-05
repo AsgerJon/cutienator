@@ -237,7 +237,8 @@ class QVkTexture(QRhiTexture):
       """
       #  QVkTexture::UsageState::UsageState()
       self._noteCreation(QVkTexture.UsageState, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN10QVkTexture10UsageStateC1Ev'))
+          'QtGui', 'ritual_ZN10QVkTexture10UsageStateC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVkTexture.UsageState) -> None:
@@ -260,7 +261,8 @@ class QVkTexture(QRhiTexture):
       #      &other)
       self._noteCreation(QVkTexture.UsageState, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QVkTexture10UsageStateC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

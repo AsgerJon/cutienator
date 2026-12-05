@@ -5,6 +5,19 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN12QWaveDecoder14CombinedHeaderC1Ev": ["address"]
+    "ritual_ZN12QWaveDecoder14CombinedHeaderC1Ev": ["address"],
+    "ritual_ZN12QWaveDecoder14CombinedHeaderD1Ev": ["nothing", "address"],
+    "ritual_get_12QWaveDecoder14CombinedHeader4riff": ["address", "address"],
+    "ritual_set_12QWaveDecoder14CombinedHeader4riff": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QWaveDecoder14CombinedHeader4wave": ["address", "address"],
+    "ritual_set_12QWaveDecoder14CombinedHeader4wave": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QWaveDecoder14CombinedHeader4data": ["address", "address"],
+    "ritual_set_12QWaveDecoder14CombinedHeader4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -83,6 +83,10 @@
     "ritual_get_19QAudioEnginePrivate13m_currentRoom": ["address", "address"],
     "ritual_set_19QAudioEnginePrivate13m_currentRoom": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QAudioEnginePrivate10m_position": ["address", "address"],
+    "ritual_set_19QAudioEnginePrivate10m_position": [
+      "nothing", "address", "address"
     ]
   }
 }

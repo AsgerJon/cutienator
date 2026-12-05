@@ -102,7 +102,8 @@ class QQmlAbstractGrpcChannelPrivate(QObjectPrivate):
     #  QQmlAbstractGrpcChannelPrivate::QQmlAbstractGrpcChannelPrivate()
     self._noteCreation(
         QQmlAbstractGrpcChannelPrivate, lambda: Rituals.callFrom(
-            'QtGrpcQuick', 'ritual_ZN30QQmlAbstractGrpcChannelPrivateC1Ev'))
+            'QtGrpcQuick', 'ritual_ZN30QQmlAbstractGrpcChannelPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

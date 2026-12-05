@@ -166,7 +166,8 @@ class QMainWindow(QWidget):
     #  QString QMainWindow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMainWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -970,7 +971,8 @@ class QMainWindow(QWidget):
     self._noteCreation(QMainWindow, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMainWindowC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value))
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

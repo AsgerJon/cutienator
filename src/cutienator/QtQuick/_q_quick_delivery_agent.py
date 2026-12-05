@@ -199,7 +199,8 @@ class QQuickDeliveryAgent(QObject):
       #  QQuickDeliveryAgent::Transform::Transform()
       self._noteCreation(
           QQuickDeliveryAgent.Transform, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN19QQuickDeliveryAgent9TransformC1Ev'))
+              'QtQuick', 'ritual_ZN19QQuickDeliveryAgent9TransformC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,7 +293,8 @@ class QQuickDeliveryAgent(QObject):
     #  QString QQuickDeliveryAgent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickDeliveryAgent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,7 +442,8 @@ class QQuickDeliveryAgent(QObject):
     #  QQuickDeliveryAgent::QQuickDeliveryAgent(QQuickItem *rootItem)
     self._noteCreation(QQuickDeliveryAgent, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickDeliveryAgentC1EP10QQuickItem',
-        self._addressOf(rootItem)))
+        self._addressOf(rootItem),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

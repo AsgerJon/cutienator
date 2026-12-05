@@ -28,6 +28,36 @@
     "ritual_get_17QQStyleKitControl15m_writtenStates": ["int", "address"],
     "ritual_set_17QQStyleKitControl15m_writtenStates": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZNK17QQStyleKitControl8controlsEv": ["address", "address"],
+    "ritual_ZNK17QQStyleKitControl11controlTypeEv": [
+      "unsigned int", "address"
+    ],
+    "ritual_get_17QQStyleKitControl9m_storage": ["address", "address"],
+    "ritual_set_17QQStyleKitControl9m_storage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_quint32_QQStyleKitControl_ptr": ["address"],
+    "ritual_map_put_QHash_quint32_QQStyleKitControl_ptr": [
+      "nothing", "address", "unsigned int", "address"
+    ],
+    "ritual_map_size_QHash_quint32_QQStyleKitControl_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_quint32_QQStyleKitControl_ptr": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_quint32_QQStyleKitControl_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_quint32_QQStyleKitControl_ptr": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_map_get_QHash_quint32_QQStyleKitControl_ptr": [
+      "address", "address", "unsigned int"
+    ],
+    "ritual_map_drop_QHash_quint32_QQStyleKitControl_ptr": [
+      "nothing", "address"
     ]
   }
 }

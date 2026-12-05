@@ -112,8 +112,10 @@ class UrlCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV47UrlCtor24virtualCallAsConstructorEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueEiS6_', CuteMixin._addressOf(that),
-        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
+        'ectEPKNS_5ValueEiS6_',
+        CuteMixin._addressOf(that), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(newTarget),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

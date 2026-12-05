@@ -158,7 +158,8 @@ class PolygonOffset(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::PolygonOffset::PolygonOffset()
     self._noteCreation(PolygonOffset, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13PolygonOffsetC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13PolygonOffsetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PolygonOffset) -> None:
@@ -182,7 +183,8 @@ class PolygonOffset(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::PolygonOffset &other)
     self._noteCreation(PolygonOffset, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13PolygonOffsetC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

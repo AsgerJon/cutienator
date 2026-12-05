@@ -186,7 +186,8 @@ class QPropertyBindingFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QPropertyBindingFunction::QPropertyBindingFunction()
     self._noteCreation(QPropertyBindingFunction, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate24QPropertyBindingFunctionC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate24QPropertyBindingFunctionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPropertyBindingFunction) -> None:
@@ -210,7 +211,8 @@ class QPropertyBindingFunction(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::QPropertyBindingFunction &other)
     self._noteCreation(QPropertyBindingFunction, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate24QPropertyBindingFunctionC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

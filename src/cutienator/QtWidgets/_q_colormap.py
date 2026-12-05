@@ -127,7 +127,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     """
     #  QColormap QColormap::instance(int screen)
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QColormap8instanceEi', screen)
+        'QtWidgets', 'ritual_ZN9QColormap8instanceEi', screen,
+    )
     return QColormap._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,7 +307,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     """
     #  QColormap::QColormap(const QColormap &colormap)
     self._noteCreation(QColormap, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QColormapC1ERKS_', self._valueOf(colormap)))
+        'QtWidgets', 'ritual_ZN9QColormapC1ERKS_', self._valueOf(colormap),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -318,7 +320,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     """
     #  QColormap::QColormap()
     self._noteCreation(QColormap, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QColormapC1Ev'))
+        'QtWidgets', 'ritual_ZN9QColormapC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

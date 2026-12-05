@@ -204,7 +204,8 @@ class Object(QBinaryJsonPrivate.Base):
     """
     #  QBinaryJsonPrivate::Object::Object()
     self._noteCreation(Object, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6ObjectC1Ev'))
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6ObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Object) -> None:
@@ -226,7 +227,8 @@ class Object(QBinaryJsonPrivate.Base):
     #      &other)
     self._noteCreation(Object, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate6ObjectC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

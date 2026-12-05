@@ -265,7 +265,8 @@ class QAccessibleCalendarWidget(QAccessibleWidgetV2):
     #  QAccessibleCalendarWidget::QAccessibleCalendarWidget(QWidget *widget)
     self._noteCreation(QAccessibleCalendarWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN25QAccessibleCalendarWidgetC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

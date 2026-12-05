@@ -92,7 +92,8 @@ class ArrayData(QV4.Managed):
     """
     #  const QV4::VTable *QV4::ArrayData::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV49ArrayData12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV49ArrayData12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -115,7 +116,8 @@ class ArrayData(QV4.Managed):
     #  void QV4::ArrayData::ensureAttributes(Object *o)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49ArrayData16ensureAttributesEPNS_6ObjectE',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], QV4.Heap.ArrayData.Type, int, bool)
@@ -153,8 +155,9 @@ class ArrayData(QV4.Managed):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV49ArrayData7reallocEPNS_6ObjectENS_4Heap9ArrayData4Typ'
-        'eEjb', CuteMixin._addressOf(o), newType.value, alloc,
-        enforceAttributes)
+        'eEjb',
+        CuteMixin._addressOf(o), newType.value, alloc, enforceAttributes,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.Object'], QV4.Value, int)
@@ -196,9 +199,10 @@ class ArrayData(QV4.Managed):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV49ArrayData4sortEPNS_15ExecutionEngineEPNS_6ObjectERKN'
-        'S_5ValueEj', CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(thisObject), CuteMixin._valueOf(comparefn),
-        dataLen)
+        'S_5ValueEj',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(thisObject),
+        CuteMixin._valueOf(comparefn), dataLen,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], WAIT['QV4.ArrayObject'], int)
@@ -235,7 +239,8 @@ class ArrayData(QV4.Managed):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV49ArrayData6appendEPNS_6ObjectEPNS_11ArrayObjectEj',
-        CuteMixin._addressOf(obj), CuteMixin._addressOf(otherObj), n)
+        CuteMixin._addressOf(obj), CuteMixin._addressOf(otherObj), n,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, QV4.Value)
@@ -279,7 +284,8 @@ class ArrayData(QV4.Managed):
     #      bool isAccessor)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49ArrayData6insertEPNS_6ObjectEjPKNS_5ValueEb',
-        CuteMixin._addressOf(o), index, CuteMixin._addressOf(v), isAccessor)
+        CuteMixin._addressOf(o), index, CuteMixin._addressOf(v), isAccessor,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

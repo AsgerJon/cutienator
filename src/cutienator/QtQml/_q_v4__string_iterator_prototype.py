@@ -103,7 +103,9 @@ class StringIteratorPrototype(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV423StringIteratorPrototype16defaultPrototypeEPNS_15Exe'
-        'cutionEngineE', CuteMixin._addressOf(e))
+        'cutionEngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

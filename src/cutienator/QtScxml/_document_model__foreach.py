@@ -203,7 +203,8 @@ class Foreach(DocumentModel.Instruction):
     #  DocumentModel::Foreach::Foreach(const XmlLocation &xmlLocation)
     self._noteCreation(Foreach, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel7ForeachC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

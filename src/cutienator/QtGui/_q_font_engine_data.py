@@ -152,7 +152,8 @@ class QFontEngineData(CuteMixin, metaclass=MetaCute):
     """
     #  QFontEngineData::QFontEngineData()
     self._noteCreation(QFontEngineData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QFontEngineDataC1Ev'))
+        'QtGui', 'ritual_ZN15QFontEngineDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

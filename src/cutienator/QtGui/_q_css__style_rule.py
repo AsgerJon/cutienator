@@ -212,7 +212,8 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::StyleRule::StyleRule()
     self._noteCreation(StyleRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9StyleRuleC1Ev'))
+        'QtGui', 'ritual_ZN4QCss9StyleRuleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: StyleRule) -> None:
@@ -231,7 +232,8 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::StyleRule::StyleRule(const QCss::StyleRule &other)
     self._noteCreation(StyleRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9StyleRuleC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss9StyleRuleC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +259,7 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::StyleRule>': the list of QCss::StyleRule, which
 #  'QList[StyleRule]' gives. It is made here, so that there is one as soon as
 #  there can be a QCss::StyleRule.
-QList.createKind(
+QList.createSpecialization(
     StyleRule, 'value',
     make='ritual_list_make_QCss__StyleRule',
     add='ritual_list_add_QCss__StyleRule',

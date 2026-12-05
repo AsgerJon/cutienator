@@ -362,7 +362,8 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
     """
     #  QSimplex::QSimplex()
     self._noteCreation(QSimplex, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QSimplexC1Ev'))
+        'QtWidgets', 'ritual_ZN8QSimplexC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

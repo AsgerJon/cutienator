@@ -103,3 +103,24 @@ QAbstractFileEngine *ritual_get_26QAbstractFileEnginePrivate5q_ptr(
     QAbstractFileEnginePrivate *self) {
   return self->q_ptr;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QFile::FileError
+//      QAbstractFileEnginePrivate::fileError
+extern "C" Q_DECL_EXPORT
+QFile::FileError ritual_get_26QAbstractFileEnginePrivate9fileError(
+    QAbstractFileEnginePrivate *self) {
+  return self->fileError;
+}
+
+//  writes the data member QFile::FileError
+//      QAbstractFileEnginePrivate::fileError
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractFileEnginePrivate9fileError(
+    QAbstractFileEnginePrivate *self,
+    QFile::FileError value) {
+  self->fileError = value;
+}

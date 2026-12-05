@@ -368,7 +368,8 @@ class UiQualifiedId(QQmlJS.AST.Node):
     #  QQmlJS::AST::UiQualifiedId::UiQualifiedId(QStringView name)
     self._noteCreation(UiQualifiedId, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST13UiQualifiedIdC1E11QStringView',
-        self._addressOf(pool), name))
+        self._addressOf(pool), name,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, str)
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType, str)
@@ -406,7 +407,8 @@ class UiQualifiedId(QQmlJS.AST.Node):
     #      QStringView name)
     self._noteCreation(UiQualifiedId, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST13UiQualifiedIdC1EPS1_11QStringView',
-        self._addressOf(pool), self._addressOf(previous), name))
+        self._addressOf(pool), self._addressOf(previous), name,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

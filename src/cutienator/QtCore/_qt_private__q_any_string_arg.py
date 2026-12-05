@@ -155,7 +155,8 @@ class QAnyStringArg(QtPrivate.ArgBase):
     """
     #  QtPrivate::QAnyStringArg::QAnyStringArg()
     self._noteCreation(QAnyStringArg, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, v: str) -> None:
@@ -175,8 +176,8 @@ class QAnyStringArg(QtPrivate.ArgBase):
     """
     #  QtPrivate::QAnyStringArg::QAnyStringArg(QAnyStringView v)
     self._noteCreation(QAnyStringArg, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1E14QAnyStringView',
-        v))
+        'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1E14QAnyStringView', v,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAnyStringArg) -> None:
@@ -199,7 +200,8 @@ class QAnyStringArg(QtPrivate.ArgBase):
     #      &other)
     self._noteCreation(QAnyStringArg, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate13QAnyStringArgC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

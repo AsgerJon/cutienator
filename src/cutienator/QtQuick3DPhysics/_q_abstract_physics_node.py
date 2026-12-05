@@ -29,12 +29,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QVector3D
   from . import QAbstractCollisionShape
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractCollisionShape = WAIT['QAbstractCollisionShape']
+  QVector3D = WAIT['QVector3D']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,23 +55,25 @@ class QAbstractPhysicsNode(QQuick3DNode):
   -----------
 
   Every function of Qt's QAbstractPhysicsNode that has a ritual and that
-  Python can call so far, 30 names in all: 'metaObject', 'tr',
-  'sendContactReports', 'setSendContactReports', 'receiveContactReports',
+  Python can call so far, 33 names in all: 'metaObject', 'tr',
+  'getCollisionShapesList', 'registerContact', 'sendContactReports',
+  'setSendContactReports', 'receiveContactReports',
   'setReceiveContactReports', 'sendTriggerReports', 'setSendTriggerReports',
   'receiveTriggerReports', 'setReceiveTriggerReports', 'hasStaticShapes',
   'createPhysXBackend', 'filterGroup', 'setfilterGroup',
   'filterIgnoreGroups', 'setFilterIgnoreGroups', 'onShapeDestroyed',
-  'onShapeNeedsRebuild', 'sendContactReportsChanged',
+  'onShapeNeedsRebuild', 'bodyContact', 'sendContactReportsChanged',
   'receiveContactReportsChanged', 'sendTriggerReportsChanged',
   'receiveTriggerReportsChanged', 'enteredTriggerBody', 'exitedTriggerBody',
   'filterGroupChanged', 'filterIgnoreGroupsChanged', 'qmlAppendShape',
   'qmlShapeAt', 'qmlShapeCount', 'qmlClearShapes'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QAbstractPhysicsNode that Python can read are attributes, 10 in all:
-  'm_shapesDirty', 'm_sendContactReports', 'm_receiveContactReports',
-  'm_sendTriggerReports', 'm_receiveTriggerReports', 'm_hasStaticShapes',
-  'm_filterGroup', 'm_filterIgnoreGroups', 'm_filtersDirty',
-  'm_backendObject'; see the section 'NAMESPACE'.
+  QAbstractPhysicsNode that Python can read are attributes, 11 in all:
+  'm_collisionShapes', 'm_shapesDirty', 'm_sendContactReports',
+  'm_receiveContactReports', 'm_sendTriggerReports',
+  'm_receiveTriggerReports', 'm_hasStaticShapes', 'm_filterGroup',
+  'm_filterIgnoreGroups', 'm_filtersDirty', 'm_backendObject'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,24 +89,9 @@ class QAbstractPhysicsNode(QQuick3DNode):
   - Qt's 'QQmlListProperty<QAbstractCollisionShape>
     QAbstractPhysicsNode::collisionShapes()': gives a type Python has no way
     to take yet.
-  - Qt's 'const QVector<QAbstractCollisionShape *>
-    &QAbstractPhysicsNode::getCollisionShapesList() const': gives
-    'QVector<QAbstractCollisionShape *>', which has no cute class yet.
   - Qt's 'void QAbstractPhysicsNode::updateFromPhysicsTransform(const
     physx::PxTransform &transform)': names 'physx::PxTransform', which has no
     cute class yet.
-  - Qt's 'void QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode
-    *body, const QVector<QVector3D> &positions, const QVector<QVector3D>
-    &impulses, const QVector<QVector3D> &normals)': names
-    'QVector<QVector3D>', which has no cute class yet.
-  - Qt's 'void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode *body,
-    const QVector<QVector3D> &positions, const QVector<QVector3D> &impulses,
-    const QVector<QVector3D> &normals)': names 'QVector<QVector3D>', which
-    has no cute class yet.
-  - Qt's 'reads the data member QVector<QAbstractCollisionShape *>
-    QAbstractPhysicsNode::m_collisionShapes': a list of
-    'QAbstractCollisionShape', whose class has no rituals of that list, so
-    its cute class makes no kind of list of it.
   - Qt's 'writes the data member QAbstractPhysXNode *
     QAbstractPhysicsNode::m_backendObject': a data member of a type Python
     has no way to hand over yet.
@@ -127,8 +116,7 @@ class QAbstractPhysicsNode(QQuick3DNode):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractPhysicsNode that has no cute function yet,
-    'bodyContact', 'collisionShapes', 'getCollisionShapesList',
-    'registerContact', 'updateFromPhysicsTransform', holds a function that
+    'collisionShapes', 'updateFromPhysicsTransform', holds a function that
     raises 'NotImplementedError', and its docstring says why.
   """
 
@@ -188,7 +176,8 @@ class QAbstractPhysicsNode(QQuick3DNode):
     #  QString QAbstractPhysicsNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN20QAbstractPhysicsNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QAbstractCollisionShape)
@@ -225,8 +214,9 @@ class QAbstractPhysicsNode(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode14qmlAppendShapeEP16QQmlListPropert'
-        'yI23QAbstractCollisionShapeEPS1_', list,
-        CuteMixin._addressOf(shape))
+        'yI23QAbstractCollisionShapeEPS1_',
+        list, CuteMixin._addressOf(shape),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -265,7 +255,9 @@ class QAbstractPhysicsNode(QQuick3DNode):
     address = Rituals.callFrom(
         'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode10qmlShapeAtEP16QQmlListPropertyI23'
-        'QAbstractCollisionShapeEx', list, index)
+        'QAbstractCollisionShapeEx',
+        list, index,
+    )
     from . import QAbstractCollisionShape
     return QAbstractCollisionShape._cuteAt(address)
 
@@ -293,7 +285,9 @@ class QAbstractPhysicsNode(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode13qmlShapeCountEP16QQmlListProperty'
-        'I23QAbstractCollisionShapeE', list)
+        'I23QAbstractCollisionShapeE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -319,7 +313,9 @@ class QAbstractPhysicsNode(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DPhysics',
         'ritual_ZN20QAbstractPhysicsNode14qmlClearShapesEP16QQmlListPropert'
-        'yI23QAbstractCollisionShapeE', list)
+        'yI23QAbstractCollisionShapeE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,6 +358,7 @@ class QAbstractPhysicsNode(QQuick3DNode):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_collisionShapes = Field()
   m_shapesDirty = Field()
   m_sendContactReports = Field()
   m_receiveContactReports = Field()
@@ -378,6 +375,22 @@ class QAbstractPhysicsNode(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collisionShapes.GET
+  def _getM_collisionShapes(self) -> QList[QAbstractCollisionShape]:
+    """
+    Reads Qt's data member 'QVector<QAbstractCollisionShape *>
+    QAbstractPhysicsNode::m_collisionShapes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstractPhysicsNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QAbstractCollisionShape *>
+    #      QAbstractPhysicsNode::m_collisionShapes
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsNode17m_collisionShapes',
+    )
+    from . import QAbstractCollisionShape
+    return QList[QAbstractCollisionShape]._cuteInside(address, self)
 
   @m_shapesDirty.GET
   def _getM_shapesDirty(self) -> bool:
@@ -506,6 +519,28 @@ class QAbstractPhysicsNode(QQuick3DNode):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def getCollisionShapesList(self) -> QList[QAbstractCollisionShape]:
+    """
+    Calls Qt's 'const QVector<QAbstractCollisionShape *>
+    &QAbstractPhysicsNode::getCollisionShapesList() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractphysicsnode.html#getCollisionShapesList
+
+    Returns
+    -------
+
+    QList[QAbstractCollisionShape]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QVector<QAbstractCollisionShape *>
+    #      &QAbstractPhysicsNode::getCollisionShapesList() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAbstractPhysicsNode22getCollisionShapesListEv',
+    )
+    from . import QAbstractCollisionShape
+    return QList[QAbstractCollisionShape]._cuteOwning(address)
+
   def sendContactReports(self) -> bool:
     """
     Calls Qt's 'bool QAbstractPhysicsNode::sendContactReports() const'.
@@ -593,6 +628,29 @@ class QAbstractPhysicsNode(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collisionShapes.SET
+  def _setM_collisionShapes(
+      self,
+      value: QList[QAbstractCollisionShape],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QAbstractCollisionShape *>
+    QAbstractPhysicsNode::m_collisionShapes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractCollisionShape
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractCollisionShape](value)
+    if not isinstance(value, QList[QAbstractCollisionShape]):
+      raise TypeException(
+          'm_collisionShapes', value, QList[QAbstractCollisionShape])
+    #  writes the data member QVector<QAbstractCollisionShape *>
+    #      QAbstractPhysicsNode::m_collisionShapes
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsNode17m_collisionShapes',
+        self._valueOf(value),
+    )
 
   @m_shapesDirty.SET
   def _setM_shapesDirty(self, value: bool) -> None:
@@ -851,7 +909,8 @@ class QAbstractPhysicsNode(QQuick3DNode):
     """
     #  QAbstractPhysicsNode::QAbstractPhysicsNode()
     self._noteCreation(QAbstractPhysicsNode, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN20QAbstractPhysicsNodeC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN20QAbstractPhysicsNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,6 +931,56 @@ class QAbstractPhysicsNode(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS, QList[QVector3D], QList[QVector3D], QList[QVector3D])
+  @overload(NoneType, QList[QVector3D], QList[QVector3D], QList[QVector3D])
+  def registerContact(
+      self,
+      body: Optional[QAbstractPhysicsNode],
+      positions: QList[QVector3D],
+      impulses: QList[QVector3D],
+      normals: QList[QVector3D],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode *body, const
+    QVector<QVector3D> &positions, const QVector<QVector3D> &impulses, const
+    QVector<QVector3D> &normals)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractphysicsnode.html#registerContact
+
+    Parameters
+    ----------
+
+    body : Optional[QAbstractPhysicsNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    positions : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    impulses : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    normals : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode *body,
+    #      const QVector<QVector3D> &positions, const QVector<QVector3D>
+    #      &impulses, const QVector<QVector3D> &normals)
+    self.uglySide.call(
+        'ritual_ZN20QAbstractPhysicsNode15registerContactEPS_RK5QListI9QVec'
+        'tor3DES5_S5_',
+        self._addressOf(body), self._valueOf(positions),
+        self._valueOf(impulses), self._valueOf(normals),
+    )
 
   @abstract
   def createPhysXBackend(self) -> Optional[int]:
@@ -956,6 +1065,55 @@ class QAbstractPhysicsNode(QQuick3DNode):
     self.uglySide.call(
         'ritual_ZN20QAbstractPhysicsNode19onShapeNeedsRebuildEP7QObject',
         self._addressOf(object, 'QObject'),
+    )
+
+  @overload(THIS, QList[QVector3D], QList[QVector3D], QList[QVector3D])
+  @overload(NoneType, QList[QVector3D], QList[QVector3D], QList[QVector3D])
+  def bodyContact(
+      self,
+      body: Optional[QAbstractPhysicsNode],
+      positions: QList[QVector3D],
+      impulses: QList[QVector3D],
+      normals: QList[QVector3D],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode
+    *body, const QVector<QVector3D> &positions, const QVector<QVector3D>
+    &impulses, const QVector<QVector3D> &normals)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractphysicsnode.html#bodyContact
+
+    Parameters
+    ----------
+
+    body : Optional[QAbstractPhysicsNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    positions : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    impulses : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    normals : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode *body,
+    #      const QVector<QVector3D> &positions, const QVector<QVector3D>
+    #      &impulses, const QVector<QVector3D> &normals)
+    self.uglySide.call(
+        'ritual_ZN20QAbstractPhysicsNode11bodyContactEPS_RK5QListI9QVector3'
+        'DES5_S5_',
+        self._addressOf(body), self._valueOf(positions),
+        self._valueOf(impulses), self._valueOf(normals),
     )
 
   @overload(float)
@@ -1125,21 +1283,6 @@ class QAbstractPhysicsNode(QQuick3DNode):
     )
 
   @staticmethod
-  def bodyContact(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode *body,
-    const QVector<QVector3D> &positions, const QVector<QVector3D> &impulses,
-    const QVector<QVector3D> &normals)': names 'QVector<QVector3D>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractPhysicsNode.bodyContact' has no cute function yet. Qt's "
-        "'void QAbstractPhysicsNode::bodyContact(QAbstractPhysicsNode "
-        "*body, const QVector<QVector3D> &positions, const "
-        "QVector<QVector3D> &impulses, const QVector<QVector3D> &normals)': "
-        "names 'QVector<QVector3D>', which has no cute class yet.")
-
-  @staticmethod
   def collisionShapes(*__, **_) -> Never:
     """
     Qt's 'QQmlListProperty<QAbstractCollisionShape>
@@ -1151,35 +1294,6 @@ class QAbstractPhysicsNode(QQuick3DNode):
         "Qt's 'QQmlListProperty<QAbstractCollisionShape> "
         "QAbstractPhysicsNode::collisionShapes()': gives a type Python has "
         "no way to take yet.")
-
-  @staticmethod
-  def getCollisionShapesList(*__, **_) -> Never:
-    """
-    Qt's 'const QVector<QAbstractCollisionShape *>
-    &QAbstractPhysicsNode::getCollisionShapesList() const': gives
-    'QVector<QAbstractCollisionShape *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractPhysicsNode.getCollisionShapesList' has no cute function "
-        "yet. Qt's 'const QVector<QAbstractCollisionShape *> "
-        "&QAbstractPhysicsNode::getCollisionShapesList() const': gives "
-        "'QVector<QAbstractCollisionShape *>', which has no cute class yet.")
-
-  @staticmethod
-  def registerContact(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode
-    *body, const QVector<QVector3D> &positions, const QVector<QVector3D>
-    &impulses, const QVector<QVector3D> &normals)': names
-    'QVector<QVector3D>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractPhysicsNode.registerContact' has no cute function yet. "
-        "Qt's 'void "
-        "QAbstractPhysicsNode::registerContact(QAbstractPhysicsNode *body, "
-        "const QVector<QVector3D> &positions, const QVector<QVector3D> "
-        "&impulses, const QVector<QVector3D> &normals)': names "
-        "'QVector<QVector3D>', which has no cute class yet.")
 
   @staticmethod
   def updateFromPhysicsTransform(*__, **_) -> Never:
@@ -1199,7 +1313,7 @@ class QAbstractPhysicsNode(QQuick3DNode):
 #  Qt's 'QList<QAbstractPhysicsNode *>': the list of QAbstractPhysicsNode,
 #  which 'QList[QAbstractPhysicsNode]' gives. It is made here, so that there
 #  is one as soon as there can be a QAbstractPhysicsNode.
-QList.createKind(
+QList.createSpecialization(
     QAbstractPhysicsNode, 'address',
     make='ritual_list_make_QAbstractPhysicsNode_ptr',
     add='ritual_list_add_QAbstractPhysicsNode_ptr',
@@ -1212,7 +1326,7 @@ QList.createKind(
 #  Qt's 'QSet<QAbstractPhysicsNode *>': the set of QAbstractPhysicsNode,
 #  which 'QSet[QAbstractPhysicsNode]' gives. It is made here, so that there
 #  is one as soon as there can be a QAbstractPhysicsNode.
-QSet.createKind(
+QSet.createSpecialization(
     QAbstractPhysicsNode, 'address',
     make='ritual_qset_make_QAbstractPhysicsNode_ptr',
     add='ritual_qset_add_QAbstractPhysicsNode_ptr',

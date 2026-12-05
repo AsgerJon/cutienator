@@ -317,7 +317,8 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
     """
     #  QTlsPrivate::DtlsBase::DtlsBase()
     self._noteCreation(DtlsBase, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN11QTlsPrivate8DtlsBaseC1Ev'))
+        'QtNetwork', 'ritual_ZN11QTlsPrivate8DtlsBaseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -91,6 +91,18 @@
     ],
     "ritual_own_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv": [
       "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate16pendingReconnect": [
+      "address", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate16pendingReconnect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate13requestedUrls": [
+      "address", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate13requestedUrls": [
+      "nothing", "address", "address"
     ]
   }
 }

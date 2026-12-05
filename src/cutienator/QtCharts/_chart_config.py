@@ -80,7 +80,8 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
     """
     #  ChartConfig *ChartConfig::instance()
     address = Rituals.callFrom(
-        'QtCharts', 'ritual_ZN11ChartConfig8instanceEv')
+        'QtCharts', 'ritual_ZN11ChartConfig8instanceEv',
+    )
     return ChartConfig._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,7 +145,8 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
     """
     #  ChartConfig::ChartConfig()
     self._noteCreation(ChartConfig, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN11ChartConfigC1Ev'))
+        'QtCharts', 'ritual_ZN11ChartConfigC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ChartConfig) -> None:
@@ -163,7 +165,8 @@ class ChartConfig(CuteMixin, metaclass=MetaCute):
     """
     #  ChartConfig::ChartConfig(const ChartConfig &other)
     self._noteCreation(ChartConfig, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN11ChartConfigC1ERKS_', self._valueOf(other)))
+        'QtCharts', 'ritual_ZN11ChartConfigC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

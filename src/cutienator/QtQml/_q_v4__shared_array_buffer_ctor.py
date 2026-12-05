@@ -116,8 +116,10 @@ class SharedArrayBufferCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421SharedArrayBufferCtor24virtualCallAsConstructorEPKN'
-        'S_14FunctionObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
+        'S_14FunctionObjectEPKNS_5ValueEiS6_',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(newTarget),
+    )
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
@@ -166,8 +168,10 @@ class SharedArrayBufferCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421SharedArrayBufferCtor11virtualCallEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -270,3 +270,24 @@ void ritual_set_20BarSeriesRenderCache13m_visualIndex(
     int value) {
   self->m_visualIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member BarRenderItemArray
+//      BarSeriesRenderCache::m_renderArray
+extern "C" Q_DECL_EXPORT
+QList<QList<BarRenderItem>> *ritual_get_20BarSeriesRenderCache13m_renderArray(
+    BarSeriesRenderCache *self) {
+  return &self->m_renderArray;
+}
+
+//  writes the data member BarRenderItemArray
+//      BarSeriesRenderCache::m_renderArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_20BarSeriesRenderCache13m_renderArray(
+    BarSeriesRenderCache *self,
+    const QList<QList<BarRenderItem>> *value) {
+  self->m_renderArray = *value;
+}

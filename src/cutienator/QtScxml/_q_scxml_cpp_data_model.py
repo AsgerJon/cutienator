@@ -133,7 +133,8 @@ class QScxmlCppDataModel(QScxmlDataModel):
     #  QString QScxmlCppDataModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN18QScxmlCppDataModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

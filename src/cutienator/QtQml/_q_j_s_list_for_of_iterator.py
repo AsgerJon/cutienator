@@ -162,7 +162,8 @@ class QJSListForOfIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QJSListForOfIterator::QJSListForOfIterator()
     self._noteCreation(QJSListForOfIterator, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QJSListForOfIteratorC1Ev'))
+        'QtQml', 'ritual_ZN20QJSListForOfIteratorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJSListForOfIterator) -> None:
@@ -185,7 +186,8 @@ class QJSListForOfIterator(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QJSListForOfIterator, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QJSListForOfIteratorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

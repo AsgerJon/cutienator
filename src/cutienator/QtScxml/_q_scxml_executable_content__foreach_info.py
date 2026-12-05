@@ -245,7 +245,8 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::ForeachInfo::ForeachInfo()
     self._noteCreation(ForeachInfo, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent11ForeachInfoC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent11ForeachInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ForeachInfo) -> None:
@@ -269,7 +270,8 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
     #      QScxmlExecutableContent::ForeachInfo &other)
     self._noteCreation(ForeachInfo, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN23QScxmlExecutableContent11ForeachInfoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,7 +298,7 @@ class ForeachInfo(CuteMixin, metaclass=MetaCute):
 #  QScxmlExecutableContent::ForeachInfo, which 'QList[ForeachInfo]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QScxmlExecutableContent::ForeachInfo.
-QList.createKind(
+QList.createSpecialization(
     ForeachInfo, 'value',
     make='ritual_list_make_QScxmlExecutableContent__ForeachInfo',
     add='ritual_list_add_QScxmlExecutableContent__ForeachInfo',

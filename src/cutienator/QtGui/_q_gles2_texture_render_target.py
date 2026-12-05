@@ -307,7 +307,9 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
         'QtGui',
         'ritual_ZN25QGles2TextureRenderTargetC1EP18QRhiImplementationRK34QR'
         'hiTextureRenderTargetDescription6QFlagsIN23QRhiTextureRenderTarget'
-        '4FlagEE', self._addressOf(rhi), self._valueOf(desc), flags.value))
+        '4FlagEE',
+        self._addressOf(rhi), self._valueOf(desc), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

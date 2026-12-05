@@ -327,7 +327,8 @@ class QQmlDelayedCallQueue(QObject):
       self._noteCreation(
           QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1Ev'))
+              'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1Ev',
+          ))
 
     @overload(WAIT['QV4.PersistentValue'])
     def __init__(self, function: QV4.PersistentValue) -> None:
@@ -352,7 +353,9 @@ class QQmlDelayedCallQueue(QObject):
           QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1EN3QV4'
-              '15PersistentValueE', self._valueOf(function)))
+              '15PersistentValueE',
+              self._valueOf(function),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -381,7 +384,8 @@ class QQmlDelayedCallQueue(QObject):
           QQmlDelayedCallQueue.DelayedFunctionCall, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,7 +437,7 @@ class QQmlDelayedCallQueue(QObject):
   #  QQmlDelayedCallQueue::DelayedFunctionCall, which
   #  'QList[DelayedFunctionCall]' gives. It is made here, so that there is
   #  one as soon as there can be a QQmlDelayedCallQueue::DelayedFunctionCall.
-  QList.createKind(
+  QList.createSpecialization(
       DelayedFunctionCall, 'value',
       make='ritual_list_make_QQmlDelayedCallQueue__DelayedFunctionCall',
       add='ritual_list_add_QQmlDelayedCallQueue__DelayedFunctionCall',
@@ -480,8 +484,9 @@ class QQmlDelayedCallQueue(QObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDelayedCallQueue26addUniquelyAndExecuteLaterEPN3QV4'
-        '15ExecutionEngineEP14QQmlV4Function', CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(args))
+        '15ExecutionEngineEP14QQmlV4Function',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(args),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

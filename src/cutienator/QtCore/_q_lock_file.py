@@ -274,7 +274,8 @@ class QLockFile(CuteMixin, metaclass=MetaCute):
     """
     #  QLockFile::QLockFile(const QString &fileName)
     self._noteCreation(QLockFile, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QLockFileC1ERK7QString', fileName))
+        'QtCore', 'ritual_ZN9QLockFileC1ERK7QString', fileName,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

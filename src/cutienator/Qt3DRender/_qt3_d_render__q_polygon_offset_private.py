@@ -185,7 +185,8 @@ class QPolygonOffsetPrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QPolygonOffsetPrivate::QPolygonOffsetPrivate()
     self._noteCreation(QPolygonOffsetPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21QPolygonOffsetPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QPolygonOffsetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

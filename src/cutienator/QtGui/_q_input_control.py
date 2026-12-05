@@ -143,7 +143,8 @@ class QInputControl(QObject):
     #  QString QInputControl::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QInputControl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QKeyEvent)
@@ -167,7 +168,8 @@ class QInputControl(QObject):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QInputControl24isCommonTextEditShortcutEPK9QKeyEvent',
-        CuteMixin._addressOf(ke))
+        CuteMixin._addressOf(ke),
+    )
 
   @staticmethod
   @overload(QMimeData)
@@ -196,7 +198,8 @@ class QInputControl(QObject):
     #  QVariant QInputControl::selectionWrapper(QMimeData *mimeData)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN13QInputControl16selectionWrapperEP9QMimeData',
-        CuteMixin._addressOf(mimeData))
+        CuteMixin._addressOf(mimeData),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -232,7 +235,9 @@ class QInputControl(QObject):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QInputControl21mimeDataForInputEventEP17QInputMethodEve'
-        'nt', CuteMixin._addressOf(event))
+        'nt',
+        CuteMixin._addressOf(event),
+    )
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -351,8 +356,9 @@ class QInputControl(QObject):
     """
     #  QInputControl::QInputControl(Type type, QObject *parent)
     self._noteCreation(QInputControl, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QInputControlC1ENS_4TypeEP7QObject', type.value,
-        self._addressOf(parent, 'QObject')))
+        'QtGui', 'ritual_ZN13QInputControlC1ENS_4TypeEP7QObject',
+        type.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Type, QObjectPrivate)
   @overload(Type, QObjectPrivate, QObject)
@@ -389,7 +395,8 @@ class QInputControl(QObject):
         'QtGui',
         'ritual_ZN13QInputControlC1ENS_4TypeER14QObjectPrivateP7QObject',
         type.value, self._addressOf(dd, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

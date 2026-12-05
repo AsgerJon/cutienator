@@ -60,3 +60,54 @@ void ritual_set_19QSSGDebugDrawSystem8LineData5color(
     const QColor *value) {
   self->color = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QSSGDebugDrawSystem::LineData::~LineData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QSSGDebugDrawSystem8LineDataD1Ev(
+    QSSGDebugDrawSystem::LineData *self) {
+  delete self;
+}
+
+//  QList<QSSGDebugDrawSystem::LineData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::LineData> *ritual_list_make_QSSGDebugDrawSystem__LineData() {
+  return new QList<QSSGDebugDrawSystem::LineData>();
+}
+
+//  void QList<QSSGDebugDrawSystem::LineData>::append(const
+//      QSSGDebugDrawSystem::LineData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGDebugDrawSystem__LineData(
+    QList<QSSGDebugDrawSystem::LineData> *self,
+    const QSSGDebugDrawSystem::LineData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGDebugDrawSystem::LineData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGDebugDrawSystem__LineData(
+    const QList<QSSGDebugDrawSystem::LineData> *self) {
+  return self->size();
+}
+
+//  const QSSGDebugDrawSystem::LineData
+//      &QList<QSSGDebugDrawSystem::LineData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGDebugDrawSystem::LineData *ritual_list_at_QSSGDebugDrawSystem__LineData(
+    const QList<QSSGDebugDrawSystem::LineData> *self,
+    long long index) {
+  return new QSSGDebugDrawSystem::LineData(self->at(index));
+}
+
+//  QList<QSSGDebugDrawSystem::LineData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGDebugDrawSystem__LineData(
+    QList<QSSGDebugDrawSystem::LineData> *self) {
+  delete self;
+}

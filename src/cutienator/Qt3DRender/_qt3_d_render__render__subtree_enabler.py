@@ -184,7 +184,8 @@ class SubtreeEnabler(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::SubtreeEnabler::SubtreeEnabler()
     self._noteCreation(SubtreeEnabler, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14SubtreeEnablerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14SubtreeEnablerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

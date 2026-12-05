@@ -248,7 +248,8 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
     """
     #  QProcEnvValue::QProcEnvValue()
     self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QProcEnvValueC1Ev'))
+        'QtCore', 'ritual_ZN13QProcEnvValueC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, value: str) -> None:
@@ -266,7 +267,8 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
     """
     #  QProcEnvValue::QProcEnvValue(const QString &value)
     self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QProcEnvValueC1ERK7QString', value))
+        'QtCore', 'ritual_ZN13QProcEnvValueC1ERK7QString', value,
+    ))
 
   @overload(QByteArray)
   def __init__(self, value: QByteArray) -> None:
@@ -286,7 +288,8 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
     #  QProcEnvValue::QProcEnvValue(const QByteArray &value)
     self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QProcEnvValueC1ERK10QByteArray',
-        self._valueOf(value)))
+        self._valueOf(value),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProcEnvValue) -> None:
@@ -305,7 +308,8 @@ class QProcEnvValue(CuteMixin, metaclass=MetaCute):
     """
     #  QProcEnvValue::QProcEnvValue(const QProcEnvValue &other)
     self._noteCreation(QProcEnvValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QProcEnvValueC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QProcEnvValueC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

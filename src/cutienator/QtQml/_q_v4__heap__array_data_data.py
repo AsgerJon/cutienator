@@ -285,7 +285,8 @@ class ArrayDataData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ArrayDataData::ArrayDataData()
     self._noteCreation(ArrayDataData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap13ArrayDataDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap13ArrayDataDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ArrayDataData) -> None:
@@ -308,7 +309,8 @@ class ArrayDataData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(ArrayDataData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap13ArrayDataDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ArrayDataData')))
+        self._valueOf(other, 'QV4::Heap::ArrayDataData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

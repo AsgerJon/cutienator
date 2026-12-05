@@ -246,7 +246,9 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkDatagramPrivate, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN23QNetworkDatagramPrivateC1ERK10QByteArrayRK12QHostAddres'
-        'st', self._valueOf(data), self._valueOf(dstAddr), port))
+        'st',
+        self._valueOf(data), self._valueOf(dstAddr), port,
+    ))
 
   @overload(QByteArray, QIpPacketHeader)
   def __init__(self, data: QByteArray, header: QIpPacketHeader) -> None:
@@ -274,7 +276,9 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkDatagramPrivate, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN23QNetworkDatagramPrivateC1ERK10QByteArrayRK15QIpPacketHe'
-        'ader', self._valueOf(data), self._valueOf(header)))
+        'ader',
+        self._valueOf(data), self._valueOf(header),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkDatagramPrivate) -> None:
@@ -297,7 +301,8 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
     #      QNetworkDatagramPrivate &other)
     self._noteCreation(QNetworkDatagramPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN23QNetworkDatagramPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

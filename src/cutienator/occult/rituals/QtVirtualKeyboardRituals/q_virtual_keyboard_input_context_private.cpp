@@ -1135,3 +1135,41 @@ void ritual_set_35QVirtualKeyboardInputContextPrivate28cursorRectIntersectsClipR
     bool value) {
   self->cursorRectIntersectsClipRect = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<int>
+//      QVirtualKeyboardInputContextPrivate::activeNavigationKeys
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_35QVirtualKeyboardInputContextPrivate20activeNavigationKeys(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return &self->activeNavigationKeys;
+}
+
+//  writes the data member QSet<int>
+//      QVirtualKeyboardInputContextPrivate::activeNavigationKeys
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate20activeNavigationKeys(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QSet<int> *value) {
+  self->activeNavigationKeys = *value;
+}
+
+//  reads the data member QSet<quint32>
+//      QVirtualKeyboardInputContextPrivate::activeKeys
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_35QVirtualKeyboardInputContextPrivate10activeKeys(
+    QVirtualKeyboardInputContextPrivate *self) {
+  return &self->activeKeys;
+}
+
+//  writes the data member QSet<quint32>
+//      QVirtualKeyboardInputContextPrivate::activeKeys
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QVirtualKeyboardInputContextPrivate10activeKeys(
+    QVirtualKeyboardInputContextPrivate *self,
+    const QSet<unsigned int> *value) {
+  self->activeKeys = *value;
+}

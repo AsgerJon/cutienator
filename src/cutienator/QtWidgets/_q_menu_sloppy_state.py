@@ -129,7 +129,8 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
     #  qreal QMenuSloppyState::slope(const QPointF &p1, const QPointF &p2)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QMenuSloppyState5slopeERK7QPointFS2_',
-        CuteMixin._valueOf(p1, 'QPointF'), CuteMixin._valueOf(p2, 'QPointF'))
+        CuteMixin._valueOf(p1, 'QPointF'), CuteMixin._valueOf(p2, 'QPointF'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -722,7 +723,8 @@ class QMenuSloppyState(CuteMixin, metaclass=MetaCute):
     """
     #  QMenuSloppyState::QMenuSloppyState()
     self._noteCreation(QMenuSloppyState, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QMenuSloppyStateC1Ev'))
+        'QtWidgets', 'ritual_ZN16QMenuSloppyStateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

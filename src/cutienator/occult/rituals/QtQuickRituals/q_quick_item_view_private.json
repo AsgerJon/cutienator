@@ -582,6 +582,12 @@
     "ritual_get_21QQuickItemViewPrivate8inRefill": ["bool", "address"],
     "ritual_set_21QQuickItemViewPrivate8inRefill": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate16unrequestedItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate16unrequestedItems": [
+      "nothing", "address", "address"
     ]
   }
 }

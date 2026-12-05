@@ -38,6 +38,9 @@
     ],
     "ritual_ZN25DeclarativeCandlestickSet20brushFilenameChangedERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN25DeclarativeCandlestickSet11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

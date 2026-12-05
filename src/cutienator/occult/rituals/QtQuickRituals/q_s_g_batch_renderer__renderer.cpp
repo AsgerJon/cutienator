@@ -1500,3 +1500,66 @@ void ritual_set_16QSGBatchRenderer8Renderer14m_dummyTexture(
     QRhiTexture *value) {
   self->m_dummyTexture = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/6.12.0/QtQuick/private/qsgtexture_p.h>
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QSet<Node *>
+//      QSGBatchRenderer::Renderer::m_taggedRoots
+extern "C" Q_DECL_EXPORT
+QSet<QSGBatchRenderer::Node *> *ritual_get_16QSGBatchRenderer8Renderer13m_taggedRoots(
+    QSGBatchRenderer::Renderer *self) {
+  return &self->m_taggedRoots;
+}
+
+//  writes the data member QSet<Node *>
+//      QSGBatchRenderer::Renderer::m_taggedRoots
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer13m_taggedRoots(
+    QSGBatchRenderer::Renderer *self,
+    const QSet<QSGBatchRenderer::Node *> *value) {
+  self->m_taggedRoots = *value;
+}
+
+//  reads the data member RenderPassContext
+//      QSGBatchRenderer::Renderer::m_mainRenderPassContext
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Renderer::RenderPassContext *ritual_get_16QSGBatchRenderer8Renderer23m_mainRenderPassContext(
+    QSGBatchRenderer::Renderer *self) {
+  return &self->m_mainRenderPassContext;
+}
+
+//  writes the data member RenderPassContext
+//      QSGBatchRenderer::Renderer::m_mainRenderPassContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer23m_mainRenderPassContext(
+    QSGBatchRenderer::Renderer *self,
+    const QSGBatchRenderer::Renderer::RenderPassContext *value) {
+  self->m_mainRenderPassContext = *value;
+}
+
+//  reads the data member QHash<QSGSamplerDescription, QRhiSampler *>
+//      QSGBatchRenderer::Renderer::m_samplers
+extern "C" Q_DECL_EXPORT
+QHash<QSGSamplerDescription, QRhiSampler *> *ritual_get_16QSGBatchRenderer8Renderer10m_samplers(
+    QSGBatchRenderer::Renderer *self) {
+  return &self->m_samplers;
+}
+
+//  writes the data member QHash<QSGSamplerDescription, QRhiSampler *>
+//      QSGBatchRenderer::Renderer::m_samplers
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer8Renderer10m_samplers(
+    QSGBatchRenderer::Renderer *self,
+    const QHash<QSGSamplerDescription, QRhiSampler *> *value) {
+  self->m_samplers = *value;
+}

@@ -431,7 +431,9 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
     self._noteCreation(AspectTaskRunnable, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore18AspectTaskRunnableC1EPNS_25QSystemInformationS'
-        'erviceE', self._addressOf(service)))
+        'erviceE',
+        self._addressOf(service),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +499,7 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
 #  Qt3DCore::AspectTaskRunnable, which 'QList[AspectTaskRunnable]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  Qt3DCore::AspectTaskRunnable.
-QList.createKind(
+QList.createSpecialization(
     AspectTaskRunnable, 'address',
     make='ritual_list_make_Qt3DCore__AspectTaskRunnable_ptr',
     add='ritual_list_add_Qt3DCore__AspectTaskRunnable_ptr',

@@ -327,7 +327,8 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaSimpleAttributeOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK28QOpcUaSimpleAttributeOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -358,7 +359,8 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaSimpleAttributeOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK28QOpcUaSimpleAttributeOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -386,7 +388,8 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     #  QOpcUaSimpleAttributeOperand::QOpcUaSimpleAttributeOperand()
     self._noteCreation(
         QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
-            'QtOpcUa', 'ritual_ZN28QOpcUaSimpleAttributeOperandC1Ev'))
+            'QtOpcUa', 'ritual_ZN28QOpcUaSimpleAttributeOperandC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaSimpleAttributeOperand) -> None:
@@ -410,7 +413,8 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
             'QtOpcUa', 'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERKS_',
-            self._valueOf(rhs)))
+            self._valueOf(rhs),
+        ))
 
   @overload(str, int, str)
   @overload(str, int, str, QOpcUa.NodeAttribute)
@@ -452,9 +456,10 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
             'QtOpcUa',
-            'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERK7QStringtS2_N6QOpcU'
-            'a13' 'NodeAttributeE', name, namespaceIndex, typeId,
-            attributeId.value))
+            'ritual_ZN28QOpcUaSimpleAttributeOperandC1ERK7QStringtS2_N6QOpc'
+            'Ua13NodeAttributeE',
+            name, namespaceIndex, typeId, attributeId.value,
+        ))
 
   @overload(QOpcUa.NodeAttribute, str)
   def __init__(self, attributeId: QOpcUa.NodeAttribute, typeId: str) -> None:
@@ -481,8 +486,10 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaSimpleAttributeOperand, lambda: Rituals.callFrom(
             'QtOpcUa',
-            'ritual_ZN28QOpcUaSimpleAttributeOperandC1EN6QOpcUa13NodeAttribu'
-            'teE' 'RK7QString', attributeId.value, typeId))
+            'ritual_ZN28QOpcUaSimpleAttributeOperandC1EN6QOpcUa13NodeAttrib'
+            'uteERK7QString',
+            attributeId.value, typeId,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,7 +529,7 @@ class QOpcUaSimpleAttributeOperand(CuteMixin, metaclass=MetaCute):
 #  QOpcUaSimpleAttributeOperand, which 'QList[QOpcUaSimpleAttributeOperand]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QOpcUaSimpleAttributeOperand.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaSimpleAttributeOperand, 'value',
     make='ritual_list_make_QOpcUaSimpleAttributeOperand',
     add='ritual_list_add_QOpcUaSimpleAttributeOperand',

@@ -575,7 +575,8 @@ class QQuickSelectionRectanglePrivate(QQuickControlPrivate):
     self._noteCreation(
         QQuickSelectionRectanglePrivate, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN31QQuickSelectionRectanglePrivateC1Ev'))
+            'ritual_ZN31QQuickSelectionRectanglePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

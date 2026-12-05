@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -406,7 +407,8 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ChannelNameAndType::ChannelNameAndType()
     self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1Ev',
+    ))
 
   @overload(str, int, int, WAIT['Qt3DCore.QNodeId'], int)
   def __init__(
@@ -451,8 +453,9 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERK7QStrin'
-        'giiN8Qt3DCore7QNodeIdEi', _name, _type, componentCount,
-        self._valueOf(_mappingId), _jointIndex))
+        'giiN8Qt3DCore7QNodeIdEi',
+        _name, _type, componentCount, self._valueOf(_mappingId), _jointIndex,
+    ))
 
   @overload(str, int, Qt3DAnimation.Animation.JointTransformComponent)
   def __init__(
@@ -488,8 +491,9 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERK7QStrin'
-        'giNS0_23JointTransformComponentE', _name, _type,
-        _jointTransformComponent.value))
+        'giNS0_23JointTransformComponentE',
+        _name, _type, _jointTransformComponent.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ChannelNameAndType) -> None:
@@ -514,7 +518,8 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ChannelNameAndType, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,3 +540,17 @@ class ChannelNameAndType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DAnimation::Animation::ChannelNameAndType>': the list of
+#  Qt3DAnimation::Animation::ChannelNameAndType, which
+#  'QList[ChannelNameAndType]' gives. It is made here, so that there is one
+#  as soon as there can be a Qt3DAnimation::Animation::ChannelNameAndType.
+QList.createSpecialization(
+    ChannelNameAndType, 'value',
+    make='ritual_list_make_Qt3DAnimation__Animation__ChannelNameAndType',
+    add='ritual_list_add_Qt3DAnimation__Animation__ChannelNameAndType',
+    size='ritual_list_size_Qt3DAnimation__Animation__ChannelNameAndType',
+    at='ritual_list_at_Qt3DAnimation__Animation__ChannelNameAndType',
+    drop='ritual_list_drop_Qt3DAnimation__Animation__ChannelNameAndType',
+)

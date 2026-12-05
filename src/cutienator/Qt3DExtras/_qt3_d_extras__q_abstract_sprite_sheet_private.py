@@ -279,7 +279,8 @@ class QAbstractSpriteSheetPrivate(Qt3DCore.QNodePrivate):
     #  Qt3DExtras::QAbstractSpriteSheetPrivate::QAbstractSpriteSheetPrivate()
     self._noteCreation(QAbstractSpriteSheetPrivate, lambda: Rituals.callFrom(
         'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras27QAbstractSpriteSheetPrivateC1Ev'))
+        'ritual_ZN10Qt3DExtras27QAbstractSpriteSheetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

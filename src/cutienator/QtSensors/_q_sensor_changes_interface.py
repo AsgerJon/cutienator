@@ -115,7 +115,8 @@ class QSensorChangesInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QSensorChangesInterface::QSensorChangesInterface()
     self._noteCreation(QSensorChangesInterface, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN23QSensorChangesInterfaceC1Ev'))
+        'QtSensors', 'ritual_ZN23QSensorChangesInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

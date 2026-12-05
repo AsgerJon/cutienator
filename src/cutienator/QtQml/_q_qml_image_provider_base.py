@@ -142,7 +142,8 @@ class QQmlImageProviderBase(QObject):
     #  QString QQmlImageProviderBase::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlImageProviderBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,8 @@ class QQmlImageProviderBase(QObject):
     """
     #  QQmlImageProviderBase::QQmlImageProviderBase()
     self._noteCreation(QQmlImageProviderBase, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN21QQmlImageProviderBaseC1Ev'))
+        'QtQml', 'ritual_ZN21QQmlImageProviderBaseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

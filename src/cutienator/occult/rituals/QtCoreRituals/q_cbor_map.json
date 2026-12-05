@@ -237,6 +237,22 @@
     ],
     "ritual_drop_QCborMap__QtPrivate_QKeyValueRange_const_QCborMap": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_map_make_QMultiHash_QString_QCborMap": ["address"],
+    "ritual_map_put_QMultiHash_QString_QCborMap": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_map_size_QMultiHash_QString_QCborMap": ["long long", "address"],
+    "ritual_map_key_QMultiHash_QString_QCborMap": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QString_QCborMap": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QString_QCborMap": ["bool", "address", "text"],
+    "ritual_map_get_QMultiHash_QString_QCborMap": [
+      "address", "address", "text"
+    ],
+    "ritual_map_drop_QMultiHash_QString_QCborMap": ["nothing", "address"]
   }
 }

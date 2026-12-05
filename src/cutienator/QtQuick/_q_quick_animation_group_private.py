@@ -121,8 +121,9 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickAnimationGroupPrivate16append_animationEP16QQmlLi'
-        'stPropertyI23QQuickAbstractAnimationEPS1_', list,
-        CuteMixin._addressOf(role))
+        'stPropertyI23QQuickAbstractAnimationEPS1_',
+        list, CuteMixin._addressOf(role),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -162,7 +163,9 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickAnimationGroupPrivate12at_animationEP16QQmlListPr'
-        'opertyI23QQuickAbstractAnimationEx', list, index)
+        'opertyI23QQuickAbstractAnimationEx',
+        list, index,
+    )
     from . import QQuickAbstractAnimation
     return QQuickAbstractAnimation._cuteAt(address)
 
@@ -190,7 +193,9 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickAnimationGroupPrivate15count_animationEP16QQmlLis'
-        'tPropertyI23QQuickAbstractAnimationE', list)
+        'tPropertyI23QQuickAbstractAnimationE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -216,7 +221,9 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickAnimationGroupPrivate15clear_animationEP16QQmlLis'
-        'tPropertyI23QQuickAbstractAnimationE', list)
+        'tPropertyI23QQuickAbstractAnimationE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int, QQuickAbstractAnimation)
@@ -257,8 +264,9 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickAnimationGroupPrivate17replace_animationEP16QQmlL'
-        'istPropertyI23QQuickAbstractAnimationExPS1_', list, index,
-        CuteMixin._addressOf(role))
+        'istPropertyI23QQuickAbstractAnimationExPS1_',
+        list, index, CuteMixin._addressOf(role),
+    )
 
   @staticmethod
   @overload(int)
@@ -284,7 +292,9 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickAnimationGroupPrivate20removeLast_animationEP16QQ'
-        'mlListPropertyI23QQuickAbstractAnimationE', list)
+        'mlListPropertyI23QQuickAbstractAnimationE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,7 +418,8 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
     """
     #  QQuickAnimationGroupPrivate::QQuickAnimationGroupPrivate()
     self._noteCreation(QQuickAnimationGroupPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN27QQuickAnimationGroupPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN27QQuickAnimationGroupPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

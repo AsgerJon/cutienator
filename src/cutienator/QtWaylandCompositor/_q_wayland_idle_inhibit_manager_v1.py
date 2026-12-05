@@ -123,7 +123,8 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN28QWaylandIdleInhibitManagerV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -144,7 +145,8 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     #  const struct wl_interface *QWaylandIdleInhibitManagerV1::interface()
     return Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN28QWaylandIdleInhibitManagerV19interfaceEv')
+        'ritual_ZN28QWaylandIdleInhibitManagerV19interfaceEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,7 +237,8 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWaylandIdleInhibitManagerV1, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN28QWaylandIdleInhibitManagerV1C1Ev'))
+            'ritual_ZN28QWaylandIdleInhibitManagerV1C1Ev',
+        ))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -261,7 +264,9 @@ class QWaylandIdleInhibitManagerV1(CuteMixin, metaclass=MetaCute):
         QWaylandIdleInhibitManagerV1, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN28QWaylandIdleInhibitManagerV1C1EP18QWaylandComposito'
-            'r', self._addressOf(compositor)))
+            'r',
+            self._addressOf(compositor),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

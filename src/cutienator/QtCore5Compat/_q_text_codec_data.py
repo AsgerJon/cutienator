@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -41,8 +41,8 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QTextCodecData yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QTextCodecData that Python
-  can read are attributes, 1 in all: 'allCodecs'; see the section
-  'NAMESPACE'.
+  can read are attributes, 2 in all: 'allCodecs', 'codecCache'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +101,7 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   allCodecs = Field()
+  codecCache = Field()
 
   #  Virtual Variables
 
@@ -121,6 +122,19 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
     from . import QTextCodec
     return QList[QTextCodec]._cuteInside(address, self)
 
+  @codecCache.GET
+  def _getCodecCache(self) -> QHash[QByteArray, QTextCodec]:
+    """
+    Reads Qt's data member 'QTextCodecCache QTextCodecData::codecCache' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextCodecData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QTextCodecCache QTextCodecData::codecCache
+    address = self.uglySide.call('ritual_get_14QTextCodecData10codecCache')
+    from . import QTextCodec
+    return QHash[QByteArray, QTextCodec]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +153,22 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
     #  writes the data member QList<QTextCodec *> QTextCodecData::allCodecs
     self.uglySide.call(
         'ritual_set_14QTextCodecData9allCodecs', self._valueOf(value),
+    )
+
+  @codecCache.SET
+  def _setCodecCache(self, value: QHash[QByteArray, QTextCodec]) -> None:
+    """
+    Writes Qt's data member 'QTextCodecCache QTextCodecData::codecCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextCodec
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QTextCodec](value)
+    if not isinstance(value, QHash[QByteArray, QTextCodec]):
+      raise TypeException('codecCache', value, QHash[QByteArray, QTextCodec])
+    #  writes the data member QTextCodecCache QTextCodecData::codecCache
+    self.uglySide.call(
+        'ritual_set_14QTextCodecData10codecCache', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,7 +205,8 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextCodecData::QTextCodecData()
     self._noteCreation(QTextCodecData, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN14QTextCodecDataC1Ev'))
+        'QtCore5Compat', 'ritual_ZN14QTextCodecDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextCodecData) -> None:
@@ -195,7 +226,8 @@ class QTextCodecData(CuteMixin, metaclass=MetaCute):
     #  QTextCodecData::QTextCodecData(const QTextCodecData &other)
     self._noteCreation(QTextCodecData, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN14QTextCodecDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

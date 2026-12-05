@@ -124,7 +124,8 @@ class InvisibleWidget(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15InvisibleWidget2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,7 +221,8 @@ class InvisibleWidget(QWidget):
     self._noteCreation(InvisibleWidget, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15InvisibleWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -520,3 +520,47 @@ QSGBatchRenderer::Updater *ritual_ZN16QSGBatchRenderer7UpdaterC1EPNS_8RendererE(
     QSGBatchRenderer::Renderer *r) {
   return new QSGBatchRenderer::Updater(r);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSGBatchRenderer::Updater::visitOpacityNode(Node *n)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer7Updater16visitOpacityNodeEPNS_4NodeE(
+    QSGBatchRenderer::Updater *self,
+    QSGBatchRenderer::Node *n) {
+  self->visitOpacityNode(n);
+}
+
+//  void QSGBatchRenderer::Updater::visitTransformNode(Node *n)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer7Updater18visitTransformNodeEPNS_4NodeE(
+    QSGBatchRenderer::Updater *self,
+    QSGBatchRenderer::Node *n) {
+  self->visitTransformNode(n);
+}
+
+//  void QSGBatchRenderer::Updater::visitGeometryNode(Node *n)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer7Updater17visitGeometryNodeEPNS_4NodeE(
+    QSGBatchRenderer::Updater *self,
+    QSGBatchRenderer::Node *n) {
+  self->visitGeometryNode(n);
+}
+
+//  void QSGBatchRenderer::Updater::visitClipNode(Node *n)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer7Updater13visitClipNodeEPNS_4NodeE(
+    QSGBatchRenderer::Updater *self,
+    QSGBatchRenderer::Node *n) {
+  self->visitClipNode(n);
+}
+
+//  void QSGBatchRenderer::Updater::visitNode(Node *n)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer7Updater9visitNodeEPNS_4NodeE(
+    QSGBatchRenderer::Updater *self,
+    QSGBatchRenderer::Node *n) {
+  self->visitNode(n);
+}

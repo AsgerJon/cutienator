@@ -506,3 +506,33 @@ void ritual_set_16QSaveFilePrivate19directWriteFallback(
 }
 
 #endif  // QT_CONFIG(temporaryfile)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(temporaryfile)
+
+//  reads the data member std::optional<QFileDevice::Permissions>
+//      QSaveFilePrivate::finalPermissions
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_16QSaveFilePrivate16finalPermissions(
+    QSaveFilePrivate *self) {
+  static thread_local long long held;
+  return [](const std::optional<QFileDevice::Permissions> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(given->toInt());
+    return &held;
+  }(self->finalPermissions);
+}
+
+//  writes the data member std::optional<QFileDevice::Permissions>
+//      QSaveFilePrivate::finalPermissions
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSaveFilePrivate16finalPermissions(
+    QSaveFilePrivate *self,
+    const long long *value) {
+  self->finalPermissions = value ? std::optional<QFileDevice::Permissions>(QFlags<QFileDevice::Permission>::fromInt(static_cast<QFlags<QFileDevice::Permission>::Int>(*value))) : std::optional<QFileDevice::Permissions>();
+}
+
+#endif  // QT_CONFIG(temporaryfile)

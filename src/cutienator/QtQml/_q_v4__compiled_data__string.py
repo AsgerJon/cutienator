@@ -81,7 +81,9 @@ class String(CuteMixin, metaclass=MetaCute):
     #  int QV4::CompiledData::String::calculateSize(const QString &str)
     return Rituals.callFrom(
         'QtQml',
-        'ritual_ZN3QV412CompiledData6String13calculateSizeERK7QString', str)
+        'ritual_ZN3QV412CompiledData6String13calculateSizeERK7QString',
+        str,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,7 +149,8 @@ class String(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::String::String()
     self._noteCreation(String, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData6StringC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData6StringC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: String) -> None:
@@ -169,7 +172,8 @@ class String(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(String, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData6StringC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

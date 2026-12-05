@@ -286,3 +286,14 @@ void ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Node9skinIndex(
     int value) {
   self->skinIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::Render::GLTFSkeletonLoader::Node::~Node()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeD1Ev(
+    Qt3DRender::Render::GLTFSkeletonLoader::Node *self) {
+  delete self;
+}

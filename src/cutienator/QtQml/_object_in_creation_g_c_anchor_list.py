@@ -203,7 +203,8 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
     #  ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList()
     self._noteCreation(
         ObjectInCreationGCAnchorList, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN28ObjectInCreationGCAnchorListC1Ev'))
+            'QtQml', 'ritual_ZN28ObjectInCreationGCAnchorListC1Ev',
+        ))
 
   @overload(WAIT['QV4.Scope'])
   def __init__(self, scope: QV4.Scope) -> None:
@@ -228,7 +229,8 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
         ObjectInCreationGCAnchorList, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN28ObjectInCreationGCAnchorListC1ERKN3QV45ScopeE',
-            self._addressOf(scope)))
+            self._addressOf(scope),
+        ))
 
   @overload(THIS)
   def __init__(self, other: ObjectInCreationGCAnchorList) -> None:
@@ -252,7 +254,8 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         ObjectInCreationGCAnchorList, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN28ObjectInCreationGCAnchorListC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

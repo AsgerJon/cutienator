@@ -240,3 +240,88 @@ QRhiPassResourceTracker *ritual_ZN23QRhiPassResourceTrackerC1ERKS_(
     const QRhiPassResourceTracker *other) {
   return new QRhiPassResourceTracker(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  void QRhiPassResourceTracker::registerBuffer(QRhiBuffer *buf, int slot,
+//      BufferAccess *access, BufferStage *stage, const UsageState &state)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QRhiPassResourceTracker14registerBufferEP10QRhiBufferiPNS_12BufferAccessEPNS_11BufferStageERKNS_10UsageStateE(
+    QRhiPassResourceTracker *self,
+    QRhiBuffer *buf,
+    int slot,
+    QRhiPassResourceTracker::BufferAccess *access,
+    QRhiPassResourceTracker::BufferStage *stage,
+    const QRhiPassResourceTracker::UsageState *state) {
+  self->registerBuffer(buf, slot, access, stage, *state);
+}
+
+//  void QRhiPassResourceTracker::registerTexture(QRhiTexture *tex,
+//      TextureAccess *access, TextureStage *stage, const UsageState &state)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QRhiPassResourceTracker15registerTextureEP11QRhiTexturePNS_13TextureAccessEPNS_12TextureStageERKNS_10UsageStateE(
+    QRhiPassResourceTracker *self,
+    QRhiTexture *tex,
+    QRhiPassResourceTracker::TextureAccess *access,
+    QRhiPassResourceTracker::TextureStage *stage,
+    const QRhiPassResourceTracker::UsageState *state) {
+  self->registerTexture(tex, access, stage, *state);
+}
+
+//  const QVarLengthFlatMap<QRhiBuffer *, Buffer, 12>
+//      &QRhiPassResourceTracker::buffers() const
+extern "C" Q_DECL_EXPORT
+const QVarLengthFlatMap<QRhiBuffer *, QRhiPassResourceTracker::Buffer, 12> *ritual_ZNK23QRhiPassResourceTracker7buffersEv(
+    const QRhiPassResourceTracker *self) {
+  return &(self->buffers());
+}
+
+//  const QVarLengthFlatMap<QRhiTexture *, Texture, 12>
+//      &QRhiPassResourceTracker::textures() const
+extern "C" Q_DECL_EXPORT
+const QVarLengthFlatMap<QRhiTexture *, QRhiPassResourceTracker::Texture, 12> *ritual_ZNK23QRhiPassResourceTracker8texturesEv(
+    const QRhiPassResourceTracker *self) {
+  return &(self->textures());
+}
+
+//  QList<QRhiPassResourceTracker>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiPassResourceTracker> *ritual_list_make_QRhiPassResourceTracker() {
+  return new QList<QRhiPassResourceTracker>();
+}
+
+//  void QList<QRhiPassResourceTracker>::append(const QRhiPassResourceTracker
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiPassResourceTracker(
+    QList<QRhiPassResourceTracker> *self,
+    const QRhiPassResourceTracker *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRhiPassResourceTracker>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiPassResourceTracker(
+    const QList<QRhiPassResourceTracker> *self) {
+  return self->size();
+}
+
+//  const QRhiPassResourceTracker
+//      &QList<QRhiPassResourceTracker>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiPassResourceTracker *ritual_list_at_QRhiPassResourceTracker(
+    const QList<QRhiPassResourceTracker> *self,
+    long long index) {
+  return new QRhiPassResourceTracker(self->at(index));
+}
+
+//  QList<QRhiPassResourceTracker>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiPassResourceTracker(
+    QList<QRhiPassResourceTracker> *self) {
+  delete self;
+}

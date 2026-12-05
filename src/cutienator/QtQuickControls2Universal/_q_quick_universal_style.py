@@ -232,8 +232,9 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     #  QString QQuickUniversalStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Universal',
-        'ritual_ZN20QQuickUniversalStyle2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN20QQuickUniversalStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -267,7 +268,8 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickControls2Universal',
         'ritual_ZN20QQuickUniversalStyle21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQuickUniversalStyle._cuteAt(address)
 
   @staticmethod
@@ -281,7 +283,8 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     #  void QQuickUniversalStyle::initGlobals()
     Rituals.callFrom(
         'QtQuickControls2Universal',
-        'ritual_ZN20QQuickUniversalStyle11initGlobalsEv')
+        'ritual_ZN20QQuickUniversalStyle11initGlobalsEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1373,7 +1376,8 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickUniversalStyle, lambda: Rituals.callFrom(
         'QtQuickControls2Universal',
         'ritual_ZN20QQuickUniversalStyleC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

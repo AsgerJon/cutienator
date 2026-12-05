@@ -332,7 +332,8 @@ class hci_dev_stats(CuteMixin, metaclass=MetaCute):
     """
     #  hci_dev_stats::hci_dev_stats()
     self._noteCreation(hci_dev_stats, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN13hci_dev_statsC1Ev'))
+        'QtBluetooth', 'ritual_ZN13hci_dev_statsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: hci_dev_stats) -> None:
@@ -352,7 +353,8 @@ class hci_dev_stats(CuteMixin, metaclass=MetaCute):
     #  hci_dev_stats::hci_dev_stats(const hci_dev_stats &other)
     self._noteCreation(hci_dev_stats, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN13hci_dev_statsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

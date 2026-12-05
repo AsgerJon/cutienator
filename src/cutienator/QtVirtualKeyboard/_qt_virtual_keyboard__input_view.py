@@ -130,7 +130,8 @@ class InputView(QQuickView):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard9InputView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +222,8 @@ class InputView(QQuickView):
     self._noteCreation(InputView, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard9InputViewC1EP7QWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

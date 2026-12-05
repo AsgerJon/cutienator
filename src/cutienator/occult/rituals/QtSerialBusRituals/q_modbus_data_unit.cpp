@@ -199,3 +199,77 @@ void ritual_set_15QModbusDataUnit12m_valueCount(
     qsizetype value) {
   self->m_valueCount = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>:
+//      QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>()
+extern "C" Q_DECL_EXPORT
+QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *ritual_map_make_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit() {
+  return new QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>();
+}
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit(
+    QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *self,
+    QModbusDataUnit::RegisterType key,
+    const QModbusDataUnit *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit(
+    const QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *self) {
+  return self->size();
+}
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>: the key at a place
+extern "C" Q_DECL_EXPORT
+QModbusDataUnit::RegisterType ritual_map_key_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit(
+    const QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QModbusDataUnit *ritual_map_value_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit(
+    const QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *self,
+    long long index) {
+  return new QModbusDataUnit(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit(
+    const QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *self,
+    QModbusDataUnit::RegisterType key) {
+  return self->contains(key);
+}
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QModbusDataUnit *ritual_map_get_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit(
+    const QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *self,
+    QModbusDataUnit::RegisterType key) {
+  return new QModbusDataUnit(self->value(key));
+}
+
+//  QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit(
+    QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *self) {
+  delete self;
+}

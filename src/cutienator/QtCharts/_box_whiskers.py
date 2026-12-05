@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QHash, QList
 from ..QtWidgets import QGraphicsObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -153,7 +153,8 @@ class BoxWhiskers(QGraphicsObject):
     #  QString BoxWhiskers::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN11BoxWhiskers2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -879,8 +880,10 @@ class BoxWhiskers(QGraphicsObject):
     self._noteCreation(BoxWhiskers, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN11BoxWhiskersC1EP7QBoxSetP14AbstractDomainP15QGraphicsObj'
-        'ect', self._addressOf(set), self._addressOf(domain),
-        self._addressOf(parent)))
+        'ect',
+        self._addressOf(set), self._addressOf(domain),
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1233,11 +1236,29 @@ class BoxWhiskers(QGraphicsObject):
 #  Qt's 'QList<BoxWhiskers *>': the list of BoxWhiskers, which
 #  'QList[BoxWhiskers]' gives. It is made here, so that there is one as soon
 #  as there can be a BoxWhiskers.
-QList.createKind(
+QList.createSpecialization(
     BoxWhiskers, 'address',
     make='ritual_list_make_BoxWhiskers_ptr',
     add='ritual_list_add_BoxWhiskers_ptr',
     size='ritual_list_size_BoxWhiskers_ptr',
     at='ritual_list_at_BoxWhiskers_ptr',
     drop='ritual_list_drop_BoxWhiskers_ptr',
+)
+
+
+#  Qt's 'QHash<QBoxSet *, BoxWhiskers *>', which 'QHash[QBoxSet,
+#  BoxWhiskers]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from . import QBoxSet
+QHash.createSpecialization(
+    QBoxSet, BoxWhiskers, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
+    put='ritual_map_put_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
+    size='ritual_map_size_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
+    key='ritual_map_key_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
+    value='ritual_map_value_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
+    has='ritual_map_has_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
+    get='ritual_map_get_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
+    drop='ritual_map_drop_QHash_QBoxSet_ptr_BoxWhiskers_ptr',
 )

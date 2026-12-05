@@ -58,6 +58,9 @@
     ],
     "ritual_set_27QTouch3DInputHandlerPrivate14m_touchHoldPos": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN27QTouch3DInputHandlerPrivate14handleRotationERK7QPointF": [
+      "nothing", "address", "address"
     ]
   }
 }

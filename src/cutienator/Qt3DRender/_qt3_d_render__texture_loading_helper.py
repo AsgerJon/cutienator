@@ -142,7 +142,8 @@ class TextureLoadingHelper(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::TextureLoadingHelper::TextureLoadingHelper()
     self._noteCreation(TextureLoadingHelper, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender20TextureLoadingHelperC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender20TextureLoadingHelperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TextureLoadingHelper) -> None:
@@ -166,7 +167,8 @@ class TextureLoadingHelper(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::TextureLoadingHelper &other)
     self._noteCreation(TextureLoadingHelper, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender20TextureLoadingHelperC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

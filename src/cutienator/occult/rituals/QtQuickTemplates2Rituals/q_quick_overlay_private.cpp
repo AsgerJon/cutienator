@@ -1070,3 +1070,18 @@ void ritual_set_20QQuickOverlayPrivate19closeCascadeStopped(
     bool value) {
   self->closeCascadeStopped = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QQuickOverlayPrivate::handleRelease(QQuickItem *source, QEvent
+//      *event, QQuickPopup *target)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QQuickOverlayPrivate13handleReleaseEP10QQuickItemP6QEventP11QQuickPopup(
+    QQuickOverlayPrivate *self,
+    QQuickItem *source,
+    QEvent *event,
+    QQuickPopup *target) {
+  return self->handleRelease(source, event, target);
+}

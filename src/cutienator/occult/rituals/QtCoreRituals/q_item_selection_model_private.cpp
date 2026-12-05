@@ -884,3 +884,57 @@ void ritual_set_26QItemSelectionModelPrivate13tableRowCount(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  void QItemSelectionModelPrivate::initModel(QAbstractItemModel *model)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QItemSelectionModelPrivate9initModelEP18QAbstractItemModel(
+    QItemSelectionModelPrivate *self,
+    QAbstractItemModel *model) {
+  self->initModel(model);
+}
+
+//  void QItemSelectionModelPrivate::layoutAboutToBeChanged(const
+//      QList<QPersistentModelIndex> &parents,
+//      QAbstractItemModel::LayoutChangeHint hint)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QItemSelectionModelPrivate22layoutAboutToBeChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE(
+    QItemSelectionModelPrivate *self,
+    const QList<QPersistentModelIndex> *parents,
+    QAbstractItemModel::LayoutChangeHint hint) {
+  self->layoutAboutToBeChanged(*parents, hint);
+}
+
+//  void QItemSelectionModelPrivate::triggerLayoutToBeChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QItemSelectionModelPrivate24triggerLayoutToBeChangedEv(
+    QItemSelectionModelPrivate *self) {
+  self->triggerLayoutToBeChanged();
+}
+
+//  void QItemSelectionModelPrivate::layoutChanged(const
+//      QList<QPersistentModelIndex> &parents,
+//      QAbstractItemModel::LayoutChangeHint hint)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QItemSelectionModelPrivate13layoutChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE(
+    QItemSelectionModelPrivate *self,
+    const QList<QPersistentModelIndex> *parents,
+    QAbstractItemModel::LayoutChangeHint hint) {
+  self->layoutChanged(*parents, hint);
+}
+
+//  void QItemSelectionModelPrivate::triggerLayoutChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QItemSelectionModelPrivate20triggerLayoutChangedEv(
+    QItemSelectionModelPrivate *self) {
+  self->triggerLayoutChanged();
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

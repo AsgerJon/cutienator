@@ -50,6 +50,9 @@
     ],
     "ritual_set_8Qt3DCore24BoundingVolumeCalculator8m_radius": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN8Qt3DCore24BoundingVolumeCalculator5applyEPNS_10QAttributeES2_ibi": [
+      "bool", "address", "address", "address", "int", "bool", "int"
     ]
   }
 }

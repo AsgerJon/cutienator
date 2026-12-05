@@ -108,10 +108,12 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   ------------------
 
   26 of the 71 functions Qt declares: 15 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 9 leans on
+  its code in Qt's source does not compile apart from its file; 8 leans on
   'QLocaleData; 2 leans on 'qstrntoull(char const*, long long, int)', which
   Qt's source does not mark for use from outside Qt and has no code for that
-  could be taken.
+  could be taken; 1 leans on 'qt_asciiToDouble(char const*, long long,
+  StrayCharacterMode)', which Qt's source does not mark for use from outside
+  Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -595,7 +597,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QLocaleData::DataRange::DataRange()
       self._noteCreation(QLocaleData.DataRange, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QLocaleData9DataRangeC1Ev'))
+          'QtCore', 'ritual_ZN11QLocaleData9DataRangeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QLocaleData.DataRange) -> None:
@@ -617,7 +620,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QLocaleData.DataRange, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QLocaleData9DataRangeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1103,7 +1107,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       #  QLocaleData::DigitSequence::DigitSequence(const DigitSequence &a0)
       self._noteCreation(QLocaleData.DigitSequence, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QLocaleData13DigitSequenceC1ERKS0_',
-          self._valueOf(a0)))
+          self._valueOf(a0),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1339,7 +1344,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QLocaleData::GroupSizes::GroupSizes()
       self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QLocaleData10GroupSizesC1Ev'))
+          'QtCore', 'ritual_ZN11QLocaleData10GroupSizesC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QLocaleData.GroupSizes) -> None:
@@ -1362,7 +1368,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QLocaleData.GroupSizes, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QLocaleData10GroupSizesC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1894,7 +1901,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QLocaleData.NumericData, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QLocaleData11NumericDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2096,7 +2104,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       """
       #  QLocaleData::ParsingResult::ParsingResult()
       self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QLocaleData13ParsingResultC1Ev'))
+          'QtCore', 'ritual_ZN11QLocaleData13ParsingResultC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QLocaleData.ParsingResult) -> None:
@@ -2119,7 +2128,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
       #      QLocaleData::ParsingResult &other)
       self._noteCreation(QLocaleData.ParsingResult, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QLocaleData13ParsingResultC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2169,8 +2179,9 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     #  float QLocaleData::convertDoubleToFloat(double d, bool *ok)
     ok = ctypes.c_bool()
     given = Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QLocaleData20convertDoubleToFloatEdPb', d,
-        ctypes.addressof(ok))
+        'QtCore', 'ritual_ZN11QLocaleData20convertDoubleToFloatEdPb',
+        d, ctypes.addressof(ok),
+    )
     return given, ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4927,7 +4938,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     """
     #  QLocaleData::QLocaleData()
     self._noteCreation(QLocaleData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QLocaleDataC1Ev'))
+        'QtCore', 'ritual_ZN11QLocaleDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLocaleData) -> None:
@@ -4946,7 +4958,8 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
     """
     #  QLocaleData::QLocaleData(const QLocaleData &other)
     self._noteCreation(QLocaleData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QLocaleDataC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN11QLocaleDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5283,21 +5296,17 @@ class QLocaleData(CuteMixin, metaclass=MetaCute):
   def stringToDouble(*__, **_) -> Never:
     """
     Qt's 'double QLocaleData::stringToDouble(QStringView str, bool *ok,
-    QLocale::NumberOptions options) const': leans on
-    'QLocaleData::numberToCLocale(QStringView, QFlags<QLocale::NumberOption>,
-    QLocaleData::NumberMode, QVarLengthArray<char, 256ll>*) const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    QLocale::NumberOptions options) const': leans on 'qt_asciiToDouble(char
+    const*, long long, StrayCharacterMode)', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QLocaleData.stringToDouble' has no cute function yet. Qt's "
         "'double QLocaleData::stringToDouble(QStringView str, bool *ok, "
         "QLocale::NumberOptions options) const': leans on "
-        "'QLocaleData::numberToCLocale(QStringView, "
-        "QFlags<QLocale::NumberOption>, QLocaleData::NumberMode, "
-        "QVarLengthArray<char, 256ll>*) const', which Qt's source does not "
-        "mark for use from outside Qt and has no code for that could be "
-        "taken.")
+        "'qt_asciiToDouble(char const*, long long, StrayCharacterMode)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   @staticmethod
   def stringToLongLong(*__, **_) -> Never:

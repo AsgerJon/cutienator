@@ -93,7 +93,8 @@ class SimpleArrayData(QV4.ArrayData):
     """
     #  const QV4::VTable *QV4::SimpleArrayData::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV415SimpleArrayData12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV415SimpleArrayData12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -128,7 +129,9 @@ class SimpleArrayData(QV4.ArrayData):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SimpleArrayData20defaultInternalClassEPNS_10EngineB'
-        'aseE', CuteMixin._addressOf(e))
+        'aseE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -170,7 +173,8 @@ class SimpleArrayData(QV4.ArrayData):
     #      bool enforceAttributes)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SimpleArrayData10reallocateEPNS_6ObjectEjb',
-        CuteMixin._addressOf(o), n, enforceAttributes)
+        CuteMixin._addressOf(o), n, enforceAttributes,
+    )
     return QV4.Heap.ArrayData._cuteAt(address)
 
   @staticmethod
@@ -197,7 +201,8 @@ class SimpleArrayData(QV4.ArrayData):
     #      index)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SimpleArrayData3getEPKNS_4Heap9ArrayDataEj',
-        CuteMixin._addressOf(d), index)
+        CuteMixin._addressOf(d), index,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, QV4.Value)
@@ -228,7 +233,8 @@ class SimpleArrayData(QV4.ArrayData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SimpleArrayData3putEPNS_6ObjectEjRKNS_5ValueE',
-        CuteMixin._addressOf(o), index, CuteMixin._valueOf(value))
+        CuteMixin._addressOf(o), index, CuteMixin._valueOf(value),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, QList[QV4.Value])
@@ -264,8 +270,9 @@ class SimpleArrayData(QV4.ArrayData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_listed_ZN3QV415SimpleArrayData8putArrayEPNS_6ObjectEjPKNS_5'
-        'ValueEj', CuteMixin._addressOf(o), index,
-        CuteMixin._valueOf(values))
+        'ValueEj',
+        CuteMixin._addressOf(o), index, CuteMixin._valueOf(values),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int)
@@ -289,7 +296,8 @@ class SimpleArrayData(QV4.ArrayData):
     #  bool QV4::SimpleArrayData::del(Object *o, uint index)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SimpleArrayData3delEPNS_6ObjectEj',
-        CuteMixin._addressOf(o), index)
+        CuteMixin._addressOf(o), index,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, WAIT['QV4.PropertyAttributes'])
@@ -325,8 +333,9 @@ class SimpleArrayData(QV4.ArrayData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SimpleArrayData12setAttributeEPNS_6ObjectEjNS_18Pro'
-        'pertyAttributesE', CuteMixin._addressOf(o), index,
-        CuteMixin._valueOf(attrs))
+        'pertyAttributesE',
+        CuteMixin._addressOf(o), index, CuteMixin._valueOf(attrs),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], QList[QV4.Value])
@@ -356,7 +365,9 @@ class SimpleArrayData(QV4.ArrayData):
     Rituals.callFrom(
         'QtQml',
         'ritual_listed_ZN3QV415SimpleArrayData10push_frontEPNS_6ObjectEPKNS'
-        '_5ValueEj', CuteMixin._addressOf(o), CuteMixin._valueOf(values))
+        '_5ValueEj',
+        CuteMixin._addressOf(o), CuteMixin._valueOf(values),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'])
@@ -377,7 +388,8 @@ class SimpleArrayData(QV4.ArrayData):
     #  ReturnedValue QV4::SimpleArrayData::pop_front(Object *o)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SimpleArrayData9pop_frontEPNS_6ObjectE',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int)
@@ -401,7 +413,8 @@ class SimpleArrayData(QV4.ArrayData):
     #  uint QV4::SimpleArrayData::truncate(Object *o, uint newLen)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SimpleArrayData8truncateEPNS_6ObjectEj',
-        CuteMixin._addressOf(o), newLen)
+        CuteMixin._addressOf(o), newLen,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Heap.ArrayData'])
@@ -423,7 +436,8 @@ class SimpleArrayData(QV4.ArrayData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SimpleArrayData6lengthEPKNS_4Heap9ArrayDataE',
-        CuteMixin._addressOf(d))
+        CuteMixin._addressOf(d),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

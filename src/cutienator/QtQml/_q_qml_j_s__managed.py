@@ -133,7 +133,8 @@ class Managed(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::Managed::Managed()
     self._noteCreation(Managed, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS7ManagedC1Ev', self._addressOf(pool)))
+        'QtQml', 'ritual_ZN6QQmlJS7ManagedC1Ev', self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

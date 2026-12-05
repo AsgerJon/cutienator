@@ -197,7 +197,8 @@ class QCanvasLinearGradientBrushPrivate(QCanvasGradientBrushPrivate):
     self._noteCreation(
         QCanvasLinearGradientBrushPrivate, lambda: Rituals.callFrom(
             'QtCanvasPainter',
-            'ritual_ZN33QCanvasLinearGradientBrushPrivateC1Ev'))
+            'ritual_ZN33QCanvasLinearGradientBrushPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasLinearGradientBrushPrivate) -> None:
@@ -224,7 +225,8 @@ class QCanvasLinearGradientBrushPrivate(QCanvasGradientBrushPrivate):
         QCanvasLinearGradientBrushPrivate, lambda: Rituals.callFrom(
             'QtCanvasPainter',
             'ritual_ZN33QCanvasLinearGradientBrushPrivateC1ERKS_',
-            self._valueOf(a0)))
+            self._valueOf(a0),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

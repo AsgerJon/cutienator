@@ -216,7 +216,8 @@ class DomResource(CuteMixin, metaclass=MetaCute):
     """
     #  DomResource::DomResource()
     self._noteCreation(DomResource, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN11DomResourceC1Ev'))
+        'QtDesigner', 'ritual_ZN11DomResourceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,7 +300,7 @@ class DomResource(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomResource *>': the list of DomResource, which
 #  'QList[DomResource]' gives. It is made here, so that there is one as soon
 #  as there can be a DomResource.
-QList.createKind(
+QList.createSpecialization(
     DomResource, 'address',
     make='ritual_list_make_DomResource_ptr',
     add='ritual_list_add_DomResource_ptr',

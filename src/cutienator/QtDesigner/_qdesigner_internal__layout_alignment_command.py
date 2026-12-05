@@ -131,7 +131,8 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
         'ritual_ZN18qdesigner_internal22LayoutAlignmentCommand11alignmentOf'
         'EPK28QDesignerFormEditorInterfaceP7QWidgetPb',
         CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-        ctypes.addressof(enabled)))
+        ctypes.addressof(enabled),
+    ))
     return given, enabled.value
 
   @staticmethod
@@ -172,8 +173,9 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22LayoutAlignmentCommand14applyAlignm'
         'entEPK28QDesignerFormEditorInterfaceP7QWidget6QFlagsIN2Qt13Alignme'
-        'ntFlagEE', CuteMixin._addressOf(core), CuteMixin._addressOf(w),
-        a.value)
+        'ntFlagEE',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w), a.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +340,9 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(LayoutAlignmentCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22LayoutAlignmentCommandC1EP28QDesign'
-        'erFormWindowInterface', self._addressOf(formWindow)))
+        'erFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

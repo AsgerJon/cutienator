@@ -182,8 +182,9 @@ class QInputDevice(QObject):
     """
     #  QString QInputDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QInputDevice2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN12QInputDevice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def seatNames() -> QStringList:
@@ -200,7 +201,8 @@ class QInputDevice(QObject):
     """
     #  QStringList QInputDevice::seatNames()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QInputDevice9seatNamesEv')
+        'QtGui', 'ritual_ZN12QInputDevice9seatNamesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -231,7 +233,8 @@ class QInputDevice(QObject):
     #      &seatName)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QInputDevice15primaryKeyboardERK7QString',
-        seatName)
+        seatName,
+    )
     return QInputDevice._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,7 +468,8 @@ class QInputDevice(QObject):
     #  QInputDevice::QInputDevice(QObject *parent)
     self._noteCreation(QInputDevice, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QInputDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, int, DeviceType)
   @overload(str, int, DeviceType, str)
@@ -511,8 +515,9 @@ class QInputDevice(QObject):
     self._noteCreation(QInputDevice, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QInputDeviceC1ERK7QStringxNS_10DeviceTypeES2_P7QObject',
-        name, systemId, type.value, seatName,
-        self._addressOf(parent, 'QObject')))
+        name, systemId, type.value, seatName, self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(QInputDevicePrivate, QObject)
   @overload(QInputDevicePrivate, NoneType)
@@ -542,7 +547,8 @@ class QInputDevice(QObject):
     #  QInputDevice::QInputDevice(QInputDevicePrivate &d, QObject *parent)
     self._noteCreation(QInputDevice, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QInputDeviceC1ER19QInputDevicePrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

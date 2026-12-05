@@ -163,3 +163,34 @@ void ritual_set_18QSimplexConstraint10artificial(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QHash<QSimplexVariable *, qreal>
+//      QSimplexConstraint::variables
+extern "C" Q_DECL_EXPORT
+QHash<QSimplexVariable *, double> *ritual_get_18QSimplexConstraint9variables(
+    QSimplexConstraint *self) {
+  return &self->variables;
+}
+
+//  writes the data member QHash<QSimplexVariable *, qreal>
+//      QSimplexConstraint::variables
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSimplexConstraint9variables(
+    QSimplexConstraint *self,
+    const QHash<QSimplexVariable *, double> *value) {
+  self->variables = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

@@ -27,12 +27,15 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QDataStream, QVariant
+  from . import QRemoteObjectRootSource, QRemoteObjectSourceBase
   from . import QtROIoDeviceBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
+  QRemoteObjectRootSource = WAIT['QRemoteObjectRootSource']
+  QRemoteObjectSourceBase = WAIT['QRemoteObjectSourceBase']
   QVariant = WAIT['QVariant']
   QtROIoDeviceBase = WAIT['QtROIoDeviceBase']
 
@@ -122,24 +125,6 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
           'QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDa'
           'taStream &, ObjectInfoList &)',
       ),
-      'serializeInitPacket': (
-          'void QRemoteObjectPackets::CodecBase::serializeInitPacket(const '
-          'QRemoteObjectRootSource *)',
-      ),
-      'serializeInitDynamicPacket': (
-          'void '
-          'QRemoteObjectPackets::CodecBase::serializeInitDynamicPacket(cons'
-          't QRemoteObjectRootSource *)',
-      ),
-      'serializePropertyChangePacket': (
-          'void '
-          'QRemoteObjectPackets::CodecBase::serializePropertyChangePacket(Q'
-          'RemoteObjectSourceBase *, int)',
-      ),
-      'serializeProperty': (
-          'void QRemoteObjectPackets::CodecBase::serializeProperty(const '
-          'QRemoteObjectSourceBase *, int)',
-      ),
       'deserializeInvokePacket': (
           'void '
           'QRemoteObjectPackets::CodecBase::deserializeInvokePacket(QDataSt'
@@ -166,6 +151,34 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
                 'QList|QtRemoteObjects:QRemoteObjectPackets.ObjectInfo'),
            )),
       ),
+      'serializeInitPacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase19serializeInitPacketEPK23QR'
+           'emoteObjectRootSource',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtRemoteObjects:QRemoteObjectRootSource'),
+           )),
+      ),
+      'serializeInitDynamicPacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase26serializeInitDynamicPacket'
+           'EPK23QRemoteObjectRootSource',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtRemoteObjects:QRemoteObjectRootSource'),
+           )),
+      ),
+      'serializePropertyChangePacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase29serializePropertyChangePac'
+           'ketEP23QRemoteObjectSourceBasei',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtRemoteObjects:QRemoteObjectSourceBase'),
+               ('int', 'number', ''),
+           )),
+      ),
       'deserializePropertyChangePacket': (
           ('_ZN20QRemoteObjectPackets9CodecBase31deserializePropertyChangeP'
            'acketER11QDataStreamRiR8QVariant',
@@ -174,6 +187,16 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
                ('address', 'address', 'QtCore:QDataStream'),
                ('address', 'number reference', 'int'),
                ('address', 'address', 'QtCore:QVariant'),
+           )),
+      ),
+      'serializeProperty': (
+          ('_ZN20QRemoteObjectPackets9CodecBase17serializePropertyEPK23QRem'
+           'oteObjectSourceBasei',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address',
+                'QtRemoteObjects:QRemoteObjectSourceBase'),
+               ('int', 'number', ''),
            )),
       ),
       'serializePingPacket': (
@@ -308,7 +331,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPackets::CodecBase::CodecBase()
     self._noteCreation(CodecBase, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets9CodecBaseC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets9CodecBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: CodecBase) -> None:
@@ -331,7 +355,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CodecBase, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectPackets9CodecBaseC1ERKS0_',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,10 +438,13 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       What 'objects' are to hold, in that order.
     """
 
-  @overload(int)
+  @overload(QRemoteObjectRootSource)
   @overload(NoneType)
   @abstract
-  def serializeInitPacket(self, source: Optional[int]) -> None:
+  def serializeInitPacket(
+      self,
+      source: Optional[QRemoteObjectRootSource],
+  ) -> None:
     """
     Qt's 'void QRemoteObjectPackets::CodecBase::serializeInitPacket(const
     QRemoteObjectRootSource *a0)', an abstract method: a class built on
@@ -429,16 +457,18 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectRootSource', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectRootSource]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
 
-  @overload(int)
+  @overload(QRemoteObjectRootSource)
   @overload(NoneType)
   @abstract
-  def serializeInitDynamicPacket(self, source: Optional[int]) -> None:
+  def serializeInitDynamicPacket(
+      self,
+      source: Optional[QRemoteObjectRootSource],
+  ) -> None:
     """
     Qt's 'void
     QRemoteObjectPackets::CodecBase::serializeInitDynamicPacket(const
@@ -452,18 +482,17 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectRootSource', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectRootSource]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
 
-  @overload(int, int)
+  @overload(QRemoteObjectSourceBase, int)
   @overload(NoneType, int)
   @abstract
   def serializePropertyChangePacket(
       self,
-      source: Optional[int],
+      source: Optional[QRemoteObjectSourceBase],
       signalIndex: int,
   ) -> None:
     """
@@ -479,10 +508,9 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectSourceBase', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectSourceBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
 
     signalIndex : int
       Passed on as it is.
@@ -528,12 +556,12 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       What 'index' are to hold, in that order.
     """
 
-  @overload(int, int)
+  @overload(QRemoteObjectSourceBase, int)
   @overload(NoneType, int)
   @abstract
   def serializeProperty(
       self,
-      source: Optional[int],
+      source: Optional[QRemoteObjectSourceBase],
       internalIndex: int,
   ) -> None:
     """
@@ -549,10 +577,9 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectSourceBase', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectSourceBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
 
     internalIndex : int
       Passed on as it is.

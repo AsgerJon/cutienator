@@ -140,7 +140,8 @@ class QIODeviceBase(CuteMixin, metaclass=MetaCute):
     """
     #  QIODeviceBase::QIODeviceBase()
     self._noteCreation(QIODeviceBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QIODeviceBaseC1Ev'))
+        'QtCore', 'ritual_ZN13QIODeviceBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIODeviceBase) -> None:
@@ -160,7 +161,8 @@ class QIODeviceBase(CuteMixin, metaclass=MetaCute):
     #  QIODeviceBase::QIODeviceBase(const QIODeviceBase &other)
     self._noteCreation(QIODeviceBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QIODeviceBaseC1ERKS_',
-        self._valueOf(other, 'QIODeviceBase')))
+        self._valueOf(other, 'QIODeviceBase'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

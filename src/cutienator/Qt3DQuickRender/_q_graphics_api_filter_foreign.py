@@ -133,7 +133,8 @@ class QGraphicsApiFilterForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsApiFilterForeign::QGraphicsApiFilterForeign()
     self._noteCreation(QGraphicsApiFilterForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN25QGraphicsApiFilterForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN25QGraphicsApiFilterForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsApiFilterForeign) -> None:
@@ -156,7 +157,8 @@ class QGraphicsApiFilterForeign(CuteMixin, metaclass=MetaCute):
     #      QGraphicsApiFilterForeign &other)
     self._noteCreation(QGraphicsApiFilterForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN25QGraphicsApiFilterForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

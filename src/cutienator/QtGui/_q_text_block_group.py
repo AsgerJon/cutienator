@@ -128,7 +128,8 @@ class QTextBlockGroup(QTextObject):
     #  QString QTextBlockGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN15QTextBlockGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,7 +256,8 @@ class QTextBlockGroup(QTextObject):
     #  QTextBlockGroup::QTextBlockGroup(QTextDocument *doc)
     self._noteCreation(QTextBlockGroup, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QTextBlockGroupC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   @overload(QTextBlockGroupPrivate, QTextDocument)
   @overload(QTextBlockGroupPrivate, NoneType)
@@ -288,7 +290,9 @@ class QTextBlockGroup(QTextObject):
     self._noteCreation(QTextBlockGroup, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QTextBlockGroupC1ER22QTextBlockGroupPrivateP13QTextDocu'
-        'ment', self._addressOf(p), self._addressOf(doc)))
+        'ment',
+        self._addressOf(p), self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

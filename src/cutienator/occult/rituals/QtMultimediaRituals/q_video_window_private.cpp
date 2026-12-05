@@ -675,3 +675,27 @@ void ritual_set_19QVideoWindowPrivate6format(
     const QVideoFrameFormat *value) {
   self->format = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_LINUX)
+//  void QVideoWindowPrivate::initRhi()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QVideoWindowPrivate7initRhiEv(QVideoWindowPrivate *self) {
+  self->initRhi();
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  void QVideoWindowPrivate::setupGraphicsPipeline(QRhiGraphicsPipeline
+//      *pipeline, QRhiShaderResourceBindings *bindings, const
+//      QVideoFrameFormat &fmt)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QVideoWindowPrivate21setupGraphicsPipelineEP20QRhiGraphicsPipelineP26QRhiShaderResourceBindingsRK17QVideoFrameFormat(
+    QVideoWindowPrivate *self,
+    QRhiGraphicsPipeline *pipeline,
+    QRhiShaderResourceBindings *bindings,
+    const QVideoFrameFormat *fmt) {
+  self->setupGraphicsPipeline(pipeline, bindings, *fmt);
+}

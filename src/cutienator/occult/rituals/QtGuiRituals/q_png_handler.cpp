@@ -1039,3 +1039,19 @@ void ritual_own_ZN11QPngHandler9setOptionEN15QImageIOHandler11ImageOptionERK8QVa
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
 #endif  // QT_CONFIG(png)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(png)
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  QPngHandler::~QPngHandler()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QPngHandlerD1Ev(QPngHandler *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+#endif  // QT_CONFIG(png)

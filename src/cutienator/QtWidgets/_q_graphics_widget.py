@@ -178,7 +178,8 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     #  QString QGraphicsWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -210,7 +211,8 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     #      QGraphicsWidget *second)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsWidget11setTabOrderEPS_S0_',
-        CuteMixin._addressOf(first), CuteMixin._addressOf(second))
+        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1323,7 +1325,9 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     self._noteCreation(QGraphicsWidget, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QGraphicsWidgetC1EP13QGraphicsItem6QFlagsIN2Qt10WindowT'
-        'ypeEE', self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
+        'ypeEE',
+        self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
+    ))
 
   @overload(QGraphicsWidgetPrivate, QGraphicsItem)
   @overload(QGraphicsWidgetPrivate, NoneType)
@@ -1364,8 +1368,10 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
     self._noteCreation(QGraphicsWidget, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QGraphicsWidgetC1ER22QGraphicsWidgetPrivateP13QGraphics'
-        'Item6QFlagsIN2Qt10WindowTypeEE', self._addressOf(dd),
-        self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
+        'Item6QFlagsIN2Qt10WindowTypeEE',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
+        wFlags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2382,7 +2388,7 @@ class QGraphicsWidget(QGraphicsObject, QGraphicsLayoutItem):
 #  Qt's 'QList<QGraphicsWidget *>': the list of QGraphicsWidget, which
 #  'QList[QGraphicsWidget]' gives. It is made here, so that there is one as
 #  soon as there can be a QGraphicsWidget.
-QList.createKind(
+QList.createSpecialization(
     QGraphicsWidget, 'address',
     make='ritual_list_make_QGraphicsWidget_ptr',
     add='ritual_list_add_QGraphicsWidget_ptr',

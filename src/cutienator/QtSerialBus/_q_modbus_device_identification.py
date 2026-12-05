@@ -149,7 +149,9 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN27QModbusDeviceIdentification13fromByteArrayERK10QByteArr'
-        'ay', CuteMixin._valueOf(ba))
+        'ay',
+        CuteMixin._valueOf(ba),
+    )
     return QModbusDeviceIdentification._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,7 +413,8 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
     """
     #  QModbusDeviceIdentification::QModbusDeviceIdentification()
     self._noteCreation(QModbusDeviceIdentification, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN27QModbusDeviceIdentificationC1Ev'))
+        'QtSerialBus', 'ritual_ZN27QModbusDeviceIdentificationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModbusDeviceIdentification) -> None:
@@ -434,7 +437,8 @@ class QModbusDeviceIdentification(CuteMixin, metaclass=MetaCute):
     #      QModbusDeviceIdentification &other)
     self._noteCreation(QModbusDeviceIdentification, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN27QModbusDeviceIdentificationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

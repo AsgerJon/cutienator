@@ -279,3 +279,74 @@ QDataStream *ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRNS_9Attrib
   return &(QGeoPositionInfo::dataStreamIn(*stream, *attr));
 }
 #endif  // !defined(QT_NO_DATASTREAM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>:
+//      QHash<QGeoPositionInfo::Attribute, qreal>()
+extern "C" Q_DECL_EXPORT
+QHash<QGeoPositionInfo::Attribute, qreal> *ritual_map_make_QHash_QGeoPositionInfo__Attribute_qreal() {
+  return new QHash<QGeoPositionInfo::Attribute, qreal>();
+}
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QGeoPositionInfo__Attribute_qreal(
+    QHash<QGeoPositionInfo::Attribute, qreal> *self,
+    QGeoPositionInfo::Attribute key,
+    qreal value) {
+  self->insert(key, value);
+}
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QGeoPositionInfo__Attribute_qreal(
+    const QHash<QGeoPositionInfo::Attribute, qreal> *self) {
+  return self->size();
+}
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfo::Attribute ritual_map_key_QHash_QGeoPositionInfo__Attribute_qreal(
+    const QHash<QGeoPositionInfo::Attribute, qreal> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>: the value at a place
+extern "C" Q_DECL_EXPORT
+qreal ritual_map_value_QHash_QGeoPositionInfo__Attribute_qreal(
+    const QHash<QGeoPositionInfo::Attribute, qreal> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QGeoPositionInfo__Attribute_qreal(
+    const QHash<QGeoPositionInfo::Attribute, qreal> *self,
+    QGeoPositionInfo::Attribute key) {
+  return self->contains(key);
+}
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+qreal ritual_map_get_QHash_QGeoPositionInfo__Attribute_qreal(
+    const QHash<QGeoPositionInfo::Attribute, qreal> *self,
+    QGeoPositionInfo::Attribute key) {
+  return self->value(key);
+}
+
+//  QHash<QGeoPositionInfo::Attribute, qreal>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QGeoPositionInfo__Attribute_qreal(
+    QHash<QGeoPositionInfo::Attribute, qreal> *self) {
+  delete self;
+}

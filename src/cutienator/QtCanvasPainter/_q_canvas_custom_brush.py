@@ -368,7 +368,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     #      QCanvasCustomBrush &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZeqRK18QCanvasCustomBrushS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -398,7 +399,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     #      QCanvasCustomBrush &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZneRK18QCanvasCustomBrushS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -434,7 +436,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QCanvasCustomBrush &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK18QCanvasCustomBrush',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -461,7 +464,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QCanvasCustomBrush &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_Zls6QDebugRK18QCanvasCustomBrush',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -490,7 +494,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasCustomBrush::QCanvasCustomBrush()
     self._noteCreation(QCanvasCustomBrush, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN18QCanvasCustomBrushC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN18QCanvasCustomBrushC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, p: QCanvasCustomBrush) -> None:
@@ -512,7 +517,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     #  QCanvasCustomBrush::QCanvasCustomBrush(const QCanvasCustomBrush &a0)
     self._noteCreation(QCanvasCustomBrush, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasCustomBrushC1ERKS_',
-        self._valueOf(p)))
+        self._valueOf(p),
+    ))
 
   @overload(QCanvasCustomBrushPrivate)
   @overload(NoneType)
@@ -536,7 +542,8 @@ class QCanvasCustomBrush(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasCustomBrush, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN18QCanvasCustomBrushC1EP25QCanvasCustomBrushPrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..QtCore import QHash
 from . import QQuickPropertyAnimationPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +47,8 @@ class QQuickSmoothedAnimationPrivate(QQuickPropertyAnimationPrivate):
   that Python can call so far, 2 names in all: 'q_func',
   'updateRunningAnimations'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQuickSmoothedAnimationPrivate that Python can read are attributes, 1 in
-  all: 'anim'; see the section 'NAMESPACE'.
+  QQuickSmoothedAnimationPrivate that Python can read are attributes, 2 in
+  all: 'anim', 'activeAnimations'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +112,7 @@ class QQuickSmoothedAnimationPrivate(QQuickPropertyAnimationPrivate):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   anim = Field()
+  activeAnimations = Field()
 
   #  Virtual Variables
 
@@ -132,6 +134,23 @@ class QQuickSmoothedAnimationPrivate(QQuickPropertyAnimationPrivate):
     from . import QSmoothedAnimation
     return QSmoothedAnimation._cuteAt(address)
 
+  @activeAnimations.GET
+  def _getActiveAnimations(self) -> QHash[QQmlProperty, QSmoothedAnimation]:
+    """
+    Reads Qt's data member 'QHash<QQmlProperty, QSmoothedAnimation *>
+    QQuickSmoothedAnimationPrivate::activeAnimations' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickSmoothedAnimationPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QQmlProperty, QSmoothedAnimation *>
+    #      QQuickSmoothedAnimationPrivate::activeAnimations
+    address = self.uglySide.call(
+        'ritual_get_30QQuickSmoothedAnimationPrivate16activeAnimations',
+    )
+    from . import QSmoothedAnimation
+    return QHash[QQmlProperty, QSmoothedAnimation]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +170,29 @@ class QQuickSmoothedAnimationPrivate(QQuickPropertyAnimationPrivate):
     self.uglySide.call(
         'ritual_set_30QQuickSmoothedAnimationPrivate4anim',
         self._addressOf(value),
+    )
+
+  @activeAnimations.SET
+  def _setActiveAnimations(
+      self,
+      value: QHash[QQmlProperty, QSmoothedAnimation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQmlProperty, QSmoothedAnimation *>
+    QQuickSmoothedAnimationPrivate::activeAnimations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSmoothedAnimation
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQmlProperty, QSmoothedAnimation](value)
+    if not isinstance(value, QHash[QQmlProperty, QSmoothedAnimation]):
+      raise TypeException(
+          'activeAnimations', value, QHash[QQmlProperty, QSmoothedAnimation])
+    #  writes the data member QHash<QQmlProperty, QSmoothedAnimation *>
+    #      QQuickSmoothedAnimationPrivate::activeAnimations
+    self.uglySide.call(
+        'ritual_set_30QQuickSmoothedAnimationPrivate16activeAnimations',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

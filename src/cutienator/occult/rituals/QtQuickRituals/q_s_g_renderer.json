@@ -148,6 +148,16 @@
     ],
     "ritual_set_11QSGRenderer18m_is_preprocessing": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGRenderer21m_nodes_to_preprocess": ["address", "address"],
+    "ritual_set_11QSGRenderer21m_nodes_to_preprocess": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSGRenderer23m_nodes_dont_preprocess": [
+      "address", "address"
+    ],
+    "ritual_set_11QSGRenderer23m_nodes_dont_preprocess": [
+      "nothing", "address", "address"
     ]
   }
 }

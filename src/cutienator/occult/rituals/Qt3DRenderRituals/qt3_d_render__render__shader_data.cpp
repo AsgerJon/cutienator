@@ -203,3 +203,24 @@ Qt3DRender::Render::ShaderData *ritual_ZN10Qt3DRender6Render10ShaderData14lookup
     const Qt3DCore::QNodeId *id) {
   return self->lookupResource(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::Render::ShaderData::~ShaderData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10ShaderDataD1Ev(
+    Qt3DRender::Render::ShaderData *self) {
+  delete self;
+}
+
+//  const PropertyValuesForBlock
+//      &Qt3DRender::Render::ShaderData::propertyValuesForBlock(int
+//      blockNameId) const
+extern "C" Q_DECL_EXPORT
+const Qt3DRender::Render::ShaderData::PropertyValuesForBlock *ritual_ZNK10Qt3DRender6Render10ShaderData22propertyValuesForBlockEi(
+    const Qt3DRender::Render::ShaderData *self,
+    int blockNameId) {
+  return &(self->propertyValuesForBlock(blockNameId));
+}

@@ -118,7 +118,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  QTime QTime::fromMSecsSinceStartOfDay(int msecs)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTime24fromMSecsSinceStartOfDayEi', msecs)
+        'QtCore', 'ritual_ZN5QTime24fromMSecsSinceStartOfDayEi', msecs,
+    )
     return QTime._cuteOwning(address)
 
   @staticmethod
@@ -170,8 +171,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     #  QTime QTime::fromString(QStringView string, Qt::DateFormat format)
     address = Rituals.callFrom(
         'QtCore',
-        'ritual_ZN5QTime10fromStringE11QStringViewN2Qt10DateFormatE', string,
-        format.value)
+        'ritual_ZN5QTime10fromStringE11QStringViewN2Qt10DateFormatE',
+        string, format.value,
+    )
     return QTime._cuteOwning(address)
 
   @staticmethod
@@ -200,8 +202,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  QTime QTime::fromString(QStringView string, QStringView format)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTime10fromStringE11QStringViewS0_', string,
-        format)
+        'QtCore', 'ritual_ZN5QTime10fromStringE11QStringViewS0_',
+        string, format,
+    )
     return QTime._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,7 +290,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool QTime::isValid(int h, int m, int s, int ms)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTime7isValidEiiii', h, m, s, ms)
+        'QtCore', 'ritual_ZN5QTime7isValidEiiii', h, m, s, ms,
+    )
 
   def hour(self) -> int:
     """
@@ -546,8 +550,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QTime &lhs, const QTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK5QTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK5QTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -573,8 +578,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QTime &lhs, const QTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK5QTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK5QTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -600,8 +606,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QTime &lhs, const QTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK5QTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK5QTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -627,8 +634,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QTime &lhs, const QTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK5QTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK5QTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -654,8 +662,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QTime &lhs, const QTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK5QTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK5QTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -681,8 +690,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QTime &lhs, const QTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK5QTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK5QTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -716,8 +726,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDataStream &operator<<(QDataStream &a0, QTime a1)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZlsR11QDataStream5QTime', CuteMixin._addressOf(a0),
-        CuteMixin._valueOf(self))
+        'QtCore', 'ritual_ZlsR11QDataStream5QTime',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -750,7 +761,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  QTime::QTime(int ms)
     self._noteCreation(QTime, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTimeC1Ei', ms))
+        'QtCore', 'ritual_ZN5QTimeC1Ei', ms,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -762,7 +774,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  QTime::QTime()
     self._noteCreation(QTime, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTimeC1Ev'))
+        'QtCore', 'ritual_ZN5QTimeC1Ev',
+    ))
 
   @overload(int, int)
   @overload(int, int, int)
@@ -791,7 +804,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  QTime::QTime(int h, int m, int s, int ms)
     self._noteCreation(QTime, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTimeC1Eiiii', h, m, s, ms))
+        'QtCore', 'ritual_ZN5QTimeC1Eiiii', h, m, s, ms,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTime) -> None:
@@ -809,7 +823,8 @@ class QTime(CuteMixin, metaclass=MetaCute):
     """
     #  QTime::QTime(const QTime &other)
     self._noteCreation(QTime, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QTimeC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN5QTimeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -292,7 +292,9 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtQml',
           'ritual_ZN15QQmlContextData12ContextGuard19objectDestroyedImplEP1'
-          '3QQmlGuardImpl', CuteMixin._addressOf(guard))
+          '3QQmlGuardImpl',
+          CuteMixin._addressOf(guard),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,7 +415,8 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
       #  QQmlContextData::ContextGuard::ContextGuard()
       self._noteCreation(
           QQmlContextData.ContextGuard, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN15QQmlContextData12ContextGuardC1Ev'))
+              'QtQml', 'ritual_ZN15QQmlContextData12ContextGuardC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlContextData.ContextGuard) -> None:
@@ -438,7 +441,8 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlContextData.ContextGuard, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN15QQmlContextData12ContextGuardC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

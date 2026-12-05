@@ -280,7 +280,8 @@ class QSSGRenderCamera(QSSGRenderNode):
       self._noteCreation(
           QSSGRenderCamera.ClipPlanes, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN16QSSGRenderCamera10ClipPlanesC1Ev'))
+              'ritual_ZN16QSSGRenderCamera10ClipPlanesC1Ev',
+          ))
 
     @overload(float, float)
     def __init__(self, n: float, f: float) -> None:
@@ -305,7 +306,9 @@ class QSSGRenderCamera(QSSGRenderNode):
       self._noteCreation(
           QSSGRenderCamera.ClipPlanes, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN16QSSGRenderCamera10ClipPlanesC1Eff', n, f))
+              'ritual_ZN16QSSGRenderCamera10ClipPlanesC1Eff',
+              n, f,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderCamera.ClipPlanes) -> None:
@@ -331,7 +334,8 @@ class QSSGRenderCamera(QSSGRenderNode):
           QSSGRenderCamera.ClipPlanes, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN16QSSGRenderCamera10ClipPlanesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -555,7 +559,8 @@ class QSSGRenderCamera(QSSGRenderNode):
       #  QSSGRenderCamera::Frustum::Frustum()
       self._noteCreation(QSSGRenderCamera.Frustum, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender',
-          'ritual_ZN16QSSGRenderCamera7FrustumC1Ev'))
+          'ritual_ZN16QSSGRenderCamera7FrustumC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderCamera.Frustum) -> None:
@@ -579,7 +584,8 @@ class QSSGRenderCamera(QSSGRenderNode):
       self._noteCreation(QSSGRenderCamera.Frustum, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender',
           'ritual_ZN16QSSGRenderCamera7FrustumC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -780,7 +786,8 @@ class QSSGRenderCamera(QSSGRenderNode):
       self._noteCreation(
           QSSGRenderCamera.Magnification, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN16QSSGRenderCamera13MagnificationC1Ev'))
+              'ritual_ZN16QSSGRenderCamera13MagnificationC1Ev',
+          ))
 
     @overload(float, float)
     def __init__(self, h: float, v: float) -> None:
@@ -805,7 +812,9 @@ class QSSGRenderCamera(QSSGRenderNode):
       self._noteCreation(
           QSSGRenderCamera.Magnification, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN16QSSGRenderCamera13MagnificationC1Eff', h, v))
+              'ritual_ZN16QSSGRenderCamera13MagnificationC1Eff',
+              h, v,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderCamera.Magnification) -> None:
@@ -831,7 +840,8 @@ class QSSGRenderCamera(QSSGRenderNode):
           QSSGRenderCamera.Magnification, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN16QSSGRenderCamera13MagnificationC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -892,8 +902,10 @@ class QSSGRenderCamera(QSSGRenderNode):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGRenderCamera27calculateProjectionInternalERS_RK6QRe'
-        'ctF29QSSGRenderCameraConfiguration', CuteMixin._addressOf(camera),
-        CuteMixin._valueOf(inViewport), CuteMixin._valueOf(config))
+        'ctF29QSSGRenderCameraConfiguration',
+        CuteMixin._addressOf(camera), CuteMixin._valueOf(inViewport),
+        CuteMixin._valueOf(config),
+    )
 
   @staticmethod
   @overload(
@@ -946,9 +958,11 @@ class QSSGRenderCamera(QSSGRenderNode):
         'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGRenderCamera19computeFrustumOrthoE6QRectFNS_10ClipP'
         'lanesENS_13MagnificationE29QSSGRenderCameraConfigurationR10QMatrix'
-        '4x4', CuteMixin._valueOf(inViewport),
-        CuteMixin._valueOf(clipPlanes), CuteMixin._valueOf(magnification),
-        CuteMixin._valueOf(config), CuteMixin._addressOf(outProjection))
+        '4x4',
+        CuteMixin._valueOf(inViewport), CuteMixin._valueOf(clipPlanes),
+        CuteMixin._valueOf(magnification), CuteMixin._valueOf(config),
+        CuteMixin._addressOf(outProjection),
+    )
 
   @staticmethod
   @overload(QRectF, QSSGRenderCameraFieldOfView, ClipPlanes, QMatrix4x4)
@@ -993,7 +1007,8 @@ class QSSGRenderCamera(QSSGRenderNode):
         'ritual_ZN16QSSGRenderCamera25computeFrustumPerspectiveE6QRectF27QS'
         'SGRenderCameraFieldOfViewNS_10ClipPlanesER10QMatrix4x4',
         CuteMixin._valueOf(inViewport), CuteMixin._valueOf(fov),
-        CuteMixin._valueOf(clipPlanes), CuteMixin._addressOf(outProjection))
+        CuteMixin._valueOf(clipPlanes), CuteMixin._addressOf(outProjection),
+    )
 
   @staticmethod
   @overload(Frustum, ClipPlanes, QMatrix4x4)
@@ -1031,8 +1046,10 @@ class QSSGRenderCamera(QSSGRenderNode):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGRenderCamera20computeCustomFrustumENS_7FrustumENS_1'
-        '0ClipPlanesER10QMatrix4x4', CuteMixin._valueOf(frustum),
-        CuteMixin._valueOf(clipPlanes), CuteMixin._addressOf(outProjection))
+        '0ClipPlanesER10QMatrix4x4',
+        CuteMixin._valueOf(frustum), CuteMixin._valueOf(clipPlanes),
+        CuteMixin._addressOf(outProjection),
+    )
 
   @staticmethod
   @overload(QMatrix4x4, QMatrix4x4, QMatrix4x4)
@@ -1070,8 +1087,10 @@ class QSSGRenderCamera(QSSGRenderNode):
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGRenderCamera29calculateViewProjectionMatrixERK10QMa'
-        'trix4x4S2_RS0_', CuteMixin._valueOf(globalTransform),
-        CuteMixin._valueOf(projection), CuteMixin._addressOf(outMatrix))
+        'trix4x4S2_RS0_',
+        CuteMixin._valueOf(globalTransform), CuteMixin._valueOf(projection),
+        CuteMixin._addressOf(outMatrix),
+    )
 
   @overload(QMatrix4x4, QMatrix4x4)
   def calculateViewProjectionMatrix(
@@ -1575,7 +1594,8 @@ class QSSGRenderCamera(QSSGRenderNode):
     self._noteCreation(QSSGRenderCamera, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN16QSSGRenderCameraC1EN21QSSGRenderGraphObject4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

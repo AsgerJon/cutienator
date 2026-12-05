@@ -324,7 +324,8 @@ class QLottieFreeFormShape(QLottieShape):
       self._noteCreation(
           QLottieFreeFormShape.VertexBuildInfo, lambda: Rituals.callFrom(
               'QtLottie',
-              'ritual_ZN20QLottieFreeFormShape15VertexBuildInfoC1Ev'))
+              'ritual_ZN20QLottieFreeFormShape15VertexBuildInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QLottieFreeFormShape.VertexBuildInfo) -> None:
@@ -350,7 +351,8 @@ class QLottieFreeFormShape(QLottieShape):
           QLottieFreeFormShape.VertexBuildInfo, lambda: Rituals.callFrom(
               'QtLottie',
               'ritual_ZN20QLottieFreeFormShape15VertexBuildInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +482,8 @@ class QLottieFreeFormShape(QLottieShape):
       #  QLottieFreeFormShape::VertexInfo::VertexInfo()
       self._noteCreation(
           QLottieFreeFormShape.VertexInfo, lambda: Rituals.callFrom(
-              'QtLottie', 'ritual_ZN20QLottieFreeFormShape10VertexInfoC1Ev'))
+              'QtLottie', 'ritual_ZN20QLottieFreeFormShape10VertexInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QLottieFreeFormShape.VertexInfo) -> None:
@@ -506,7 +509,8 @@ class QLottieFreeFormShape(QLottieShape):
           QLottieFreeFormShape.VertexInfo, lambda: Rituals.callFrom(
               'QtLottie',
               'ritual_ZN20QLottieFreeFormShape10VertexInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,7 +536,7 @@ class QLottieFreeFormShape(QLottieShape):
   #  QLottieFreeFormShape::VertexInfo, which 'QList[VertexInfo]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QLottieFreeFormShape::VertexInfo.
-  QList.createKind(
+  QList.createSpecialization(
       VertexInfo, 'value',
       make='ritual_list_make_QLottieFreeFormShape__VertexInfo',
       add='ritual_list_add_QLottieFreeFormShape__VertexInfo',
@@ -747,7 +751,8 @@ class QLottieFreeFormShape(QLottieShape):
     #      &other)
     self._noteCreation(QLottieFreeFormShape, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN20QLottieFreeFormShapeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -771,7 +776,8 @@ class QLottieFreeFormShape(QLottieShape):
     #  QLottieFreeFormShape::QLottieFreeFormShape(QLottieBase *parent)
     self._noteCreation(QLottieFreeFormShape, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN20QLottieFreeFormShapeC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

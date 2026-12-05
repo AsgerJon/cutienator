@@ -141,7 +141,8 @@ class QCommonStyle(QStyle):
     #  QString QCommonStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QCommonStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -798,7 +799,8 @@ class QCommonStyle(QStyle):
     """
     #  QCommonStyle::QCommonStyle()
     self._noteCreation(QCommonStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QCommonStyleC1Ev'))
+        'QtWidgets', 'ritual_ZN12QCommonStyleC1Ev',
+    ))
 
   @overload(QCommonStylePrivate)
   def __init__(self, dd: QCommonStylePrivate) -> None:
@@ -819,7 +821,8 @@ class QCommonStyle(QStyle):
     #  QCommonStyle::QCommonStyle(QCommonStylePrivate &dd)
     self._noteCreation(QCommonStyle, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QCommonStyleC1ER19QCommonStylePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

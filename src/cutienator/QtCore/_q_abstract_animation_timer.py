@@ -126,7 +126,8 @@ class QAbstractAnimationTimer(QObject):
     #      n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN23QAbstractAnimationTimer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +317,8 @@ class QAbstractAnimationTimer(QObject):
     """
     #  QAbstractAnimationTimer::QAbstractAnimationTimer()
     self._noteCreation(QAbstractAnimationTimer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QAbstractAnimationTimerC1Ev'))
+        'QtCore', 'ritual_ZN23QAbstractAnimationTimerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,7 +376,7 @@ class QAbstractAnimationTimer(QObject):
 #  QAbstractAnimationTimer, which 'QList[QAbstractAnimationTimer]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QAbstractAnimationTimer.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAnimationTimer, 'address',
     make='ritual_list_make_QAbstractAnimationTimer_ptr',
     add='ritual_list_add_QAbstractAnimationTimer_ptr',

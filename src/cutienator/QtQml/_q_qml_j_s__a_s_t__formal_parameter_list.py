@@ -373,8 +373,9 @@ class FormalParameterList(QQmlJS.AST.Node):
     self._noteCreation(FormalParameterList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST19FormalParameterListC1EPS1_PNS0_14PatternElem'
-        'entE', self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(e)))
+        'entE',
+        self._addressOf(pool), self._addressOf(previous), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

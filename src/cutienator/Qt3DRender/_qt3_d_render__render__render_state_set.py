@@ -305,7 +305,8 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::RenderStateSet::RenderStateSet()
     self._noteCreation(RenderStateSet, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14RenderStateSetC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14RenderStateSetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RenderStateSet) -> None:
@@ -329,7 +330,8 @@ class RenderStateSet(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::RenderStateSet &other)
     self._noteCreation(RenderStateSet, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14RenderStateSetC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

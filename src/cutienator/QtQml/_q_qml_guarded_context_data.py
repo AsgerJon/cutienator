@@ -222,7 +222,8 @@ class QQmlGuardedContextData(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlGuardedContextData::QQmlGuardedContextData()
     self._noteCreation(QQmlGuardedContextData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN22QQmlGuardedContextDataC1Ev'))
+        'QtQml', 'ritual_ZN22QQmlGuardedContextDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

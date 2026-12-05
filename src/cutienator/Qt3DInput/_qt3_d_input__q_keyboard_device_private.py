@@ -199,7 +199,8 @@ class QKeyboardDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
     """
     #  Qt3DInput::QKeyboardDevicePrivate::QKeyboardDevicePrivate()
     self._noteCreation(QKeyboardDevicePrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput22QKeyboardDevicePrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput22QKeyboardDevicePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

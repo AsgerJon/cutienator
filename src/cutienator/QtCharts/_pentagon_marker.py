@@ -105,7 +105,8 @@ class PentagonMarker(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonF PentagonMarker::polygon(qreal x, qreal y, qreal w, qreal h)
     address = Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14PentagonMarker7polygonEdddd', x, y, w, h)
+        'QtCharts', 'ritual_ZN14PentagonMarker7polygonEdddd', x, y, w, h,
+    )
     from ..QtGui import QPolygonF
     return QPolygonF._cuteOwning(address)
 
@@ -184,8 +185,9 @@ class PentagonMarker(CuteMixin, metaclass=MetaCute):
     #  PentagonMarker::PentagonMarker(qreal x, qreal y, qreal w, qreal h,
     #      ScatterChartItem *parent)
     self._noteCreation(PentagonMarker, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14PentagonMarkerC1EddddP16ScatterChartItem', x,
-        y, w, h, self._addressOf(parent)))
+        'QtCharts', 'ritual_ZN14PentagonMarkerC1EddddP16ScatterChartItem',
+        x, y, w, h, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

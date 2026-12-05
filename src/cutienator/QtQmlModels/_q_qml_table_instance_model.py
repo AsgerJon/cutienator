@@ -168,7 +168,8 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     #      n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN22QQmlTableInstanceModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQmlDelegateModelItem)
@@ -194,7 +195,9 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN22QQmlTableInstanceModel16isDoneIncubatingEP21QQmlDelegat'
-        'eModelItem', CuteMixin._addressOf(modelItem))
+        'eModelItem',
+        CuteMixin._addressOf(modelItem),
+    )
 
   @staticmethod
   @overload(QQmlDelegateModelItem)
@@ -223,7 +226,9 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN22QQmlTableInstanceModel20deleteModelItemLaterEP21QQmlDel'
-        'egateModelItem', CuteMixin._addressOf(modelItem))
+        'egateModelItem',
+        CuteMixin._addressOf(modelItem),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -866,7 +871,8 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     self._noteCreation(QQmlTableInstanceModel, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN22QQmlTableInstanceModelC1EP11QQmlContextP7QObject',
-        self._addressOf(qmlContext), self._addressOf(parent, 'QObject')))
+        self._addressOf(qmlContext), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -114,7 +114,8 @@ class QQuick3DXrViewPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DXr',
         'ritual_ZN21QQuick3DXrViewPrivate9getView3dEP14QQuick3DXrView',
-        CuteMixin._addressOf(view))
+        CuteMixin._addressOf(view),
+    )
     from ..QtQuick3D import QQuick3DViewport
     return QQuick3DViewport._cuteAt(address)
 
@@ -192,7 +193,8 @@ class QQuick3DXrViewPrivate(CuteMixin, metaclass=MetaCute):
     #      QQuick3DXrViewPrivate &other)
     self._noteCreation(QQuick3DXrViewPrivate, lambda: Rituals.callFrom(
         'QtQuick3DXr', 'ritual_ZN21QQuick3DXrViewPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

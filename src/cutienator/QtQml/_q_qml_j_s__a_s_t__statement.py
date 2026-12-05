@@ -126,8 +126,8 @@ class Statement(QQmlJS.AST.Node):
     """
     #  QQmlJS::AST::Statement::Statement()
     self._noteCreation(Statement, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS3AST9StatementC1Ev',
-        self._addressOf(pool)))
+        'QtQml', 'ritual_ZN6QQmlJS3AST9StatementC1Ev', self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

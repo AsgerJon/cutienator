@@ -99,7 +99,8 @@ class PickingProxyManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::PickingProxyManager::PickingProxyManager()
     self._noteCreation(PickingProxyManager, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render19PickingProxyManagerC1Ev'))
+        'ritual_ZN10Qt3DRender6Render19PickingProxyManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

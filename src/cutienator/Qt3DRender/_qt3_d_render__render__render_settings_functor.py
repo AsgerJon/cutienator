@@ -280,7 +280,9 @@ class RenderSettingsFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(RenderSettingsFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render21RenderSettingsFunctorC1EPNS0_16Abstr'
-        'actRendererE', self._addressOf(renderer)))
+        'actRendererE',
+        self._addressOf(renderer),
+    ))
 
   @overload(THIS)
   def __init__(self, other: RenderSettingsFunctor) -> None:
@@ -305,7 +307,8 @@ class RenderSettingsFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(RenderSettingsFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render21RenderSettingsFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

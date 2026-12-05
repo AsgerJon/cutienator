@@ -415,3 +415,24 @@ bool ritual_take_QMimeTypeParserBase(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  ParseState QMimeTypeParserBase::nextState(ParseState currentState,
+//      QStringView startElement)
+extern "C" Q_DECL_EXPORT
+QMimeTypeParserBase::ParseState ritual_ZN19QMimeTypeParserBase9nextStateENS_10ParseStateE11QStringView(
+    QMimeTypeParserBase::ParseState currentState,
+    const QString *startElement) {
+  return QMimeTypeParserBase::nextState(
+      currentState,
+      QStringView(*startElement));
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

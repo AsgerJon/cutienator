@@ -179,7 +179,8 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate3getEP17QQmlDelegateModel',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
     return QQmlDelegateModelPrivate._cuteAt(address)
 
   @staticmethod
@@ -217,8 +218,9 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate12group_appendEP16QQmlListPrope'
-        'rtyI22QQmlDelegateModelGroupEPS1_', property,
-        CuteMixin._addressOf(group))
+        'rtyI22QQmlDelegateModelGroupEPS1_',
+        property, CuteMixin._addressOf(group),
+    )
 
   @staticmethod
   @overload(int)
@@ -244,7 +246,9 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate11group_countEP16QQmlListProper'
-        'tyI22QQmlDelegateModelGroupE', property)
+        'tyI22QQmlDelegateModelGroupE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -284,7 +288,9 @@ class QQmlDelegateModelPrivate(QObjectPrivate, QQmlDelegateModelGroupEmitter):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPrivate8group_atEP16QQmlListPropertyI2'
-        '2QQmlDelegateModelGroupEx', property, index)
+        '2QQmlDelegateModelGroupEx',
+        property, index,
+    )
     from . import QQmlDelegateModelGroup
     return QQmlDelegateModelGroup._cuteAt(address)
 

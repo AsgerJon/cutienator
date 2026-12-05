@@ -35,6 +35,30 @@
     "ritual_get_25QPersistentModelIndexData3ref": ["address", "address"],
     "ritual_set_25QPersistentModelIndexData3ref": [
       "nothing", "address", "address"
+    ],
+    "ritual_map_make_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "address"
+    ],
+    "ritual_map_put_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "nothing", "address"
     ]
   }
 }

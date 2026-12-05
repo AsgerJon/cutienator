@@ -135,7 +135,7 @@ class QShaderProgram(Qt3DCore.QNode):
   #  Qt3DRender::QShaderProgram::ShaderType, which 'QSet[ShaderType]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  Qt3DRender::QShaderProgram::ShaderType.
-  QSet.createKind(
+  QSet.createSpecialization(
       ShaderType, 'enum',
       make='ritual_qset_make_Qt3DRender__QShaderProgram__ShaderType',
       add='ritual_qset_add_Qt3DRender__QShaderProgram__ShaderType',
@@ -189,7 +189,8 @@ class QShaderProgram(Qt3DCore.QNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender14QShaderProgram2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -218,7 +219,8 @@ class QShaderProgram(Qt3DCore.QNode):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender14QShaderProgram10loadSourceERK4QUrl',
-        CuteMixin._valueOf(sourceUrl))
+        CuteMixin._valueOf(sourceUrl),
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -731,7 +733,8 @@ class QShaderProgram(Qt3DCore.QNode):
     self._noteCreation(QShaderProgram, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender14QShaderProgramC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QShaderProgramPrivate'])
   @overload(WAIT['Qt3DRender.QShaderProgramPrivate'], Qt3DCore.QNode)
@@ -765,8 +768,9 @@ class QShaderProgram(Qt3DCore.QNode):
     self._noteCreation(QShaderProgram, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender14QShaderProgramC1ERNS_21QShaderProgramPrivat'
-        'eEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'eEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

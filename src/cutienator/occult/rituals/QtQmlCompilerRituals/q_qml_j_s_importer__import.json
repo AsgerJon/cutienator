@@ -39,6 +39,7 @@
     "ritual_get_14QQmlJSImporter6Import8warnings": ["address", "address"],
     "ritual_set_14QQmlJSImporter6Import8warnings": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN14QQmlJSImporter6ImportD1Ev": ["nothing", "address"]
   }
 }

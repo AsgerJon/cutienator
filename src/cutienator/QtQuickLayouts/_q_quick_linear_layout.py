@@ -145,7 +145,8 @@ class QQuickLinearLayout(QQuickGridLayoutBase):
     #  QString QQuickLinearLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN18QQuickLinearLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,7 +298,8 @@ class QQuickLinearLayout(QQuickGridLayoutBase):
     self._noteCreation(QQuickLinearLayout, lambda: Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN18QQuickLinearLayoutC1EN2Qt11OrientationEP10QQuickItem',
-        orientation.value, self._addressOf(parent)))
+        orientation.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

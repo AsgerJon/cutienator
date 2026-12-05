@@ -155,3 +155,14 @@ void ritual_set_16QSGRenderContext7FontKey9styleName(
     const QString *value) {
   self->styleName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGRenderContext::FontKey::~FontKey()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGRenderContext7FontKeyD1Ev(
+    QSGRenderContext::FontKey *self) {
+  delete self;
+}

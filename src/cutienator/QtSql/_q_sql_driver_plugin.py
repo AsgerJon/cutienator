@@ -116,7 +116,8 @@ class QSqlDriverPlugin(QObject):
     #  QString QSqlDriverPlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSql', 'ritual_ZN16QSqlDriverPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,7 +216,8 @@ class QSqlDriverPlugin(QObject):
     #  QSqlDriverPlugin::QSqlDriverPlugin(QObject *parent)
     self._noteCreation(QSqlDriverPlugin, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN16QSqlDriverPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

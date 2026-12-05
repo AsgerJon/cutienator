@@ -407,7 +407,8 @@ class QMetaTypeInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QMetaTypeInterface::QMetaTypeInterface()
     self._noteCreation(QMetaTypeInterface, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate18QMetaTypeInterfaceC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate18QMetaTypeInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

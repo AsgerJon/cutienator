@@ -222,7 +222,8 @@ class QQmlJSAotFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSAotFunction::QQmlJSAotFunction()
     self._noteCreation(QQmlJSAotFunction, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN17QQmlJSAotFunctionC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN17QQmlJSAotFunctionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSAotFunction) -> None:
@@ -244,7 +245,8 @@ class QQmlJSAotFunction(CuteMixin, metaclass=MetaCute):
     #  QQmlJSAotFunction::QQmlJSAotFunction(const QQmlJSAotFunction &other)
     self._noteCreation(QQmlJSAotFunction, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN17QQmlJSAotFunctionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,7 +140,8 @@ class LanguageResourceDialog(QDialog):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22LanguageResourceDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -183,8 +184,9 @@ class LanguageResourceDialog(QDialog):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22LanguageResourceDialog6createEP28QD'
-        'esignerFormEditorInterfaceP7QWidget', CuteMixin._addressOf(core),
-        CuteMixin._addressOf(parent))
+        'esignerFormEditorInterfaceP7QWidget',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(parent),
+    )
     return LanguageResourceDialog._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,8 +336,9 @@ class LanguageResourceDialog(QDialog):
     self._noteCreation(LanguageResourceDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22LanguageResourceDialogC1EP33QDesign'
-        'erResourceBrowserInterfaceP7QWidget', self._addressOf(rb),
-        self._addressOf(parent)))
+        'erResourceBrowserInterfaceP7QWidget',
+        self._addressOf(rb), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

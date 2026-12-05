@@ -290,7 +290,8 @@ class QQmlMarginsFValueType(QMarginsF):
     """
     #  QQmlMarginsFValueType::QQmlMarginsFValueType()
     self._noteCreation(QQmlMarginsFValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN21QQmlMarginsFValueTypeC1Ev'))
+        'QtQml', 'ritual_ZN21QQmlMarginsFValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlMarginsFValueType) -> None:
@@ -313,7 +314,8 @@ class QQmlMarginsFValueType(QMarginsF):
     #      QQmlMarginsFValueType &other)
     self._noteCreation(QQmlMarginsFValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlMarginsFValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QMarginsF)
   def __init__(self, margins: QMarginsF) -> None:
@@ -335,7 +337,8 @@ class QQmlMarginsFValueType(QMarginsF):
     #  QQmlMarginsFValueType::QQmlMarginsFValueType(const QMarginsF &margins)
     self._noteCreation(QQmlMarginsFValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlMarginsFValueTypeC1ERK9QMarginsF',
-        self._valueOf(margins)))
+        self._valueOf(margins),
+    ))
 
   @overload(QMargins)
   def __init__(self, margins: QMargins) -> None:
@@ -357,7 +360,8 @@ class QQmlMarginsFValueType(QMarginsF):
     #  QQmlMarginsFValueType::QQmlMarginsFValueType(const QMargins &margins)
     self._noteCreation(QQmlMarginsFValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlMarginsFValueTypeC1ERK8QMargins',
-        self._valueOf(margins, 'QMargins')))
+        self._valueOf(margins, 'QMargins'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

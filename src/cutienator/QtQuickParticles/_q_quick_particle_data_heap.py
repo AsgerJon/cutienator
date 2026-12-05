@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSet
+from ..QtCore import QHash, QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -55,8 +55,8 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
   'isEmpty', 'pop', 'clear', 'contains', 'grow', 'swap', 'bubbleUp',
   'bubbleDown'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QQuickParticleDataHeap that Python can read are
-  attributes, 4 in all: 'm_size', 'm_end', 'm_tmp', 'm_data'; see the section
-  'NAMESPACE'.
+  attributes, 5 in all: 'm_size', 'm_end', 'm_tmp', 'm_data', 'm_lookups';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +110,7 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
   m_end = Field()
   m_tmp = Field()
   m_data = Field()
+  m_lookups = Field()
 
   #  Virtual Variables
 
@@ -162,6 +163,21 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     )
     from . import QQuickParticleDataHeapNode
     return QList[QQuickParticleDataHeapNode]._cuteInside(address, self)
+
+  @m_lookups.GET
+  def _getM_lookups(self) -> QHash[int, int]:
+    """
+    Reads Qt's data member 'QHash<int, int>
+    QQuickParticleDataHeap::m_lookups' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleDataHeap. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, int>
+    #      QQuickParticleDataHeap::m_lookups
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleDataHeap9m_lookups',
+    )
+    return QHash[int, int]._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -233,6 +249,24 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
         'ritual_set_22QQuickParticleDataHeap6m_data', self._valueOf(value),
     )
 
+  @m_lookups.SET
+  def _setM_lookups(self, value: QHash[int, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, int>
+    QQuickParticleDataHeap::m_lookups'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, int](value)
+    if not isinstance(value, QHash[int, int]):
+      raise TypeException('m_lookups', value, QHash[int, int])
+    #  writes the data member QHash<int, int>
+    #      QQuickParticleDataHeap::m_lookups
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleDataHeap9m_lookups',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,7 +303,8 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickParticleDataHeap::QQuickParticleDataHeap()
     self._noteCreation(QQuickParticleDataHeap, lambda: Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN22QQuickParticleDataHeapC1Ev'))
+        'QtQuickParticles', 'ritual_ZN22QQuickParticleDataHeapC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickParticleDataHeap) -> None:
@@ -292,7 +327,8 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     #      QQuickParticleDataHeap &other)
     self._noteCreation(QQuickParticleDataHeap, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN22QQuickParticleDataHeapC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

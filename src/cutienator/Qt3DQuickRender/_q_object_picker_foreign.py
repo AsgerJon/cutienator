@@ -133,7 +133,8 @@ class QObjectPickerForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QObjectPickerForeign::QObjectPickerForeign()
     self._noteCreation(QObjectPickerForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN20QObjectPickerForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN20QObjectPickerForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QObjectPickerForeign) -> None:
@@ -156,7 +157,8 @@ class QObjectPickerForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QObjectPickerForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN20QObjectPickerForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

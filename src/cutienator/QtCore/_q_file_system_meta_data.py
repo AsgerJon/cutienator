@@ -807,7 +807,8 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QFileSystemMetaData::QFileSystemMetaData()
     self._noteCreation(QFileSystemMetaData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QFileSystemMetaDataC1Ev'))
+        'QtCore', 'ritual_ZN19QFileSystemMetaDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFileSystemMetaData) -> None:
@@ -830,7 +831,8 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QFileSystemMetaData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QFileSystemMetaDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

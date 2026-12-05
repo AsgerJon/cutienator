@@ -215,7 +215,8 @@ class LinearGradientValues(CuteMixin, metaclass=MetaCute):
     """
     #  LinearGradientValues::LinearGradientValues()
     self._noteCreation(LinearGradientValues, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20LinearGradientValuesC1Ev'))
+        'QtGui', 'ritual_ZN20LinearGradientValuesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: LinearGradientValues) -> None:
@@ -238,7 +239,8 @@ class LinearGradientValues(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(LinearGradientValues, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20LinearGradientValuesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

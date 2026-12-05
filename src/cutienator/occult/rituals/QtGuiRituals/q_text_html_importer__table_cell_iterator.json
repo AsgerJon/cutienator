@@ -34,6 +34,9 @@
     ],
     "ritual_set_17QTextHtmlImporter17TableCellIterator6column": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN17QTextHtmlImporter17TableCellIteratorD1Ev": [
+      "nothing", "address"
     ]
   }
 }

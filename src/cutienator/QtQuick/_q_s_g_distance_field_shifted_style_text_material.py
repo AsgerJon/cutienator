@@ -320,7 +320,8 @@ class QSGDistanceFieldShiftedStyleTextMaterial(QSGDistanceFieldStyledTextMateria
     self._noteCreation(
         QSGDistanceFieldShiftedStyleTextMaterial, lambda: Rituals.callFrom(
             'QtQuick',
-            'ritual_ZN40QSGDistanceFieldShiftedStyleTextMaterialC1Ev'))
+            'ritual_ZN40QSGDistanceFieldShiftedStyleTextMaterialC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

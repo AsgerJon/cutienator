@@ -119,7 +119,9 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN17QtProtobufPrivate14QProtobufOneof14ensureMetaTypeE9QMet'
-        'aTypeS1_', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        'aTypeS1_',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,7 +273,8 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN17QtProtobufPrivateeqERKNS_14QProtobufOneofES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -302,7 +305,8 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN17QtProtobufPrivateneERKNS_14QProtobufOneofES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -329,7 +333,8 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     """
     #  QtProtobufPrivate::QProtobufOneof::QProtobufOneof()
     self._noteCreation(QProtobufOneof, lambda: Rituals.callFrom(
-        'QtProtobuf', 'ritual_ZN17QtProtobufPrivate14QProtobufOneofC1Ev'))
+        'QtProtobuf', 'ritual_ZN17QtProtobufPrivate14QProtobufOneofC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProtobufOneof) -> None:
@@ -352,7 +357,8 @@ class QProtobufOneof(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QProtobufOneof, lambda: Rituals.callFrom(
         'QtProtobuf', 'ritual_ZN17QtProtobufPrivate14QProtobufOneofC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

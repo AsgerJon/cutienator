@@ -740,3 +740,157 @@ QList<QByteArray> *ritual_own_ZNK28QBasicPlatformVulkanInstance17enabledExtensio
 }
 
 #endif  // QT_CONFIG(vulkan)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(vulkan)
+
+//  QVulkanInfoVector<QVulkanLayer>
+//      QBasicPlatformVulkanInstance::supportedLayers() const
+extern "C" Q_DECL_EXPORT
+QVulkanInfoVector<QVulkanLayer> *ritual_ZNK28QBasicPlatformVulkanInstance15supportedLayersEv(
+    const QBasicPlatformVulkanInstance *self) {
+  return new QVulkanInfoVector<QVulkanLayer>(self->supportedLayers());
+}
+
+//  QVulkanInfoVector<QVulkanExtension>
+//      QBasicPlatformVulkanInstance::supportedExtensions() const
+extern "C" Q_DECL_EXPORT
+QVulkanInfoVector<QVulkanExtension> *ritual_ZNK28QBasicPlatformVulkanInstance19supportedExtensionsEv(
+    const QBasicPlatformVulkanInstance *self) {
+  return new QVulkanInfoVector<QVulkanExtension>(
+      self->supportedExtensions());
+}
+
+//  VkResult QBasicPlatformVulkanInstance::errorCode() const
+extern "C" Q_DECL_EXPORT
+VkResult *ritual_ZNK28QBasicPlatformVulkanInstance9errorCodeEv(
+    const QBasicPlatformVulkanInstance *self) {
+  return new VkResult(self->errorCode());
+}
+
+//  VkInstance QBasicPlatformVulkanInstance::vkInstance() const
+extern "C" Q_DECL_EXPORT
+VkInstance *ritual_ZNK28QBasicPlatformVulkanInstance10vkInstanceEv(
+    const QBasicPlatformVulkanInstance *self) {
+  return new VkInstance(self->vkInstance());
+}
+
+//  PFN_vkVoidFunction
+//      QBasicPlatformVulkanInstance::getInstanceProcAddr(const char *name)
+extern "C" Q_DECL_EXPORT
+PFN_vkVoidFunction *ritual_ZN28QBasicPlatformVulkanInstance19getInstanceProcAddrEPKc(
+    QBasicPlatformVulkanInstance *self,
+    const char *name) {
+  return new PFN_vkVoidFunction(self->getInstanceProcAddr(name));
+}
+
+//  bool QBasicPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+//      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN28QBasicPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevice_TjP7QWindow(
+    QBasicPlatformVulkanInstance *self,
+    VkPhysicalDevice physicalDevice,
+    uint32_t queueFamilyIndex,
+    QWindow *window) {
+  return self->supportsPresent(physicalDevice, queueFamilyIndex, window);
+}
+
+//  void QBasicPlatformVulkanInstance::setDebugFilters(const
+//      QList<QVulkanInstance::DebugFilter> &filters)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QBasicPlatformVulkanInstance15setDebugFiltersERK5QListIPFbj26VkDebugReportObjectTypeEXTmmiPKcS3_EE(
+    QBasicPlatformVulkanInstance *self,
+    const QList<QVulkanInstance::DebugFilter> *filters) {
+  self->setDebugFilters(*filters);
+}
+
+//  void QBasicPlatformVulkanInstance::setDebugUtilsFilters(const
+//      QList<QVulkanInstance::DebugUtilsFilter> &filters)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QBasicPlatformVulkanInstance20setDebugUtilsFiltersERK5QListISt8functionIFb6QFlagsIN15QVulkanInstance24DebugMessageSeverityFlagEES2_INS3_20DebugMessageTypeFlagEEPKvEEE(
+    QBasicPlatformVulkanInstance *self,
+    const QList<QVulkanInstance::DebugUtilsFilter> *filters) {
+  self->setDebugUtilsFilters(*filters);
+}
+
+//  void QBasicPlatformVulkanInstance::destroySurface(VkSurfaceKHR surface)
+//      const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK28QBasicPlatformVulkanInstance14destroySurfaceEP14VkSurfaceKHR_T(
+    const QBasicPlatformVulkanInstance *self,
+    VkSurfaceKHR surface) {
+  self->destroySurface(surface);
+}
+
+//  QList<QVulkanInstance::DebugFilter>
+//      QBasicPlatformVulkanInstance::debugFilters() const
+extern "C" Q_DECL_EXPORT
+QList<QVulkanInstance::DebugFilter> *ritual_ZNK28QBasicPlatformVulkanInstance12debugFiltersEv(
+    const QBasicPlatformVulkanInstance *self) {
+  return new QList<QVulkanInstance::DebugFilter>(self->debugFilters());
+}
+
+//  QList<QVulkanInstance::DebugUtilsFilter>
+//      QBasicPlatformVulkanInstance::debugUtilsFilters() const
+extern "C" Q_DECL_EXPORT
+QList<QVulkanInstance::DebugUtilsFilter> *ritual_ZNK28QBasicPlatformVulkanInstance17debugUtilsFiltersEv(
+    const QBasicPlatformVulkanInstance *self) {
+  return new QList<QVulkanInstance::DebugUtilsFilter>(
+      self->debugUtilsFilters());
+}
+
+//  a QVulkanInfoVector<QVulkanLayer> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanLayer(
+    QVulkanInfoVector<QVulkanLayer> *self) {
+  delete self;
+}
+
+//  a QVulkanInfoVector<QVulkanExtension> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanExtension(
+    QVulkanInfoVector<QVulkanExtension> *self) {
+  delete self;
+}
+
+//  a VkResult a ritual of QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__VkResult(VkResult *self) {
+  delete self;
+}
+
+//  a VkInstance a ritual of QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__VkInstance(VkInstance *self) {
+  delete self;
+}
+
+//  a PFN_vkVoidFunction a ritual of QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__PFN_vkVoidFunction(
+    PFN_vkVoidFunction *self) {
+  delete self;
+}
+
+//  a QList<QVulkanInstance::DebugFilter> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugFilter(
+    QList<QVulkanInstance::DebugFilter> *self) {
+  delete self;
+}
+
+//  a QList<QVulkanInstance::DebugUtilsFilter> a ritual of
+//      QBasicPlatformVulkanInstance gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugUtilsFilter(
+    QList<QVulkanInstance::DebugUtilsFilter> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

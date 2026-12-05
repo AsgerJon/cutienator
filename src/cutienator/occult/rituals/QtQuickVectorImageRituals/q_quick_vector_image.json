@@ -85,6 +85,12 @@
     ],
     "ritual_ZN17QQuickVectorImage20generatedItemChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQuickVectorImage11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN17QQuickVectorImage11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

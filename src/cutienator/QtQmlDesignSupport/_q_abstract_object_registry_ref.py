@@ -151,7 +151,8 @@ class QAbstractObjectRegistryRef(QObject):
     return Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN26QAbstractObjectRegistryRef2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,8 +288,9 @@ class QAbstractObjectRegistryRef(QObject):
     self._noteCreation(QAbstractObjectRegistryRef, lambda: Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN26QAbstractObjectRegistryRefC1ER33QAbstractObjectRegistry'
-        'RefPrivateP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'RefPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -112,8 +112,9 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN25QAudioBufferOutputPrivate19exchangeMediaPlayerER18QAudi'
-        'oBufferOutputP12QMediaPlayer', CuteMixin._addressOf(output),
-        CuteMixin._addressOf(player))
+        'oBufferOutputP12QMediaPlayer',
+        CuteMixin._addressOf(output), CuteMixin._addressOf(player),
+    )
     from . import QMediaPlayer
     return QMediaPlayer._cuteAt(address)
 
@@ -253,7 +254,8 @@ class QAudioBufferOutputPrivate(QObjectPrivate):
     self._noteCreation(QAudioBufferOutputPrivate, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN25QAudioBufferOutputPrivateC1ERK12QAudioFormat',
-        self._valueOf(format)))
+        self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

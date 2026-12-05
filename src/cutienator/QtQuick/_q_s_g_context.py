@@ -160,8 +160,9 @@ class QSGContext(QObject):
     """
     #  QString QSGContext::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QSGContext2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQuick', 'ritual_ZN10QSGContext2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def createDefaultContext() -> Optional[QSGContext]:
@@ -180,7 +181,8 @@ class QSGContext(QObject):
     """
     #  QSGContext *QSGContext::createDefaultContext()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QSGContext20createDefaultContextEv')
+        'QtQuick', 'ritual_ZN10QSGContext20createDefaultContextEv',
+    )
     return QSGContext._cuteAt(address)
 
   @staticmethod
@@ -214,7 +216,8 @@ class QSGContext(QObject):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN10QSGContext29createTextureFactoryFromImageERK6QImage',
-        CuteMixin._valueOf(image))
+        CuteMixin._valueOf(image),
+    )
     from . import QQuickTextureFactory
     return QQuickTextureFactory._cuteAt(address)
 
@@ -235,7 +238,8 @@ class QSGContext(QObject):
     """
     #  QSGRenderLoop *QSGContext::createWindowManager()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QSGContext19createWindowManagerEv')
+        'QtQuick', 'ritual_ZN10QSGContext19createWindowManagerEv',
+    )
     from . import QSGRenderLoop
     return QSGRenderLoop._cuteAt(address)
 
@@ -255,7 +259,8 @@ class QSGContext(QObject):
     """
     #  void QSGContext::setBackend(const QString &backend)
     Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QSGContext10setBackendERK7QString', backend)
+        'QtQuick', 'ritual_ZN10QSGContext10setBackendERK7QString', backend,
+    )
 
   @staticmethod
   def backend() -> str:
@@ -544,7 +549,8 @@ class QSGContext(QObject):
     #  QSGContext::QSGContext(QObject *parent)
     self._noteCreation(QSGContext, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN10QSGContextC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

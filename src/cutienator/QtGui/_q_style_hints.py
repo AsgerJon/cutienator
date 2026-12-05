@@ -140,8 +140,9 @@ class QStyleHints(QObject):
     """
     #  QString QStyleHints::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QStyleHints2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN11QStyleHints2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -904,7 +905,8 @@ class QStyleHints(QObject):
     """
     #  QStyleHints::QStyleHints()
     self._noteCreation(QStyleHints, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QStyleHintsC1Ev'))
+        'QtGui', 'ritual_ZN11QStyleHintsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

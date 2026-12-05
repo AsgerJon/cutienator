@@ -143,7 +143,8 @@ class QDeclarativeContactDetails(QQmlPropertyMap):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QDeclarativeContactDetails2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +232,8 @@ class QDeclarativeContactDetails(QQmlPropertyMap):
     #      *parent)
     self._noteCreation(QDeclarativeContactDetails, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QDeclarativeContactDetailsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

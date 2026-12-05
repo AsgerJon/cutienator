@@ -412,7 +412,8 @@ class QSpacerItem(QLayoutItem):
     #      QSizePolicy::Policy vData)
     self._noteCreation(QSpacerItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QSpacerItemC1EiiN11QSizePolicy6PolicyES1_',
-        w, h, hData.value, vData.value))
+        w, h, hData.value, vData.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSpacerItem) -> None:
@@ -431,7 +432,8 @@ class QSpacerItem(QLayoutItem):
     """
     #  QSpacerItem::QSpacerItem(const QSpacerItem &other)
     self._noteCreation(QSpacerItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QSpacerItemC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN11QSpacerItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

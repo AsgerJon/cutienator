@@ -127,8 +127,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #  QSqlDatabase QSqlDatabase::addDatabase(const QString &type, const
     #      QString &connectionName)
     address = Rituals.callFrom(
-        'QtSql', 'ritual_ZN12QSqlDatabase11addDatabaseERK7QStringS2_', type,
-        connectionName)
+        'QtSql', 'ritual_ZN12QSqlDatabase11addDatabaseERK7QStringS2_',
+        type, connectionName,
+    )
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
@@ -165,7 +166,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     address = Rituals.callFrom(
         'QtSql',
         'ritual_ZN12QSqlDatabase11addDatabaseEP10QSqlDriverRK7QString',
-        CuteMixin._addressOf(driver), connectionName)
+        CuteMixin._addressOf(driver), connectionName,
+    )
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
@@ -200,7 +202,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #      const QString &connectionName)
     address = Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase13cloneDatabaseERKS_RK7QString',
-        CuteMixin._valueOf(other), connectionName)
+        CuteMixin._valueOf(other), connectionName,
+    )
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
@@ -231,7 +234,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #      QString &connectionName)
     address = Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase13cloneDatabaseERK7QStringS2_',
-        other, connectionName)
+        other, connectionName,
+    )
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
@@ -263,7 +267,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #      bool open)
     address = Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase8databaseERK7QStringb',
-        connectionName, open)
+        connectionName, open,
+    )
     return QSqlDatabase._cuteOwning(address)
 
   @staticmethod
@@ -284,7 +289,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #  void QSqlDatabase::removeDatabase(const QString &connectionName)
     Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase14removeDatabaseERK7QString',
-        connectionName)
+        connectionName,
+    )
 
   @staticmethod
   @overload(str)
@@ -303,7 +309,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #  bool QSqlDatabase::contains(const QString &connectionName)
     return Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase8containsERK7QString',
-        connectionName)
+        connectionName,
+    )
 
   @staticmethod
   def drivers() -> QStringList:
@@ -337,7 +344,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     """
     #  QStringList QSqlDatabase::connectionNames()
     address = Rituals.callFrom(
-        'QtSql', 'ritual_ZN12QSqlDatabase15connectionNamesEv')
+        'QtSql', 'ritual_ZN12QSqlDatabase15connectionNamesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -369,7 +377,9 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     Rituals.callFrom(
         'QtSql',
         'ritual_ZN12QSqlDatabase17registerSqlDriverERK7QStringP21QSqlDriver'
-        'CreatorBase', name, CuteMixin._addressOf(creator))
+        'CreatorBase',
+        name, CuteMixin._addressOf(creator),
+    )
 
   @staticmethod
   @overload(str)
@@ -389,7 +399,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #  bool QSqlDatabase::isDriverAvailable(const QString &name)
     return Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabase17isDriverAvailableERK7QString',
-        name)
+        name,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -932,7 +943,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     """
     #  QSqlDatabase::QSqlDatabase()
     self._noteCreation(QSqlDatabase, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN12QSqlDatabaseC1Ev'))
+        'QtSql', 'ritual_ZN12QSqlDatabaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSqlDatabase) -> None:
@@ -951,7 +963,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     """
     #  QSqlDatabase::QSqlDatabase(const QSqlDatabase &other)
     self._noteCreation(QSqlDatabase, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN12QSqlDatabaseC1ERKS_', self._valueOf(other)))
+        'QtSql', 'ritual_ZN12QSqlDatabaseC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str)
   def __init__(self, type: str) -> None:
@@ -969,7 +982,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     """
     #  QSqlDatabase::QSqlDatabase(const QString &type)
     self._noteCreation(QSqlDatabase, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN12QSqlDatabaseC1ERK7QString', type))
+        'QtSql', 'ritual_ZN12QSqlDatabaseC1ERK7QString', type,
+    ))
 
   @overload(QSqlDriver)
   @overload(NoneType)
@@ -990,7 +1004,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     #  QSqlDatabase::QSqlDatabase(QSqlDriver *driver)
     self._noteCreation(QSqlDatabase, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN12QSqlDatabaseC1EP10QSqlDriver',
-        self._addressOf(driver)))
+        self._addressOf(driver),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

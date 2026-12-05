@@ -347,3 +347,80 @@ void ritual_drop_QQuickPackage__QQmlListProperty_QObject(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  QMultiHash<QObject *, QQuickPackage *>: QMultiHash<QObject *,
+//      QQuickPackage *>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QObject *, QQuickPackage *> *ritual_map_make_QMultiHash_QObject_ptr_QQuickPackage_ptr() {
+  return new QMultiHash<QObject *, QQuickPackage *>();
+}
+
+//  QMultiHash<QObject *, QQuickPackage *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QObject_ptr_QQuickPackage_ptr(
+    QMultiHash<QObject *, QQuickPackage *> *self,
+    QObject *key,
+    QQuickPackage *value) {
+  self->insert(key, value);
+}
+
+//  QMultiHash<QObject *, QQuickPackage *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QObject_ptr_QQuickPackage_ptr(
+    const QMultiHash<QObject *, QQuickPackage *> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QObject *, QQuickPackage *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QObject *ritual_map_key_QMultiHash_QObject_ptr_QQuickPackage_ptr(
+    const QMultiHash<QObject *, QQuickPackage *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMultiHash<QObject *, QQuickPackage *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuickPackage *ritual_map_value_QMultiHash_QObject_ptr_QQuickPackage_ptr(
+    const QMultiHash<QObject *, QQuickPackage *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiHash<QObject *, QQuickPackage *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QObject_ptr_QQuickPackage_ptr(
+    const QMultiHash<QObject *, QQuickPackage *> *self,
+    QObject *key) {
+  return self->contains(key);
+}
+
+//  QMultiHash<QObject *, QQuickPackage *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQuickPackage *ritual_map_get_QMultiHash_QObject_ptr_QQuickPackage_ptr(
+    const QMultiHash<QObject *, QQuickPackage *> *self,
+    QObject *key) {
+  return self->value(key);
+}
+
+//  QMultiHash<QObject *, QQuickPackage *>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QObject_ptr_QQuickPackage_ptr(
+    QMultiHash<QObject *, QQuickPackage *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

@@ -17,6 +17,9 @@
     ],
     "ritual_set_29QQuick3DXrInputManagerPrivate10JointCache9rotations": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheD1Ev": [
+      "nothing", "address"
     ]
   }
 }

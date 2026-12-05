@@ -140,7 +140,8 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
     #  QString QQuickParticleGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN19QQuickParticleGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,7 +341,8 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
     #  QQuickParticleGroup::QQuickParticleGroup(QObject *parent)
     self._noteCreation(QQuickParticleGroup, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN19QQuickParticleGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,7 +464,7 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
 #  Qt's 'QList<QQuickParticleGroup *>': the list of QQuickParticleGroup,
 #  which 'QList[QQuickParticleGroup]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickParticleGroup.
-QList.createKind(
+QList.createSpecialization(
     QQuickParticleGroup, 'address',
     make='ritual_list_make_QQuickParticleGroup_ptr',
     add='ritual_list_add_QQuickParticleGroup_ptr',

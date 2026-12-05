@@ -59,6 +59,17 @@
     "ritual_get_17ChartThemeManager7m_chart": ["address", "address"],
     "ritual_set_17ChartThemeManager7m_chart": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17ChartThemeManager11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZNK17ChartThemeManager9seriesMapEv": ["address", "address"],
+    "ritual_get_17ChartThemeManager11m_seriesMap": ["address", "address"],
+    "ritual_set_17ChartThemeManager11m_seriesMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_set_17ChartThemeManager10m_axisList": [
+      "nothing", "address", "address"
     ]
   }
 }

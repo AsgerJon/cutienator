@@ -494,3 +494,47 @@ QQuick3DShaderUtilsBuffer *ritual_own_ZNK32QQuick3DShaderUtilsRenderCommand8buff
     int idx) {
   return self->QQuick3DShaderUtilsRenderCommand::bufferAt(idx);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DShaderUtilsRenderCommand *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DShaderUtilsRenderCommand *> *ritual_list_make_QQuick3DShaderUtilsRenderCommand_ptr() {
+  return new QList<QQuick3DShaderUtilsRenderCommand *>();
+}
+
+//  void QList<QQuick3DShaderUtilsRenderCommand *>::append(const
+//      QQuick3DShaderUtilsRenderCommand * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DShaderUtilsRenderCommand_ptr(
+    QList<QQuick3DShaderUtilsRenderCommand *> *self,
+    QQuick3DShaderUtilsRenderCommand *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DShaderUtilsRenderCommand *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DShaderUtilsRenderCommand_ptr(
+    const QList<QQuick3DShaderUtilsRenderCommand *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DShaderUtilsRenderCommand *
+//      &QList<QQuick3DShaderUtilsRenderCommand *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DShaderUtilsRenderCommand *ritual_list_at_QQuick3DShaderUtilsRenderCommand_ptr(
+    const QList<QQuick3DShaderUtilsRenderCommand *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DShaderUtilsRenderCommand *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DShaderUtilsRenderCommand_ptr(
+    QList<QQuick3DShaderUtilsRenderCommand *> *self) {
+  delete self;
+}

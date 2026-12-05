@@ -128,7 +128,8 @@ class QPerVertexColorMaterial(Qt3DRender.QMaterial):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras23QPerVertexColorMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,7 +219,9 @@ class QPerVertexColorMaterial(Qt3DRender.QMaterial):
     self._noteCreation(QPerVertexColorMaterial, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras23QPerVertexColorMaterialC1EPN8Qt3DCore5QNode'
-        'E', self._addressOf(parent)))
+        'E',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

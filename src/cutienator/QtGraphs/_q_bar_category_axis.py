@@ -144,7 +144,8 @@ class QBarCategoryAxis(QAbstractAxis):
     #  QString QBarCategoryAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QBarCategoryAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,7 +449,8 @@ class QBarCategoryAxis(QAbstractAxis):
     #  QBarCategoryAxis::QBarCategoryAxis(QObject *parent)
     self._noteCreation(QBarCategoryAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QBarCategoryAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QBarCategoryAxisPrivate)
   @overload(QBarCategoryAxisPrivate, QObject)
@@ -482,7 +484,8 @@ class QBarCategoryAxis(QAbstractAxis):
     self._noteCreation(QBarCategoryAxis, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QBarCategoryAxisC1ER23QBarCategoryAxisPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -568,3 +568,19 @@ void ritual_set_26QWebSocketHandshakeRequest12m_requestUrl(
     const QUrl *value) {
   self->m_requestUrl = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearrayview.h>
+
+//  void QWebSocketHandshakeRequest::readHandshake(QByteArrayView header, int
+//      maxHeaderLineLength)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QWebSocketHandshakeRequest13readHandshakeE14QByteArrayViewi(
+    QWebSocketHandshakeRequest *self,
+    const QByteArrayView *header,
+    int maxHeaderLineLength) {
+  self->readHandshake(*header, maxHeaderLineLength);
+}

@@ -131,7 +131,8 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
     #  QFontPrivate *QFontPrivate::get(const QFont &font)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QFontPrivate3getERK5QFont',
-        CuteMixin._valueOf(font))
+        CuteMixin._valueOf(font),
+    )
     return QFontPrivate._cuteAt(address)
 
   @staticmethod
@@ -154,7 +155,8 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
     #  void QFontPrivate::detachButKeepEngineData(QFont *font)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN12QFontPrivate23detachButKeepEngineDataEP5QFont',
-        CuteMixin._addressOf(font))
+        CuteMixin._addressOf(font),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -697,7 +699,8 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QFontPrivate::QFontPrivate()
     self._noteCreation(QFontPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QFontPrivateC1Ev'))
+        'QtGui', 'ritual_ZN12QFontPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFontPrivate) -> None:
@@ -716,7 +719,8 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QFontPrivate::QFontPrivate(const QFontPrivate &other)
     self._noteCreation(QFontPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QFontPrivateC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QFontPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

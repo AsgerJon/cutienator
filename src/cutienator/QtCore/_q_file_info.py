@@ -149,7 +149,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFileInfo::exists(const QString &file)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QFileInfo6existsERK7QString', file)
+        'QtCore', 'ritual_ZN9QFileInfo6existsERK7QString', file,
+    )
 
   def filePath(self) -> str:
     """
@@ -1191,8 +1192,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QFileInfo &lhs, const QFileInfo &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK9QFileInfoS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK9QFileInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1219,8 +1221,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QFileInfo &lhs, const QFileInfo &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK9QFileInfoS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK9QFileInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1254,7 +1257,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     #  QFileInfo::QFileInfo(QFileInfoPrivate *d)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfoC1EP16QFileInfoPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -1266,7 +1270,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QFileInfo::QFileInfo()
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QFileInfoC1Ev'))
+        'QtCore', 'ritual_ZN9QFileInfoC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, file: str) -> None:
@@ -1284,7 +1289,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QFileInfo::QFileInfo(const QString &file)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QFileInfoC1ERK7QString', file))
+        'QtCore', 'ritual_ZN9QFileInfoC1ERK7QString', file,
+    ))
 
   @overload(QFileDevice)
   def __init__(self, file: QFileDevice) -> None:
@@ -1304,7 +1310,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     #  QFileInfo::QFileInfo(const QFileDevice &file)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfoC1ERK11QFileDevice',
-        self._addressOf(file)))
+        self._addressOf(file),
+    ))
 
   @overload(QDir, str)
   def __init__(self, dir: QDir, file: str) -> None:
@@ -1326,7 +1333,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     #  QFileInfo::QFileInfo(const QDir &dir, const QString &file)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfoC1ERK4QDirRK7QString',
-        self._valueOf(dir), file))
+        self._valueOf(dir), file,
+    ))
 
   @overload(THIS)
   def __init__(self, fileinfo: QFileInfo) -> None:
@@ -1345,7 +1353,8 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QFileInfo::QFileInfo(const QFileInfo &fileinfo)
     self._noteCreation(QFileInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QFileInfoC1ERKS_', self._valueOf(fileinfo)))
+        'QtCore', 'ritual_ZN9QFileInfoC1ERKS_', self._valueOf(fileinfo),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1435,7 +1444,7 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QFileInfo>': the list of QFileInfo, which 'QList[QFileInfo]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QFileInfo. Qt has a name of its own for it.
-QFileInfoList = QList.createKind(
+QFileInfoList = QList.createSpecialization(
     QFileInfo, 'value',
     name='QFileInfoList',
     make='ritual_list_make_QFileInfo',

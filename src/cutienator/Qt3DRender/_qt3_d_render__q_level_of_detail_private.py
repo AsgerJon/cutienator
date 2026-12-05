@@ -347,7 +347,8 @@ class QLevelOfDetailPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DRender::QLevelOfDetailPrivate::QLevelOfDetailPrivate()
     self._noteCreation(QLevelOfDetailPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21QLevelOfDetailPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QLevelOfDetailPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,7 +143,8 @@ class QItemDelegate(QAbstractItemDelegate):
     #  QString QItemDelegate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QItemDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QPixmap, QPalette, bool)
@@ -183,7 +184,8 @@ class QItemDelegate(QAbstractItemDelegate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN13QItemDelegate14selectedPixmapERK7QPixmapRK8QPaletteb',
-        CuteMixin._valueOf(pixmap), CuteMixin._valueOf(palette), enabled)
+        CuteMixin._valueOf(pixmap), CuteMixin._valueOf(palette), enabled,
+    )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -780,7 +782,8 @@ class QItemDelegate(QAbstractItemDelegate):
     #  QItemDelegate::QItemDelegate(QObject *parent)
     self._noteCreation(QItemDelegate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QItemDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

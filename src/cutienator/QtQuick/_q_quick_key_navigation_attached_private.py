@@ -277,7 +277,8 @@ class QQuickKeyNavigationAttachedPrivate(QObjectPrivate):
     #      QQuickKeyNavigationAttachedPrivate()
     self._noteCreation(
         QQuickKeyNavigationAttachedPrivate, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN34QQuickKeyNavigationAttachedPrivateC1Ev'))
+            'QtQuick', 'ritual_ZN34QQuickKeyNavigationAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

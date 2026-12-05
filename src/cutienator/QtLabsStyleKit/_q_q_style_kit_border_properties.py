@@ -149,7 +149,8 @@ class QQStyleKitBorderProperties(QQStyleKitPropertyGroup):
     #      int n)
     return Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN26QQStyleKitBorderProperties2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +330,9 @@ class QQStyleKitBorderProperties(QQStyleKitPropertyGroup):
     self._noteCreation(QQStyleKitBorderProperties, lambda: Rituals.callFrom(
         'QtLabsStyleKit',
         'ritual_ZN26QQStyleKitBorderPropertiesC1EN4QQSK13PropertyGroupEP27Q'
-        'QStyleKitControlProperties', group.value, self._addressOf(parent)))
+        'QStyleKitControlProperties',
+        group.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

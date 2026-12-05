@@ -135,7 +135,8 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickStateChangeScript2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,7 +335,8 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
     #  QQuickStateChangeScript::QQuickStateChangeScript(QObject *parent)
     self._noteCreation(QQuickStateChangeScript, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickStateChangeScriptC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

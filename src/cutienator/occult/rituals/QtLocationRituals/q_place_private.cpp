@@ -670,3 +670,26 @@ void ritual_drop_QPlacePrivate__QMap_QString_QList_QPlaceContactDetail(
     QMap<QString, QList<QPlaceContactDetail>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/qplacecontent.h>
+
+//  reads the data member QMap<QPlaceContent::Type, int>
+//      QPlacePrivate::m_contentCounts
+extern "C" Q_DECL_EXPORT
+QMap<QPlaceContent::Type, int> *ritual_get_13QPlacePrivate15m_contentCounts(
+    QPlacePrivate *self) {
+  return &self->m_contentCounts;
+}
+
+//  writes the data member QMap<QPlaceContent::Type, int>
+//      QPlacePrivate::m_contentCounts
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPlacePrivate15m_contentCounts(
+    QPlacePrivate *self,
+    const QMap<QPlaceContent::Type, int> *value) {
+  self->m_contentCounts = *value;
+}

@@ -283,7 +283,8 @@ class BarRenderSliceItem(BarRenderItem):
     """
     #  BarRenderSliceItem::BarRenderSliceItem()
     self._noteCreation(BarRenderSliceItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN18BarRenderSliceItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN18BarRenderSliceItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BarRenderSliceItem) -> None:
@@ -306,7 +307,8 @@ class BarRenderSliceItem(BarRenderItem):
     #      &other)
     self._noteCreation(BarRenderSliceItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN18BarRenderSliceItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +355,7 @@ class BarRenderSliceItem(BarRenderItem):
 #  Qt's 'QList<BarRenderSliceItem>': the list of BarRenderSliceItem, which
 #  'QList[BarRenderSliceItem]' gives. It is made here, so that there is one
 #  as soon as there can be a BarRenderSliceItem.
-QList.createKind(
+QList.createSpecialization(
     BarRenderSliceItem, 'value',
     make='ritual_list_make_BarRenderSliceItem',
     add='ritual_list_add_BarRenderSliceItem',

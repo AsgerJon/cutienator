@@ -203,6 +203,9 @@
     "ritual_list_at_QQuickLabsPlatformMenu_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickLabsPlatformMenu_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuickLabsPlatformMenu_ptr": ["nothing", "address"],
+    "ritual_ZNK22QQuickLabsPlatformMenu10findWindowEP10QQuickItemP6QPoint": [
+      "address", "address", "address", "address"
+    ]
   }
 }

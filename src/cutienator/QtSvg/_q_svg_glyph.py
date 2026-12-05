@@ -224,7 +224,8 @@ class QSvgGlyph(CuteMixin, metaclass=MetaCute):
     #      qreal horizAdvX)
     self._noteCreation(QSvgGlyph, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN9QSvgGlyphC1ERK7QStringRK12QPainterPathd',
-        unicode, self._valueOf(path), horizAdvX))
+        unicode, self._valueOf(path), horizAdvX,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -236,7 +237,8 @@ class QSvgGlyph(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgGlyph::QSvgGlyph()
     self._noteCreation(QSvgGlyph, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN9QSvgGlyphC1Ev'))
+        'QtSvg', 'ritual_ZN9QSvgGlyphC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgGlyph) -> None:
@@ -255,7 +257,8 @@ class QSvgGlyph(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgGlyph::QSvgGlyph(const QSvgGlyph &other)
     self._noteCreation(QSvgGlyph, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN9QSvgGlyphC1ERKS_', self._valueOf(other)))
+        'QtSvg', 'ritual_ZN9QSvgGlyphC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +284,7 @@ class QSvgGlyph(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSvgGlyph>': the list of QSvgGlyph, which 'QList[QSvgGlyph]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSvgGlyph.
-QList.createKind(
+QList.createSpecialization(
     QSvgGlyph, 'value',
     make='ritual_list_make_QSvgGlyph',
     add='ritual_list_add_QSvgGlyph',

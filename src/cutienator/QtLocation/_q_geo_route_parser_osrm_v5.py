@@ -130,7 +130,8 @@ class QGeoRouteParserOsrmV5(QGeoRouteParser):
     #  QString QGeoRouteParserOsrmV5::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN21QGeoRouteParserOsrmV52trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,7 +252,8 @@ class QGeoRouteParserOsrmV5(QGeoRouteParser):
     #  QGeoRouteParserOsrmV5::QGeoRouteParserOsrmV5(QObject *parent)
     self._noteCreation(QGeoRouteParserOsrmV5, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN21QGeoRouteParserOsrmV5C1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

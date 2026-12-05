@@ -138,7 +138,8 @@ class QColorAxisPrivate(QAbstractAxisPrivate):
     #  QString QColorAxisPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QColorAxisPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,7 +446,8 @@ class QColorAxisPrivate(QAbstractAxisPrivate):
     #  QColorAxisPrivate::QColorAxisPrivate(QColorAxis *q)
     self._noteCreation(QColorAxisPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QColorAxisPrivateC1EP10QColorAxis',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

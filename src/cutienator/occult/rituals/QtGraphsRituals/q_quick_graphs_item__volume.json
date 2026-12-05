@@ -86,6 +86,7 @@
     ],
     "ritual_set_16QQuickGraphsItem6Volume17sliceFrameTexture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN16QQuickGraphsItem6VolumeD1Ev": ["nothing", "address"]
   }
 }

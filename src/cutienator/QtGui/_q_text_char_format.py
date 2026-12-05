@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QMap, QStringList
 from . import QFont, QTextFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1406,7 +1406,8 @@ class QTextCharFormat(QTextFormat):
     #  QDataStream &operator<<(QDataStream &a0, const QTextCharFormat &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK15QTextCharFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1434,7 +1435,8 @@ class QTextCharFormat(QTextFormat):
     """
     #  QTextCharFormat::QTextCharFormat()
     self._noteCreation(QTextCharFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QTextCharFormatC1Ev'))
+        'QtGui', 'ritual_ZN15QTextCharFormatC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextCharFormat) -> None:
@@ -1454,7 +1456,8 @@ class QTextCharFormat(QTextFormat):
     """
     #  QTextCharFormat::QTextCharFormat(const QTextCharFormat &other)
     self._noteCreation(QTextCharFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QTextCharFormatC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN15QTextCharFormatC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -1475,7 +1478,8 @@ class QTextCharFormat(QTextFormat):
     #  QTextCharFormat::QTextCharFormat(const QTextFormat &fmt)
     self._noteCreation(QTextCharFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QTextCharFormatC1ERK11QTextFormat',
-        self._valueOf(fmt)))
+        self._valueOf(fmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1549,11 +1553,29 @@ class QTextCharFormat(QTextFormat):
 #  Qt's 'QList<QTextCharFormat>': the list of QTextCharFormat, which
 #  'QList[QTextCharFormat]' gives. It is made here, so that there is one as
 #  soon as there can be a QTextCharFormat.
-QList.createKind(
+QList.createSpecialization(
     QTextCharFormat, 'value',
     make='ritual_list_make_QTextCharFormat',
     add='ritual_list_add_QTextCharFormat',
     size='ritual_list_size_QTextCharFormat',
     at='ritual_list_at_QTextCharFormat',
     drop='ritual_list_drop_QTextCharFormat',
+)
+
+
+#  Qt's 'QMap<QDate, QTextCharFormat>', which 'QMap[QDate, QTextCharFormat]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+from ..QtCore import QDate
+QMap.createSpecialization(
+    QDate, QTextCharFormat, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QMap_QDate_QTextCharFormat',
+    put='ritual_map_put_QMap_QDate_QTextCharFormat',
+    size='ritual_map_size_QMap_QDate_QTextCharFormat',
+    key='ritual_map_key_QMap_QDate_QTextCharFormat',
+    value='ritual_map_value_QMap_QDate_QTextCharFormat',
+    has='ritual_map_has_QMap_QDate_QTextCharFormat',
+    get='ritual_map_get_QMap_QDate_QTextCharFormat',
+    drop='ritual_map_drop_QMap_QDate_QTextCharFormat',
 )

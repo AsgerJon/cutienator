@@ -218,7 +218,9 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSpiObjectReference, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QSpiObjectReferenceC1ERK15QDBusConnectionRK15QDBusObjec'
-        'tPath', self._valueOf(connection), self._valueOf(path)))
+        'tPath',
+        self._valueOf(connection), self._valueOf(path),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSpiObjectReference) -> None:
@@ -241,7 +243,8 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSpiObjectReference, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QSpiObjectReferenceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,7 +271,7 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
 #  'QList[QSpiObjectReference]' gives. It is made here, so that there is one
 #  as soon as there can be a QSpiObjectReference. Qt has a name of its own
 #  for it.
-QSpiObjectReferenceArray = QList.createKind(
+QSpiObjectReferenceArray = QList.createSpecialization(
     QSpiObjectReference, 'value',
     name='QSpiObjectReferenceArray',
     make='ritual_list_make_QSpiObjectReference',

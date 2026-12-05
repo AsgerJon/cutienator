@@ -368,3 +368,76 @@ void ritual_list_drop_QWebChannelAbstractTransport_ptr(
     QList<QWebChannelAbstractTransport *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>:
+//      QMultiHash<QWebChannelAbstractTransport *, QString>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QWebChannelAbstractTransport *, QString> *ritual_map_make_QMultiHash_QWebChannelAbstractTransport_ptr_QString() {
+  return new QMultiHash<QWebChannelAbstractTransport *, QString>();
+}
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QWebChannelAbstractTransport_ptr_QString(
+    QMultiHash<QWebChannelAbstractTransport *, QString> *self,
+    QWebChannelAbstractTransport *key,
+    const QString *value) {
+  self->insert(key, *value);
+}
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QWebChannelAbstractTransport_ptr_QString(
+    const QMultiHash<QWebChannelAbstractTransport *, QString> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>: the key at a place
+extern "C" Q_DECL_EXPORT
+QWebChannelAbstractTransport *ritual_map_key_QMultiHash_QWebChannelAbstractTransport_ptr_QString(
+    const QMultiHash<QWebChannelAbstractTransport *, QString> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>: the value at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_value_QMultiHash_QWebChannelAbstractTransport_ptr_QString(
+    const QMultiHash<QWebChannelAbstractTransport *, QString> *self,
+    long long index) {
+  return new QString(*std::next(self->constBegin(), index));
+}
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QWebChannelAbstractTransport_ptr_QString(
+    const QMultiHash<QWebChannelAbstractTransport *, QString> *self,
+    QWebChannelAbstractTransport *key) {
+  return self->contains(key);
+}
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_get_QMultiHash_QWebChannelAbstractTransport_ptr_QString(
+    const QMultiHash<QWebChannelAbstractTransport *, QString> *self,
+    QWebChannelAbstractTransport *key) {
+  return new QString(self->value(key));
+}
+
+//  QMultiHash<QWebChannelAbstractTransport *, QString>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QWebChannelAbstractTransport_ptr_QString(
+    QMultiHash<QWebChannelAbstractTransport *, QString> *self) {
+  delete self;
+}

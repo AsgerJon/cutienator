@@ -272,7 +272,8 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     #  QString QQuickTextEdit::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickTextEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1833,7 +1834,8 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     #  QQuickTextEdit::QQuickTextEdit(QQuickItem *parent)
     self._noteCreation(QQuickTextEdit, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickTextEditC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickTextEditPrivate)
   @overload(QQuickTextEditPrivate, QQuickItem)
@@ -1866,7 +1868,8 @@ class QQuickTextEdit(QQuickImplicitSizeItem, QQuickTextInterface):
     self._noteCreation(QQuickTextEdit, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickTextEditC1ER21QQuickTextEditPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

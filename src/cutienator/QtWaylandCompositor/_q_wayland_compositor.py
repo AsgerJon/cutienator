@@ -19,7 +19,7 @@ from ..QtCore import Qt, QList, QObject
 from . import QWaylandObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QMimeData
   from ..QtGui import QInputEvent, QWindow
@@ -58,7 +58,7 @@ class QWaylandCompositor(QWaylandObject):
   -----------
 
   Every function of Qt's QWaylandCompositor that has a ritual and that Python
-  can call so far, 48 names in all: 'metaObject', 'tr', 'd_func', 'create',
+  can call so far, 50 names in all: 'metaObject', 'tr', 'd_func', 'create',
   'isCreated', 'setSocketName', 'socketName', 'addSocketDescriptor',
   'display', 'nextSerial', 'clients', 'destroyClientForSurface',
   'destroyClient', 'surfaces', 'surfacesForClient', 'outputFor',
@@ -66,10 +66,11 @@ class QWaylandCompositor(QWaylandObject):
   'setRetainedSelectionEnabled', 'retainedSelectionEnabled',
   'overrideSelection', 'defaultSeat', 'seatFor',
   'useHardwareIntegrationExtension', 'setUseHardwareIntegrationExtension',
-  'grabSurface', 'processWaylandEvents', 'applicationStateChanged',
-  'createdChanged', 'socketNameChanged', 'retainedSelectionChanged',
-  'surfaceRequested', 'surfaceCreated', 'surfaceAboutToBeDestroyed',
-  'subsurfaceChanged', 'defaultOutputChanged', 'defaultSeatChanged',
+  'additionalShmFormats', 'setAdditionalShmFormats', 'grabSurface',
+  'processWaylandEvents', 'applicationStateChanged', 'createdChanged',
+  'socketNameChanged', 'retainedSelectionChanged', 'surfaceRequested',
+  'surfaceCreated', 'surfaceAboutToBeDestroyed', 'subsurfaceChanged',
+  'defaultOutputChanged', 'defaultSeatChanged',
   'useHardwareIntegrationExtensionChanged', 'outputAdded', 'outputRemoved',
   'additionalShmFormatsChanged', 'retainedSelectionReceived', 'createSeat',
   'createPointerDevice', 'createKeyboardDevice', 'createTouchDevice'. It can
@@ -89,11 +90,6 @@ class QWaylandCompositor(QWaylandObject):
     own inner workings.
   - Qt's 'QWaylandCompositor::~QWaylandCompositor()': the destructor: Python
     never removes a C++ QWaylandCompositor.
-  - Qt's 'QVector<ShmFormat> QWaylandCompositor::additionalShmFormats()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const
-    QVector<ShmFormat> &additionalShmFormats)': names
-    'QVector<QWaylandCompositor::ShmFormat>', which has no cute class yet.
   - Qt's 'QWaylandCompositor::QWaylandCompositor(QWaylandCompositorPrivate
     &dptr, QObject *parent)': names 'QWaylandCompositorPrivate', which has no
     cute class yet.
@@ -117,9 +113,6 @@ class QWaylandCompositor(QWaylandObject):
   - Qt tells when it has removed the C++ QWaylandCompositor. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWaylandCompositor that has no cute function yet,
-    'additionalShmFormats', 'setAdditionalShmFormats', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWaylandCompositor, each a class in here as
@@ -155,6 +148,19 @@ class QWaylandCompositor(QWaylandObject):
     ShmFormat_XBGR2101010 = Kee[int](808665688)
     ShmFormat_ARGB2101010 = Kee[int](808669761)
     ShmFormat_ABGR2101010 = Kee[int](808665665)
+
+  #  Qt's 'QList<QWaylandCompositor::ShmFormat>': the list of
+  #  QWaylandCompositor::ShmFormat, which 'QList[ShmFormat]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QWaylandCompositor::ShmFormat.
+  QList.createSpecialization(
+      ShmFormat, 'enum',
+      make='ritual_list_make_QWaylandCompositor__ShmFormat',
+      add='ritual_list_add_QWaylandCompositor__ShmFormat',
+      size='ritual_list_size_QWaylandCompositor__ShmFormat',
+      at='ritual_list_at_QWaylandCompositor__ShmFormat',
+      drop='ritual_list_drop_QWaylandCompositor__ShmFormat',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,7 +206,8 @@ class QWaylandCompositor(QWaylandObject):
     #  QString QWaylandCompositor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN18QWaylandCompositor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,6 +567,26 @@ class QWaylandCompositor(QWaylandObject):
         'ritual_ZNK18QWaylandCompositor31useHardwareIntegrationExtensionEv',
     )
 
+  def additionalShmFormats(self) -> QList[ShmFormat]:
+    """
+    Calls Qt's 'QVector<ShmFormat> QWaylandCompositor::additionalShmFormats()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandcompositor.html#additionalShmFormats
+
+    Returns
+    -------
+
+    QList[ShmFormat]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<ShmFormat> QWaylandCompositor::additionalShmFormats() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QWaylandCompositor20additionalShmFormatsEv',
+    )
+    return QList[QWaylandCompositor.ShmFormat]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,6 +679,34 @@ class QWaylandCompositor(QWaylandObject):
         use,
     )
 
+  @overload(QList[ShmFormat])
+  def setAdditionalShmFormats(
+      self,
+      additionalShmFormats: QList[ShmFormat],
+  ) -> None:
+    """
+    Calls Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const
+    QVector<ShmFormat> &additionalShmFormats)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandcompositor.html#setAdditionalShmFormats
+
+    Parameters
+    ----------
+
+    additionalShmFormats : QList[ShmFormat]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QWaylandCompositor::setAdditionalShmFormats(const
+    #      QVector<ShmFormat> &additionalShmFormats)
+    self.uglySide.call(
+        'ritual_ZN18QWaylandCompositor23setAdditionalShmFormatsERK5QListINS'
+        '_9ShmFormatEE',
+        self._valueOf(additionalShmFormats),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -686,7 +741,8 @@ class QWaylandCompositor(QWaylandObject):
     #  QWaylandCompositor::QWaylandCompositor(QObject *parent)
     self._noteCreation(QWaylandCompositor, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN18QWaylandCompositorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1407,29 +1463,3 @@ class QWaylandCompositor(QWaylandObject):
     address = self.uglySide.call(ritual, self._addressOf(seat))
     from . import QWaylandTouch
     return QWaylandTouch._cuteAt(address)
-
-  @staticmethod
-  def additionalShmFormats(*__, **_) -> Never:
-    """
-    Qt's 'QVector<ShmFormat> QWaylandCompositor::additionalShmFormats()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandCompositor.additionalShmFormats' has no cute function "
-        "yet. Qt's 'QVector<ShmFormat> "
-        "QWaylandCompositor::additionalShmFormats() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setAdditionalShmFormats(*__, **_) -> Never:
-    """
-    Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const
-    QVector<ShmFormat> &additionalShmFormats)': names
-    'QVector<QWaylandCompositor::ShmFormat>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWaylandCompositor.setAdditionalShmFormats' has no cute function "
-        "yet. Qt's 'void QWaylandCompositor::setAdditionalShmFormats(const "
-        "QVector<ShmFormat> &additionalShmFormats)': names "
-        "'QVector<QWaylandCompositor::ShmFormat>', which has no cute class "
-        "yet.")

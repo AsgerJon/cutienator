@@ -315,7 +315,8 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1E'
-              'v'))
+              'v',
+          ))
 
     @overload(ExecutableCompilationUnit, WAIT['QV4.String'])
     @overload(ExecutableCompilationUnit, NoneType)
@@ -354,8 +355,9 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1E'
-              'PKS0_PNS_6StringE', self._addressOf(module),
-              self._addressOf(exportName)))
+              'PKS0_PNS_6StringE',
+              self._addressOf(module), self._addressOf(exportName),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -387,7 +389,9 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryC1E'
-              'RKS1_', self._valueOf(other)))
+              'RKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,7 +606,8 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV425ExecutableCompilationUnit20TranslationDataInd'
-              'exC1Ev'))
+              'exC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -635,7 +640,9 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV425ExecutableCompilationUnit20TranslationDataInd'
-              'exC1ERKS1_', self._valueOf(other)))
+              'exC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1705,7 +1712,8 @@ class ExecutableCompilationUnit(QV4.CompilationUnitRuntimeData):
     """
     #  QV4::ExecutableCompilationUnit::ExecutableCompilationUnit()
     self._noteCreation(ExecutableCompilationUnit, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV425ExecutableCompilationUnitC1Ev'))
+        'QtQml', 'ritual_ZN3QV425ExecutableCompilationUnitC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

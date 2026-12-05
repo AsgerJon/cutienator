@@ -46,3 +46,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QWaylandTextInputD1Ev(QWaylandTextInput *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *QWaylandTextInput::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN17QWaylandTextInput11qt_metacastEPKc(
+    QWaylandTextInput *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QWaylandTextInput::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN17QWaylandTextInput11qt_metacallEN11QMetaObject4CallEiPPv(
+    QWaylandTextInput *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QWaylandTextInputPrivate *QWaylandTextInput::d_func()
+extern "C" Q_DECL_EXPORT
+QWaylandTextInputPrivate *ritual_ZN17QWaylandTextInput6d_funcEv(
+    QWaylandTextInput *self) {
+  return self->d_func();
+}
+
+//  const QWaylandTextInputPrivate *QWaylandTextInput::d_func() const
+extern "C" Q_DECL_EXPORT
+const QWaylandTextInputPrivate *ritual_ZNK17QWaylandTextInput6d_funcEv(
+    const QWaylandTextInput *self) {
+  return self->d_func();
+}

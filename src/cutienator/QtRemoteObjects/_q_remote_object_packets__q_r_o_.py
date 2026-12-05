@@ -28,10 +28,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QVariant
+  from . import QRemoteObjectSourceBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QRemoteObjectSourceBase = WAIT['QRemoteObjectSourceBase']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -314,7 +316,33 @@ class QRO_(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPackets::QRO_::QRO_()
     self._noteCreation(QRO_, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets4QRO_C1Ev'))
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets4QRO_C1Ev',
+    ))
+
+  @overload(QRemoteObjectSourceBase)
+  @overload(NoneType)
+  def __init__(self, source: Optional[QRemoteObjectSourceBase]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectPackets::QRO_::QRO_(QRemoteObjectSourceBase *source)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-qro_.html#QRO_
+
+    Parameters
+    ----------
+
+    source : Optional[QRemoteObjectSourceBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QRemoteObjectPackets::QRO_::QRO_(QRemoteObjectSourceBase *source)
+    self._noteCreation(QRO_, lambda: Rituals.callFrom(
+        'QtRemoteObjects',
+        'ritual_ZN20QRemoteObjectPackets4QRO_C1EP23QRemoteObjectSourceBase',
+        self._addressOf(source),
+    ))
 
   @overload(QVariant)
   def __init__(self, value: QVariant) -> None:
@@ -336,7 +364,8 @@ class QRO_(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRO_, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectPackets4QRO_C1ERK8QVariant',
-        self._valueOf(value)))
+        self._valueOf(value),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRO_) -> None:
@@ -358,32 +387,8 @@ class QRO_(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QRO_, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets4QRO_C1ERKS0_',
-        self._valueOf(other)))
-
-  @overload(int)
-  @overload(NoneType)
-  def __init__(self, source: Optional[int]) -> None:
-    """
-    Notes what was given, for Qt's
-    'QRemoteObjectPackets::QRO_::QRO_(QRemoteObjectSourceBase *source)',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qremoteobjectpackets-qro_.html#QRO_
-
-    Parameters
-    ----------
-
-    source : Optional[int]
-      The address of a 'QRemoteObjectSourceBase', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
-    """
-    #  QRemoteObjectPackets::QRO_::QRO_(QRemoteObjectSourceBase *source)
-    self._noteCreation(QRO_, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN20QRemoteObjectPackets4QRO_C1EP23QRemoteObjectSourceBase',
-        source))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

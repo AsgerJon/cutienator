@@ -34,6 +34,13 @@
     "ritual_get_20QQuick3DProfilerData8subdata2": ["long long", "address"],
     "ritual_set_20QQuick3DProfilerData8subdata2": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_list_make_QQuick3DProfilerData": ["address"],
+    "ritual_list_add_QQuick3DProfilerData": ["nothing", "address", "address"],
+    "ritual_list_size_QQuick3DProfilerData": ["long long", "address"],
+    "ritual_list_at_QQuick3DProfilerData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DProfilerData": ["nothing", "address"]
   }
 }

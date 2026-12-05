@@ -120,7 +120,8 @@ class DeclarativeXYPoint(QObject, QPointF):
     #  QString DeclarativeXYPoint::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN18DeclarativeXYPoint2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,7 +214,8 @@ class DeclarativeXYPoint(QObject, QPointF):
     #  DeclarativeXYPoint::DeclarativeXYPoint(QObject *parent)
     self._noteCreation(DeclarativeXYPoint, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN18DeclarativeXYPointC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -207,7 +207,8 @@ class QQmlGuiProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlGuiProvider::QQmlGuiProvider()
     self._noteCreation(QQmlGuiProvider, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlGuiProviderC1Ev'))
+        'QtQml', 'ritual_ZN15QQmlGuiProviderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlGuiProvider) -> None:
@@ -227,7 +228,8 @@ class QQmlGuiProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlGuiProvider::QQmlGuiProvider(const QQmlGuiProvider &other)
     self._noteCreation(QQmlGuiProvider, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlGuiProviderC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN15QQmlGuiProviderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -88,6 +88,12 @@
     ],
     "ritual_set_36QLowEnergyControllerPrivateBluezDBus10jobPending": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus4jobs": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus4jobs": [
+      "nothing", "address", "address"
     ]
   }
 }

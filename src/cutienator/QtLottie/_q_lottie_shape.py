@@ -229,7 +229,8 @@ class QLottieShape(QLottieBase):
       #  QLottieShape::AppliedTrimPtr::AppliedTrimPtr()
       self._noteCreation(
           QLottieShape.AppliedTrimPtr, lambda: Rituals.callFrom(
-              'QtLottie', 'ritual_ZN12QLottieShape14AppliedTrimPtrC1Ev'))
+              'QtLottie', 'ritual_ZN12QLottieShape14AppliedTrimPtrC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,7 +307,8 @@ class QLottieShape(QLottieBase):
     address = Rituals.callFrom(
         'QtLottie',
         'ritual_ZN12QLottieShape9constructE11QJsonObjectP11QLottieBase',
-        CuteMixin._valueOf(definition), CuteMixin._addressOf(parent))
+        CuteMixin._valueOf(definition), CuteMixin._addressOf(parent),
+    )
     return QLottieShape._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,7 +586,8 @@ class QLottieShape(QLottieBase):
     """
     #  QLottieShape::QLottieShape()
     self._noteCreation(QLottieShape, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN12QLottieShapeC1Ev'))
+        'QtLottie', 'ritual_ZN12QLottieShapeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieShape) -> None:
@@ -603,7 +606,8 @@ class QLottieShape(QLottieBase):
     """
     #  QLottieShape::QLottieShape(const QLottieShape &other)
     self._noteCreation(QLottieShape, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN12QLottieShapeC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN12QLottieShapeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,7 +138,8 @@ class max_fn(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::ranges::impl::max_fn::max_fn()
     self._noteCreation(max_fn, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN19QtMultimediaPrivate6ranges4impl6max_fnC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl6max_fnC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: max_fn) -> None:
@@ -163,7 +164,8 @@ class max_fn(CuteMixin, metaclass=MetaCute):
     self._noteCreation(max_fn, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate6ranges4impl6max_fnC1ERKS2_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

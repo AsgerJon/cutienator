@@ -270,7 +270,8 @@ class UniformData(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoTextureHelper::UniformData::UniformData()
     self._noteCreation(UniformData, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN19QVideoTextureHelper11UniformDataC1Ev'))
+        'QtMultimedia', 'ritual_ZN19QVideoTextureHelper11UniformDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: UniformData) -> None:
@@ -295,7 +296,8 @@ class UniformData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(UniformData, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QVideoTextureHelper11UniformDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

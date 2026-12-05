@@ -137,7 +137,8 @@ class QAbstractTextureImage(Qt3DCore.QNode):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QAbstractTextureImage2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,7 +495,7 @@ class QAbstractTextureImage(Qt3DCore.QNode):
 #  Qt3DRender::QAbstractTextureImage, which 'QList[QAbstractTextureImage]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Qt3DRender::QAbstractTextureImage.
-QList.createKind(
+QList.createSpecialization(
     QAbstractTextureImage, 'address',
     make='ritual_list_make_Qt3DRender__QAbstractTextureImage_ptr',
     add='ritual_list_add_Qt3DRender__QAbstractTextureImage_ptr',

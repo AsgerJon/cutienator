@@ -157,7 +157,8 @@ class QSurfaceCaptureGrabber(QObject):
     #      n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN22QSurfaceCaptureGrabber2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,7 +370,8 @@ class QSurfaceCaptureGrabber(QObject):
     self._noteCreation(QSurfaceCaptureGrabber, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN22QSurfaceCaptureGrabberC1ENS_12ThreadPolicyE',
-        threadPolicy.value))
+        threadPolicy.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

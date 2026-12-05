@@ -272,7 +272,8 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
       """
       #  QHstsCache::HostName::HostName(const QString &n)
       self._noteCreation(QHstsCache.HostName, lambda: Rituals.callFrom(
-          'QtNetwork', 'ritual_ZN10QHstsCache8HostNameC1ERK7QString', n))
+          'QtNetwork', 'ritual_ZN10QHstsCache8HostNameC1ERK7QString', n,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QHstsCache.HostName) -> None:
@@ -293,7 +294,8 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
       #  QHstsCache::HostName::HostName(const QHstsCache::HostName &other)
       self._noteCreation(QHstsCache.HostName, lambda: Rituals.callFrom(
           'QtNetwork', 'ritual_ZN10QHstsCache8HostNameC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,7 +465,8 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
     """
     #  QHstsCache::QHstsCache()
     self._noteCreation(QHstsCache, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN10QHstsCacheC1Ev'))
+        'QtNetwork', 'ritual_ZN10QHstsCacheC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHstsCache) -> None:
@@ -482,7 +485,8 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
     """
     #  QHstsCache::QHstsCache(const QHstsCache &other)
     self._noteCreation(QHstsCache, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN10QHstsCacheC1ERKS_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN10QHstsCacheC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

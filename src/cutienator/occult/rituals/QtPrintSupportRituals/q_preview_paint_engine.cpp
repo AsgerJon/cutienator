@@ -1147,3 +1147,36 @@ void ritual_listed_ZN19QPreviewPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngi
 
 #endif  // QT_CONFIG(printpreviewwidget)
 #endif  // QT_CONFIG(printpreviewwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(printpreviewwidget)
+#if QT_CONFIG(printpreviewwidget)
+
+//  QPreviewPaintEngine::~QPreviewPaintEngine()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QPreviewPaintEngineD1Ev(QPreviewPaintEngine *self) {
+  delete self;
+}
+
+//  QList<const QPicture *> QPreviewPaintEngine::pages()
+extern "C" Q_DECL_EXPORT
+QList<const QPicture *> *ritual_ZN19QPreviewPaintEngine5pagesEv(
+    QPreviewPaintEngine *self) {
+  return new QList<const QPicture *>(self->pages());
+}
+
+//  void QPreviewPaintEngine::setProxyEngines(QPrintEngine *printEngine,
+//      QPaintEngine *paintEngine)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QPreviewPaintEngine15setProxyEnginesEP12QPrintEngineP12QPaintEngine(
+    QPreviewPaintEngine *self,
+    QPrintEngine *printEngine,
+    QPaintEngine *paintEngine) {
+  self->setProxyEngines(printEngine, paintEngine);
+}
+
+#endif  // QT_CONFIG(printpreviewwidget)
+#endif  // QT_CONFIG(printpreviewwidget)

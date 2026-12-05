@@ -42,9 +42,10 @@ class QQnxSndAudioDevices(QPlatformAudioDevices):
   What has no ritual
   ------------------
 
-  5 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QQnxSndAudioSinkStream; 1 leans on 'QQnxSndAudioSourceStream.
+  5 of the 7 functions Qt declares: 4 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 leans on
+  'vtable for QQnxSndAudioDevices', which Qt's source does not mark for use
+  from outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -140,16 +141,15 @@ class QQnxSndAudioDevices(QPlatformAudioDevices):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQnxSndAudioDevices::QQnxSndAudioDevices()': leans on
-    'QQnxSndAudioSinkStream::start(QIODevice*)', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    Qt's 'QQnxSndAudioDevices::QQnxSndAudioDevices()': leans on 'vtable for
+    QQnxSndAudioDevices', which Qt's source does not mark for use from
+    outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQnxSndAudioDevices.__init__' has no cute function yet. Qt's "
-        "'QQnxSndAudioDevices::QQnxSndAudioDevices()': leans on "
-        "'QQnxSndAudioSinkStream::start(QIODevice*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QQnxSndAudioDevices::QQnxSndAudioDevices()': leans on 'vtable for "
+        "QQnxSndAudioDevices', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

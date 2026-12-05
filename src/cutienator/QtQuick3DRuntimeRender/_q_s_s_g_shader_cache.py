@@ -156,7 +156,8 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     #  QByteArray QSSGShaderCache::resourceFolder()
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN15QSSGShaderCache14resourceFolderEv')
+        'ritual_ZN15QSSGShaderCache14resourceFolderEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -177,7 +178,8 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     #  QByteArray QSSGShaderCache::shaderCollectionFile()
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN15QSSGShaderCache20shaderCollectionFileEv')
+        'ritual_ZN15QSSGShaderCache20shaderCollectionFileEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -198,7 +200,8 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     #  QByteArray QSSGShaderCache::particleShaderCollectionFile()
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN15QSSGShaderCache28particleShaderCollectionFileEv')
+        'ritual_ZN15QSSGShaderCache28particleShaderCollectionFileEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -234,7 +237,9 @@ class QSSGShaderCache(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN15QSSGShaderCache25initBakerForPersistentUseEP12QShaderBa'
-        'kerP4QRhi', CuteMixin._addressOf(baker), CuteMixin._addressOf(rhi))
+        'kerP4QRhi',
+        CuteMixin._addressOf(baker), CuteMixin._addressOf(rhi),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,7 +128,8 @@ class BarChartItem(AbstractBarChartItem):
     #  QString BarChartItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN12BarChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,7 +225,8 @@ class BarChartItem(AbstractBarChartItem):
     self._noteCreation(BarChartItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN12BarChartItemC1EP18QAbstractBarSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

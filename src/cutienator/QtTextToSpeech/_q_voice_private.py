@@ -261,7 +261,8 @@ class QVoicePrivate(QSharedData):
     """
     #  QVoicePrivate::QVoicePrivate()
     self._noteCreation(QVoicePrivate, lambda: Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZN13QVoicePrivateC1Ev'))
+        'QtTextToSpeech', 'ritual_ZN13QVoicePrivateC1Ev',
+    ))
 
   @overload(str, QLocale, QVoice.Gender, QVoice.Age, QVariant)
   def __init__(
@@ -304,8 +305,9 @@ class QVoicePrivate(QSharedData):
     self._noteCreation(QVoicePrivate, lambda: Rituals.callFrom(
         'QtTextToSpeech',
         'ritual_ZN13QVoicePrivateC1ERK7QStringRK7QLocaleN6QVoice6GenderENS6'
-        '_3AgeERK8QVariant', n, self._valueOf(l), g.value, a.value,
-        self._valueOf(d)))
+        '_3AgeERK8QVariant',
+        n, self._valueOf(l), g.value, a.value, self._valueOf(d),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVoicePrivate) -> None:
@@ -325,7 +327,8 @@ class QVoicePrivate(QSharedData):
     #  QVoicePrivate::QVoicePrivate(const QVoicePrivate &other)
     self._noteCreation(QVoicePrivate, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN13QVoicePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

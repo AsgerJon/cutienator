@@ -416,7 +416,8 @@ class Node(QQmlJS.Managed):
     """
     #  QQmlJS::AST::Node::Node()
     self._noteCreation(Node, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS3AST4NodeC1Ev', self._addressOf(pool)))
+        'QtQml', 'ritual_ZN6QQmlJS3AST4NodeC1Ev', self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,7 +660,8 @@ class Node(QQmlJS.Managed):
     #  void QQmlJS::AST::Node::accept(Node *node, BaseVisitor *visitor)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST4Node6acceptEPS1_PNS0_11BaseVisitorE',
-        CuteMixin._addressOf(node), CuteMixin._addressOf(visitor))
+        CuteMixin._addressOf(node), CuteMixin._addressOf(visitor),
+    )
 
   @overload(WAIT['QQmlJS.AST.BaseVisitor'])
   @overload(NoneType)
@@ -685,7 +687,7 @@ class Node(QQmlJS.Managed):
 #  Qt's 'QSet<QQmlJS::AST::Node *>': the set of QQmlJS::AST::Node, which
 #  'QSet[Node]' gives. It is made here, so that there is one as soon as there
 #  can be a QQmlJS::AST::Node.
-QSet.createKind(
+QSet.createSpecialization(
     Node, 'address',
     make='ritual_qset_make_QQmlJS__AST__Node_ptr',
     add='ritual_qset_add_QQmlJS__AST__Node_ptr',

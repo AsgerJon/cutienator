@@ -770,7 +770,8 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QDesignerWidgetDataBaseItemInterface, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev'))
+            'ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -798,7 +799,7 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 #  'QList[QDesignerWidgetDataBaseItemInterface]' gives. It is made here, so
 #  that there is one as soon as there can be a
 #  QDesignerWidgetDataBaseItemInterface.
-QList.createKind(
+QList.createSpecialization(
     QDesignerWidgetDataBaseItemInterface, 'address',
     make='ritual_list_make_QDesignerWidgetDataBaseItemInterface_ptr',
     add='ritual_list_add_QDesignerWidgetDataBaseItemInterface_ptr',

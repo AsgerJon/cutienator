@@ -104,7 +104,8 @@ class QQmlContextWrapper(QV4.Object):
     """
     #  const QV4::VTable *QV4::QQmlContextWrapper::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV418QQmlContextWrapper12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV418QQmlContextWrapper12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -129,7 +130,8 @@ class QQmlContextWrapper(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.EngineBase'])
@@ -163,7 +165,9 @@ class QQmlContextWrapper(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper20defaultInternalClassEPNS_10Engi'
-        'neBaseE', CuteMixin._addressOf(e))
+        'neBaseE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -269,7 +273,8 @@ class QQmlContextWrapper(QV4.Object):
         'opertyKeyEPKNS_5ValueEPbPS4_PNS_6LookupE',
         CuteMixin._addressOf(resource), CuteMixin._valueOf(id),
         CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
-        CuteMixin._addressOf(base), CuteMixin._addressOf(lookup))
+        CuteMixin._addressOf(base), CuteMixin._addressOf(lookup),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -316,9 +321,10 @@ class QQmlContextWrapper(QV4.Object):
     given = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper10virtualGetEPKNS_7ManagedENS_11P'
-        'ropertyKeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
-        ctypes.addressof(hasProperty))
+        'ropertyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -363,9 +369,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper10virtualPutEPNS_7ManagedENS_11Pr'
-        'opertyKeyERKNS_5ValueEPS4_', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
-        CuteMixin._addressOf(receiver))
+        'opertyKeyERKNS_5ValueEPS4_',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -412,7 +419,8 @@ class QQmlContextWrapper(QV4.Object):
         'ritual_ZN3QV418QQmlContextWrapper37resolveQmlContextPropertyLookup'
         'GetterEPNS_6LookupEPNS_15ExecutionEngineEPNS_5ValueE',
         CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(base))
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -455,8 +463,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper12lookupScriptEPNS_6LookupEPNS_15'
-        'ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        'ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -499,8 +509,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper15lookupSingletonEPNS_6LookupEPNS'
-        '_15ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        '_15ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -544,8 +556,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper20lookupValueSingletonEPNS_6Looku'
-        'pEPNS_15ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        'pEPNS_15ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -588,8 +602,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper14lookupIdObjectEPNS_6LookupEPNS_'
-        '15ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        '15ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -636,7 +652,8 @@ class QQmlContextWrapper(QV4.Object):
         'ritual_ZN3QV418QQmlContextWrapper29lookupIdObjectInParentContextEP'
         'NS_6LookupEPNS_15ExecutionEngineEPNS_5ValueE',
         CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(base))
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -681,8 +698,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper25lookupScopeObjectPropertyEPNS_6'
-        'LookupEPNS_15ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        'LookupEPNS_15ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -726,8 +745,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper23lookupScopeObjectMethodEPNS_6Lo'
-        'okupEPNS_15ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        'okupEPNS_15ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -774,7 +795,8 @@ class QQmlContextWrapper(QV4.Object):
         'ritual_ZN3QV418QQmlContextWrapper27lookupScopeFallbackPropertyEPNS'
         '_6LookupEPNS_15ExecutionEngineEPNS_5ValueE',
         CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(base))
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -821,7 +843,8 @@ class QQmlContextWrapper(QV4.Object):
         'ritual_ZN3QV418QQmlContextWrapper27lookupContextObjectPropertyEPNS'
         '_6LookupEPNS_15ExecutionEngineEPNS_5ValueE',
         CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(base))
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -866,8 +889,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper25lookupContextObjectMethodEPNS_6'
-        'LookupEPNS_15ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        'LookupEPNS_15ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -911,8 +936,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper20lookupInGlobalObjectEPNS_6Looku'
-        'pEPNS_15ExecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        'pEPNS_15ExecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -959,7 +986,8 @@ class QQmlContextWrapper(QV4.Object):
         'ritual_ZN3QV418QQmlContextWrapper30lookupInParentContextHierarchyE'
         'PNS_6LookupEPNS_15ExecutionEngineEPNS_5ValueE',
         CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(base))
+        CuteMixin._addressOf(base),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Lookup'], WAIT['QV4.ExecutionEngine'], QV4.Value)
@@ -1002,8 +1030,10 @@ class QQmlContextWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QQmlContextWrapper10lookupTypeEPNS_6LookupEPNS_15Ex'
-        'ecutionEngineEPNS_5ValueE', CuteMixin._addressOf(l),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(base))
+        'ecutionEngineEPNS_5ValueE',
+        CuteMixin._addressOf(l), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(base),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

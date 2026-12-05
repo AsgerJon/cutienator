@@ -79,3 +79,22 @@ void ritual_ZN19QScrollerProperties15setScrollMetricENS_12ScrollMetricERK8QVaria
 
 #endif  // QT_CONFIG(scroller)
 #endif  // QT_CONFIG(scroller)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(scroller)
+#if QT_CONFIG(scroller)
+
+//  QScrollerProperties &QScrollerProperties::operator=(const
+//      QScrollerProperties &sp)
+extern "C" Q_DECL_EXPORT
+QScrollerProperties *ritual_ZN19QScrollerPropertiesaSERKS_(
+    QScrollerProperties *self,
+    const QScrollerProperties *sp) {
+  return &(self->operator=(*sp));
+}
+
+#endif  // QT_CONFIG(scroller)
+#endif  // QT_CONFIG(scroller)

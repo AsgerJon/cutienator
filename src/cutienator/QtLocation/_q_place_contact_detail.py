@@ -228,7 +228,8 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     #      QPlaceContactDetail &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK19QPlaceContactDetailS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -259,7 +260,8 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     #      QPlaceContactDetail &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK19QPlaceContactDetailS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -286,7 +288,8 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceContactDetail::QPlaceContactDetail()
     self._noteCreation(QPlaceContactDetail, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN19QPlaceContactDetailC1Ev'))
+        'QtLocation', 'ritual_ZN19QPlaceContactDetailC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContactDetail) -> None:
@@ -309,7 +312,8 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPlaceContactDetail, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN19QPlaceContactDetailC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +367,7 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPlaceContactDetail>': the list of QPlaceContactDetail, which
 #  'QList[QPlaceContactDetail]' gives. It is made here, so that there is one
 #  as soon as there can be a QPlaceContactDetail.
-QList.createKind(
+QList.createSpecialization(
     QPlaceContactDetail, 'value',
     make='ritual_list_make_QPlaceContactDetail',
     add='ritual_list_add_QPlaceContactDetail',

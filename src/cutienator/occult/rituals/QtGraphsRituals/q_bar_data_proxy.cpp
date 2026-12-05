@@ -523,3 +523,105 @@ void ritual_ZN13QBarDataProxy15colCountChangedEx(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  int QBarDataProxy::qt_metacall(QMetaObject::Call a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN13QBarDataProxy11qt_metacallEN11QMetaObject4CallEiPPv(
+    QBarDataProxy *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  void QBarDataProxy::resetArray(QBarDataArray newArray)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy10resetArrayE5QListIS0_I12QBarDataItemEE(
+    QBarDataProxy *self,
+    const QList<QList<QBarDataItem>> *newArray) {
+  self->resetArray(*newArray);
+}
+
+//  void QBarDataProxy::resetArray(QBarDataArray newArray, QStringList
+//      rowLabels, QStringList columnLabels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy10resetArrayE5QListIS0_I12QBarDataItemEES0_I7QStringES5_(
+    QBarDataProxy *self,
+    const QList<QList<QBarDataItem>> *newArray,
+    const QList<QString> *rowLabels,
+    const QList<QString> *columnLabels) {
+  self->resetArray(*newArray, *rowLabels, *columnLabels);
+}
+
+//  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEE(
+    QBarDataProxy *self,
+    qsizetype rowIndex,
+    const QList<QList<QBarDataItem>> *rows) {
+  self->setRows(rowIndex, *rows);
+}
+
+//  void QBarDataProxy::setRows(qsizetype rowIndex, QBarDataArray rows,
+//      QStringList labels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEES0_I7QStringE(
+    QBarDataProxy *self,
+    qsizetype rowIndex,
+    const QList<QList<QBarDataItem>> *rows,
+    const QList<QString> *labels) {
+  self->setRows(rowIndex, *rows, *labels);
+}
+
+//  qsizetype QBarDataProxy::addRows(QBarDataArray rows)
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEE(
+    QBarDataProxy *self,
+    const QList<QList<QBarDataItem>> *rows) {
+  return self->addRows(*rows);
+}
+
+//  qsizetype QBarDataProxy::addRows(QBarDataArray rows, QStringList labels)
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEES0_I7QStringE(
+    QBarDataProxy *self,
+    const QList<QList<QBarDataItem>> *rows,
+    const QList<QString> *labels) {
+  return self->addRows(*rows, *labels);
+}
+
+//  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEE(
+    QBarDataProxy *self,
+    qsizetype rowIndex,
+    const QList<QList<QBarDataItem>> *rows) {
+  self->insertRows(rowIndex, *rows);
+}
+
+//  void QBarDataProxy::insertRows(qsizetype rowIndex, QBarDataArray rows,
+//      QStringList labels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEES0_I7QStringE(
+    QBarDataProxy *self,
+    qsizetype rowIndex,
+    const QList<QList<QBarDataItem>> *rows,
+    const QList<QString> *labels) {
+  self->insertRows(rowIndex, *rows, *labels);
+}
+
+//  void QBarDataProxy::seriesChanged(QBar3DSeries *series)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QBarDataProxy13seriesChangedEP12QBar3DSeries(
+    QBarDataProxy *self,
+    QBar3DSeries *series) {
+  self->seriesChanged(series);
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

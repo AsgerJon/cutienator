@@ -354,7 +354,8 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QOpcUaGenericStructValue &s)
     address = Rituals.callFrom(
         'QtOpcUa', 'ritual_Zls6QDebugRK24QOpcUaGenericStructValue',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -387,7 +388,8 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     #      QOpcUaGenericStructValue &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK24QOpcUaGenericStructValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -418,7 +420,8 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     #      QOpcUaGenericStructValue &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK24QOpcUaGenericStructValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -445,7 +448,8 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaGenericStructValue::QOpcUaGenericStructValue()
     self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN24QOpcUaGenericStructValueC1Ev'))
+        'QtOpcUa', 'ritual_ZN24QOpcUaGenericStructValueC1Ev',
+    ))
 
   @overload(str, str, QOpcUaStructureDefinition)
   def __init__(
@@ -482,7 +486,9 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN24QOpcUaGenericStructValueC1ERK7QStringS2_RK25QOpcUaStruc'
-        'tureDefinition', typeName, typeId, self._valueOf(definition)))
+        'tureDefinition',
+        typeName, typeId, self._valueOf(definition),
+    ))
 
   @overload(str, str, QOpcUaStructureDefinition, QHash[str, QVariant])
   def __init__(
@@ -526,8 +532,9 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN24QOpcUaGenericStructValueC1ERK7QStringS2_RK25QOpcUaStruc'
-        'tureDefinitionRK5QHashIS0_8QVariantE', typeName, typeId,
-        self._valueOf(definition), self._valueOf(fields)))
+        'tureDefinitionRK5QHashIS0_8QVariantE',
+        typeName, typeId, self._valueOf(definition), self._valueOf(fields),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaGenericStructValue) -> None:
@@ -550,7 +557,8 @@ class QOpcUaGenericStructValue(CuteMixin, metaclass=MetaCute):
     #      QOpcUaGenericStructValue &other)
     self._noteCreation(QOpcUaGenericStructValue, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN24QOpcUaGenericStructValueC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

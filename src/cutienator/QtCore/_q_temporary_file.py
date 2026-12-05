@@ -119,7 +119,8 @@ class QTemporaryFile(QFile):
     #  QString QTemporaryFile::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -148,7 +149,8 @@ class QTemporaryFile(QFile):
     #      &fileName)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFile16createNativeFileERK7QString',
-        fileName)
+        fileName,
+    )
     return QTemporaryFile._cuteAt(address)
 
   @staticmethod
@@ -178,7 +180,8 @@ class QTemporaryFile(QFile):
     #  QTemporaryFile *QTemporaryFile::createNativeFile(QFile &file)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFile16createNativeFileER5QFile',
-        CuteMixin._addressOf(file))
+        CuteMixin._addressOf(file),
+    )
     return QTemporaryFile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,7 +330,8 @@ class QTemporaryFile(QFile):
     """
     #  QTemporaryFile::QTemporaryFile()
     self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QTemporaryFileC1Ev'))
+        'QtCore', 'ritual_ZN14QTemporaryFileC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, templateName: str) -> None:
@@ -345,7 +349,8 @@ class QTemporaryFile(QFile):
     """
     #  QTemporaryFile::QTemporaryFile(const QString &templateName)
     self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QTemporaryFileC1ERK7QString', templateName))
+        'QtCore', 'ritual_ZN14QTemporaryFileC1ERK7QString', templateName,
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -366,7 +371,8 @@ class QTemporaryFile(QFile):
     #  QTemporaryFile::QTemporaryFile(QObject *parent)
     self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFileC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, QObject)
   @overload(str, NoneType)
@@ -392,7 +398,8 @@ class QTemporaryFile(QFile):
     #      *parent)
     self._noteCreation(QTemporaryFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QTemporaryFileC1ERK7QStringP7QObject',
-        templateName, self._addressOf(parent, 'QObject')))
+        templateName, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

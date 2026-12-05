@@ -232,7 +232,8 @@ class QGles2SamplerDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QGles2SamplerDescription::QGles2SamplerDescription()
     self._noteCreation(QGles2SamplerDescription, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QGles2SamplerDescriptionC1Ev'))
+        'QtGui', 'ritual_ZN24QGles2SamplerDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGles2SamplerDescription) -> None:
@@ -255,7 +256,8 @@ class QGles2SamplerDescription(CuteMixin, metaclass=MetaCute):
     #      QGles2SamplerDescription &other)
     self._noteCreation(QGles2SamplerDescription, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QGles2SamplerDescriptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

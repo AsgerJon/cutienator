@@ -631,3 +631,18 @@ void ritual_set_18qdesigner_internal24QDesignerPromotionDialog23m_lastSelectedBa
     const QString *value) {
   self->m_lastSelectedBaseClass = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDesignerWidgetDataBaseItemInterface
+//      *qdesigner_internal::QDesignerPromotionDialog::databaseItemAt(const
+//      QItemSelection &a0, unsigned int &flags) const
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetDataBaseItemInterface *ritual_ZNK18qdesigner_internal24QDesignerPromotionDialog14databaseItemAtERK14QItemSelectionRj(
+    const qdesigner_internal::QDesignerPromotionDialog *self,
+    const QItemSelection *a0,
+    unsigned int *flags) {
+  return self->databaseItemAt(*a0, *flags);
+}

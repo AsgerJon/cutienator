@@ -44,8 +44,8 @@ class QList(CuteMixin, metaclass=MetaCute):
   ------------------------------------
 
   - The class of a specialization that holds a class of Qt is completed at
-    the end of the file of that class, by 'createKind': there it learns
-    its class and its rituals. It is made there as well, unless a
+    the end of the file of that class, by 'createSpecialization': there it
+    learns its class and its rituals. It is made there as well, unless a
     class body named it before, as 'QList[QUrl]' with QUrl still a
     'WAIT'; then it was made on that line, by the name alone.
   - The list of text is 'QStringList', as Qt names it, in a file of its
@@ -119,18 +119,19 @@ class QList(CuteMixin, metaclass=MetaCute):
   __list_rituals__: Optional[Dict[str, str]] = None
   #  In a list of lists named before the class its inner list holds was
   #  brought in: the inner specialization, completed first.
-  __inner_kind__: Optional[type] = None
+  __inner_specialization__: Optional[type] = None
   #  On 'QList' itself: the class of each specialization collected so far,
   #  under the name of what the specialization holds.
-  __list_kinds__: Optional[Dict[str, type]] = None
+  __list_specializations__: Optional[Dict[str, type]] = None
   #  The specializations that hold no class of Qt, each under the name of
   #  what it holds, with the name it has in QtCore. They are brought in when
   #  asked for.
-  __plain_kinds__ = {'str': 'QStringList'}
+  __plain_specializations__ = {'str': 'QStringList'}
   #  The specializations of lists of numbers, under each name Qt writes the
-  #  number by, as 'ListExpert.getNumberKinds' of the dev tooling has them:
-  #  the name of the specialization, its name in Python, the class of Python
-  #  its elements are, and the classes of Python it takes for an element.
+  #  number by, as 'ListExpert.getNumberSpecializations' of the dev tooling
+  #  has them: the name of the specialization, its name in Python, the
+  #  class of Python its elements are, and the classes of Python it takes
+  #  for an element.
   __number_names__ = {
       'int': 'int', 'qint32': 'int', 'int32_t': 'int', 'GLint': 'int',
       'GLsizei': 'int',
@@ -155,7 +156,7 @@ class QList(CuteMixin, metaclass=MetaCute):
   #  For each type of number: the C++ name it has in 'QList<...>', the
   #  name of its class in Python, and the classes of Python it takes for
   #  an element.
-  __number_kinds__ = {
+  __number_specializations__ = {
       'int': ('int', 'QList[int]', (int,)),
       'qreal': ('qreal', 'QList[float]', (float, int)),
       'float': ('float', "QList['float']", (float, int)),
@@ -204,7 +205,7 @@ class QList(CuteMixin, metaclass=MetaCute):
       return element.getWaitingName()
     if not isinstance(element, type):
       return None
-    if QList._isListKind(element):
+    if QList._isListSpecialization(element):
       return 'QList<%s>' % element.__element_name__
     qtClass = element.__dict__.get('__qt_class__', None)
     if isinstance(qtClass, str):
@@ -217,7 +218,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     return element.__name__
 
   @staticmethod
-  def _isListKind(element: Any) -> bool:
+  def _isListSpecialization(element: Any) -> bool:
     """Says whether something is the class of one specialization of a
     list, as 'QList[QUrl]', which a list of lists holds."""
     if not isinstance(element, type) or not issubclass(element, QList):
@@ -225,16 +226,16 @@ class QList(CuteMixin, metaclass=MetaCute):
     return False if element.__element_name__ is None else True
 
   @classmethod
-  def _getKinds(cls) -> Dict[str, type]:
+  def _getSpecializations(cls) -> Dict[str, type]:
     """Gives the classes of the specializations collected so far, each
     under the name of what it holds. Kept on 'QList' itself, since a program
     has one such table."""
-    if QList.__list_kinds__ is None:
-      type.__setattr__(QList, '__list_kinds__', dict())
-    return QList.__list_kinds__
+    if QList.__list_specializations__ is None:
+      type.__setattr__(QList, '__list_specializations__', dict())
+    return QList.__list_specializations__
 
   @classmethod
-  def _getKind(cls) -> type:
+  def _getSpecialization(cls) -> type:
     """
     Gives the specialization a class of lists is of: the class
     itself, or the specialization it is built on.
@@ -253,15 +254,15 @@ class QList(CuteMixin, metaclass=MetaCute):
     raise TypeError(' '.join(infoSpec.split()))
 
   @classmethod
-  def _getMadeKind(cls) -> type:
+  def _getMadeSpecialization(cls) -> type:
     """
     Gives the specialization a class of lists is of, completed: it
     knows the class it holds and its rituals.
 
     A specialization a class body named before the class it holds was
     brought in knows only the name of that class. The file of the class is
-    brought in here, and ends with 'createKind', which completes the
-    specialization.
+    brought in here, and ends with 'createSpecialization', which completes
+    the specialization.
 
     Raises
     ------
@@ -271,12 +272,12 @@ class QList(CuteMixin, metaclass=MetaCute):
       name, or its file completes no such specialization: Qt has no list of
       it.
     """
-    kind = cls._getKind()
-    inner = kind.__dict__.get('__inner_kind__', None)
+    kind = cls._getSpecialization()
+    inner = kind.__dict__.get('__inner_specialization__', None)
     if kind.__element_class__ is None and inner is not None:
       #  A list of lists is completed in the file of the class the list
       #  it holds holds, which completing that list brings in.
-      inner._getMadeKind()
+      inner._getMadeSpecialization()
     elif kind.__element_class__ is None:
       #  The specialization of a class Qt writes inside another is completed
       #  in the file of the outer class, which bringing in the inner one
@@ -339,23 +340,24 @@ class QList(CuteMixin, metaclass=MetaCute):
     if isinstance(element, str):
       if element not in cls.__number_names__:
         raise TypeError(infoSpec % element)
-      return cls._getNumberKind(cls.__number_names__[element])
+      return cls._getNumberSpecialization(cls.__number_names__[element])
     if isinstance(element, type) and element in cls.__python_numbers__:
-      return cls._getNumberKind(cls.__python_numbers__[element])
+      return cls._getNumberSpecialization(cls.__python_numbers__[element])
     late = isinstance(element, WAIT)
-    nested = cls._isListKind(element)
+    nested = cls._isListSpecialization(element)
     if nested and element.__element_class__ is None:
       #  A list of lists of a class not brought in yet.
       late = True
     name = cls._findKey(element)
     if name is None:
       raise TypeError(infoSpec % (element,))
-    kinds = cls._getKinds()
-    if name not in kinds and name in cls.__plain_kinds__:
+    kinds = cls._getSpecializations()
+    if name not in kinds and name in cls.__plain_specializations__:
       package = importlib.import_module('..QtCore', __package__)
-      getattr(package, cls.__plain_kinds__[name])
+      getattr(package, cls.__plain_specializations__[name])
     if name not in kinds and late:
-      kinds[name] = cls._createNamedKind(name, element if nested else None)
+      kinds[name] = cls._createNamedSpecialization(
+          name, element if nested else None)
     try:
       kind = kinds[name]
     except KeyError:
@@ -409,7 +411,7 @@ class QList(CuteMixin, metaclass=MetaCute):
   def __str__(self) -> str:
     """Shows the list as it is made: its specialization and its elements."""
     shown = ', '.join(str(element) for element in self)
-    return '%s([%s])' % (self._getKind().__name__, shown)
+    return '%s([%s])' % (self._getSpecialization().__name__, shown)
 
   __repr__ = __str__
 
@@ -418,16 +420,16 @@ class QList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
-  def _getNumberKind(cls, kindName: str) -> type:
+  def _getNumberSpecialization(cls, kindName: str) -> type:
     """Gives the class of the lists of one type of number, as 'int' or
     'quint32', making it at the first call. Its rituals are QtCore's."""
-    kinds = cls._getKinds()
+    kinds = cls._getSpecializations()
     key = 'number %s' % kindName
     try:
       return kinds[key]
     except KeyError:
       pass
-    cppName, pythonName, taken = cls.__number_kinds__[kindName]
+    cppName, pythonName, taken = cls.__number_specializations__[kindName]
     space = dict(
         __qt_class__='QList<%s>' % cppName, __element_name__=key,
         __element_class__=taken[0], __element_crossing__='number',
@@ -442,20 +444,20 @@ class QList(CuteMixin, metaclass=MetaCute):
     return kind
 
   @classmethod
-  def _createNamedKind(cls, name: str, inner: Any = None) -> type:
+  def _createNamedSpecialization(cls, name: str, inner: Any = None) -> type:
     """Makes the class of the lists of one specialization by the name of the
     class it holds alone, or for a list of lists by the specialization
-    it holds, 'inner'. 'createKind' completes it."""
+    it holds, 'inner'. 'createSpecialization' completes it."""
     if inner is None:
       space = dict(__qt_class__='QList<%s>' % name, __element_name__=name)
       return type(cls)('QList[%s]' % name, (cls,), space)
     space = dict(
         __qt_class__='QList<%s>' % inner.__qt_class__,
-        __element_name__=name, __inner_kind__=inner)
+        __element_name__=name, __inner_specialization__=inner)
     return type(cls)('QList[%s]' % inner.__name__, (cls,), space)
 
   @classmethod
-  def createKind(
+  def createSpecialization(
       cls,
       element: type,
       crossing: str,
@@ -492,12 +494,12 @@ class QList(CuteMixin, metaclass=MetaCute):
     type
       The class of the specialization, which 'QList[element]' gives.
     """
-    kinds = cls._getKinds()
+    kinds = cls._getSpecializations()
     key = cls._findKey(element)
     try:
       kind = kinds[key]
     except KeyError:
-      kind = cls._createNamedKind(
+      kind = cls._createNamedSpecialization(
           key, element if crossing == 'list' else None)
       kinds[key] = kind
     type.__setattr__(kind, '__element_class__', element)
@@ -513,7 +515,7 @@ class QList(CuteMixin, metaclass=MetaCute):
   def collect(cls, kind: type) -> type:
     """Collects the specialization written by hand, as 'QStringList',
     under the name of what it holds, and gives it back."""
-    cls._getKinds()[kind.__element_name__] = kind
+    cls._getSpecializations()[kind.__element_name__] = kind
     return kind
 
   @classmethod
@@ -526,7 +528,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     """
     if cls.__element_name__ is None:
       return super()._getPartName()
-    kind = cls._getMadeKind()
+    kind = cls._getMadeSpecialization()
     if kind.__element_crossing__ in ('text', 'number'):
       return 'QtCore'
     return CuteMixin._findPartOf(kind.__element_class__)
@@ -536,13 +538,13 @@ class QList(CuteMixin, metaclass=MetaCute):
     """Gives a new list around a C++ list a ritual made for Python, as
     'CuteMixin._cuteOwning' does, completing the specialization first if need
     be."""
-    cls._getMadeKind()
+    cls._getMadeSpecialization()
     return super()._cuteOwning(address)
 
   @overload()
   def __init__(self) -> None:
     """Makes an empty list. The C++ list is made at the first use."""
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     make = kind.__list_rituals__['make']
     self._noteCreation(
         kind, lambda: Rituals.callFrom(kind._getPartName(), make))
@@ -561,7 +563,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     TypeError
       An element is not of what the specialization holds.
     """
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     rituals = kind.__list_rituals__
     elements = [self._fitElement(element) for element in elements]
     handed = [self._handOver(element) for element in elements]
@@ -589,7 +591,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     for, made of its elements: 'QList[QList[QUrl]]([[url], []])'. The
     caller keeps it for as long as its address is used. Anything else
     is given back as it is."""
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     if kind.__element_crossing__ != 'list':
       return element
     if not isinstance(element, (list, tuple)):
@@ -607,7 +609,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     TypeError
       The element is not of what the specialization holds.
     """
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     wanted, crossing = kind.__element_class__, kind.__element_crossing__
     taken = kind.__dict__.get('__number_classes__', None) or (wanted,)
     if not isinstance(element, taken):
@@ -629,7 +631,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     element: a new cute object around a copy, the cute object standing
     for an address, the member of an enum, or the text or number
     itself."""
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     wanted, crossing = kind.__element_class__, kind.__element_crossing__
     if crossing in ('value', 'list'):
       return wanted._cuteOwning(given)
@@ -657,7 +659,8 @@ class QList(CuteMixin, metaclass=MetaCute):
 
   def size(self) -> int:
     """Calls Qt's 'qsizetype QList::size() const'."""
-    return self.uglySide.call(self._getMadeKind().__list_rituals__['size'])
+    rituals = self._getMadeSpecialization().__list_rituals__
+    return self.uglySide.call(rituals['size'])
 
   def at(self, index: int) -> Any:
     """
@@ -682,7 +685,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     if not 0 <= index < size:
       infoSpec = """The list has %d elements and no place %d."""
       raise IndexError(infoSpec % (size, index))
-    ritual = self._getMadeKind().__list_rituals__['at']
+    ritual = self._getMadeSpecialization().__list_rituals__['at']
     return self._takeBack(self.uglySide.call(ritual, index))
 
   def append(self, element: Any) -> None:
@@ -695,7 +698,7 @@ class QList(CuteMixin, metaclass=MetaCute):
     TypeError
       The element is not of what the specialization holds.
     """
-    ritual = self._getMadeKind().__list_rituals__['add']
+    ritual = self._getMadeSpecialization().__list_rituals__['add']
     #  A list made here of a list of Python is kept until Qt copied it.
     element = self._fitElement(element)
     self.uglySide.call(ritual, self._handOver(element))

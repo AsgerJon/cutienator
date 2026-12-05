@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -149,7 +149,8 @@ class QGeoTiledMapReply(QObject):
     #  QString QGeoTiledMapReply::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QGeoTiledMapReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,7 +506,8 @@ class QGeoTiledMapReply(QObject):
     self._noteCreation(QGeoTiledMapReply, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QGeoTiledMapReplyC1ERK12QGeoTileSpecP7QObject',
-        self._valueOf(spec), self._addressOf(parent, 'QObject')))
+        self._valueOf(spec), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Error, str)
   @overload(Error, str, QObject)
@@ -542,7 +544,8 @@ class QGeoTiledMapReply(QObject):
     self._noteCreation(QGeoTiledMapReply, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QGeoTiledMapReplyC1ENS_5ErrorERK7QStringP7QObject',
-        error.value, errorString, self._addressOf(parent, 'QObject')))
+        error.value, errorString, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -621,3 +624,21 @@ class QGeoTiledMapReply(QObject):
         'ritual_ZN17QGeoTiledMapReply13errorOccurredENS_5ErrorERK7QString',
         error.value, errorString,
     )
+
+
+#  Qt's 'QHash<QGeoTileSpec, QGeoTiledMapReply *>', which
+#  'QHash[QGeoTileSpec, QGeoTiledMapReply]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from . import QGeoTileSpec
+QHash.createSpecialization(
+    QGeoTileSpec, QGeoTiledMapReply, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+    put='ritual_map_put_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+    size='ritual_map_size_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+    key='ritual_map_key_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+    value='ritual_map_value_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+    has='ritual_map_has_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+    get='ritual_map_get_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+    drop='ritual_map_drop_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr',
+)

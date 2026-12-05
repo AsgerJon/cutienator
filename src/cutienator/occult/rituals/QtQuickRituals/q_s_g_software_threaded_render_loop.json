@@ -148,6 +148,12 @@
     ],
     "ritual_set_29QSGSoftwareThreadedRenderLoop13lockedForSync": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_29QSGSoftwareThreadedRenderLoop9m_windows": [
+      "address", "address"
+    ],
+    "ritual_set_29QSGSoftwareThreadedRenderLoop9m_windows": [
+      "nothing", "address", "address"
     ]
   }
 }

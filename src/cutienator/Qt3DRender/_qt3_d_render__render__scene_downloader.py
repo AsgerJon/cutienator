@@ -250,8 +250,10 @@ class SceneDownloader(Qt3DCore.QDownloadRequest):
     self._noteCreation(SceneDownloader, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15SceneDownloaderC1ERK4QUrlN8Qt3DCore7'
-        'QNodeIdEPNS0_12SceneManagerE', self._valueOf(source),
-        self._valueOf(sceneComponent), self._addressOf(manager)))
+        'QNodeIdEPNS0_12SceneManagerE',
+        self._valueOf(source), self._valueOf(sceneComponent),
+        self._addressOf(manager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: SceneDownloader) -> None:
@@ -276,7 +278,8 @@ class SceneDownloader(Qt3DCore.QDownloadRequest):
     self._noteCreation(SceneDownloader, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15SceneDownloaderC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

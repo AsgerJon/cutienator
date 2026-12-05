@@ -56,3 +56,13 @@ void ritual_set_13QDirEntryInfo8Iterator8fileInfo(
     const QFileInfo *value) {
   self->fileInfo = value ? std::optional<QFileInfo>(*value) : std::optional<QFileInfo>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDirEntryInfo::Iterator::~Iterator()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QDirEntryInfo8IteratorD1Ev(QDirEntryInfo::Iterator *self) {
+  delete self;
+}

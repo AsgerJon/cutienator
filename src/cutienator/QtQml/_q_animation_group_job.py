@@ -237,7 +237,8 @@ class QAnimationGroupJob(QAbstractAnimationJob):
     """
     #  QAnimationGroupJob::QAnimationGroupJob()
     self._noteCreation(QAnimationGroupJob, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QAnimationGroupJobC1Ev'))
+        'QtQml', 'ritual_ZN18QAnimationGroupJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

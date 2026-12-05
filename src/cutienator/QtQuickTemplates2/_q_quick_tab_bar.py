@@ -148,7 +148,8 @@ class QQuickTabBar(QQuickContainer):
     #  QString QQuickTabBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickTabBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -182,7 +183,8 @@ class QQuickTabBar(QQuickContainer):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN12QQuickTabBar21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickTabBarAttached
     return QQuickTabBarAttached._cuteAt(address)
 
@@ -360,7 +362,8 @@ class QQuickTabBar(QQuickContainer):
     #  QQuickTabBar::QQuickTabBar(QQuickItem *parent)
     self._noteCreation(QQuickTabBar, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickTabBarC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

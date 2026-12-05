@@ -292,6 +292,37 @@
     ],
     "ritual_own_ZNK18QRhiImplementation29enumerateAdaptersBeforeCreateEP17QRhiNativeHandles": [
       "address", "address", "address"
+    ],
+    "ritual_ZN18QRhiImplementation19beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE": [
+      "nothing", "address", "address", "address", "int", "address"
+    ],
+    "ritual_ZN18QRhiImplementation14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE": [
+      "nothing", "address", "address", "int", "int", "address", "address", "unsigned int", "int"
+    ],
+    "ritual_ZN18QRhiImplementation18addCleanupCallbackERKSt8functionIFvP4QRhiEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN18QRhiImplementation18addCleanupCallbackEPKvRKSt8functionIFvP4QRhiEE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN18QRhiImplementation21removeCleanupCallbackEPKv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN18QRhiImplementation25shaderResourceBindingDataER25QRhiShaderResourceBinding": [
+      "address", "address"
+    ],
+    "ritual_get_18QRhiImplementation9resources": ["address", "address"],
+    "ritual_set_18QRhiImplementation9resources": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QRhiImplementation22pendingDeleteResources": [
+      "address", "address"
+    ],
+    "ritual_set_18QRhiImplementation22pendingDeleteResources": [
+      "nothing", "address", "address"
     ]
   }
 }

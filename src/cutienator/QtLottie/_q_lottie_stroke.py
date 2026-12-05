@@ -407,7 +407,8 @@ class QLottieStroke(QLottieShape):
     """
     #  QLottieStroke::QLottieStroke(const QLottieStroke &other)
     self._noteCreation(QLottieStroke, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN13QLottieStrokeC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN13QLottieStrokeC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -429,7 +430,8 @@ class QLottieStroke(QLottieShape):
     #  QLottieStroke::QLottieStroke(QLottieBase *parent)
     self._noteCreation(QLottieStroke, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN13QLottieStrokeC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

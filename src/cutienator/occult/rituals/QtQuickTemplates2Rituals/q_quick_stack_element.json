@@ -94,6 +94,16 @@
     "ritual_qset_at_QQuickStackElement_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QQuickStackElement_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QQuickStackElement_ptr": ["nothing", "address"],
+    "ritual_ZN18QQuickStackElement8setIndexEi": ["nothing", "address", "int"],
+    "ritual_ZN18QQuickStackElement7setViewEP15QQuickStackView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN18QQuickStackElement9setStatusEN15QQuickStackView6StatusE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN18QQuickStackElement10setVisibleEb": [
+      "nothing", "address", "bool"
+    ]
   }
 }

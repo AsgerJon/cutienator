@@ -148,7 +148,8 @@ class QQmlAbstractDelegateComponent(QQmlComponent):
     #      *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN29QQmlAbstractDelegateComponent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,7 +379,8 @@ class QQmlAbstractDelegateComponent(QQmlComponent):
         QQmlAbstractDelegateComponent, lambda: Rituals.callFrom(
             'QtQmlModels',
             'ritual_ZN29QQmlAbstractDelegateComponentC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

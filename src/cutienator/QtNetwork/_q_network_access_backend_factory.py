@@ -131,7 +131,8 @@ class QNetworkAccessBackendFactory(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN28QNetworkAccessBackendFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,7 +285,8 @@ class QNetworkAccessBackendFactory(QObject):
     #  QNetworkAccessBackendFactory::QNetworkAccessBackendFactory()
     self._noteCreation(
         QNetworkAccessBackendFactory, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN28QNetworkAccessBackendFactoryC1Ev'))
+            'QtNetwork', 'ritual_ZN28QNetworkAccessBackendFactoryC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

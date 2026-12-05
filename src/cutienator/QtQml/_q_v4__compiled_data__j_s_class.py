@@ -82,7 +82,8 @@ class JSClass(CuteMixin, metaclass=MetaCute):
     #  int QV4::CompiledData::JSClass::calculateSize(int nMembers)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData7JSClass13calculateSizeEi',
-        nMembers)
+        nMembers,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,7 +149,8 @@ class JSClass(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::JSClass::JSClass()
     self._noteCreation(JSClass, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData7JSClassC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData7JSClassC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: JSClass) -> None:
@@ -170,7 +172,8 @@ class JSClass(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(JSClass, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData7JSClassC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -227,7 +227,8 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
     """
     #  QVulkanLayer::QVulkanLayer()
     self._noteCreation(QVulkanLayer, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QVulkanLayerC1Ev'))
+        'QtGui', 'ritual_ZN12QVulkanLayerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVulkanLayer) -> None:
@@ -246,7 +247,8 @@ class QVulkanLayer(CuteMixin, metaclass=MetaCute):
     """
     #  QVulkanLayer::QVulkanLayer(const QVulkanLayer &other)
     self._noteCreation(QVulkanLayer, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QVulkanLayerC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QVulkanLayerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

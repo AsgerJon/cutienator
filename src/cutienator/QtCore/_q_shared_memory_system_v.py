@@ -112,7 +112,8 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QSharedMemorySystemV8supportsEN13QNativeIpcKey4TypeE',
-        type.value)
+        type.value,
+    )
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -124,7 +125,8 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSharedMemorySystemV::runtimeSupportCheck()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QSharedMemorySystemV19runtimeSupportCheckEv')
+        'QtCore', 'ritual_ZN20QSharedMemorySystemV19runtimeSupportCheckEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,7 +249,8 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
     """
     #  QSharedMemorySystemV::QSharedMemorySystemV()
     self._noteCreation(QSharedMemorySystemV, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QSharedMemorySystemVC1Ev'))
+        'QtCore', 'ritual_ZN20QSharedMemorySystemVC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSharedMemorySystemV) -> None:
@@ -270,7 +273,8 @@ class QSharedMemorySystemV(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSharedMemorySystemV, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QSharedMemorySystemVC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

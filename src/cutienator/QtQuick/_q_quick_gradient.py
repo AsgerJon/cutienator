@@ -147,7 +147,8 @@ class QQuickGradient(QObject):
     #  QString QQuickGradient::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickGradient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -166,7 +167,8 @@ class QQuickGradient(QObject):
     """
     #  const QMetaObject *QQuickGradient::qmlExtendedNamespace()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickGradient20qmlExtendedNamespaceEv')
+        'QtQuick', 'ritual_ZN14QQuickGradient20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -361,7 +363,8 @@ class QQuickGradient(QObject):
     #  QQuickGradient::QQuickGradient(QObject *parent)
     self._noteCreation(QQuickGradient, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickGradientC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +440,7 @@ class QQuickGradient(QObject):
 #  Qt's 'QList<QQuickGradient *>': the list of QQuickGradient, which
 #  'QList[QQuickGradient]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickGradient.
-QList.createKind(
+QList.createSpecialization(
     QQuickGradient, 'address',
     make='ritual_list_make_QQuickGradient_ptr',
     add='ritual_list_add_QQuickGradient_ptr',

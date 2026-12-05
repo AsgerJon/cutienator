@@ -226,7 +226,8 @@ class MutableData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MutableData, lambda: Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate11MutableDataC1EjN10QJsonValue4TypeE',
-        reserved, valueType.value))
+        reserved, valueType.value,
+    ))
 
   @overload(object, int)
   def __init__(self, raw: object, a: int) -> None:
@@ -255,7 +256,8 @@ class MutableData(CuteMixin, metaclass=MetaCute):
     raw = self._memoryOf(raw, ctypes.c_char, True)
     self._noteCreation(MutableData, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate11MutableDataC1EPcj',
-        raw[0], a))
+        raw[0], a,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

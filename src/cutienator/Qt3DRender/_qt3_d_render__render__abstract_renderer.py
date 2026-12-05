@@ -17,10 +17,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
-from ..QtCore import QStringList
+from ..QtCore import QHash, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -73,7 +75,10 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   'shareContext', 'contextInfo', 'containsGeneratedShaderGraph',
   'cachedGeneratedShaderGraph', 'insertGeneratedShaderGraph',
   'removeGeneratedShaderGraph'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's Qt3DRender::Render::AbstractRenderer that Python can read are
+  attributes, 1 in all: 'm_cachedGeneratedShaderGraphes'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -505,12 +510,39 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::AbstractRenderer, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_cachedGeneratedShaderGraphes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedGeneratedShaderGraphes.GET
+  def _getM_cachedGeneratedShaderGraphes(
+      self,
+  ) -> QHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, QByteArray>
+    Qt3DRender::Render::AbstractRenderer::m_cachedGeneratedShaderGraphes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::AbstractRenderer. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<QByteArray, QByteArray>
+    #      Qt3DRender::Render::AbstractRenderer::
+    #      m_cachedGeneratedShaderGraphes
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render16AbstractRenderer30m_cachedGenerate'
+        'dShaderGraphes',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteInside(address, self)
 
   @abstract
   def api(self) -> Qt3DRender.API:
@@ -851,6 +883,31 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedGeneratedShaderGraphes.SET
+  def _setM_cachedGeneratedShaderGraphes(
+      self,
+      value: QHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, QByteArray>
+    Qt3DRender::Render::AbstractRenderer::m_cachedGeneratedShaderGraphes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_cachedGeneratedShaderGraphes', value, QHash[QByteArray, QByteArray])
+    #  writes the data member QHash<QByteArray, QByteArray>
+    #      Qt3DRender::Render::AbstractRenderer::
+    #      m_cachedGeneratedShaderGraphes
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render16AbstractRenderer30m_cachedGenerate'
+        'dShaderGraphes',
+        self._valueOf(value),
+    )
 
   @overload(RenderDriver)
   @abstract

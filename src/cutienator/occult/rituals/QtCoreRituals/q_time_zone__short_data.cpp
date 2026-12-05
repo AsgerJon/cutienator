@@ -57,3 +57,13 @@ void ritual_set_9QTimeZone9ShortData6offset(
     qintptr value) {
   self->offset = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QTimeZone::ShortData::~ShortData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QTimeZone9ShortDataD1Ev(QTimeZone::ShortData *self) {
+  delete self;
+}

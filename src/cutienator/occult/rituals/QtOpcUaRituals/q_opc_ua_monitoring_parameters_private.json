@@ -113,6 +113,12 @@
     ],
     "ritual_set_33QOpcUaMonitoringParametersPrivate6shared": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_33QOpcUaMonitoringParametersPrivate16triggeredItemIds": [
+      "address", "address"
+    ],
+    "ritual_set_33QOpcUaMonitoringParametersPrivate16triggeredItemIds": [
+      "nothing", "address", "address"
     ]
   }
 }

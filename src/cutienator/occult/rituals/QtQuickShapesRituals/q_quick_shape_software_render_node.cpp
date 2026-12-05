@@ -358,3 +358,26 @@ void ritual_set_29QQuickShapeSoftwareRenderNode14m_boundingRect(
     const QRectF *value) {
   self->m_boundingRect = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<ShapePathRenderData>
+//      QQuickShapeSoftwareRenderNode::m_sp
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *ritual_get_29QQuickShapeSoftwareRenderNode4m_sp(
+    QQuickShapeSoftwareRenderNode *self) {
+  return &self->m_sp;
+}
+
+//  writes the data member QList<ShapePathRenderData>
+//      QQuickShapeSoftwareRenderNode::m_sp
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickShapeSoftwareRenderNode4m_sp(
+    QQuickShapeSoftwareRenderNode *self,
+    const QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *value) {
+  self->m_sp = *value;
+}

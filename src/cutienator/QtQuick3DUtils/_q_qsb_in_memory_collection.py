@@ -136,7 +136,8 @@ class QQsbInMemoryCollection(QQsbCollection):
     """
     #  QQsbInMemoryCollection::QQsbInMemoryCollection()
     self._noteCreation(QQsbInMemoryCollection, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN22QQsbInMemoryCollectionC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN22QQsbInMemoryCollectionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

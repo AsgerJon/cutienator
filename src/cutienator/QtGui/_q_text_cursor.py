@@ -887,7 +887,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     """
     #  QTextCursor::QTextCursor()
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextCursorC1Ev'))
+        'QtGui', 'ritual_ZN11QTextCursorC1Ev',
+    ))
 
   @overload(QTextDocument)
   @overload(NoneType)
@@ -908,7 +909,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     #  QTextCursor::QTextCursor(QTextDocument *document)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1EP13QTextDocument',
-        self._addressOf(document)))
+        self._addressOf(document),
+    ))
 
   @overload(QTextDocumentPrivate, int)
   @overload(NoneType, int)
@@ -933,7 +935,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     #  QTextCursor::QTextCursor(QTextDocumentPrivate *p, int pos)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1EP20QTextDocumentPrivatei',
-        self._addressOf(p), pos))
+        self._addressOf(p), pos,
+    ))
 
   @overload(QTextCursorPrivate)
   def __init__(self, d: Optional[QTextCursorPrivate]) -> None:
@@ -954,7 +957,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     #  QTextCursor::QTextCursor(QTextCursorPrivate *d)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1EP18QTextCursorPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   @overload(QTextFrame)
   def __init__(self, frame: Optional[QTextFrame]) -> None:
@@ -974,7 +978,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     #  QTextCursor::QTextCursor(QTextFrame *frame)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1EP10QTextFrame',
-        self._addressOf(frame)))
+        self._addressOf(frame),
+    ))
 
   @overload(QTextBlock)
   def __init__(self, block: QTextBlock) -> None:
@@ -994,7 +999,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     #  QTextCursor::QTextCursor(const QTextBlock &block)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextCursorC1ERK10QTextBlock',
-        self._valueOf(block)))
+        self._valueOf(block),
+    ))
 
   @overload(THIS)
   def __init__(self, cursor: QTextCursor) -> None:
@@ -1013,7 +1019,8 @@ class QTextCursor(CuteMixin, metaclass=MetaCute):
     """
     #  QTextCursor::QTextCursor(const QTextCursor &cursor)
     self._noteCreation(QTextCursor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextCursorC1ERKS_', self._valueOf(cursor)))
+        'QtGui', 'ritual_ZN11QTextCursorC1ERKS_', self._valueOf(cursor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -213,3 +213,24 @@ void ritual_set_14QXmlAttributes8unusable(
   self->unusable = value;
 }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member AttributeList QXmlAttributes::attList
+extern "C" Q_DECL_EXPORT
+QList<QXmlAttributes::Attribute> *ritual_get_14QXmlAttributes7attList(
+    QXmlAttributes *self) {
+  return &self->attList;
+}
+
+//  writes the data member AttributeList QXmlAttributes::attList
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QXmlAttributes7attList(
+    QXmlAttributes *self,
+    const QList<QXmlAttributes::Attribute> *value) {
+  self->attList = *value;
+}

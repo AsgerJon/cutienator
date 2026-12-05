@@ -111,7 +111,8 @@ class QInputDevicePrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QInputDevicePrivate14registerDeviceEPK12QInputDevice',
-        CuteMixin._addressOf(dev))
+        CuteMixin._addressOf(dev),
+    )
 
   @staticmethod
   @overload(QInputDevice)
@@ -135,7 +136,8 @@ class QInputDevicePrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QInputDevicePrivate16unregisterDeviceEPK12QInputDevice',
-        CuteMixin._addressOf(dev))
+        CuteMixin._addressOf(dev),
+    )
 
   @staticmethod
   @overload(QInputDevice)
@@ -159,7 +161,8 @@ class QInputDevicePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QInputDevicePrivate12isRegisteredEPK12QInputDevice',
-        CuteMixin._addressOf(dev))
+        CuteMixin._addressOf(dev),
+    )
 
   @staticmethod
   @overload(int)
@@ -185,7 +188,8 @@ class QInputDevicePrivate(QObjectPrivate):
     """
     #  const QInputDevice *QInputDevicePrivate::fromId(qint64 systemId)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QInputDevicePrivate6fromIdEx', systemId)
+        'QtGui', 'ritual_ZN19QInputDevicePrivate6fromIdEx', systemId,
+    )
     return QInputDevice._cuteAt(address)
 
   @staticmethod
@@ -215,7 +219,8 @@ class QInputDevicePrivate(QObjectPrivate):
     #  QInputDevicePrivate *QInputDevicePrivate::get(QInputDevice *q)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN19QInputDevicePrivate3getEP12QInputDevice',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QInputDevicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,8 +564,9 @@ class QInputDevicePrivate(QObjectPrivate):
     self._noteCreation(QInputDevicePrivate, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QInputDevicePrivateC1ERK7QStringxN12QInputDevice10Devic'
-        'eTypeE6QFlagsINS3_10CapabilityEES2_', name, winSysId, type.value,
-        caps.value, seatName))
+        'eTypeE6QFlagsINS3_10CapabilityEES2_',
+        name, winSysId, type.value, caps.value, seatName,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -355,7 +355,8 @@ class Parser(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Parser::Parser()
     self._noteCreation(Parser, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss6ParserC1Ev'))
+        'QtGui', 'ritual_ZN4QCss6ParserC1Ev',
+    ))
 
   @overload(str)
   @overload(str, bool)
@@ -377,7 +378,8 @@ class Parser(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Parser::Parser(const QString &css, bool file)
     self._noteCreation(Parser, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss6ParserC1ERK7QStringb', css, file))
+        'QtGui', 'ritual_ZN4QCss6ParserC1ERK7QStringb', css, file,
+    ))
 
   @overload(THIS)
   def __init__(self, other: Parser) -> None:
@@ -396,7 +398,8 @@ class Parser(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Parser::Parser(const QCss::Parser &other)
     self._noteCreation(Parser, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss6ParserC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss6ParserC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

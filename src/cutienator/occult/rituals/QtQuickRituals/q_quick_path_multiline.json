@@ -28,6 +28,10 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN19QQuickPathMultiline12pathsChangedEv": ["nothing", "address"],
-    "ritual_ZN19QQuickPathMultiline12startChangedEv": ["nothing", "address"]
+    "ritual_ZN19QQuickPathMultiline12startChangedEv": ["nothing", "address"],
+    "ritual_get_19QQuickPathMultiline7m_paths": ["address", "address"],
+    "ritual_set_19QQuickPathMultiline7m_paths": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -426,7 +426,8 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineScript::QWebEngineScript()
     self._noteCreation(QWebEngineScript, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN16QWebEngineScriptC1Ev'))
+        'QtWebEngineCore', 'ritual_ZN16QWebEngineScriptC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineScript) -> None:
@@ -447,7 +448,8 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
     #  QWebEngineScript::QWebEngineScript(const QWebEngineScript &other)
     self._noteCreation(QWebEngineScript, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN16QWebEngineScriptC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,7 +494,7 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QWebEngineScript>': the list of QWebEngineScript, which
 #  'QList[QWebEngineScript]' gives. It is made here, so that there is one as
 #  soon as there can be a QWebEngineScript.
-QList.createKind(
+QList.createSpecialization(
     QWebEngineScript, 'value',
     make='ritual_list_make_QWebEngineScript',
     add='ritual_list_add_QWebEngineScript',

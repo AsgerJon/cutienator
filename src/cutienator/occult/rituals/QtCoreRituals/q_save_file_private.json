@@ -34,6 +34,10 @@
     "ritual_get_16QSaveFilePrivate19directWriteFallback": ["bool", "address"],
     "ritual_set_16QSaveFilePrivate19directWriteFallback": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSaveFilePrivate16finalPermissions": ["address", "address"],
+    "ritual_set_16QSaveFilePrivate16finalPermissions": [
+      "nothing", "address", "address"
     ]
   }
 }

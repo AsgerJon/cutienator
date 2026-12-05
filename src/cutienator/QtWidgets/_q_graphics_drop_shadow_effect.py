@@ -135,7 +135,8 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
     #      int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN25QGraphicsDropShadowEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,7 +484,8 @@ class QGraphicsDropShadowEffect(QGraphicsEffect):
     #  QGraphicsDropShadowEffect::QGraphicsDropShadowEffect(QObject *parent)
     self._noteCreation(QGraphicsDropShadowEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN25QGraphicsDropShadowEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

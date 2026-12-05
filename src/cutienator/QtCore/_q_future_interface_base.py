@@ -936,7 +936,8 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     #  QFutureInterfaceBase::QFutureInterfaceBase(State initialState)
     self._noteCreation(QFutureInterfaceBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QFutureInterfaceBaseC1ENS_5StateE',
-        initialState.value))
+        initialState.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFutureInterfaceBase) -> None:
@@ -959,7 +960,8 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QFutureInterfaceBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QFutureInterfaceBaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

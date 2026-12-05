@@ -102,7 +102,8 @@ class EntityPrivate(Qt3DCore.QBackendNodePrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13EntityPrivate3getEPNS0_6EntityE',
-        CuteMixin._addressOf(node))
+        CuteMixin._addressOf(node),
+    )
     return EntityPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,7 +159,8 @@ class EntityPrivate(Qt3DCore.QBackendNodePrivate):
     """
     #  Qt3DRender::Render::EntityPrivate::EntityPrivate()
     self._noteCreation(EntityPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13EntityPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13EntityPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

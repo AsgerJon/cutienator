@@ -117,7 +117,9 @@ class ArrayData(QV4.Heap.Base, QV4.Heap.ArrayDataData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap9ArrayData11markObjectsEPNS0_4BaseEPNS_9MarkStac'
-        'kE', CuteMixin._addressOf(base), CuteMixin._addressOf(stack))
+        'kE',
+        CuteMixin._addressOf(base), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

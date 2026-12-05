@@ -186,7 +186,8 @@ class QPolylineSet(CuteMixin, metaclass=MetaCute):
     """
     #  QPolylineSet::QPolylineSet()
     self._noteCreation(QPolylineSet, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPolylineSetC1Ev'))
+        'QtGui', 'ritual_ZN12QPolylineSetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPolylineSet) -> None:
@@ -205,7 +206,8 @@ class QPolylineSet(CuteMixin, metaclass=MetaCute):
     """
     #  QPolylineSet::QPolylineSet(const QPolylineSet &other)
     self._noteCreation(QPolylineSet, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPolylineSetC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QPolylineSetC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

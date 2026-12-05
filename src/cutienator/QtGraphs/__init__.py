@@ -144,8 +144,10 @@ __all__ = (
     'PointRenderer',
     'QBarModelMapper',
     'QBarDataRow',
+    'QBarDataArray',
     'QScatterDataArray',
     'QSurfaceDataRow',
+    'QSurfaceDataArray',
     'GradientType',
     'QtGraphs3D',
 )
@@ -281,8 +283,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._point_renderer import PointRenderer
   from ._q_bar_model_mapper import QBarModelMapper
   from ._q_bar_data_item import QBarDataRow
+  from ._q_bar_data_item import QBarDataArray
   from ._q_scatter_data_item import QScatterDataArray
   from ._q_surface_data_item import QSurfaceDataRow
+  from ._q_surface_data_item import QSurfaceDataArray
   from ._top_enums import GradientType
   from . import QtGraphs3D
 else:
@@ -417,8 +421,10 @@ else:
       'PointRenderer': '_point_renderer',
       'QBarModelMapper': '_q_bar_model_mapper',
       'QBarDataRow': '_q_bar_data_item',
+      'QBarDataArray': '_q_bar_data_item',
       'QScatterDataArray': '_q_scatter_data_item',
       'QSurfaceDataRow': '_q_surface_data_item',
+      'QSurfaceDataArray': '_q_surface_data_item',
       'GradientType': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.

@@ -366,3 +366,27 @@ void ritual_set_12QSSGRenderer13m_scissorRect(
     const QRect *value) {
   self->m_scissorRect = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QSSGRenderGraphObject *>
+//      QSSGRenderer::m_materialClearDirty
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderGraphObject *> *ritual_get_12QSSGRenderer20m_materialClearDirty(
+    QSSGRenderer *self) {
+  return &self->m_materialClearDirty;
+}
+
+//  writes the data member QSet<QSSGRenderGraphObject *>
+//      QSSGRenderer::m_materialClearDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGRenderer20m_materialClearDirty(
+    QSSGRenderer *self,
+    const QSet<QSSGRenderGraphObject *> *value) {
+  self->m_materialClearDirty = *value;
+}

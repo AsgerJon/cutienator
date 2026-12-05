@@ -211,7 +211,8 @@ class UserExtensionPass(QSSGRenderPass):
     """
     #  UserExtensionPass::UserExtensionPass()
     self._noteCreation(UserExtensionPass, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN17UserExtensionPassC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN17UserExtensionPassC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: UserExtensionPass) -> None:
@@ -233,7 +234,8 @@ class UserExtensionPass(QSSGRenderPass):
     #  UserExtensionPass::UserExtensionPass(const UserExtensionPass &other)
     self._noteCreation(UserExtensionPass, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN17UserExtensionPassC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

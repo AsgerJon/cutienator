@@ -115,7 +115,9 @@ class QCTextLayout(CuteMixin, metaclass=MetaCute):
     return QTextOption.WrapMode(Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN12QCTextLayout19convertToQtWrapModeEN14QCanvasPainter8Wra'
-        'pModeE', mode.value))
+        'pModeE',
+        mode.value,
+    ))
 
   @staticmethod
   @overload(QCanvasPainter.TextAlign)
@@ -147,7 +149,9 @@ class QCTextLayout(CuteMixin, metaclass=MetaCute):
     return Qt.Alignment(Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN12QCTextLayout20convertToQtAlignmentEN14QCanvasPainter9Te'
-        'xtAlignE', alignment.value))
+        'xtAlignE',
+        alignment.value,
+    ))
 
   @staticmethod
   @overload(QCanvasPainter.TextBaseline, QRectF, QFontMetricsF, QRectF)
@@ -190,9 +194,10 @@ class QCTextLayout(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN12QCTextLayout26calculateVerticalAlignmentEN14QCanvasPain'
-        'ter12TextBaselineERK6QRectFRK13QFontMetricsFS4_', baseline.value,
-        CuteMixin._valueOf(rect), CuteMixin._valueOf(metrics),
-        CuteMixin._valueOf(layoutRect))
+        'ter12TextBaselineERK6QRectFRK13QFontMetricsFS4_',
+        baseline.value, CuteMixin._valueOf(rect),
+        CuteMixin._valueOf(metrics), CuteMixin._valueOf(layoutRect),
+    )
 
   @staticmethod
   @overload(QCanvasPainter.TextDirection)
@@ -227,7 +232,9 @@ class QCTextLayout(CuteMixin, metaclass=MetaCute):
     return Qt.LayoutDirection(Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN12QCTextLayout20convertToQtDirectionEN14QCanvasPainter13T'
-        'extDirectionE', direction.value))
+        'extDirectionE',
+        direction.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,7 +297,8 @@ class QCTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QCTextLayout::QCTextLayout()
     self._noteCreation(QCTextLayout, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN12QCTextLayoutC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN12QCTextLayoutC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCTextLayout) -> None:
@@ -310,7 +318,8 @@ class QCTextLayout(CuteMixin, metaclass=MetaCute):
     #  QCTextLayout::QCTextLayout(const QCTextLayout &other)
     self._noteCreation(QCTextLayout, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN12QCTextLayoutC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

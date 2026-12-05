@@ -275,7 +275,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const TypeAndFlags &lhs, const TypeAndFlags &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN13QNativeIpcKey12TypeAndFlagsES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -303,7 +304,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
       #  QNativeIpcKey::TypeAndFlags::TypeAndFlags()
       self._noteCreation(
           QNativeIpcKey.TypeAndFlags, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN13QNativeIpcKey12TypeAndFlagsC1Ev'))
+              'QtCore', 'ritual_ZN13QNativeIpcKey12TypeAndFlagsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QNativeIpcKey.TypeAndFlags) -> None:
@@ -327,7 +329,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QNativeIpcKey.TypeAndFlags, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN13QNativeIpcKey12TypeAndFlagsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,7 +395,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  Type QNativeIpcKey::legacyDefaultTypeForOs()
     return QNativeIpcKey.Type(Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QNativeIpcKey22legacyDefaultTypeForOsEv'))
+        'QtCore', 'ritual_ZN13QNativeIpcKey22legacyDefaultTypeForOsEv',
+    ))
 
   @staticmethod
   @overload(str)
@@ -417,7 +421,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKey QNativeIpcKey::fromString(const QString &string)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QNativeIpcKey10fromStringERK7QString', string)
+        'QtCore', 'ritual_ZN13QNativeIpcKey10fromStringERK7QString', string,
+    )
     return QNativeIpcKey._cuteOwning(address)
 
   @staticmethod
@@ -445,7 +450,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     #      QNativeIpcKey &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN13QNativeIpcKey16compare_internalERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -745,8 +751,9 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QNativeIpcKey &lhs, const QNativeIpcKey &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK13QNativeIpcKeyS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK13QNativeIpcKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -774,8 +781,9 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QNativeIpcKey &lhs, const QNativeIpcKey &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK13QNativeIpcKeyS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK13QNativeIpcKeyS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -800,7 +808,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKey::QNativeIpcKey()
     self._noteCreation(QNativeIpcKey, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QNativeIpcKeyC1Ev'))
+        'QtCore', 'ritual_ZN13QNativeIpcKeyC1Ev',
+    ))
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -818,7 +827,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKey::QNativeIpcKey(Type type)
     self._noteCreation(QNativeIpcKey, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QNativeIpcKeyC1ENS_4TypeE', type.value))
+        'QtCore', 'ritual_ZN13QNativeIpcKeyC1ENS_4TypeE', type.value,
+    ))
 
   @overload(str)
   @overload(str, Type)
@@ -841,8 +851,9 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKey::QNativeIpcKey(const QString &k, Type type)
     self._noteCreation(QNativeIpcKey, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QNativeIpcKeyC1ERK7QStringNS_4TypeE', k,
-        type.value))
+        'QtCore', 'ritual_ZN13QNativeIpcKeyC1ERK7QStringNS_4TypeE',
+        k, type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNativeIpcKey) -> None:
@@ -861,7 +872,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKey::QNativeIpcKey(const QNativeIpcKey &other)
     self._noteCreation(QNativeIpcKey, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QNativeIpcKeyC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QNativeIpcKeyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

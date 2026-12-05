@@ -755,3 +755,21 @@ void ritual_set_21QNetworkCookiePrivate8httpOnly(
     bool value) {
   self->httpOnly = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearrayview.h>
+#include <QtCore/qlist.h>
+
+//  QList<QNetworkCookie>
+//      QNetworkCookiePrivate::parseSetCookieHeaderLine(QByteArrayView
+//      cookieString)
+extern "C" Q_DECL_EXPORT
+QList<QNetworkCookie> *ritual_ZN21QNetworkCookiePrivate24parseSetCookieHeaderLineE14QByteArrayView(
+    const QByteArrayView *cookieString) {
+  return new QList<QNetworkCookie>(
+      QNetworkCookiePrivate::parseSetCookieHeaderLine(
+          *cookieString));
+}

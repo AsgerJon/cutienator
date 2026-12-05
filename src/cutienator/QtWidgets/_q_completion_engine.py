@@ -435,7 +435,8 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
     #  QCompletionEngine::QCompletionEngine(QCompleterPrivate *c)
     self._noteCreation(QCompletionEngine, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QCompletionEngineC1EP17QCompleterPrivate',
-        self._addressOf(c)))
+        self._addressOf(c),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

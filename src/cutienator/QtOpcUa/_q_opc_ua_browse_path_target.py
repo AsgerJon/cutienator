@@ -261,7 +261,8 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaBrowsePathTarget::QOpcUaBrowsePathTarget()
     self._noteCreation(QOpcUaBrowsePathTarget, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN22QOpcUaBrowsePathTargetC1Ev'))
+        'QtOpcUa', 'ritual_ZN22QOpcUaBrowsePathTargetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaBrowsePathTarget) -> None:
@@ -284,7 +285,8 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
     #      QOpcUaBrowsePathTarget &a0)
     self._noteCreation(QOpcUaBrowsePathTarget, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN22QOpcUaBrowsePathTargetC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,7 +333,7 @@ class QOpcUaBrowsePathTarget(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaBrowsePathTarget>': the list of QOpcUaBrowsePathTarget,
 #  which 'QList[QOpcUaBrowsePathTarget]' gives. It is made here, so that
 #  there is one as soon as there can be a QOpcUaBrowsePathTarget.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaBrowsePathTarget, 'value',
     make='ritual_list_make_QOpcUaBrowsePathTarget',
     add='ritual_list_add_QOpcUaBrowsePathTarget',

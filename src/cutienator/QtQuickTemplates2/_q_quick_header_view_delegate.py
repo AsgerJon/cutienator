@@ -136,7 +136,8 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN24QQuickHeaderViewDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,7 +345,8 @@ class QQuickHeaderViewDelegate(QQuickTableViewDelegate):
     self._noteCreation(QQuickHeaderViewDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN24QQuickHeaderViewDelegateC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

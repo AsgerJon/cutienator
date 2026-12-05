@@ -726,7 +726,9 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ValueExtractor, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN4QCss14ValueExtractorC1ERK5QListINS_11DeclarationEERK8QPa'
-        'lette', self._valueOf(declarations), self._valueOf(pal)))
+        'lette',
+        self._valueOf(declarations), self._valueOf(pal),
+    ))
 
   @overload(THIS)
   def __init__(self, other: ValueExtractor) -> None:
@@ -749,7 +751,8 @@ class ValueExtractor(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(ValueExtractor, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QCss14ValueExtractorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

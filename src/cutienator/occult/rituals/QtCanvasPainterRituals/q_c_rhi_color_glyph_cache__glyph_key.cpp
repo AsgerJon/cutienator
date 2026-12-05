@@ -146,3 +146,14 @@ void ritual_qset_drop_QCRhiColorGlyphCache__GlyphKey(
     QSet<QCRhiColorGlyphCache::GlyphKey> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QCRhiColorGlyphCache::GlyphKey::~GlyphKey()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QCRhiColorGlyphCache8GlyphKeyD1Ev(
+    QCRhiColorGlyphCache::GlyphKey *self) {
+  delete self;
+}

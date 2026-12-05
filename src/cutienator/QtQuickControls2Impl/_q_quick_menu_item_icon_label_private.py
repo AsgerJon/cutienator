@@ -247,7 +247,8 @@ class QQuickMenuItemIconLabelPrivate(QQuickIconLabelPrivate):
     self._noteCreation(
         QQuickMenuItemIconLabelPrivate, lambda: Rituals.callFrom(
             'QtQuickControls2Impl',
-            'ritual_ZN30QQuickMenuItemIconLabelPrivateC1Ev'))
+            'ritual_ZN30QQuickMenuItemIconLabelPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

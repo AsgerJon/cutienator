@@ -133,7 +133,8 @@ class QSpotLight(Qt3DRender.QAbstractLight):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender10QSpotLight2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +401,8 @@ class QSpotLight(Qt3DRender.QAbstractLight):
     self._noteCreation(QSpotLight, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QSpotLightC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QSpotLightPrivate'])
   @overload(WAIT['Qt3DRender.QSpotLightPrivate'], Qt3DCore.QNode)
@@ -434,7 +436,9 @@ class QSpotLight(Qt3DRender.QAbstractLight):
     self._noteCreation(QSpotLight, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QSpotLightC1ERNS_17QSpotLightPrivateEPN8Qt3'
-        'DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

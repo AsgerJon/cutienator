@@ -54,6 +54,30 @@
     "ritual_get_15QDockAreaLayout16separatorWidgets": ["address", "address"],
     "ritual_set_15QDockAreaLayout16separatorWidgets": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN15QDockAreaLayout4itemERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN15QDockAreaLayout4infoERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK15QDockAreaLayout4infoERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN15QDockAreaLayout4infoEP7QWidget": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN15QDockAreaLayout6unplugERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN15QDockAreaLayout6removeERK5QListIiE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN15QDockAreaLayout20deleteAllLayoutItemsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN15QDockAreaLayout8keepSizeEP11QDockWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

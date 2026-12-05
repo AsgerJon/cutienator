@@ -238,8 +238,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
           QCoreApplicationPrivate.QPostEventListLocker,
           lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN23QCoreApplicationPrivate20QPostEventListLockerC1E'
-              'v'))
+              'ritual_ZN23QCoreApplicationPrivate20QPostEventListLockerC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +289,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     """
     #  void QCoreApplicationPrivate::initLocale()
     Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QCoreApplicationPrivate10initLocaleEv')
+        'QtCore', 'ritual_ZN23QCoreApplicationPrivate10initLocaleEv',
+    )
 
   @staticmethod
   @overload(str)
@@ -311,7 +312,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     #  bool QCoreApplicationPrivate::checkInstance(const char *method)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN23QCoreApplicationPrivate13checkInstanceEPKc',
-        CuteMixin._bytesOf(method))
+        CuteMixin._bytesOf(method),
+    )
 
   @staticmethod
   @overload(QObject, QEvent)
@@ -346,8 +348,10 @@ class QCoreApplicationPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QCoreApplicationPrivate29sendThroughObjectEventFiltersE'
-        'P7QObjectP6QEvent', CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event))
+        'P7QObjectP6QEvent',
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(event),
+    )
 
   @staticmethod
   @overload(QObject, QEvent)
@@ -380,8 +384,10 @@ class QCoreApplicationPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QCoreApplicationPrivate13notify_helperEP7QObjectP6QEven'
-        't', CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(event))
+        't',
+        CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(event),
+    )
 
   @staticmethod
   @overload(QEvent, bool)
@@ -409,7 +415,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QCoreApplicationPrivate19setEventSpontaneousEP6QEventb',
-        CuteMixin._addressOf(e), spontaneous)
+        CuteMixin._addressOf(e), spontaneous,
+    )
 
   @staticmethod
   @overload(QEvent)
@@ -432,7 +439,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QCoreApplicationPrivate17removePostedEventEP6QEvent',
-        CuteMixin._addressOf(event))
+        CuteMixin._addressOf(event),
+    )
 
   @staticmethod
   def mainThread() -> Optional[QThread]:
@@ -451,7 +459,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     """
     #  QThread *QCoreApplicationPrivate::mainThread()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QCoreApplicationPrivate10mainThreadEv')
+        'QtCore', 'ritual_ZN23QCoreApplicationPrivate10mainThreadEv',
+    )
     from . import QThread
     return QThread._cuteAt(address)
 
@@ -491,8 +500,10 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QCoreApplicationPrivate16sendPostedEventsEP7QObjectiP11'
-        'QThreadData', CuteMixin._addressOf(receiver, 'QObject'), event_type,
-        CuteMixin._addressOf(data))
+        'QThreadData',
+        CuteMixin._addressOf(receiver, 'QObject'), event_type,
+        CuteMixin._addressOf(data),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -516,7 +527,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QCoreApplicationPrivate19checkReceiverThreadEP7QObject',
-        CuteMixin._addressOf(receiver, 'QObject'))
+        CuteMixin._addressOf(receiver, 'QObject'),
+    )
 
   @staticmethod
   @overload(QTranslator)
@@ -541,7 +553,9 @@ class QCoreApplicationPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QCoreApplicationPrivate21isTranslatorInstalledEP11QTran'
-        'slator', CuteMixin._addressOf(translator))
+        'slator',
+        CuteMixin._addressOf(translator),
+    )
 
   @staticmethod
   @overload(int)
@@ -561,7 +575,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     #  bool QCoreApplicationPrivate::testAttribute(uint flag)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN23QCoreApplicationPrivate13testAttributeEj',
-        flag)
+        flag,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -939,7 +954,8 @@ class QCoreApplicationPrivate(QObjectPrivate):
     #      **aargv)
     self._noteCreation(QCoreApplicationPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN23QCoreApplicationPrivateC1ERiPPc',
-        *self._startTextsOf(aargv)))
+        *self._startTextsOf(aargv),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

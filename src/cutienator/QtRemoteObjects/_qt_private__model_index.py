@@ -235,7 +235,8 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ModelIndex::ModelIndex()
     self._noteCreation(ModelIndex, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1Ev',
+    ))
 
   @overload(int, int)
   def __init__(self, row_: int, column_: int) -> None:
@@ -257,8 +258,9 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ModelIndex::ModelIndex(int row_, int column_)
     self._noteCreation(ModelIndex, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1Eii', row_,
-        column_))
+        'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1Eii',
+        row_, column_,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ModelIndex) -> None:
@@ -279,7 +281,8 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ModelIndex::ModelIndex(const QtPrivate::ModelIndex &other)
     self._noteCreation(ModelIndex, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN9QtPrivate10ModelIndexC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +308,7 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QtPrivate::ModelIndex>': the list of QtPrivate::ModelIndex,
 #  which 'QList[ModelIndex]' gives. It is made here, so that there is one as
 #  soon as there can be a QtPrivate::ModelIndex.
-QList.createKind(
+QList.createSpecialization(
     ModelIndex, 'value',
     make='ritual_list_make_QtPrivate__ModelIndex',
     add='ritual_list_add_QtPrivate__ModelIndex',

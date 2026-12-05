@@ -185,7 +185,9 @@ class QBackingStoreRhiSupportWindowWatcher(QObject):
         QBackingStoreRhiSupportWindowWatcher, lambda: Rituals.callFrom(
             'QtGui',
             'ritual_ZN36QBackingStoreRhiSupportWindowWatcherC1EP23QBackingS'
-            'toreRhiSupport', self._addressOf(rhiSupport)))
+            'toreRhiSupport',
+            self._addressOf(rhiSupport),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

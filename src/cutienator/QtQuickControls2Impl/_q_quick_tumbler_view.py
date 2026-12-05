@@ -136,7 +136,8 @@ class QQuickTumblerView(QQuickItem):
     #  QString QQuickTumblerView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN17QQuickTumblerView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,7 +507,8 @@ class QQuickTumblerView(QQuickItem):
     self._noteCreation(QQuickTumblerView, lambda: Rituals.callFrom(
         'QtQuickControls2Impl',
         'ritual_ZN17QQuickTumblerViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

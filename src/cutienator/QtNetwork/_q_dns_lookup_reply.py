@@ -545,7 +545,8 @@ class QDnsLookupReply(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsLookupReply::QDnsLookupReply()
     self._noteCreation(QDnsLookupReply, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN15QDnsLookupReplyC1Ev'))
+        'QtNetwork', 'ritual_ZN15QDnsLookupReplyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDnsLookupReply) -> None:
@@ -566,7 +567,8 @@ class QDnsLookupReply(CuteMixin, metaclass=MetaCute):
     #  QDnsLookupReply::QDnsLookupReply(const QDnsLookupReply &other)
     self._noteCreation(QDnsLookupReply, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN15QDnsLookupReplyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

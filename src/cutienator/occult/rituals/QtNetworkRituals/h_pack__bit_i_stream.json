@@ -52,6 +52,9 @@
     "ritual_get_5HPack10BitIStream11streamError": ["int", "address"],
     "ritual_set_5HPack10BitIStream11streamError": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN5HPack10BitIStream4readEP10QByteArray": [
+      "bool", "address", "address"
     ]
   }
 }

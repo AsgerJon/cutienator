@@ -394,3 +394,24 @@ void ritual_set_21QDBusInterfacePrivate10metaObject(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_DBUS)
+
+#if !defined(QT_NO_DBUS)
+//  int QDBusInterfacePrivate::metacall(QMetaObject::Call c, int id, void
+//      **argv)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN21QDBusInterfacePrivate8metacallEN11QMetaObject4CallEiPPv(
+    QDBusInterfacePrivate *self,
+    QMetaObject::Call c,
+    int id,
+    void **argv) {
+  return self->metacall(c, id, argv);
+}
+#endif  // !defined(QT_NO_DBUS)
+
+#endif  // !defined(QT_NO_DBUS)

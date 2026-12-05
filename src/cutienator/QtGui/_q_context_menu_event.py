@@ -366,7 +366,8 @@ class QContextMenuEvent(QInputEvent):
     """
     #  QContextMenuEvent::QContextMenuEvent(const QContextMenuEvent &a0)
     self._noteCreation(QContextMenuEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QContextMenuEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN17QContextMenuEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(Reason, QPoint, QPoint)
   @overload(Reason, QPoint, QPoint, Qt.KeyboardModifiers)
@@ -409,8 +410,10 @@ class QContextMenuEvent(QInputEvent):
     self._noteCreation(QContextMenuEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QContextMenuEventC1ENS_6ReasonERK6QPointS3_6QFlagsIN2Qt'
-        '16KeyboardModifierEE', reason.value, self._valueOf(pos),
-        self._valueOf(globalPos), modifiers.value))
+        '16KeyboardModifierEE',
+        reason.value, self._valueOf(pos), self._valueOf(globalPos),
+        modifiers.value,
+    ))
 
   @overload(Reason, QPoint)
   def __init__(self, reason: Reason, pos: QPoint) -> None:
@@ -435,7 +438,8 @@ class QContextMenuEvent(QInputEvent):
     #  QContextMenuEvent::QContextMenuEvent(Reason reason, const QPoint &pos)
     self._noteCreation(QContextMenuEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QContextMenuEventC1ENS_6ReasonERK6QPoint',
-        reason.value, self._valueOf(pos)))
+        reason.value, self._valueOf(pos),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

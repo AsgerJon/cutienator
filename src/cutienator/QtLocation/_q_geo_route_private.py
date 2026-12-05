@@ -1010,7 +1010,8 @@ class QGeoRoutePrivate(QSharedData):
     """
     #  QGeoRoutePrivate::QGeoRoutePrivate()
     self._noteCreation(QGeoRoutePrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN16QGeoRoutePrivateC1Ev'))
+        'QtLocation', 'ritual_ZN16QGeoRoutePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

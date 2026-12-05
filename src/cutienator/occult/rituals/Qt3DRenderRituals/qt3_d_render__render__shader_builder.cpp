@@ -291,3 +291,24 @@ void ritual_set_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers(
     const QList<QString> *value) {
   self->m_enabledLayers = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QShaderProgram::ShaderType>
+//      Qt3DRender::Render::ShaderBuilder::m_dirtyTypes
+extern "C" Q_DECL_EXPORT
+QSet<Qt3DRender::QShaderProgram::ShaderType> *ritual_get_10Qt3DRender6Render13ShaderBuilder12m_dirtyTypes(
+    Qt3DRender::Render::ShaderBuilder *self) {
+  return &self->m_dirtyTypes;
+}
+
+//  writes the data member QSet<QShaderProgram::ShaderType>
+//      Qt3DRender::Render::ShaderBuilder::m_dirtyTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13ShaderBuilder12m_dirtyTypes(
+    Qt3DRender::Render::ShaderBuilder *self,
+    const QSet<Qt3DRender::QShaderProgram::ShaderType> *value) {
+  self->m_dirtyTypes = *value;
+}

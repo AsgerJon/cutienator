@@ -329,7 +329,8 @@ class QCanBusDevicePrivate(QObjectPrivate):
     """
     #  QCanBusDevicePrivate::QCanBusDevicePrivate()
     self._noteCreation(QCanBusDevicePrivate, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN20QCanBusDevicePrivateC1Ev'))
+        'QtSerialBus', 'ritual_ZN20QCanBusDevicePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QPipeWireCapture(QPlatformSurfaceCapture):
     #      int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN10QtPipeWire16QPipeWireCapture2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

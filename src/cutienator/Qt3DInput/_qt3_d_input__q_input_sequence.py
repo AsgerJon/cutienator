@@ -125,7 +125,8 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
     #      int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput14QInputSequence2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,7 +302,8 @@ class QInputSequence(Qt3DInput.QAbstractActionInput):
     self._noteCreation(QInputSequence, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput14QInputSequenceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

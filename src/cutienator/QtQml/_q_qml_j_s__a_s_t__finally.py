@@ -240,7 +240,8 @@ class Finally(QQmlJS.AST.Node):
     #  QQmlJS::AST::Finally::Finally(Block *stmt)
     self._noteCreation(Finally, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST7FinallyC1EPNS0_5BlockE',
-        self._addressOf(pool), self._addressOf(stmt)))
+        self._addressOf(pool), self._addressOf(stmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

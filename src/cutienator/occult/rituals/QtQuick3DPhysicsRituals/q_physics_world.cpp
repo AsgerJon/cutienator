@@ -1241,3 +1241,41 @@ void ritual_set_13QPhysicsWorld14m_frameFetched(
     bool value) {
   self->m_frameFetched = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QAbstractPhysicsNode *>
+//      QPhysicsWorld::m_removedPhysicsNodes
+extern "C" Q_DECL_EXPORT
+QSet<QAbstractPhysicsNode *> *ritual_get_13QPhysicsWorld21m_removedPhysicsNodes(
+    QPhysicsWorld *self) {
+  return &self->m_removedPhysicsNodes;
+}
+
+//  writes the data member QSet<QAbstractPhysicsNode *>
+//      QPhysicsWorld::m_removedPhysicsNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld21m_removedPhysicsNodes(
+    QPhysicsWorld *self,
+    const QSet<QAbstractPhysicsNode *> *value) {
+  self->m_removedPhysicsNodes = *value;
+}
+
+//  reads the data member QList<BodyContact>
+//      QPhysicsWorld::m_registeredContacts
+extern "C" Q_DECL_EXPORT
+QList<QPhysicsWorld::BodyContact> *ritual_get_13QPhysicsWorld20m_registeredContacts(
+    QPhysicsWorld *self) {
+  return &self->m_registeredContacts;
+}
+
+//  writes the data member QList<BodyContact>
+//      QPhysicsWorld::m_registeredContacts
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld20m_registeredContacts(
+    QPhysicsWorld *self,
+    const QList<QPhysicsWorld::BodyContact> *value) {
+  self->m_registeredContacts = *value;
+}

@@ -127,7 +127,8 @@ class QQuickWindowsFocusFrame(QQuickFocusFrame):
     return Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN23QQuickWindowsFocusFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,7 +200,8 @@ class QQuickWindowsFocusFrame(QQuickFocusFrame):
     """
     #  QQuickWindowsFocusFrame::QQuickWindowsFocusFrame()
     self._noteCreation(QQuickWindowsFocusFrame, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN23QQuickWindowsFocusFrameC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN23QQuickWindowsFocusFrameC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

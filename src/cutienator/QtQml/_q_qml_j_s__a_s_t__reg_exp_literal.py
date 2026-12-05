@@ -268,7 +268,8 @@ class RegExpLiteral(QQmlJS.AST.LeftHandSideExpression):
     #  QQmlJS::AST::RegExpLiteral::RegExpLiteral(QStringView p, int f)
     self._noteCreation(RegExpLiteral, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST13RegExpLiteralC1E11QStringViewi',
-        self._addressOf(pool), p, f))
+        self._addressOf(pool), p, f,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

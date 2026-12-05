@@ -532,7 +532,8 @@ class QGeometryRendererPrivate(Qt3DCore.QBoundingVolumePrivate):
     """
     #  Qt3DRender::QGeometryRendererPrivate::QGeometryRendererPrivate()
     self._noteCreation(QGeometryRendererPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender24QGeometryRendererPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender24QGeometryRendererPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

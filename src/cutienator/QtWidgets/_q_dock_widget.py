@@ -156,7 +156,8 @@ class QDockWidget(QWidget):
     #  QString QDockWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QDockWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,7 +529,9 @@ class QDockWidget(QWidget):
     self._noteCreation(QDockWidget, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QDockWidgetC1ERK7QStringP7QWidget6QFlagsIN2Qt10WindowTy'
-        'peEE', title, self._addressOf(parent), flags.value))
+        'peEE',
+        title, self._addressOf(parent), flags.value,
+    ))
 
   @overload()
   @overload(QWidget)
@@ -561,7 +564,8 @@ class QDockWidget(QWidget):
     self._noteCreation(QDockWidget, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QDockWidgetC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value))
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -818,7 +822,7 @@ class QDockWidget(QWidget):
 #  Qt's 'QList<QDockWidget *>': the list of QDockWidget, which
 #  'QList[QDockWidget]' gives. It is made here, so that there is one as soon
 #  as there can be a QDockWidget.
-QList.createKind(
+QList.createSpecialization(
     QDockWidget, 'address',
     make='ritual_list_make_QDockWidget_ptr',
     add='ritual_list_add_QDockWidget_ptr',

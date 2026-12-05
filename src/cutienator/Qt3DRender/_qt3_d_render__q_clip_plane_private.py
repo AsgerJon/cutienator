@@ -200,7 +200,8 @@ class QClipPlanePrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QClipPlanePrivate::QClipPlanePrivate()
     self._noteCreation(QClipPlanePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QClipPlanePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QClipPlanePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

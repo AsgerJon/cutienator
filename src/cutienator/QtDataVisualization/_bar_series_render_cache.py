@@ -69,6 +69,10 @@ class BarSeriesRenderCache(SeriesRenderCache):
     'QList<QList<BarRenderItem>>', which has no cute class yet.
   - Qt's 'QList<BarRenderSliceItem> &BarSeriesRenderCache::sliceArray()':
     gives 'QList<BarRenderSliceItem>', which has no cute class yet.
+  - Qt's 'reads the data member BarRenderItemArray
+    BarSeriesRenderCache::m_renderArray': a list of a list of
+    'BarRenderItem', whose class has no rituals of that list, so its cute
+    class makes no kind of list of it.
 
   What has no ritual
   ------------------

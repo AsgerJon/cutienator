@@ -97,7 +97,8 @@ class MouseDeviceManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::MouseDeviceManager::MouseDeviceManager()
     self._noteCreation(MouseDeviceManager, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input18MouseDeviceManagerC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input18MouseDeviceManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

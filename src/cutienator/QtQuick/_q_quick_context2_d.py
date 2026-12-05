@@ -186,7 +186,7 @@ class QQuickContext2D(QQuickCanvasContext):
   #  QQuickContext2D::PaintCommand, which 'QList[PaintCommand]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQuickContext2D::PaintCommand.
-  QList.createKind(
+  QList.createSpecialization(
       PaintCommand, 'enum',
       make='ritual_list_make_QQuickContext2D__PaintCommand',
       add='ritual_list_add_QQuickContext2D__PaintCommand',
@@ -971,7 +971,8 @@ class QQuickContext2D(QQuickCanvasContext):
       """
       #  QQuickContext2D::State::State()
       self._noteCreation(QQuickContext2D.State, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN15QQuickContext2D5StateC1Ev'))
+          'QtQuick', 'ritual_ZN15QQuickContext2D5StateC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuickContext2D.State) -> None:
@@ -991,7 +992,8 @@ class QQuickContext2D(QQuickCanvasContext):
       #  QQuickContext2D::State::State(const QQuickContext2D::State &other)
       self._noteCreation(QQuickContext2D.State, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN15QQuickContext2D5StateC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -2181,3 +2181,56 @@ void ritual_set_22QMainWindowLayoutState14dockAreaLayout(
 
 #endif  // QT_CONFIG(mainwindow)
 #endif  // QT_CONFIG(mainwindow)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(mainwindow)
+
+//  void QMainWindowLayoutState::deleteAllLayoutItems()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QMainWindowLayoutState20deleteAllLayoutItemsEv(
+    QMainWindowLayoutState *self) {
+  self->deleteAllLayoutItems();
+}
+
+//  QLayoutItem *QMainWindowLayoutState::item(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_ZN22QMainWindowLayoutState4itemERK5QListIiE(
+    QMainWindowLayoutState *self,
+    const QList<int> *path) {
+  return self->item(*path);
+}
+
+//  void QMainWindowLayoutState::remove(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QMainWindowLayoutState6removeERK5QListIiE(
+    QMainWindowLayoutState *self,
+    const QList<int> *path) {
+  self->remove(*path);
+}
+
+//  void QMainWindowLayoutState::remove(QLayoutItem *item)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QMainWindowLayoutState6removeEP11QLayoutItem(
+    QMainWindowLayoutState *self,
+    QLayoutItem *item) {
+  self->remove(item);
+}
+
+//  QLayoutItem *QMainWindowLayoutState::unplug(const QList<int> &path,
+//      QMainWindowLayoutState *savedState)
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_ZN22QMainWindowLayoutState6unplugERK5QListIiEPS_(
+    QMainWindowLayoutState *self,
+    const QList<int> *path,
+    QMainWindowLayoutState *savedState) {
+  return self->unplug(*path, savedState);
+}
+
+#endif  // QT_CONFIG(mainwindow)
+#endif  // QT_CONFIG(mainwindow)

@@ -141,7 +141,8 @@ class QDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras27QDiffuseSpecularMapMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -458,7 +459,9 @@ class QDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
     self._noteCreation(QDiffuseSpecularMapMaterial, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras27QDiffuseSpecularMapMaterialC1EPN8Qt3DCore5Q'
-        'NodeE', self._addressOf(parent)))
+        'NodeE',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

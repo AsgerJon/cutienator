@@ -125,7 +125,9 @@ class QQmlListModelParser(QQmlCustomParser):
     #  bool QQmlListModelParser::definesEmptyList(QStringView s)
     return Rituals.callFrom(
         'QtQmlModels',
-        'ritual_ZN19QQmlListModelParser16definesEmptyListE11QStringView', s)
+        'ritual_ZN19QQmlListModelParser16definesEmptyListE11QStringView',
+        s,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

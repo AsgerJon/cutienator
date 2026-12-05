@@ -125,7 +125,8 @@ class QTriggerBody(QAbstractPhysicsNode):
     #  QString QTriggerBody::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN12QTriggerBody2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +240,8 @@ class QTriggerBody(QAbstractPhysicsNode):
     """
     #  QTriggerBody::QTriggerBody()
     self._noteCreation(QTriggerBody, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN12QTriggerBodyC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN12QTriggerBodyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

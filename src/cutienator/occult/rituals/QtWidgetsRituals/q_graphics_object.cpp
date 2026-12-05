@@ -1276,3 +1276,80 @@ void ritual_list_drop_QGraphicsObject_ptr(QList<QGraphicsObject *> *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QHash<QGesture *, QGraphicsObject *>: QHash<QGesture *, QGraphicsObject
+//      *>()
+extern "C" Q_DECL_EXPORT
+QHash<QGesture *, QGraphicsObject *> *ritual_map_make_QHash_QGesture_ptr_QGraphicsObject_ptr() {
+  return new QHash<QGesture *, QGraphicsObject *>();
+}
+
+//  QHash<QGesture *, QGraphicsObject *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QGesture_ptr_QGraphicsObject_ptr(
+    QHash<QGesture *, QGraphicsObject *> *self,
+    QGesture *key,
+    QGraphicsObject *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QGesture *, QGraphicsObject *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QGesture_ptr_QGraphicsObject_ptr(
+    const QHash<QGesture *, QGraphicsObject *> *self) {
+  return self->size();
+}
+
+//  QHash<QGesture *, QGraphicsObject *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGesture *ritual_map_key_QHash_QGesture_ptr_QGraphicsObject_ptr(
+    const QHash<QGesture *, QGraphicsObject *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QGesture *, QGraphicsObject *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QGraphicsObject *ritual_map_value_QHash_QGesture_ptr_QGraphicsObject_ptr(
+    const QHash<QGesture *, QGraphicsObject *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QGesture *, QGraphicsObject *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QGesture_ptr_QGraphicsObject_ptr(
+    const QHash<QGesture *, QGraphicsObject *> *self,
+    QGesture *key) {
+  return self->contains(key);
+}
+
+//  QHash<QGesture *, QGraphicsObject *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QGraphicsObject *ritual_map_get_QHash_QGesture_ptr_QGraphicsObject_ptr(
+    const QHash<QGesture *, QGraphicsObject *> *self,
+    QGesture *key) {
+  return self->value(key);
+}
+
+//  QHash<QGesture *, QGraphicsObject *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QGesture_ptr_QGraphicsObject_ptr(
+    QHash<QGesture *, QGraphicsObject *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QMetaObject
 
@@ -53,8 +54,9 @@ class QDBusMetaObject(QMetaObject):
 
   - Qt's 'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString
     &interface, const QString &xml, QHash<QString, QDBusMetaObject *> &map,
-    QDBusError &error)': names a map to 'QDBusMetaObject', whose class has no
-    rituals of that map, so its cute class makes no kind of map of it.
+    QDBusError &error)': names a map of 'QHash<QString, QDBusMetaObject *>',
+    whose class has no rituals of that map, so its cute class makes no kind
+    of map of it.
   - Qt's 'QDBusMetaObject::~QDBusMetaObject()': the destructor: Python
     removes its C++ QDBusMetaObject by it, and has no other use for it.
 
@@ -241,7 +243,8 @@ class QDBusMetaObject(QMetaObject):
     """
     #  QDBusMetaObject::QDBusMetaObject()
     self._noteCreation(QDBusMetaObject, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusMetaObjectC1Ev'))
+        'QtDBus', 'ritual_ZN15QDBusMetaObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusMetaObject) -> None:
@@ -261,7 +264,8 @@ class QDBusMetaObject(QMetaObject):
     """
     #  QDBusMetaObject::QDBusMetaObject(const QDBusMetaObject &other)
     self._noteCreation(QDBusMetaObject, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusMetaObjectC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN15QDBusMetaObjectC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,13 +292,14 @@ class QDBusMetaObject(QMetaObject):
     """
     Qt's 'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString
     &interface, const QString &xml, QHash<QString, QDBusMetaObject *> &map,
-    QDBusError &error)': names a map to 'QDBusMetaObject', whose class has no
-    rituals of that map, so its cute class makes no kind of map of it.
+    QDBusError &error)': names a map of 'QHash<QString, QDBusMetaObject *>',
+    whose class has no rituals of that map, so its cute class makes no kind
+    of map of it.
     """
     raise NotImplementedError(
         "'QDBusMetaObject.createMetaObject' has no cute function yet. Qt's "
         "'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString "
         "&interface, const QString &xml, QHash<QString, QDBusMetaObject *> "
-        "&map, QDBusError &error)': names a map to 'QDBusMetaObject', whose "
-        "class has no rituals of that map, so its cute class makes no kind "
-        "of map of it.")
+        "&map, QDBusError &error)': names a map of 'QHash<QString, "
+        "QDBusMetaObject *>', whose class has no rituals of that map, so "
+        "its cute class makes no kind of map of it.")

@@ -129,7 +129,8 @@ class default_constructor_tag(CuteMixin, metaclass=MetaCute):
     """
     #  q23::detail::default_constructor_tag::default_constructor_tag()
     self._noteCreation(default_constructor_tag, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q236detail23default_constructor_tagC1Ev'))
+        'QtCore', 'ritual_ZN3q236detail23default_constructor_tagC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: default_constructor_tag) -> None:
@@ -153,7 +154,8 @@ class default_constructor_tag(CuteMixin, metaclass=MetaCute):
     #      q23::detail::default_constructor_tag &other)
     self._noteCreation(default_constructor_tag, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN3q236detail23default_constructor_tagC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

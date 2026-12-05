@@ -114,3 +114,31 @@ void ritual_set_14QBlendTreeNode15m_outputEnabled(
     bool value) {
   self->m_outputEnabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtQml/qqmlproperty.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QQmlProperty, QVariant>
+//      QBlendTreeNode::m_frameData
+extern "C" Q_DECL_EXPORT
+QHash<QQmlProperty, QVariant> *ritual_get_14QBlendTreeNode11m_frameData(
+    QBlendTreeNode *self) {
+  return &self->m_frameData;
+}
+
+//  writes the data member QHash<QQmlProperty, QVariant>
+//      QBlendTreeNode::m_frameData
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBlendTreeNode11m_frameData(
+    QBlendTreeNode *self,
+    const QHash<QQmlProperty, QVariant> *value) {
+  self->m_frameData = *value;
+}

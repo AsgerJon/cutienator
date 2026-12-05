@@ -133,7 +133,8 @@ class QSSGRender(QSSGCommand):
     """
     #  QSSGRender::QSSGRender()
     self._noteCreation(QSSGRender, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN10QSSGRenderC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN10QSSGRenderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QSSGRender) -> None:
@@ -153,7 +154,8 @@ class QSSGRender(QSSGCommand):
     #  QSSGRender::QSSGRender(const QSSGRender &a0)
     self._noteCreation(QSSGRender, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN10QSSGRenderC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

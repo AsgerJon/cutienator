@@ -2714,3 +2714,22 @@ void ritual_set_22QHelpCollectionHandler10m_readOnly(
     bool value) {
   self->m_readOnly = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtHelp/6.12.0/QtHelp/private/qhelpdbreader_p.h>
+
+//  bool QHelpCollectionHandler::registerIndexTable(const
+//      QHelpDBReader::IndexTable &indexTable, int nsId, int vfId, const
+//      QString &fileName)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QHelpCollectionHandler18registerIndexTableERKN13QHelpDBReader10IndexTableEiiRK7QString(
+    QHelpCollectionHandler *self,
+    const QHelpDBReader::IndexTable *indexTable,
+    int nsId,
+    int vfId,
+    const QString *fileName) {
+  return self->registerIndexTable(*indexTable, nsId, vfId, *fileName);
+}

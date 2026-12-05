@@ -342,6 +342,15 @@
     "ritual_get_25QWidgetTextControlPrivate10linkToCopy": ["text", "address"],
     "ritual_set_25QWidgetTextControlPrivate10linkToCopy": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN25QWidgetTextControlPrivate18cursorMoveKeyEventEP9QKeyEvent": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN25QWidgetTextControlPrivate23extendWordwiseSelectionEid": [
+      "nothing", "address", "int", "double"
+    ],
+    "ritual_ZN25QWidgetTextControlPrivate21mouseDoubleClickEventEP6QEventN2Qt11MouseButtonERK7QPointF6QFlagsINS2_16KeyboardModifierEES7_IS3_ES6_": [
+      "nothing", "address", "address", "int", "address", "int", "int", "address"
     ]
   }
 }

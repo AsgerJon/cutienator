@@ -182,7 +182,8 @@ class PageRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::PageRule::PageRule()
     self._noteCreation(PageRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss8PageRuleC1Ev'))
+        'QtGui', 'ritual_ZN4QCss8PageRuleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PageRule) -> None:
@@ -201,7 +202,8 @@ class PageRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::PageRule::PageRule(const QCss::PageRule &other)
     self._noteCreation(PageRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss8PageRuleC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss8PageRuleC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +229,7 @@ class PageRule(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::PageRule>': the list of QCss::PageRule, which
 #  'QList[PageRule]' gives. It is made here, so that there is one as soon as
 #  there can be a QCss::PageRule.
-QList.createKind(
+QList.createSpecialization(
     PageRule, 'value',
     make='ritual_list_make_QCss__PageRule',
     add='ritual_list_add_QCss__PageRule',

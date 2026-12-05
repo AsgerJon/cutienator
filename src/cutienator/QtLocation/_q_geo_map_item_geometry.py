@@ -112,7 +112,8 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN19QGeoMapItemGeometry4pathERK13QGeoRectangle',
-        CuteMixin._valueOf(rect))
+        CuteMixin._valueOf(rect),
+    )
     from ..QtPositioning import QGeoCoordinate
     return QList[QGeoCoordinate]._cuteOwning(address)
 
@@ -143,7 +144,8 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN19QGeoMapItemGeometry9perimeterERK13QGeoRectangle',
-        CuteMixin._valueOf(rect))
+        CuteMixin._valueOf(rect),
+    )
     from ..QtPositioning import QGeoCoordinate
     return QList[QGeoCoordinate]._cuteOwning(address)
 
@@ -176,7 +178,9 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN19QGeoMapItemGeometry12pathMercatorERK5QListI14QGeoCoordi'
-        'nateE', CuteMixin._valueOf(p))
+        'nateE',
+        CuteMixin._valueOf(p),
+    )
     from ..QtPositioning import QDoubleVector2D
     return QList[QDoubleVector2D]._cuteOwning(address)
 
@@ -853,7 +857,8 @@ class QGeoMapItemGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoMapItemGeometry::QGeoMapItemGeometry()
     self._noteCreation(QGeoMapItemGeometry, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN19QGeoMapItemGeometryC1Ev'))
+        'QtLocation', 'ritual_ZN19QGeoMapItemGeometryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

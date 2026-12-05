@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QHash, QList, QStringList
 from . import QScxmlExecutableContent, QScxmlTableData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -113,7 +113,11 @@ class GeneratedTableData(QScxmlTableData):
     -----------
 
     No function of Qt's QScxmlInternal::GeneratedTableData::DataModelInfo
-    yet. It can be made from Python, in 2 ways; see '__init__'.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QScxmlInternal::GeneratedTableData::DataModelInfo that
+    Python can read are attributes, 4 in all: 'stringEvaluators',
+    'boolEvaluators', 'variantEvaluators', 'voidEvaluators'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -164,6 +168,17 @@ class GeneratedTableData(QScxmlTableData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QScxmlInternal::GeneratedTableData::DataModelInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    stringEvaluators = Field()
+    boolEvaluators = Field()
+    variantEvaluators = Field()
+    voidEvaluators = Field()
 
     #  Virtual Variables
 
@@ -171,9 +186,173 @@ class GeneratedTableData(QScxmlTableData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @stringEvaluators.GET
+    def _getStringEvaluators(self) -> QHash[int, str]:
+      """
+      Reads Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::stringEvaluators' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QScxmlInternal::GeneratedTableData::DataModelInfo. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      stringEvaluators
+      address = self.uglySide.call(
+          'ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo16'
+          'stringEvaluators',
+      )
+      return QHash[int, str]._cuteInside(address, self)
+
+    @boolEvaluators.GET
+    def _getBoolEvaluators(self) -> QHash[int, str]:
+      """
+      Reads Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::boolEvaluators' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QScxmlInternal::GeneratedTableData::DataModelInfo. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      boolEvaluators
+      address = self.uglySide.call(
+          'ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo14'
+          'boolEvaluators',
+      )
+      return QHash[int, str]._cuteInside(address, self)
+
+    @variantEvaluators.GET
+    def _getVariantEvaluators(self) -> QHash[int, str]:
+      """
+      Reads Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::variantEvaluators'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QScxmlInternal::GeneratedTableData::DataModelInfo. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      variantEvaluators
+      address = self.uglySide.call(
+          'ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo17'
+          'variantEvaluators',
+      )
+      return QHash[int, str]._cuteInside(address, self)
+
+    @voidEvaluators.GET
+    def _getVoidEvaluators(self) -> QHash[int, str]:
+      """
+      Reads Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::voidEvaluators' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QScxmlInternal::GeneratedTableData::DataModelInfo. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      voidEvaluators
+      address = self.uglySide.call(
+          'ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo14'
+          'voidEvaluators',
+      )
+      return QHash[int, str]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stringEvaluators.SET
+    def _setStringEvaluators(self, value: QHash[int, str]) -> None:
+      """
+      Writes Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::stringEvaluators'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QHash[int, str](value)
+      if not isinstance(value, QHash[int, str]):
+        raise TypeException('stringEvaluators', value, QHash[int, str])
+      #  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      stringEvaluators
+      self.uglySide.call(
+          'ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo16'
+          'stringEvaluators',
+          self._valueOf(value),
+      )
+
+    @boolEvaluators.SET
+    def _setBoolEvaluators(self, value: QHash[int, str]) -> None:
+      """
+      Writes Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::boolEvaluators'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QHash[int, str](value)
+      if not isinstance(value, QHash[int, str]):
+        raise TypeException('boolEvaluators', value, QHash[int, str])
+      #  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      boolEvaluators
+      self.uglySide.call(
+          'ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo14'
+          'boolEvaluators',
+          self._valueOf(value),
+      )
+
+    @variantEvaluators.SET
+    def _setVariantEvaluators(self, value: QHash[int, str]) -> None:
+      """
+      Writes Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::variantEvaluators'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QHash[int, str](value)
+      if not isinstance(value, QHash[int, str]):
+        raise TypeException('variantEvaluators', value, QHash[int, str])
+      #  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      variantEvaluators
+      self.uglySide.call(
+          'ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo17'
+          'variantEvaluators',
+          self._valueOf(value),
+      )
+
+    @voidEvaluators.SET
+    def _setVoidEvaluators(self, value: QHash[int, str]) -> None:
+      """
+      Writes Qt's data member 'QHash<QScxmlExecutableContent::EvaluatorId,
+      QString>
+      QScxmlInternal::GeneratedTableData::DataModelInfo::voidEvaluators'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QHash[int, str](value)
+      if not isinstance(value, QHash[int, str]):
+        raise TypeException('voidEvaluators', value, QHash[int, str])
+      #  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+      #      QString> QScxmlInternal::GeneratedTableData::DataModelInfo::
+      #      voidEvaluators
+      self.uglySide.call(
+          'ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo14'
+          'voidEvaluators',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,7 +394,8 @@ class GeneratedTableData(QScxmlTableData):
           GeneratedTableData.DataModelInfo, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfo'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: GeneratedTableData.DataModelInfo) -> None:
@@ -243,7 +423,9 @@ class GeneratedTableData(QScxmlTableData):
           GeneratedTableData.DataModelInfo, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfo'
-              'C1ERKS1_', self._valueOf(other)))
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,7 +610,8 @@ class GeneratedTableData(QScxmlTableData):
           GeneratedTableData.MetaDataInfo, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: GeneratedTableData.MetaDataInfo) -> None:
@@ -455,7 +638,9 @@ class GeneratedTableData(QScxmlTableData):
           GeneratedTableData.MetaDataInfo, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN14QScxmlInternal18GeneratedTableData12MetaDataInfoC'
-              '1ERKS1_', self._valueOf(other)))
+              '1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,7 +699,8 @@ class GeneratedTableData(QScxmlTableData):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN14QScxmlInternal18GeneratedTableData8toStringEPKi',
-        stateMachineTable[0])
+        stateMachineTable[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1132,7 +1318,8 @@ class GeneratedTableData(QScxmlTableData):
     """
     #  QScxmlInternal::GeneratedTableData::GeneratedTableData()
     self._noteCreation(GeneratedTableData, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN14QScxmlInternal18GeneratedTableDataC1Ev'))
+        'QtScxml', 'ritual_ZN14QScxmlInternal18GeneratedTableDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GeneratedTableData) -> None:
@@ -1156,7 +1343,8 @@ class GeneratedTableData(QScxmlTableData):
     #      QScxmlInternal::GeneratedTableData &other)
     self._noteCreation(GeneratedTableData, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN14QScxmlInternal18GeneratedTableDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

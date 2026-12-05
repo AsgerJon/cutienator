@@ -235,7 +235,8 @@ class GradientHolder(CuteMixin, metaclass=MetaCute):
     """
     #  GradientHolder::GradientHolder()
     self._noteCreation(GradientHolder, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN14GradientHolderC1Ev'))
+        'QtGraphs', 'ritual_ZN14GradientHolderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GradientHolder) -> None:
@@ -254,8 +255,8 @@ class GradientHolder(CuteMixin, metaclass=MetaCute):
     """
     #  GradientHolder::GradientHolder(const GradientHolder &other)
     self._noteCreation(GradientHolder, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN14GradientHolderC1ERKS_',
-        self._valueOf(other)))
+        'QtGraphs', 'ritual_ZN14GradientHolderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

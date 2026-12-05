@@ -131,3 +131,42 @@ void ritual_set_16QSSGRenderSubset4lods(
     const QList<QSSGRenderSubset::Lod> *value) {
   self->lods = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSSGRenderSubset>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderSubset> *ritual_list_make_QSSGRenderSubset() {
+  return new QList<QSSGRenderSubset>();
+}
+
+//  void QList<QSSGRenderSubset>::append(const QSSGRenderSubset &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGRenderSubset(
+    QList<QSSGRenderSubset> *self,
+    const QSSGRenderSubset *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGRenderSubset>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGRenderSubset(
+    const QList<QSSGRenderSubset> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderSubset &QList<QSSGRenderSubset>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGRenderSubset *ritual_list_at_QSSGRenderSubset(
+    const QList<QSSGRenderSubset> *self,
+    long long index) {
+  return new QSSGRenderSubset(self->at(index));
+}
+
+//  QList<QSSGRenderSubset>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGRenderSubset(QList<QSSGRenderSubset> *self) {
+  delete self;
+}

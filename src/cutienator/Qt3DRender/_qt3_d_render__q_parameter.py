@@ -127,7 +127,8 @@ class QParameter(Qt3DCore.QNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender10QParameter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,7 +298,8 @@ class QParameter(Qt3DCore.QNode):
     self._noteCreation(QParameter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str, QVariant)
   @overload(str, QVariant, Qt3DCore.QNode)
@@ -335,7 +337,9 @@ class QParameter(Qt3DCore.QNode):
     self._noteCreation(QParameter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1ERK7QStringRK8QVariantPN8Qt3DCo'
-        're5QNodeE', name, self._valueOf(value), self._addressOf(parent)))
+        're5QNodeE',
+        name, self._valueOf(value), self._addressOf(parent),
+    ))
 
   @overload(str, WAIT['Qt3DRender.QAbstractTexture'])
   @overload(str, NoneType)
@@ -376,8 +380,9 @@ class QParameter(Qt3DCore.QNode):
     self._noteCreation(QParameter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1ERK7QStringPNS_16QAbstractTextu'
-        'reEPN8Qt3DCore5QNodeE', name, self._addressOf(texture),
-        self._addressOf(parent)))
+        'reEPN8Qt3DCore5QNodeE',
+        name, self._addressOf(texture), self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QParameterPrivate'])
   @overload(WAIT['Qt3DRender.QParameterPrivate'], Qt3DCore.QNode)
@@ -411,7 +416,9 @@ class QParameter(Qt3DCore.QNode):
     self._noteCreation(QParameter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QParameterC1ERNS_17QParameterPrivateEPN8Qt3'
-        'DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,7 +505,7 @@ class QParameter(Qt3DCore.QNode):
 #  Qt's 'QList<Qt3DRender::QParameter *>': the list of
 #  Qt3DRender::QParameter, which 'QList[QParameter]' gives. It is made here,
 #  so that there is one as soon as there can be a Qt3DRender::QParameter.
-QList.createKind(
+QList.createSpecialization(
     QParameter, 'address',
     make='ritual_list_make_Qt3DRender__QParameter_ptr',
     add='ritual_list_add_Qt3DRender__QParameter_ptr',

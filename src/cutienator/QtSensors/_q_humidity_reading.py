@@ -118,7 +118,8 @@ class QHumidityReading(QSensorReading):
     #  QString QHumidityReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN16QHumidityReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +266,8 @@ class QHumidityReading(QSensorReading):
     #  QHumidityReading::QHumidityReading(QObject *parent)
     self._noteCreation(QHumidityReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN16QHumidityReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

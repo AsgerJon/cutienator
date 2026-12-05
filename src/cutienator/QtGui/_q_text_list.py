@@ -123,8 +123,9 @@ class QTextList(QTextBlockGroup):
     """
     #  QString QTextList::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QTextList2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN9QTextList2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,7 +322,8 @@ class QTextList(QTextBlockGroup):
     #  QTextList::QTextList(QTextDocument *doc)
     self._noteCreation(QTextList, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QTextListC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

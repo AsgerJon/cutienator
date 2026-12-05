@@ -215,7 +215,8 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
     """
     #  RequestedData::RequestedData()
     self._noteCreation(RequestedData, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN13RequestedDataC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN13RequestedDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RequestedData) -> None:
@@ -235,7 +236,8 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
     #  RequestedData::RequestedData(const RequestedData &other)
     self._noteCreation(RequestedData, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN13RequestedDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,7 +263,7 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<RequestedData>': the list of RequestedData, which
 #  'QList[RequestedData]' gives. It is made here, so that there is one as
 #  soon as there can be a RequestedData.
-QList.createKind(
+QList.createSpecialization(
     RequestedData, 'value',
     make='ritual_list_make_RequestedData',
     add='ritual_list_add_RequestedData',

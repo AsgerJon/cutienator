@@ -135,7 +135,8 @@ class QSSGFragmentShaderGenerator(QSSGStageGeneratorBase):
     #  QSSGFragmentShaderGenerator::QSSGFragmentShaderGenerator()
     self._noteCreation(QSSGFragmentShaderGenerator, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN27QSSGFragmentShaderGeneratorC1Ev'))
+        'ritual_ZN27QSSGFragmentShaderGeneratorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGFragmentShaderGenerator) -> None:
@@ -159,7 +160,8 @@ class QSSGFragmentShaderGenerator(QSSGStageGeneratorBase):
     self._noteCreation(QSSGFragmentShaderGenerator, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGFragmentShaderGeneratorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

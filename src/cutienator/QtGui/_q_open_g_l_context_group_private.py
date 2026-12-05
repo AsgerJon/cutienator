@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate
+from ..QtCore import QHash, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -54,8 +54,8 @@ class QOpenGLContextGroupPrivate(QObjectPrivate):
   that Python can call so far, 5 names in all: 'q_func', 'addContext',
   'removeContext', 'cleanup', 'deletePendingResources'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGLContextGroupPrivate that Python can read are attributes, 5 in all:
-  'm_context', 'm_shares', 'm_refs', 'm_sharedResources',
+  QOpenGLContextGroupPrivate that Python can read are attributes, 6 in all:
+  'm_context', 'm_shares', 'm_resources', 'm_refs', 'm_sharedResources',
   'm_pendingDeletion'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -109,6 +109,7 @@ class QOpenGLContextGroupPrivate(QObjectPrivate):
   #  be changed has no function writing it, and writing it is refused.
   m_context = Field()
   m_shares = Field()
+  m_resources = Field()
   m_refs = Field()
   m_sharedResources = Field()
   m_pendingDeletion = Field()
@@ -148,6 +149,25 @@ class QOpenGLContextGroupPrivate(QObjectPrivate):
     )
     from . import QOpenGLContext
     return QList[QOpenGLContext]._cuteInside(address, self)
+
+  @m_resources.GET
+  def _getM_resources(
+      self,
+  ) -> QHash[QOpenGLMultiGroupSharedResource, QOpenGLSharedResource]:
+    """
+    Reads Qt's data member 'QHash<QOpenGLMultiGroupSharedResource *,
+    QOpenGLSharedResource *> QOpenGLContextGroupPrivate::m_resources' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLContextGroupPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QHash<QOpenGLMultiGroupSharedResource *,
+    #      QOpenGLSharedResource *> QOpenGLContextGroupPrivate::m_resources
+    address = self.uglySide.call(
+        'ritual_get_26QOpenGLContextGroupPrivate11m_resources',
+    )
+    from . import QOpenGLSharedResource
+    return QHash[QOpenGLMultiGroupSharedResource, QOpenGLSharedResource]._cuteInside(address, self)
 
   @m_refs.GET
   def _getM_refs(self) -> QAtomicInt:
@@ -236,6 +256,29 @@ class QOpenGLContextGroupPrivate(QObjectPrivate):
         self._valueOf(value),
     )
 
+  @m_resources.SET
+  def _setM_resources(
+      self,
+      value: QHash[QOpenGLMultiGroupSharedResource, QOpenGLSharedResource],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QOpenGLMultiGroupSharedResource *,
+    QOpenGLSharedResource *> QOpenGLContextGroupPrivate::m_resources'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLSharedResource
+    if isinstance(value, (list, tuple)):
+      value = QHash[QOpenGLMultiGroupSharedResource, QOpenGLSharedResource](value)
+    if not isinstance(value, QHash[QOpenGLMultiGroupSharedResource, QOpenGLSharedResource]):
+      raise TypeException(
+          'm_resources', value, QHash[QOpenGLMultiGroupSharedResource, QOpenGLSharedResource])
+    #  writes the data member QHash<QOpenGLMultiGroupSharedResource *,
+    #      QOpenGLSharedResource *> QOpenGLContextGroupPrivate::m_resources
+    self.uglySide.call(
+        'ritual_set_26QOpenGLContextGroupPrivate11m_resources',
+        self._valueOf(value),
+    )
+
   @m_refs.SET
   def _setM_refs(self, value: QAtomicInt) -> None:
     """
@@ -321,7 +364,8 @@ class QOpenGLContextGroupPrivate(QObjectPrivate):
     """
     #  QOpenGLContextGroupPrivate::QOpenGLContextGroupPrivate()
     self._noteCreation(QOpenGLContextGroupPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QOpenGLContextGroupPrivateC1Ev'))
+        'QtGui', 'ritual_ZN26QOpenGLContextGroupPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

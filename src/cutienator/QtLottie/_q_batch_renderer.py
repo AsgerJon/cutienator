@@ -395,7 +395,8 @@ class QBatchRenderer(CuteMixin, metaclass=MetaCute):
       """
       #  QBatchRenderer::Entry::Entry()
       self._noteCreation(QBatchRenderer.Entry, lambda: Rituals.callFrom(
-          'QtLottie', 'ritual_ZN14QBatchRenderer5EntryC1Ev'))
+          'QtLottie', 'ritual_ZN14QBatchRenderer5EntryC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QBatchRenderer.Entry) -> None:
@@ -415,7 +416,8 @@ class QBatchRenderer(CuteMixin, metaclass=MetaCute):
       #  QBatchRenderer::Entry::Entry(const QBatchRenderer::Entry &other)
       self._noteCreation(QBatchRenderer.Entry, lambda: Rituals.callFrom(
           'QtLottie', 'ritual_ZN14QBatchRenderer5EntryC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

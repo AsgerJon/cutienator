@@ -396,3 +396,17 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_15QDoubleVector3D2zp(QDoubleVector3D *self, double value) {
   self->zp = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  double QDoubleVector3D::distanceToPlane(const QDoubleVector3D &plane,
+//      const QDoubleVector3D &normal) const
+extern "C" Q_DECL_EXPORT
+double ritual_ZNK15QDoubleVector3D15distanceToPlaneERKS_S1_(
+    const QDoubleVector3D *self,
+    const QDoubleVector3D *plane,
+    const QDoubleVector3D *normal) {
+  return self->distanceToPlane(*plane, *normal);
+}

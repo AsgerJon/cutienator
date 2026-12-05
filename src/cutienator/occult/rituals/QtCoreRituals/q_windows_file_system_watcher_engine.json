@@ -35,6 +35,18 @@
     ],
     "ritual_own_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_": [
       "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN31QWindowsFileSystemWatcherEngine11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN31QWindowsFileSystemWatcherEngine11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN31QWindowsFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

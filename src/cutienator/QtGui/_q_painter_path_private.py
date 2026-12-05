@@ -569,7 +569,8 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterPathPrivate::QPainterPathPrivate()
     self._noteCreation(QPainterPathPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QPainterPathPrivateC1Ev'))
+        'QtGui', 'ritual_ZN19QPainterPathPrivateC1Ev',
+    ))
 
   @overload(QPointF)
   def __init__(self, startPoint: QPointF) -> None:
@@ -591,7 +592,8 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
     #  QPainterPathPrivate::QPainterPathPrivate(QPointF startPoint)
     self._noteCreation(QPainterPathPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QPainterPathPrivateC1E7QPointF',
-        self._valueOf(startPoint, 'QPointF')))
+        self._valueOf(startPoint, 'QPointF'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPainterPathPrivate) -> None:
@@ -614,7 +616,8 @@ class QPainterPathPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPainterPathPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QPainterPathPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

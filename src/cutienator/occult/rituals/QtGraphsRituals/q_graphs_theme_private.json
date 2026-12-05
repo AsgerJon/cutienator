@@ -279,6 +279,10 @@
     ],
     "ritual_set_19QGraphsThemePrivate19m_componentComplete": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGraphsThemePrivate12m_customBits": ["address", "address"],
+    "ritual_set_19QGraphsThemePrivate12m_customBits": [
+      "nothing", "address", "address"
     ]
   }
 }

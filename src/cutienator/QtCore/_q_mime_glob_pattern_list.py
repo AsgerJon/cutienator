@@ -161,7 +161,8 @@ class QMimeGlobPatternList(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeGlobPatternList::QMimeGlobPatternList()
     self._noteCreation(QMimeGlobPatternList, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QMimeGlobPatternListC1Ev'))
+        'QtCore', 'ritual_ZN20QMimeGlobPatternListC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMimeGlobPatternList) -> None:
@@ -184,7 +185,8 @@ class QMimeGlobPatternList(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QMimeGlobPatternList, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QMimeGlobPatternListC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

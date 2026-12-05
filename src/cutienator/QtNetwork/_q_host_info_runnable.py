@@ -208,7 +208,7 @@ class QHostInfoRunnable(QRunnable):
 #  Qt's 'QList<QHostInfoRunnable *>': the list of QHostInfoRunnable, which
 #  'QList[QHostInfoRunnable]' gives. It is made here, so that there is one as
 #  soon as there can be a QHostInfoRunnable.
-QList.createKind(
+QList.createSpecialization(
     QHostInfoRunnable, 'address',
     make='ritual_list_make_QHostInfoRunnable_ptr',
     add='ritual_list_add_QHostInfoRunnable_ptr',

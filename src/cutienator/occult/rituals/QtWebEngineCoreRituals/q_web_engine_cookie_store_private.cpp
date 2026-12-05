@@ -210,3 +210,26 @@ void ritual_set_28QWebEngineCookieStorePrivate8delegate(
     QtWebEngineCore::CookieMonsterDelegateQt *value) {
   self->delegate = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<CookieData>
+//      QWebEngineCookieStorePrivate::m_pendingUserCookies
+extern "C" Q_DECL_EXPORT
+QList<QWebEngineCookieStorePrivate::CookieData> *ritual_get_28QWebEngineCookieStorePrivate20m_pendingUserCookies(
+    QWebEngineCookieStorePrivate *self) {
+  return &self->m_pendingUserCookies;
+}
+
+//  writes the data member QList<CookieData>
+//      QWebEngineCookieStorePrivate::m_pendingUserCookies
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineCookieStorePrivate20m_pendingUserCookies(
+    QWebEngineCookieStorePrivate *self,
+    const QList<QWebEngineCookieStorePrivate::CookieData> *value) {
+  self->m_pendingUserCookies = *value;
+}

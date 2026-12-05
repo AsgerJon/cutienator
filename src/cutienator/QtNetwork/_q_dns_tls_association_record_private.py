@@ -273,7 +273,8 @@ class QDnsTlsAssociationRecordPrivate(QDnsRecordPrivate):
     #  QDnsTlsAssociationRecordPrivate::QDnsTlsAssociationRecordPrivate()
     self._noteCreation(
         QDnsTlsAssociationRecordPrivate, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN31QDnsTlsAssociationRecordPrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN31QDnsTlsAssociationRecordPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QDnsTlsAssociationRecordPrivate) -> None:
@@ -298,7 +299,8 @@ class QDnsTlsAssociationRecordPrivate(QDnsRecordPrivate):
     self._noteCreation(
         QDnsTlsAssociationRecordPrivate, lambda: Rituals.callFrom(
             'QtNetwork', 'ritual_ZN31QDnsTlsAssociationRecordPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,7 +131,8 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
         'ritual_ZN29QQmlJavaScriptExpressionGuard3NewEP24QQmlJavaScriptExpr'
         'essionP10QQmlEngine',
         CuteMixin._addressOf(e, 'QQmlJavaScriptExpression'),
-        CuteMixin._addressOf(engine))
+        CuteMixin._addressOf(engine),
+    )
     return QQmlJavaScriptExpressionGuard._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,8 +287,10 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
     self._noteCreation(
         QQmlJavaScriptExpressionGuard, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN29QQmlJavaScriptExpressionGuardC1EP24QQmlJavaScriptExp'
-            'res' 'sion', self._addressOf(a0, 'QQmlJavaScriptExpression')))
+            'ritual_ZN29QQmlJavaScriptExpressionGuardC1EP24QQmlJavaScriptEx'
+            'pression',
+            self._addressOf(a0, 'QQmlJavaScriptExpression'),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJavaScriptExpressionGuard) -> None:
@@ -311,7 +314,8 @@ class QQmlJavaScriptExpressionGuard(QQmlNotifierEndpoint):
     self._noteCreation(
         QQmlJavaScriptExpressionGuard, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN29QQmlJavaScriptExpressionGuardC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

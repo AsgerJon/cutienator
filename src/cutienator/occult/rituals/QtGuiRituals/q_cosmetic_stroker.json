@@ -74,6 +74,18 @@
     "ritual_get_16QCosmeticStroker15lastAxisAligned": ["bool", "address"],
     "ritual_set_16QCosmeticStroker15lastAxisAligned": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN16QCosmeticStroker8drawLineERK7QPointFS2_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN16QCosmeticStroker8drawPathERK11QVectorPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QCosmeticStroker10drawPointsEPK7QPointFi": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN16QCosmeticStroker18calculateLastPointEdddd": [
+      "nothing", "address", "double", "double", "double", "double"
     ]
   }
 }

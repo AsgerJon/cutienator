@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -519,7 +519,8 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
       """
       #  QSGCurveGlyphAtlas::Glyph::Glyph()
       self._noteCreation(QSGCurveGlyphAtlas.Glyph, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlas5GlyphC1Ev'))
+          'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlas5GlyphC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSGCurveGlyphAtlas.Glyph) -> None:
@@ -541,7 +542,8 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QSGCurveGlyphAtlas.Glyph, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlas5GlyphC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -688,7 +690,8 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
     #  QSGCurveGlyphAtlas::QSGCurveGlyphAtlas(const QRawFont &font)
     self._noteCreation(QSGCurveGlyphAtlas, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlasC1ERK8QRawFont',
-        self._valueOf(font)))
+        self._valueOf(font),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGCurveGlyphAtlas) -> None:
@@ -711,7 +714,8 @@ class QSGCurveGlyphAtlas(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSGCurveGlyphAtlas, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QSGCurveGlyphAtlasC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

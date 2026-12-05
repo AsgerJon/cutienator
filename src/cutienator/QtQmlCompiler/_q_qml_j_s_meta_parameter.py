@@ -442,7 +442,8 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
     #      QQmlJSMetaParameter &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZeqRK19QQmlJSMetaParameterS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -473,7 +474,8 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
     #      QQmlJSMetaParameter &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZneRK19QQmlJSMetaParameterS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -509,7 +511,8 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlJSMetaParameter, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN19QQmlJSMetaParameterC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,7 +560,7 @@ class QQmlJSMetaParameter(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlJSMetaParameter>': the list of QQmlJSMetaParameter, which
 #  'QList[QQmlJSMetaParameter]' gives. It is made here, so that there is one
 #  as soon as there can be a QQmlJSMetaParameter.
-QList.createKind(
+QList.createSpecialization(
     QQmlJSMetaParameter, 'value',
     make='ritual_list_make_QQmlJSMetaParameter',
     add='ritual_list_add_QQmlJSMetaParameter',

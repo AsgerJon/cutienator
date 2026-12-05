@@ -155,7 +155,8 @@ class QQuickNativeMenuItem(QObject):
     #  QString QQuickNativeMenuItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN20QQuickNativeMenuItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQuickMenu, QQuickItem)
@@ -198,8 +199,10 @@ class QQuickNativeMenuItem(QObject):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN20QQuickNativeMenuItem23createFromNonNativeItemEP10QQuick'
-        'MenuP10QQuickItem', CuteMixin._addressOf(parentMenu),
-        CuteMixin._addressOf(nonNativeItem))
+        'MenuP10QQuickItem',
+        CuteMixin._addressOf(parentMenu),
+        CuteMixin._addressOf(nonNativeItem),
+    )
     return QQuickNativeMenuItem._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,8 +609,10 @@ class QQuickNativeMenuItem(QObject):
     self._noteCreation(QQuickNativeMenuItem, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN20QQuickNativeMenuItemC1EP10QQuickMenuP10QQuickItemNS_4Ty'
-        'peE', self._addressOf(parentMenu), self._addressOf(nonNativeItem),
-        type.value))
+        'peE',
+        self._addressOf(parentMenu), self._addressOf(nonNativeItem),
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -682,7 +687,7 @@ class QQuickNativeMenuItem(QObject):
 #  Qt's 'QList<QQuickNativeMenuItem *>': the list of QQuickNativeMenuItem,
 #  which 'QList[QQuickNativeMenuItem]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickNativeMenuItem.
-QList.createKind(
+QList.createSpecialization(
     QQuickNativeMenuItem, 'address',
     make='ritual_list_make_QQuickNativeMenuItem_ptr',
     add='ritual_list_add_QQuickNativeMenuItem_ptr',

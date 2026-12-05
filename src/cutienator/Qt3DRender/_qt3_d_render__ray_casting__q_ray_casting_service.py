@@ -130,14 +130,10 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
     #  QList<QCollisionQueryResult>
     #      Qt3DRender::RayCasting::QRayCastingService::fetchAllResults()
     #      const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK10Qt3DRender10RayCasting18QRayCastingService15fetchAllRe'
-        'sultsEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK10Qt3DRender10RayCasting18QRayCastingService15fetc'
-          'hAllResultsEv')
-    address = self.uglySide.call(ritual)
+        'sultsEv',
+    )
     return QList[Qt3DRender.RayCasting.QCollisionQueryResult]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,7 +165,8 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
     #  Qt3DRender::RayCasting::QRayCastingService::QRayCastingService()
     self._noteCreation(QRayCastingService, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1Ev'))
+        'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1Ev',
+    ))
 
   @overload(WAIT['Qt3DRender.RayCasting.QRayCastingServicePrivate'])
   def __init__(
@@ -196,7 +193,9 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
     self._noteCreation(QRayCastingService, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting18QRayCastingServiceC1ERNS0_25QRa'
-        'yCastingServicePrivateE', self._addressOf(dd)))
+        'yCastingServicePrivateE',
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

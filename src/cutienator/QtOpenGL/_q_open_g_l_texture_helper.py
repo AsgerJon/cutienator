@@ -1177,7 +1177,8 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     #  QOpenGLTextureHelper::QOpenGLTextureHelper(QOpenGLContext *context)
     self._noteCreation(QOpenGLTextureHelper, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN20QOpenGLTextureHelperC1EP14QOpenGLContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLTextureHelper) -> None:
@@ -1200,7 +1201,8 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpenGLTextureHelper, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN20QOpenGLTextureHelperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

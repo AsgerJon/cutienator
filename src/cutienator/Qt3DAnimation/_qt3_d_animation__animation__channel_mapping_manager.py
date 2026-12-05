@@ -101,7 +101,8 @@ class ChannelMappingManager(CuteMixin, metaclass=MetaCute):
     #      ChannelMappingManager()
     self._noteCreation(ChannelMappingManager, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation21ChannelMappingManagerC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation21ChannelMappingManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

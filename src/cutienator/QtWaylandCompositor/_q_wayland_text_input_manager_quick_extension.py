@@ -136,7 +136,8 @@ class QWaylandTextInputManagerQuickExtension(QWaylandTextInputManager):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN38QWaylandTextInputManagerQuickExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,7 +256,8 @@ class QWaylandTextInputManagerQuickExtension(QWaylandTextInputManager):
     self._noteCreation(
         QWaylandTextInputManagerQuickExtension, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN38QWaylandTextInputManagerQuickExtensionC1Ev'))
+            'ritual_ZN38QWaylandTextInputManagerQuickExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

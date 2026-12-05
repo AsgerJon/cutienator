@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QCommonStylePrivate, QPixmapStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +52,9 @@ class QPixmapStylePrivate(QCommonStylePrivate):
   Every function of Qt's QPixmapStylePrivate that has a ritual and that
   Python can call so far, 4 names in all: 'q_func', 'scale',
   'getCachedPixmap', 'computeSize'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPixmapStylePrivate that Python can
+  read are attributes, 2 in all: 'descriptors', 'pixmaps'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,8 +121,9 @@ class QPixmapStylePrivate(QCommonStylePrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QPixmapStylePrivate5scaleEiiRK7QPixmapRK22QPixmapStyleD'
-        'escriptor', w, h, CuteMixin._valueOf(pixmap),
-        CuteMixin._valueOf(desc))
+        'escriptor',
+        w, h, CuteMixin._valueOf(pixmap), CuteMixin._valueOf(desc),
+    )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -139,12 +145,54 @@ class QPixmapStylePrivate(QCommonStylePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPixmapStylePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  descriptors = Field()
+  pixmaps = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @descriptors.GET
+  def _getDescriptors(
+      self,
+  ) -> QHash[QPixmapStyle.ControlDescriptor, QPixmapStyleDescriptor]:
+    """
+    Reads Qt's data member 'QHash<QPixmapStyle::ControlDescriptor,
+    QPixmapStyleDescriptor> QPixmapStylePrivate::descriptors' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPixmapStylePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QPixmapStyle::ControlDescriptor,
+    #      QPixmapStyleDescriptor> QPixmapStylePrivate::descriptors
+    address = self.uglySide.call(
+        'ritual_get_19QPixmapStylePrivate11descriptors',
+    )
+    from . import QPixmapStyleDescriptor
+    return QHash[QPixmapStyle.ControlDescriptor, QPixmapStyleDescriptor]._cuteInside(address, self)
+
+  @pixmaps.GET
+  def _getPixmaps(
+      self,
+  ) -> QHash[QPixmapStyle.ControlPixmap, QPixmapStylePixmap]:
+    """
+    Reads Qt's data member 'QHash<QPixmapStyle::ControlPixmap,
+    QPixmapStylePixmap> QPixmapStylePrivate::pixmaps' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QPixmapStylePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QPixmapStyle::ControlPixmap,
+    #      QPixmapStylePixmap> QPixmapStylePrivate::pixmaps
+    address = self.uglySide.call('ritual_get_19QPixmapStylePrivate7pixmaps')
+    from . import QPixmapStylePixmap
+    return QHash[QPixmapStyle.ControlPixmap, QPixmapStylePixmap]._cuteInside(address, self)
 
   @overload(QPixmapStyle.ControlDescriptor, QPixmapStyleDescriptor, QSize)
   def getCachedPixmap(
@@ -238,6 +286,51 @@ class QPixmapStylePrivate(QCommonStylePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @descriptors.SET
+  def _setDescriptors(
+      self,
+      value: QHash[QPixmapStyle.ControlDescriptor, QPixmapStyleDescriptor],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QPixmapStyle::ControlDescriptor,
+    QPixmapStyleDescriptor> QPixmapStylePrivate::descriptors'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QPixmapStyleDescriptor
+    if isinstance(value, (list, tuple)):
+      value = QHash[QPixmapStyle.ControlDescriptor, QPixmapStyleDescriptor](value)
+    if not isinstance(value, QHash[QPixmapStyle.ControlDescriptor, QPixmapStyleDescriptor]):
+      raise TypeException(
+          'descriptors', value, QHash[QPixmapStyle.ControlDescriptor, QPixmapStyleDescriptor])
+    #  writes the data member QHash<QPixmapStyle::ControlDescriptor,
+    #      QPixmapStyleDescriptor> QPixmapStylePrivate::descriptors
+    self.uglySide.call(
+        'ritual_set_19QPixmapStylePrivate11descriptors',
+        self._valueOf(value),
+    )
+
+  @pixmaps.SET
+  def _setPixmaps(
+      self,
+      value: QHash[QPixmapStyle.ControlPixmap, QPixmapStylePixmap],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QPixmapStyle::ControlPixmap,
+    QPixmapStylePixmap> QPixmapStylePrivate::pixmaps'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPixmapStylePixmap
+    if isinstance(value, (list, tuple)):
+      value = QHash[QPixmapStyle.ControlPixmap, QPixmapStylePixmap](value)
+    if not isinstance(value, QHash[QPixmapStyle.ControlPixmap, QPixmapStylePixmap]):
+      raise TypeException(
+          'pixmaps', value, QHash[QPixmapStyle.ControlPixmap, QPixmapStylePixmap])
+    #  writes the data member QHash<QPixmapStyle::ControlPixmap,
+    #      QPixmapStylePixmap> QPixmapStylePrivate::pixmaps
+    self.uglySide.call(
+        'ritual_set_19QPixmapStylePrivate7pixmaps', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,7 +355,8 @@ class QPixmapStylePrivate(QCommonStylePrivate):
     """
     #  QPixmapStylePrivate::QPixmapStylePrivate()
     self._noteCreation(QPixmapStylePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QPixmapStylePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN19QPixmapStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

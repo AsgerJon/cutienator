@@ -150,7 +150,8 @@ class QQuickOpacityAnimatorJob(QQuickAnimatorJob):
     """
     #  QQuickOpacityAnimatorJob::QQuickOpacityAnimatorJob()
     self._noteCreation(QQuickOpacityAnimatorJob, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QQuickOpacityAnimatorJobC1Ev'))
+        'QtQuick', 'ritual_ZN24QQuickOpacityAnimatorJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

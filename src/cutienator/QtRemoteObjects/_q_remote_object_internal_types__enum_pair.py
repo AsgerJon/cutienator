@@ -200,7 +200,8 @@ class EnumPair(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectInternalTypes::EnumPair::EnumPair()
     self._noteCreation(EnumPair, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1Ev'))
+        'ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: EnumPair) -> None:
@@ -225,7 +226,8 @@ class EnumPair(CuteMixin, metaclass=MetaCute):
     self._noteCreation(EnumPair, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,7 +254,7 @@ class EnumPair(CuteMixin, metaclass=MetaCute):
 #  QRemoteObjectInternalTypes::EnumPair, which 'QList[EnumPair]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QRemoteObjectInternalTypes::EnumPair.
-QList.createKind(
+QList.createSpecialization(
     EnumPair, 'value',
     make='ritual_list_make_QRemoteObjectInternalTypes__EnumPair',
     add='ritual_list_add_QRemoteObjectInternalTypes__EnumPair',

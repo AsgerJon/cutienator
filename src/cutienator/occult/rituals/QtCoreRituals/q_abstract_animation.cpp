@@ -739,3 +739,78 @@ void ritual_drop_QAbstractAnimation__QBindable_int(QBindable<int> *self) {
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  QHash<QAbstractAnimation *, int>: QHash<QAbstractAnimation *, int>()
+extern "C" Q_DECL_EXPORT
+QHash<QAbstractAnimation *, int> *ritual_map_make_QHash_QAbstractAnimation_ptr_int() {
+  return new QHash<QAbstractAnimation *, int>();
+}
+
+//  QHash<QAbstractAnimation *, int>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QAbstractAnimation_ptr_int(
+    QHash<QAbstractAnimation *, int> *self,
+    QAbstractAnimation *key,
+    int value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAbstractAnimation *, int>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QAbstractAnimation_ptr_int(
+    const QHash<QAbstractAnimation *, int> *self) {
+  return self->size();
+}
+
+//  QHash<QAbstractAnimation *, int>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAbstractAnimation *ritual_map_key_QHash_QAbstractAnimation_ptr_int(
+    const QHash<QAbstractAnimation *, int> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAbstractAnimation *, int>: the value at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_value_QHash_QAbstractAnimation_ptr_int(
+    const QHash<QAbstractAnimation *, int> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAbstractAnimation *, int>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QAbstractAnimation_ptr_int(
+    const QHash<QAbstractAnimation *, int> *self,
+    QAbstractAnimation *key) {
+  return self->contains(key);
+}
+
+//  QHash<QAbstractAnimation *, int>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+int ritual_map_get_QHash_QAbstractAnimation_ptr_int(
+    const QHash<QAbstractAnimation *, int> *self,
+    QAbstractAnimation *key) {
+  return self->value(key);
+}
+
+//  QHash<QAbstractAnimation *, int>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QAbstractAnimation_ptr_int(
+    QHash<QAbstractAnimation *, int> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

@@ -404,7 +404,8 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZeqRK17QWaylandBufferRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -434,7 +435,8 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZneRK17QWaylandBufferRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -460,7 +462,8 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandBufferRef::QWaylandBufferRef()
     self._noteCreation(QWaylandBufferRef, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN17QWaylandBufferRefC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN17QWaylandBufferRefC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, ref: QWaylandBufferRef) -> None:
@@ -482,7 +485,8 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     #  QWaylandBufferRef::QWaylandBufferRef(const QWaylandBufferRef &ref)
     self._noteCreation(QWaylandBufferRef, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN17QWaylandBufferRefC1ERKS_',
-        self._valueOf(ref)))
+        self._valueOf(ref),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -507,7 +511,8 @@ class QWaylandBufferRef(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandBufferRef, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN17QWaylandBufferRefC1EPN9QtWayland12ClientBufferE',
-        buffer))
+        buffer,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

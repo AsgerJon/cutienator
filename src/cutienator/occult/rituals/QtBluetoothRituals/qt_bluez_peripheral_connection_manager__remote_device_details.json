@@ -25,6 +25,9 @@
     ],
     "ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails3mtu": [
       "nothing", "address", "unsigned short"
+    ],
+    "ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceDetailsD1Ev": [
+      "nothing", "address"
     ]
   }
 }

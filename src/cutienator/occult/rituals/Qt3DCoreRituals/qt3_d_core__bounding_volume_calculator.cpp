@@ -297,3 +297,26 @@ void ritual_set_8Qt3DCore24BoundingVolumeCalculator8m_radius(
     float value) {
   self->m_radius = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool Qt3DCore::BoundingVolumeCalculator::apply(QAttribute
+//      *positionAttribute, QAttribute *indexAttribute, int drawVertexCount,
+//      bool primitiveRestartEnabled, int primitiveRestartIndex)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN8Qt3DCore24BoundingVolumeCalculator5applyEPNS_10QAttributeES2_ibi(
+    Qt3DCore::BoundingVolumeCalculator *self,
+    Qt3DCore::QAttribute *positionAttribute,
+    Qt3DCore::QAttribute *indexAttribute,
+    int drawVertexCount,
+    bool primitiveRestartEnabled,
+    int primitiveRestartIndex) {
+  return self->apply(
+      positionAttribute,
+      indexAttribute,
+      drawVertexCount,
+      primitiveRestartEnabled,
+      primitiveRestartIndex);
+}

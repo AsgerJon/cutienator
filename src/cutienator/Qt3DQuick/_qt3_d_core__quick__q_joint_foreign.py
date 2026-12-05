@@ -137,7 +137,8 @@ class QJointForeign(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Quick::QJointForeign::QJointForeign()
     self._noteCreation(QJointForeign, lambda: Rituals.callFrom(
-        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick13QJointForeignC1Ev'))
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick13QJointForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJointForeign) -> None:
@@ -161,7 +162,8 @@ class QJointForeign(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::Quick::QJointForeign &other)
     self._noteCreation(QJointForeign, lambda: Rituals.callFrom(
         'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick13QJointForeignC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

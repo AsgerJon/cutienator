@@ -118,8 +118,10 @@ class QQuickPressHandler(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN18QQuickPressHandler17isSignalConnectedEP10QQuickItemPKcR'
-        'i', CuteMixin._addressOf(item), CuteMixin._bytesOf(signalName),
-        ctypes.addressof(signalIndex))
+        'i',
+        CuteMixin._addressOf(item), CuteMixin._bytesOf(signalName),
+        ctypes.addressof(signalIndex),
+    )
     return given, signalIndex.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,7 +324,8 @@ class QQuickPressHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPressHandler::QQuickPressHandler()
     self._noteCreation(QQuickPressHandler, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN18QQuickPressHandlerC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN18QQuickPressHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -102,7 +102,7 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
   #  QStandardPaths::StandardLocation, which 'QList[StandardLocation]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QStandardPaths::StandardLocation.
-  QList.createKind(
+  QList.createSpecialization(
       StandardLocation, 'enum',
       make='ritual_list_make_QStandardPaths__StandardLocation',
       add='ritual_list_add_QStandardPaths__StandardLocation',
@@ -141,7 +141,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStandardPaths16writableLocationENS_16StandardLocationE',
-        type.value)
+        type.value,
+    )
 
   @staticmethod
   @overload(StandardLocation)
@@ -169,7 +170,9 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStandardPaths17standardLocationsENS_16StandardLocation'
-        'E', type.value)
+        'E',
+        type.value,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -210,7 +213,9 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStandardPaths6locateENS_16StandardLocationERK7QString6'
-        'QFlagsINS_12LocateOptionEE', type.value, fileName, options.value)
+        'QFlagsINS_12LocateOptionEE',
+        type.value, fileName, options.value,
+    )
 
   @staticmethod
   @overload(StandardLocation, str)
@@ -250,7 +255,9 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStandardPaths9locateAllENS_16StandardLocationERK7QStri'
-        'ng6QFlagsINS_12LocateOptionEE', type.value, fileName, options.value)
+        'ng6QFlagsINS_12LocateOptionEE',
+        type.value, fileName, options.value,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -277,7 +284,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStandardPaths11displayNameENS_16StandardLocationE',
-        type.value)
+        type.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -317,7 +325,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStandardPaths14findExecutableERK7QStringRK5QListIS0_E',
-        executableName, CuteMixin._valueOf(paths))
+        executableName, CuteMixin._valueOf(paths),
+    )
 
   @staticmethod
   @overload(bool)
@@ -337,7 +346,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     #  void QStandardPaths::setTestModeEnabled(bool testMode)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN14QStandardPaths18setTestModeEnabledEb',
-        testMode)
+        testMode,
+    )
 
   @staticmethod
   def isTestModeEnabled() -> bool:
@@ -349,7 +359,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  bool QStandardPaths::isTestModeEnabled()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QStandardPaths17isTestModeEnabledEv')
+        'QtCore', 'ritual_ZN14QStandardPaths17isTestModeEnabledEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +415,8 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardPaths::QStandardPaths(const QStandardPaths &other)
     self._noteCreation(QStandardPaths, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QStandardPathsC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QStandardPathsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

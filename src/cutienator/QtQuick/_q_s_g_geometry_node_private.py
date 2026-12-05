@@ -130,7 +130,8 @@ class QSGGeometryNodePrivate(QSGBasicGeometryNodePrivate):
     """
     #  QSGGeometryNodePrivate::QSGGeometryNodePrivate()
     self._noteCreation(QSGGeometryNodePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QSGGeometryNodePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN22QSGGeometryNodePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGGeometryNodePrivate) -> None:
@@ -153,7 +154,8 @@ class QSGGeometryNodePrivate(QSGBasicGeometryNodePrivate):
     #      QSGGeometryNodePrivate &other)
     self._noteCreation(QSGGeometryNodePrivate, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QSGGeometryNodePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

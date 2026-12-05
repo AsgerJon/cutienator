@@ -159,7 +159,8 @@ class QMimeTypeParser(QMimeTypeParserBase):
     #  QMimeTypeParser::QMimeTypeParser(QMimeXMLProvider &provider)
     self._noteCreation(QMimeTypeParser, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QMimeTypeParserC1ER16QMimeXMLProvider',
-        self._addressOf(provider)))
+        self._addressOf(provider),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

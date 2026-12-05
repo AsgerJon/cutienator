@@ -152,7 +152,8 @@ class QQuickPinch(QObject):
     #  QString QQuickPinch::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickPinch2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -758,7 +759,8 @@ class QQuickPinch(QObject):
     """
     #  QQuickPinch::QQuickPinch()
     self._noteCreation(QQuickPinch, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN11QQuickPinchC1Ev'))
+        'QtQuick', 'ritual_ZN11QQuickPinchC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -666,3 +666,42 @@ void ritual_set_17QFormBuilderExtra19m_parentWidgetIsSet(
     bool value) {
   self->m_parentWidgetIsSet = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+
+//  reads the data member QHash<QObject *, bool> QFormBuilderExtra::m_laidout
+extern "C" Q_DECL_EXPORT
+QHash<QObject *, bool> *ritual_get_17QFormBuilderExtra9m_laidout(
+    QFormBuilderExtra *self) {
+  return &self->m_laidout;
+}
+
+//  writes the data member QHash<QObject *, bool>
+//      QFormBuilderExtra::m_laidout
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra9m_laidout(
+    QFormBuilderExtra *self,
+    const QHash<QObject *, bool> *value) {
+  self->m_laidout = *value;
+}
+
+//  reads the data member QHash<QLabel *, QString>
+//      QFormBuilderExtra::m_buddies
+extern "C" Q_DECL_EXPORT
+QHash<QLabel *, QString> *ritual_get_17QFormBuilderExtra9m_buddies(
+    QFormBuilderExtra *self) {
+  return &self->m_buddies;
+}
+
+//  writes the data member QHash<QLabel *, QString>
+//      QFormBuilderExtra::m_buddies
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFormBuilderExtra9m_buddies(
+    QFormBuilderExtra *self,
+    const QHash<QLabel *, QString> *value) {
+  self->m_buddies = *value;
+}

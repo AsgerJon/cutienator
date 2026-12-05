@@ -1908,3 +1908,21 @@ void ritual_set_13Qt3DAnimation9Animation13AnimationClip27m_dependingBlendedAnim
     const QList<Qt3DCore::QNodeId> *value) {
   self->m_dependingBlendedAnimators = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DAnimation::Animation::AnimationClip::loadAnimation()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13Qt3DAnimation9Animation13AnimationClip13loadAnimationEv(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  self->loadAnimation();
+}
+
+//  void Qt3DAnimation::Animation::AnimationClip::loadAnimationFromUrl()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13Qt3DAnimation9Animation13AnimationClip20loadAnimationFromUrlEv(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  self->loadAnimationFromUrl();
+}

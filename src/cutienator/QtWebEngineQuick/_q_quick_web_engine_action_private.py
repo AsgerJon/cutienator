@@ -361,8 +361,10 @@ class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickWebEngineActionPrivate, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN28QQuickWebEngineActionPrivateC1ERK8QVariantRK7QString'
-            'S5_' 'b', self._valueOf(data), text, iconName, enabled))
+            'ritual_ZN28QQuickWebEngineActionPrivateC1ERK8QVariantRK7QStrin'
+            'gS5_b',
+            self._valueOf(data), text, iconName, enabled,
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuickWebEngineActionPrivate) -> None:
@@ -387,7 +389,8 @@ class QQuickWebEngineActionPrivate(CuteMixin, metaclass=MetaCute):
         QQuickWebEngineActionPrivate, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN28QQuickWebEngineActionPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,7 +140,8 @@ class QQuickPlatformFolderDialog(QPlatformFileDialogHelper):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN26QQuickPlatformFolderDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,7 +418,8 @@ class QQuickPlatformFolderDialog(QPlatformFileDialogHelper):
     self._noteCreation(QQuickPlatformFolderDialog, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN26QQuickPlatformFolderDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

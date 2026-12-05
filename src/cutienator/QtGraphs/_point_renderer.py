@@ -553,7 +553,8 @@ class PointRenderer(QQuickItem):
       """
       #  PointRenderer::PointGroup::PointGroup()
       self._noteCreation(PointRenderer.PointGroup, lambda: Rituals.callFrom(
-          'QtGraphs', 'ritual_ZN13PointRenderer10PointGroupC1Ev'))
+          'QtGraphs', 'ritual_ZN13PointRenderer10PointGroupC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: PointRenderer.PointGroup) -> None:
@@ -576,7 +577,8 @@ class PointRenderer(QQuickItem):
       #      PointRenderer::PointGroup &other)
       self._noteCreation(PointRenderer.PointGroup, lambda: Rituals.callFrom(
           'QtGraphs', 'ritual_ZN13PointRenderer10PointGroupC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -839,7 +841,8 @@ class PointRenderer(QQuickItem):
       #  PointRenderer::PointPaintData::PointPaintData()
       self._noteCreation(
           PointRenderer.PointPaintData, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN13PointRenderer14PointPaintDataC1Ev'))
+              'QtGraphs', 'ritual_ZN13PointRenderer14PointPaintDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: PointRenderer.PointPaintData) -> None:
@@ -864,7 +867,8 @@ class PointRenderer(QQuickItem):
       self._noteCreation(
           PointRenderer.PointPaintData, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN13PointRenderer14PointPaintDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -890,7 +894,7 @@ class PointRenderer(QQuickItem):
   #  PointRenderer::PointPaintData, which 'QList[PointPaintData]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  PointRenderer::PointPaintData.
-  QList.createKind(
+  QList.createSpecialization(
       PointPaintData, 'value',
       make='ritual_list_make_PointRenderer__PointPaintData',
       add='ritual_list_add_PointRenderer__PointPaintData',
@@ -1138,7 +1142,8 @@ class PointRenderer(QQuickItem):
       """
       #  PointRenderer::SeriesStyle::SeriesStyle()
       self._noteCreation(PointRenderer.SeriesStyle, lambda: Rituals.callFrom(
-          'QtGraphs', 'ritual_ZN13PointRenderer11SeriesStyleC1Ev'))
+          'QtGraphs', 'ritual_ZN13PointRenderer11SeriesStyleC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: PointRenderer.SeriesStyle) -> None:
@@ -1161,7 +1166,8 @@ class PointRenderer(QQuickItem):
       #      PointRenderer::SeriesStyle &other)
       self._noteCreation(PointRenderer.SeriesStyle, lambda: Rituals.callFrom(
           'QtGraphs', 'ritual_ZN13PointRenderer11SeriesStyleC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1217,8 +1223,9 @@ class PointRenderer(QQuickItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN13PointRenderer13paintSnapshotERK5QListINS_14PointPaintDa'
-        'taEEP14QCanvasPainter', CuteMixin._valueOf(snapshot),
-        CuteMixin._addressOf(p))
+        'taEEP14QCanvasPainter',
+        CuteMixin._valueOf(snapshot), CuteMixin._addressOf(p),
+    )
 
   @overload()
   def paintSnapshot(self) -> QList[PointPaintData]:

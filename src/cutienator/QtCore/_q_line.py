@@ -452,8 +452,9 @@ class QLine(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QLine &lhs, const QLine &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK5QLineS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK5QLineS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -479,8 +480,9 @@ class QLine(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QLine &lhs, const QLine &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK5QLineS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK5QLineS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -505,7 +507,8 @@ class QLine(CuteMixin, metaclass=MetaCute):
     """
     #  QLine::QLine()
     self._noteCreation(QLine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QLineC1Ev'))
+        'QtCore', 'ritual_ZN5QLineC1Ev',
+    ))
 
   @overload(QPoint, QPoint)
   def __init__(self, pt1: QPoint, pt2: QPoint) -> None:
@@ -528,8 +531,9 @@ class QLine(CuteMixin, metaclass=MetaCute):
     """
     #  QLine::QLine(const QPoint &pt1, const QPoint &pt2)
     self._noteCreation(QLine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QLineC1ERK6QPointS2_', self._valueOf(pt1),
-        self._valueOf(pt2)))
+        'QtCore', 'ritual_ZN5QLineC1ERK6QPointS2_',
+        self._valueOf(pt1), self._valueOf(pt2),
+    ))
 
   @overload(int, int, int, int)
   def __init__(self, x1: int, y1: int, x2: int, y2: int) -> None:
@@ -556,7 +560,8 @@ class QLine(CuteMixin, metaclass=MetaCute):
     """
     #  QLine::QLine(int x1, int y1, int x2, int y2)
     self._noteCreation(QLine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QLineC1Eiiii', x1, y1, x2, y2))
+        'QtCore', 'ritual_ZN5QLineC1Eiiii', x1, y1, x2, y2,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLine) -> None:
@@ -574,7 +579,8 @@ class QLine(CuteMixin, metaclass=MetaCute):
     """
     #  QLine::QLine(const QLine &other)
     self._noteCreation(QLine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QLineC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN5QLineC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -637,7 +643,7 @@ class QLine(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QLine>': the list of QLine, which 'QList[QLine]' gives. It is
 #  made here, so that there is one as soon as there can be a QLine.
-QList.createKind(
+QList.createSpecialization(
     QLine, 'value',
     make='ritual_list_make_QLine',
     add='ritual_list_add_QLine',

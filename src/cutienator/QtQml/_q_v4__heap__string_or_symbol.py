@@ -134,8 +134,9 @@ class StringOrSymbol(QV4.Heap.Base):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap14StringOrSymbol11markObjectsEPNS0_4BaseEPNS_9Ma'
-        'rkStackE', CuteMixin._addressOf(that),
-        CuteMixin._addressOf(markStack))
+        'rkStackE',
+        CuteMixin._addressOf(that), CuteMixin._addressOf(markStack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

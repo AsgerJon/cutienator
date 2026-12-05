@@ -130,7 +130,8 @@ class ValueAxisLabel(EditableAxisLabel):
     #  QString ValueAxisLabel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14ValueAxisLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +309,8 @@ class ValueAxisLabel(EditableAxisLabel):
     #  ValueAxisLabel::ValueAxisLabel(QGraphicsItem *parent)
     self._noteCreation(ValueAxisLabel, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14ValueAxisLabelC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

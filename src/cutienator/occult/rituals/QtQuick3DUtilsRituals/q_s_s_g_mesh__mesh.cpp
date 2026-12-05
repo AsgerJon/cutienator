@@ -259,3 +259,42 @@ void ritual_set_8QSSGMesh4Mesh9m_subsets(
     const QList<QSSGMesh::Mesh::Subset> *value) {
   self->m_subsets = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSSGMesh::Mesh>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::Mesh> *ritual_list_make_QSSGMesh__Mesh() {
+  return new QList<QSSGMesh::Mesh>();
+}
+
+//  void QList<QSSGMesh::Mesh>::append(const QSSGMesh::Mesh &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGMesh__Mesh(
+    QList<QSSGMesh::Mesh> *self,
+    const QSSGMesh::Mesh *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGMesh::Mesh>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGMesh__Mesh(
+    const QList<QSSGMesh::Mesh> *self) {
+  return self->size();
+}
+
+//  const QSSGMesh::Mesh &QList<QSSGMesh::Mesh>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh *ritual_list_at_QSSGMesh__Mesh(
+    const QList<QSSGMesh::Mesh> *self,
+    long long index) {
+  return new QSSGMesh::Mesh(self->at(index));
+}
+
+//  QList<QSSGMesh::Mesh>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGMesh__Mesh(QList<QSSGMesh::Mesh> *self) {
+  delete self;
+}

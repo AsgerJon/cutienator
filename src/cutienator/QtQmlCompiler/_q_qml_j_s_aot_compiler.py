@@ -651,8 +651,10 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlJSAotCompiler, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN17QQmlJSAotCompilerC1EP14QQmlJSImporterRK7QStringRK5QList'
-        'IS2_EP12QQmlJSLogger', self._addressOf(importer), resourcePath,
-        self._valueOf(qmldirFiles), self._addressOf(logger)))
+        'IS2_EP12QQmlJSLogger',
+        self._addressOf(importer), resourcePath, self._valueOf(qmldirFiles),
+        self._addressOf(logger),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

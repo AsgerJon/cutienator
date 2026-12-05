@@ -33,6 +33,9 @@
     ],
     "ritual_list_drop_QTextHtmlParser__ExternalStyleSheet": [
       "nothing", "address"
+    ],
+    "ritual_ZN15QTextHtmlParser18ExternalStyleSheetD1Ev": [
+      "nothing", "address"
     ]
   }
 }

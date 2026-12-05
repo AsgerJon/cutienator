@@ -133,7 +133,8 @@ class QQuickRootItem(QQuickItem):
     #  QString QQuickRootItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickRootItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +237,8 @@ class QQuickRootItem(QQuickItem):
     """
     #  QQuickRootItem::QQuickRootItem()
     self._noteCreation(QQuickRootItem, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickRootItemC1Ev'))
+        'QtQuick', 'ritual_ZN14QQuickRootItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

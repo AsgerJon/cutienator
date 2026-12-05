@@ -134,7 +134,8 @@ class QQmlSettings(QObject, QQmlParserStatus):
     #  QString QQmlSettings::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlCore', 'ritual_ZN12QQmlSettings2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,7 +361,8 @@ class QQmlSettings(QObject, QQmlParserStatus):
     #  QQmlSettings::QQmlSettings(QObject *parent)
     self._noteCreation(QQmlSettings, lambda: Rituals.callFrom(
         'QtQmlCore', 'ritual_ZN12QQmlSettingsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -419,7 +419,8 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     #      QMetaSequenceInterface()
     self._noteCreation(QMetaSequenceInterface, lambda: Rituals.callFrom(
         'QtCore',
-        'ritual_ZN22QtMetaContainerPrivate22QMetaSequenceInterfaceC1Ev'))
+        'ritual_ZN22QtMetaContainerPrivate22QMetaSequenceInterfaceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMetaSequenceInterface) -> None:
@@ -446,7 +447,8 @@ class QMetaSequenceInterface(QtMetaContainerPrivate.QMetaContainerInterface):
     self._noteCreation(QMetaSequenceInterface, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN22QtMetaContainerPrivate22QMetaSequenceInterfaceC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

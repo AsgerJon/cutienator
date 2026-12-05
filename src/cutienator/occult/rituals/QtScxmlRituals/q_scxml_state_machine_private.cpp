@@ -726,3 +726,115 @@ extern "C" Q_DECL_EXPORT
 size_t ritual_ZN25QScxmlStateMachinePrivate53_qt_property_m_invokedServicesComputedProperty_offsetEv() {
   return QScxmlStateMachinePrivate::_qt_property_m_invokedServicesComputedProperty_offset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QStringList QScxmlStateMachinePrivate::stateNames(const std::vector<int>
+//      &stateIndexes) const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_ZNK25QScxmlStateMachinePrivate10stateNamesERKSt6vectorIiSaIiEE(
+    const QScxmlStateMachinePrivate *self,
+    const std::vector<int> *stateIndexes) {
+  return new QList<QString>(self->stateNames(*stateIndexes));
+}
+
+//  std::vector<int> QScxmlStateMachinePrivate::historyStates(int stateIdx)
+//      const
+extern "C" Q_DECL_EXPORT
+std::vector<int> *ritual_ZNK25QScxmlStateMachinePrivate13historyStatesEi(
+    const QScxmlStateMachinePrivate *self,
+    int stateIdx) {
+  return new std::vector<int>(self->historyStates(stateIdx));
+}
+
+//  void QScxmlStateMachinePrivate::selectTransitions(OrderedSet
+//      &enabledTransitions, const std::vector<int> &configInDocumentOrder,
+//      QScxmlEvent *event) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK25QScxmlStateMachinePrivate17selectTransitionsERNS_10OrderedSetERKSt6vectorIiSaIiEEP11QScxmlEvent(
+    const QScxmlStateMachinePrivate *self,
+    QScxmlStateMachinePrivate::OrderedSet *enabledTransitions,
+    const std::vector<int> *configInDocumentOrder,
+    QScxmlEvent *event) {
+  self->selectTransitions(
+      *enabledTransitions,
+      *configInDocumentOrder,
+      event);
+}
+
+//  void QScxmlStateMachinePrivate::getProperAncestors(std::vector<int>
+//      *ancestors, int state1, int state2) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK25QScxmlStateMachinePrivate18getProperAncestorsEPSt6vectorIiSaIiEEii(
+    const QScxmlStateMachinePrivate *self,
+    std::vector<int> *ancestors,
+    int state1,
+    int state2) {
+  self->getProperAncestors(ancestors, state1, state2);
+}
+
+//  bool QScxmlStateMachinePrivate::allInFinalStates(const std::vector<int>
+//      &states) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK25QScxmlStateMachinePrivate16allInFinalStatesERKSt6vectorIiSaIiEE(
+    const QScxmlStateMachinePrivate *self,
+    const std::vector<int> *states) {
+  return self->allInFinalStates(*states);
+}
+
+//  bool QScxmlStateMachinePrivate::someInFinalStates(const std::vector<int>
+//      &states) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK25QScxmlStateMachinePrivate17someInFinalStatesERKSt6vectorIiSaIiEE(
+    const QScxmlStateMachinePrivate *self,
+    const std::vector<int> *states) {
+  return self->someInFinalStates(*states);
+}
+
+//  reads the data member QSet<int>
+//      QScxmlStateMachinePrivate::m_statesToInvoke
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_25QScxmlStateMachinePrivate16m_statesToInvoke(
+    QScxmlStateMachinePrivate *self) {
+  return &self->m_statesToInvoke;
+}
+
+//  writes the data member QSet<int>
+//      QScxmlStateMachinePrivate::m_statesToInvoke
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate16m_statesToInvoke(
+    QScxmlStateMachinePrivate *self,
+    const QSet<int> *value) {
+  self->m_statesToInvoke = *value;
+}
+
+//  reads the data member QHash<int, int>
+//      QScxmlStateMachinePrivate::m_stateIndexToSignalIndex
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_25QScxmlStateMachinePrivate25m_stateIndexToSignalIndex(
+    QScxmlStateMachinePrivate *self) {
+  return &self->m_stateIndexToSignalIndex;
+}
+
+//  writes the data member QHash<int, int>
+//      QScxmlStateMachinePrivate::m_stateIndexToSignalIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate25m_stateIndexToSignalIndex(
+    QScxmlStateMachinePrivate *self,
+    const QHash<int, int> *value) {
+  self->m_stateIndexToSignalIndex = *value;
+}
+
+//  a std::vector<int> a ritual of QScxmlStateMachinePrivate gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QScxmlStateMachinePrivate__std_vector_int(
+    std::vector<int> *self) {
+  delete self;
+}

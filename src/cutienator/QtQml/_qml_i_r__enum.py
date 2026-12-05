@@ -226,7 +226,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Enum::Enum()
     self._noteCreation(Enum, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR4EnumC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR4EnumC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Enum) -> None:
@@ -245,7 +246,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Enum::Enum(const QmlIR::Enum &other)
     self._noteCreation(Enum, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR4EnumC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR4EnumC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -122,7 +122,8 @@ class QIntValidator(QValidator):
     #  QString QIntValidator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QIntValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,7 +363,8 @@ class QIntValidator(QValidator):
     #  QIntValidator::QIntValidator(QObject *parent)
     self._noteCreation(QIntValidator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QIntValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int, int)
   @overload(int, int, QObject)
@@ -394,8 +396,9 @@ class QIntValidator(QValidator):
     """
     #  QIntValidator::QIntValidator(int bottom, int top, QObject *parent)
     self._noteCreation(QIntValidator, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QIntValidatorC1EiiP7QObject', bottom, top,
-        self._addressOf(parent, 'QObject')))
+        'QtGui', 'ritual_ZN13QIntValidatorC1EiiP7QObject',
+        bottom, top, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -174,7 +174,8 @@ class QNetworkInformation(QObject):
     #  QString QNetworkInformation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN19QNetworkInformation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def loadDefaultBackend() -> bool:
@@ -186,7 +187,8 @@ class QNetworkInformation(QObject):
     """
     #  bool QNetworkInformation::loadDefaultBackend()
     return Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN19QNetworkInformation18loadDefaultBackendEv')
+        'QtNetwork', 'ritual_ZN19QNetworkInformation18loadDefaultBackendEv',
+    )
 
   @staticmethod
   @overload(str)
@@ -208,7 +210,8 @@ class QNetworkInformation(QObject):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN19QNetworkInformation17loadBackendByNameE11QStringView',
-        backend)
+        backend,
+    )
 
   @staticmethod
   @overload(Features)
@@ -230,7 +233,9 @@ class QNetworkInformation(QObject):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN19QNetworkInformation21loadBackendByFeaturesE6QFlagsINS_7'
-        'FeatureEE', features.value)
+        'FeatureEE',
+        features.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -249,7 +254,8 @@ class QNetworkInformation(QObject):
     #  bool QNetworkInformation::load(QStringView backend)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN19QNetworkInformation4loadE11QStringView',
-        backend)
+        backend,
+    )
 
   @staticmethod
   @overload(Features)
@@ -269,7 +275,8 @@ class QNetworkInformation(QObject):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN19QNetworkInformation4loadE6QFlagsINS_7FeatureEE',
-        features.value)
+        features.value,
+    )
 
   @staticmethod
   def availableBackends() -> QStringList:
@@ -287,7 +294,8 @@ class QNetworkInformation(QObject):
     """
     #  QStringList QNetworkInformation::availableBackends()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN19QNetworkInformation17availableBackendsEv')
+        'QtNetwork', 'ritual_ZN19QNetworkInformation17availableBackendsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -306,7 +314,8 @@ class QNetworkInformation(QObject):
     """
     #  QNetworkInformation *QNetworkInformation::instance()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN19QNetworkInformation8instanceEv')
+        'QtNetwork', 'ritual_ZN19QNetworkInformation8instanceEv',
+    )
     return QNetworkInformation._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,7 +527,8 @@ class QNetworkInformation(QObject):
     self._noteCreation(QNetworkInformation, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN19QNetworkInformationC1EP26QNetworkInformationBackend',
-        self._addressOf(backend)))
+        self._addressOf(backend),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

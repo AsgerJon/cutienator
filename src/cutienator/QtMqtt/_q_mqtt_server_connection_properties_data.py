@@ -511,7 +511,8 @@ class QMqttServerConnectionPropertiesData(QSharedData):
     #      QMqttServerConnectionPropertiesData()
     self._noteCreation(
         QMqttServerConnectionPropertiesData, lambda: Rituals.callFrom(
-            'QtMqtt', 'ritual_ZN35QMqttServerConnectionPropertiesDataC1Ev'))
+            'QtMqtt', 'ritual_ZN35QMqttServerConnectionPropertiesDataC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QMqttServerConnectionPropertiesData) -> None:
@@ -538,7 +539,8 @@ class QMqttServerConnectionPropertiesData(QSharedData):
         QMqttServerConnectionPropertiesData, lambda: Rituals.callFrom(
             'QtMqtt',
             'ritual_ZN35QMqttServerConnectionPropertiesDataC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

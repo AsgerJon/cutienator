@@ -290,7 +290,8 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerDialogGuiInterface::QDesignerDialogGuiInterface()
     self._noteCreation(QDesignerDialogGuiInterface, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN27QDesignerDialogGuiInterfaceC1Ev'))
+        'QtDesigner', 'ritual_ZN27QDesignerDialogGuiInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

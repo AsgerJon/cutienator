@@ -506,7 +506,8 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       #  QQmlDataBlob::SourceCodeData::SourceCodeData()
       self._noteCreation(
           QQmlDataBlob.SourceCodeData, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN12QQmlDataBlob14SourceCodeDataC1Ev'))
+              'QtQml', 'ritual_ZN12QQmlDataBlob14SourceCodeDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlDataBlob.SourceCodeData) -> None:
@@ -531,7 +532,8 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlDataBlob.SourceCodeData, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN12QQmlDataBlob14SourceCodeDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -770,7 +772,8 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDataBlob::ThreadData::ThreadData()
       self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN12QQmlDataBlob10ThreadDataC1Ev'))
+          'QtQml', 'ritual_ZN12QQmlDataBlob10ThreadDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlDataBlob.ThreadData) -> None:
@@ -793,7 +796,8 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QQmlDataBlob.ThreadData, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN12QQmlDataBlob10ThreadDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1620,7 +1624,8 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlDataBlob, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlDataBlobC1ERK4QUrlNS_4TypeEP14QQmlTypeLoader',
-        self._valueOf(url), type.value, self._addressOf(manager)))
+        self._valueOf(url), type.value, self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1906,7 +1911,7 @@ class QQmlDataBlob(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlDataBlob *>': the list of QQmlDataBlob, which
 #  'QList[QQmlDataBlob]' gives. It is made here, so that there is one as soon
 #  as there can be a QQmlDataBlob.
-QList.createKind(
+QList.createSpecialization(
     QQmlDataBlob, 'address',
     make='ritual_list_make_QQmlDataBlob_ptr',
     add='ritual_list_add_QQmlDataBlob_ptr',

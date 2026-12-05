@@ -116,8 +116,10 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickDesignerSupportStates13isStateActiveEP7QObjectP11'
-        'QQmlContext', CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(context))
+        'QQmlContext',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(context),
+    )
 
   @staticmethod
   @overload(QObject, QQmlContext)
@@ -151,8 +153,10 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickDesignerSupportStates13activateStateEP7QObjectP11'
-        'QQmlContext', CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(context))
+        'QQmlContext',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._addressOf(context),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -176,7 +180,8 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickDesignerSupportStates15deactivateStateEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject, QObject, QByteArray, QVariant)
@@ -224,9 +229,10 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN27QQuickDesignerSupportStates23changeValueInRevertListEP7'
         'QObjectS1_RK10QByteArrayRK8QVariant',
-        CuteMixin._addressOf(state, 'QObject'),
-        CuteMixin._addressOf(target, 'QObject'),
-        CuteMixin._valueOf(propertyName), CuteMixin._valueOf(value))
+        CuteMixin._addressOf(state, 'QObject'), CuteMixin._addressOf(target,
+        'QObject'), CuteMixin._valueOf(propertyName),
+        CuteMixin._valueOf(value),
+    )
 
   @staticmethod
   @overload(QObject, QObject, QByteArray, str)
@@ -272,9 +278,9 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN27QQuickDesignerSupportStates18updateStateBindingEP7QObje'
         'ctS1_RK10QByteArrayRK7QString',
-        CuteMixin._addressOf(state, 'QObject'),
-        CuteMixin._addressOf(target, 'QObject'),
-        CuteMixin._valueOf(propertyName), expression)
+        CuteMixin._addressOf(state, 'QObject'), CuteMixin._addressOf(target,
+        'QObject'), CuteMixin._valueOf(propertyName), expression,
+    )
 
   @staticmethod
   @overload(QObject, QObject, QByteArray, QVariant)
@@ -321,9 +327,9 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN27QQuickDesignerSupportStates18resetStatePropertyEP7QObje'
         'ctS1_RK10QByteArrayRK8QVariant',
-        CuteMixin._addressOf(state, 'QObject'),
-        CuteMixin._addressOf(target, 'QObject'),
-        CuteMixin._valueOf(propertyName), CuteMixin._valueOf(a3))
+        CuteMixin._addressOf(state, 'QObject'), CuteMixin._addressOf(target,
+        'QObject'), CuteMixin._valueOf(propertyName), CuteMixin._valueOf(a3),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +396,8 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickDesignerSupportStates::QQuickDesignerSupportStates()
     self._noteCreation(QQuickDesignerSupportStates, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN27QQuickDesignerSupportStatesC1Ev'))
+        'QtQuick', 'ritual_ZN27QQuickDesignerSupportStatesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickDesignerSupportStates) -> None:
@@ -413,7 +420,8 @@ class QQuickDesignerSupportStates(CuteMixin, metaclass=MetaCute):
     #      QQuickDesignerSupportStates &other)
     self._noteCreation(QQuickDesignerSupportStates, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN27QQuickDesignerSupportStatesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

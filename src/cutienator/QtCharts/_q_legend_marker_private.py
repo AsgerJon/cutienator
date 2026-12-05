@@ -136,7 +136,8 @@ class QLegendMarkerPrivate(QObject):
     #  QString QLegendMarkerPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QLegendMarkerPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,7 +429,8 @@ class QLegendMarkerPrivate(QObject):
     self._noteCreation(QLegendMarkerPrivate, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN20QLegendMarkerPrivateC1EP13QLegendMarkerP7QLegend',
-        self._addressOf(q), self._addressOf(legend)))
+        self._addressOf(q), self._addressOf(legend),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

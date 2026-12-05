@@ -282,7 +282,8 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
     """
     #  DocumentModel::NodeVisitor::NodeVisitor()
     self._noteCreation(NodeVisitor, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN13DocumentModel11NodeVisitorC1Ev'))
+        'QtScxml', 'ritual_ZN13DocumentModel11NodeVisitorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: NodeVisitor) -> None:
@@ -305,7 +306,8 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
     #      DocumentModel::NodeVisitor &other)
     self._noteCreation(NodeVisitor, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel11NodeVisitorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

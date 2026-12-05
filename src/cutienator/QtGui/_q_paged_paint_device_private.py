@@ -110,7 +110,8 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN24QPagedPaintDevicePrivate3getEP17QPagedPaintDevice',
-        CuteMixin._addressOf(pd, 'QPagedPaintDevice'))
+        CuteMixin._addressOf(pd, 'QPagedPaintDevice'),
+    )
     return QPagedPaintDevicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,7 +409,8 @@ class QPagedPaintDevicePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPagedPaintDevicePrivate::QPagedPaintDevicePrivate()
     self._noteCreation(QPagedPaintDevicePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QPagedPaintDevicePrivateC1Ev'))
+        'QtGui', 'ritual_ZN24QPagedPaintDevicePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

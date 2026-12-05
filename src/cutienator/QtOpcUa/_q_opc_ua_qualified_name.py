@@ -243,7 +243,8 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QOpcUaQualifiedName &qn)
     address = Rituals.callFrom(
         'QtOpcUa', 'ritual_Zls6QDebugRK19QOpcUaQualifiedName',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -272,7 +273,8 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaQualifiedName::QOpcUaQualifiedName()
     self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaQualifiedNameC1Ev'))
+        'QtOpcUa', 'ritual_ZN19QOpcUaQualifiedNameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaQualifiedName) -> None:
@@ -295,7 +297,8 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaQualifiedNameC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   @overload(int, str)
   def __init__(self, namespaceIndex: int, name: str) -> None:
@@ -320,7 +323,8 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
     #      QString &name)
     self._noteCreation(QOpcUaQualifiedName, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaQualifiedNameC1EtRK7QString',
-        namespaceIndex, name))
+        namespaceIndex, name,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,7 +350,7 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaQualifiedName>': the list of QOpcUaQualifiedName, which
 #  'QList[QOpcUaQualifiedName]' gives. It is made here, so that there is one
 #  as soon as there can be a QOpcUaQualifiedName.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaQualifiedName, 'value',
     make='ritual_list_make_QOpcUaQualifiedName',
     add='ritual_list_add_QOpcUaQualifiedName',

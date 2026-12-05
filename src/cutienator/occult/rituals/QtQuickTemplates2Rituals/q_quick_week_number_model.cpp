@@ -539,3 +539,50 @@ int ritual_own_ZNK21QQuickWeekNumberModel8rowCountERK11QModelIndex(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_calendar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlocale.h>
+
+#if QT_CONFIG(quicktemplates2_calendar)
+
+//  int QQuickWeekNumberModel::month() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK21QQuickWeekNumberModel5monthEv(
+    const QQuickWeekNumberModel *self) {
+  return self->month();
+}
+
+//  int QQuickWeekNumberModel::year() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK21QQuickWeekNumberModel4yearEv(
+    const QQuickWeekNumberModel *self) {
+  return self->year();
+}
+
+//  QLocale QQuickWeekNumberModel::locale() const
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_ZNK21QQuickWeekNumberModel6localeEv(
+    const QQuickWeekNumberModel *self) {
+  return new QLocale(self->locale());
+}
+
+//  int QQuickWeekNumberModel::weekNumberAt(int index) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK21QQuickWeekNumberModel12weekNumberAtEi(
+    const QQuickWeekNumberModel *self,
+    int index) {
+  return self->weekNumberAt(index);
+}
+
+//  int QQuickWeekNumberModel::indexOf(int weekNumber) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK21QQuickWeekNumberModel7indexOfEi(
+    const QQuickWeekNumberModel *self,
+    int weekNumber) {
+  return self->indexOf(weekNumber);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_calendar)

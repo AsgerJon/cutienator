@@ -234,7 +234,8 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
     #  QV4::Profiling::MemoryAllocationProperties::
     #      MemoryAllocationProperties()
     self._noteCreation(MemoryAllocationProperties, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1Ev'))
+        'QtQml', 'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MemoryAllocationProperties) -> None:
@@ -260,7 +261,8 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MemoryAllocationProperties, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV49Profiling26MemoryAllocationPropertiesC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +290,7 @@ class MemoryAllocationProperties(CuteMixin, metaclass=MetaCute):
 #  'QList[MemoryAllocationProperties]' gives. It is made here, so that there
 #  is one as soon as there can be a
 #  QV4::Profiling::MemoryAllocationProperties.
-QList.createKind(
+QList.createSpecialization(
     MemoryAllocationProperties, 'value',
     make='ritual_list_make_QV4__Profiling__MemoryAllocationProperties',
     add='ritual_list_add_QV4__Profiling__MemoryAllocationProperties',

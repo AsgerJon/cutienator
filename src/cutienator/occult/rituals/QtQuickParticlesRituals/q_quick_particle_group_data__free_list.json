@@ -38,6 +38,7 @@
     ],
     "ritual_set_23QQuickParticleGroupData8FreeList9allocated": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN23QQuickParticleGroupData8FreeListD1Ev": ["nothing", "address"]
   }
 }

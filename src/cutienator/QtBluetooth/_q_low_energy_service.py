@@ -204,7 +204,8 @@ class QLowEnergyService(QObject):
     #  QString QLowEnergyService::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN17QLowEnergyService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -893,7 +894,7 @@ class QLowEnergyService(QObject):
 #  Qt's 'QList<QLowEnergyService *>': the list of QLowEnergyService, which
 #  'QList[QLowEnergyService]' gives. It is made here, so that there is one as
 #  soon as there can be a QLowEnergyService.
-QList.createKind(
+QList.createSpecialization(
     QLowEnergyService, 'address',
     make='ritual_list_make_QLowEnergyService_ptr',
     add='ritual_list_add_QLowEnergyService_ptr',

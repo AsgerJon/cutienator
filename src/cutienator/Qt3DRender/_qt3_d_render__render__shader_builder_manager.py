@@ -99,7 +99,8 @@ class ShaderBuilderManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::ShaderBuilderManager::ShaderBuilderManager()
     self._noteCreation(ShaderBuilderManager, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20ShaderBuilderManagerC1Ev'))
+        'ritual_ZN10Qt3DRender6Render20ShaderBuilderManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

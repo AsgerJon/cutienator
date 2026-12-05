@@ -247,7 +247,8 @@ class ImportEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::ImportEntry::ImportEntry()
     self._noteCreation(ImportEntry, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48Compiler11ImportEntryC1Ev'))
+        'QtQml', 'ritual_ZN3QV48Compiler11ImportEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ImportEntry) -> None:
@@ -270,7 +271,8 @@ class ImportEntry(CuteMixin, metaclass=MetaCute):
     #      QV4::Compiler::ImportEntry &other)
     self._noteCreation(ImportEntry, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Compiler11ImportEntryC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,7 +299,7 @@ class ImportEntry(CuteMixin, metaclass=MetaCute):
 #  QV4::Compiler::ImportEntry, which 'QList[ImportEntry]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  QV4::Compiler::ImportEntry.
-QList.createKind(
+QList.createSpecialization(
     ImportEntry, 'value',
     make='ritual_list_make_QV4__Compiler__ImportEntry',
     add='ritual_list_add_QV4__Compiler__ImportEntry',

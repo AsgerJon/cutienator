@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QSet
+from ..QtCore import QHash, QList, QObject, QSet
 from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -69,12 +69,13 @@ class QQuick3DSceneManager(QObject):
   'getOrSetWindowAttachment', 'needsUpdate', 'windowChanged',
   'updateResources', 'updateNodes', 'updateExtensions'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DSceneManager that Python can read are attributes, 12 in all:
+  QQuick3DSceneManager that Python can read are attributes, 14 in all:
   'dirtySecondPassResources', 'dirtyBoundingBoxList', 'cleanupNodeList',
-  'resourceCleanupQueue', 'parentlessItems', 'resourceLoaders',
-  'autoRegisteredExtensions', 'userRenderPasses', 'm_window',
-  'inputHandlingEnabled', 'sharedResourceRemoved',
-  'autoRegisteredExtensionsDirty'; see the section 'NAMESPACE'.
+  'resourceCleanupQueue', 'parentlessItems', 'qsgDynamicTextures',
+  'm_nodeMap', 'resourceLoaders', 'autoRegisteredExtensions',
+  'userRenderPasses', 'm_window', 'inputHandlingEnabled',
+  'sharedResourceRemoved', 'autoRegisteredExtensionsDirty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,10 +86,6 @@ class QQuick3DSceneManager(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DSceneManager::~QQuick3DSceneManager()': the destructor:
     Python never removes a C++ QQuick3DSceneManager.
-  - Qt's 'reads the data member QVector<QSGDynamicTexture *>
-    QQuick3DSceneManager::qsgDynamicTextures': a list of 'QSGDynamicTexture',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
 
   What has no ritual
   ------------------
@@ -336,7 +333,8 @@ class QQuick3DSceneManager(QObject):
           QQuick3DSceneManager.LightmapSourceTracker,
           lambda: Rituals.callFrom(
               'QtQuick3D',
-              'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1Ev'))
+              'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -368,7 +366,9 @@ class QQuick3DSceneManager(QObject):
           lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,7 +434,8 @@ class QQuick3DSceneManager(QObject):
     #  QString QQuick3DSceneManager::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN20QQuick3DSceneManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QSSGRenderGraphObject.Type)
@@ -458,7 +459,9 @@ class QQuick3DSceneManager(QObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager17resourceListIndexEN21QSSGRenderGr'
-        'aphObject4TypeE', type.value)
+        'aphObject4TypeE',
+        type.value,
+    )
 
   @staticmethod
   @overload(QSSGRenderGraphObject.Type)
@@ -481,7 +484,9 @@ class QQuick3DSceneManager(QObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager13nodeListIndexEN21QSSGRenderGraphO'
-        'bject4TypeE', type.value)
+        'bject4TypeE',
+        type.value,
+    )
 
   @staticmethod
   @overload(QSSGRenderGraphObject.Type)
@@ -506,7 +511,9 @@ class QQuick3DSceneManager(QObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager18extensionListIndexEN21QSSGRenderG'
-        'raphObject4TypeE', type.value)
+        'raphObject4TypeE',
+        type.value,
+    )
 
   @staticmethod
   @overload(QQuickWindow)
@@ -540,7 +547,9 @@ class QQuick3DSceneManager(QObject):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN20QQuick3DSceneManager24getOrSetWindowAttachmentER12QQuic'
-        'kWindow', CuteMixin._addressOf(window))
+        'kWindow',
+        CuteMixin._addressOf(window),
+    )
     from . import QQuick3DWindowAttachment
     return QQuick3DWindowAttachment._cuteAt(address)
 
@@ -575,6 +584,8 @@ class QQuick3DSceneManager(QObject):
   cleanupNodeList = Field()
   resourceCleanupQueue = Field()
   parentlessItems = Field()
+  qsgDynamicTextures = Field()
+  m_nodeMap = Field()
   resourceLoaders = Field()
   autoRegisteredExtensions = Field()
   userRenderPasses = Field()
@@ -666,6 +677,38 @@ class QQuick3DSceneManager(QObject):
     )
     from . import QQuick3DObject
     return QSet[QQuick3DObject]._cuteInside(address, self)
+
+  @qsgDynamicTextures.GET
+  def _getQsgDynamicTextures(self) -> QList[QSGDynamicTexture]:
+    """
+    Reads Qt's data member 'QVector<QSGDynamicTexture *>
+    QQuick3DSceneManager::qsgDynamicTextures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSGDynamicTexture *>
+    #      QQuick3DSceneManager::qsgDynamicTextures
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager18qsgDynamicTextures',
+    )
+    from ..QtQuick import QSGDynamicTexture
+    return QList[QSGDynamicTexture]._cuteInside(address, self)
+
+  @m_nodeMap.GET
+  def _getM_nodeMap(self) -> QHash[QSSGRenderGraphObject, QQuick3DObject]:
+    """
+    Reads Qt's data member 'QHash<QSSGRenderGraphObject *, QQuick3DObject *>
+    QQuick3DSceneManager::m_nodeMap' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QSSGRenderGraphObject *, QQuick3DObject *>
+    #      QQuick3DSceneManager::m_nodeMap
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager9m_nodeMap',
+    )
+    from . import QQuick3DObject
+    return QHash[QSSGRenderGraphObject, QQuick3DObject]._cuteInside(address, self)
 
   @resourceLoaders.GET
   def _getResourceLoaders(self) -> QSet[QSSGRenderGraphObject]:
@@ -924,6 +967,48 @@ class QQuick3DSceneManager(QObject):
         self._valueOf(value),
     )
 
+  @qsgDynamicTextures.SET
+  def _setQsgDynamicTextures(self, value: QList[QSGDynamicTexture]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSGDynamicTexture *>
+    QQuick3DSceneManager::qsgDynamicTextures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGDynamicTexture
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGDynamicTexture](value)
+    if not isinstance(value, QList[QSGDynamicTexture]):
+      raise TypeException(
+          'qsgDynamicTextures', value, QList[QSGDynamicTexture])
+    #  writes the data member QVector<QSGDynamicTexture *>
+    #      QQuick3DSceneManager::qsgDynamicTextures
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager18qsgDynamicTextures',
+        self._valueOf(value),
+    )
+
+  @m_nodeMap.SET
+  def _setM_nodeMap(
+      self,
+      value: QHash[QSSGRenderGraphObject, QQuick3DObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSSGRenderGraphObject *, QQuick3DObject *>
+    QQuick3DSceneManager::m_nodeMap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DObject
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSSGRenderGraphObject, QQuick3DObject](value)
+    if not isinstance(value, QHash[QSSGRenderGraphObject, QQuick3DObject]):
+      raise TypeException(
+          'm_nodeMap', value, QHash[QSSGRenderGraphObject, QQuick3DObject])
+    #  writes the data member QHash<QSSGRenderGraphObject *, QQuick3DObject
+    #      *> QQuick3DSceneManager::m_nodeMap
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager9m_nodeMap', self._valueOf(value),
+    )
+
   @resourceLoaders.SET
   def _setResourceLoaders(self, value: QSet[QSSGRenderGraphObject]) -> None:
     """
@@ -1100,7 +1185,8 @@ class QQuick3DSceneManager(QObject):
     #  QQuick3DSceneManager::QQuick3DSceneManager(QObject *parent)
     self._noteCreation(QQuick3DSceneManager, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN20QQuick3DSceneManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1478,7 +1564,7 @@ class QQuick3DSceneManager(QObject):
 #  Qt's 'QList<QQuick3DSceneManager *>': the list of QQuick3DSceneManager,
 #  which 'QList[QQuick3DSceneManager]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuick3DSceneManager.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DSceneManager, 'address',
     make='ritual_list_make_QQuick3DSceneManager_ptr',
     add='ritual_list_add_QQuick3DSceneManager_ptr',

@@ -128,7 +128,9 @@ class QAbstractSkeletonPrivate(Qt3DCore.QNodePrivate):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore24QAbstractSkeletonPrivate3getEPKNS_17QAbstractS'
-        'keletonE', CuteMixin._addressOf(q))
+        'keletonE',
+        CuteMixin._addressOf(q),
+    )
     return QAbstractSkeletonPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +340,8 @@ class QAbstractSkeletonPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DCore::QAbstractSkeletonPrivate::QAbstractSkeletonPrivate()
     self._noteCreation(QAbstractSkeletonPrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore24QAbstractSkeletonPrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore24QAbstractSkeletonPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

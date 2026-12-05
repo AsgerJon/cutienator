@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class Uniform(CuteMixin, metaclass=MetaCute):
@@ -114,7 +115,9 @@ class Uniform(CuteMixin, metaclass=MetaCute):
     return Uniform.Condition(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata7Uniform19conditionFromStringER'
-        'K7QString', condition))
+        'K7QString',
+        condition,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +352,8 @@ class Uniform(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderShaderMetadata::Uniform::Uniform()
     self._noteCreation(Uniform, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN24QSSGRenderShaderMetadata7UniformC1Ev'))
+        'ritual_ZN24QSSGRenderShaderMetadata7UniformC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Uniform) -> None:
@@ -374,7 +378,8 @@ class Uniform(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Uniform, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata7UniformC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,3 +400,17 @@ class Uniform(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGRenderShaderMetadata::Uniform>': the list of
+#  QSSGRenderShaderMetadata::Uniform, which 'QList[Uniform]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QSSGRenderShaderMetadata::Uniform.
+QList.createSpecialization(
+    Uniform, 'value',
+    make='ritual_list_make_QSSGRenderShaderMetadata__Uniform',
+    add='ritual_list_add_QSSGRenderShaderMetadata__Uniform',
+    size='ritual_list_size_QSSGRenderShaderMetadata__Uniform',
+    at='ritual_list_at_QSSGRenderShaderMetadata__Uniform',
+    drop='ritual_list_drop_QSSGRenderShaderMetadata__Uniform',
+)

@@ -234,7 +234,9 @@ class QSortFilterProxyModelDataChanged(CuteMixin, metaclass=MetaCute):
         QSortFilterProxyModelDataChanged, lambda: Rituals.callFrom(
             'QtQmlModels',
             'ritual_ZN32QSortFilterProxyModelDataChangedC1ERK11QModelIndexS'
-            '2_', self._valueOf(tl), self._valueOf(br)))
+            '2_',
+            self._valueOf(tl), self._valueOf(br),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSortFilterProxyModelDataChanged) -> None:
@@ -261,7 +263,8 @@ class QSortFilterProxyModelDataChanged(CuteMixin, metaclass=MetaCute):
         QSortFilterProxyModelDataChanged, lambda: Rituals.callFrom(
             'QtQmlModels',
             'ritual_ZN32QSortFilterProxyModelDataChangedC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

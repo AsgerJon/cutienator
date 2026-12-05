@@ -682,3 +682,26 @@ void ritual_set_20QQmlDelayedCallQueue21m_callbackOutstanding(
     bool value) {
   self->m_callbackOutstanding = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<DelayedFunctionCall>
+//      QQmlDelayedCallQueue::m_delayedFunctionCalls
+extern "C" Q_DECL_EXPORT
+QList<QQmlDelayedCallQueue::DelayedFunctionCall> *ritual_get_20QQmlDelayedCallQueue22m_delayedFunctionCalls(
+    QQmlDelayedCallQueue *self) {
+  return &self->m_delayedFunctionCalls;
+}
+
+//  writes the data member QList<DelayedFunctionCall>
+//      QQmlDelayedCallQueue::m_delayedFunctionCalls
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlDelayedCallQueue22m_delayedFunctionCalls(
+    QQmlDelayedCallQueue *self,
+    const QList<QQmlDelayedCallQueue::DelayedFunctionCall> *value) {
+  self->m_delayedFunctionCalls = *value;
+}

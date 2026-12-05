@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -266,7 +266,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRhiContextStats.DrawInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGRhiContextStats8DrawInfoC1Ev'))
+              'ritual_ZN19QSSGRhiContextStats8DrawInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRhiContextStats.DrawInfo) -> None:
@@ -292,7 +293,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
           QSSGRhiContextStats.DrawInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGRhiContextStats8DrawInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,7 +554,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRhiContextStats.GlobalInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGRhiContextStats10GlobalInfoC1Ev'))
+              'ritual_ZN19QSSGRhiContextStats10GlobalInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRhiContextStats.GlobalInfo) -> None:
@@ -578,7 +581,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
           QSSGRhiContextStats.GlobalInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGRhiContextStats10GlobalInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -813,7 +817,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRhiContextStats.InstancedDrawInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1Ev'))
+              'ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRhiContextStats.InstancedDrawInfo) -> None:
@@ -839,7 +844,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
           QSSGRhiContextStats.InstancedDrawInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1018,7 +1024,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRhiContextStats.PerLayerInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1Ev'))
+              'ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRhiContextStats.PerLayerInfo) -> None:
@@ -1044,7 +1051,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
           QSSGRhiContextStats.PerLayerInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1269,7 +1277,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRhiContextStats.RenderPassInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGRhiContextStats14RenderPassInfoC1Ev'))
+              'ritual_ZN19QSSGRhiContextStats14RenderPassInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRhiContextStats.RenderPassInfo) -> None:
@@ -1295,7 +1304,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
           QSSGRhiContextStats.RenderPassInfo, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGRhiContextStats14RenderPassInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1316,6 +1326,19 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGRhiContextStats::RenderPassInfo>': the list of
+  #  QSSGRhiContextStats::RenderPassInfo, which 'QList[RenderPassInfo]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QSSGRhiContextStats::RenderPassInfo.
+  QList.createSpecialization(
+      RenderPassInfo, 'value',
+      make='ritual_list_make_QSSGRhiContextStats__RenderPassInfo',
+      add='ritual_list_add_QSSGRhiContextStats__RenderPassInfo',
+      size='ritual_list_size_QSSGRhiContextStats__RenderPassInfo',
+      at='ritual_list_at_QSSGRhiContextStats__RenderPassInfo',
+      drop='ritual_list_drop_QSSGRhiContextStats__RenderPassInfo',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1348,7 +1371,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRhiContextStats3getER14QSSGRhiContext',
-        CuteMixin._addressOf(rhiCtx))
+        CuteMixin._addressOf(rhiCtx),
+    )
     return QSSGRhiContextStats._cuteAt(address)
 
   @staticmethod
@@ -1362,7 +1386,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  bool QSSGRhiContextStats::profilingEnabled()
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN19QSSGRhiContextStats16profilingEnabledEv')
+        'ritual_ZN19QSSGRhiContextStats16profilingEnabledEv',
+    )
 
   @staticmethod
   def rendererDebugEnabled() -> bool:
@@ -1375,7 +1400,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  bool QSSGRhiContextStats::rendererDebugEnabled()
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN19QSSGRhiContextStats20rendererDebugEnabledEv')
+        'ritual_ZN19QSSGRhiContextStats20rendererDebugEnabledEv',
+    )
 
   @staticmethod
   @overload(RenderPassInfo)
@@ -1399,7 +1425,9 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRhiContextStats25totalDrawCallCountForPassERKNS_14R'
-        'enderPassInfoE', CuteMixin._valueOf(pass_))
+        'enderPassInfoE',
+        CuteMixin._valueOf(pass_),
+    )
 
   @staticmethod
   @overload(RenderPassInfo)
@@ -1423,7 +1451,9 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRhiContextStats23totalVertexCountForPassERKNS_14Ren'
-        'derPassInfoE', CuteMixin._valueOf(pass_))
+        'derPassInfoE',
+        CuteMixin._valueOf(pass_),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1636,7 +1666,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRhiContextStats, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRhiContextStatsC1ER14QSSGRhiContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiContextStats) -> None:
@@ -1659,7 +1690,8 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGRhiContextStats, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiContextStatsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

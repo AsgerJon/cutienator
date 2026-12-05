@@ -192,7 +192,8 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     """
     #  QSemaphoreReleaser::QSemaphoreReleaser()
     self._noteCreation(QSemaphoreReleaser, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QSemaphoreReleaserC1Ev'))
+        'QtCore', 'ritual_ZN18QSemaphoreReleaserC1Ev',
+    ))
 
   @overload(QSemaphore)
   @overload(QSemaphore, int)
@@ -218,7 +219,8 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     #  QSemaphoreReleaser::QSemaphoreReleaser(QSemaphore &sem, int n)
     self._noteCreation(QSemaphoreReleaser, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QSemaphoreReleaserC1ER10QSemaphorei',
-        self._addressOf(sem), n))
+        self._addressOf(sem), n,
+    ))
 
   @overload(NoneType)
   @overload(NoneType, int)
@@ -244,7 +246,8 @@ class QSemaphoreReleaser(CuteMixin, metaclass=MetaCute):
     #  QSemaphoreReleaser::QSemaphoreReleaser(QSemaphore *sem, int n)
     self._noteCreation(QSemaphoreReleaser, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QSemaphoreReleaserC1EP10QSemaphorei',
-        self._addressOf(sem), n))
+        self._addressOf(sem), n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

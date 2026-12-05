@@ -250,7 +250,9 @@ class Element(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Element, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QtCbor7ElementC1ExN10QCborValue4TypeE6QFlagsINS0_9ValueF'
-        'lagEE', v, t.value, f.value))
+        'lagEE',
+        v, t.value, f.value,
+    ))
 
   @overload(QCborContainerPrivate, QCborValue.Type)
   @overload(NoneType, QCborValue.Type)
@@ -288,8 +290,9 @@ class Element(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Element, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QtCbor7ElementC1EP21QCborContainerPrivateN10QCborValue4T'
-        'ypeE6QFlagsINS0_9ValueFlagEE', self._addressOf(d), t.value,
-        f.value))
+        'ypeE6QFlagsINS0_9ValueFlagEE',
+        self._addressOf(d), t.value, f.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: Element) -> None:
@@ -308,7 +311,8 @@ class Element(CuteMixin, metaclass=MetaCute):
     """
     #  QtCbor::Element::Element(const QtCbor::Element &other)
     self._noteCreation(Element, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QtCbor7ElementC1ERKS0_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN6QtCbor7ElementC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,7 +338,7 @@ class Element(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QtCbor::Element>': the list of QtCbor::Element, which
 #  'QList[Element]' gives. It is made here, so that there is one as soon as
 #  there can be a QtCbor::Element.
-QList.createKind(
+QList.createSpecialization(
     Element, 'value',
     make='ritual_list_make_QtCbor__Element',
     add='ritual_list_add_QtCbor__Element',

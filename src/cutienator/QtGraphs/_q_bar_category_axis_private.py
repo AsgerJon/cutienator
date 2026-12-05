@@ -433,7 +433,8 @@ class QBarCategoryAxisPrivate(QAbstractAxisPrivate):
     """
     #  QBarCategoryAxisPrivate::QBarCategoryAxisPrivate()
     self._noteCreation(QBarCategoryAxisPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN23QBarCategoryAxisPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN23QBarCategoryAxisPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

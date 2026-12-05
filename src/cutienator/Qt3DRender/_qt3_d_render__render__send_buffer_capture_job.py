@@ -228,7 +228,8 @@ class SendBufferCaptureJob(Qt3DCore.QAspectJob):
     #  Qt3DRender::Render::SendBufferCaptureJob::SendBufferCaptureJob()
     self._noteCreation(SendBufferCaptureJob, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20SendBufferCaptureJobC1Ev'))
+        'ritual_ZN10Qt3DRender6Render20SendBufferCaptureJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -595,7 +595,8 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
     """
     #  QQuickAnimatorJob::QQuickAnimatorJob()
     self._noteCreation(QQuickAnimatorJob, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QQuickAnimatorJobC1Ev'))
+        'QtQuick', 'ritual_ZN17QQuickAnimatorJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -739,7 +740,7 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
 #  Qt's 'QSet<QQuickAnimatorJob *>': the set of QQuickAnimatorJob, which
 #  'QSet[QQuickAnimatorJob]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickAnimatorJob.
-QSet.createKind(
+QSet.createSpecialization(
     QQuickAnimatorJob, 'address',
     make='ritual_qset_make_QQuickAnimatorJob_ptr',
     add='ritual_qset_add_QQuickAnimatorJob_ptr',

@@ -212,3 +212,49 @@ Qt3DRender::RayCasting::QBoundingVolume::Type ritual_ZNK10Qt3DRender6Render6Sphe
     const Qt3DRender::Render::Sphere *self) {
   return self->type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+#include <QtCore/qlist.h>
+
+//  void Qt3DRender::Render::Sphere::initializeFromPoints(const
+//      QList<Vector3D> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render6Sphere20initializeFromPointsERK5QListI9QVector3DE(
+    Qt3DRender::Render::Sphere *self,
+    const QList<QVector3D> *points) {
+  self->initializeFromPoints(*points);
+}
+
+//  void Qt3DRender::Render::Sphere::expandToContain(const QList<Vector3D>
+//      &points)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERK5QListI9QVector3DE(
+    Qt3DRender::Render::Sphere *self,
+    const QList<QVector3D> *points) {
+  self->expandToContain(*points);
+}
+
+//  bool Qt3DRender::Render::Sphere::intersects(const RayCasting::QRay3D
+//      &ray, Vector3D *q, Vector3D *uvw) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10Qt3DRender6Render6Sphere10intersectsERKNS_10RayCasting6QRay3DEP9QVector3DS7_(
+    const Qt3DRender::Render::Sphere *self,
+    const Qt3DRender::RayCasting::QRay3D *ray,
+    Vector3D *q,
+    Vector3D *uvw) {
+  return self->intersects(*ray, q, uvw);
+}
+
+//  Sphere Qt3DRender::Render::Sphere::fromPoints(const QList<Vector3D>
+//      &points)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Sphere *ritual_ZN10Qt3DRender6Render6Sphere10fromPointsERK5QListI9QVector3DE(
+    const QList<QVector3D> *points) {
+  return new Qt3DRender::Render::Sphere(
+      Qt3DRender::Render::Sphere::fromPoints(
+          *points));
+}

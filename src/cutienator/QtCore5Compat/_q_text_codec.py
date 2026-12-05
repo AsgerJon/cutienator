@@ -14,7 +14,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringConverterBase
+from ..QtCore import QHash, QList, QStringConverterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -116,7 +116,8 @@ class QTextCodec(QStringConverterBase):
     address = Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QTextCodec12codecForNameERK10QByteArray',
-        CuteMixin._valueOf(name))
+        CuteMixin._valueOf(name),
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -144,7 +145,8 @@ class QTextCodec(QStringConverterBase):
     #  QTextCodec *QTextCodec::codecForName(const char *name)
     address = Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QTextCodec12codecForNameEPKc',
-        CuteMixin._bytesOf(name))
+        CuteMixin._bytesOf(name),
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -170,7 +172,8 @@ class QTextCodec(QStringConverterBase):
     """
     #  QTextCodec *QTextCodec::codecForMib(int mib)
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QTextCodec11codecForMibEi', mib)
+        'QtCore5Compat', 'ritual_ZN10QTextCodec11codecForMibEi', mib,
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -188,7 +191,8 @@ class QTextCodec(QStringConverterBase):
     """
     #  QList<QByteArray> QTextCodec::availableCodecs()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QTextCodec15availableCodecsEv')
+        'QtCore5Compat', 'ritual_ZN10QTextCodec15availableCodecsEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -207,7 +211,8 @@ class QTextCodec(QStringConverterBase):
     """
     #  QList<int> QTextCodec::availableMibs()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QTextCodec13availableMibsEv')
+        'QtCore5Compat', 'ritual_ZN10QTextCodec13availableMibsEv',
+    )
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -226,7 +231,8 @@ class QTextCodec(QStringConverterBase):
     """
     #  QTextCodec *QTextCodec::codecForLocale()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QTextCodec14codecForLocaleEv')
+        'QtCore5Compat', 'ritual_ZN10QTextCodec14codecForLocaleEv',
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -248,7 +254,8 @@ class QTextCodec(QStringConverterBase):
     #  void QTextCodec::setCodecForLocale(QTextCodec *c)
     Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QTextCodec17setCodecForLocaleEPS_',
-        CuteMixin._addressOf(c))
+        CuteMixin._addressOf(c),
+    )
 
   @staticmethod
   def codecForTr() -> Optional[QTextCodec]:
@@ -266,7 +273,8 @@ class QTextCodec(QStringConverterBase):
     """
     #  QTextCodec *QTextCodec::codecForTr()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QTextCodec10codecForTrEv')
+        'QtCore5Compat', 'ritual_ZN10QTextCodec10codecForTrEv',
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -295,7 +303,8 @@ class QTextCodec(QStringConverterBase):
     address = Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QTextCodec12codecForHtmlERK10QByteArray',
-        CuteMixin._valueOf(ba))
+        CuteMixin._valueOf(ba),
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -334,7 +343,8 @@ class QTextCodec(QStringConverterBase):
     address = Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QTextCodec12codecForHtmlERK10QByteArrayPS_',
-        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec))
+        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec),
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -364,7 +374,8 @@ class QTextCodec(QStringConverterBase):
     address = Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QTextCodec15codecForUtfTextERK10QByteArray',
-        CuteMixin._valueOf(ba))
+        CuteMixin._valueOf(ba),
+    )
     return QTextCodec._cuteAt(address)
 
   @staticmethod
@@ -403,7 +414,8 @@ class QTextCodec(QStringConverterBase):
     address = Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QTextCodec15codecForUtfTextERK10QByteArrayPS_',
-        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec))
+        CuteMixin._valueOf(ba), CuteMixin._addressOf(defaultCodec),
+    )
     return QTextCodec._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -906,11 +918,30 @@ class QTextCodec(QStringConverterBase):
 #  Qt's 'QList<QTextCodec *>': the list of QTextCodec, which
 #  'QList[QTextCodec]' gives. It is made here, so that there is one as soon
 #  as there can be a QTextCodec.
-QList.createKind(
+QList.createSpecialization(
     QTextCodec, 'address',
     make='ritual_list_make_QTextCodec_ptr',
     add='ritual_list_add_QTextCodec_ptr',
     size='ritual_list_size_QTextCodec_ptr',
     at='ritual_list_at_QTextCodec_ptr',
     drop='ritual_list_drop_QTextCodec_ptr',
+)
+
+
+#  Qt's 'QHash<QByteArray, QTextCodec *>', which 'QHash[QByteArray,
+#  QTextCodec]' gives. It is completed here, in the file of the class whose
+#  rituals it has. Qt has a name of its own for it.
+from ..QtCore import QByteArray
+QTextCodecCache = QHash.createSpecialization(
+    QByteArray, QTextCodec, 'address',
+    keyCrossing='value',
+    name='QTextCodecCache',
+    make='ritual_map_make_QHash_QByteArray_QTextCodec_ptr',
+    put='ritual_map_put_QHash_QByteArray_QTextCodec_ptr',
+    size='ritual_map_size_QHash_QByteArray_QTextCodec_ptr',
+    key='ritual_map_key_QHash_QByteArray_QTextCodec_ptr',
+    value='ritual_map_value_QHash_QByteArray_QTextCodec_ptr',
+    has='ritual_map_has_QHash_QByteArray_QTextCodec_ptr',
+    get='ritual_map_get_QHash_QByteArray_QTextCodec_ptr',
+    drop='ritual_map_drop_QHash_QByteArray_QTextCodec_ptr',
 )

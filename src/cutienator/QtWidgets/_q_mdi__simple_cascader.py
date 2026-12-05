@@ -160,7 +160,8 @@ class SimpleCascader(QMdi.Rearranger):
     """
     #  QMdi::SimpleCascader::SimpleCascader()
     self._noteCreation(SimpleCascader, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN4QMdi14SimpleCascaderC1Ev'))
+        'QtWidgets', 'ritual_ZN4QMdi14SimpleCascaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SimpleCascader) -> None:
@@ -183,7 +184,8 @@ class SimpleCascader(QMdi.Rearranger):
     #      &other)
     self._noteCreation(SimpleCascader, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN4QMdi14SimpleCascaderC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,12 +237,9 @@ class SimpleCascader(QMdi.Rearranger):
     """
     #  void QMdi::SimpleCascader::rearrange(QList<QWidget *> &widgets, const
     #      QRect &domain) const
-    ritual = (
+    self.uglySide.call(
         'ritual_ZNK4QMdi14SimpleCascader9rearrangeER5QListIP7QWidgetERK5QRe'
-        'ct')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK4QMdi14SimpleCascader9rearrangeER5QListIP7QWidgetE'
-          'RK5QRect')
-    self.uglySide.call(ritual, self._valueOf(widgets), self._valueOf(domain))
+        'ct',
+        self._valueOf(widgets), self._valueOf(domain),
+    )
     return widgets

@@ -905,3 +905,65 @@ void ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader10m_basePath(
     const QString *value) {
   self->m_basePath = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool Qt3DRender::Render::GLTFSkeletonLoader::load(QIODevice *ioDev)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4loadEP9QIODevice(
+    Qt3DRender::Render::GLTFSkeletonLoader *self,
+    QIODevice *ioDev) {
+  return self->load(ioDev);
+}
+
+//  bool Qt3DRender::Render::GLTFSkeletonLoader::parse()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader5parseEv(
+    Qt3DRender::Render::GLTFSkeletonLoader *self) {
+  return self->parse();
+}
+
+//  bool Qt3DRender::Render::GLTFSkeletonLoader::parseGLTF2()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10parseGLTF2Ev(
+    Qt3DRender::Render::GLTFSkeletonLoader *self) {
+  return self->parseGLTF2();
+}
+
+//  bool Qt3DRender::Render::GLTFSkeletonLoader::processJSONBufferView(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader21processJSONBufferViewERK11QJsonObject(
+    Qt3DRender::Render::GLTFSkeletonLoader *self,
+    const QJsonObject *json) {
+  return self->processJSONBufferView(*json);
+}
+
+//  bool Qt3DRender::Render::GLTFSkeletonLoader::processJSONAccessor(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader19processJSONAccessorERK11QJsonObject(
+    Qt3DRender::Render::GLTFSkeletonLoader *self,
+    const QJsonObject *json) {
+  return self->processJSONAccessor(*json);
+}
+
+//  bool Qt3DRender::Render::GLTFSkeletonLoader::processJSONSkin(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader15processJSONSkinERK11QJsonObject(
+    Qt3DRender::Render::GLTFSkeletonLoader *self,
+    const QJsonObject *json) {
+  return self->processJSONSkin(*json);
+}
+
+//  bool Qt3DRender::Render::GLTFSkeletonLoader::processJSONNode(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader15processJSONNodeERK11QJsonObject(
+    Qt3DRender::Render::GLTFSkeletonLoader *self,
+    const QJsonObject *json) {
+  return self->processJSONNode(*json);
+}

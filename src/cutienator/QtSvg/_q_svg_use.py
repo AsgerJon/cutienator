@@ -449,7 +449,8 @@ class QSvgUse(QSvgNode):
     self._noteCreation(QSvgUse, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN7QSvgUseC1ERK7QPointFP8QSvgNodeS4_',
         self._valueOf(start, 'QPointF'), self._addressOf(parent),
-        self._addressOf(link)))
+        self._addressOf(link),
+    ))
 
   @overload(QPointF, QSvgNode, str)
   @overload(QPointF, NoneType, str)
@@ -484,7 +485,8 @@ class QSvgUse(QSvgNode):
     #      &linkId)
     self._noteCreation(QSvgUse, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN7QSvgUseC1ERK7QPointFP8QSvgNodeRK7QString',
-        self._valueOf(start, 'QPointF'), self._addressOf(parent), linkId))
+        self._valueOf(start, 'QPointF'), self._addressOf(parent), linkId,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

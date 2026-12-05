@@ -256,7 +256,8 @@ class QPickingSettingsPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DRender::QPickingSettingsPrivate::QPickingSettingsPrivate()
     self._noteCreation(QPickingSettingsPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender23QPickingSettingsPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QPickingSettingsPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

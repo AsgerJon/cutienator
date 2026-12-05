@@ -205,7 +205,8 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticPlugin::QStaticPlugin(const QStaticPlugin &other)
     self._noteCreation(QStaticPlugin, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QStaticPluginC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QStaticPluginC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(int, int)
   @overload(int, NoneType)
@@ -235,8 +236,9 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
     #      QtPluginMetaDataFunction m)
     self._noteCreation(QStaticPlugin, lambda: Rituals.callFrom(
         'QtCore',
-        'ritual_ZN13QStaticPluginC1EPFP7QObjectvEPF15QPluginMetaDatavE', i,
-        m))
+        'ritual_ZN13QStaticPluginC1EPFP7QObjectvEPF15QPluginMetaDatavE',
+        i, m,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,7 +264,7 @@ class QStaticPlugin(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QStaticPlugin>': the list of QStaticPlugin, which
 #  'QList[QStaticPlugin]' gives. It is made here, so that there is one as
 #  soon as there can be a QStaticPlugin.
-QList.createKind(
+QList.createSpecialization(
     QStaticPlugin, 'value',
     make='ritual_list_make_QStaticPlugin',
     add='ritual_list_add_QStaticPlugin',

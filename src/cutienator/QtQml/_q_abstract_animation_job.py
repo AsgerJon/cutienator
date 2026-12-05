@@ -348,7 +348,8 @@ class QAbstractAnimationJob(QInheritedListNode):
           QAbstractAnimationJob.ChangeListener, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN21QAbstractAnimationJob14ChangeListenerC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1333,7 +1334,8 @@ class QAbstractAnimationJob(QInheritedListNode):
     """
     #  QAbstractAnimationJob::QAbstractAnimationJob()
     self._noteCreation(QAbstractAnimationJob, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN21QAbstractAnimationJobC1Ev'))
+        'QtQml', 'ritual_ZN21QAbstractAnimationJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1774,7 +1776,7 @@ class QAbstractAnimationJob(QInheritedListNode):
 #  Qt's 'QList<QAbstractAnimationJob *>': the list of QAbstractAnimationJob,
 #  which 'QList[QAbstractAnimationJob]' gives. It is made here, so that there
 #  is one as soon as there can be a QAbstractAnimationJob.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAnimationJob, 'address',
     make='ritual_list_make_QAbstractAnimationJob_ptr',
     add='ritual_list_add_QAbstractAnimationJob_ptr',

@@ -120,7 +120,8 @@ class QAmbientTemperatureReading(QSensorReading):
     #      int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN26QAmbientTemperatureReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,7 +242,8 @@ class QAmbientTemperatureReading(QSensorReading):
     #      *parent)
     self._noteCreation(QAmbientTemperatureReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN26QAmbientTemperatureReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

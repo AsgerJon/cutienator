@@ -171,7 +171,8 @@ class QWriteLocker(CuteMixin, metaclass=MetaCute):
     #  QWriteLocker::QWriteLocker(QReadWriteLock *readWriteLock)
     self._noteCreation(QWriteLocker, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QWriteLockerC1EP14QReadWriteLock',
-        self._addressOf(readWriteLock)))
+        self._addressOf(readWriteLock),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

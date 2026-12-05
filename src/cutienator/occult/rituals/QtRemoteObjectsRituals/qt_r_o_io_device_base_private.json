@@ -17,6 +17,12 @@
     ],
     "ritual_set_23QtROIoDeviceBasePrivate13m_curReadSize": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QtROIoDeviceBasePrivate15m_remoteObjects": [
+      "address", "address"
+    ],
+    "ritual_set_23QtROIoDeviceBasePrivate15m_remoteObjects": [
+      "nothing", "address", "address"
     ]
   }
 }

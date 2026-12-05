@@ -151,7 +151,8 @@ class LengthData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::LengthData::LengthData()
     self._noteCreation(LengthData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10LengthDataC1Ev'))
+        'QtGui', 'ritual_ZN4QCss10LengthDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: LengthData) -> None:
@@ -170,7 +171,8 @@ class LengthData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::LengthData::LengthData(const QCss::LengthData &other)
     self._noteCreation(LengthData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10LengthDataC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss10LengthDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

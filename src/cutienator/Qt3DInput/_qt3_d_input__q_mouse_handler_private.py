@@ -233,7 +233,8 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DInput::QMouseHandlerPrivate::QMouseHandlerPrivate()
     self._noteCreation(QMouseHandlerPrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput20QMouseHandlerPrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput20QMouseHandlerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

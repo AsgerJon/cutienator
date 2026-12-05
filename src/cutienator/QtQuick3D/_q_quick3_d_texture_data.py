@@ -189,7 +189,8 @@ class QQuick3DTextureData(QQuick3DObject):
     #  QString QQuick3DTextureData::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DTextureData2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,7 +457,8 @@ class QQuick3DTextureData(QQuick3DObject):
     #  QQuick3DTextureData::QQuick3DTextureData(QQuick3DObject *parent)
     self._noteCreation(QQuick3DTextureData, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DTextureDataC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

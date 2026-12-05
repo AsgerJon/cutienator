@@ -11,6 +11,9 @@
     ],
     "ritual_set_14QQmlQmldirData17PrioritizedImport8priority": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN14QQmlQmldirData17PrioritizedImportD1Ev": [
+      "nothing", "address"
     ]
   }
 }

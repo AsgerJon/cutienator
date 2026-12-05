@@ -137,7 +137,8 @@ class QPerVertexColorMaterialForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QPerVertexColorMaterialForeign, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
-            'ritual_ZN30QPerVertexColorMaterialForeignC1Ev'))
+            'ritual_ZN30QPerVertexColorMaterialForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QPerVertexColorMaterialForeign) -> None:
@@ -163,7 +164,8 @@ class QPerVertexColorMaterialForeign(CuteMixin, metaclass=MetaCute):
         QPerVertexColorMaterialForeign, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
             'ritual_ZN30QPerVertexColorMaterialForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

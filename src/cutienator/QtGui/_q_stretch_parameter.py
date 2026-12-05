@@ -125,7 +125,8 @@ class QStretchParameter(CuteMixin, metaclass=MetaCute):
     """
     #  QStretchParameter::QStretchParameter()
     self._noteCreation(QStretchParameter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QStretchParameterC1Ev'))
+        'QtGui', 'ritual_ZN17QStretchParameterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStretchParameter) -> None:
@@ -146,8 +147,8 @@ class QStretchParameter(CuteMixin, metaclass=MetaCute):
     """
     #  QStretchParameter::QStretchParameter(const QStretchParameter &other)
     self._noteCreation(QStretchParameter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QStretchParameterC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QStretchParameterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,7 +174,7 @@ class QStretchParameter(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QStretchParameter>': the list of QStretchParameter, which
 #  'QList[QStretchParameter]' gives. It is made here, so that there is one as
 #  soon as there can be a QStretchParameter.
-QList.createKind(
+QList.createSpecialization(
     QStretchParameter, 'value',
     make='ritual_list_make_QStretchParameter',
     add='ritual_list_add_QStretchParameter',

@@ -128,7 +128,8 @@ class QStatusBar(QWidget):
     #  QString QStatusBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QStatusBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QStatusBar(QWidget):
     #  QStatusBar::QStatusBar(QWidget *parent)
     self._noteCreation(QStatusBar, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QStatusBarC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

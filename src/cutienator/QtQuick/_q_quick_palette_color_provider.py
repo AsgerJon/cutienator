@@ -305,7 +305,8 @@ class QQuickPaletteColorProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPaletteColorProvider::QQuickPaletteColorProvider()
     self._noteCreation(QQuickPaletteColorProvider, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QQuickPaletteColorProviderC1Ev'))
+        'QtQuick', 'ritual_ZN26QQuickPaletteColorProviderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

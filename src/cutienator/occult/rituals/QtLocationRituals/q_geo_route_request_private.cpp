@@ -207,3 +207,30 @@ void ritual_set_23QGeoRouteRequestPrivate13departureTime(
     const QDateTime *value) {
   self->departureTime = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<QGeoRouteRequest::FeatureType,
+//      QGeoRouteRequest::FeatureWeight>
+//      QGeoRouteRequestPrivate::featureWeights
+extern "C" Q_DECL_EXPORT
+QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *ritual_get_23QGeoRouteRequestPrivate14featureWeights(
+    QGeoRouteRequestPrivate *self) {
+  return &self->featureWeights;
+}
+
+//  writes the data member QMap<QGeoRouteRequest::FeatureType,
+//      QGeoRouteRequest::FeatureWeight>
+//      QGeoRouteRequestPrivate::featureWeights
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoRouteRequestPrivate14featureWeights(
+    QGeoRouteRequestPrivate *self,
+    const QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *value) {
+  self->featureWeights = *value;
+}

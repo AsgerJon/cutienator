@@ -137,7 +137,8 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleGravity2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,7 +397,8 @@ class QQuick3DParticleGravity(QQuick3DParticleAffector):
     self._noteCreation(QQuick3DParticleGravity, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleGravityC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

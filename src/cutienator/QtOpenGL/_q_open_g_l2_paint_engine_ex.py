@@ -355,7 +355,8 @@ class QOpenGL2PaintEngineEx(QPaintEngineEx):
     """
     #  QOpenGL2PaintEngineEx::QOpenGL2PaintEngineEx()
     self._noteCreation(QOpenGL2PaintEngineEx, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN21QOpenGL2PaintEngineExC1Ev'))
+        'QtOpenGL', 'ritual_ZN21QOpenGL2PaintEngineExC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

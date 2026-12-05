@@ -1240,8 +1240,9 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QRectF &lhs, const QRectF &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK6QRectFS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK6QRectFS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QRect)
   def __eq__(self, rhs: QRect) -> bool:
@@ -1258,8 +1259,9 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QRectF &lhs, const QRect &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK6QRectFRK5QRect', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK6QRectFRK5QRect',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1286,8 +1288,9 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QRectF &lhs, const QRectF &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK6QRectFS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK6QRectFS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QRect)
   def __ne__(self, rhs: QRect) -> bool:
@@ -1304,8 +1307,9 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QRectF &lhs, const QRect &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK6QRectFRK5QRect', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK6QRectFRK5QRect',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1330,7 +1334,8 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF::QRectF()
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QRectFC1Ev'))
+        'QtCore', 'ritual_ZN6QRectFC1Ev',
+    ))
 
   @overload(QPointF, QSizeF)
   def __init__(self, topleft: QPointF, size: QSizeF) -> None:
@@ -1354,7 +1359,8 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     #  QRectF::QRectF(const QPointF &topleft, const QSizeF &size)
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QRectFC1ERK7QPointFRK6QSizeF',
-        self._valueOf(topleft, 'QPointF'), self._valueOf(size)))
+        self._valueOf(topleft, 'QPointF'), self._valueOf(size),
+    ))
 
   @overload(QPointF, QPointF)
   def __init__(self, topleft: QPointF, bottomRight: QPointF) -> None:
@@ -1378,8 +1384,9 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     #  QRectF::QRectF(const QPointF &topleft, const QPointF &bottomRight)
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QRectFC1ERK7QPointFS2_',
-        self._valueOf(topleft, 'QPointF'),
-        self._valueOf(bottomRight, 'QPointF')))
+        self._valueOf(topleft, 'QPointF'), self._valueOf(bottomRight,
+        'QPointF'),
+    ))
 
   @overload(float, float, float, float)
   def __init__(
@@ -1412,7 +1419,8 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF::QRectF(qreal left, qreal top, qreal width, qreal height)
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QRectFC1Edddd', left, top, width, height))
+        'QtCore', 'ritual_ZN6QRectFC1Edddd', left, top, width, height,
+    ))
 
   @overload(QRect)
   def __init__(self, rect: QRect) -> None:
@@ -1430,7 +1438,8 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF::QRectF(const QRect &rect)
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QRectFC1ERK5QRect', self._valueOf(rect)))
+        'QtCore', 'ritual_ZN6QRectFC1ERK5QRect', self._valueOf(rect),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRectF) -> None:
@@ -1449,7 +1458,8 @@ class QRectF(CuteMixin, metaclass=MetaCute):
     """
     #  QRectF::QRectF(const QRectF &other)
     self._noteCreation(QRectF, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QRectFC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN6QRectFC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1790,7 +1800,7 @@ class QRectF(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QRectF>': the list of QRectF, which 'QList[QRectF]' gives. It
 #  is made here, so that there is one as soon as there can be a QRectF.
-QList.createKind(
+QList.createSpecialization(
     QRectF, 'value',
     make='ritual_list_make_QRectF',
     add='ritual_list_add_QRectF',

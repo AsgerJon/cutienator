@@ -140,7 +140,7 @@ class QModbusDevice(QObject):
   #  QModbusDevice::IntermediateError, which 'QList[IntermediateError]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QModbusDevice::IntermediateError.
-  QList.createKind(
+  QList.createSpecialization(
       IntermediateError, 'enum',
       make='ritual_list_make_QModbusDevice__IntermediateError',
       add='ritual_list_add_QModbusDevice__IntermediateError',
@@ -193,7 +193,8 @@ class QModbusDevice(QObject):
     #  QString QModbusDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QModbusDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,7 +475,8 @@ class QModbusDevice(QObject):
     #  QModbusDevice::QModbusDevice(QObject *parent)
     self._noteCreation(QModbusDevice, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QModbusDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QModbusDevicePrivate)
   @overload(QModbusDevicePrivate, QObject)
@@ -507,7 +509,8 @@ class QModbusDevice(QObject):
     self._noteCreation(QModbusDevice, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN13QModbusDeviceC1ER20QModbusDevicePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

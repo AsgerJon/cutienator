@@ -134,7 +134,8 @@ class QIdentityProxyModel(QAbstractProxyModel):
     #  QString QIdentityProxyModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN19QIdentityProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,7 +734,8 @@ class QIdentityProxyModel(QAbstractProxyModel):
     #  QIdentityProxyModel::QIdentityProxyModel(QObject *parent)
     self._noteCreation(QIdentityProxyModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QIdentityProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QIdentityProxyModelPrivate, QObject)
   @overload(QIdentityProxyModelPrivate, NoneType)
@@ -766,7 +768,9 @@ class QIdentityProxyModel(QAbstractProxyModel):
     self._noteCreation(QIdentityProxyModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QIdentityProxyModelC1ER26QIdentityProxyModelPrivateP7QO'
-        'bject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

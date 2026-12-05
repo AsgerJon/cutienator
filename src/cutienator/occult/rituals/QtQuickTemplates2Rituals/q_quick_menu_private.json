@@ -263,6 +263,12 @@
     ],
     "ritual_set_17QQuickMenuPrivate20lastDevicePixelRatio": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_17QQuickMenuPrivate19collapsedSeparators": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuickMenuPrivate19collapsedSeparators": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,12 +14,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..Qt3DRender import Qt3DRender
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEasingCurve, QMetaObject
 else:
@@ -46,10 +46,12 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   -----------
 
   Every function of Qt's Qt3DAnimation::QMorphingAnimation that has a ritual
-  and that Python can call so far, 20 names in all: 'metaObject', 'tr',
-  'interpolator', 'target', 'targetName', 'method', 'easing',
-  'addMorphTarget', 'removeMorphTarget', 'setTarget', 'setTargetName',
-  'setMethod', 'setEasing', 'interpolatorChanged', 'targetChanged',
+  and that Python can call so far, 27 names in all: 'metaObject', 'tr',
+  'targetPositions', 'interpolator', 'target', 'targetName', 'method',
+  'easing', 'setMorphTargets', 'addMorphTarget', 'removeMorphTarget',
+  'setWeights', 'getWeights', 'morphTargetList', 'setTargetPositions',
+  'setTarget', 'setTargetName', 'setMethod', 'setEasing',
+  'targetPositionsChanged', 'interpolatorChanged', 'targetChanged',
   'targetNameChanged', 'methodChanged', 'easingChanged', 'updateAnimation',
   'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
@@ -61,26 +63,6 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   - Qt's 'int
     Qt3DAnimation::QMorphingAnimation::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QVector<float> Qt3DAnimation::QMorphingAnimation::targetPositions()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
-    QVector<Qt3DAnimation::QMorphTarget *> &targets)': names
-    'QVector<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
-  - Qt's 'void Qt3DAnimation::QMorphingAnimation::setWeights(int
-    positionIndex, const QVector<float> &weights)': names 'QVector<float>',
-    which has no cute class yet.
-  - Qt's 'QVector<float> Qt3DAnimation::QMorphingAnimation::getWeights(int
-    positionIndex)': gives a type Python has no way to take yet.
-  - Qt's 'QVector<Qt3DAnimation::QMorphTarget *>
-    Qt3DAnimation::QMorphingAnimation::morphTargetList()': gives a type
-    Python has no way to take yet.
-  - Qt's 'void Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
-    QVector<float> &targetPositions)': names 'QVector<float>', which has no
-    cute class yet.
-  - Qt's 'void
-    Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const
-    QVector<float> &targetPositions)': names 'QVector<float>', which has no
-    cute class yet.
   - Qt's 'const QMorphingAnimationPrivate
     *Qt3DAnimation::QMorphingAnimation::d_func() const': takes in Python what
     'QMorphingAnimationPrivate *Qt3DAnimation::QMorphingAnimation::d_func()'
@@ -105,11 +87,6 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   - Qt tells when it has removed the C++ Qt3DAnimation::QMorphingAnimation.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QMorphingAnimation that has no cute
-    function yet, 'getWeights', 'morphTargetList', 'setMorphTargets',
-    'setTargetPositions', 'setWeights', 'targetPositions',
-    'targetPositionsChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DAnimation::QMorphingAnimation, each a
@@ -172,7 +149,8 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +200,27 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def targetPositions(self) -> QList['float']:
+    """
+    Calls Qt's 'QVector<float>
+    Qt3DAnimation::QMorphingAnimation::targetPositions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<float> Qt3DAnimation::QMorphingAnimation::targetPositions()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation18QMorphingAnimation15targetPositionsEv',
+    )
+    return QList['float']._cuteOwning(address)
 
   def interpolator(self) -> float:
     """
@@ -322,6 +321,88 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['Qt3DAnimation.QMorphTarget']])
+  def setMorphTargets(
+      self,
+      targets: QList[Qt3DAnimation.QMorphTarget],
+  ) -> None:
+    """
+    Calls Qt's 'void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
+    QVector<Qt3DAnimation::QMorphTarget *> &targets)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html
+
+    Parameters
+    ----------
+
+    targets : QList[Qt3DAnimation.QMorphTarget]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
+    #      QVector<Qt3DAnimation::QMorphTarget *> &targets)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QMorphingAnimation15setMorphTargetsERK5Q'
+        'ListIPNS_12QMorphTargetEE',
+        self._valueOf(targets),
+    )
+
+  @overload(int, QList['float'])
+  def setWeights(self, positionIndex: int, weights: QList['float']) -> None:
+    """
+    Calls Qt's 'void Qt3DAnimation::QMorphingAnimation::setWeights(int
+    positionIndex, const QVector<float> &weights)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html#setWeights
+
+    Parameters
+    ----------
+
+    positionIndex : int
+      Passed on as it is.
+
+    weights : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QMorphingAnimation::setWeights(int positionIndex,
+    #      const QVector<float> &weights)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QMorphingAnimation10setWeightsEiRK5QList'
+        'IfE',
+        positionIndex, self._valueOf(weights),
+    )
+
+  @overload(QList['float'])
+  def setTargetPositions(self, targetPositions: QList['float']) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
+    QVector<float> &targetPositions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html
+
+    Parameters
+    ----------
+
+    targetPositions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
+    #      QVector<float> &targetPositions)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QMorphingAnimation18setTargetPositionsER'
+        'K5QListIfE',
+        self._valueOf(targetPositions),
+    )
 
   @overload(WAIT['Qt3DRender.QGeometryRenderer'])
   @overload(NoneType)
@@ -458,7 +539,8 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
     self._noteCreation(QMorphingAnimation, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QMorphingAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,6 +618,82 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation17removeMorphTargetEPN'
         'S_12QMorphTargetE',
         self._addressOf(target),
+    )
+
+  @overload(int)
+  def getWeights(self, positionIndex: int) -> QList['float']:
+    """
+    Calls Qt's 'QVector<float>
+    Qt3DAnimation::QMorphingAnimation::getWeights(int positionIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html#getWeights
+
+    Parameters
+    ----------
+
+    positionIndex : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList['float']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<float> Qt3DAnimation::QMorphingAnimation::getWeights(int
+    #      positionIndex)
+    address = self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QMorphingAnimation10getWeightsEi',
+        positionIndex,
+    )
+    return QList['float']._cuteOwning(address)
+
+  def morphTargetList(self) -> QList[Qt3DAnimation.QMorphTarget]:
+    """
+    Calls Qt's 'QVector<Qt3DAnimation::QMorphTarget *>
+    Qt3DAnimation::QMorphingAnimation::morphTargetList()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html
+
+    Returns
+    -------
+
+    QList[Qt3DAnimation.QMorphTarget]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<Qt3DAnimation::QMorphTarget *>
+    #      Qt3DAnimation::QMorphingAnimation::morphTargetList()
+    address = self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QMorphingAnimation15morphTargetListEv',
+    )
+    return QList[Qt3DAnimation.QMorphTarget]._cuteOwning(address)
+
+  @overload(QList['float'])
+  def targetPositionsChanged(self, targetPositions: QList['float']) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const
+    QVector<float> &targetPositions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qmorphinganimation.html
+
+    Parameters
+    ----------
+
+    targetPositions : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const
+    #      QVector<float> &targetPositions)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation18QMorphingAnimation22targetPositionsChang'
+        'edERK5QListIfE',
+        self._valueOf(targetPositions),
     )
 
   @overload(float)
@@ -705,97 +863,3 @@ class QMorphingAnimation(Qt3DAnimation.QAbstractAnimation):
         'ritual_ZN13Qt3DAnimation18QMorphingAnimation6d_funcEv',
     )
     return Qt3DAnimation.QMorphingAnimationPrivate._cuteAt(address)
-
-  @staticmethod
-  def getWeights(*__, **_) -> Never:
-    """
-    Qt's 'QVector<float> Qt3DAnimation::QMorphingAnimation::getWeights(int
-    positionIndex)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphingAnimation.getWeights' has no cute function "
-        "yet. Qt's 'QVector<float> "
-        "Qt3DAnimation::QMorphingAnimation::getWeights(int positionIndex)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def morphTargetList(*__, **_) -> Never:
-    """
-    Qt's 'QVector<Qt3DAnimation::QMorphTarget *>
-    Qt3DAnimation::QMorphingAnimation::morphTargetList()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphingAnimation.morphTargetList' has no cute "
-        "function yet. Qt's 'QVector<Qt3DAnimation::QMorphTarget *> "
-        "Qt3DAnimation::QMorphingAnimation::morphTargetList()': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setMorphTargets(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QMorphingAnimation::setMorphTargets(const
-    QVector<Qt3DAnimation::QMorphTarget *> &targets)': names
-    'QVector<Qt3DAnimation::QMorphTarget *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphingAnimation.setMorphTargets' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DAnimation::QMorphingAnimation::setMorphTargets(const "
-        "QVector<Qt3DAnimation::QMorphTarget *> &targets)': names "
-        "'QVector<Qt3DAnimation::QMorphTarget *>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def setTargetPositions(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QMorphingAnimation::setTargetPositions(const
-    QVector<float> &targetPositions)': names 'QVector<float>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphingAnimation.setTargetPositions' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DAnimation::QMorphingAnimation::setTargetPositions(const "
-        "QVector<float> &targetPositions)': names 'QVector<float>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def setWeights(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::QMorphingAnimation::setWeights(int
-    positionIndex, const QVector<float> &weights)': names 'QVector<float>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphingAnimation.setWeights' has no cute function "
-        "yet. Qt's 'void Qt3DAnimation::QMorphingAnimation::setWeights(int "
-        "positionIndex, const QVector<float> &weights)': names "
-        "'QVector<float>', which has no cute class yet.")
-
-  @staticmethod
-  def targetPositions(*__, **_) -> Never:
-    """
-    Qt's 'QVector<float> Qt3DAnimation::QMorphingAnimation::targetPositions()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphingAnimation.targetPositions' has no cute "
-        "function yet. Qt's 'QVector<float> "
-        "Qt3DAnimation::QMorphingAnimation::targetPositions() const': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def targetPositionsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const
-    QVector<float> &targetPositions)': names 'QVector<float>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QMorphingAnimation.targetPositionsChanged' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DAnimation::QMorphingAnimation::targetPositionsChanged(const "
-        "QVector<float> &targetPositions)': names 'QVector<float>', which "
-        "has no cute class yet.")

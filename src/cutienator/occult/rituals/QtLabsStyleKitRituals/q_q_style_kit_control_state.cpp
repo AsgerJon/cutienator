@@ -259,3 +259,100 @@ void ritual_set_22QQStyleKitControlState13m_nestedState(
     int value) {
   self->m_nestedState = QFlags<QQSK::StateFlag>::fromInt(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QQStyleKitControl *QQStyleKitControlState::control() const
+extern "C" Q_DECL_EXPORT
+QQStyleKitControl *ritual_ZNK22QQStyleKitControlState7controlEv(
+    const QQStyleKitControlState *self) {
+  return self->control();
+}
+
+//  reads the data member QMap<QQSK::StateFlag, QQStyleKitControlState *>
+//      QQStyleKitControlState::m_nestedStateObjects
+extern "C" Q_DECL_EXPORT
+QMap<QQSK::StateFlag, QQStyleKitControlState *> *ritual_get_22QQStyleKitControlState20m_nestedStateObjects(
+    QQStyleKitControlState *self) {
+  return &self->m_nestedStateObjects;
+}
+
+//  writes the data member QMap<QQSK::StateFlag, QQStyleKitControlState *>
+//      QQStyleKitControlState::m_nestedStateObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQStyleKitControlState20m_nestedStateObjects(
+    QQStyleKitControlState *self,
+    const QMap<QQSK::StateFlag, QQStyleKitControlState *> *value) {
+  self->m_nestedStateObjects = *value;
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: QMap<QQSK::StateFlag,
+//      QQStyleKitControlState *>()
+extern "C" Q_DECL_EXPORT
+QMap<QQSK::StateFlag, QQStyleKitControlState *> *ritual_map_make_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr() {
+  return new QMap<QQSK::StateFlag, QQStyleKitControlState *>();
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr(
+    QMap<QQSK::StateFlag, QQStyleKitControlState *> *self,
+    QQSK::StateFlag key,
+    QQStyleKitControlState *value) {
+  self->insert(key, value);
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr(
+    const QMap<QQSK::StateFlag, QQStyleKitControlState *> *self) {
+  return self->size();
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQSK::StateFlag ritual_map_key_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr(
+    const QMap<QQSK::StateFlag, QQStyleKitControlState *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQStyleKitControlState *ritual_map_value_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr(
+    const QMap<QQSK::StateFlag, QQStyleKitControlState *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr(
+    const QMap<QQSK::StateFlag, QQStyleKitControlState *> *self,
+    QQSK::StateFlag key) {
+  return self->contains(key);
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QQStyleKitControlState *ritual_map_get_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr(
+    const QMap<QQSK::StateFlag, QQStyleKitControlState *> *self,
+    QQSK::StateFlag key) {
+  return self->value(key);
+}
+
+//  QMap<QQSK::StateFlag, QQStyleKitControlState *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr(
+    QMap<QQSK::StateFlag, QQStyleKitControlState *> *self) {
+  delete self;
+}

@@ -745,3 +745,70 @@ void ritual_list_drop_QQmlJSMetaMethod__AbsoluteFunctionIndex(
     QList<QQmlJSMetaMethod::AbsoluteFunctionIndex> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: QMultiHash<QString,
+//      QQmlJSMetaMethod>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQmlJSMetaMethod> *ritual_map_make_QMultiHash_QString_QQmlJSMetaMethod() {
+  return new QMultiHash<QString, QQmlJSMetaMethod>();
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QString_QQmlJSMetaMethod(
+    QMultiHash<QString, QQmlJSMetaMethod> *self,
+    const QString *key,
+    const QQmlJSMetaMethod *value) {
+  self->insert(*key, *value);
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QString_QQmlJSMetaMethod(
+    const QMultiHash<QString, QQmlJSMetaMethod> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_key_QMultiHash_QString_QQmlJSMetaMethod(
+    const QMultiHash<QString, QQmlJSMetaMethod> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod *ritual_map_value_QMultiHash_QString_QQmlJSMetaMethod(
+    const QMultiHash<QString, QQmlJSMetaMethod> *self,
+    long long index) {
+  return new QQmlJSMetaMethod(*std::next(self->constBegin(), index));
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QString_QQmlJSMetaMethod(
+    const QMultiHash<QString, QQmlJSMetaMethod> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaMethod *ritual_map_get_QMultiHash_QString_QQmlJSMetaMethod(
+    const QMultiHash<QString, QQmlJSMetaMethod> *self,
+    const QString *key) {
+  return new QQmlJSMetaMethod(self->value(*key));
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QString_QQmlJSMetaMethod(
+    QMultiHash<QString, QQmlJSMetaMethod> *self) {
+  delete self;
+}

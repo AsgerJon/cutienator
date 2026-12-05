@@ -133,7 +133,8 @@ class QFrameActionForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QFrameActionForeign::QFrameActionForeign()
     self._noteCreation(QFrameActionForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickLogic', 'ritual_ZN19QFrameActionForeignC1Ev'))
+        'Qt3DQuickLogic', 'ritual_ZN19QFrameActionForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFrameActionForeign) -> None:
@@ -156,7 +157,8 @@ class QFrameActionForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QFrameActionForeign, lambda: Rituals.callFrom(
         'Qt3DQuickLogic', 'ritual_ZN19QFrameActionForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

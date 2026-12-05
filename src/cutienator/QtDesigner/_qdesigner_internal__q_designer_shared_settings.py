@@ -134,7 +134,8 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettings24defaultFor'
-        'mTemplatePathsEv')
+        'mTemplatePathsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -150,7 +151,8 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettings16migrateTem'
-        'platesEv')
+        'platesEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,7 +920,9 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDesignerSharedSettings, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettingsC1EP28QDesig'
-        'nerFormEditorInterface', self._addressOf(core)))
+        'nerFormEditorInterface',
+        self._addressOf(core),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDesignerSharedSettings) -> None:
@@ -944,7 +948,8 @@ class QDesignerSharedSettings(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDesignerSharedSettings, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerSharedSettingsC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

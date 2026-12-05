@@ -504,7 +504,8 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ResolvedTypeReference::ResolvedTypeReference()
     self._noteCreation(ResolvedTypeReference, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV421ResolvedTypeReferenceC1Ev'))
+        'QtQml', 'ritual_ZN3QV421ResolvedTypeReferenceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

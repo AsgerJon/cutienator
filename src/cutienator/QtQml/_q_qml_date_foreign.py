@@ -131,7 +131,8 @@ class QQmlDateForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDateForeign::QQmlDateForeign()
     self._noteCreation(QQmlDateForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlDateForeignC1Ev'))
+        'QtQml', 'ritual_ZN15QQmlDateForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlDateForeign) -> None:
@@ -151,7 +152,8 @@ class QQmlDateForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDateForeign::QQmlDateForeign(const QQmlDateForeign &other)
     self._noteCreation(QQmlDateForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlDateForeignC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN15QQmlDateForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

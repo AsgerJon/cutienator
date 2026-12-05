@@ -370,7 +370,8 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::BoundingVolumeCalculator::BoundingVolumeCalculator()
     self._noteCreation(BoundingVolumeCalculator, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore24BoundingVolumeCalculatorC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore24BoundingVolumeCalculatorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BoundingVolumeCalculator) -> None:
@@ -394,7 +395,8 @@ class BoundingVolumeCalculator(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::BoundingVolumeCalculator &other)
     self._noteCreation(BoundingVolumeCalculator, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore24BoundingVolumeCalculatorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

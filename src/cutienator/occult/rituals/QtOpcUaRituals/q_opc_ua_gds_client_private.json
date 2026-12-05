@@ -193,6 +193,13 @@
     ],
     "ritual_set_22QOpcUaGdsClientPrivate16m_configFilePath": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZNK22QOpcUaGdsClientPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_22QOpcUaGdsClientPrivate16m_directoryNodes": [
+      "address", "address"
+    ],
+    "ritual_set_22QOpcUaGdsClientPrivate16m_directoryNodes": [
+      "nothing", "address", "address"
     ]
   }
 }

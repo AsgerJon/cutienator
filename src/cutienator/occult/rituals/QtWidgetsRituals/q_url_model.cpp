@@ -2040,3 +2040,28 @@ QMimeData *ritual_own_ZNK9QUrlModel8mimeDataERK5QListI11QModelIndexE(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  reads the data member QList<WatchItem> QUrlModel::watching
+extern "C" Q_DECL_EXPORT
+QList<QUrlModel::WatchItem> *ritual_get_9QUrlModel8watching(
+    QUrlModel *self) {
+  return &self->watching;
+}
+
+//  writes the data member QList<WatchItem> QUrlModel::watching
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QUrlModel8watching(
+    QUrlModel *self,
+    const QList<QUrlModel::WatchItem> *value) {
+  self->watching = *value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

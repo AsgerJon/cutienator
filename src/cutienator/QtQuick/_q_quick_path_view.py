@@ -213,7 +213,8 @@ class QQuickPathView(QQuickItem):
     #  QString QQuickPathView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickPathView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -247,7 +248,8 @@ class QQuickPathView(QQuickItem):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickPathView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQuickPathViewAttached
     return QQuickPathViewAttached._cuteAt(address)
 
@@ -1081,7 +1083,8 @@ class QQuickPathView(QQuickItem):
     #  QQuickPathView::QQuickPathView(QQuickItem *parent)
     self._noteCreation(QQuickPathView, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickPathViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

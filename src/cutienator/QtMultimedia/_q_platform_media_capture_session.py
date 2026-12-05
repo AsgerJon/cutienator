@@ -156,7 +156,8 @@ class QPlatformMediaCaptureSession(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN28QPlatformMediaCaptureSession2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -737,7 +738,8 @@ class QPlatformMediaCaptureSession(QObject):
     #  QPlatformMediaCaptureSession::QPlatformMediaCaptureSession()
     self._noteCreation(
         QPlatformMediaCaptureSession, lambda: Rituals.callFrom(
-            'QtMultimedia', 'ritual_ZN28QPlatformMediaCaptureSessionC1Ev'))
+            'QtMultimedia', 'ritual_ZN28QPlatformMediaCaptureSessionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

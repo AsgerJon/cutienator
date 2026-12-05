@@ -274,8 +274,9 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtQuick',
           'ritual_ZN20QQuickTextNodeEngine14BinaryTreeNode6insertEP15QVarLe'
-          'ngthArrayIS0_Lx16EERKS0_', binaryTree,
-          CuteMixin._valueOf(binaryTreeNode))
+          'ngthArrayIS0_Lx16EERKS0_',
+          binaryTree, CuteMixin._valueOf(binaryTreeNode),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -758,7 +759,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickTextNodeEngine.BinaryTreeNode, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeC1Ev'))
+              'ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextNodeEngine.BinaryTreeNode) -> None:
@@ -784,7 +786,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
           QQuickTextNodeEngine.BinaryTreeNode, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -828,7 +831,7 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   #  QQuickTextNodeEngine::BinaryTreeNode, which 'QList[BinaryTreeNode]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQuickTextNodeEngine::BinaryTreeNode.
-  QList.createKind(
+  QList.createSpecialization(
       BinaryTreeNode, 'value',
       make='ritual_list_make_QQuickTextNodeEngine__BinaryTreeNode',
       add='ritual_list_add_QQuickTextNodeEngine__BinaryTreeNode',
@@ -1138,7 +1141,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
           QQuickTextNodeEngine.BinaryTreeNodeKey, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN20QQuickTextNodeEngine17BinaryTreeNodeKeyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1392,7 +1396,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickTextNodeEngine.TextDecoration, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN20QQuickTextNodeEngine14TextDecorationC1Ev'))
+              'ritual_ZN20QQuickTextNodeEngine14TextDecorationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextNodeEngine.TextDecoration) -> None:
@@ -1418,7 +1423,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
           QQuickTextNodeEngine.TextDecoration, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN20QQuickTextNodeEngine14TextDecorationC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1444,7 +1450,7 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
   #  QQuickTextNodeEngine::TextDecoration, which 'QList[TextDecoration]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQuickTextNodeEngine::TextDecoration.
-  QList.createKind(
+  QList.createSpecialization(
       TextDecoration, 'value',
       make='ritual_list_make_QQuickTextNodeEngine__TextDecoration',
       add='ritual_list_add_QQuickTextNodeEngine__TextDecoration',
@@ -2227,7 +2233,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTextNodeEngine::QQuickTextNodeEngine()
     self._noteCreation(QQuickTextNodeEngine, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QQuickTextNodeEngineC1Ev'))
+        'QtQuick', 'ritual_ZN20QQuickTextNodeEngineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickTextNodeEngine) -> None:
@@ -2250,7 +2257,8 @@ class QQuickTextNodeEngine(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickTextNodeEngine, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickTextNodeEngineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

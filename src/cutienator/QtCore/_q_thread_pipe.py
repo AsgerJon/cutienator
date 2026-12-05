@@ -167,7 +167,8 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
     """
     #  QThreadPipe::QThreadPipe()
     self._noteCreation(QThreadPipe, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QThreadPipeC1Ev'))
+        'QtCore', 'ritual_ZN11QThreadPipeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QThreadPipe) -> None:
@@ -186,7 +187,8 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
     """
     #  QThreadPipe::QThreadPipe(const QThreadPipe &other)
     self._noteCreation(QThreadPipe, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QThreadPipeC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN11QThreadPipeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

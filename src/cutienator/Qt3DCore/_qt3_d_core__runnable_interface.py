@@ -277,7 +277,8 @@ class RunnableInterface(QRunnable):
     """
     #  Qt3DCore::RunnableInterface::RunnableInterface()
     self._noteCreation(RunnableInterface, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore17RunnableInterfaceC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore17RunnableInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,7 +338,7 @@ class RunnableInterface(QRunnable):
 #  Qt3DCore::RunnableInterface, which 'QList[RunnableInterface]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DCore::RunnableInterface.
-QList.createKind(
+QList.createSpecialization(
     RunnableInterface, 'address',
     make='ritual_list_make_Qt3DCore__RunnableInterface_ptr',
     add='ritual_list_add_Qt3DCore__RunnableInterface_ptr',

@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -122,8 +122,9 @@ class QSSGComputePipelineStateKey(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGComputePipelineStateKey6createERK7QShaderPK26QRhiSh'
-        'aderResourceBindings', CuteMixin._valueOf(shader),
-        CuteMixin._addressOf(srb))
+        'aderResourceBindings',
+        CuteMixin._valueOf(shader), CuteMixin._addressOf(srb),
+    )
     return QSSGComputePipelineStateKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,7 +264,8 @@ class QSSGComputePipelineStateKey(CuteMixin, metaclass=MetaCute):
     #  QSSGComputePipelineStateKey::QSSGComputePipelineStateKey()
     self._noteCreation(QSSGComputePipelineStateKey, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN27QSSGComputePipelineStateKeyC1Ev'))
+        'ritual_ZN27QSSGComputePipelineStateKeyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGComputePipelineStateKey) -> None:
@@ -287,7 +289,8 @@ class QSSGComputePipelineStateKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGComputePipelineStateKey, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGComputePipelineStateKeyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,3 +311,21 @@ class QSSGComputePipelineStateKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>', which
+#  'QHash[QSSGComputePipelineStateKey, QRhiComputePipeline]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from ..QtGui import QRhiComputePipeline
+QHash.createSpecialization(
+    QSSGComputePipelineStateKey, QRhiComputePipeline, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+    put='ritual_map_put_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+    size='ritual_map_size_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+    key='ritual_map_key_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+    value='ritual_map_value_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+    has='ritual_map_has_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+    get='ritual_map_get_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+    drop='ritual_map_drop_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr',
+)

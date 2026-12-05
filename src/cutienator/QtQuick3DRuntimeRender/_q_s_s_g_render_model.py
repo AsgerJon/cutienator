@@ -895,7 +895,8 @@ class QSSGRenderModel(QSSGRenderNode):
     """
     #  QSSGRenderModel::QSSGRenderModel()
     self._noteCreation(QSSGRenderModel, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRenderModelC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRenderModelC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

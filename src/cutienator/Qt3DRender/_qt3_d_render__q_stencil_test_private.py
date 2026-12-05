@@ -193,7 +193,8 @@ class QStencilTestPrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QStencilTestPrivate::QStencilTestPrivate()
     self._noteCreation(QStencilTestPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender19QStencilTestPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QStencilTestPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

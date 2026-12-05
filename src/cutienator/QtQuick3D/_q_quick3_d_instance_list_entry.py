@@ -143,7 +143,8 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
     #      int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN25QQuick3DInstanceListEntry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -718,7 +719,8 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
     self._noteCreation(QQuick3DInstanceListEntry, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN25QQuick3DInstanceListEntryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -868,7 +870,7 @@ class QQuick3DInstanceListEntry(QQuick3DObject):
 #  QQuick3DInstanceListEntry, which 'QList[QQuick3DInstanceListEntry]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QQuick3DInstanceListEntry.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DInstanceListEntry, 'address',
     make='ritual_list_make_QQuick3DInstanceListEntry_ptr',
     add='ritual_list_add_QQuick3DInstanceListEntry_ptr',

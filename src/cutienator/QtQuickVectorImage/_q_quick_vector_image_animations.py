@@ -145,7 +145,8 @@ class QQuickVectorImageAnimations(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuickVectorImage',
         'ritual_ZN27QQuickVectorImageAnimations2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,7 +355,8 @@ class QQuickVectorImageAnimations(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickVectorImageAnimations, lambda: Rituals.callFrom(
         'QtQuickVectorImage',
         'ritual_ZN27QQuickVectorImageAnimationsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

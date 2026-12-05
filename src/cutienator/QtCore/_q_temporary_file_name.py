@@ -224,7 +224,8 @@ class QTemporaryFileName(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTemporaryFileName, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QTemporaryFileNameC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,6 +9,11 @@
       "address", "address"
     ],
     "ritual_get_19QHttp1Configuration1U1d": ["address", "address"],
-    "ritual_set_19QHttp1Configuration1U1d": ["nothing", "address", "address"]
+    "ritual_set_19QHttp1Configuration1U1d": ["nothing", "address", "address"],
+    "ritual_ZN19QHttp1Configuration1UD1Ev": ["nothing", "address"],
+    "ritual_get_19QHttp1Configuration1U4data": ["address", "address"],
+    "ritual_set_19QHttp1Configuration1U4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

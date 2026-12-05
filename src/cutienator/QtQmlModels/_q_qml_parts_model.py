@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QMultiHash, QObject
 from ..QtQml import QQmlIncubator
 from . import QQmlDelegateModelGroupEmitter, QQmlInstanceModel
 
@@ -62,8 +62,8 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
   'indexOf', 'emitModelUpdated', 'createdPackage', 'initPackage',
   'destroyingPackage', 'filterGroupChanged'. None can be made from Python:
   one comes out of a function of another class that gives one back. The data
-  members of Qt's QQmlPartsModel that Python can read are attributes, 7 in
-  all: 'm_model', 'm_part', 'm_filterGroup', 'm_watchedRoles',
+  members of Qt's QQmlPartsModel that Python can read are attributes, 8 in
+  all: 'm_model', 'm_packaged', 'm_part', 'm_filterGroup', 'm_watchedRoles',
   'm_pendingPackageInitializations', 'm_inheritGroup',
   'm_modelUpdatePending'; see the section 'NAMESPACE'.
 
@@ -141,6 +141,7 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_model = Field()
+  m_packaged = Field()
   m_part = Field()
   m_filterGroup = Field()
   m_watchedRoles = Field()
@@ -163,6 +164,20 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
     address = self.uglySide.call('ritual_get_14QQmlPartsModel7m_model')
     from . import QQmlDelegateModel
     return QQmlDelegateModel._cuteAt(address)
+
+  @m_packaged.GET
+  def _getM_packaged(self) -> QMultiHash[QObject, QQuickPackage]:
+    """
+    Reads Qt's data member 'QMultiHash<QObject *, QQuickPackage *>
+    QQmlPartsModel::m_packaged' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlPartsModel. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QObject *, QQuickPackage *>
+    #      QQmlPartsModel::m_packaged
+    address = self.uglySide.call('ritual_get_14QQmlPartsModel10m_packaged')
+    from . import QQuickPackage
+    return QMultiHash[QObject, QQuickPackage]._cuteInside(address, self)
 
   @m_part.GET
   def _getM_part(self) -> str:
@@ -357,6 +372,28 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
     #  writes the data member QQmlDelegateModel * QQmlPartsModel::m_model
     self.uglySide.call(
         'ritual_set_14QQmlPartsModel7m_model', self._addressOf(value),
+    )
+
+  @m_packaged.SET
+  def _setM_packaged(
+      self,
+      value: QMultiHash[QObject, QQuickPackage],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QObject *, QQuickPackage *>
+    QQmlPartsModel::m_packaged'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickPackage
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QObject, QQuickPackage](value)
+    if not isinstance(value, QMultiHash[QObject, QQuickPackage]):
+      raise TypeException(
+          'm_packaged', value, QMultiHash[QObject, QQuickPackage])
+    #  writes the data member QMultiHash<QObject *, QQuickPackage *>
+    #      QQmlPartsModel::m_packaged
+    self.uglySide.call(
+        'ritual_set_14QQmlPartsModel10m_packaged', self._valueOf(value),
     )
 
   @m_part.SET
@@ -818,7 +855,7 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
 #  Qt's 'QList<QQmlPartsModel *>': the list of QQmlPartsModel, which
 #  'QList[QQmlPartsModel]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlPartsModel.
-QList.createKind(
+QList.createSpecialization(
     QQmlPartsModel, 'address',
     make='ritual_list_make_QQmlPartsModel_ptr',
     add='ritual_list_add_QQmlPartsModel_ptr',

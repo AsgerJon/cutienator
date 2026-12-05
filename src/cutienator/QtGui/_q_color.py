@@ -224,7 +224,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
       """
       #  QColor::CT::CT()
       self._noteCreation(QColor.CT, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN6QColor2CTC1Ev'))
+          'QtGui', 'ritual_ZN6QColor2CTC1Ev',
+      ))
 
     @overload(int, int, int, int, int)
     def __init__(self, a1: int, a2: int, a3: int, a4: int, a5: int) -> None:
@@ -255,7 +256,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
       #  QColor::CT::CT(ushort a1, ushort a2, ushort a3, ushort a4, ushort
       #      a5)
       self._noteCreation(QColor.CT, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN6QColor2CTC1Ettttt', a1, a2, a3, a4, a5))
+          'QtGui', 'ritual_ZN6QColor2CTC1Ettttt', a1, a2, a3, a4, a5,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QColor.CT) -> None:
@@ -274,7 +276,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
       """
       #  QColor::CT::CT(const QColor::CT &other)
       self._noteCreation(QColor.CT, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN6QColor2CTC1ERKS0_', self._valueOf(other)))
+          'QtGui', 'ritual_ZN6QColor2CTC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,7 +325,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromString(QAnyStringView name)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor10fromStringE14QAnyStringView', name)
+        'QtGui', 'ritual_ZN6QColor10fromStringE14QAnyStringView', name,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -398,7 +402,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromRgb(int r, int g, int b, int a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor7fromRgbEiiii', r, g, b, a)
+        'QtGui', 'ritual_ZN6QColor7fromRgbEiiii', r, g, b, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -457,7 +462,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromRgbF(float r, float g, float b, float a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor8fromRgbFEffff', r, g, b, a)
+        'QtGui', 'ritual_ZN6QColor8fromRgbFEffff', r, g, b, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -493,7 +499,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromRgba64(ushort r, ushort g, ushort b, ushort a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor10fromRgba64Etttt', r, g, b, a)
+        'QtGui', 'ritual_ZN6QColor10fromRgba64Etttt', r, g, b, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -520,7 +527,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     #  QColor QColor::fromRgba64(QRgba64 rgba)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN6QColor10fromRgba64E7QRgba64',
-        CuteMixin._valueOf(rgba))
+        CuteMixin._valueOf(rgba),
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -555,7 +563,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromHsv(int h, int s, int v, int a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor7fromHsvEiiii', h, s, v, a)
+        'QtGui', 'ritual_ZN6QColor7fromHsvEiiii', h, s, v, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -590,7 +599,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromHsvF(float h, float s, float v, float a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor8fromHsvFEffff', h, s, v, a)
+        'QtGui', 'ritual_ZN6QColor8fromHsvFEffff', h, s, v, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -628,7 +638,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromCmyk(int c, int m, int y, int k, int a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor8fromCmykEiiiii', c, m, y, k, a)
+        'QtGui', 'ritual_ZN6QColor8fromCmykEiiiii', c, m, y, k, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -673,7 +684,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromCmykF(float c, float m, float y, float k, float a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor9fromCmykFEfffff', c, m, y, k, a)
+        'QtGui', 'ritual_ZN6QColor9fromCmykFEfffff', c, m, y, k, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -708,7 +720,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromHsl(int h, int s, int l, int a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor7fromHslEiiii', h, s, l, a)
+        'QtGui', 'ritual_ZN6QColor7fromHslEiiii', h, s, l, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -743,7 +756,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor QColor::fromHslF(float h, float s, float l, float a)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor8fromHslFEffff', h, s, l, a)
+        'QtGui', 'ritual_ZN6QColor8fromHslFEffff', h, s, l, a,
+    )
     return QColor._cuteOwning(address)
 
   @staticmethod
@@ -762,7 +776,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  bool QColor::isValidColor(const QString &name)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor12isValidColorERK7QString', name)
+        'QtGui', 'ritual_ZN6QColor12isValidColorERK7QString', name,
+    )
 
   @staticmethod
   @overload(QLatin1String)
@@ -782,7 +797,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     #  bool QColor::isValidColor(QLatin1StringView a0)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN6QColor12isValidColorE13QLatin1String',
-        CuteMixin._valueOf(name))
+        CuteMixin._valueOf(name),
+    )
 
   @staticmethod
   @overload(str)
@@ -800,7 +816,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  bool QColor::isValidColorName(QAnyStringView a0)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor16isValidColorNameE14QAnyStringView', name)
+        'QtGui', 'ritual_ZN6QColor16isValidColorNameE14QAnyStringView', name,
+    )
 
   @staticmethod
   @overload(int, int, int)
@@ -828,7 +845,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  bool QColor::isRgbaValid(int r, int g, int b, int a)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColor11isRgbaValidEiiii', r, g, b, a)
+        'QtGui', 'ritual_ZN6QColor11isRgbaValidEiiii', r, g, b, a,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1951,7 +1969,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QColor &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK6QColor',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1978,7 +1997,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor()
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1Ev'))
+        'QtGui', 'ritual_ZN6QColorC1Ev',
+    ))
 
   @overload(Qt.GlobalColor)
   def __init__(self, color: Qt.GlobalColor) -> None:
@@ -1996,7 +2016,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(Qt::GlobalColor color)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1EN2Qt11GlobalColorE', color.value))
+        'QtGui', 'ritual_ZN6QColorC1EN2Qt11GlobalColorE', color.value,
+    ))
 
   @overload(int, int, int)
   @overload(int, int, int, int)
@@ -2024,7 +2045,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(int r, int g, int b, int a)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1Eiiii', r, g, b, a))
+        'QtGui', 'ritual_ZN6QColorC1Eiiii', r, g, b, a,
+    ))
 
   @overload(int)
   def __init__(self, rgb: int) -> None:
@@ -2042,7 +2064,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(QRgb rgb)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1Ej', rgb))
+        'QtGui', 'ritual_ZN6QColorC1Ej', rgb,
+    ))
 
   @overload(QRgba64)
   def __init__(self, rgba64: QRgba64) -> None:
@@ -2061,7 +2084,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(QRgba64 rgba64)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1E7QRgba64', self._valueOf(rgba64)))
+        'QtGui', 'ritual_ZN6QColorC1E7QRgba64', self._valueOf(rgba64),
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -2079,7 +2103,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(const QString &name)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1ERK7QString', name))
+        'QtGui', 'ritual_ZN6QColorC1ERK7QString', name,
+    ))
 
   @overload(NoneType)
   def __init__(self, aname: Optional[str]) -> None:
@@ -2097,7 +2122,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(const char *aname)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1EPKc', self._bytesOf(aname)))
+        'QtGui', 'ritual_ZN6QColorC1EPKc', self._bytesOf(aname),
+    ))
 
   @overload(QLatin1String)
   def __init__(self, name: QLatin1String) -> None:
@@ -2116,7 +2142,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(QLatin1StringView name)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1E13QLatin1String', self._valueOf(name)))
+        'QtGui', 'ritual_ZN6QColorC1E13QLatin1String', self._valueOf(name),
+    ))
 
   @overload(Spec)
   def __init__(self, spec: Spec) -> None:
@@ -2134,7 +2161,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(Spec spec)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1ENS_4SpecE', spec.value))
+        'QtGui', 'ritual_ZN6QColorC1ENS_4SpecE', spec.value,
+    ))
 
   @overload(Spec, int, int, int, int)
   @overload(Spec, int, int, int, int, int)
@@ -2178,8 +2206,9 @@ class QColor(CuteMixin, metaclass=MetaCute):
     #  QColor::QColor(Spec spec, ushort a1, ushort a2, ushort a3, ushort a4,
     #      ushort a5)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1ENS_4SpecEttttt', spec.value, a1, a2, a3,
-        a4, a5))
+        'QtGui', 'ritual_ZN6QColorC1ENS_4SpecEttttt',
+        spec.value, a1, a2, a3, a4, a5,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColor) -> None:
@@ -2198,7 +2227,8 @@ class QColor(CuteMixin, metaclass=MetaCute):
     """
     #  QColor::QColor(const QColor &other)
     self._noteCreation(QColor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QColorC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN6QColorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2432,7 +2462,7 @@ class QColor(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QColor>': the list of QColor, which 'QList[QColor]' gives. It
 #  is made here, so that there is one as soon as there can be a QColor.
-QList.createKind(
+QList.createSpecialization(
     QColor, 'value',
     make='ritual_list_make_QColor',
     add='ritual_list_add_QColor',

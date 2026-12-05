@@ -134,7 +134,8 @@ class QQuickSplitViewAttached(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN23QQuickSplitViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +498,8 @@ class QQuickSplitViewAttached(QObject):
     self._noteCreation(QQuickSplitViewAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN23QQuickSplitViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

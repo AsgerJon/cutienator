@@ -32,3 +32,18 @@ void ritual_set_19QTextMarkdownWriter8ListInfo5loose(
 }
 
 #endif  // QT_CONFIG(textmarkdownwriter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(textmarkdownwriter)
+
+//  QTextMarkdownWriter::ListInfo::~ListInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QTextMarkdownWriter8ListInfoD1Ev(
+    QTextMarkdownWriter::ListInfo *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(textmarkdownwriter)

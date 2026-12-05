@@ -332,7 +332,8 @@ class GeometryRendererFunctor(Qt3DCore.QBackendNodeMapper):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render23GeometryRendererFunctorC1EPNS0_16Abs'
         'tractRendererEPNS0_23GeometryRendererManagerE',
-        self._addressOf(renderer), self._addressOf(manager)))
+        self._addressOf(renderer), self._addressOf(manager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: GeometryRendererFunctor) -> None:
@@ -358,7 +359,8 @@ class GeometryRendererFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(GeometryRendererFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render23GeometryRendererFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

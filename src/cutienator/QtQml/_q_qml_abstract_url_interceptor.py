@@ -143,7 +143,8 @@ class QQmlAbstractUrlInterceptor(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlAbstractUrlInterceptor::QQmlAbstractUrlInterceptor()
     self._noteCreation(QQmlAbstractUrlInterceptor, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN26QQmlAbstractUrlInterceptorC1Ev'))
+        'QtQml', 'ritual_ZN26QQmlAbstractUrlInterceptorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,7 +200,7 @@ class QQmlAbstractUrlInterceptor(CuteMixin, metaclass=MetaCute):
 #  QQmlAbstractUrlInterceptor, which 'QList[QQmlAbstractUrlInterceptor]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QQmlAbstractUrlInterceptor.
-QList.createKind(
+QList.createSpecialization(
     QQmlAbstractUrlInterceptor, 'address',
     make='ritual_list_make_QQmlAbstractUrlInterceptor_ptr',
     add='ritual_list_add_QQmlAbstractUrlInterceptor_ptr',

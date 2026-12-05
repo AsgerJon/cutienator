@@ -199,7 +199,8 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
     """
     #  QPhysXWorld::QPhysXWorld()
     self._noteCreation(QPhysXWorld, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN11QPhysXWorldC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN11QPhysXWorldC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPhysXWorld) -> None:
@@ -219,7 +220,8 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
     #  QPhysXWorld::QPhysXWorld(const QPhysXWorld &other)
     self._noteCreation(QPhysXWorld, lambda: Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN11QPhysXWorldC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

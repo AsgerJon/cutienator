@@ -241,7 +241,8 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoFrameTextures::QVideoFrameTextures()
     self._noteCreation(QVideoFrameTextures, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN19QVideoFrameTexturesC1Ev'))
+        'QtMultimedia', 'ritual_ZN19QVideoFrameTexturesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

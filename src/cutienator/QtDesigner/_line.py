@@ -116,8 +116,9 @@ class Line(QFrame):
     """
     #  QString Line::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN4Line2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtDesigner', 'ritual_ZN4Line2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +233,8 @@ class Line(QFrame):
     """
     #  Line::Line(QWidget *parent)
     self._noteCreation(Line, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN4LineC1EP7QWidget', self._addressOf(parent)))
+        'QtDesigner', 'ritual_ZN4LineC1EP7QWidget', self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

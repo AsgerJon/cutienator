@@ -134,7 +134,8 @@ class QQuickTextMetrics(QObject):
     #  QString QQuickTextMetrics::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickTextMetrics2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -633,7 +634,8 @@ class QQuickTextMetrics(QObject):
     #  QQuickTextMetrics::QQuickTextMetrics(QObject *parent)
     self._noteCreation(QQuickTextMetrics, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickTextMetricsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

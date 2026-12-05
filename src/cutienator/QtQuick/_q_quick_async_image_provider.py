@@ -160,7 +160,8 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
     """
     #  QQuickAsyncImageProvider::QQuickAsyncImageProvider()
     self._noteCreation(QQuickAsyncImageProvider, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QQuickAsyncImageProviderC1Ev'))
+        'QtQuick', 'ritual_ZN24QQuickAsyncImageProviderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

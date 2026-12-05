@@ -236,3 +236,59 @@ void ritual_set_14QQuick3DEffect8m_passes(
     const QList<QQuick3DShaderUtilsRenderPass *> *value) {
   self->m_passes = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QQuick3DShaderUtilsTextureInput *>
+//      QQuick3DEffect::m_dynamicTextureMaps
+extern "C" Q_DECL_EXPORT
+QSet<QQuick3DShaderUtilsTextureInput *> *ritual_get_14QQuick3DEffect20m_dynamicTextureMaps(
+    QQuick3DEffect *self) {
+  return &self->m_dynamicTextureMaps;
+}
+
+//  writes the data member QSet<QQuick3DShaderUtilsTextureInput *>
+//      QQuick3DEffect::m_dynamicTextureMaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DEffect20m_dynamicTextureMaps(
+    QQuick3DEffect *self,
+    const QSet<QQuick3DShaderUtilsTextureInput *> *value) {
+  self->m_dynamicTextureMaps = *value;
+}
+
+//  QList<QQuick3DEffect *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DEffect *> *ritual_list_make_QQuick3DEffect_ptr() {
+  return new QList<QQuick3DEffect *>();
+}
+
+//  void QList<QQuick3DEffect *>::append(const QQuick3DEffect * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DEffect_ptr(
+    QList<QQuick3DEffect *> *self,
+    QQuick3DEffect *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DEffect *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DEffect_ptr(
+    const QList<QQuick3DEffect *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DEffect * &QList<QQuick3DEffect *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DEffect *ritual_list_at_QQuick3DEffect_ptr(
+    const QList<QQuick3DEffect *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DEffect *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DEffect_ptr(QList<QQuick3DEffect *> *self) {
+  delete self;
+}

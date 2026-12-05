@@ -665,20 +665,20 @@ class RitualGenerator:
     to declare; see 'CuteClassExpert.getDeclaredVirtuals'."""
     return self.getExpert(CuteClassExpert).getDeclaredVirtuals()
 
-  def getListKinds(self) -> Dict[Tuple[str, str], Record]:
+  def getListSpecializations(self) -> Dict[Tuple[str, str], Record]:
     """Gives every specialization of a list and of a map the functions of Qt
-    take or give; see 'ListExpert.getListKinds'."""
-    return self.getExpert(ListExpert).getListKinds()
+    take or give; see 'ListExpert.getListSpecializations'."""
+    return self.getExpert(ListExpert).getListSpecializations()
 
-  def getOwnListKinds(self) -> List[Record]:
+  def getOwnListSpecializations(self) -> List[Record]:
     """Gives the specializations of lists that hold the class; see
-    'ListExpert.getOwnListKinds'."""
-    return self.getExpert(ListExpert).getOwnListKinds()
+    'ListExpert.getOwnListSpecializations'."""
+    return self.getExpert(ListExpert).getOwnListSpecializations()
 
-  def getOwnMapKinds(self) -> List[Record]:
+  def getOwnMapSpecializations(self) -> List[Record]:
     """Gives the specializations of maps whose values are of the class; see
-    'MapExpert.getOwnMapKinds'."""
-    return self.getExpert(MapExpert).getOwnMapKinds()
+    'MapExpert.getOwnMapSpecializations'."""
+    return self.getExpert(MapExpert).getOwnMapSpecializations()
 
   def getListNames(self, listed: Record) -> List[str]:
     """Gives the names Qt itself has for one specialization of a list; see
@@ -1063,15 +1063,15 @@ class RitualGenerator:
     found = self.__explicit_pattern__.search(head)
     return found is not None
 
-  def _findListKind(self, cppType: str) -> Optional[Record]:
+  def _findListSpecialization(self, cppType: str) -> Optional[Record]:
     """Says which specialization of a list a type hands around as a value;
-    see 'ListExpert.findListKind'."""
-    return self.getExpert(ListExpert).findListKind(cppType)
+    see 'ListExpert.findListSpecialization'."""
+    return self.getExpert(ListExpert).findListSpecialization(cppType)
 
-  def _findMapKind(self, cppType: str) -> Optional[Record]:
+  def _findMapSpecialization(self, cppType: str) -> Optional[Record]:
     """Says which specialization of a map a type hands around as a value; see
-    'MapExpert.findMapKind'."""
-    return self.getExpert(MapExpert).findMapKind(cppType)
+    'MapExpert.findMapSpecialization'."""
+    return self.getExpert(MapExpert).findMapSpecialization(cppType)
 
   def _findPassing(self, written: str, plain: str) -> Optional[Record]:
     """

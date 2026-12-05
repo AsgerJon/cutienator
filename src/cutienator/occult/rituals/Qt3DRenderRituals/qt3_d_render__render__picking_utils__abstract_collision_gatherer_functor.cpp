@@ -207,3 +207,18 @@ void ritual_set_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunc
     const Qt3DRender::RayCasting::QRay3D *value) {
   self->m_ray = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  HitList Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFuncto
+//      r::operator()(const Entity *entity) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::HitList *ritual_ZNK10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctorclEPKNS0_6EntityE(
+    const Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor *self,
+    const Qt3DRender::Render::Entity *entity) {
+  return new Qt3DRender::Render::PickingUtils::HitList(
+      self->operator()(
+          entity));
+}

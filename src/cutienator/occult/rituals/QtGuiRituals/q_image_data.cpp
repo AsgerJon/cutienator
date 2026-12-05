@@ -398,3 +398,25 @@ void ritual_set_10QImageData10colorSpace(
     const QColorSpace *value) {
   self->colorSpace = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<QString, QString> QImageData::text
+extern "C" Q_DECL_EXPORT
+QMap<QString, QString> *ritual_get_10QImageData4text(QImageData *self) {
+  return &self->text;
+}
+
+//  writes the data member QMap<QString, QString> QImageData::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QImageData4text(
+    QImageData *self,
+    const QMap<QString, QString> *value) {
+  self->text = *value;
+}

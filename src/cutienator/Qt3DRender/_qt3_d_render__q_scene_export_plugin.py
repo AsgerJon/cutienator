@@ -124,7 +124,8 @@ class QSceneExportPlugin(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QSceneExportPlugin2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,7 +229,8 @@ class QSceneExportPlugin(QObject):
     self._noteCreation(QSceneExportPlugin, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QSceneExportPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,3 +148,15 @@ void ritual_list_drop_QQuickShapeSoftwareRenderNode__ShapePathRenderData(
     QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickShapeSoftwareRenderNode::ShapePathRenderData::~ShapePathRenderData(
+//      )
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQuickShapeSoftwareRenderNode19ShapePathRenderDataD1Ev(
+    QQuickShapeSoftwareRenderNode::ShapePathRenderData *self) {
+  delete self;
+}

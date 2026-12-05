@@ -144,8 +144,9 @@ class QQuickImagineStyle(CuteMixin, metaclass=MetaCute):
     #  QString QQuickImagineStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Imagine',
-        'ritual_ZN18QQuickImagineStyle2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN18QQuickImagineStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -179,7 +180,8 @@ class QQuickImagineStyle(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickControls2Imagine',
         'ritual_ZN18QQuickImagineStyle21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQuickImagineStyle._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +365,8 @@ class QQuickImagineStyle(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickImagineStyle, lambda: Rituals.callFrom(
         'QtQuickControls2Imagine',
         'ritual_ZN18QQuickImagineStyleC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

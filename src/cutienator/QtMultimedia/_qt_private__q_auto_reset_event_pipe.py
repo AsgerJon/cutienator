@@ -132,7 +132,8 @@ class QAutoResetEventPipe(QObject):
     return Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN9QtPrivate19QAutoResetEventPipe2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +290,8 @@ class QAutoResetEventPipe(QObject):
     self._noteCreation(QAutoResetEventPipe, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN9QtPrivate19QAutoResetEventPipeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

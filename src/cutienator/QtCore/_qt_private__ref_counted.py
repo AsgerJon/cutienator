@@ -158,7 +158,8 @@ class RefCounted(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::RefCounted::RefCounted()
     self._noteCreation(RefCounted, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate10RefCountedC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate10RefCountedC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RefCounted) -> None:
@@ -179,7 +180,8 @@ class RefCounted(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::RefCounted::RefCounted(const QtPrivate::RefCounted &other)
     self._noteCreation(RefCounted, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate10RefCountedC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

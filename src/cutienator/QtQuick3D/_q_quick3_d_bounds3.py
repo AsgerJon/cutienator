@@ -204,7 +204,8 @@ class QQuick3DBounds3(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DBounds3::QQuick3DBounds3()
     self._noteCreation(QQuick3DBounds3, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN15QQuick3DBounds3C1Ev'))
+        'QtQuick3D', 'ritual_ZN15QQuick3DBounds3C1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DBounds3) -> None:
@@ -225,7 +226,8 @@ class QQuick3DBounds3(CuteMixin, metaclass=MetaCute):
     #  QQuick3DBounds3::QQuick3DBounds3(const QQuick3DBounds3 &other)
     self._noteCreation(QQuick3DBounds3, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN15QQuick3DBounds3C1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,7 +140,8 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras22QOrbitCameraController2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,7 +508,8 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
     self._noteCreation(QOrbitCameraController, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras22QOrbitCameraControllerC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DExtras.QOrbitCameraControllerPrivate'])
   @overload(WAIT['Qt3DExtras.QOrbitCameraControllerPrivate'], Qt3DCore.QNode)
@@ -542,8 +544,9 @@ class QOrbitCameraController(Qt3DExtras.QAbstractCameraController):
     self._noteCreation(QOrbitCameraController, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras22QOrbitCameraControllerC1ERNS_29QOrbitCamera'
-        'ControllerPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'ControllerPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

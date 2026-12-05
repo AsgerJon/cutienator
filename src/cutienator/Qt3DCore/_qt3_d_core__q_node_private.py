@@ -132,7 +132,8 @@ class QNodePrivate(QObjectPrivate):
     #  QNodePrivate *Qt3DCore::QNodePrivate::get(QNode *q)
     address = Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore12QNodePrivate3getEPNS_5QNodeE',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QNodePrivate._cuteAt(address)
 
   @staticmethod
@@ -156,7 +157,8 @@ class QNodePrivate(QObjectPrivate):
     Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore12QNodePrivate14nodePtrDeleterEPNS_5QNodeE',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
 
   @staticmethod
   @overload(QMetaObject)
@@ -191,7 +193,9 @@ class QNodePrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore12QNodePrivate20findStaticMetaObjectEPK11QMetaOb'
-        'ject', CuteMixin._addressOf(metaObject, 'QMetaObject'))
+        'ject',
+        CuteMixin._addressOf(metaObject, 'QMetaObject'),
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -624,7 +628,8 @@ class QNodePrivate(QObjectPrivate):
     """
     #  Qt3DCore::QNodePrivate::QNodePrivate()
     self._noteCreation(QNodePrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore12QNodePrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore12QNodePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

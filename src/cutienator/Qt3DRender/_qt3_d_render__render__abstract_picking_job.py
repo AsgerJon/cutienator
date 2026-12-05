@@ -133,9 +133,10 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18AbstractPickingJob15intersectionRayE'
-        'RK6QPointRK10QMatrix4x4S7_RK5QRect', CuteMixin._valueOf(pos),
-        CuteMixin._valueOf(viewMatrix), CuteMixin._valueOf(projectionMatrix),
-        CuteMixin._valueOf(viewport))
+        'RK6QPointRK10QMatrix4x4S7_RK5QRect',
+        CuteMixin._valueOf(pos), CuteMixin._valueOf(viewMatrix),
+        CuteMixin._valueOf(projectionMatrix), CuteMixin._valueOf(viewport),
+    )
     return Qt3DRender.RayCasting.QRay3D._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,8 +593,8 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::AbstractPickingJob::AbstractPickingJob()
     self._noteCreation(AbstractPickingJob, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1Ev',
+    ))
 
   @overload(WAIT['Qt3DCore.QAspectJobPrivate'])
   def __init__(self, dd: Qt3DCore.QAspectJobPrivate) -> None:
@@ -617,7 +618,9 @@ class AbstractPickingJob(Qt3DCore.QAspectJob):
     self._noteCreation(AbstractPickingJob, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18AbstractPickingJobC1ERN8Qt3DCore17QA'
-        'spectJobPrivateE', self._addressOf(dd)))
+        'spectJobPrivateE',
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

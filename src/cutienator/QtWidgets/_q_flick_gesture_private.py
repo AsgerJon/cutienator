@@ -211,7 +211,8 @@ class QFlickGesturePrivate(QGesturePrivate):
     """
     #  QFlickGesturePrivate::QFlickGesturePrivate()
     self._noteCreation(QFlickGesturePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN20QFlickGesturePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN20QFlickGesturePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

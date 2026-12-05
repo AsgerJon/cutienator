@@ -28,6 +28,9 @@
     ],
     "ritual_set_24QObjectRegistrySingleton11ObjectGuard8m_object": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN24QObjectRegistrySingleton11ObjectGuardD1Ev": [
+      "nothing", "address"
     ]
   }
 }

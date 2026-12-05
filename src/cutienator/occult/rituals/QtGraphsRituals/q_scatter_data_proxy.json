@@ -77,6 +77,12 @@
     "ritual_ZN17QScatterDataProxy15scaleArrayResetEv": ["nothing", "address"],
     "ritual_ZN17QScatterDataProxy16itemCountChangedEx": [
       "nothing", "address", "long long"
+    ],
+    "ritual_ZN17QScatterDataProxy11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN17QScatterDataProxy13seriesChangedEP16QScatter3DSeries": [
+      "nothing", "address", "address"
     ]
   }
 }

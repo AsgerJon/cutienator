@@ -244,7 +244,8 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DProfilerData::QQuick3DProfilerData()
     self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1Ev',
+    ))
 
   @overload(int, int, int, int, int)
   def __init__(
@@ -284,8 +285,9 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     #  QQuick3DProfilerData::QQuick3DProfilerData(qint64 time, int
     #      messageType, int detailType, qint64 d1, qint64 d2)
     self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1Exiixx', time,
-        messageType, detailType, d1, d2))
+        'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1Exiixx',
+        time, messageType, detailType, d1, d2,
+    ))
 
   @overload(int, int, int, int, int, QList[int])
   def __init__(
@@ -334,8 +336,9 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     #      QList<int> &ids)
     self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
         'QtQuick3DUtils',
-        'ritual_ZN20QQuick3DProfilerDataC1ExiixxRK5QListIiE', time,
-        messageType, detailType, d1, d2, self._valueOf(ids)))
+        'ritual_ZN20QQuick3DProfilerDataC1ExiixxRK5QListIiE',
+        time, messageType, detailType, d1, d2, self._valueOf(ids),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DProfilerData) -> None:
@@ -358,7 +361,8 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuick3DProfilerData, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN20QQuick3DProfilerDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,3 +383,16 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QQuick3DProfilerData>': the list of QQuick3DProfilerData,
+#  which 'QList[QQuick3DProfilerData]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuick3DProfilerData.
+QList.createSpecialization(
+    QQuick3DProfilerData, 'value',
+    make='ritual_list_make_QQuick3DProfilerData',
+    add='ritual_list_add_QQuick3DProfilerData',
+    size='ritual_list_size_QQuick3DProfilerData',
+    at='ritual_list_at_QQuick3DProfilerData',
+    drop='ritual_list_drop_QQuick3DProfilerData',
+)

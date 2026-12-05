@@ -2322,3 +2322,67 @@ void ritual_set_20QMdiSubWindowPrivate13originalTitle(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qregion.h>
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  void QMdiSubWindowPrivate::setNewGeometry(const QPoint &pos)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QMdiSubWindowPrivate14setNewGeometryERK6QPoint(
+    QMdiSubWindowPrivate *self,
+    const QPoint *pos) {
+  self->setNewGeometry(*pos);
+}
+
+//  void QMdiSubWindowPrivate::processClickedSubControl()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QMdiSubWindowPrivate24processClickedSubControlEv(
+    QMdiSubWindowPrivate *self) {
+  self->processClickedSubControl();
+}
+
+//  QRegion QMdiSubWindowPrivate::getRegion(Operation operation) const
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_ZNK20QMdiSubWindowPrivate9getRegionENS_9OperationE(
+    const QMdiSubWindowPrivate *self,
+    QMdiSubWindowPrivate::Operation operation) {
+  return new QRegion(self->getRegion(operation));
+}
+
+//  void QMdiSubWindowPrivate::sizeParameters(int *margin, int *minWidth)
+//      const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK20QMdiSubWindowPrivate14sizeParametersEPiS0_(
+    const QMdiSubWindowPrivate *self,
+    int *margin,
+    int *minWidth) {
+  self->sizeParameters(margin, minWidth);
+}
+
+#if QT_CONFIG(menubar)
+//  QMenuBar *QMdiSubWindowPrivate::menuBar() const
+extern "C" Q_DECL_EXPORT
+QMenuBar *ritual_ZNK20QMdiSubWindowPrivate7menuBarEv(
+    const QMdiSubWindowPrivate *self) {
+  return self->menuBar();
+}
+#endif  // QT_CONFIG(menubar)
+
+#if QT_CONFIG(sizegrip)
+//  void QMdiSubWindowPrivate::setSizeGrip(QSizeGrip *sizeGrip)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QMdiSubWindowPrivate11setSizeGripEP9QSizeGrip(
+    QMdiSubWindowPrivate *self,
+    QSizeGrip *sizeGrip) {
+  self->setSizeGrip(sizeGrip);
+}
+#endif  // QT_CONFIG(sizegrip)
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

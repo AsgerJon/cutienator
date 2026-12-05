@@ -96,7 +96,8 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     """
     #  QProcessEnvironment QProcessEnvironment::systemEnvironment()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QProcessEnvironment17systemEnvironmentEv')
+        'QtCore', 'ritual_ZN19QProcessEnvironment17systemEnvironmentEv',
+    )
     return QProcessEnvironment._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +282,8 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     #      QProcessEnvironment &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK19QProcessEnvironmentS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -312,7 +314,8 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     #      QProcessEnvironment &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK19QProcessEnvironmentS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -339,7 +342,8 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     """
     #  QProcessEnvironment::QProcessEnvironment()
     self._noteCreation(QProcessEnvironment, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QProcessEnvironmentC1Ev'))
+        'QtCore', 'ritual_ZN19QProcessEnvironmentC1Ev',
+    ))
 
   @overload(Initialization)
   def __init__(self, a0: Initialization) -> None:
@@ -360,7 +364,8 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     #  QProcessEnvironment::QProcessEnvironment(Initialization a0)
     self._noteCreation(QProcessEnvironment, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QProcessEnvironmentC1ENS_14InitializationE',
-        a0.value))
+        a0.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProcessEnvironment) -> None:
@@ -383,7 +388,8 @@ class QProcessEnvironment(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QProcessEnvironment, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QProcessEnvironmentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

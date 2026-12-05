@@ -202,7 +202,8 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLPoint::QOpenGLPoint(GLfloat new_x, GLfloat new_y)
     self._noteCreation(QOpenGLPoint, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN12QOpenGLPointC1Eff', new_x, new_y))
+        'QtOpenGL', 'ritual_ZN12QOpenGLPointC1Eff', new_x, new_y,
+    ))
 
   @overload(QPointF)
   def __init__(self, p: QPointF) -> None:
@@ -222,7 +223,8 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
     #  QOpenGLPoint::QOpenGLPoint(const QPointF &p)
     self._noteCreation(QOpenGLPoint, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN12QOpenGLPointC1ERK7QPointF',
-        self._valueOf(p, 'QPointF')))
+        self._valueOf(p, 'QPointF'),
+    ))
 
   @overload(NoneType)
   def __init__(self, p: Optional[QPointF]) -> None:
@@ -242,7 +244,8 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
     #  QOpenGLPoint::QOpenGLPoint(const QPointF *p)
     self._noteCreation(QOpenGLPoint, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN12QOpenGLPointC1EPK7QPointF',
-        self._addressOf(p, 'QPointF')))
+        self._addressOf(p, 'QPointF'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLPoint) -> None:
@@ -261,7 +264,8 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLPoint::QOpenGLPoint(const QOpenGLPoint &other)
     self._noteCreation(QOpenGLPoint, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN12QOpenGLPointC1ERKS_', self._valueOf(other)))
+        'QtOpenGL', 'ritual_ZN12QOpenGLPointC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

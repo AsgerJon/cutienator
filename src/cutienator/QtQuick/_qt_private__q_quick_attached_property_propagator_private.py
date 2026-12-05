@@ -133,7 +133,8 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
         'QtQuick',
         'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivate3getEP'
         'NS_32QQuickAttachedPropertyPropagatorE',
-        CuteMixin._addressOf(attachedObject))
+        CuteMixin._addressOf(attachedObject),
+    )
     return QQuickAttachedPropertyPropagatorPrivate._cuteAt(address)
 
   @staticmethod
@@ -171,7 +172,8 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
         'QtQuick',
         'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18firs'
         'tCppMetaObjectEPNS_32QQuickAttachedPropertyPropagatorE',
-        CuteMixin._addressOf(propagator))
+        CuteMixin._addressOf(propagator),
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -219,7 +221,8 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
         'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18find'
         'AttachedParentEPK11QMetaObjectP7QObject',
         CuteMixin._addressOf(attachedType, 'QMetaObject'),
-        CuteMixin._addressOf(attachee, 'QObject'))
+        CuteMixin._addressOf(attachee, 'QObject'),
+    )
     return QtPrivate.QQuickAttachedPropertyPropagator._cuteAt(address)
 
   @staticmethod
@@ -265,7 +268,8 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
         'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivate20find'
         'AttachedChildrenEPK11QMetaObjectP7QObject',
         CuteMixin._addressOf(attachedType, 'QMetaObject'),
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QList[QtPrivate.QQuickAttachedPropertyPropagator]._cuteOwning(address)
 
   @staticmethod
@@ -299,7 +303,9 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivate16find'
-        'AttachedItemEP7QObject', CuteMixin._addressOf(object, 'QObject'))
+        'AttachedItemEP7QObject',
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickItem
     return QQuickItem._cuteAt(address)
 
@@ -496,7 +502,8 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
         QQuickAttachedPropertyPropagatorPrivate, lambda: Rituals.callFrom(
             'QtQuick',
             'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivateC1'
-            'Ev'))
+            'Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

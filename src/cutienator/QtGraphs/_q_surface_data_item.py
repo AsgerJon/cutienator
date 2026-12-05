@@ -280,7 +280,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceDataItem::QSurfaceDataItem()
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1Ev'))
+        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1Ev',
+    ))
 
   @overload(QVector3D)
   def __init__(self, position: QVector3D) -> None:
@@ -302,7 +303,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     #  QSurfaceDataItem::QSurfaceDataItem(QVector3D position)
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1E9QVector3D',
-        self._valueOf(position)))
+        self._valueOf(position),
+    ))
 
   @overload(float, float, float)
   def __init__(self, x: float, y: float, z: float) -> None:
@@ -327,7 +329,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceDataItem::QSurfaceDataItem(float x, float y, float z)
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1Efff', x, y, z))
+        'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1Efff', x, y, z,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSurfaceDataItem) -> None:
@@ -348,7 +351,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     #  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QSurfaceDataItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,7 +378,7 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSurfaceDataItem>': the list of QSurfaceDataItem, which
 #  'QList[QSurfaceDataItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QSurfaceDataItem. Qt has a name of its own for it.
-QSurfaceDataRow = QList.createKind(
+QSurfaceDataRow = QList.createSpecialization(
     QSurfaceDataItem, 'value',
     name='QSurfaceDataRow',
     make='ritual_list_make_QSurfaceDataItem',
@@ -382,4 +386,19 @@ QSurfaceDataRow = QList.createKind(
     size='ritual_list_size_QSurfaceDataItem',
     at='ritual_list_at_QSurfaceDataItem',
     drop='ritual_list_drop_QSurfaceDataItem',
+)
+
+
+#  Qt's 'QList<QList<QSurfaceDataItem>>': the list of
+#  QList<QSurfaceDataItem>, which 'QList[QList[QSurfaceDataItem]]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QList<QSurfaceDataItem>. Qt has a name of its own for it.
+QSurfaceDataArray = QList.createSpecialization(
+    QList[QSurfaceDataItem], 'list',
+    name='QSurfaceDataArray',
+    make='ritual_list_make_QList_QSurfaceDataItem',
+    add='ritual_list_add_QList_QSurfaceDataItem',
+    size='ritual_list_size_QList_QSurfaceDataItem',
+    at='ritual_list_at_QList_QSurfaceDataItem',
+    drop='ritual_list_drop_QList_QSurfaceDataItem',
 )

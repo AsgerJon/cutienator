@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from . import QPlatformMenu
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -67,9 +67,9 @@ class QDBusPlatformMenu(QPlatformMenu):
   'updated', 'propertiesUpdated', 'popupRequested'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QDBusPlatformMenu that Python can read are
-  attributes, 7 in all: 'm_text', 'm_icon', 'm_isEnabled', 'm_isVisible',
-  'm_revision', 'm_items', 'm_containingMenuItem'; see the section
-  'NAMESPACE'.
+  attributes, 8 in all: 'm_text', 'm_icon', 'm_isEnabled', 'm_isVisible',
+  'm_revision', 'm_itemsByTag', 'm_items', 'm_containingMenuItem'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,6 +141,7 @@ class QDBusPlatformMenu(QPlatformMenu):
   m_isEnabled = Field()
   m_isVisible = Field()
   m_revision = Field()
+  m_itemsByTag = Field()
   m_items = Field()
   m_containingMenuItem = Field()
 
@@ -194,6 +195,22 @@ class QDBusPlatformMenu(QPlatformMenu):
     """
     #  reads the data member uint QDBusPlatformMenu::m_revision
     return self.uglySide.call('ritual_get_17QDBusPlatformMenu10m_revision')
+
+  @m_itemsByTag.GET
+  def _getM_itemsByTag(self) -> QHash['quint64', QDBusPlatformMenuItem]:
+    """
+    Reads Qt's data member 'QHash<quintptr, QDBusPlatformMenuItem *>
+    QDBusPlatformMenu::m_itemsByTag' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDBusPlatformMenu. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<quintptr, QDBusPlatformMenuItem *>
+    #      QDBusPlatformMenu::m_itemsByTag
+    address = self.uglySide.call(
+        'ritual_get_17QDBusPlatformMenu12m_itemsByTag',
+    )
+    from . import QDBusPlatformMenuItem
+    return QHash['quint64', QDBusPlatformMenuItem]._cuteInside(address, self)
 
   @m_items.GET
   def _getM_items(self) -> QList[QDBusPlatformMenuItem]:
@@ -486,6 +503,28 @@ class QDBusPlatformMenu(QPlatformMenu):
       raise TypeException('m_revision', value, int)
     #  writes the data member uint QDBusPlatformMenu::m_revision
     self.uglySide.call('ritual_set_17QDBusPlatformMenu10m_revision', value)
+
+  @m_itemsByTag.SET
+  def _setM_itemsByTag(
+      self,
+      value: QHash['quint64', QDBusPlatformMenuItem],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quintptr, QDBusPlatformMenuItem *>
+    QDBusPlatformMenu::m_itemsByTag'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDBusPlatformMenuItem
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint64', QDBusPlatformMenuItem](value)
+    if not isinstance(value, QHash['quint64', QDBusPlatformMenuItem]):
+      raise TypeException(
+          'm_itemsByTag', value, QHash['quint64', QDBusPlatformMenuItem])
+    #  writes the data member QHash<quintptr, QDBusPlatformMenuItem *>
+    #      QDBusPlatformMenu::m_itemsByTag
+    self.uglySide.call(
+        'ritual_set_17QDBusPlatformMenu12m_itemsByTag', self._valueOf(value),
+    )
 
   @m_items.SET
   def _setM_items(self, value: QList[QDBusPlatformMenuItem]) -> None:

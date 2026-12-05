@@ -491,7 +491,8 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QLayoutPolicy::QLayoutPolicy()
     self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QLayoutPolicyC1Ev'))
+        'QtGui', 'ritual_ZN13QLayoutPolicyC1Ev',
+    ))
 
   @overload(Policy, Policy)
   @overload(Policy, Policy, ControlType)
@@ -526,7 +527,9 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QLayoutPolicyC1E6QFlagsINS_10PolicyFlagEES2_NS_11Contro'
-        'lTypeE', horizontal.value, vertical.value, type.value))
+        'lTypeE',
+        horizontal.value, vertical.value, type.value,
+    ))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -544,7 +547,8 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QLayoutPolicy::QLayoutPolicy(int i)
     self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QLayoutPolicyC1Ei', i))
+        'QtGui', 'ritual_ZN13QLayoutPolicyC1Ei', i,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLayoutPolicy) -> None:
@@ -563,7 +567,8 @@ class QLayoutPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QLayoutPolicy::QLayoutPolicy(const QLayoutPolicy &other)
     self._noteCreation(QLayoutPolicy, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QLayoutPolicyC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN13QLayoutPolicyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,7 +132,8 @@ class QQmlDebugTranslationService(QQmlDebugService):
     #      int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN27QQmlDebugTranslationService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,7 +243,8 @@ class QQmlDebugTranslationService(QQmlDebugService):
     #      version, QObject *parent)
     self._noteCreation(QQmlDebugTranslationService, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN27QQmlDebugTranslationServiceC1EfP7QObject',
-        version, self._addressOf(parent, 'QObject')))
+        version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

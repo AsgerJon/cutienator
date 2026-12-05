@@ -135,7 +135,8 @@ class QMemoryBarrierForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QMemoryBarrierForeign::QMemoryBarrierForeign()
     self._noteCreation(QMemoryBarrierForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN21QMemoryBarrierForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN21QMemoryBarrierForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMemoryBarrierForeign) -> None:
@@ -158,7 +159,8 @@ class QMemoryBarrierForeign(CuteMixin, metaclass=MetaCute):
     #      QMemoryBarrierForeign &other)
     self._noteCreation(QMemoryBarrierForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN21QMemoryBarrierForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

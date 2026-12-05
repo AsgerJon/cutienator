@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -195,7 +196,8 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
     """
     #  QCacheItem::QCacheItem()
     self._noteCreation(QCacheItem, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN10QCacheItemC1Ev'))
+        'QtNetwork', 'ritual_ZN10QCacheItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,3 +295,21 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QCacheItem4readEP11QFileDeviceb',
         self._addressOf(device), readData,
     )
+
+
+#  Qt's 'QHash<QIODevice *, QCacheItem *>', which 'QHash[QIODevice,
+#  QCacheItem]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from ..QtCore import QIODevice
+QHash.createSpecialization(
+    QIODevice, QCacheItem, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QIODevice_ptr_QCacheItem_ptr',
+    put='ritual_map_put_QHash_QIODevice_ptr_QCacheItem_ptr',
+    size='ritual_map_size_QHash_QIODevice_ptr_QCacheItem_ptr',
+    key='ritual_map_key_QHash_QIODevice_ptr_QCacheItem_ptr',
+    value='ritual_map_value_QHash_QIODevice_ptr_QCacheItem_ptr',
+    has='ritual_map_has_QHash_QIODevice_ptr_QCacheItem_ptr',
+    get='ritual_map_get_QHash_QIODevice_ptr_QCacheItem_ptr',
+    drop='ritual_map_drop_QHash_QIODevice_ptr_QCacheItem_ptr',
+)

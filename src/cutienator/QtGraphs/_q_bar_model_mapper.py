@@ -132,7 +132,8 @@ class QBarModelMapper(QObject):
     #  QString QBarModelMapper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QBarModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,7 +466,8 @@ class QBarModelMapper(QObject):
     #  QBarModelMapper::QBarModelMapper(QObject *parent)
     self._noteCreation(QBarModelMapper, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QBarModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QBarModelMapperPrivate)
   @overload(QBarModelMapperPrivate, QObject)
@@ -499,7 +501,8 @@ class QBarModelMapper(QObject):
     self._noteCreation(QBarModelMapper, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN15QBarModelMapperC1ER22QBarModelMapperPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

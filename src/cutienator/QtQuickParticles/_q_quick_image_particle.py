@@ -89,8 +89,8 @@ class QQuickImageParticle(QQuickParticlePainter):
   'finishBuildParticleNodes', 'clearShadows', 'getShadowDatum',
   'checkPerfLevel', 'getState'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickImageParticle that Python can
-  read are attributes, 36 in all: 'm_color', 'm_color_variation',
-  'm_outgoingNode', 'm_nodes', 'm_lastIdxStart', 'm_material',
+  read are attributes, 37 in all: 'm_color', 'm_color_variation',
+  'm_outgoingNode', 'm_nodes', 'm_idxStarts', 'm_lastIdxStart', 'm_material',
   'm_alphaVariation', 'm_alpha', 'm_redVariation', 'm_greenVariation',
   'm_blueVariation', 'm_rotation', 'm_rotationVariation',
   'm_rotationVelocity', 'm_rotationVelocityVariation', 'm_autoRotation',
@@ -295,7 +295,8 @@ class QQuickImageParticle(QQuickParticlePainter):
       self._noteCreation(
           QQuickImageParticle.ImageData, lambda: Rituals.callFrom(
               'QtQuickParticles',
-              'ritual_ZN19QQuickImageParticle9ImageDataC1Ev'))
+              'ritual_ZN19QQuickImageParticle9ImageDataC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,7 +362,8 @@ class QQuickImageParticle(QQuickParticlePainter):
     #  QString QQuickImageParticle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN19QQuickImageParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,6 +404,7 @@ class QQuickImageParticle(QQuickParticlePainter):
   m_color_variation = Field()
   m_outgoingNode = Field()
   m_nodes = Field()
+  m_idxStarts = Field()
   m_lastIdxStart = Field()
   m_material = Field()
   m_alphaVariation = Field()
@@ -489,6 +492,20 @@ class QQuickImageParticle(QQuickParticlePainter):
     address = self.uglySide.call('ritual_get_19QQuickImageParticle7m_nodes')
     from ..QtQuick import QSGGeometryNode
     return QHash[int, QSGGeometryNode]._cuteInside(address, self)
+
+  @m_idxStarts.GET
+  def _getM_idxStarts(self) -> QHash[int, int]:
+    """
+    Reads Qt's data member 'QHash<int, int> QQuickImageParticle::m_idxStarts'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickImageParticle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHash<int, int> QQuickImageParticle::m_idxStarts
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageParticle11m_idxStarts',
+    )
+    return QHash[int, int]._cuteInside(address, self)
 
   @m_lastIdxStart.GET
   def _getM_lastIdxStart(self) -> int:
@@ -1230,6 +1247,24 @@ class QQuickImageParticle(QQuickParticlePainter):
     #      QQuickImageParticle::m_nodes
     self.uglySide.call(
         'ritual_set_19QQuickImageParticle7m_nodes', self._valueOf(value),
+    )
+
+  @m_idxStarts.SET
+  def _setM_idxStarts(self, value: QHash[int, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, int>
+    QQuickImageParticle::m_idxStarts'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, int](value)
+    if not isinstance(value, QHash[int, int]):
+      raise TypeException('m_idxStarts', value, QHash[int, int])
+    #  writes the data member QHash<int, int>
+    #      QQuickImageParticle::m_idxStarts
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle11m_idxStarts',
+        self._valueOf(value),
     )
 
   @m_lastIdxStart.SET
@@ -2116,7 +2151,8 @@ class QQuickImageParticle(QQuickParticlePainter):
     #  QQuickImageParticle::QQuickImageParticle(QQuickItem *parent)
     self._noteCreation(QQuickImageParticle, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN19QQuickImageParticleC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

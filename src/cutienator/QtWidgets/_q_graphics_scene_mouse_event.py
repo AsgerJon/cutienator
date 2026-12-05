@@ -787,7 +787,8 @@ class QGraphicsSceneMouseEvent(QGraphicsSceneEvent):
     #  QGraphicsSceneMouseEvent::QGraphicsSceneMouseEvent(Type type)
     self._noteCreation(QGraphicsSceneMouseEvent, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN24QGraphicsSceneMouseEventC1EN6QEvent4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

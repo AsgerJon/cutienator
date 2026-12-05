@@ -104,7 +104,8 @@ class QQmlBluetoothPermission(QObject):
     #  const QMetaObject *QQmlBluetoothPermission::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtQmlCore',
-        'ritual_ZN23QQmlBluetoothPermission20qmlExtendedNamespaceEv')
+        'ritual_ZN23QQmlBluetoothPermission20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

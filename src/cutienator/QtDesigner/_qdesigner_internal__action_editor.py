@@ -160,7 +160,8 @@ class ActionEditor(QDesignerActionEditorInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal12ActionEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def objectNamingMode() -> qdesigner_internal.ObjectNamingMode:
@@ -182,7 +183,8 @@ class ActionEditor(QDesignerActionEditorInterface):
     #  ObjectNamingMode qdesigner_internal::ActionEditor::objectNamingMode()
     return qdesigner_internal.ObjectNamingMode(Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal12ActionEditor16objectNamingModeEv'))
+        'ritual_ZN18qdesigner_internal12ActionEditor16objectNamingModeEv',
+    ))
 
   @staticmethod
   @overload(qdesigner_internal.ObjectNamingMode)
@@ -206,7 +208,9 @@ class ActionEditor(QDesignerActionEditorInterface):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal12ActionEditor19setObjectNamingModeEN'
-        'S_16ObjectNamingModeE', n.value)
+        'S_16ObjectNamingModeE',
+        n.value,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -239,7 +243,9 @@ class ActionEditor(QDesignerActionEditorInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal12ActionEditor16actionTextToNameERK7Q'
-        'StringS3_', text, prefix)
+        'StringS3_',
+        text, prefix,
+    )
 
   @staticmethod
   @overload(str, object)
@@ -282,7 +288,9 @@ class ActionEditor(QDesignerActionEditorInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal12ActionEditor25createConfigureMenuBu'
-        'ttonERK7QStringPP5QMenu', t, ptrToMenu[0])
+        'ttonERK7QStringPP5QMenu',
+        t, ptrToMenu[0],
+    )
     from ..QtWidgets import QToolButton
     return QToolButton._cuteAt(address)
 
@@ -1106,7 +1114,8 @@ class ActionEditor(QDesignerActionEditorInterface):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal12ActionEditorC1EP28QDesignerFormEdit'
         'orInterfaceP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(core), self._addressOf(parent), flags.value))
+        self._addressOf(core), self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

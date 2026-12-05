@@ -227,8 +227,10 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     self._noteCreation(
         QSGSoftwareRenderListBuilder, lambda: Rituals.callFrom(
             'QtQuick',
-            'ritual_ZN28QSGSoftwareRenderListBuilderC1EP27QSGAbstractSoftwar'
-            'eRe' 'nderer', self._addressOf(renderer)))
+            'ritual_ZN28QSGSoftwareRenderListBuilderC1EP27QSGAbstractSoftwa'
+            'reRenderer',
+            self._addressOf(renderer),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSGSoftwareRenderListBuilder) -> None:
@@ -252,7 +254,8 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
     self._noteCreation(
         QSGSoftwareRenderListBuilder, lambda: Rituals.callFrom(
             'QtQuick', 'ritual_ZN28QSGSoftwareRenderListBuilderC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

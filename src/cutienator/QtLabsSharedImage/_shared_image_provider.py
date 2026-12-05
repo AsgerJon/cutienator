@@ -122,7 +122,8 @@ class SharedImageProvider(CuteMixin, metaclass=MetaCute):
     """
     #  SharedImageProvider::SharedImageProvider()
     self._noteCreation(SharedImageProvider, lambda: Rituals.callFrom(
-        'QtLabsSharedImage', 'ritual_ZN19SharedImageProviderC1Ev'))
+        'QtLabsSharedImage', 'ritual_ZN19SharedImageProviderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

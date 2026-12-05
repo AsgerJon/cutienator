@@ -288,3 +288,44 @@ QList<Qt3DRender::QShaderData *> *ritual_ZNK10Qt3DRender6Render5Quick22Quick3DSh
     const Qt3DRender::Render::Quick::Quick3DShaderDataArray *self) {
   return new QList<Qt3DRender::QShaderData *>(self->values());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void
+//      *Qt3DRender::Render::Quick::Quick3DShaderDataArray::qt_metacast(const
+//      char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN10Qt3DRender6Render5Quick22Quick3DShaderDataArray11qt_metacastEPKc(
+    Qt3DRender::Render::Quick::Quick3DShaderDataArray *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int Qt3DRender::Render::Quick::Quick3DShaderDataArray::qt_metacall(QMetaO
+//      bject::Call a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender6Render5Quick22Quick3DShaderDataArray11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::Render::Quick::Quick3DShaderDataArray *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QQmlListProperty<QShaderData>
+//      Qt3DRender::Render::Quick::Quick3DShaderDataArray::valuesList()
+extern "C" Q_DECL_EXPORT
+QQmlListProperty<Qt3DRender::QShaderData> *ritual_ZN10Qt3DRender6Render5Quick22Quick3DShaderDataArray10valuesListEv(
+    Qt3DRender::Render::Quick::Quick3DShaderDataArray *self) {
+  return new QQmlListProperty<Qt3DRender::QShaderData>(self->valuesList());
+}
+
+//  a QQmlListProperty<Qt3DRender::QShaderData> a ritual of
+//      Qt3DRender::Render::Quick::Quick3DShaderDataArray gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_Quick_Quick3DShaderDataArray__QQmlListProperty_Qt3DRender_QShaderData(
+    QQmlListProperty<Qt3DRender::QShaderData> *self) {
+  delete self;
+}

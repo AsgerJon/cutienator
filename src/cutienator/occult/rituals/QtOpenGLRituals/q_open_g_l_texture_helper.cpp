@@ -3241,3 +3241,614 @@ void ritual_set_20QOpenGLTextureHelper11TextureView(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_OPENGL)
+
+//  void QOpenGLTextureHelper::qt_TextureParameteriv(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLenum pname, const GLint *params)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper21qt_TextureParameterivEjjjjPKi(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLenum pname,
+    const GLint *params) {
+  self->qt_TextureParameteriv(texture, target, bindingTarget, pname, params);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureParameterf(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLenum pname, GLfloat param)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper20qt_TextureParameterfEjjjjf(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLenum pname,
+    GLfloat param) {
+  self->qt_TextureParameterf(texture, target, bindingTarget, pname, param);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureParameterfv(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLenum pname, const GLfloat *params)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper21qt_TextureParameterfvEjjjjPKf(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLenum pname,
+    const GLfloat *params) {
+  self->qt_TextureParameterfv(texture, target, bindingTarget, pname, params);
+}
+
+//  void QOpenGLTextureHelper::qt_GenerateTextureMipmap(GLuint texture,
+//      GLenum target, GLenum bindingTarget)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper24qt_GenerateTextureMipmapEjjj(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget) {
+  self->qt_GenerateTextureMipmap(texture, target, bindingTarget);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureStorage3D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLsizei levels, GLenum internalFormat,
+//      GLsizei width, GLsizei height, GLsizei depth)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper19qt_TextureStorage3DEjjjijiii(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLsizei levels,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth) {
+  self->qt_TextureStorage3D(
+      texture,
+      target,
+      bindingTarget,
+      levels,
+      internalFormat,
+      width,
+      height,
+      depth);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureStorage2D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLsizei levels, GLenum internalFormat,
+//      GLsizei width, GLsizei height)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper19qt_TextureStorage2DEjjjijii(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLsizei levels,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height) {
+  self->qt_TextureStorage2D(
+      texture,
+      target,
+      bindingTarget,
+      levels,
+      internalFormat,
+      width,
+      height);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureStorage1D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLsizei levels, GLenum internalFormat,
+//      GLsizei width)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper19qt_TextureStorage1DEjjjiji(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLsizei levels,
+    GLenum internalFormat,
+    GLsizei width) {
+  self->qt_TextureStorage1D(
+      texture,
+      target,
+      bindingTarget,
+      levels,
+      internalFormat,
+      width);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureStorage3DMultisample(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLsizei samples, GLenum
+//      internalFormat, GLsizei width, GLsizei height, GLsizei depth,
+//      GLboolean fixedSampleLocations)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper30qt_TextureStorage3DMultisampleEjjjijiiih(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLsizei samples,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLboolean fixedSampleLocations) {
+  self->qt_TextureStorage3DMultisample(
+      texture,
+      target,
+      bindingTarget,
+      samples,
+      internalFormat,
+      width,
+      height,
+      depth,
+      fixedSampleLocations);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureStorage2DMultisample(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLsizei samples, GLenum
+//      internalFormat, GLsizei width, GLsizei height, GLboolean
+//      fixedSampleLocations)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper30qt_TextureStorage2DMultisampleEjjjijiih(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLsizei samples,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLboolean fixedSampleLocations) {
+  self->qt_TextureStorage2DMultisample(
+      texture,
+      target,
+      bindingTarget,
+      samples,
+      internalFormat,
+      width,
+      height,
+      fixedSampleLocations);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureImage3D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLint level, GLenum internalFormat,
+//      GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum
+//      format, GLenum type, const GLvoid *pixels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper17qt_TextureImage3DEjjjijiiiijjPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLint border,
+    GLenum format,
+    GLenum type,
+    const GLvoid *pixels) {
+  self->qt_TextureImage3D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      internalFormat,
+      width,
+      height,
+      depth,
+      border,
+      format,
+      type,
+      pixels);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureImage2D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLint level, GLenum internalFormat,
+//      GLsizei width, GLsizei height, GLint border, GLenum format, GLenum
+//      type, const GLvoid *pixels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper17qt_TextureImage2DEjjjijiiijjPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLint border,
+    GLenum format,
+    GLenum type,
+    const GLvoid *pixels) {
+  self->qt_TextureImage2D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      internalFormat,
+      width,
+      height,
+      border,
+      format,
+      type,
+      pixels);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureImage1D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLint level, GLenum internalFormat,
+//      GLsizei width, GLint border, GLenum format, GLenum type, const GLvoid
+//      *pixels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper17qt_TextureImage1DEjjjijiijjPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLenum internalFormat,
+    GLsizei width,
+    GLint border,
+    GLenum format,
+    GLenum type,
+    const GLvoid *pixels) {
+  self->qt_TextureImage1D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      internalFormat,
+      width,
+      border,
+      format,
+      type,
+      pixels);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureSubImage3D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLint level, GLint xoffset, GLint
+//      yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth,
+//      GLenum format, GLenum type, const GLvoid *pixels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper20qt_TextureSubImage3DEjjjiiiiiiijjPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLint xoffset,
+    GLint yoffset,
+    GLint zoffset,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLenum format,
+    GLenum type,
+    const GLvoid *pixels) {
+  self->qt_TextureSubImage3D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      xoffset,
+      yoffset,
+      zoffset,
+      width,
+      height,
+      depth,
+      format,
+      type,
+      pixels);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureSubImage2D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLint level, GLint xoffset, GLint
+//      yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type,
+//      const GLvoid *pixels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper20qt_TextureSubImage2DEjjjiiiiijjPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLint xoffset,
+    GLint yoffset,
+    GLsizei width,
+    GLsizei height,
+    GLenum format,
+    GLenum type,
+    const GLvoid *pixels) {
+  self->qt_TextureSubImage2D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      xoffset,
+      yoffset,
+      width,
+      height,
+      format,
+      type,
+      pixels);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureSubImage1D(GLuint texture, GLenum
+//      target, GLenum bindingTarget, GLint level, GLint xoffset, GLsizei
+//      width, GLenum format, GLenum type, const GLvoid *pixels)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper20qt_TextureSubImage1DEjjjiiijjPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLint xoffset,
+    GLsizei width,
+    GLenum format,
+    GLenum type,
+    const GLvoid *pixels) {
+  self->qt_TextureSubImage1D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      xoffset,
+      width,
+      format,
+      type,
+      pixels);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureImage3DMultisample(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLsizei samples, GLint
+//      internalFormat, GLsizei width, GLsizei height, GLsizei depth,
+//      GLboolean fixedSampleLocations)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper28qt_TextureImage3DMultisampleEjjjiiiiih(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLsizei samples,
+    GLint internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLboolean fixedSampleLocations) {
+  self->qt_TextureImage3DMultisample(
+      texture,
+      target,
+      bindingTarget,
+      samples,
+      internalFormat,
+      width,
+      height,
+      depth,
+      fixedSampleLocations);
+}
+
+//  void QOpenGLTextureHelper::qt_TextureImage2DMultisample(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLsizei samples, GLint
+//      internalFormat, GLsizei width, GLsizei height, GLboolean
+//      fixedSampleLocations)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper28qt_TextureImage2DMultisampleEjjjiiiih(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLsizei samples,
+    GLint internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLboolean fixedSampleLocations) {
+  self->qt_TextureImage2DMultisample(
+      texture,
+      target,
+      bindingTarget,
+      samples,
+      internalFormat,
+      width,
+      height,
+      fixedSampleLocations);
+}
+
+//  void QOpenGLTextureHelper::qt_CompressedTextureSubImage1D(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLint level, GLint xoffset,
+//      GLsizei width, GLenum format, GLsizei imageSize, const GLvoid *bits)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage1DEjjjiiijiPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLint xoffset,
+    GLsizei width,
+    GLenum format,
+    GLsizei imageSize,
+    const GLvoid *bits) {
+  self->qt_CompressedTextureSubImage1D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      xoffset,
+      width,
+      format,
+      imageSize,
+      bits);
+}
+
+//  void QOpenGLTextureHelper::qt_CompressedTextureSubImage2D(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLint level, GLint xoffset,
+//      GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei
+//      imageSize, const GLvoid *bits)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage2DEjjjiiiiijiPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLint xoffset,
+    GLint yoffset,
+    GLsizei width,
+    GLsizei height,
+    GLenum format,
+    GLsizei imageSize,
+    const GLvoid *bits) {
+  self->qt_CompressedTextureSubImage2D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      xoffset,
+      yoffset,
+      width,
+      height,
+      format,
+      imageSize,
+      bits);
+}
+
+//  void QOpenGLTextureHelper::qt_CompressedTextureSubImage3D(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLint level, GLint xoffset,
+//      GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei
+//      depth, GLenum format, GLsizei imageSize, const GLvoid *bits)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage3DEjjjiiiiiiijiPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLint xoffset,
+    GLint yoffset,
+    GLint zoffset,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLenum format,
+    GLsizei imageSize,
+    const GLvoid *bits) {
+  self->qt_CompressedTextureSubImage3D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      xoffset,
+      yoffset,
+      zoffset,
+      width,
+      height,
+      depth,
+      format,
+      imageSize,
+      bits);
+}
+
+//  void QOpenGLTextureHelper::qt_CompressedTextureImage1D(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLint level, GLenum
+//      internalFormat, GLsizei width, GLint border, GLsizei imageSize, const
+//      GLvoid *bits)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper27qt_CompressedTextureImage1DEjjjijiiiPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLenum internalFormat,
+    GLsizei width,
+    GLint border,
+    GLsizei imageSize,
+    const GLvoid *bits) {
+  self->qt_CompressedTextureImage1D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      internalFormat,
+      width,
+      border,
+      imageSize,
+      bits);
+}
+
+//  void QOpenGLTextureHelper::qt_CompressedTextureImage2D(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLint level, GLenum
+//      internalFormat, GLsizei width, GLsizei height, GLint border, GLsizei
+//      imageSize, const GLvoid *bits)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper27qt_CompressedTextureImage2DEjjjijiiiiPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLint border,
+    GLsizei imageSize,
+    const GLvoid *bits) {
+  self->qt_CompressedTextureImage2D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      internalFormat,
+      width,
+      height,
+      border,
+      imageSize,
+      bits);
+}
+
+//  void QOpenGLTextureHelper::qt_CompressedTextureImage3D(GLuint texture,
+//      GLenum target, GLenum bindingTarget, GLint level, GLenum
+//      internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLint
+//      border, GLsizei imageSize, const GLvoid *bits)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QOpenGLTextureHelper27qt_CompressedTextureImage3DEjjjijiiiiiPKv(
+    QOpenGLTextureHelper *self,
+    GLuint texture,
+    GLenum target,
+    GLenum bindingTarget,
+    GLint level,
+    GLenum internalFormat,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLint border,
+    GLsizei imageSize,
+    const GLvoid *bits) {
+  self->qt_CompressedTextureImage3D(
+      texture,
+      target,
+      bindingTarget,
+      level,
+      internalFormat,
+      width,
+      height,
+      depth,
+      border,
+      imageSize,
+      bits);
+}
+
+#endif  // !defined(QT_NO_OPENGL)

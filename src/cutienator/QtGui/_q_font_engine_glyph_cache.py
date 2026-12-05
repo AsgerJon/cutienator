@@ -327,8 +327,9 @@ class QFontEngineGlyphCache(QSharedData):
     self._noteCreation(QFontEngineGlyphCache, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QFontEngineGlyphCacheC1EN11QFontEngine11GlyphFormatERK1'
-        '0QTransformRK6QColor', format.value, self._valueOf(matrix),
-        self._valueOf(color)))
+        '0QTransformRK6QColor',
+        format.value, self._valueOf(matrix), self._valueOf(color),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFontEngineGlyphCache) -> None:
@@ -351,7 +352,8 @@ class QFontEngineGlyphCache(QSharedData):
     #      QFontEngineGlyphCache &other)
     self._noteCreation(QFontEngineGlyphCache, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QFontEngineGlyphCacheC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

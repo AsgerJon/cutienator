@@ -231,7 +231,8 @@ class QProtobufSerializer(QAbstractProtobufSerializer):
     """
     #  QProtobufSerializer::QProtobufSerializer()
     self._noteCreation(QProtobufSerializer, lambda: Rituals.callFrom(
-        'QtProtobuf', 'ritual_ZN19QProtobufSerializerC1Ev'))
+        'QtProtobuf', 'ritual_ZN19QProtobufSerializerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

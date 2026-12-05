@@ -138,7 +138,8 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlEnumTypeResolver2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,7 +327,8 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     #      *typeCompiler)
     self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlEnumTypeResolverC1EP16QQmlTypeCompiler',
-        self._addressOf(typeCompiler)))
+        self._addressOf(typeCompiler),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlEnumTypeResolver) -> None:
@@ -349,7 +351,8 @@ class QQmlEnumTypeResolver(QQmlCompilePass):
     #      &other)
     self._noteCreation(QQmlEnumTypeResolver, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlEnumTypeResolverC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

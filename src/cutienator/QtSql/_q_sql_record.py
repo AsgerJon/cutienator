@@ -586,7 +586,8 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlRecord::QSqlRecord()
     self._noteCreation(QSqlRecord, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN10QSqlRecordC1Ev'))
+        'QtSql', 'ritual_ZN10QSqlRecordC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSqlRecord) -> None:
@@ -605,7 +606,8 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlRecord::QSqlRecord(const QSqlRecord &other)
     self._noteCreation(QSqlRecord, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN10QSqlRecordC1ERKS_', self._valueOf(other)))
+        'QtSql', 'ritual_ZN10QSqlRecordC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -269,7 +269,8 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::NodeTreeChange::NodeTreeChange()
     self._noteCreation(NodeTreeChange, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore14NodeTreeChangeC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14NodeTreeChangeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: NodeTreeChange) -> None:
@@ -292,7 +293,8 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::NodeTreeChange &other)
     self._noteCreation(NodeTreeChange, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore14NodeTreeChangeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +321,7 @@ class NodeTreeChange(CuteMixin, metaclass=MetaCute):
 #  Qt3DCore::NodeTreeChange, which 'QList[NodeTreeChange]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DCore::NodeTreeChange.
-QList.createKind(
+QList.createSpecialization(
     NodeTreeChange, 'value',
     make='ritual_list_make_Qt3DCore__NodeTreeChange',
     add='ritual_list_add_Qt3DCore__NodeTreeChange',

@@ -396,6 +396,127 @@
     ],
     "ritual_set_11QQmlJSScope26m_lineNumberInResolvedFile": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN11QQmlJSScope6createEv": ["address"],
+    "ritual_ZN11QQmlJSScope15resetForReparseERK22QDeferredSharedPointerIS_E": [
+      "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope19findCurrentQMLScopeERK22QDeferredSharedPointerIKS_E": [
+      "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope11parentScopeEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope11parentScopeEv": ["address", "address"],
+    "ritual_ZN11QQmlJSScope8reparentERK22QDeferredSharedPointerIS_ES3_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK11QQmlJSScope16ownJSIdentifiersEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope10ownMethodsEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope8baseTypeEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope19ownPropertyBindingsEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope19ownPropertyBindingsERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_ZN11QQmlJSScope15ownerOfPropertyERK22QDeferredSharedPointerIKS_ERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_ZN11QQmlJSScope13ownerOfMethodERK22QDeferredSharedPointerIKS_ERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_ZN11QQmlJSScope11ownerOfEnumERK22QDeferredSharedPointerIKS_ERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_ZNK11QQmlJSScope15ownAttachedTypeEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope12attachedTypeEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope11elementTypeEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope8listTypeEv": ["address", "address"],
+    "ritual_ZN11QQmlJSScope8listTypeEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope12jsIdentifierERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_ZNK11QQmlJSScope15ownJSIdentifierERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_ZNK11QQmlJSScope16childScopesBeginEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope14childScopesEndEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope19inlineComponentNameEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope28enclosingInlineComponentNameEv": [
+      "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope11childScopesEv": ["address", "address"],
+    "ritual_ZNK11QQmlJSScope11childScopesEv": ["address", "address"],
+    "ritual_ZN11QQmlJSScope12resolveTypesERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope19resolveNonEnumTypesERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope12resolveEnumsERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope11resolveListERK22QDeferredSharedPointerIS_ERKS0_IKS_E": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope12resolveGroupERK22QDeferredSharedPointerIS_ERKS0_IKS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope20nonCompositeBaseTypeERK22QDeferredSharedPointerIKS_E": [
+      "address", "address"
+    ],
+    "ritual_ZNK11QQmlJSScope10isSameTypeERK22QDeferredSharedPointerIKS_E": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK11QQmlJSScope8inheritsERK22QDeferredSharedPointerIKS_E": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK11QQmlJSScope9canAssignERK22QDeferredSharedPointerIKS_E": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope19createQQmlSAElementERK22QDeferredSharedPointerIKS_E": [
+      "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope19createQQmlSAElementEO22QDeferredSharedPointerIKS_E": [
+      "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope5scopeERKN6QQmlSA7ElementE": [
+      "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope11resolveTypeERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScope16updateChildScopeERK22QDeferredSharedPointerIS_ES3_RKN6QQmlJS15ContextualTypesEP4QSetI7QStringE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN11QQmlJSScopeD1Ev": ["nothing", "address"],
+    "ritual_get_11QQmlJSScope9m_methods": ["address", "address"],
+    "ritual_set_11QQmlJSScope9m_methods": ["nothing", "address", "address"],
+    "ritual_get_11QQmlJSScope18m_propertyBindings": ["address", "address"],
+    "ritual_set_11QQmlJSScope18m_propertyBindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope23m_propertyBindingsArray": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlJSScope23m_propertyBindingsArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QQmlJSScope__QQmlJSScope_Ptr": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QQmlJSScope_ConstPtr": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QHash_QString_QQmlJSScope_JavaScriptIdentifier": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__std_pair_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__QQmlJS_ChildScopesIterator": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__std_optional_QString": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QQmlJSScope_InlineComponentOrDocumentRootName": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQmlJSScope__QList_QQmlJSScope_Ptr": ["nothing", "address"],
+    "ritual_drop_QQmlJSScope__QList_QQmlJSScope_ConstPtr": [
+      "nothing", "address"
     ]
   }
 }

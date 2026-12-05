@@ -35,3 +35,13 @@ void ritual_set_14QMetaClassInfo4Data1d(
     const uint *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QMetaClassInfo::Data::~Data()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QMetaClassInfo4DataD1Ev(QMetaClassInfo::Data *self) {
+  delete self;
+}

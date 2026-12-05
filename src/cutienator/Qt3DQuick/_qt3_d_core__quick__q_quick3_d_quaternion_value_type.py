@@ -121,7 +121,9 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueType6createERK8QJ'
-        'SValue', CuteMixin._valueOf(params))
+        'SValue',
+        CuteMixin._valueOf(params),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -387,7 +389,8 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
     #      QQuick3DQuaternionValueType()
     self._noteCreation(QQuick3DQuaternionValueType, lambda: Rituals.callFrom(
         'Qt3DQuick',
-        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueTypeC1Ev'))
+        'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DQuaternionValueType) -> None:
@@ -414,7 +417,8 @@ class QQuick3DQuaternionValueType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DQuaternionValueType, lambda: Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick27QQuick3DQuaternionValueTypeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

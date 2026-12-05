@@ -116,7 +116,8 @@ class QSSGRenderModelData(CuteMixin, metaclass=MetaCute):
     #  quint32 QSSGRenderModelData::getThreadPoolThreshold()
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN19QSSGRenderModelData22getThreadPoolThresholdEv')
+        'ritual_ZN19QSSGRenderModelData22getThreadPoolThresholdEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -479,7 +479,8 @@ class QSvgGenerator(QPaintDevice):
     """
     #  QSvgGenerator::QSvgGenerator()
     self._noteCreation(QSvgGenerator, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN13QSvgGeneratorC1Ev'))
+        'QtSvg', 'ritual_ZN13QSvgGeneratorC1Ev',
+    ))
 
   @overload(SvgVersion)
   def __init__(self, version: SvgVersion) -> None:
@@ -498,7 +499,8 @@ class QSvgGenerator(QPaintDevice):
     #  QSvgGenerator::QSvgGenerator(SvgVersion version)
     self._noteCreation(QSvgGenerator, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN13QSvgGeneratorC1ENS_10SvgVersionE',
-        version.value))
+        version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

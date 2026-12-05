@@ -135,7 +135,8 @@ class QQuickTreeView(QQuickTableView):
     #  QString QQuickTreeView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickTreeView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,7 +386,8 @@ class QQuickTreeView(QQuickTableView):
     #  QQuickTreeView::QQuickTreeView(QQuickItem *parent)
     self._noteCreation(QQuickTreeView, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickTreeViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

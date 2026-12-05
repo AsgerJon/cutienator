@@ -99,6 +99,12 @@
     "ritual_take_Qt3DCore_Quick_QQuaternionAnimation": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_Qt3DCore_Quick_QQuaternionAnimation": ["address"]
+    "ritual_method_list_Qt3DCore_Quick_QQuaternionAnimation": ["address"],
+    "ritual_ZN8Qt3DCore5Quick20QQuaternionAnimation11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN8Qt3DCore5Quick20QQuaternionAnimation11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

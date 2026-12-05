@@ -128,7 +128,8 @@ class QColorAxis(QAbstractAxis):
     #  QString QColorAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN10QColorAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +427,8 @@ class QColorAxis(QAbstractAxis):
     #  QColorAxis::QColorAxis(QColorAxisPrivate &d, QObject *parent)
     self._noteCreation(QColorAxis, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN10QColorAxisC1ER17QColorAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -448,7 +450,8 @@ class QColorAxis(QAbstractAxis):
     #  QColorAxis::QColorAxis(QObject *parent)
     self._noteCreation(QColorAxis, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN10QColorAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

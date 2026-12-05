@@ -128,7 +128,8 @@ class QObjectMethodData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::QObjectMethodData::QObjectMethodData()
     self._noteCreation(QObjectMethodData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap17QObjectMethodDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap17QObjectMethodDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QObjectMethodData) -> None:
@@ -151,7 +152,8 @@ class QObjectMethodData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::QObjectMethodData &other)
     self._noteCreation(QObjectMethodData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap17QObjectMethodDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::QObjectMethodData')))
+        self._valueOf(other, 'QV4::Heap::QObjectMethodData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

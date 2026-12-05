@@ -242,7 +242,8 @@ class QQmlJSFunctionInitializer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QQmlJSFunctionInitializerC1EPK18QQmlJSTypeResolverRKN3Q'
         'V412CompiledData8LocationES7_P12QQmlJSLogger',
         self._addressOf(typeResolver), self._valueOf(objectLocation),
-        self._valueOf(scopeLocation), self._addressOf(logger)))
+        self._valueOf(scopeLocation), self._addressOf(logger),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

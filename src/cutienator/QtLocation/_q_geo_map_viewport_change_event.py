@@ -354,7 +354,8 @@ class QGeoMapViewportChangeEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoMapViewportChangeEvent::QGeoMapViewportChangeEvent()
     self._noteCreation(QGeoMapViewportChangeEvent, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN26QGeoMapViewportChangeEventC1Ev'))
+        'QtLocation', 'ritual_ZN26QGeoMapViewportChangeEventC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoMapViewportChangeEvent) -> None:
@@ -377,7 +378,8 @@ class QGeoMapViewportChangeEvent(CuteMixin, metaclass=MetaCute):
     #      QGeoMapViewportChangeEvent &other)
     self._noteCreation(QGeoMapViewportChangeEvent, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QGeoMapViewportChangeEventC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

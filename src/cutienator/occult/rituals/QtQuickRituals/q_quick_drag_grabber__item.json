@@ -14,6 +14,7 @@
     "ritual_get_17QQuickDragGrabber4Item4node": ["address", "address"],
     "ritual_set_17QQuickDragGrabber4Item4node": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN17QQuickDragGrabber4ItemD1Ev": ["nothing", "address"]
   }
 }

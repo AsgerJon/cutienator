@@ -1012,3 +1012,68 @@ void ritual_drop_QCborMap__QtPrivate_QKeyValueRange_const_QCborMap(
     QtPrivate::QKeyValueRange<const QCborMap &> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QMultiHash<QString, QCborMap>: QMultiHash<QString, QCborMap>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QCborMap> *ritual_map_make_QMultiHash_QString_QCborMap() {
+  return new QMultiHash<QString, QCborMap>();
+}
+
+//  QMultiHash<QString, QCborMap>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QString_QCborMap(
+    QMultiHash<QString, QCborMap> *self,
+    const QString *key,
+    const QCborMap *value) {
+  self->insert(*key, *value);
+}
+
+//  QMultiHash<QString, QCborMap>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QString_QCborMap(
+    const QMultiHash<QString, QCborMap> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QString, QCborMap>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_key_QMultiHash_QString_QCborMap(
+    const QMultiHash<QString, QCborMap> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QString, QCborMap>: the value at a place
+extern "C" Q_DECL_EXPORT
+QCborMap *ritual_map_value_QMultiHash_QString_QCborMap(
+    const QMultiHash<QString, QCborMap> *self,
+    long long index) {
+  return new QCborMap(*std::next(self->constBegin(), index));
+}
+
+//  QMultiHash<QString, QCborMap>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QString_QCborMap(
+    const QMultiHash<QString, QCborMap> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QString, QCborMap>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QCborMap *ritual_map_get_QMultiHash_QString_QCborMap(
+    const QMultiHash<QString, QCborMap> *self,
+    const QString *key) {
+  return new QCborMap(self->value(*key));
+}
+
+//  QMultiHash<QString, QCborMap>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QString_QCborMap(
+    QMultiHash<QString, QCborMap> *self) {
+  delete self;
+}

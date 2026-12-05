@@ -231,7 +231,9 @@ class QWebEngineScriptCollection(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineScriptCollection, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN26QWebEngineScriptCollectionC1EP33QWebEngineScriptCollect'
-        'ionPrivate', collectionPrivate))
+        'ionPrivate',
+        collectionPrivate,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

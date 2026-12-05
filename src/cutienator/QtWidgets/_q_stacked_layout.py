@@ -141,7 +141,8 @@ class QStackedLayout(QLayout):
     #  QString QStackedLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QStackedLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +481,8 @@ class QStackedLayout(QLayout):
     """
     #  QStackedLayout::QStackedLayout()
     self._noteCreation(QStackedLayout, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN14QStackedLayoutC1Ev'))
+        'QtWidgets', 'ritual_ZN14QStackedLayoutC1Ev',
+    ))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -501,7 +503,8 @@ class QStackedLayout(QLayout):
     #  QStackedLayout::QStackedLayout(QWidget *parent)
     self._noteCreation(QStackedLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QStackedLayoutC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QLayout)
   def __init__(self, parentLayout: Optional[QLayout]) -> None:
@@ -521,7 +524,8 @@ class QStackedLayout(QLayout):
     #  QStackedLayout::QStackedLayout(QLayout *parentLayout)
     self._noteCreation(QStackedLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QStackedLayoutC1EP7QLayout',
-        self._addressOf(parentLayout)))
+        self._addressOf(parentLayout),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

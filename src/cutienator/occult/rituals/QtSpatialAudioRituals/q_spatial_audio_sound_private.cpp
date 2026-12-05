@@ -524,3 +524,28 @@ void ritual_set_25QSpatialAudioSoundPrivate5m_url(
     const QUrl *value) {
   self->m_url = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtMultimedia/qaudiobuffer.h>
+
+//  reads the data member std::optional<QAudioBuffer>
+//      QSpatialAudioSoundPrivate::m_buffer
+extern "C" Q_DECL_EXPORT
+QAudioBuffer *ritual_get_25QSpatialAudioSoundPrivate8m_buffer(
+    QSpatialAudioSoundPrivate *self) {
+  return [](std::optional<QAudioBuffer> given) -> QAudioBuffer * {
+    return given ? new QAudioBuffer(std::move(*given)) : nullptr;
+  }(self->m_buffer);
+}
+
+//  writes the data member std::optional<QAudioBuffer>
+//      QSpatialAudioSoundPrivate::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSpatialAudioSoundPrivate8m_buffer(
+    QSpatialAudioSoundPrivate *self,
+    const QAudioBuffer *value) {
+  self->m_buffer = value ? std::optional<QAudioBuffer>(*value) : std::optional<QAudioBuffer>();
+}

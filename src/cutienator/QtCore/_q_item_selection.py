@@ -107,7 +107,8 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN14QItemSelection5splitERK19QItemSelectionRangeS2_PS_',
         CuteMixin._valueOf(range), CuteMixin._valueOf(other),
-        CuteMixin._addressOf(result))
+        CuteMixin._addressOf(result),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,7 +225,8 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
     #      QModelIndex &bottomRight)
     self._noteCreation(QItemSelection, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QItemSelectionC1ERK11QModelIndexS2_',
-        self._valueOf(topLeft), self._valueOf(bottomRight)))
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QItemSelection) -> None:
@@ -243,7 +245,8 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
     """
     #  QItemSelection::QItemSelection(const QItemSelection &other)
     self._noteCreation(QItemSelection, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QItemSelectionC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QItemSelectionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,8 +123,9 @@ class QHelpEngine(QHelpEngineCore):
     """
     #  QString QHelpEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtHelp', 'ritual_ZN11QHelpEngine2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtHelp', 'ritual_ZN11QHelpEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,7 +264,8 @@ class QHelpEngine(QHelpEngineCore):
     #      *parent)
     self._noteCreation(QHelpEngine, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN11QHelpEngineC1ERK7QStringP7QObject',
-        collectionFile, self._addressOf(parent, 'QObject')))
+        collectionFile, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

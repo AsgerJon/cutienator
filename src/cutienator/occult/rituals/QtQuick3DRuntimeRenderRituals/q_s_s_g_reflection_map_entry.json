@@ -129,6 +129,12 @@
     "ritual_get_22QSSGReflectionMapEntry11profilingId": ["int", "address"],
     "ritual_set_22QSSGReflectionMapEntry11profilingId": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGReflectionMapEntry15m_timeSliceFace": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_22QSSGReflectionMapEntry15m_timeSliceFace": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

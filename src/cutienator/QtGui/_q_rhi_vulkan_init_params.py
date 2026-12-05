@@ -94,7 +94,8 @@ class QRhiVulkanInitParams(QRhiInitParams):
     #  QByteArrayList QRhiVulkanInitParams::preferredInstanceExtensions()
     address = Rituals.callFrom(
         'QtGui',
-        'ritual_ZN20QRhiVulkanInitParams27preferredInstanceExtensionsEv')
+        'ritual_ZN20QRhiVulkanInitParams27preferredInstanceExtensionsEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -118,7 +119,8 @@ class QRhiVulkanInitParams(QRhiInitParams):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QRhiVulkanInitParams36preferredExtensionsForImportedDev'
-        'iceEv')
+        'iceEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -278,7 +280,8 @@ class QRhiVulkanInitParams(QRhiInitParams):
     """
     #  QRhiVulkanInitParams::QRhiVulkanInitParams()
     self._noteCreation(QRhiVulkanInitParams, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QRhiVulkanInitParamsC1Ev'))
+        'QtGui', 'ritual_ZN20QRhiVulkanInitParamsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiVulkanInitParams) -> None:
@@ -301,7 +304,8 @@ class QRhiVulkanInitParams(QRhiInitParams):
     #      &other)
     self._noteCreation(QRhiVulkanInitParams, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20QRhiVulkanInitParamsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

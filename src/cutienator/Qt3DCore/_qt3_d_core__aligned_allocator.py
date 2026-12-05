@@ -91,7 +91,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  void *Qt3DCore::AlignedAllocator::allocate(uint size)
     return Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocator8allocateEj', size)
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocator8allocateEj', size,
+    )
 
   @staticmethod
   @overload(object)
@@ -115,7 +116,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     #  void Qt3DCore::AlignedAllocator::release(void *p)
     p = CuteMixin._memoryOf(p, None, True)
     Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocator7releaseEPv', p[0])
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocator7releaseEPv', p[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,7 +184,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::AlignedAllocator::AlignedAllocator()
     self._noteCreation(AlignedAllocator, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocatorC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocatorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AlignedAllocator) -> None:
@@ -205,7 +208,8 @@ class AlignedAllocator(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::AlignedAllocator &other)
     self._noteCreation(AlignedAllocator, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore16AlignedAllocatorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

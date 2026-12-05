@@ -198,7 +198,8 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlError::QScxmlError()
     self._noteCreation(QScxmlError, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN11QScxmlErrorC1Ev'))
+        'QtScxml', 'ritual_ZN11QScxmlErrorC1Ev',
+    ))
 
   @overload(str, int, int, str)
   def __init__(
@@ -233,8 +234,9 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
     #  QScxmlError::QScxmlError(const QString &fileName, int line, int
     #      column, const QString &description)
     self._noteCreation(QScxmlError, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN11QScxmlErrorC1ERK7QStringiiS2_', fileName,
-        line, column, description))
+        'QtScxml', 'ritual_ZN11QScxmlErrorC1ERK7QStringiiS2_',
+        fileName, line, column, description,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScxmlError) -> None:
@@ -253,7 +255,8 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlError::QScxmlError(const QScxmlError &a0)
     self._noteCreation(QScxmlError, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN11QScxmlErrorC1ERKS_', self._valueOf(other)))
+        'QtScxml', 'ritual_ZN11QScxmlErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +282,7 @@ class QScxmlError(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QScxmlError>': the list of QScxmlError, which
 #  'QList[QScxmlError]' gives. It is made here, so that there is one as soon
 #  as there can be a QScxmlError.
-QList.createKind(
+QList.createSpecialization(
     QScxmlError, 'value',
     make='ritual_list_make_QScxmlError',
     add='ritual_list_add_QScxmlError',

@@ -109,7 +109,9 @@ class InternalClass(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV413InternalClass20defaultInternalClassEPNS_10EngineBas'
-        'eE', CuteMixin._addressOf(e))
+        'eE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

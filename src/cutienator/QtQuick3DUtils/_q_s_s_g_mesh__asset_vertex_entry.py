@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderComponentType
 
 
@@ -282,7 +283,8 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::AssetVertexEntry::AssetVertexEntry()
     self._noteCreation(AssetVertexEntry, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh16AssetVertexEntryC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh16AssetVertexEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AssetVertexEntry) -> None:
@@ -305,7 +307,8 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
     #      QSSGMesh::AssetVertexEntry &other)
     self._noteCreation(AssetVertexEntry, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN8QSSGMesh16AssetVertexEntryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,3 +329,17 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGMesh::AssetVertexEntry>': the list of
+#  QSSGMesh::AssetVertexEntry, which 'QList[AssetVertexEntry]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QSSGMesh::AssetVertexEntry.
+QList.createSpecialization(
+    AssetVertexEntry, 'value',
+    make='ritual_list_make_QSSGMesh__AssetVertexEntry',
+    add='ritual_list_add_QSSGMesh__AssetVertexEntry',
+    size='ritual_list_size_QSSGMesh__AssetVertexEntry',
+    at='ritual_list_at_QSSGMesh__AssetVertexEntry',
+    drop='ritual_list_drop_QSSGMesh__AssetVertexEntry',
+)

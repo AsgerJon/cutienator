@@ -159,7 +159,8 @@ class QQuickMouseArea(QQuickItem):
     #  QString QQuickMouseArea::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickMouseArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,7 +629,8 @@ class QQuickMouseArea(QQuickItem):
     #  QQuickMouseArea::QQuickMouseArea(QQuickItem *parent)
     self._noteCreation(QQuickMouseArea, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickMouseAreaC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

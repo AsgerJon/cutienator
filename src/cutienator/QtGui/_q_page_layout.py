@@ -865,8 +865,9 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPageLayout &lhs, const QPageLayout &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZeqRK11QPageLayoutS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZeqRK11QPageLayoutS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -894,8 +895,9 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QPageLayout &lhs, const QPageLayout &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZneRK11QPageLayoutS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZneRK11QPageLayoutS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -920,7 +922,8 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QPageLayout::QPageLayout()
     self._noteCreation(QPageLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QPageLayoutC1Ev'))
+        'QtGui', 'ritual_ZN11QPageLayoutC1Ev',
+    ))
 
   @overload(QPageSize, Orientation, QMarginsF)
   @overload(QPageSize, Orientation, QMarginsF, Unit)
@@ -972,8 +975,10 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPageLayout, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QPageLayoutC1ERK9QPageSizeNS_11OrientationERK9QMarginsF'
-        'NS_4UnitES6_', self._valueOf(pageSize), orientation.value,
-        self._valueOf(margins), units.value, self._valueOf(minMargins)))
+        'NS_4UnitES6_',
+        self._valueOf(pageSize), orientation.value, self._valueOf(margins),
+        units.value, self._valueOf(minMargins),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPageLayout) -> None:
@@ -992,7 +997,8 @@ class QPageLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QPageLayout::QPageLayout(const QPageLayout &other)
     self._noteCreation(QPageLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QPageLayoutC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QPageLayoutC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

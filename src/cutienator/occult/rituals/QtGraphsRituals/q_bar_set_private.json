@@ -78,6 +78,10 @@
     "ritual_get_14QBarSetPrivate13m_labelsDirty": ["bool", "address"],
     "ritual_set_14QBarSetPrivate13m_labelsDirty": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_14QBarSetPrivate14m_selectedBars": ["address", "address"],
+    "ritual_set_14QBarSetPrivate14m_selectedBars": [
+      "nothing", "address", "address"
     ]
   }
 }

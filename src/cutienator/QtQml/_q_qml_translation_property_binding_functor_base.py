@@ -170,7 +170,8 @@ class QQmlTranslationPropertyBindingFunctorBase(CuteMixin, metaclass=MetaCute):
         QQmlTranslationPropertyBindingFunctorBase, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN41QQmlTranslationPropertyBindingFunctorBaseC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

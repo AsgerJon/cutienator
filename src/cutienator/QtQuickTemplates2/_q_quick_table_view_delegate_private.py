@@ -227,7 +227,8 @@ class QQuickTableViewDelegatePrivate(QQuickItemDelegatePrivate):
     self._noteCreation(
         QQuickTableViewDelegatePrivate, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN30QQuickTableViewDelegatePrivateC1Ev'))
+            'ritual_ZN30QQuickTableViewDelegatePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -336,7 +336,8 @@ class AnimatorEvaluationData(CuteMixin, metaclass=MetaCute):
     #      AnimatorEvaluationData()
     self._noteCreation(AnimatorEvaluationData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation22AnimatorEvaluationDataC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation22AnimatorEvaluationDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AnimatorEvaluationData) -> None:
@@ -364,7 +365,8 @@ class AnimatorEvaluationData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(AnimatorEvaluationData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation22AnimatorEvaluationDataC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

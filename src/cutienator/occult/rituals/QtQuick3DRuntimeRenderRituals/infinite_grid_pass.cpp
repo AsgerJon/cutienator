@@ -189,3 +189,17 @@ void ritual_set_16InfiniteGridPass5layer(
     QSSGRenderLayer *value) {
   self->layer = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void InfiniteGridPass::renderPrep(QSSGRenderer &renderer,
+//      QSSGLayerRenderData &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16InfiniteGridPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
+    InfiniteGridPass *self,
+    QSSGRenderer *renderer,
+    QSSGLayerRenderData *data) {
+  self->renderPrep(*renderer, *data);
+}

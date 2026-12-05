@@ -169,7 +169,8 @@ class QDomImplementationPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QDomImplementationPrivate::QDomImplementationPrivate()
     self._noteCreation(QDomImplementationPrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN25QDomImplementationPrivateC1Ev'))
+        'QtXml', 'ritual_ZN25QDomImplementationPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDomImplementationPrivate) -> None:
@@ -192,7 +193,8 @@ class QDomImplementationPrivate(CuteMixin, metaclass=MetaCute):
     #      QDomImplementationPrivate &other)
     self._noteCreation(QDomImplementationPrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN25QDomImplementationPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

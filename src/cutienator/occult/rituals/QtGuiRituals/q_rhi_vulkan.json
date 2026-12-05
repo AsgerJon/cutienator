@@ -396,6 +396,44 @@
     ],
     "ritual_own_ZN10QRhiVulkan20createShadingRateMapEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN10QRhiVulkan10beginFrameEP13QRhiSwapChain6QFlagsIN4QRhi14BeginFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_ZN10QRhiVulkan19beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_ZN10QRhiVulkan18setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE": [
+      "nothing", "address", "address", "address", "int", "address"
+    ],
+    "ritual_ZN10QRhiVulkan14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE": [
+      "nothing", "address", "address", "int", "int", "address", "address", "unsigned int", "int"
+    ],
+    "ritual_ZNK10QRhiVulkan20subresUploadByteSizeERK39QRhiTextureSubresourceUploadDescription": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan19prepareUploadSubresEP10QVkTextureiiRK39QRhiTextureSubresourceUploadDescriptionPmPvP15QVarLengthArrayI17VkBufferImageCopyLx16EE": [
+      "nothing", "address", "address", "int", "int", "address", "address", "address", "address"
+    ],
+    "ritual_ZN10QRhiVulkan13setObjectNameEm12VkObjectTypeRK10QByteArrayi": [
+      "nothing", "address", "unsigned long long", "address", "address", "int"
+    ],
+    "ritual_ZN10QRhiVulkan19trackedImageBarrierEP16QVkCommandBufferP10QVkTexture13VkImageLayoutjj": [
+      "nothing", "address", "address", "address", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN10QRhiVulkan18subresourceBarrierEP16QVkCommandBufferP9VkImage_T13VkImageLayoutS4_jjjjiiii": [
+      "nothing", "address", "address", "address", "address", "address", "unsigned int", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "int"
+    ],
+    "ritual_ZN10QRhiVulkan19printExtraErrorInfoE8VkResult": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan10swapchains": ["address", "address"],
+    "ritual_set_10QRhiVulkan10swapchains": ["nothing", "address", "address"],
+    "ritual_drop_QRhiVulkan__VkResult": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkFormat": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkSampleCountFlagBits": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkShaderModule": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkCommandBuffer": ["nothing", "address"],
+    "ritual_drop_QRhiVulkan__VkDeviceSize": ["nothing", "address"]
   }
 }

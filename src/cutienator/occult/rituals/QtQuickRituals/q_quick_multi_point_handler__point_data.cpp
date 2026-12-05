@@ -92,3 +92,14 @@ void ritual_list_drop_QQuickMultiPointHandler__PointData(
     QList<QQuickMultiPointHandler::PointData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickMultiPointHandler::PointData::~PointData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QQuickMultiPointHandler9PointDataD1Ev(
+    QQuickMultiPointHandler::PointData *self) {
+  delete self;
+}

@@ -394,8 +394,9 @@ class UiEnumDeclaration(QQmlJS.AST.UiObjectMember):
     self._noteCreation(UiEnumDeclaration, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17UiEnumDeclarationC1E11QStringViewPNS0_16UiEn'
-        'umMemberListE', self._addressOf(pool), name,
-        self._addressOf(members)))
+        'umMemberListE',
+        self._addressOf(pool), name, self._addressOf(members),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

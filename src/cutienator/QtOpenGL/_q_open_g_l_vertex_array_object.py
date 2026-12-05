@@ -235,7 +235,8 @@ class QOpenGLVertexArrayObject(QObject):
       self._noteCreation(
           QOpenGLVertexArrayObject.Binder, lambda: Rituals.callFrom(
               'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObject6BinderC1EPS_',
-              self._addressOf(v)))
+              self._addressOf(v),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,7 +327,8 @@ class QOpenGLVertexArrayObject(QObject):
     #      n)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +439,8 @@ class QOpenGLVertexArrayObject(QObject):
     #  QOpenGLVertexArrayObject::QOpenGLVertexArrayObject(QObject *parent)
     self._noteCreation(QOpenGLVertexArrayObject, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN24QOpenGLVertexArrayObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

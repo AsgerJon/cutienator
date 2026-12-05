@@ -124,7 +124,8 @@ class QLevelOfDetailSwitch(Qt3DRender.QLevelOfDetail):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QLevelOfDetailSwitch2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,7 +215,8 @@ class QLevelOfDetailSwitch(Qt3DRender.QLevelOfDetail):
     self._noteCreation(QLevelOfDetailSwitch, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QLevelOfDetailSwitchC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'])
   @overload(WAIT['Qt3DRender.QLevelOfDetailPrivate'], Qt3DCore.QNode)
@@ -249,8 +251,9 @@ class QLevelOfDetailSwitch(Qt3DRender.QLevelOfDetail):
     self._noteCreation(QLevelOfDetailSwitch, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QLevelOfDetailSwitchC1ERNS_21QLevelOfDetail'
-        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'PrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

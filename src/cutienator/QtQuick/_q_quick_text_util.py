@@ -104,8 +104,9 @@ class QQuickTextUtil(QObject):
     #  qreal QQuickTextUtil::alignedX(qreal textWidth, qreal itemWidth, int
     #      alignment)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickTextUtil8alignedXEddi', textWidth,
-        itemWidth, alignment)
+        'QtQuick', 'ritual_ZN14QQuickTextUtil8alignedXEddi',
+        textWidth, itemWidth, alignment,
+    )
 
   @staticmethod
   @overload(float, float, int)
@@ -135,8 +136,9 @@ class QQuickTextUtil(QObject):
     #  qreal QQuickTextUtil::alignedY(qreal textHeight, qreal itemHeight, int
     #      alignment)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickTextUtil8alignedYEddi', textHeight,
-        itemHeight, alignment)
+        'QtQuick', 'ritual_ZN14QQuickTextUtil8alignedYEddi',
+        textHeight, itemHeight, alignment,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

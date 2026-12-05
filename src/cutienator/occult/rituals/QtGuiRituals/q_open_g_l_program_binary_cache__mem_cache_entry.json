@@ -19,6 +19,9 @@
     ],
     "ritual_set_25QOpenGLProgramBinaryCache13MemCacheEntry6format": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryD1Ev": [
+      "nothing", "address"
     ]
   }
 }

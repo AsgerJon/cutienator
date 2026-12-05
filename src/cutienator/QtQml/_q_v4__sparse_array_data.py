@@ -93,7 +93,8 @@ class SparseArrayData(QV4.ArrayData):
     """
     #  const QV4::VTable *QV4::SparseArrayData::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV415SparseArrayData12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV415SparseArrayData12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -128,7 +129,9 @@ class SparseArrayData(QV4.ArrayData):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SparseArrayData20defaultInternalClassEPNS_10EngineB'
-        'aseE', CuteMixin._addressOf(e))
+        'aseE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -153,7 +156,8 @@ class SparseArrayData(QV4.ArrayData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SparseArrayData14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'])
@@ -180,7 +184,8 @@ class SparseArrayData(QV4.ArrayData):
     #  uint QV4::SparseArrayData::allocate(Object *o, bool doubleSlot)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SparseArrayData8allocateEPNS_6ObjectEb',
-        CuteMixin._addressOf(o), doubleSlot)
+        CuteMixin._addressOf(o), doubleSlot,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Heap.ArrayData'], int)
@@ -205,7 +210,8 @@ class SparseArrayData(QV4.ArrayData):
     #  void QV4::SparseArrayData::free(Heap::ArrayData *d, uint idx)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SparseArrayData4freeEPNS_4Heap9ArrayDataEj',
-        CuteMixin._addressOf(d), idx)
+        CuteMixin._addressOf(d), idx,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, bool)
@@ -246,7 +252,8 @@ class SparseArrayData(QV4.ArrayData):
     #      bool enforceAttributes)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SparseArrayData10reallocateEPNS_6ObjectEjb',
-        CuteMixin._addressOf(o), n, enforceAttributes)
+        CuteMixin._addressOf(o), n, enforceAttributes,
+    )
     return QV4.Heap.ArrayData._cuteAt(address)
 
   @staticmethod
@@ -273,7 +280,8 @@ class SparseArrayData(QV4.ArrayData):
     #      index)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SparseArrayData3getEPKNS_4Heap9ArrayDataEj',
-        CuteMixin._addressOf(d), index)
+        CuteMixin._addressOf(d), index,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, QV4.Value)
@@ -304,7 +312,8 @@ class SparseArrayData(QV4.ArrayData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SparseArrayData3putEPNS_6ObjectEjRKNS_5ValueE',
-        CuteMixin._addressOf(o), index, CuteMixin._valueOf(value))
+        CuteMixin._addressOf(o), index, CuteMixin._valueOf(value),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, QList[QV4.Value])
@@ -340,8 +349,9 @@ class SparseArrayData(QV4.ArrayData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_listed_ZN3QV415SparseArrayData8putArrayEPNS_6ObjectEjPKNS_5'
-        'ValueEj', CuteMixin._addressOf(o), index,
-        CuteMixin._valueOf(values))
+        'ValueEj',
+        CuteMixin._addressOf(o), index, CuteMixin._valueOf(values),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int)
@@ -365,7 +375,8 @@ class SparseArrayData(QV4.ArrayData):
     #  bool QV4::SparseArrayData::del(Object *o, uint index)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SparseArrayData3delEPNS_6ObjectEj',
-        CuteMixin._addressOf(o), index)
+        CuteMixin._addressOf(o), index,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int, WAIT['QV4.PropertyAttributes'])
@@ -401,8 +412,9 @@ class SparseArrayData(QV4.ArrayData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SparseArrayData12setAttributeEPNS_6ObjectEjNS_18Pro'
-        'pertyAttributesE', CuteMixin._addressOf(o), index,
-        CuteMixin._valueOf(attrs))
+        'pertyAttributesE',
+        CuteMixin._addressOf(o), index, CuteMixin._valueOf(attrs),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], QList[QV4.Value])
@@ -432,7 +444,9 @@ class SparseArrayData(QV4.ArrayData):
     Rituals.callFrom(
         'QtQml',
         'ritual_listed_ZN3QV415SparseArrayData10push_frontEPNS_6ObjectEPKNS'
-        '_5ValueEj', CuteMixin._addressOf(o), CuteMixin._valueOf(values))
+        '_5ValueEj',
+        CuteMixin._addressOf(o), CuteMixin._valueOf(values),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'])
@@ -453,7 +467,8 @@ class SparseArrayData(QV4.ArrayData):
     #  ReturnedValue QV4::SparseArrayData::pop_front(Object *o)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SparseArrayData9pop_frontEPNS_6ObjectE',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Object'], int)
@@ -477,7 +492,8 @@ class SparseArrayData(QV4.ArrayData):
     #  uint QV4::SparseArrayData::truncate(Object *o, uint newLen)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415SparseArrayData8truncateEPNS_6ObjectEj',
-        CuteMixin._addressOf(o), newLen)
+        CuteMixin._addressOf(o), newLen,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Heap.ArrayData'])
@@ -499,7 +515,8 @@ class SparseArrayData(QV4.ArrayData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415SparseArrayData6lengthEPKNS_4Heap9ArrayDataE',
-        CuteMixin._addressOf(d))
+        CuteMixin._addressOf(d),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

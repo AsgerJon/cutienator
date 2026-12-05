@@ -826,3 +826,73 @@ QV4::ReturnedValue ritual_ZN3QV410MathObject12method_truncEPKNS_14FunctionObject
     int argc) {
   return QV4::MathObject::method_trunc(a0, thisObject, argv, argc);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ReturnedValue QV4::MathObject::method_atan2(const FunctionObject *a0,
+//      const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV410MathObject12method_atan2EPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::MathObject::method_atan2(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::MathObject::method_ceil(const FunctionObject *a0,
+//      const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV410MathObject11method_ceilEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::MathObject::method_ceil(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::MathObject::method_exp(const FunctionObject *a0, const
+//      Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV410MathObject10method_expEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::MathObject::method_exp(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::MathObject::method_expm1(const FunctionObject *a0,
+//      const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV410MathObject12method_expm1EPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::MathObject::method_expm1(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::MathObject::method_max(const FunctionObject *a0, const
+//      Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV410MathObject10method_maxEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::MathObject::method_max(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::MathObject::method_min(const FunctionObject *a0, const
+//      Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV410MathObject10method_minEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::MathObject::method_min(a0, thisObject, argv, argc);
+}

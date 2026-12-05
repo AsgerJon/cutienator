@@ -257,7 +257,8 @@ class QSvgFeUnsupported(QSvgFeFilterPrimitive):
     self._noteCreation(QSvgFeUnsupported, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN17QSvgFeUnsupportedC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectF',
-        self._addressOf(parent), input, result, self._valueOf(rect)))
+        self._addressOf(parent), input, result, self._valueOf(rect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

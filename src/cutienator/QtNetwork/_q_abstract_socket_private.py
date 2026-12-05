@@ -128,7 +128,9 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivate20pauseSocketNotifiersEP15QAbstra'
-        'ctSocket', CuteMixin._addressOf(socket))
+        'ctSocket',
+        CuteMixin._addressOf(socket),
+    )
 
   @staticmethod
   @overload(QAbstractSocket)
@@ -153,7 +155,9 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivate21resumeSocketNotifiersEP15QAbstr'
-        'actSocket', CuteMixin._addressOf(socket))
+        'actSocket',
+        CuteMixin._addressOf(socket),
+    )
 
   @staticmethod
   @overload(QAbstractSocket)
@@ -187,7 +191,9 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivate15getSocketEngineEP15QAbstractSoc'
-        'ket', CuteMixin._addressOf(socket))
+        'ket',
+        CuteMixin._addressOf(socket),
+    )
     from . import QAbstractSocketEngine
     return QAbstractSocketEngine._cuteAt(address)
 
@@ -1280,7 +1286,8 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     self._noteCreation(QAbstractSocketPrivate, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QAbstractSocketPrivateC1E16QtPrivate_6_12_0',
-        version.value))
+        version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

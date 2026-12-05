@@ -122,7 +122,8 @@ class ChartAnimation(QVariantAnimation):
     #  QString ChartAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14ChartAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,7 +235,8 @@ class ChartAnimation(QVariantAnimation):
     #  ChartAnimation::ChartAnimation(QObject *parent)
     self._noteCreation(ChartAnimation, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14ChartAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

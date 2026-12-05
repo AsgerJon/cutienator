@@ -269,7 +269,8 @@ class QUrlModel(QStandardItemModel):
       """
       #  QUrlModel::WatchItem::WatchItem()
       self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN9QUrlModel9WatchItemC1Ev'))
+          'QtWidgets', 'ritual_ZN9QUrlModel9WatchItemC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QUrlModel.WatchItem) -> None:
@@ -290,7 +291,8 @@ class QUrlModel(QStandardItemModel):
       #  QUrlModel::WatchItem::WatchItem(const QUrlModel::WatchItem &other)
       self._noteCreation(QUrlModel.WatchItem, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN9QUrlModel9WatchItemC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,7 +317,7 @@ class QUrlModel(QStandardItemModel):
   #  Qt's 'QList<QUrlModel::WatchItem>': the list of QUrlModel::WatchItem,
   #  which 'QList[WatchItem]' gives. It is made here, so that there is one as
   #  soon as there can be a QUrlModel::WatchItem.
-  QList.createKind(
+  QList.createSpecialization(
       WatchItem, 'value',
       make='ritual_list_make_QUrlModel__WatchItem',
       add='ritual_list_add_QUrlModel__WatchItem',

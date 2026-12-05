@@ -305,7 +305,8 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuick3DXrInputManagerPrivate.JointCache, lambda: Rituals.callFrom(
               'QtQuick3DXr',
-              'ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheC1Ev'))
+              'ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -334,7 +335,8 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
           QQuick3DXrInputManagerPrivate.JointCache, lambda: Rituals.callFrom(
               'QtQuick3DXr',
               'ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,7 +396,9 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DXr',
         'ritual_ZN29QQuick3DXrInputManagerPrivate3getEP22QQuick3DXrInputMan'
-        'ager', CuteMixin._addressOf(inputManager))
+        'ager',
+        CuteMixin._addressOf(inputManager),
+    )
     return QQuick3DXrInputManagerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -753,8 +757,10 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuick3DXrInputManagerPrivate, lambda: Rituals.callFrom(
             'QtQuick3DXr',
-            'ritual_ZN29QQuick3DXrInputManagerPrivateC1ER22QQuick3DXrInputMa'
-            'nag' 'er', self._addressOf(manager)))
+            'ritual_ZN29QQuick3DXrInputManagerPrivateC1ER22QQuick3DXrInputM'
+            'anager',
+            self._addressOf(manager),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DXrInputManagerPrivate) -> None:
@@ -778,7 +784,8 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuick3DXrInputManagerPrivate, lambda: Rituals.callFrom(
             'QtQuick3DXr', 'ritual_ZN29QQuick3DXrInputManagerPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

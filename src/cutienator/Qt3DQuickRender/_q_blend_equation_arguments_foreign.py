@@ -137,7 +137,8 @@ class QBlendEquationArgumentsForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QBlendEquationArgumentsForeign, lambda: Rituals.callFrom(
             'Qt3DQuickRender',
-            'ritual_ZN30QBlendEquationArgumentsForeignC1Ev'))
+            'ritual_ZN30QBlendEquationArgumentsForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QBlendEquationArgumentsForeign) -> None:
@@ -163,7 +164,8 @@ class QBlendEquationArgumentsForeign(CuteMixin, metaclass=MetaCute):
         QBlendEquationArgumentsForeign, lambda: Rituals.callFrom(
             'Qt3DQuickRender',
             'ritual_ZN30QBlendEquationArgumentsForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

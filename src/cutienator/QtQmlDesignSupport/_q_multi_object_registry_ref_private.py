@@ -111,7 +111,9 @@ class QMultiObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
     return Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN30QMultiObjectRegistryRefPrivate12objectsCountEP16QQmlLis'
-        'tPropertyI7QObjectE', l)
+        'tPropertyI7QObjectE',
+        l,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -148,7 +150,9 @@ class QMultiObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
     address = Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN30QMultiObjectRegistryRefPrivate9objectsAtEP16QQmlListPro'
-        'pertyI7QObjectEx', l, i)
+        'pertyI7QObjectEx',
+        l, i,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -255,7 +259,8 @@ class QMultiObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
         QMultiObjectRegistryRefPrivate, lambda: Rituals.callFrom(
             'QtQmlDesignSupport',
             'ritual_ZN30QMultiObjectRegistryRefPrivateC1EP10QQmlEngine',
-            self._addressOf(engine)))
+            self._addressOf(engine),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

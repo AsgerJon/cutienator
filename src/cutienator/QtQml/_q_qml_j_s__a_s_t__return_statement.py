@@ -291,7 +291,8 @@ class ReturnStatement(QQmlJS.AST.Statement):
     self._noteCreation(ReturnStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15ReturnStatementC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e)))
+        self._addressOf(pool), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

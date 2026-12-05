@@ -27,8 +27,8 @@ class QMap(CuteMap):
   ------------------------------------
 
   A specialization is completed at the end of the file of the class
-  of its values, by 'QMap.createKind': the file of QVariant ends with
-  the making of 'QMap[int, QVariant]'.
+  of its values, by 'QMap.createSpecialization': the file of QVariant ends
+  with the making of 'QMap[int, QVariant]'.
   Qt has a name of its own for one specialization: 'QVariantMap' is
   'QMap[str, QVariant]'.
   The specialization of text alone, 'QMap[str, str]', is completed here, its
@@ -47,7 +47,7 @@ class QMap(CuteMap):
 
 #  Qt's 'QMap<QString, QString>', whose rituals QtCore has by hand
 #  ('q_map_of_numbers_and_text.cpp'): neither side is a class.
-QMap.createKind(
+QMap.createSpecialization(
     str, str, 'text',
     make='ritual_map_make_QMap_QString_QString',
     put='ritual_map_put_QMap_QString_QString',

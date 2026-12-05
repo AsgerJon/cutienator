@@ -260,7 +260,8 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
     #  QV4::JSCallArguments::JSCallArguments(const Scope &scope, int argc)
     self._noteCreation(JSCallArguments, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415JSCallArgumentsC1ERKNS_5ScopeEi',
-        self._addressOf(scope), argc))
+        self._addressOf(scope), argc,
+    ))
 
   @overload(THIS)
   def __init__(self, other: JSCallArguments) -> None:
@@ -283,7 +284,8 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(JSCallArguments, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415JSCallArgumentsC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

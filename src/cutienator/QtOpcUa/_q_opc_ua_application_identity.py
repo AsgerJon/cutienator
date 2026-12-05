@@ -309,7 +309,8 @@ class QOpcUaApplicationIdentity(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaApplicationIdentity::QOpcUaApplicationIdentity()
     self._noteCreation(QOpcUaApplicationIdentity, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN25QOpcUaApplicationIdentityC1Ev'))
+        'QtOpcUa', 'ritual_ZN25QOpcUaApplicationIdentityC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaApplicationIdentity) -> None:
@@ -332,7 +333,8 @@ class QOpcUaApplicationIdentity(CuteMixin, metaclass=MetaCute):
     #      QOpcUaApplicationIdentity &other)
     self._noteCreation(QOpcUaApplicationIdentity, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN25QOpcUaApplicationIdentityC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

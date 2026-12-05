@@ -134,7 +134,8 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     #  QString QQmlWebChannel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebChannelQuick', 'ritual_ZN14QQmlWebChannel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -168,7 +169,8 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQmlWebChannelAttached
     return QQmlWebChannelAttached._cuteAt(address)
 
@@ -207,7 +209,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel24registeredObjects_appendEP16QQmlListPro'
-        'pertyI7QObjectEPS1_', prop, CuteMixin._addressOf(item, 'QObject'))
+        'pertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(item, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -235,7 +239,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel23registeredObjects_countEP16QQmlListProp'
-        'ertyI7QObjectE', prop)
+        'ertyI7QObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -276,7 +282,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel20registeredObjects_atEP16QQmlListPropert'
-        'yI7QObjectEx', prop, index)
+        'yI7QObjectEx',
+        prop, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -305,7 +313,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel23registeredObjects_clearEP16QQmlListProp'
-        'ertyI7QObjectE', prop)
+        'ertyI7QObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -341,7 +351,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel17transports_appendEP16QQmlListPropertyI7'
-        'QObjectEPS1_', prop, CuteMixin._addressOf(item, 'QObject'))
+        'QObjectEPS1_',
+        prop, CuteMixin._addressOf(item, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -367,7 +379,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel16transports_countEP16QQmlListPropertyI7Q'
-        'ObjectE', prop)
+        'ObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -403,7 +417,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel13transports_atEP16QQmlListPropertyI7QObj'
-        'ectEx', prop, index)
+        'ectEx',
+        prop, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -430,7 +446,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWebChannelQuick',
         'ritual_ZN14QQmlWebChannel16transports_clearEP16QQmlListPropertyI7Q'
-        'ObjectE', prop)
+        'ObjectE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -511,7 +529,8 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     #  QQmlWebChannel::QQmlWebChannel(QObject *parent)
     self._noteCreation(QQmlWebChannel, lambda: Rituals.callFrom(
         'QtWebChannelQuick', 'ritual_ZN14QQmlWebChannelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

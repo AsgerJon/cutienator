@@ -158,6 +158,10 @@
     "ritual_get_20QQuickTextNodeEngine13m_hasContents": ["bool", "address"],
     "ritual_set_20QQuickTextNodeEngine13m_hasContents": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickTextNodeEngine7m_lines": ["address", "address"],
+    "ritual_set_20QQuickTextNodeEngine7m_lines": [
+      "nothing", "address", "address"
     ]
   }
 }

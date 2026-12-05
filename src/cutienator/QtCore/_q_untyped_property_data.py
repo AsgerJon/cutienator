@@ -121,7 +121,8 @@ class QUntypedPropertyData(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedPropertyData::QUntypedPropertyData()
     self._noteCreation(QUntypedPropertyData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QUntypedPropertyDataC1Ev'))
+        'QtCore', 'ritual_ZN20QUntypedPropertyDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUntypedPropertyData) -> None:
@@ -144,7 +145,8 @@ class QUntypedPropertyData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QUntypedPropertyData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QUntypedPropertyDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

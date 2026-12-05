@@ -5,6 +5,9 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN21QGrpcOperationContext18PrivateConstructorC1Ev": ["address"]
+    "ritual_ZN21QGrpcOperationContext18PrivateConstructorC1Ev": ["address"],
+    "ritual_ZN21QGrpcOperationContext18PrivateConstructorD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

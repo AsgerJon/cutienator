@@ -115,8 +115,10 @@ class WeakSetCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411WeakSetCtor11virtualCallEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        '_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

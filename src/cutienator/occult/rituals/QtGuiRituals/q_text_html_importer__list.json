@@ -22,6 +22,7 @@
     "ritual_list_at_QTextHtmlImporter__List": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QTextHtmlImporter__List": ["nothing", "address"]
+    "ritual_list_drop_QTextHtmlImporter__List": ["nothing", "address"],
+    "ritual_ZN17QTextHtmlImporter4ListD1Ev": ["nothing", "address"]
   }
 }

@@ -132,7 +132,8 @@ class QQuickPathText(QQuickPathElement):
     #  QString QQuickPathText::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickPathText2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,7 +471,8 @@ class QQuickPathText(QQuickPathElement):
     #  QQuickPathText::QQuickPathText(QObject *parent)
     self._noteCreation(QQuickPathText, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickPathTextC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,7 +572,7 @@ class QQuickPathText(QQuickPathElement):
 #  Qt's 'QList<QQuickPathText *>': the list of QQuickPathText, which
 #  'QList[QQuickPathText]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickPathText.
-QList.createKind(
+QList.createSpecialization(
     QQuickPathText, 'address',
     make='ritual_list_make_QQuickPathText_ptr',
     add='ritual_list_add_QQuickPathText_ptr',

@@ -5,5 +5,8 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_ZN19QtMultimediaPrivate14QRtAudioEngine12VisitCommandD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

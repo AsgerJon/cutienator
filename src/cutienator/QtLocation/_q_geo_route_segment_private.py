@@ -132,7 +132,8 @@ class QGeoRouteSegmentPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN23QGeoRouteSegmentPrivate3getER16QGeoRouteSegment',
-        CuteMixin._addressOf(segment))
+        CuteMixin._addressOf(segment),
+    )
     return QGeoRouteSegmentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,7 +576,8 @@ class QGeoRouteSegmentPrivate(QSharedData):
     """
     #  QGeoRouteSegmentPrivate::QGeoRouteSegmentPrivate()
     self._noteCreation(QGeoRouteSegmentPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN23QGeoRouteSegmentPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN23QGeoRouteSegmentPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteSegmentPrivate) -> None:
@@ -598,7 +600,8 @@ class QGeoRouteSegmentPrivate(QSharedData):
     #      QGeoRouteSegmentPrivate &other)
     self._noteCreation(QGeoRouteSegmentPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN23QGeoRouteSegmentPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -363,7 +363,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     #      QSslKeyingMaterial &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZeqRK18QSslKeyingMaterialS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -393,7 +394,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     #      QSslKeyingMaterial &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZneRK18QSslKeyingMaterialS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -428,7 +430,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QSslKeyingMaterial &keying)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_Zls6QDebugRK18QSslKeyingMaterial',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -457,7 +460,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     """
     #  QSslKeyingMaterial::QSslKeyingMaterial()
     self._noteCreation(QSslKeyingMaterial, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1Ev'))
+        'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1Ev',
+    ))
 
   @overload(QByteArray, int)
   def __init__(self, label: QByteArray, size: int) -> None:
@@ -483,7 +487,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     #      qsizetype size)
     self._noteCreation(QSslKeyingMaterial, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1ERK10QByteArrayx',
-        self._valueOf(label), size))
+        self._valueOf(label), size,
+    ))
 
   @overload(QByteArray, int, QByteArray)
   def __init__(
@@ -519,7 +524,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     #      qsizetype size, const QByteArray &context)
     self._noteCreation(QSslKeyingMaterial, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1ERK10QByteArrayxS2_',
-        self._valueOf(label), size, self._valueOf(context)))
+        self._valueOf(label), size, self._valueOf(context),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslKeyingMaterial) -> None:
@@ -542,7 +548,8 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSslKeyingMaterial, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN18QSslKeyingMaterialC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -587,7 +594,7 @@ class QSslKeyingMaterial(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSslKeyingMaterial>': the list of QSslKeyingMaterial, which
 #  'QList[QSslKeyingMaterial]' gives. It is made here, so that there is one
 #  as soon as there can be a QSslKeyingMaterial.
-QList.createKind(
+QList.createSpecialization(
     QSslKeyingMaterial, 'value',
     make='ritual_list_make_QSslKeyingMaterial',
     add='ritual_list_add_QSslKeyingMaterial',

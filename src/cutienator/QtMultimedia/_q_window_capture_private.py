@@ -110,7 +110,8 @@ class QWindowCapturePrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN21QWindowCapturePrivate3getER14QWindowCapture',
-        CuteMixin._addressOf(capture))
+        CuteMixin._addressOf(capture),
+    )
     return QWindowCapturePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

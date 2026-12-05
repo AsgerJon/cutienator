@@ -110,7 +110,8 @@ class QCanvasBrushPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN19QCanvasBrushPrivate3getERK12QCanvasBrush',
-        CuteMixin._valueOf(brush))
+        CuteMixin._valueOf(brush),
+    )
     return QCanvasBrushPrivate._cuteAt(address)
 
   @staticmethod
@@ -139,7 +140,8 @@ class QCanvasBrushPrivate(QSharedData):
     #  QCanvasBrush QCanvasBrushPrivate::create(QCanvasBrushPrivate *p)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN19QCanvasBrushPrivate6createEPS_',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
     return QCanvasBrush._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +318,8 @@ class QCanvasBrushPrivate(QSharedData):
     self._noteCreation(QCanvasBrushPrivate, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN19QCanvasBrushPrivateC1EN12QCanvasBrush9BrushTypeE',
-        t.value))
+        t.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

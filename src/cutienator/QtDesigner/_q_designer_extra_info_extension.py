@@ -291,7 +291,8 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerExtraInfoExtension::QDesignerExtraInfoExtension()
     self._noteCreation(QDesignerExtraInfoExtension, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN27QDesignerExtraInfoExtensionC1Ev'))
+        'QtDesigner', 'ritual_ZN27QDesignerExtraInfoExtensionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

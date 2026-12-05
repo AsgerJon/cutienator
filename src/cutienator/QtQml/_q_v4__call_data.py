@@ -368,7 +368,8 @@ class CallData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CallData::CallData()
     self._noteCreation(CallData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48CallDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV48CallDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CallData) -> None:
@@ -387,7 +388,8 @@ class CallData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CallData::CallData(const QV4::CallData &other)
     self._noteCreation(CallData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48CallDataC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV48CallDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

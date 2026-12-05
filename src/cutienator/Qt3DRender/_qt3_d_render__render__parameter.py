@@ -317,7 +317,8 @@ class Parameter(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Parameter::Parameter()
     self._noteCreation(Parameter, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ParameterC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ParameterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

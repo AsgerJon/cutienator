@@ -217,8 +217,9 @@ class QWindow(QObject, QSurface):
     """
     #  QString QWindow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QWindow2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN7QWindow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -2147,7 +2148,8 @@ class QWindow(QObject, QSurface):
     """
     #  QWindow::QWindow(QScreen *screen)
     self._noteCreation(QWindow, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QWindowC1EP7QScreen', self._addressOf(screen)))
+        'QtGui', 'ritual_ZN7QWindowC1EP7QScreen', self._addressOf(screen),
+    ))
 
   @overload(THIS)
   def __init__(self, parent: Optional[QWindow]) -> None:
@@ -2166,7 +2168,8 @@ class QWindow(QObject, QSurface):
     """
     #  QWindow::QWindow(QWindow *parent)
     self._noteCreation(QWindow, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QWindowC1EPS_', self._addressOf(parent)))
+        'QtGui', 'ritual_ZN7QWindowC1EPS_', self._addressOf(parent),
+    ))
 
   @overload(QWindowPrivate, THIS)
   @overload(QWindowPrivate, NoneType)
@@ -2191,7 +2194,8 @@ class QWindow(QObject, QSurface):
     #  QWindow::QWindow(QWindowPrivate &dd, QWindow *parent)
     self._noteCreation(QWindow, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QWindowC1ER14QWindowPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3301,7 +3305,7 @@ class QWindow(QObject, QSurface):
 #  Qt's 'QList<QWindow *>': the list of QWindow, which 'QList[QWindow]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QWindow. Qt has a name of its own for it.
-QWindowList = QList.createKind(
+QWindowList = QList.createSpecialization(
     QWindow, 'address',
     name='QWindowList',
     make='ritual_list_make_QWindow_ptr',

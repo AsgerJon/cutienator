@@ -137,7 +137,8 @@ class QQuick3DParticleCustomShape(QQuick3DParticleAbstractShape):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN27QQuick3DParticleCustomShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,7 +454,8 @@ class QQuick3DParticleCustomShape(QQuick3DParticleAbstractShape):
     self._noteCreation(QQuick3DParticleCustomShape, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN27QQuick3DParticleCustomShapeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

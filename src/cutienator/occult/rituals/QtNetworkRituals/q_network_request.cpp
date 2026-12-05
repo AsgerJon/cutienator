@@ -440,3 +440,75 @@ void ritual_ZN15QNetworkRequest26doSetIntervalBetweenProbesENSt6chrono8durationI
     long long interval) {
   self->doSetIntervalBetweenProbes(std::chrono::duration<int>(interval));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QNetworkRequest::Attribute, QVariant>:
+//      QHash<QNetworkRequest::Attribute, QVariant>()
+extern "C" Q_DECL_EXPORT
+QHash<QNetworkRequest::Attribute, QVariant> *ritual_map_make_QHash_QNetworkRequest__Attribute_QVariant() {
+  return new QHash<QNetworkRequest::Attribute, QVariant>();
+}
+
+//  QHash<QNetworkRequest::Attribute, QVariant>: insert(const Key &key, const
+//      T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QNetworkRequest__Attribute_QVariant(
+    QHash<QNetworkRequest::Attribute, QVariant> *self,
+    QNetworkRequest::Attribute key,
+    const QVariant *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QNetworkRequest::Attribute, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QNetworkRequest__Attribute_QVariant(
+    const QHash<QNetworkRequest::Attribute, QVariant> *self) {
+  return self->size();
+}
+
+//  QHash<QNetworkRequest::Attribute, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+QNetworkRequest::Attribute ritual_map_key_QHash_QNetworkRequest__Attribute_QVariant(
+    const QHash<QNetworkRequest::Attribute, QVariant> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QNetworkRequest::Attribute, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QHash_QNetworkRequest__Attribute_QVariant(
+    const QHash<QNetworkRequest::Attribute, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QNetworkRequest::Attribute, QVariant>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QNetworkRequest__Attribute_QVariant(
+    const QHash<QNetworkRequest::Attribute, QVariant> *self,
+    QNetworkRequest::Attribute key) {
+  return self->contains(key);
+}
+
+//  QHash<QNetworkRequest::Attribute, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QHash_QNetworkRequest__Attribute_QVariant(
+    const QHash<QNetworkRequest::Attribute, QVariant> *self,
+    QNetworkRequest::Attribute key) {
+  return new QVariant(self->value(key));
+}
+
+//  QHash<QNetworkRequest::Attribute, QVariant>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QNetworkRequest__Attribute_QVariant(
+    QHash<QNetworkRequest::Attribute, QVariant> *self) {
+  delete self;
+}

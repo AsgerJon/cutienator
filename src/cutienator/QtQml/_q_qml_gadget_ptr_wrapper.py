@@ -142,7 +142,8 @@ class QQmlGadgetPtrWrapper(QObject):
     #  QString QQmlGadgetPtrWrapper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlGadgetPtrWrapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQmlEngine, QMetaType)
@@ -180,7 +181,8 @@ class QQmlGadgetPtrWrapper(QObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlGadgetPtrWrapper8instanceEP10QQmlEngine9QMetaType',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(type))
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(type),
+    )
     return QQmlGadgetPtrWrapper._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +439,8 @@ class QQmlGadgetPtrWrapper(QObject):
     self._noteCreation(QQmlGadgetPtrWrapper, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlGadgetPtrWrapperC1EP13QQmlValueTypeP7QObject',
-        self._addressOf(valueType), self._addressOf(parent, 'QObject')))
+        self._addressOf(valueType), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,10 +586,10 @@ class QQmlGadgetPtrWrapper(QObject):
     )
 
 
-#  Qt's 'QHash<int, QQmlGadgetPtrWrapper *>': the QHash from a number to
-#  QQmlGadgetPtrWrapper, which 'QHash[int, QQmlGadgetPtrWrapper]' gives. It
-#  is completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QQmlGadgetPtrWrapper *>', which 'QHash[int,
+#  QQmlGadgetPtrWrapper]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
     int, QQmlGadgetPtrWrapper, 'address',
     make='ritual_map_make_QHash_int_QQmlGadgetPtrWrapper_ptr',
     put='ritual_map_put_QHash_int_QQmlGadgetPtrWrapper_ptr',

@@ -128,7 +128,8 @@ class QPlaceMatchReplyUnsupported(QPlaceMatchReply):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QPlaceMatchReplyUnsupported2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,7 +224,8 @@ class QPlaceMatchReplyUnsupported(QPlaceMatchReply):
     self._noteCreation(QPlaceMatchReplyUnsupported, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN27QPlaceMatchReplyUnsupportedC1EP19QPlaceManagerEngine',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

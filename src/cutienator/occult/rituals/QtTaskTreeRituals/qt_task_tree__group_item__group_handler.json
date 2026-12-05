@@ -10,6 +10,9 @@
     ],
     "ritual_set_10QtTaskTree9GroupItem12GroupHandler15m_callDoneFlags": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN10QtTaskTree9GroupItem12GroupHandlerD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -1033,7 +1033,8 @@ class QDiffuseSpecularMapMaterialPrivate(Qt3DRender.QMaterialPrivate):
     self._noteCreation(
         QDiffuseSpecularMapMaterialPrivate, lambda: Rituals.callFrom(
             'Qt3DExtras',
-            'ritual_ZN10Qt3DExtras34QDiffuseSpecularMapMaterialPrivateC1Ev'))
+            'ritual_ZN10Qt3DExtras34QDiffuseSpecularMapMaterialPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

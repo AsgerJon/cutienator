@@ -640,7 +640,8 @@ class QTextFrameFormat(QTextFormat):
     #  QDataStream &operator<<(QDataStream &a0, const QTextFrameFormat &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK16QTextFrameFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -668,7 +669,8 @@ class QTextFrameFormat(QTextFormat):
     """
     #  QTextFrameFormat::QTextFrameFormat()
     self._noteCreation(QTextFrameFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QTextFrameFormatC1Ev'))
+        'QtGui', 'ritual_ZN16QTextFrameFormatC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextFrameFormat) -> None:
@@ -688,7 +690,8 @@ class QTextFrameFormat(QTextFormat):
     """
     #  QTextFrameFormat::QTextFrameFormat(const QTextFrameFormat &other)
     self._noteCreation(QTextFrameFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QTextFrameFormatC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QTextFrameFormatC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -709,7 +712,8 @@ class QTextFrameFormat(QTextFormat):
     #  QTextFrameFormat::QTextFrameFormat(const QTextFormat &fmt)
     self._noteCreation(QTextFrameFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QTextFrameFormatC1ERK11QTextFormat',
-        self._valueOf(fmt)))
+        self._valueOf(fmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

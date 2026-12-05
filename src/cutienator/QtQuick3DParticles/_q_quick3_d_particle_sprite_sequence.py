@@ -158,7 +158,8 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteSequence2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -759,7 +760,8 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
         QQuick3DParticleSpriteSequence, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN30QQuick3DParticleSpriteSequenceC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

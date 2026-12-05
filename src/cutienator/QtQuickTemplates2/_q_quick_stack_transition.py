@@ -127,8 +127,10 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickStackTransition7popExitEN15QQuickStackView9Operat'
-        'ionEP18QQuickStackElementPS0_', operation.value,
-        CuteMixin._addressOf(element), CuteMixin._addressOf(view))
+        'ionEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
     return QQuickStackTransition._cuteOwning(address)
 
   @staticmethod
@@ -176,8 +178,10 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickStackTransition8popEnterEN15QQuickStackView9Opera'
-        'tionEP18QQuickStackElementPS0_', operation.value,
-        CuteMixin._addressOf(element), CuteMixin._addressOf(view))
+        'tionEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
     return QQuickStackTransition._cuteOwning(address)
 
   @staticmethod
@@ -225,8 +229,10 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickStackTransition8pushExitEN15QQuickStackView9Opera'
-        'tionEP18QQuickStackElementPS0_', operation.value,
-        CuteMixin._addressOf(element), CuteMixin._addressOf(view))
+        'tionEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
     return QQuickStackTransition._cuteOwning(address)
 
   @staticmethod
@@ -274,8 +280,10 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickStackTransition9pushEnterEN15QQuickStackView9Oper'
-        'ationEP18QQuickStackElementPS0_', operation.value,
-        CuteMixin._addressOf(element), CuteMixin._addressOf(view))
+        'ationEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
     return QQuickStackTransition._cuteOwning(address)
 
   @staticmethod
@@ -323,8 +331,10 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickStackTransition11replaceExitEN15QQuickStackView9O'
-        'perationEP18QQuickStackElementPS0_', operation.value,
-        CuteMixin._addressOf(element), CuteMixin._addressOf(view))
+        'perationEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
     return QQuickStackTransition._cuteOwning(address)
 
   @staticmethod
@@ -372,8 +382,10 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickStackTransition12replaceEnterEN15QQuickStackView9'
-        'OperationEP18QQuickStackElementPS0_', operation.value,
-        CuteMixin._addressOf(element), CuteMixin._addressOf(view))
+        'OperationEP18QQuickStackElementPS0_',
+        operation.value, CuteMixin._addressOf(element),
+        CuteMixin._addressOf(view),
+    )
     return QQuickStackTransition._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -620,7 +632,8 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStackTransition::QQuickStackTransition()
     self._noteCreation(QQuickStackTransition, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN21QQuickStackTransitionC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN21QQuickStackTransitionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickStackTransition) -> None:
@@ -643,7 +656,8 @@ class QQuickStackTransition(CuteMixin, metaclass=MetaCute):
     #      QQuickStackTransition &other)
     self._noteCreation(QQuickStackTransition, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickStackTransitionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -243,7 +243,8 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_10CodeMarkerE',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -275,7 +276,8 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const CodeMarker &first, const CodeMarker &second)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlDebugTranslationltERKNS_10CodeMarkerES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(second))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(second),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -305,7 +307,8 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const CodeMarker &first, const CodeMarker &second)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlDebugTranslationeqERKNS_10CodeMarkerES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(second))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(second),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -332,7 +335,8 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDebugTranslation::CodeMarker::CodeMarker()
     self._noteCreation(CodeMarker, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebugTranslation10CodeMarkerC1Ev'))
+        'QtQml', 'ritual_ZN20QQmlDebugTranslation10CodeMarkerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CodeMarker) -> None:
@@ -356,7 +360,8 @@ class CodeMarker(CuteMixin, metaclass=MetaCute):
     #      QQmlDebugTranslation::CodeMarker &other)
     self._noteCreation(CodeMarker, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlDebugTranslation10CodeMarkerC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

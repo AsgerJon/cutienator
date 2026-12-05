@@ -29,3 +29,33 @@ void ritual_drop_QMetaObjectPublisher_PropertyUpdate__QSet_int(
     QSet<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QMetaObjectPublisher::PropertyUpdate::~PropertyUpdate()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QMetaObjectPublisher14PropertyUpdateD1Ev(
+    QMetaObjectPublisher::PropertyUpdate *self) {
+  delete self;
+}
+
+//  reads the data member QSet<int>
+//      QMetaObjectPublisher::PropertyUpdate::plainProperties
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_20QMetaObjectPublisher14PropertyUpdate15plainProperties(
+    QMetaObjectPublisher::PropertyUpdate *self) {
+  return &self->plainProperties;
+}
+
+//  writes the data member QSet<int>
+//      QMetaObjectPublisher::PropertyUpdate::plainProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetaObjectPublisher14PropertyUpdate15plainProperties(
+    QMetaObjectPublisher::PropertyUpdate *self,
+    const QSet<int> *value) {
+  self->plainProperties = *value;
+}

@@ -46,6 +46,9 @@
     ],
     "ritual_own_ZN19QQmlJSOptimizations16startInstructionEN3QV44Moth5Instr4TypeE": [
       "int", "address", "int"
+    ],
+    "ritual_ZN19QQmlJSOptimizations33removeReadsFromErasedInstructionsERKN8QFlatMapIiN17QQmlJSCompilePass21InstructionAnnotationESt4lessIiE5QListIiES5_IS2_EE14const_iteratorE": [
+      "nothing", "address", "address"
     ]
   }
 }

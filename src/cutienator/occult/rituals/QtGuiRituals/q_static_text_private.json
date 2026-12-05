@@ -76,6 +76,7 @@
     ],
     "ritual_set_18QStaticTextPrivate24untransformedCoordinates": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_ZN18QStaticTextPrivate4initEv": ["nothing", "address"]
   }
 }

@@ -353,7 +353,8 @@ class QMqttLastWillPropertiesData(QSharedData):
     """
     #  QMqttLastWillPropertiesData::QMqttLastWillPropertiesData()
     self._noteCreation(QMqttLastWillPropertiesData, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN27QMqttLastWillPropertiesDataC1Ev'))
+        'QtMqtt', 'ritual_ZN27QMqttLastWillPropertiesDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMqttLastWillPropertiesData) -> None:
@@ -376,7 +377,8 @@ class QMqttLastWillPropertiesData(QSharedData):
     #      QMqttLastWillPropertiesData &other)
     self._noteCreation(QMqttLastWillPropertiesData, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN27QMqttLastWillPropertiesDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,7 +121,8 @@ class QPlatformMediaPlugin(QObject):
     #  QString QPlatformMediaPlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN20QPlatformMediaPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +222,8 @@ class QPlatformMediaPlugin(QObject):
     #  QPlatformMediaPlugin::QPlatformMediaPlugin(QObject *parent)
     self._noteCreation(QPlatformMediaPlugin, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN20QPlatformMediaPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

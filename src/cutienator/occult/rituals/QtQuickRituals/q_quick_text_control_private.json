@@ -219,6 +219,9 @@
     ],
     "ritual_set_24QQuickTextControlPrivate16lastSelectionEnd": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZNK24QQuickTextControlPrivate15rectForPositionEi": [
+      "address", "address", "int"
     ]
   }
 }

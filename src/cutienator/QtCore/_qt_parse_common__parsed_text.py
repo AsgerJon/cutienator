@@ -241,7 +241,8 @@ class ParsedText(CuteMixin, metaclass=MetaCute):
     """
     #  QtParseCommon::ParsedText::ParsedText()
     self._noteCreation(ParsedText, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QtParseCommon10ParsedTextC1Ev'))
+        'QtCore', 'ritual_ZN13QtParseCommon10ParsedTextC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ParsedText) -> None:
@@ -264,7 +265,8 @@ class ParsedText(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(ParsedText, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QtParseCommon10ParsedTextC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

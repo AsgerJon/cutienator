@@ -302,3 +302,25 @@ void ritual_set_16OITCompositePass14shaderFeatures(
     const QSSGShaderFeatures *value) {
   self->shaderFeatures = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void OITCompositePass::renderPrep(QSSGRenderer &renderer,
+//      QSSGLayerRenderData &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16OITCompositePass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
+    OITCompositePass *self,
+    QSSGRenderer *renderer,
+    QSSGLayerRenderData *data) {
+  self->renderPrep(*renderer, *data);
+}
+
+//  void OITCompositePass::renderPass(QSSGRenderer &renderer)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16OITCompositePass10renderPassER12QSSGRenderer(
+    OITCompositePass *self,
+    QSSGRenderer *renderer) {
+  self->renderPass(*renderer);
+}

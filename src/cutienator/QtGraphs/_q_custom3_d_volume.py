@@ -149,7 +149,8 @@ class QCustom3DVolume(QCustom3DItem):
     #  QString QCustom3DVolume::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QCustom3DVolume2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -978,7 +979,8 @@ class QCustom3DVolume(QCustom3DItem):
     #  QCustom3DVolume::QCustom3DVolume(QObject *parent)
     self._noteCreation(QCustom3DVolume, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QCustom3DVolumeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(
       QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
@@ -1076,10 +1078,12 @@ class QCustom3DVolume(QCustom3DItem):
     self._noteCreation(QCustom3DVolume, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN15QCustom3DVolumeC1E9QVector3DS0_RK11QQuaternioniiiP5QLis'
-        'tIhEN6QImage6FormatERKS4_IjEP7QObject', self._valueOf(position),
-        self._valueOf(scaling), self._valueOf(rotation), textureWidth,
-        textureHeight, textureDepth, textureData, textureFormat.value,
-        self._valueOf(colorTable), self._addressOf(parent, 'QObject')))
+        'tIhEN6QImage6FormatERKS4_IjEP7QObject',
+        self._valueOf(position), self._valueOf(scaling),
+        self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
+        textureData, textureFormat.value, self._valueOf(colorTable),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

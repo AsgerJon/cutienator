@@ -160,7 +160,8 @@ class QQuickSplitView(QQuickContainer):
     #  QString QQuickSplitView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickSplitView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -194,7 +195,8 @@ class QQuickSplitView(QQuickContainer):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN15QQuickSplitView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickSplitViewAttached
     return QQuickSplitViewAttached._cuteAt(address)
 
@@ -394,7 +396,8 @@ class QQuickSplitView(QQuickContainer):
     #  QQuickSplitView::QQuickSplitView(QQuickItem *parent)
     self._noteCreation(QQuickSplitView, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickSplitViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

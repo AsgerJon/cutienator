@@ -224,7 +224,8 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::AttributeSelector::AttributeSelector()
     self._noteCreation(AttributeSelector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss17AttributeSelectorC1Ev'))
+        'QtGui', 'ritual_ZN4QCss17AttributeSelectorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AttributeSelector) -> None:
@@ -247,7 +248,8 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
     #      QCss::AttributeSelector &other)
     self._noteCreation(AttributeSelector, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QCss17AttributeSelectorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,7 +276,7 @@ class AttributeSelector(CuteMixin, metaclass=MetaCute):
 #  QCss::AttributeSelector, which 'QList[AttributeSelector]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QCss::AttributeSelector.
-QList.createKind(
+QList.createSpecialization(
     AttributeSelector, 'value',
     make='ritual_list_make_QCss__AttributeSelector',
     add='ritual_list_add_QCss__AttributeSelector',

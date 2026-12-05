@@ -426,7 +426,8 @@ class QAccessibleTableCornerButton(QAccessibleInterface):
         QAccessibleTableCornerButton, lambda: Rituals.callFrom(
             'QtWidgets',
             'ritual_ZN28QAccessibleTableCornerButtonC1EP17QAbstractItemView',
-            self._addressOf(view_)))
+            self._addressOf(view_),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

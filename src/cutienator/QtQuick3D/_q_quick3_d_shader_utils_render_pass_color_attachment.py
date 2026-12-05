@@ -143,7 +143,8 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN44QQuick3DShaderUtilsRenderPassColorAttachment2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,7 +315,8 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
         QQuick3DShaderUtilsRenderPassColorAttachment,
         lambda: Rituals.callFrom(
             'QtQuick3D',
-            'ritual_ZN44QQuick3DShaderUtilsRenderPassColorAttachmentC1Ev'))
+            'ritual_ZN44QQuick3DShaderUtilsRenderPassColorAttachmentC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

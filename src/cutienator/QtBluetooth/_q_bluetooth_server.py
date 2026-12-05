@@ -153,7 +153,8 @@ class QBluetoothServer(QObject):
     #  QString QBluetoothServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN16QBluetoothServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,7 +449,9 @@ class QBluetoothServer(QObject):
     self._noteCreation(QBluetoothServer, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN16QBluetoothServerC1EN21QBluetoothServiceInfo8ProtocolEP7'
-        'QObject', serverType.value, self._addressOf(parent, 'QObject')))
+        'QObject',
+        serverType.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

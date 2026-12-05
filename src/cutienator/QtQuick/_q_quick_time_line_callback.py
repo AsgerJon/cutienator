@@ -227,7 +227,8 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTimeLineCallback::QQuickTimeLineCallback()
     self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickTimeLineCallbackC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickTimeLineCallbackC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, o: QQuickTimeLineCallback) -> None:
@@ -250,7 +251,8 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
     #      QQuickTimeLineCallback &o)
     self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QQuickTimeLineCallbackC1ERKS_',
-        self._valueOf(o)))
+        self._valueOf(o),
+    ))
 
   @overload(QQuickTimeLineObject, int)
   @overload(QQuickTimeLineObject, NoneType)
@@ -298,7 +300,9 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickTimeLineCallback, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickTimeLineCallbackC1EP20QQuickTimeLineObjectPFvPvES'
-        '2_', self._addressOf(b), f, d[0]))
+        '2_',
+        self._addressOf(b), f, d[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -32,6 +32,15 @@
     ],
     "ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob18m_renderPassFilter": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob26materialToPassAndParameterEv": [
+      "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob10setHandlesEOSt6vectorIN8Qt3DCore7QHandleINS0_8MaterialEEESaIS6_EE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob10setHandlesERKSt6vectorIN8Qt3DCore7QHandleINS0_8MaterialEEESaIS6_EE": [
+      "nothing", "address", "address"
     ]
   }
 }

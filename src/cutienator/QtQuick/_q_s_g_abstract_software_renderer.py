@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from . import QSGNode, QSGRenderer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -65,10 +65,10 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
   'renderableNodes', 'nodeAdded', 'nodeRemoved', 'nodeGeometryUpdated',
   'nodeMaterialUpdated', 'nodeMatrixUpdated', 'nodeOpacityUpdated'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSGAbstractSoftwareRenderer that Python can read are attributes, 8 in all:
-  'm_renderableNodes', 'm_background', 'm_dirtyRegion', 'm_obscuredRegion',
-  'm_devicePixelRatio', 'm_isOpaque', 'm_clearColorEnabled', 'm_nodeUpdater';
-  see the section 'NAMESPACE'.
+  QSGAbstractSoftwareRenderer that Python can read are attributes, 9 in all:
+  'm_nodes', 'm_renderableNodes', 'm_background', 'm_dirtyRegion',
+  'm_obscuredRegion', 'm_devicePixelRatio', 'm_isOpaque',
+  'm_clearColorEnabled', 'm_nodeUpdater'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +126,7 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_nodes = Field()
   m_renderableNodes = Field()
   m_background = Field()
   m_dirtyRegion = Field()
@@ -140,6 +141,22 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodes.GET
+  def _getM_nodes(self) -> QHash[QSGNode, QSGSoftwareRenderableNode]:
+    """
+    Reads Qt's data member 'QHash<QSGNode *, QSGSoftwareRenderableNode *>
+    QSGAbstractSoftwareRenderer::m_nodes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGAbstractSoftwareRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QSGNode *, QSGSoftwareRenderableNode *>
+    #      QSGAbstractSoftwareRenderer::m_nodes
+    address = self.uglySide.call(
+        'ritual_get_27QSGAbstractSoftwareRenderer7m_nodes',
+    )
+    from . import QSGSoftwareRenderableNode
+    return QHash[QSGNode, QSGSoftwareRenderableNode]._cuteInside(address, self)
 
   @m_renderableNodes.GET
   def _getM_renderableNodes(self) -> QList[QSGSoftwareRenderableNode]:
@@ -336,6 +353,29 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodes.SET
+  def _setM_nodes(
+      self,
+      value: QHash[QSGNode, QSGSoftwareRenderableNode],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSGNode *, QSGSoftwareRenderableNode *>
+    QSGAbstractSoftwareRenderer::m_nodes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGSoftwareRenderableNode
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSGNode, QSGSoftwareRenderableNode](value)
+    if not isinstance(value, QHash[QSGNode, QSGSoftwareRenderableNode]):
+      raise TypeException(
+          'm_nodes', value, QHash[QSGNode, QSGSoftwareRenderableNode])
+    #  writes the data member QHash<QSGNode *, QSGSoftwareRenderableNode *>
+    #      QSGAbstractSoftwareRenderer::m_nodes
+    self.uglySide.call(
+        'ritual_set_27QSGAbstractSoftwareRenderer7m_nodes',
+        self._valueOf(value),
+    )
 
   @m_renderableNodes.SET
   def _setM_renderableNodes(
@@ -583,7 +623,8 @@ class QSGAbstractSoftwareRenderer(QSGRenderer):
     self._noteCreation(QSGAbstractSoftwareRenderer, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QSGAbstractSoftwareRendererC1EP16QSGRenderContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

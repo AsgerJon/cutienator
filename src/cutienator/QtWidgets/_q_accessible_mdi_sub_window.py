@@ -324,7 +324,8 @@ class QAccessibleMdiSubWindow(QAccessibleWidgetV2):
     #  QAccessibleMdiSubWindow::QAccessibleMdiSubWindow(QWidget *widget)
     self._noteCreation(QAccessibleMdiSubWindow, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QAccessibleMdiSubWindowC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

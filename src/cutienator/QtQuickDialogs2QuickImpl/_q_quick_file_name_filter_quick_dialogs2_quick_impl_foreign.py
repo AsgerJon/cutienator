@@ -166,7 +166,8 @@ class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=Met
         lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
             'ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1'
-            'Ev'))
+            'Ev',
+        ))
 
   @overload(THIS)
   def __init__(
@@ -199,7 +200,9 @@ class QQuickFileNameFilterQuickDialogs2QuickImplForeign(CuteMixin, metaclass=Met
         lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
             'ritual_ZN49QQuickFileNameFilterQuickDialogs2QuickImplForeignC1'
-            'ERKS_', self._valueOf(other)))
+            'ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -255,7 +255,8 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QHostInfoCache.QHostInfoCacheElement, lambda: Rituals.callFrom(
               'QtNetwork',
-              'ritual_ZN14QHostInfoCache21QHostInfoCacheElementC1Ev'))
+              'ritual_ZN14QHostInfoCache21QHostInfoCacheElementC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHostInfoCache.QHostInfoCacheElement) -> None:
@@ -281,7 +282,8 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
           QHostInfoCache.QHostInfoCacheElement, lambda: Rituals.callFrom(
               'QtNetwork',
               'ritual_ZN14QHostInfoCache21QHostInfoCacheElementC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,7 +385,8 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
     """
     #  QHostInfoCache::QHostInfoCache()
     self._noteCreation(QHostInfoCache, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN14QHostInfoCacheC1Ev'))
+        'QtNetwork', 'ritual_ZN14QHostInfoCacheC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

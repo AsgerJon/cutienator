@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -244,7 +245,8 @@ class ChannelComponent(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ChannelComponent::ChannelComponent()
     self._noteCreation(ChannelComponent, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ChannelComponent) -> None:
@@ -269,7 +271,8 @@ class ChannelComponent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ChannelComponent, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation16ChannelComponentC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,3 +317,17 @@ class ChannelComponent(CuteMixin, metaclass=MetaCute):
         'nObject',
         self._valueOf(json),
     )
+
+
+#  Qt's 'QList<Qt3DAnimation::Animation::ChannelComponent>': the list of
+#  Qt3DAnimation::Animation::ChannelComponent, which
+#  'QList[ChannelComponent]' gives. It is made here, so that there is one as
+#  soon as there can be a Qt3DAnimation::Animation::ChannelComponent.
+QList.createSpecialization(
+    ChannelComponent, 'value',
+    make='ritual_list_make_Qt3DAnimation__Animation__ChannelComponent',
+    add='ritual_list_add_Qt3DAnimation__Animation__ChannelComponent',
+    size='ritual_list_size_Qt3DAnimation__Animation__ChannelComponent',
+    at='ritual_list_at_Qt3DAnimation__Animation__ChannelComponent',
+    drop='ritual_list_drop_Qt3DAnimation__Animation__ChannelComponent',
+)

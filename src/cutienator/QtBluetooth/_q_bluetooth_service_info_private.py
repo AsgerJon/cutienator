@@ -20,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObject
+from ..QtCore import QMap, QObject
 from . import QBluetoothServiceInfo, QBluetoothUuid
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,9 +49,9 @@ class QBluetoothServiceInfoPrivate(QObject):
   'protocolDescriptor', 'serverChannel'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's QBluetoothServiceInfoPrivate that Python can read are
-  attributes, 6 in all: 'deviceInfo', 'service', 'serviceRecord',
-  'currentLocalAdapter', 'profilePath', 'registered'; see the section
-  'NAMESPACE'.
+  attributes, 7 in all: 'deviceInfo', 'attributes', 'service',
+  'serviceRecord', 'currentLocalAdapter', 'profilePath', 'registered'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,6 +116,7 @@ class QBluetoothServiceInfoPrivate(QObject):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   deviceInfo = Field()
+  attributes = Field()
   service = Field()
   serviceRecord = Field()
   currentLocalAdapter = Field()
@@ -144,6 +145,23 @@ class QBluetoothServiceInfoPrivate(QObject):
     )
     from . import QBluetoothDeviceInfo
     return QBluetoothDeviceInfo._cuteInside(address, self)
+
+  @attributes.GET
+  def _getAttributes(self) -> QMap['quint16', QVariant]:
+    """
+    Reads Qt's data member 'QMap<quint16, QVariant>
+    QBluetoothServiceInfoPrivate::attributes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QBluetoothServiceInfoPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<quint16, QVariant>
+    #      QBluetoothServiceInfoPrivate::attributes
+    address = self.uglySide.call(
+        'ritual_get_28QBluetoothServiceInfoPrivate10attributes',
+    )
+    from ..QtCore import QVariant
+    return QMap['quint16', QVariant]._cuteInside(address, self)
 
   @service.GET
   def _getService(
@@ -301,6 +319,25 @@ class QBluetoothServiceInfoPrivate(QObject):
     #      QBluetoothServiceInfoPrivate::deviceInfo
     self.uglySide.call(
         'ritual_set_28QBluetoothServiceInfoPrivate10deviceInfo',
+        self._valueOf(value),
+    )
+
+  @attributes.SET
+  def _setAttributes(self, value: QMap['quint16', QVariant]) -> None:
+    """
+    Writes Qt's data member 'QMap<quint16, QVariant>
+    QBluetoothServiceInfoPrivate::attributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap['quint16', QVariant](value)
+    if not isinstance(value, QMap['quint16', QVariant]):
+      raise TypeException('attributes', value, QMap['quint16', QVariant])
+    #  writes the data member QMap<quint16, QVariant>
+    #      QBluetoothServiceInfoPrivate::attributes
+    self.uglySide.call(
+        'ritual_set_28QBluetoothServiceInfoPrivate10attributes',
         self._valueOf(value),
     )
 

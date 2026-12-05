@@ -48,6 +48,9 @@
     ],
     "ritual_list_drop_QQuickGraphsScatter__InsertRemoveRecord": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordD1Ev": [
+      "nothing", "address"
     ]
   }
 }

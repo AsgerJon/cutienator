@@ -412,7 +412,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QModelIndex)
   def __eq__(self, rhs: QModelIndex) -> bool:
@@ -434,7 +435,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -465,7 +467,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QModelIndex)
   def __ne__(self, rhs: QModelIndex) -> bool:
@@ -487,7 +490,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -518,7 +522,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QModelIndex)
   def __lt__(self, rhs: QModelIndex) -> bool:
@@ -540,7 +545,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -571,7 +577,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QModelIndex)
   def __gt__(self, rhs: QModelIndex) -> bool:
@@ -593,7 +600,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -624,7 +632,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QModelIndex)
   def __le__(self, rhs: QModelIndex) -> bool:
@@ -646,7 +655,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -677,7 +687,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK21QPersistentModelIndexS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QModelIndex)
   def __ge__(self, rhs: QModelIndex) -> bool:
@@ -699,7 +710,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK21QPersistentModelIndexRK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -735,7 +747,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QPersistentModelIndex &a1)
     address = Rituals.callFrom(
         'QtCore', 'ritual_Zls6QDebugRK21QPersistentModelIndex',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -764,7 +777,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QPersistentModelIndex::QPersistentModelIndex()
     self._noteCreation(QPersistentModelIndex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QPersistentModelIndexC1Ev'))
+        'QtCore', 'ritual_ZN21QPersistentModelIndexC1Ev',
+    ))
 
   @overload(QModelIndex)
   def __init__(self, index: QModelIndex) -> None:
@@ -786,7 +800,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #  QPersistentModelIndex::QPersistentModelIndex(const QModelIndex &index)
     self._noteCreation(QPersistentModelIndex, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QPersistentModelIndexC1ERK11QModelIndex',
-        self._valueOf(index)))
+        self._valueOf(index),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPersistentModelIndex) -> None:
@@ -809,7 +824,8 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndex &other)
     self._noteCreation(QPersistentModelIndex, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QPersistentModelIndexC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -878,7 +894,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPersistentModelIndex>': the list of QPersistentModelIndex,
 #  which 'QList[QPersistentModelIndex]' gives. It is made here, so that there
 #  is one as soon as there can be a QPersistentModelIndex.
-QList.createKind(
+QList.createSpecialization(
     QPersistentModelIndex, 'value',
     make='ritual_list_make_QPersistentModelIndex',
     add='ritual_list_add_QPersistentModelIndex',
@@ -891,7 +907,7 @@ QList.createKind(
 #  Qt's 'QSet<QPersistentModelIndex>': the set of QPersistentModelIndex,
 #  which 'QSet[QPersistentModelIndex]' gives. It is made here, so that there
 #  is one as soon as there can be a QPersistentModelIndex.
-QSet.createKind(
+QSet.createSpecialization(
     QPersistentModelIndex, 'value',
     make='ritual_qset_make_QPersistentModelIndex',
     add='ritual_qset_add_QPersistentModelIndex',

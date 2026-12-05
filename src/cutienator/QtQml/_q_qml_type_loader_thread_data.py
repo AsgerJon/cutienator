@@ -45,6 +45,14 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
   'modulesForWhichPluginsHaveBeenProcessed', 'initializedPlugins'; see the
   section 'NAMESPACE'.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member ChecksumCache
+    QQmlTypeLoaderThreadData::checksumCache': a map of 'QHash<unsigned long
+    long, QByteArray>', whose class has no rituals of that map, so its cute
+    class makes no kind of map of it.
+
   What has no ritual
   ------------------
 
@@ -311,8 +319,8 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
       #  QQmlTypeLoaderThreadData::QmldirInfo::QmldirInfo()
       self._noteCreation(
           QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1Ev'))
+              'QtQml', 'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypeLoaderThreadData.QmldirInfo) -> None:
@@ -338,7 +346,8 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
           QQmlTypeLoaderThreadData.QmldirInfo, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN24QQmlTypeLoaderThreadData10QmldirInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,7 +501,8 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTypeLoaderThreadData::QQmlTypeLoaderThreadData()
     self._noteCreation(QQmlTypeLoaderThreadData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN24QQmlTypeLoaderThreadDataC1Ev'))
+        'QtQml', 'ritual_ZN24QQmlTypeLoaderThreadDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

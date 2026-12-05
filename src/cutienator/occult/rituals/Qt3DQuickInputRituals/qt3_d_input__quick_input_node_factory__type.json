@@ -26,6 +26,9 @@
     ],
     "ritual_set_9Qt3DInput21QuickInputNodeFactory4Type8resolved": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN9Qt3DInput21QuickInputNodeFactory4TypeD1Ev": [
+      "nothing", "address"
     ]
   }
 }

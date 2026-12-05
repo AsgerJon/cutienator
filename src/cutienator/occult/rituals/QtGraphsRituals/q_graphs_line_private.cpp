@@ -274,3 +274,25 @@ void ritual_set_18QGraphsLinePrivate6m_bits(
     const QGraphsLinePrivate::QGraphsLineCustomField *value) {
   self->m_bits = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool operator==(const QGraphsLinePrivate &lhs, const QGraphsLinePrivate
+//      &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZeqRK18QGraphsLinePrivateS1_(
+    const QGraphsLinePrivate *lhs,
+    const QGraphsLinePrivate *rhs) {
+  return operator==(*lhs, *rhs);
+}
+
+//  bool operator!=(const QGraphsLinePrivate &lhs, const QGraphsLinePrivate
+//      &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZneRK18QGraphsLinePrivateS1_(
+    const QGraphsLinePrivate *lhs,
+    const QGraphsLinePrivate *rhs) {
+  return operator!=(*lhs, *rhs);
+}

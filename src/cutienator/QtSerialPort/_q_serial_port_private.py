@@ -122,7 +122,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     #  size_t QSerialPortPrivate::_qt_property_error_offset()
     return Rituals.callFrom(
         'QtSerialPort',
-        'ritual_ZN18QSerialPortPrivate25_qt_property_error_offsetEv')
+        'ritual_ZN18QSerialPortPrivate25_qt_property_error_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_dataBits_offset() -> int:
@@ -135,7 +136,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     #  size_t QSerialPortPrivate::_qt_property_dataBits_offset()
     return Rituals.callFrom(
         'QtSerialPort',
-        'ritual_ZN18QSerialPortPrivate28_qt_property_dataBits_offsetEv')
+        'ritual_ZN18QSerialPortPrivate28_qt_property_dataBits_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_parity_offset() -> int:
@@ -148,7 +150,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     #  size_t QSerialPortPrivate::_qt_property_parity_offset()
     return Rituals.callFrom(
         'QtSerialPort',
-        'ritual_ZN18QSerialPortPrivate26_qt_property_parity_offsetEv')
+        'ritual_ZN18QSerialPortPrivate26_qt_property_parity_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_stopBits_offset() -> int:
@@ -161,7 +164,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     #  size_t QSerialPortPrivate::_qt_property_stopBits_offset()
     return Rituals.callFrom(
         'QtSerialPort',
-        'ritual_ZN18QSerialPortPrivate28_qt_property_stopBits_offsetEv')
+        'ritual_ZN18QSerialPortPrivate28_qt_property_stopBits_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_flowControl_offset() -> int:
@@ -175,7 +179,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     #  size_t QSerialPortPrivate::_qt_property_flowControl_offset()
     return Rituals.callFrom(
         'QtSerialPort',
-        'ritual_ZN18QSerialPortPrivate31_qt_property_flowControl_offsetEv')
+        'ritual_ZN18QSerialPortPrivate31_qt_property_flowControl_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_isBreakEnabled_offset() -> int:
@@ -190,7 +195,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     return Rituals.callFrom(
         'QtSerialPort',
         'ritual_ZN18QSerialPortPrivate34_qt_property_isBreakEnabled_offsetE'
-        'v')
+        'v',
+    )
 
   @staticmethod
   @overload(int)
@@ -211,7 +217,9 @@ class QSerialPortPrivate(QIODevicePrivate):
     #  qint32 QSerialPortPrivate::settingFromBaudRate(qint32 baudRate)
     return Rituals.callFrom(
         'QtSerialPort',
-        'ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi', baudRate)
+        'ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi',
+        baudRate,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,7 +926,8 @@ class QSerialPortPrivate(QIODevicePrivate):
     """
     #  QSerialPortPrivate::QSerialPortPrivate()
     self._noteCreation(QSerialPortPrivate, lambda: Rituals.callFrom(
-        'QtSerialPort', 'ritual_ZN18QSerialPortPrivateC1Ev'))
+        'QtSerialPort', 'ritual_ZN18QSerialPortPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

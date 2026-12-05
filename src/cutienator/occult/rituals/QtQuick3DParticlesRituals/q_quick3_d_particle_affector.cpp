@@ -755,3 +755,96 @@ void ritual_list_drop_QQuick3DParticleAffector_ptr(
     QList<QQuick3DParticleAffector *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<QQuick3DParticle *, QMetaObject::Connection>
+//      QQuick3DParticleAffector::m_connections
+extern "C" Q_DECL_EXPORT
+QMap<QQuick3DParticle *, QMetaObject::Connection> *ritual_get_24QQuick3DParticleAffector13m_connections(
+    QQuick3DParticleAffector *self) {
+  return &self->m_connections;
+}
+
+//  writes the data member QMap<QQuick3DParticle *, QMetaObject::Connection>
+//      QQuick3DParticleAffector::m_connections
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleAffector13m_connections(
+    QQuick3DParticleAffector *self,
+    const QMap<QQuick3DParticle *, QMetaObject::Connection> *value) {
+  self->m_connections = *value;
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>:
+//      QMap<QQuick3DParticleAffector *, QMetaObject::Connection>()
+extern "C" Q_DECL_EXPORT
+QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *ritual_map_make_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection() {
+  return new QMap<QQuick3DParticleAffector *, QMetaObject::Connection>();
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>: insert(const
+//      Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
+    QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self,
+    QQuick3DParticleAffector *key,
+    const QMetaObject::Connection *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self) {
+  return self->size();
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleAffector *ritual_map_key_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_value_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self,
+    long long index) {
+  return new QMetaObject::Connection(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>: contains(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self,
+    QQuick3DParticleAffector *key) {
+  return self->contains(key);
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>: value(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_get_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self,
+    QQuick3DParticleAffector *key) {
+  return new QMetaObject::Connection(self->value(key));
+}
+
+//  QMap<QQuick3DParticleAffector *, QMetaObject::Connection>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
+    QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self) {
+  delete self;
+}

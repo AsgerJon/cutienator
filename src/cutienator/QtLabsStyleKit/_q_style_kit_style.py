@@ -143,7 +143,8 @@ class QStyleKitStyle(QCommonStyle):
     #  QString QStyleKitStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -692,7 +693,8 @@ class QStyleKitStyle(QCommonStyle):
     """
     #  QStyleKitStyle::QStyleKitStyle()
     self._noteCreation(QStyleKitStyle, lambda: Rituals.callFrom(
-        'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyleC1Ev'))
+        'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyleC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, filePath: str) -> None:
@@ -710,8 +712,8 @@ class QStyleKitStyle(QCommonStyle):
     """
     #  QStyleKitStyle::QStyleKitStyle(const QString &filePath)
     self._noteCreation(QStyleKitStyle, lambda: Rituals.callFrom(
-        'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyleC1ERK7QString',
-        filePath))
+        'QtLabsStyleKit', 'ritual_ZN14QStyleKitStyleC1ERK7QString', filePath,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

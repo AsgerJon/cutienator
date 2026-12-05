@@ -383,7 +383,8 @@ class QQuickWindowPrivate(QWindowPrivate):
       #  QQuickWindowPrivate::Redirect::Redirect()
       self._noteCreation(
           QQuickWindowPrivate.Redirect, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN19QQuickWindowPrivate8RedirectC1Ev'))
+              'QtQuick', 'ritual_ZN19QQuickWindowPrivate8RedirectC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickWindowPrivate.Redirect) -> None:
@@ -408,7 +409,8 @@ class QQuickWindowPrivate(QWindowPrivate):
       self._noteCreation(
           QQuickWindowPrivate.Redirect, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN19QQuickWindowPrivate8RedirectC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +463,8 @@ class QQuickWindowPrivate(QWindowPrivate):
     #  QQuickWindowPrivate *QQuickWindowPrivate::get(QQuickWindow *c)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickWindowPrivate3getEP12QQuickWindow',
-        CuteMixin._addressOf(c))
+        CuteMixin._addressOf(c),
+    )
     return QQuickWindowPrivate._cuteAt(address)
 
   @staticmethod
@@ -495,7 +498,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate11data_appendEP16QQmlListPropertyI7Q'
-        'ObjectEPS1_', property, CuteMixin._addressOf(o, 'QObject'))
+        'ObjectEPS1_',
+        property, CuteMixin._addressOf(o, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -521,7 +526,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate10data_countEP16QQmlListPropertyI7QO'
-        'bjectE', property)
+        'bjectE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -557,7 +564,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate7data_atEP16QQmlListPropertyI7QObjec'
-        'tEx', property, i)
+        'tEx',
+        property, i,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -584,7 +593,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate10data_clearEP16QQmlListPropertyI7QO'
-        'bjectE', property)
+        'bjectE',
+        property,
+    )
 
   @staticmethod
   @overload(int)
@@ -610,7 +621,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate15data_removeLastEP16QQmlListPropert'
-        'yI7QObjectE', property)
+        'yI7QObjectE',
+        property,
+    )
 
   @staticmethod
   @overload(str, QString, QString)
@@ -650,8 +663,10 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate25rhiCreationFailureMessageERK7QStri'
-        'ngPS0_S3_', backendName, CuteMixin._addressOf(translatedMessage),
-        CuteMixin._addressOf(untranslatedMessage))
+        'ngPS0_S3_',
+        backendName, CuteMixin._addressOf(translatedMessage),
+        CuteMixin._addressOf(untranslatedMessage),
+    )
 
   @staticmethod
   @overload(object)
@@ -678,7 +693,8 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate29emitBeforeRenderPassRecordingEPv',
-        ud[0])
+        ud[0],
+    )
 
   @staticmethod
   @overload(object)
@@ -705,7 +721,8 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate28emitAfterRenderPassRecordingEPv',
-        ud[0])
+        ud[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2302,7 +2319,8 @@ class QQuickWindowPrivate(QWindowPrivate):
     """
     #  QQuickWindowPrivate::QQuickWindowPrivate()
     self._noteCreation(QQuickWindowPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN19QQuickWindowPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN19QQuickWindowPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2703,7 +2721,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowPrivate22cleanupNodesOnShutdownEP10QQuickIt'
-        'em', CuteMixin._addressOf(item))
+        'em',
+        CuteMixin._addressOf(item),
+    )
 
   @overload(QQuickItem)
   @overload(NoneType)

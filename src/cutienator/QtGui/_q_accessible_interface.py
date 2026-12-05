@@ -15,7 +15,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -576,7 +576,8 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleInterface::QAccessibleInterface()
     self._noteCreation(QAccessibleInterface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QAccessibleInterfaceC1Ev'))
+        'QtGui', 'ritual_ZN20QAccessibleInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -937,11 +938,44 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QAccessibleInterface *>': the list of QAccessibleInterface,
 #  which 'QList[QAccessibleInterface]' gives. It is made here, so that there
 #  is one as soon as there can be a QAccessibleInterface.
-QList.createKind(
+QList.createSpecialization(
     QAccessibleInterface, 'address',
     make='ritual_list_make_QAccessibleInterface_ptr',
     add='ritual_list_add_QAccessibleInterface_ptr',
     size='ritual_list_size_QAccessibleInterface_ptr',
     at='ritual_list_at_QAccessibleInterface_ptr',
     drop='ritual_list_drop_QAccessibleInterface_ptr',
+)
+
+
+#  Qt's 'QHash<QAccessible::Id, QAccessibleInterface *>', which
+#  'QHash['quint32', QAccessibleInterface]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+QHash.createSpecialization(
+    'quint32', QAccessibleInterface, 'address',
+    make='ritual_map_make_QHash_quint32_QAccessibleInterface_ptr',
+    put='ritual_map_put_QHash_quint32_QAccessibleInterface_ptr',
+    size='ritual_map_size_QHash_quint32_QAccessibleInterface_ptr',
+    key='ritual_map_key_QHash_quint32_QAccessibleInterface_ptr',
+    value='ritual_map_value_QHash_quint32_QAccessibleInterface_ptr',
+    has='ritual_map_has_QHash_quint32_QAccessibleInterface_ptr',
+    get='ritual_map_get_QHash_quint32_QAccessibleInterface_ptr',
+    drop='ritual_map_drop_QHash_quint32_QAccessibleInterface_ptr',
+)
+
+
+#  Qt's 'QHash<QAccessibleInterface *, QAccessible::Id>', which
+#  'QHash[QAccessibleInterface, 'quint32']' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+QHash.createSpecialization(
+    QAccessibleInterface, 'quint32', 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QAccessibleInterface_ptr_quint32',
+    put='ritual_map_put_QHash_QAccessibleInterface_ptr_quint32',
+    size='ritual_map_size_QHash_QAccessibleInterface_ptr_quint32',
+    key='ritual_map_key_QHash_QAccessibleInterface_ptr_quint32',
+    value='ritual_map_value_QHash_QAccessibleInterface_ptr_quint32',
+    has='ritual_map_has_QHash_QAccessibleInterface_ptr_quint32',
+    get='ritual_map_get_QHash_QAccessibleInterface_ptr_quint32',
+    drop='ritual_map_drop_QHash_QAccessibleInterface_ptr_quint32',
 )

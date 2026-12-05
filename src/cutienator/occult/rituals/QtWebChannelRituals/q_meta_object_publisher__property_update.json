@@ -11,6 +11,15 @@
     "ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1Ev": ["address"],
     "ritual_drop_QMetaObjectPublisher_PropertyUpdate__QSet_int": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QMetaObjectPublisher14PropertyUpdateD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_get_20QMetaObjectPublisher14PropertyUpdate15plainProperties": [
+      "address", "address"
+    ],
+    "ritual_set_20QMetaObjectPublisher14PropertyUpdate15plainProperties": [
+      "nothing", "address", "address"
     ]
   }
 }

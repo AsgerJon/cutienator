@@ -280,7 +280,8 @@ class QOAuth2AuthorizationCodeFlowPrivate(QAbstractOAuth2Private):
             'ritual_ZN35QOAuth2AuthorizationCodeFlowPrivateC1ERK4QUrlS2_RK7'
             'QStringP21QNetworkAccessManager',
             self._valueOf(authorizationUrl), self._valueOf(accessTokenUrl),
-            clientIdentifier, self._addressOf(manager)))
+            clientIdentifier, self._addressOf(manager),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

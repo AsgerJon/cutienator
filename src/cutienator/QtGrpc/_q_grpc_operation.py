@@ -13,18 +13,20 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QMultiHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QEvent, QLatin1String, QMetaObject, QMetaType
+  from ..QtCore import QByteArray, QEvent, QLatin1String, QMetaObject
+  from ..QtCore import QMetaType
   from ..QtProtobuf import QProtobufMessage
   from . import QGrpcOperationContext, QGrpcOperationPrivate, QGrpcStatus
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QEvent = WAIT['QEvent']
   QGrpcStatus = WAIT['QGrpcStatus']
   QProtobufMessage = WAIT['QProtobufMessage']
@@ -46,10 +48,12 @@ class QGrpcOperation(QObject):
   -----------
 
   Every function of Qt's QGrpcOperation that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'read', 'method',
-  'isFinished', 'responseMetaType', 'finished', 'cancel', 'context',
-  'writeMessage', 'writesDone', 'd_func', 'event'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  call so far, 17 names in all: 'metaObject', 'tr', 'read', 'metadata',
+  'serverInitialMetadata', 'serverTrailingMetadata', 'method', 'isFinished',
+  'responseMetaType', 'finished', 'serverInitialMetadataReceived', 'cancel',
+  'context', 'writeMessage', 'writesDone', 'd_func', 'event'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,18 +64,6 @@ class QGrpcOperation(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGrpcOperation::~QGrpcOperation()': the destructor: Python never
     removes a C++ QGrpcOperation.
-  - Qt's 'const QHash<QByteArray, QByteArray> &QGrpcOperation::metadata()
-    const': gives 'QHash<QByteArray, QByteArray>', which has no cute class
-    yet.
-  - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcOperation::serverInitialMetadata() const': gives
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-  - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcOperation::serverTrailingMetadata() const': gives
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-  - Qt's 'void QGrpcOperation::serverInitialMetadataReceived(const
-    QMultiHash<QByteArray, QByteArray> &metadata)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcOperation::QGrpcOperation(QtGrpc::RpcDescriptor descriptor,
     const QGrpcCallOptions &options, std::weak_ptr<QAbstractGrpcChannel>
     &&channel)': takes a type Python has no way to hand over yet.
@@ -101,9 +93,8 @@ class QGrpcOperation(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGrpcOperation that has no cute function yet,
-    '__init__', 'metadata', 'serverInitialMetadata',
-    'serverInitialMetadataReceived', 'serverTrailingMetadata', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,7 +141,8 @@ class QGrpcOperation(QObject):
     #  QString QGrpcOperation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN14QGrpcOperation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +210,68 @@ class QGrpcOperation(QObject):
         'ritual_ZNK14QGrpcOperation4readEP16QProtobufMessage',
         self._addressOf(message),
     )
+
+  def metadata(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QHash<QByteArray, QByteArray>
+    &QGrpcOperation::metadata() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcoperation.html#metadata
+
+    Returns
+    -------
+
+    QHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QHash<QByteArray, QByteArray> &QGrpcOperation::metadata() const
+    address = self.uglySide.call('ritual_ZNKR14QGrpcOperation8metadataEv')
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteOwning(address)
+
+  def serverInitialMetadata(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QMultiHash<QByteArray, QByteArray>
+    &QGrpcOperation::serverInitialMetadata() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperation.html#serverInitialMetadata
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QMultiHash<QByteArray, QByteArray>
+    #      &QGrpcOperation::serverInitialMetadata() const
+    address = self.uglySide.call(
+        'ritual_ZNKR14QGrpcOperation21serverInitialMetadataEv',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteOwning(address)
+
+  def serverTrailingMetadata(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QMultiHash<QByteArray, QByteArray>
+    &QGrpcOperation::serverTrailingMetadata() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperation.html#serverTrailingMetadata
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QMultiHash<QByteArray, QByteArray>
+    #      &QGrpcOperation::serverTrailingMetadata() const
+    address = self.uglySide.call(
+        'ritual_ZNKR14QGrpcOperation22serverTrailingMetadataEv',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteOwning(address)
 
   def method(self) -> QLatin1String:
     """
@@ -354,6 +408,34 @@ class QGrpcOperation(QObject):
         self._valueOf(status),
     )
 
+  @overload(QMultiHash[QByteArray, QByteArray])
+  def serverInitialMetadataReceived(
+      self,
+      metadata: QMultiHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Calls Qt's 'void QGrpcOperation::serverInitialMetadataReceived(const
+    QMultiHash<QByteArray, QByteArray> &metadata)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcoperation.html#serverInitialMetadataReceived
+
+    Parameters
+    ----------
+
+    metadata : QMultiHash[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QGrpcOperation::serverInitialMetadataReceived(const
+    #      QMultiHash<QByteArray, QByteArray> &metadata)
+    self.uglySide.call(
+        'ritual_ZN14QGrpcOperation29serverInitialMetadataReceivedERK10QMult'
+        'iHashI10QByteArrayS1_E',
+        self._valueOf(metadata),
+    )
+
   def cancel(self) -> None:
     """
     Calls Qt's 'void QGrpcOperation::cancel()'.
@@ -431,56 +513,3 @@ class QGrpcOperation(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN14QGrpcOperation5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  @staticmethod
-  def metadata(*__, **_) -> Never:
-    """
-    Qt's 'const QHash<QByteArray, QByteArray> &QGrpcOperation::metadata()
-    const': gives 'QHash<QByteArray, QByteArray>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcOperation.metadata' has no cute function yet. Qt's 'const "
-        "QHash<QByteArray, QByteArray> &QGrpcOperation::metadata() const': "
-        "gives 'QHash<QByteArray, QByteArray>', which has no cute class yet."
-    )
-
-  @staticmethod
-  def serverInitialMetadata(*__, **_) -> Never:
-    """
-    Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcOperation::serverInitialMetadata() const': gives
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcOperation.serverInitialMetadata' has no cute function yet. "
-        "Qt's 'const QMultiHash<QByteArray, QByteArray> "
-        "&QGrpcOperation::serverInitialMetadata() const': gives "
-        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
-
-  @staticmethod
-  def serverInitialMetadataReceived(*__, **_) -> Never:
-    """
-    Qt's 'void QGrpcOperation::serverInitialMetadataReceived(const
-    QMultiHash<QByteArray, QByteArray> &metadata)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcOperation.serverInitialMetadataReceived' has no cute "
-        "function yet. Qt's 'void "
-        "QGrpcOperation::serverInitialMetadataReceived(const "
-        "QMultiHash<QByteArray, QByteArray> &metadata)': names "
-        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
-
-  @staticmethod
-  def serverTrailingMetadata(*__, **_) -> Never:
-    """
-    Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcOperation::serverTrailingMetadata() const': gives
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcOperation.serverTrailingMetadata' has no cute function yet. "
-        "Qt's 'const QMultiHash<QByteArray, QByteArray> "
-        "&QGrpcOperation::serverTrailingMetadata() const': gives "
-        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")

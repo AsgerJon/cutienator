@@ -61,6 +61,14 @@
     ],
     "ritual_set_12QQuick3DSkin30m_updatedByNewInverseBindPoses": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_12QQuick3DSkin13m_dirtyJoints": ["address", "address"],
+    "ritual_set_12QQuick3DSkin13m_dirtyJoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQuick3DSkin15m_removedJoints": ["address", "address"],
+    "ritual_set_12QQuick3DSkin15m_removedJoints": [
+      "nothing", "address", "address"
     ]
   }
 }

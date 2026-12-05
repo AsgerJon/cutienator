@@ -124,7 +124,8 @@ class QQuickLabsPlatformFontDialog(QQuickLabsPlatformDialog):
     #      *QQuickLabsPlatformFontDialog::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtLabsPlatform',
-        'ritual_ZN28QQuickLabsPlatformFontDialog20qmlExtendedNamespaceEv')
+        'ritual_ZN28QQuickLabsPlatformFontDialog20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

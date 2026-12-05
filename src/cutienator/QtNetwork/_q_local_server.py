@@ -684,7 +684,7 @@ class QLocalServer(QObject):
 #  Qt's 'QList<QLocalServer *>': the list of QLocalServer, which
 #  'QList[QLocalServer]' gives. It is made here, so that there is one as soon
 #  as there can be a QLocalServer.
-QList.createKind(
+QList.createSpecialization(
     QLocalServer, 'address',
     make='ritual_list_make_QLocalServer_ptr',
     add='ritual_list_add_QLocalServer_ptr',

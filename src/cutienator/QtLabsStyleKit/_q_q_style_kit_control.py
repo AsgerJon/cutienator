@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from . import QQSK, QQStyleKitControlState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,8 +50,8 @@ class QQStyleKitControl(QQStyleKitControlState):
   'writeStyleProperty', 'controls', 'controlType'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QQStyleKitControl that Python can read are
-  attributes, 2 in all: 'm_variations', 'm_writtenStates'; see the section
-  'NAMESPACE'.
+  attributes, 3 in all: 'm_variations', 'm_storage', 'm_writtenStates'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +111,7 @@ class QQStyleKitControl(QQStyleKitControlState):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_variations = Field()
+  m_storage = Field()
   m_writtenStates = Field()
 
   #  Virtual Variables
@@ -134,6 +135,20 @@ class QQStyleKitControl(QQStyleKitControlState):
     )
     from . import QQStyleKitVariation
     return QList[QQStyleKitVariation]._cuteInside(address, self)
+
+  @m_storage.GET
+  def _getM_storage(self) -> QHash['quint32', QVariant]:
+    """
+    Reads Qt's data member 'QQStyleKitPropertyStorage
+    QQStyleKitControl::m_storage' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQStyleKitControl. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQStyleKitPropertyStorage
+    #      QQStyleKitControl::m_storage
+    address = self.uglySide.call('ritual_get_17QQStyleKitControl9m_storage')
+    from ..QtCore import QVariant
+    return QHash['quint32', QVariant]._cuteInside(address, self)
 
   @m_writtenStates.GET
   def _getM_writtenStates(self) -> QQSK.State:
@@ -244,6 +259,24 @@ class QQStyleKitControl(QQStyleKitControlState):
         'ritual_set_17QQStyleKitControl12m_variations', self._valueOf(value),
     )
 
+  @m_storage.SET
+  def _setM_storage(self, value: QHash['quint32', QVariant]) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitPropertyStorage
+    QQStyleKitControl::m_storage'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QVariant](value)
+    if not isinstance(value, QHash['quint32', QVariant]):
+      raise TypeException('m_storage', value, QHash['quint32', QVariant])
+    #  writes the data member QQStyleKitPropertyStorage
+    #      QQStyleKitControl::m_storage
+    self.uglySide.call(
+        'ritual_set_17QQStyleKitControl9m_storage', self._valueOf(value),
+    )
+
   @m_writtenStates.SET
   def _setM_writtenStates(self, value: QQSK.State) -> None:
     """
@@ -342,3 +375,19 @@ class QQStyleKitControl(QQStyleKitControlState):
         "QQStyleKitControl::variations()': leans on "
         "'QQStyleKitDebug::groupBeingRead', which Qt's source does not mark "
         "for use from outside Qt and has no code for that could be taken.")
+
+
+#  Qt's 'QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>', which
+#  'QHash['quint32', QQStyleKitControl]' gives. It is completed here, in the
+#  file of the class whose rituals it has.
+QHash.createSpecialization(
+    'quint32', QQStyleKitControl, 'address',
+    make='ritual_map_make_QHash_quint32_QQStyleKitControl_ptr',
+    put='ritual_map_put_QHash_quint32_QQStyleKitControl_ptr',
+    size='ritual_map_size_QHash_quint32_QQStyleKitControl_ptr',
+    key='ritual_map_key_QHash_quint32_QQStyleKitControl_ptr',
+    value='ritual_map_value_QHash_quint32_QQStyleKitControl_ptr',
+    has='ritual_map_has_QHash_quint32_QQStyleKitControl_ptr',
+    get='ritual_map_get_QHash_quint32_QQStyleKitControl_ptr',
+    drop='ritual_map_drop_QHash_quint32_QQStyleKitControl_ptr',
+)

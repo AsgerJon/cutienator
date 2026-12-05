@@ -1168,3 +1168,27 @@ void ritual_set_18QTextStreamPrivate11generateBOM(
     bool value) {
   self->generateBOM = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_LINUX)
+//  void QTextStreamPrivate::writePadding(qsizetype len)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QTextStreamPrivate12writePaddingEx(
+    QTextStreamPrivate *self,
+    qsizetype len) {
+  self->writePadding(len);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  bool QTextStreamPrivate::fillReadBuffer(qint64 maxBytes)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18QTextStreamPrivate14fillReadBufferEx(
+    QTextStreamPrivate *self,
+    qint64 maxBytes) {
+  return self->fillReadBuffer(maxBytes);
+}
+#endif  // defined(Q_OS_LINUX)

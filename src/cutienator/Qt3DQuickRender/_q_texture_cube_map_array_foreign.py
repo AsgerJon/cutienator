@@ -137,7 +137,8 @@ class QTextureCubeMapArrayForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QTextureCubeMapArrayForeign::QTextureCubeMapArrayForeign()
     self._noteCreation(QTextureCubeMapArrayForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN27QTextureCubeMapArrayForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN27QTextureCubeMapArrayForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextureCubeMapArrayForeign) -> None:
@@ -160,7 +161,8 @@ class QTextureCubeMapArrayForeign(CuteMixin, metaclass=MetaCute):
     #      QTextureCubeMapArrayForeign &other)
     self._noteCreation(QTextureCubeMapArrayForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN27QTextureCubeMapArrayForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

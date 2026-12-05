@@ -28,3 +28,20 @@ void ritual_set_19QContactsPermission9ShortData4mode(
 
 #endif  // QT_CONFIG(permissions)
 #endif  // QT_CONFIG(permissions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(permissions)
+#if QT_CONFIG(permissions)
+
+//  QContactsPermission::ShortData::~ShortData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QContactsPermission9ShortDataD1Ev(
+    QContactsPermission::ShortData *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(permissions)
+#endif  // QT_CONFIG(permissions)

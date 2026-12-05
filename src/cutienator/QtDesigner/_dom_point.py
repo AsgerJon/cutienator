@@ -262,7 +262,8 @@ class DomPoint(CuteMixin, metaclass=MetaCute):
     """
     #  DomPoint::DomPoint()
     self._noteCreation(DomPoint, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN8DomPointC1Ev'))
+        'QtDesigner', 'ritual_ZN8DomPointC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -153,7 +153,8 @@ class QGrpcClientBase(QObject):
     #  QString QGrpcClientBase::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN15QGrpcClientBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QGrpcOperation, QMetaType)
@@ -186,8 +187,10 @@ class QGrpcClientBase(QObject):
     Rituals.callFrom(
         'QtGrpc',
         'ritual_ZN15QGrpcClientBase28setOperationResponseMetaTypeEP14QGrpcO'
-        'peration9QMetaType', CuteMixin._addressOf(operation),
-        CuteMixin._valueOf(responseMetaType))
+        'peration9QMetaType',
+        CuteMixin._addressOf(operation),
+        CuteMixin._valueOf(responseMetaType),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +285,8 @@ class QGrpcClientBase(QObject):
     #      *parent)
     self._noteCreation(QGrpcClientBase, lambda: Rituals.callFrom(
         'QtGrpc', 'ritual_ZN15QGrpcClientBaseC1E13QLatin1StringP7QObject',
-        self._valueOf(service), self._addressOf(parent, 'QObject')))
+        self._valueOf(service), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

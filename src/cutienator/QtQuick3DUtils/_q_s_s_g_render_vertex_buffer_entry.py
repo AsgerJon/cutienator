@@ -294,8 +294,9 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN27QSSGRenderVertexBufferEntryC1ERK10QByteArray23QSSGRende'
-        'rComponentTypejj', self._valueOf(nm), type.value, numComponents,
-        firstItemOffset))
+        'rComponentTypejj',
+        self._valueOf(nm), type.value, numComponents, firstItemOffset,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -309,7 +310,8 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderVertexBufferEntry::QSSGRenderVertexBufferEntry()
     self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN27QSSGRenderVertexBufferEntryC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN27QSSGRenderVertexBufferEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, inOther: QSSGRenderVertexBufferEntry) -> None:
@@ -332,7 +334,8 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderVertexBufferEntry &inOther)
     self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN27QSSGRenderVertexBufferEntryC1ERKS_',
-        self._valueOf(inOther)))
+        self._valueOf(inOther),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,7 +155,8 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
     #      int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN25QCandlestickSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -755,7 +756,8 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
     self._noteCreation(QCandlestickSeriesPrivate, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN25QCandlestickSeriesPrivateC1EP18QCandlestickSeries',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

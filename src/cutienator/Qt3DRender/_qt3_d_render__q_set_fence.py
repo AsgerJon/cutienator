@@ -139,7 +139,8 @@ class QSetFence(Qt3DRender.QFrameGraphNode):
     #  QString Qt3DRender::QSetFence::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QSetFence2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,7 +267,8 @@ class QSetFence(Qt3DRender.QFrameGraphNode):
     #  Qt3DRender::QSetFence::QSetFence(Qt3DCore::QNode *parent)
     self._noteCreation(QSetFence, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QSetFenceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QSetFencePrivate'])
   @overload(WAIT['Qt3DRender.QSetFencePrivate'], Qt3DCore.QNode)
@@ -300,7 +302,9 @@ class QSetFence(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QSetFence, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender9QSetFenceC1ERNS_16QSetFencePrivateEPN8Qt3DCo'
-        're5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        're5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

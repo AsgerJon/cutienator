@@ -124,7 +124,8 @@ class QClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation13QClipAnimator2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,8 @@ class QClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
     self._noteCreation(QClipAnimator, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation13QClipAnimatorC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DAnimation.QClipAnimatorPrivate'])
   @overload(WAIT['Qt3DAnimation.QClipAnimatorPrivate'], Qt3DCore.QNode)
@@ -306,8 +308,9 @@ class QClipAnimator(Qt3DAnimation.QAbstractClipAnimator):
     self._noteCreation(QClipAnimator, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation13QClipAnimatorC1ERNS_20QClipAnimatorPriva'
-        'teEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'teEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

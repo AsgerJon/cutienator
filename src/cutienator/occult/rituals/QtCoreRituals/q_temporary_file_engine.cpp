@@ -1271,3 +1271,22 @@ void ritual_set_20QTemporaryFileEngine11unnamedFile(
 }
 
 #endif  // QT_CONFIG(temporaryfile)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(temporaryfile)
+
+//  void QTemporaryFileEngine::initialize(const QString &file, quint32 mode,
+//      bool nameIsTemplate)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QTemporaryFileEngine10initializeERK7QStringjb(
+    QTemporaryFileEngine *self,
+    const QString *file,
+    quint32 mode,
+    bool nameIsTemplate) {
+  self->initialize(*file, mode, nameIsTemplate);
+}
+
+#endif  // QT_CONFIG(temporaryfile)

@@ -95,7 +95,8 @@ class QWebEngineGlobalSettingsPrivate(CuteMixin, metaclass=MetaCute):
     #      *QWebEngineGlobalSettingsPrivate::instance()
     address = Rituals.callFrom(
         'QtWebEngineCore',
-        'ritual_ZN31QWebEngineGlobalSettingsPrivate8instanceEv')
+        'ritual_ZN31QWebEngineGlobalSettingsPrivate8instanceEv',
+    )
     return QWebEngineGlobalSettingsPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +231,8 @@ class QWebEngineGlobalSettingsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWebEngineGlobalSettingsPrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
-            'ritual_ZN31QWebEngineGlobalSettingsPrivateC1Ev'))
+            'ritual_ZN31QWebEngineGlobalSettingsPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineGlobalSettingsPrivate) -> None:
@@ -256,7 +258,8 @@ class QWebEngineGlobalSettingsPrivate(CuteMixin, metaclass=MetaCute):
         QWebEngineGlobalSettingsPrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN31QWebEngineGlobalSettingsPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

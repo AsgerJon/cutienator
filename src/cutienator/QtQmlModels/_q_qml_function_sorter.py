@@ -135,7 +135,8 @@ class QQmlFunctionSorter(QQmlSorterBase, QQmlParserStatus):
     #  QString QQmlFunctionSorter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN18QQmlFunctionSorter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +283,8 @@ class QQmlFunctionSorter(QQmlSorterBase, QQmlParserStatus):
     #  QQmlFunctionSorter::QQmlFunctionSorter(QObject *parent)
     self._noteCreation(QQmlFunctionSorter, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN18QQmlFunctionSorterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

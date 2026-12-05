@@ -186,7 +186,9 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
         QOpenGLProgramBinarySupportCheck, lambda: Rituals.callFrom(
             'QtGui',
             'ritual_ZN32QOpenGLProgramBinarySupportCheckC1EP14QOpenGLContex'
-            't', self._addressOf(context)))
+            't',
+            self._addressOf(context),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

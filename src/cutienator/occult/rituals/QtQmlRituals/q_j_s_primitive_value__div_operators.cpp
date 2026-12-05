@@ -25,3 +25,14 @@ extern "C" Q_DECL_EXPORT
 QJSPrimitiveValue::DivOperators *ritual_ZN17QJSPrimitiveValue12DivOperatorsC1Ev() {
   return new QJSPrimitiveValue::DivOperators();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QJSPrimitiveValue::DivOperators::~DivOperators()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QJSPrimitiveValue12DivOperatorsD1Ev(
+    QJSPrimitiveValue::DivOperators *self) {
+  delete self;
+}

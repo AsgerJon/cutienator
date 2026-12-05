@@ -429,7 +429,8 @@ class QCoapSecurityConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapSecurityConfiguration::QCoapSecurityConfiguration()
     self._noteCreation(QCoapSecurityConfiguration, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN26QCoapSecurityConfigurationC1Ev'))
+        'QtCoap', 'ritual_ZN26QCoapSecurityConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCoapSecurityConfiguration) -> None:
@@ -452,7 +453,8 @@ class QCoapSecurityConfiguration(CuteMixin, metaclass=MetaCute):
     #      QCoapSecurityConfiguration &other)
     self._noteCreation(QCoapSecurityConfiguration, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN26QCoapSecurityConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

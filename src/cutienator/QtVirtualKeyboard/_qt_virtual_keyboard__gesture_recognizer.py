@@ -15,14 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QVirtualKeyboardTrace
@@ -51,7 +51,8 @@ class GestureRecognizer(QObject):
 
   Every function of Qt's QtVirtualKeyboard::GestureRecognizer that has a
   ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'recognize'. It can be made from Python, in 1 way; see '__init__'.
+  'recognize'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +66,9 @@ class GestureRecognizer(QObject):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 not a gap.
+  3 of the 8 functions Qt declares: 2 not a gap; 1 the class is abstract, so
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -82,6 +85,9 @@ class GestureRecognizer(QObject):
     QtVirtualKeyboard::GestureRecognizer. Every call on the cute object, and
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
+  - Each name of Qt's QtVirtualKeyboard::GestureRecognizer that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,7 +137,8 @@ class GestureRecognizer(QObject):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard17GestureRecognizer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,18 +154,15 @@ class GestureRecognizer(QObject):
   __take_ritual__ = 'ritual_take_QtVirtualKeyboard_GestureRecognizer'
 
   #  The functions Qt calls itself that QtVirtualKeyboard::GestureRecognizer
-  #  is the first to declare. A class of a program built on it can write one
-  #  anew, and Qt then calls that. For each name: the key C++ knows the
-  #  function by, what it gives, and what it takes.
-  __virtual_functions__ = {
+  #  is the first to declare and that cannot be handed to Python yet, each as
+  #  Qt declares it. A class of a program that writes one of them anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
       'recognize': (
-          ('_ZN17QtVirtualKeyboard17GestureRecognizer9recognizeE5QListIP21Q'
-           'VirtualKeyboardTraceE',
-           ('address', 'map', 'QMap|str|QtCore:QVariant'),
-           (
-               ('address', 'list',
-                'QList|QtVirtualKeyboard:QVirtualKeyboardTrace'),
-           )),
+          'QVariantMap '
+          'QtVirtualKeyboard::GestureRecognizer::recognize(const '
+          'QList<QVirtualKeyboardTrace *>)',
       ),
   }
 
@@ -213,31 +217,19 @@ class GestureRecognizer(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QtVirtualKeyboard::GestureRecognizer::GestureRecognizer(QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtvirtualkeyboard-gesturerecognizer.html
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+    Qt's 'QtVirtualKeyboard::GestureRecognizer::GestureRecognizer(QObject
+    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
-    #  QtVirtualKeyboard::GestureRecognizer::GestureRecognizer(QObject
-    #      *parent)
-    self._noteCreation(GestureRecognizer, lambda: Rituals.callFrom(
-        'QtVirtualKeyboard',
-        'ritual_ZN17QtVirtualKeyboard17GestureRecognizerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+    raise NotImplementedError(
+        "'QtVirtualKeyboard.GestureRecognizer.__init__' has no cute "
+        "function yet. Qt's "
+        "'QtVirtualKeyboard::GestureRecognizer::GestureRecognizer(QObject "
+        "*parent)': the class is abstract, so C++ cannot make one, and the "
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,17 +252,14 @@ class GestureRecognizer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QVirtualKeyboardTrace])
-  @abstract
   def recognize(
       self,
       traceList: QList[QVirtualKeyboardTrace],
   ) -> QMap[str, QVariant]:
     """
-    Qt's 'QVariantMap QtVirtualKeyboard::GestureRecognizer::recognize(const
-    QList<QVirtualKeyboardTrace *> traceList)', an abstract method: a class
-    built on GestureRecognizer writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    Calls Qt's 'QVariantMap
+    QtVirtualKeyboard::GestureRecognizer::recognize(const
+    QList<QVirtualKeyboardTrace *> traceList)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtvirtualkeyboard-gesturerecognizer.html#recognize
@@ -289,3 +278,12 @@ class GestureRecognizer(QObject):
     QMap[str, QVariant]
       A new cute map around the copy Qt gave back. Python owns it.
     """
+    #  QVariantMap QtVirtualKeyboard::GestureRecognizer::recognize(const
+    #      QList<QVirtualKeyboardTrace *> traceList)
+    address = self.uglySide.call(
+        'ritual_ZN17QtVirtualKeyboard17GestureRecognizer9recognizeE5QListIP'
+        '21QVirtualKeyboardTraceE',
+        self._valueOf(traceList),
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteOwning(address)

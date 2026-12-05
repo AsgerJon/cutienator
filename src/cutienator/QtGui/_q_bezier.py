@@ -138,7 +138,8 @@ class QBezier(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QBezier10fromPointsERK7QPointFS2_S2_S2_',
         CuteMixin._valueOf(p1, 'QPointF'), CuteMixin._valueOf(p2, 'QPointF'),
-        CuteMixin._valueOf(p3, 'QPointF'), CuteMixin._valueOf(p4, 'QPointF'))
+        CuteMixin._valueOf(p3, 'QPointF'), CuteMixin._valueOf(p4, 'QPointF'),
+    )
     return QBezier._cuteOwning(address)
 
   @staticmethod
@@ -191,9 +192,10 @@ class QBezier(CuteMixin, metaclass=MetaCute):
     c = ctypes.c_double(c)
     d = ctypes.c_double(d)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBezier12coefficientsEdRdS0_S0_S0_', t,
-        ctypes.addressof(a), ctypes.addressof(b), ctypes.addressof(c),
-        ctypes.addressof(d))
+        'QtGui', 'ritual_ZN7QBezier12coefficientsEdRdS0_S0_S0_',
+        t, ctypes.addressof(a), ctypes.addressof(b), ctypes.addressof(c),
+        ctypes.addressof(d),
+    )
     return a.value, b.value, c.value, d.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -911,7 +913,8 @@ class QBezier(CuteMixin, metaclass=MetaCute):
     """
     #  QBezier::QBezier()
     self._noteCreation(QBezier, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBezierC1Ev'))
+        'QtGui', 'ritual_ZN7QBezierC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBezier) -> None:
@@ -930,7 +933,8 @@ class QBezier(CuteMixin, metaclass=MetaCute):
     """
     #  QBezier::QBezier(const QBezier &other)
     self._noteCreation(QBezier, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBezierC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN7QBezierC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

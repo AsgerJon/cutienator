@@ -388,7 +388,8 @@ class Buffer(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Buffer::Buffer()
     self._noteCreation(Buffer, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6BufferC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6BufferC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

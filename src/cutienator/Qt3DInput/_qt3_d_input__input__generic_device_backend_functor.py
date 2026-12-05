@@ -321,8 +321,9 @@ class GenericDeviceBackendFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(GenericDeviceBackendFunctor, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input27GenericDeviceBackendFunctorC1EPNS_12QIn'
-        'putAspectEPNS0_12InputHandlerE', self._addressOf(inputaspect),
-        self._addressOf(handler)))
+        'putAspectEPNS0_12InputHandlerE',
+        self._addressOf(inputaspect), self._addressOf(handler),
+    ))
 
   @overload(THIS)
   def __init__(self, other: GenericDeviceBackendFunctor) -> None:
@@ -350,7 +351,8 @@ class GenericDeviceBackendFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(GenericDeviceBackendFunctor, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input27GenericDeviceBackendFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

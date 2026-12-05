@@ -5,6 +5,13 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN12QWaveDecoder10RIFFHeaderC1Ev": ["address"]
+    "ritual_ZN12QWaveDecoder10RIFFHeaderC1Ev": ["address"],
+    "ritual_ZN12QWaveDecoder10RIFFHeaderD1Ev": ["nothing", "address"],
+    "ritual_get_12QWaveDecoder10RIFFHeader10descriptor": [
+      "address", "address"
+    ],
+    "ritual_set_12QWaveDecoder10RIFFHeader10descriptor": [
+      "nothing", "address", "address"
+    ]
   }
 }

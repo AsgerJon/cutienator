@@ -106,6 +106,9 @@
     "ritual_get_12ThemeManager12m_controller": ["address", "address"],
     "ritual_set_12ThemeManager12m_controller": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN12ThemeManager30setPredefinedPropertiesToThemeEP8Q3DThemeNS0_5ThemeE": [
+      "nothing", "address", "int"
     ]
   }
 }

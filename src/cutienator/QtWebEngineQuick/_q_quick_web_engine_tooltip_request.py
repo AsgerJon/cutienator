@@ -155,7 +155,8 @@ class QQuickWebEngineTooltipRequest(QObject):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN29QQuickWebEngineTooltipRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,7 +471,8 @@ class QQuickWebEngineTooltipRequest(QObject):
         QQuickWebEngineTooltipRequest, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN29QQuickWebEngineTooltipRequestC1ERK7QStringP7QObject',
-            text, self._addressOf(parent, 'QObject')))
+            text, self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

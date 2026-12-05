@@ -336,3 +336,33 @@ uint ritual_ZNK10Qt3DRender14QPickLineEvent12vertex2IndexEv(
     const Qt3DRender::QPickLineEvent *self) {
   return self->vertex2Index();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *Qt3DRender::QPickLineEvent::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN10Qt3DRender14QPickLineEvent11qt_metacastEPKc(
+    Qt3DRender::QPickLineEvent *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int Qt3DRender::QPickLineEvent::qt_metacall(QMetaObject::Call a0, int a1,
+//      void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender14QPickLineEvent11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::QPickLineEvent *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  Qt3DRender::QPickLineEvent::~QPickLineEvent()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender14QPickLineEventD1Ev(
+    Qt3DRender::QPickLineEvent *self) {
+  delete self;
+}

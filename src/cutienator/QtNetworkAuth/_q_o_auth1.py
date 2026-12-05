@@ -168,7 +168,8 @@ class QOAuth1(QAbstractOAuth):
     #  QString QOAuth1::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN7QOAuth12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def nonce() -> QByteArray:
@@ -219,7 +220,9 @@ class QOAuth1(QAbstractOAuth):
     address = Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN7QOAuth127generateAuthorizationHeaderERK4QMapI7QString8QV'
-        'ariantE', CuteMixin._valueOf(oauthParams))
+        'ariantE',
+        CuteMixin._valueOf(oauthParams),
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -550,7 +553,8 @@ class QOAuth1(QAbstractOAuth):
     self._noteCreation(QOAuth1, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN7QOAuth1C1EP21QNetworkAccessManagerP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject')))
+        self._addressOf(manager), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -572,7 +576,8 @@ class QOAuth1(QAbstractOAuth):
     #  QOAuth1::QOAuth1(QObject *parent)
     self._noteCreation(QOAuth1, lambda: Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN7QOAuth1C1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, str, QNetworkAccessManager)
   @overload(str, str, NoneType)
@@ -619,7 +624,8 @@ class QOAuth1(QAbstractOAuth):
         'QtNetworkAuth',
         'ritual_ZN7QOAuth1C1ERK7QStringS2_P21QNetworkAccessManagerP7QObject',
         clientIdentifier, clientSharedSecret, self._addressOf(manager),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

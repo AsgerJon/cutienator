@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 
 class QSimplexVariable(CuteMixin, metaclass=MetaCute):
@@ -181,7 +181,8 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
     """
     #  QSimplexVariable::QSimplexVariable()
     self._noteCreation(QSimplexVariable, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QSimplexVariableC1Ev'))
+        'QtWidgets', 'ritual_ZN16QSimplexVariableC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QSimplexVariable) -> None:
@@ -201,8 +202,8 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
     """
     #  QSimplexVariable::QSimplexVariable(const QSimplexVariable &a0)
     self._noteCreation(QSimplexVariable, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QSimplexVariableC1ERKS_',
-        self._valueOf(a0)))
+        'QtWidgets', 'ritual_ZN16QSimplexVariableC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,11 +229,28 @@ class QSimplexVariable(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSimplexVariable *>': the list of QSimplexVariable, which
 #  'QList[QSimplexVariable]' gives. It is made here, so that there is one as
 #  soon as there can be a QSimplexVariable.
-QList.createKind(
+QList.createSpecialization(
     QSimplexVariable, 'address',
     make='ritual_list_make_QSimplexVariable_ptr',
     add='ritual_list_add_QSimplexVariable_ptr',
     size='ritual_list_size_QSimplexVariable_ptr',
     at='ritual_list_at_QSimplexVariable_ptr',
     drop='ritual_list_drop_QSimplexVariable_ptr',
+)
+
+
+#  Qt's 'QHash<QSimplexVariable *, qreal>', which 'QHash[QSimplexVariable,
+#  float]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+QHash.createSpecialization(
+    QSimplexVariable, float, 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QSimplexVariable_ptr_qreal',
+    put='ritual_map_put_QHash_QSimplexVariable_ptr_qreal',
+    size='ritual_map_size_QHash_QSimplexVariable_ptr_qreal',
+    key='ritual_map_key_QHash_QSimplexVariable_ptr_qreal',
+    value='ritual_map_value_QHash_QSimplexVariable_ptr_qreal',
+    has='ritual_map_has_QHash_QSimplexVariable_ptr_qreal',
+    get='ritual_map_get_QHash_QSimplexVariable_ptr_qreal',
+    drop='ritual_map_drop_QHash_QSimplexVariable_ptr_qreal',
 )

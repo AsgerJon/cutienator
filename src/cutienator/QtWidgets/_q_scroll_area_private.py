@@ -202,7 +202,8 @@ class QScrollAreaPrivate(QAbstractScrollAreaPrivate):
     """
     #  QScrollAreaPrivate::QScrollAreaPrivate()
     self._noteCreation(QScrollAreaPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QScrollAreaPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QScrollAreaPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

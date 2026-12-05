@@ -338,8 +338,9 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
     #  QMimeMagicRuleMatcher::QMimeMagicRuleMatcher(const QString &mime,
     #      unsigned int priority)
     self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QMimeMagicRuleMatcherC1ERK7QStringj', mime,
-        priority))
+        'QtCore', 'ritual_ZN21QMimeMagicRuleMatcherC1ERK7QStringj',
+        mime, priority,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMimeMagicRuleMatcher) -> None:
@@ -362,7 +363,8 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
     #      QMimeMagicRuleMatcher &other)
     self._noteCreation(QMimeMagicRuleMatcher, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QMimeMagicRuleMatcherC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,7 +456,7 @@ class QMimeMagicRuleMatcher(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QMimeMagicRuleMatcher>': the list of QMimeMagicRuleMatcher,
 #  which 'QList[QMimeMagicRuleMatcher]' gives. It is made here, so that there
 #  is one as soon as there can be a QMimeMagicRuleMatcher.
-QList.createKind(
+QList.createSpecialization(
     QMimeMagicRuleMatcher, 'value',
     make='ritual_list_make_QMimeMagicRuleMatcher',
     add='ritual_list_add_QMimeMagicRuleMatcher',

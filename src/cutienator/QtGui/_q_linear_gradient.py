@@ -245,7 +245,8 @@ class QLinearGradient(QGradient):
     """
     #  QLinearGradient::QLinearGradient()
     self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QLinearGradientC1Ev'))
+        'QtGui', 'ritual_ZN15QLinearGradientC1Ev',
+    ))
 
   @overload(QPointF, QPointF)
   def __init__(self, start: QPointF, finalStop: QPointF) -> None:
@@ -272,8 +273,8 @@ class QLinearGradient(QGradient):
     #      &finalStop)
     self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QLinearGradientC1ERK7QPointFS2_',
-        self._valueOf(start, 'QPointF'),
-        self._valueOf(finalStop, 'QPointF')))
+        self._valueOf(start, 'QPointF'), self._valueOf(finalStop, 'QPointF'),
+    ))
 
   @overload(float, float, float, float)
   def __init__(
@@ -309,8 +310,9 @@ class QLinearGradient(QGradient):
     #  QLinearGradient::QLinearGradient(qreal xStart, qreal yStart, qreal
     #      xFinalStop, qreal yFinalStop)
     self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QLinearGradientC1Edddd', xStart, yStart,
-        xFinalStop, yFinalStop))
+        'QtGui', 'ritual_ZN15QLinearGradientC1Edddd',
+        xStart, yStart, xFinalStop, yFinalStop,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLinearGradient) -> None:
@@ -330,7 +332,8 @@ class QLinearGradient(QGradient):
     """
     #  QLinearGradient::QLinearGradient(const QLinearGradient &other)
     self._noteCreation(QLinearGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QLinearGradientC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN15QLinearGradientC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +359,7 @@ class QLinearGradient(QGradient):
 #  Qt's 'QList<QLinearGradient>': the list of QLinearGradient, which
 #  'QList[QLinearGradient]' gives. It is made here, so that there is one as
 #  soon as there can be a QLinearGradient.
-QList.createKind(
+QList.createSpecialization(
     QLinearGradient, 'value',
     make='ritual_list_make_QLinearGradient',
     add='ritual_list_add_QLinearGradient',

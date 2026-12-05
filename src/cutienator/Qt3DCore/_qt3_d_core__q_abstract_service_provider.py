@@ -133,7 +133,8 @@ class QAbstractServiceProvider(QObject):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore24QAbstractServiceProvider2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,7 +267,9 @@ class QAbstractServiceProvider(QObject):
     self._noteCreation(QAbstractServiceProvider, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore24QAbstractServiceProviderC1EiRK7QStringP7QObjec'
-        't', type, description, self._addressOf(parent, 'QObject')))
+        't',
+        type, description, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(WAIT['Qt3DCore.QAbstractServiceProviderPrivate'])
   @overload(WAIT['Qt3DCore.QAbstractServiceProviderPrivate'], QObject)
@@ -301,8 +304,9 @@ class QAbstractServiceProvider(QObject):
     self._noteCreation(QAbstractServiceProvider, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore24QAbstractServiceProviderC1ERNS_31QAbstractServ'
-        'iceProviderPrivateEP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'iceProviderPrivateEP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

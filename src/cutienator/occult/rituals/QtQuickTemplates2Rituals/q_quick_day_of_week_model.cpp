@@ -381,3 +381,28 @@ int ritual_own_ZNK20QQuickDayOfWeekModel8rowCountERK11QModelIndex(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_calendar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlocale.h>
+
+#if QT_CONFIG(quicktemplates2_calendar)
+
+//  QLocale QQuickDayOfWeekModel::locale() const
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_ZNK20QQuickDayOfWeekModel6localeEv(
+    const QQuickDayOfWeekModel *self) {
+  return new QLocale(self->locale());
+}
+
+//  int QQuickDayOfWeekModel::dayAt(int index) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK20QQuickDayOfWeekModel5dayAtEi(
+    const QQuickDayOfWeekModel *self,
+    int index) {
+  return self->dayAt(index);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_calendar)

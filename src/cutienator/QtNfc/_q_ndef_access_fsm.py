@@ -192,7 +192,8 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefAccessFsm::QNdefAccessFsm()
     self._noteCreation(QNdefAccessFsm, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN14QNdefAccessFsmC1Ev'))
+        'QtNfc', 'ritual_ZN14QNdefAccessFsmC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

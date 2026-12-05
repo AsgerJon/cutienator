@@ -320,7 +320,8 @@ class QTreeViewItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeViewItem::QTreeViewItem()
     self._noteCreation(QTreeViewItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QTreeViewItemC1Ev'))
+        'QtWidgets', 'ritual_ZN13QTreeViewItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTreeViewItem) -> None:
@@ -339,8 +340,8 @@ class QTreeViewItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTreeViewItem::QTreeViewItem(const QTreeViewItem &other)
     self._noteCreation(QTreeViewItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QTreeViewItemC1ERKS_',
-        self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN13QTreeViewItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,7 +367,7 @@ class QTreeViewItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTreeViewItem>': the list of QTreeViewItem, which
 #  'QList[QTreeViewItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QTreeViewItem.
-QList.createKind(
+QList.createSpecialization(
     QTreeViewItem, 'value',
     make='ritual_list_make_QTreeViewItem',
     add='ritual_list_add_QTreeViewItem',

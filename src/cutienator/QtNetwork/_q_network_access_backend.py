@@ -200,7 +200,8 @@ class QNetworkAccessBackend(QObject):
     #  QString QNetworkAccessBackend::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN21QNetworkAccessBackend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -928,8 +929,9 @@ class QNetworkAccessBackend(QObject):
     self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEES0_INS'
-        '_15SecurityFeatureEES0_INS_9IOFeatureEE', targetTypes.value,
-        securityFeatures.value, ioFeatures.value))
+        '_15SecurityFeatureEES0_INS_9IOFeatureEE',
+        targetTypes.value, securityFeatures.value, ioFeatures.value,
+    ))
 
   @overload(TargetTypes)
   def __init__(self, targetTypes: TargetTypes) -> None:
@@ -951,7 +953,8 @@ class QNetworkAccessBackend(QObject):
     self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEE',
-        targetTypes.value))
+        targetTypes.value,
+    ))
 
   @overload(TargetTypes, SecurityFeatures)
   def __init__(
@@ -981,7 +984,9 @@ class QNetworkAccessBackend(QObject):
     self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEES0_INS'
-        '_15SecurityFeatureEE', targetTypes.value, securityFeatures.value))
+        '_15SecurityFeatureEE',
+        targetTypes.value, securityFeatures.value,
+    ))
 
   @overload(TargetTypes, IOFeatures)
   def __init__(
@@ -1011,7 +1016,9 @@ class QNetworkAccessBackend(QObject):
     self._noteCreation(QNetworkAccessBackend, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QNetworkAccessBackendC1E6QFlagsINS_10TargetTypeEES0_INS'
-        '_9IOFeatureEE', targetTypes.value, ioFeatures.value))
+        '_9IOFeatureEE',
+        targetTypes.value, ioFeatures.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

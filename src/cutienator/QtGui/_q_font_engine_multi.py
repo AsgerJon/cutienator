@@ -112,7 +112,8 @@ class QFontEngineMulti(QFontEngine):
     """
     #  uchar QFontEngineMulti::highByte(glyph_t glyph)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QFontEngineMulti8highByteEj', glyph)
+        'QtGui', 'ritual_ZN16QFontEngineMulti8highByteEj', glyph,
+    )
 
   @staticmethod
   @overload(QFontEngine, int)
@@ -150,7 +151,8 @@ class QFontEngineMulti(QFontEngine):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QFontEngineMulti21createMultiFontEngineEP11QFontEnginei',
-        CuteMixin._addressOf(fe), script)
+        CuteMixin._addressOf(fe), script,
+    )
     return QFontEngine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -875,7 +877,8 @@ class QFontEngineMulti(QFontEngine):
     self._noteCreation(QFontEngineMulti, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QFontEngineMultiC1EP11QFontEngineiRK5QListI7QStringE',
-        self._addressOf(engine), script, self._valueOf(fallbackFamilies)))
+        self._addressOf(engine), script, self._valueOf(fallbackFamilies),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

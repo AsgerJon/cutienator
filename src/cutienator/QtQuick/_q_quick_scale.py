@@ -131,7 +131,8 @@ class QQuickScale(QQuickTransform):
     #  QString QQuickScale::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickScale2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,7 +332,8 @@ class QQuickScale(QQuickTransform):
     #  QQuickScale::QQuickScale(QObject *parent)
     self._noteCreation(QQuickScale, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickScaleC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

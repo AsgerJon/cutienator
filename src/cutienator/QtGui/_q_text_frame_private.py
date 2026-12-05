@@ -316,7 +316,8 @@ class QTextFramePrivate(QTextObjectPrivate):
     #  QTextFramePrivate::QTextFramePrivate(QTextDocument *doc)
     self._noteCreation(QTextFramePrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QTextFramePrivateC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

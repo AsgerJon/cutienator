@@ -509,7 +509,8 @@ class QGeoTiledMapPrivate(QGeoMapPrivate):
     self._noteCreation(QGeoTiledMapPrivate, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN19QGeoTiledMapPrivateC1EP29QGeoTiledMappingManagerEngine',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

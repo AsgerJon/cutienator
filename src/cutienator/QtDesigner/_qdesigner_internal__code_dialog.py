@@ -133,7 +133,8 @@ class CodeDialog(QDialog):
     #      *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal10CodeDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(
@@ -196,7 +197,8 @@ class CodeDialog(QDialog):
         'ritual_ZN18qdesigner_internal10CodeDialog12generateCodeEPK28QDesig'
         'nerFormWindowInterfaceNS_11UicLanguageEP7QStringS6_',
         CuteMixin._addressOf(fw), language.value, CuteMixin._addressOf(code),
-        CuteMixin._addressOf(errorMessage))
+        CuteMixin._addressOf(errorMessage),
+    )
 
   @staticmethod
   @overload(
@@ -259,7 +261,8 @@ class CodeDialog(QDialog):
         'ritual_ZN18qdesigner_internal10CodeDialog14showCodeDialogEPK28QDes'
         'ignerFormWindowInterfaceNS_11UicLanguageEP7QWidgetP7QString',
         CuteMixin._addressOf(fw), language.value,
-        CuteMixin._addressOf(parent), CuteMixin._addressOf(errorMessage))
+        CuteMixin._addressOf(parent), CuteMixin._addressOf(errorMessage),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,7 +450,8 @@ class CodeDialog(QDialog):
     self._noteCreation(CodeDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal10CodeDialogC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -106,8 +106,9 @@ class QSSGShaderCacheKey(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN18QSSGShaderCacheKey16generateHashCodeERK10QByteArray18QS'
-        'SGShaderFeatures', CuteMixin._valueOf(key),
-        CuteMixin._valueOf(features))
+        'SGShaderFeatures',
+        CuteMixin._valueOf(key), CuteMixin._valueOf(features),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +304,8 @@ class QSSGShaderCacheKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderCacheKey, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN18QSSGShaderCacheKeyC1ERK10QByteArray',
-        self._valueOf(key)))
+        self._valueOf(key),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderCacheKey) -> None:
@@ -326,7 +328,8 @@ class QSSGShaderCacheKey(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGShaderCacheKey, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShaderCacheKeyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,7 +150,9 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer2trEPKcS1'
-        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        '_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -178,7 +180,9 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer13countFu'
-        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE', list)
+        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -220,8 +224,9 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer10atFunct'
-        'ionEP16QQmlListPropertyI27QWaylandCompositorExtensionEx', list,
-        index)
+        'ionEP16QQmlListPropertyI27QWaylandCompositorExtensionEx',
+        list, index,
+    )
     from . import QWaylandCompositorExtension
     return QWaylandCompositorExtension._cuteAt(address)
 
@@ -262,7 +267,8 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
         'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer16append_'
         'extensionEP16QQmlListPropertyI27QWaylandCompositorExtensionEPS1_',
-        list, CuteMixin._addressOf(extension))
+        list, CuteMixin._addressOf(extension),
+    )
 
   @staticmethod
   @overload(int)
@@ -289,7 +295,9 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainer13clearFu'
-        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE', list)
+        'nctionEP16QQmlListPropertyI27QWaylandCompositorExtensionE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,7 +420,8 @@ class QWaylandQuickCompositorQuickExtensionContainer(QWaylandQuickCompositor):
         QWaylandQuickCompositorQuickExtensionContainer,
         lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainerC1Ev'))
+            'ritual_ZN46QWaylandQuickCompositorQuickExtensionContainerC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

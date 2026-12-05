@@ -122,7 +122,9 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItem5cloneEPK36QDesig'
-        'nerWidgetDataBaseItemInterface', CuteMixin._addressOf(item))
+        'nerWidgetDataBaseItemInterface',
+        CuteMixin._addressOf(item),
+    )
     return WidgetDataBaseItem._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,14 +652,10 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     #  QList<QVariant>
     #      qdesigner_internal::WidgetDataBaseItem::defaultPropertyValues()
     #      const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK18qdesigner_internal18WidgetDataBaseItem21defaultPropert'
-        'yValuesEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK18qdesigner_internal18WidgetDataBaseItem21defaultP'
-          'ropertyValuesEv')
-    address = self.uglySide.call(ritual)
+        'yValuesEv',
+    )
     from ..QtCore import QVariant
     return QList[QVariant]._cuteOwning(address)
 
@@ -1351,14 +1349,11 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     """
     #  void qdesigner_internal::WidgetDataBaseItem::setDefaultPropertyValues(
     #      const QList<QVariant> &list)
-    ritual = (
+    self.uglySide.call(
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItem24setDefaultPrope'
-        'rtyValuesERK5QListI8QVariantE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN18qdesigner_internal18WidgetDataBaseItem24setDefaul'
-          'tPropertyValuesERK5QListI8QVariantE')
-    self.uglySide.call(ritual, self._valueOf(list))
+        'rtyValuesERK5QListI8QVariantE',
+        self._valueOf(list),
+    )
 
   @overload(str)
   def setBaseClassName(self, b: str) -> None:
@@ -1500,7 +1495,8 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     self._noteCreation(WidgetDataBaseItem, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItemC1ERK7QStringS3_',
-        name, group))
+        name, group,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

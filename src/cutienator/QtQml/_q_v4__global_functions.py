@@ -121,8 +121,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions15method_parseIntEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -173,8 +175,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions17method_parseFloatEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -224,8 +228,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions12method_isNaNEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS_5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -276,8 +282,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions15method_isFiniteEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(a0),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -328,8 +336,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions16method_decodeURIEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -380,8 +390,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions25method_decodeURIComponentEPKNS_14F'
-        'unctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'unctionObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -432,8 +444,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions16method_encodeURIEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -484,8 +498,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions25method_encodeURIComponentEPKNS_14F'
-        'unctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'unctionObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -535,8 +551,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions13method_escapeEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'tEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -587,8 +605,10 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415GlobalFunctions15method_unescapeEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -654,7 +674,8 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::GlobalFunctions::GlobalFunctions()
     self._noteCreation(GlobalFunctions, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV415GlobalFunctionsC1Ev'))
+        'QtQml', 'ritual_ZN3QV415GlobalFunctionsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GlobalFunctions) -> None:
@@ -677,7 +698,8 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(GlobalFunctions, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415GlobalFunctionsC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

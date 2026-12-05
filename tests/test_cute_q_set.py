@@ -53,7 +53,7 @@ class TestCuteQSet(BaseTest):
     self.Item = Item
     self.sets = dict()  # type: Dict[int, List[Any]]
     for patcher in (
-        mock.patch.object(QSet, '__set_kinds__', None),
+        mock.patch.object(QSet, '__set_specializations__', None),
         mock.patch.object(
             Rituals, 'callFrom',
             lambda partName, name, *args: self._call(name, *args)),
@@ -91,7 +91,7 @@ class TestCuteQSet(BaseTest):
 
   def _items(self) -> type:
     """The kind of sets of 'Item', completed."""
-    return QSet.createKind(
+    return QSet.createSpecialization(
         self.Item, 'address',
         **{role: 'ritual_qset_%s_Item' % role
            for role in ('make', 'add', 'size', 'at', 'drop')})
@@ -160,8 +160,8 @@ class TestCuteQSet(BaseTest):
     self.assertIs(QSet.__cast_as__({1}), NotImplemented)
 
   def test_kind_of_a_class(self) -> None:
-    """A kind completed by 'createKind'; named first by a 'WAIT', then
-    completed; another class of the same name refused."""
+    """A kind completed by 'createSpecialization'; named first by a 'WAIT',
+    then completed; another class of the same name refused."""
     late = QSet[WAIT['Item']]
     self.assertEqual(late.__name__, 'QSet[Item]')
     kind = self._items()
@@ -177,7 +177,7 @@ class TestCuteQSet(BaseTest):
 
   def test_named_kind(self) -> None:
     """A kind Qt gives a name of its own is named so."""
-    kind = QSet.createKind(
+    kind = QSet.createSpecialization(
         self.Item, 'address', name='ItemSet',
         **{role: 'ritual_qset_%s_Item' % role
            for role in ('make', 'add', 'size', 'at', 'drop')})

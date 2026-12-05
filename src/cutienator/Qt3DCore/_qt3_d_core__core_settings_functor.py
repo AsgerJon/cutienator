@@ -286,7 +286,8 @@ class CoreSettingsFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(CoreSettingsFunctor, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore19CoreSettingsFunctorC1EPNS_11QCoreAspectE',
-        self._addressOf(aspect)))
+        self._addressOf(aspect),
+    ))
 
   @overload(THIS)
   def __init__(self, other: CoreSettingsFunctor) -> None:
@@ -309,7 +310,8 @@ class CoreSettingsFunctor(Qt3DCore.QBackendNodeMapper):
     #      Qt3DCore::CoreSettingsFunctor &other)
     self._noteCreation(CoreSettingsFunctor, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore19CoreSettingsFunctorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

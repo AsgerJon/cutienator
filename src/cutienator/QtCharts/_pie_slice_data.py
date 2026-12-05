@@ -448,7 +448,8 @@ class PieSliceData(CuteMixin, metaclass=MetaCute):
     """
     #  PieSliceData::PieSliceData()
     self._noteCreation(PieSliceData, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN12PieSliceDataC1Ev'))
+        'QtCharts', 'ritual_ZN12PieSliceDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PieSliceData) -> None:
@@ -467,7 +468,8 @@ class PieSliceData(CuteMixin, metaclass=MetaCute):
     """
     #  PieSliceData::PieSliceData(const PieSliceData &other)
     self._noteCreation(PieSliceData, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN12PieSliceDataC1ERKS_', self._valueOf(other)))
+        'QtCharts', 'ritual_ZN12PieSliceDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -204,7 +204,8 @@ class QWebChannelPrivate(QObjectPrivate):
     """
     #  QWebChannelPrivate::QWebChannelPrivate()
     self._noteCreation(QWebChannelPrivate, lambda: Rituals.callFrom(
-        'QtWebChannel', 'ritual_ZN18QWebChannelPrivateC1Ev'))
+        'QtWebChannel', 'ritual_ZN18QWebChannelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

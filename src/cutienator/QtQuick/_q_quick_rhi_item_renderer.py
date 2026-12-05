@@ -316,7 +316,8 @@ class QQuickRhiItemRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickRhiItemRenderer::QQuickRhiItemRenderer()
     self._noteCreation(QQuickRhiItemRenderer, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickRhiItemRendererC1Ev'))
+        'QtQuick', 'ritual_ZN21QQuickRhiItemRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

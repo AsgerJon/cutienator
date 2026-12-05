@@ -318,7 +318,8 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickParticleGroupData.FreeList, lambda: Rituals.callFrom(
               'QtQuickParticles',
-              'ritual_ZN23QQuickParticleGroupData8FreeListC1Ev'))
+              'ritual_ZN23QQuickParticleGroupData8FreeListC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickParticleGroupData.FreeList) -> None:
@@ -344,7 +345,8 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
           QQuickParticleGroupData.FreeList, lambda: Rituals.callFrom(
               'QtQuickParticles',
               'ritual_ZN23QQuickParticleGroupData8FreeListC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -748,7 +750,9 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickParticleGroupData, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN23QQuickParticleGroupDataC1ERK7QStringP20QQuickParticleSy'
-        'stem', name, self._addressOf(sys)))
+        'stem',
+        name, self._addressOf(sys),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickParticleGroupData) -> None:
@@ -771,7 +775,8 @@ class QQuickParticleGroupData(CuteMixin, metaclass=MetaCute):
     #      QQuickParticleGroupData &other)
     self._noteCreation(QQuickParticleGroupData, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN23QQuickParticleGroupDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

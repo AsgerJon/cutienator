@@ -83,6 +83,7 @@
     ],
     "ritual_set_13QPhysicsWorld16DebugModelHolder3ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13QPhysicsWorld16DebugModelHolderD1Ev": ["nothing", "address"]
   }
 }

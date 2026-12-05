@@ -148,7 +148,8 @@ class QQmlQJsonObjectForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQJsonObjectForeign::QQmlQJsonObjectForeign()
     self._noteCreation(QQmlQJsonObjectForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN22QQmlQJsonObjectForeignC1Ev'))
+        'QtQml', 'ritual_ZN22QQmlQJsonObjectForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlQJsonObjectForeign) -> None:
@@ -171,7 +172,8 @@ class QQmlQJsonObjectForeign(CuteMixin, metaclass=MetaCute):
     #      QQmlQJsonObjectForeign &other)
     self._noteCreation(QQmlQJsonObjectForeign, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlQJsonObjectForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

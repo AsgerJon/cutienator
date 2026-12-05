@@ -166,7 +166,8 @@ class QQuickOverlay(QQuickItem):
     #  QString QQuickOverlay::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickOverlay2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQuickWindow)
@@ -208,7 +209,8 @@ class QQuickOverlay(QQuickItem):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN13QQuickOverlay7overlayEP12QQuickWindowP10QQuickItem',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(window), CuteMixin._addressOf(parent),
+    )
     return QQuickOverlay._cuteAt(address)
 
   @staticmethod
@@ -243,7 +245,8 @@ class QQuickOverlay(QQuickItem):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN13QQuickOverlay21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickOverlayAttached
     return QQuickOverlayAttached._cuteAt(address)
 
@@ -407,7 +410,8 @@ class QQuickOverlay(QQuickItem):
     #  QQuickOverlay::QQuickOverlay(QQuickItem *parent)
     self._noteCreation(QQuickOverlay, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickOverlayC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

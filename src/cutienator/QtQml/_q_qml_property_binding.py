@@ -131,7 +131,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     #  std::size_t QQmlPropertyBinding::jsExpressionOffsetLength()
     return Rituals.callFrom(
         'QtQml',
-        'ritual_ZN19QQmlPropertyBinding24jsExpressionOffsetLengthEv')
+        'ritual_ZN19QQmlPropertyBinding24jsExpressionOffsetLengthEv',
+    )
 
   @staticmethod
   @overload(
@@ -257,10 +258,12 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
         'QtQml',
         'ritual_ZN19QQmlPropertyBinding22createFromScriptStringEPK16QQmlPro'
         'pertyDataRK16QQmlScriptStringP7QObjectP11QQmlContextS7_17QQmlPrope'
-        'rtyIndex', CuteMixin._addressOf(property),
-        CuteMixin._valueOf(script), CuteMixin._addressOf(obj, 'QObject'),
-        CuteMixin._addressOf(ctxt), CuteMixin._addressOf(target, 'QObject'),
-        CuteMixin._valueOf(targetIndex))
+        'rtyIndex',
+        CuteMixin._addressOf(property), CuteMixin._valueOf(script),
+        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._addressOf(ctxt),
+        CuteMixin._addressOf(target, 'QObject'),
+        CuteMixin._valueOf(targetIndex),
+    )
     from ..QtCore import QUntypedPropertyBinding
     return QUntypedPropertyBinding._cuteOwning(address)
 
@@ -286,7 +289,9 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN19QQmlPropertyBinding11isUndefinedERK23QUntypedPropertyBi'
-        'nding', CuteMixin._valueOf(binding))
+        'nding',
+        CuteMixin._valueOf(binding),
+    )
 
   @staticmethod
   @overload(QPropertyBindingPrivate)
@@ -311,7 +316,9 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN19QQmlPropertyBinding11isUndefinedEPK23QPropertyBindingPr'
-        'ivate', CuteMixin._addressOf(binding))
+        'ivate',
+        CuteMixin._addressOf(binding),
+    )
 
   @staticmethod
   @overload(THIS)
@@ -344,7 +351,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     #      QQmlPropertyBinding::makeUntyped(QQmlPropertyBinding *binding)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlPropertyBinding11makeUntypedEPS_',
-        CuteMixin._addressOf(binding))
+        CuteMixin._addressOf(binding),
+    )
     from ..QtCore import QUntypedPropertyBinding
     return QUntypedPropertyBinding._cuteOwning(address)
 
@@ -371,7 +379,9 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN19QQmlPropertyBinding20bindingErrorCallbackEP23QPropertyB'
-        'indingPrivate', CuteMixin._addressOf(that))
+        'indingPrivate',
+        CuteMixin._addressOf(that),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,7 +481,8 @@ class QQmlPropertyBinding(QQmlPropertyBindingBase):
         'ritual_ZN19QQmlPropertyBindingC1E9QMetaTypeP7QObject17QQmlProperty'
         'IndexN23QQmlPropertyBindingBase16HasBoundFunctionE',
         self._valueOf(metaType), self._addressOf(target, 'QObject'),
-        self._valueOf(targetIndex), hasBoundFunction.value))
+        self._valueOf(targetIndex), hasBoundFunction.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

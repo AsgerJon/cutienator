@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList, QObjectPrivate
+from . import Qt, QHash, QList, QMultiHash, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -340,7 +340,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       #  QAbstractItemModelPrivate::Change::Change()
       self._noteCreation(
           QAbstractItemModelPrivate.Change, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN25QAbstractItemModelPrivate6ChangeC1Ev'))
+              'QtCore', 'ritual_ZN25QAbstractItemModelPrivate6ChangeC1Ev',
+          ))
 
     @overload(QModelIndex, int, int)
     def __init__(self, p: QModelIndex, f: int, l: int) -> None:
@@ -371,7 +372,9 @@ class QAbstractItemModelPrivate(QObjectPrivate):
           QAbstractItemModelPrivate.Change, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN25QAbstractItemModelPrivate6ChangeC1ERK11QModelInde'
-              'xii', self._valueOf(p), f, l))
+              'xii',
+              self._valueOf(p), f, l,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAbstractItemModelPrivate.Change) -> None:
@@ -397,7 +400,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
           QAbstractItemModelPrivate.Change, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN25QAbstractItemModelPrivate6ChangeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,7 +440,9 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     Every function of Qt's QAbstractItemModelPrivate::Persistent that has a
     ritual and that Python can call so far, 1 name in all:
     'insertMultiAtEnd'. It can be made from Python, in 2 ways; see
-    '__init__'.
+    '__init__'. The data members of Qt's
+    QAbstractItemModelPrivate::Persistent that Python can read are
+    attributes, 1 in all: 'indexes'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -492,6 +498,13 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAbstractItemModelPrivate::Persistent, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    indexes = Field()
 
     #  Virtual Variables
 
@@ -499,9 +512,55 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @indexes.GET
+    def _getIndexes(
+        self,
+    ) -> QMultiHash[QtPrivate.QModelIndexWrapper, QPersistentModelIndexData]:
+      """
+      Reads Qt's data member 'QMultiHash<QtPrivate::QModelIndexWrapper,
+      QPersistentModelIndexData *>
+      QAbstractItemModelPrivate::Persistent::indexes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QAbstractItemModelPrivate::Persistent. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QMultiHash<QtPrivate::QModelIndexWrapper,
+      #      QPersistentModelIndexData *>
+      #      QAbstractItemModelPrivate::Persistent::indexes
+      address = self.uglySide.call(
+          'ritual_get_25QAbstractItemModelPrivate10Persistent7indexes',
+      )
+      from . import QPersistentModelIndexData
+      return QMultiHash[QtPrivate.QModelIndexWrapper, QPersistentModelIndexData]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @indexes.SET
+    def _setIndexes(
+        self,
+        value: QMultiHash[QtPrivate.QModelIndexWrapper, QPersistentModelIndexData],
+    ) -> None:
+      """
+      Writes Qt's data member 'QMultiHash<QtPrivate::QModelIndexWrapper,
+      QPersistentModelIndexData *>
+      QAbstractItemModelPrivate::Persistent::indexes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QPersistentModelIndexData
+      if isinstance(value, (list, tuple)):
+        value = QMultiHash[QtPrivate.QModelIndexWrapper, QPersistentModelIndexData](value)
+      if not isinstance(value, QMultiHash[QtPrivate.QModelIndexWrapper, QPersistentModelIndexData]):
+        raise TypeException(
+            'indexes', value, QMultiHash[QtPrivate.QModelIndexWrapper, QPersistentModelIndexData])
+      #  writes the data member QMultiHash<QtPrivate::QModelIndexWrapper,
+      #      QPersistentModelIndexData *>
+      #      QAbstractItemModelPrivate::Persistent::indexes
+      self.uglySide.call(
+          'ritual_set_25QAbstractItemModelPrivate10Persistent7indexes',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,7 +600,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
       self._noteCreation(
           QAbstractItemModelPrivate.Persistent, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN25QAbstractItemModelPrivate10PersistentC1Ev'))
+              'ritual_ZN25QAbstractItemModelPrivate10PersistentC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAbstractItemModelPrivate.Persistent) -> None:
@@ -567,7 +627,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
           QAbstractItemModelPrivate.Persistent, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN25QAbstractItemModelPrivate10PersistentC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,7 +719,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN25QAbstractItemModelPrivate3getEPK18QAbstractItemModel',
-        CuteMixin._addressOf(model))
+        CuteMixin._addressOf(model),
+    )
     return QAbstractItemModelPrivate._cuteAt(address)
 
   @staticmethod
@@ -679,7 +741,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     """
     #  QAbstractItemModel *QAbstractItemModelPrivate::staticEmptyModel()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QAbstractItemModelPrivate16staticEmptyModelEv')
+        'QtCore', 'ritual_ZN25QAbstractItemModelPrivate16staticEmptyModelEv',
+    )
     from . import QAbstractItemModel
     return QAbstractItemModel._cuteAt(address)
 
@@ -709,7 +772,9 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN25QAbstractItemModelPrivate15variantLessThanERK8QVariantS'
-        '2_', CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        '2_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
 
   @staticmethod
   def defaultRoleNames() -> QHash[int, QByteArray]:
@@ -729,7 +794,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     #  const QHash<int, QByteArray>
     #      &QAbstractItemModelPrivate::defaultRoleNames()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QAbstractItemModelPrivate16defaultRoleNamesEv')
+        'QtCore', 'ritual_ZN25QAbstractItemModelPrivate16defaultRoleNamesEv',
+    )
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -933,7 +999,8 @@ class QAbstractItemModelPrivate(QObjectPrivate):
     """
     #  QAbstractItemModelPrivate::QAbstractItemModelPrivate()
     self._noteCreation(QAbstractItemModelPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QAbstractItemModelPrivateC1Ev'))
+        'QtCore', 'ritual_ZN25QAbstractItemModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

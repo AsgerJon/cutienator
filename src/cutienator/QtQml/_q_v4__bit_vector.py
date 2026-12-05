@@ -209,7 +209,8 @@ class BitVector(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::BitVector::BitVector(int size, bool value)
     self._noteCreation(BitVector, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV49BitVectorC1Eib', size, value))
+        'QtQml', 'ritual_ZN3QV49BitVectorC1Eib', size, value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: BitVector) -> None:
@@ -228,7 +229,8 @@ class BitVector(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::BitVector::BitVector(const QV4::BitVector &other)
     self._noteCreation(BitVector, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV49BitVectorC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV49BitVectorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

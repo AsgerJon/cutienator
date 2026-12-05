@@ -130,7 +130,8 @@ class TranslationData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::TranslationData::TranslationData()
     self._noteCreation(TranslationData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData15TranslationDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData15TranslationDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TranslationData) -> None:
@@ -154,7 +155,8 @@ class TranslationData(CuteMixin, metaclass=MetaCute):
     #      QV4::CompiledData::TranslationData &other)
     self._noteCreation(TranslationData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData15TranslationDataC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,7 +183,7 @@ class TranslationData(CuteMixin, metaclass=MetaCute):
 #  QV4::CompiledData::TranslationData, which 'QList[TranslationData]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QV4::CompiledData::TranslationData.
-QList.createKind(
+QList.createSpecialization(
     TranslationData, 'value',
     make='ritual_list_make_QV4__CompiledData__TranslationData',
     add='ritual_list_add_QV4__CompiledData__TranslationData',

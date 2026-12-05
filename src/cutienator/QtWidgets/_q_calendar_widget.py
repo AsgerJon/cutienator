@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QMap, QObject
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -82,8 +82,6 @@ class QCalendarWidget(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCalendarWidget::~QCalendarWidget()': the destructor: Python never
     removes a C++ QCalendarWidget.
-  - Qt's 'QMap<QDate, QTextCharFormat> QCalendarWidget::dateTextFormat()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QCalendarWidgetPrivate *QCalendarWidget::d_func() const':
     takes in Python what 'QCalendarWidgetPrivate *QCalendarWidget::d_func()'
     takes.
@@ -185,7 +183,8 @@ class QCalendarWidget(QWidget):
     #  QString QCalendarWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QCalendarWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -537,6 +536,28 @@ class QCalendarWidget(QWidget):
     )
     from ..QtGui import QTextCharFormat
     return QTextCharFormat._cuteOwning(address)
+
+  @overload()
+  def dateTextFormat(self) -> QMap[QDate, QTextCharFormat]:
+    """
+    Calls Qt's 'QMap<QDate, QTextCharFormat>
+    QCalendarWidget::dateTextFormat() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcalendarwidget.html#dateTextFormat
+
+    Returns
+    -------
+
+    QMap[QDate, QTextCharFormat]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMap<QDate, QTextCharFormat> QCalendarWidget::dateTextFormat() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QCalendarWidget14dateTextFormatEv',
+    )
+    from ..QtGui import QTextCharFormat
+    return QMap[QDate, QTextCharFormat]._cuteOwning(address)
 
   @overload(QDate)
   def dateTextFormat(self, date: QDate) -> QTextCharFormat:
@@ -1000,7 +1021,8 @@ class QCalendarWidget(QWidget):
     #  QCalendarWidget::QCalendarWidget(QWidget *parent)
     self._noteCreation(QCalendarWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QCalendarWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

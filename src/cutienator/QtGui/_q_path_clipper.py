@@ -126,7 +126,8 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QPathClipper10pathToRectERK12QPainterPathP6QRectF',
-        CuteMixin._valueOf(path), CuteMixin._addressOf(rect))
+        CuteMixin._valueOf(path), CuteMixin._addressOf(rect),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,7 +310,8 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
     #      QPainterPath &clip)
     self._noteCreation(QPathClipper, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPathClipperC1ERK12QPainterPathS2_',
-        self._valueOf(subject), self._valueOf(clip)))
+        self._valueOf(subject), self._valueOf(clip),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +402,8 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QPathClipper9intersectERK12QPainterPathRK6QRectF',
-        CuteMixin._valueOf(path), CuteMixin._valueOf(rect))
+        CuteMixin._valueOf(path), CuteMixin._valueOf(rect),
+    )
     from . import QPainterPath
     return QPainterPath._cuteOwning(address)
 

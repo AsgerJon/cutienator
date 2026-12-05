@@ -125,7 +125,8 @@ class QPhysicsMaterial(QObject):
     #  QString QPhysicsMaterial::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN16QPhysicsMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,7 +377,8 @@ class QPhysicsMaterial(QObject):
     #  QPhysicsMaterial::QPhysicsMaterial(QObject *parent)
     self._noteCreation(QPhysicsMaterial, lambda: Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN16QPhysicsMaterialC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

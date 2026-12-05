@@ -39,6 +39,21 @@
     ],
     "ritual_ZN16QSGBatchRenderer7UpdaterC1EPNS_8RendererE": [
       "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer7Updater16visitOpacityNodeEPNS_4NodeE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer7Updater18visitTransformNodeEPNS_4NodeE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer7Updater17visitGeometryNodeEPNS_4NodeE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer7Updater13visitClipNodeEPNS_4NodeE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer7Updater9visitNodeEPNS_4NodeE": [
+      "nothing", "address", "address"
     ]
   }
 }

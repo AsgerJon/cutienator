@@ -121,7 +121,8 @@ class QAdoptSharedDataTag(CuteMixin, metaclass=MetaCute):
     """
     #  QAdoptSharedDataTag::QAdoptSharedDataTag()
     self._noteCreation(QAdoptSharedDataTag, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QAdoptSharedDataTagC1Ev'))
+        'QtCore', 'ritual_ZN19QAdoptSharedDataTagC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAdoptSharedDataTag) -> None:
@@ -144,7 +145,8 @@ class QAdoptSharedDataTag(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QAdoptSharedDataTag, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QAdoptSharedDataTagC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

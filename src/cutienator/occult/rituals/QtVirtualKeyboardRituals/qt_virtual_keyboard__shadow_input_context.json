@@ -80,6 +80,12 @@
     "ritual_take_QtVirtualKeyboard_ShadowInputContext": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QtVirtualKeyboard_ShadowInputContext": ["address"]
+    "ritual_method_list_QtVirtualKeyboard_ShadowInputContext": ["address"],
+    "ritual_ZN17QtVirtualKeyboard18ShadowInputContext11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN17QtVirtualKeyboard18ShadowInputContext11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

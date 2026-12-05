@@ -380,7 +380,8 @@ class QCoapResource(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapResource::QCoapResource()
     self._noteCreation(QCoapResource, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN13QCoapResourceC1Ev'))
+        'QtCoap', 'ritual_ZN13QCoapResourceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCoapResource) -> None:
@@ -399,7 +400,8 @@ class QCoapResource(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapResource::QCoapResource(const QCoapResource &other)
     self._noteCreation(QCoapResource, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN13QCoapResourceC1ERKS_', self._valueOf(other)))
+        'QtCoap', 'ritual_ZN13QCoapResourceC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +446,7 @@ class QCoapResource(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCoapResource>': the list of QCoapResource, which
 #  'QList[QCoapResource]' gives. It is made here, so that there is one as
 #  soon as there can be a QCoapResource.
-QList.createKind(
+QList.createSpecialization(
     QCoapResource, 'value',
     make='ritual_list_make_QCoapResource',
     add='ritual_list_add_QCoapResource',

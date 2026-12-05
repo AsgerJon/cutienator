@@ -129,7 +129,8 @@ class QQmlDebugConnector(QObject):
     #  QString QQmlDebugConnector::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlDebugConnector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -149,7 +150,8 @@ class QQmlDebugConnector(QObject):
     #  void QQmlDebugConnector::setPluginKey(const QString &key)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlDebugConnector12setPluginKeyERK7QString',
-        key)
+        key,
+    )
 
   @staticmethod
   @overload(QStringList)
@@ -173,7 +175,8 @@ class QQmlDebugConnector(QObject):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN18QQmlDebugConnector11setServicesERK5QListI7QStringE',
-        CuteMixin._valueOf(services))
+        CuteMixin._valueOf(services),
+    )
 
   @staticmethod
   def instance() -> Optional[QQmlDebugConnector]:
@@ -191,7 +194,8 @@ class QQmlDebugConnector(QObject):
     """
     #  QQmlDebugConnector *QQmlDebugConnector::instance()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlDebugConnector8instanceEv')
+        'QtQml', 'ritual_ZN18QQmlDebugConnector8instanceEv',
+    )
     return QQmlDebugConnector._cuteAt(address)
 
   @staticmethod
@@ -204,7 +208,8 @@ class QQmlDebugConnector(QObject):
     """
     #  int QQmlDebugConnector::dataStreamVersion()
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlDebugConnector17dataStreamVersionEv')
+        'QtQml', 'ritual_ZN18QQmlDebugConnector17dataStreamVersionEv',
+    )
 
   @staticmethod
   def commandLineArguments() -> str:
@@ -222,7 +227,8 @@ class QQmlDebugConnector(QObject):
     """
     #  QString QQmlDebugConnector::commandLineArguments()
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlDebugConnector20commandLineArgumentsEv')
+        'QtQml', 'ritual_ZN18QQmlDebugConnector20commandLineArgumentsEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +301,7 @@ class QQmlDebugConnector(QObject):
           ('_ZN18QQmlDebugConnector4openERK5QHashI7QString8QVariantE',
            ('bool', 'number', ''),
            (
-               ('address', 'map', 'QHash|str|QtCore:QVariant'),
+               ('address', 'map', 'QHash|text|QtCore:QVariant'),
            )),
       ),
   }
@@ -417,7 +423,8 @@ class QQmlDebugConnector(QObject):
     """
     #  QQmlDebugConnector::QQmlDebugConnector()
     self._noteCreation(QQmlDebugConnector, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlDebugConnectorC1Ev'))
+        'QtQml', 'ritual_ZN18QQmlDebugConnectorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

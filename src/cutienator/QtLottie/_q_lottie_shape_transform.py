@@ -319,7 +319,8 @@ class QLottieShapeTransform(QLottieBasicTransform):
     #      QLottieShapeTransform &other)
     self._noteCreation(QLottieShapeTransform, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN21QLottieShapeTransformC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -343,7 +344,8 @@ class QLottieShapeTransform(QLottieBasicTransform):
     #  QLottieShapeTransform::QLottieShapeTransform(QLottieBase *parent)
     self._noteCreation(QLottieShapeTransform, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN21QLottieShapeTransformC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

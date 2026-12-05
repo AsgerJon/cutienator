@@ -153,7 +153,8 @@ class QOpcUaHistoryReadResponse(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN25QOpcUaHistoryReadResponse2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,7 +341,9 @@ class QOpcUaHistoryReadResponse(QObject):
     self._noteCreation(QOpcUaHistoryReadResponse, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN25QOpcUaHistoryReadResponseC1EP29QOpcUaHistoryReadRespons'
-        'eImpl', self._addressOf(impl)))
+        'eImpl',
+        self._addressOf(impl),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

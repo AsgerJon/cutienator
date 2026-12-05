@@ -271,7 +271,8 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZeqN24QStringTokenizerBaseBase15tokenizer_stateES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -301,7 +302,8 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZneN24QStringTokenizerBaseBase15tokenizer_stateES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -330,7 +332,8 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QStringTokenizerBaseBase.tokenizer_state, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateC1Ev'))
+              'ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -359,7 +362,8 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
           QStringTokenizerBaseBase.tokenizer_state, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,7 +526,9 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStringTokenizerBaseBase, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN24QStringTokenizerBaseBaseC1E6QFlagsIN2Qt18SplitBehaviorF'
-        'lagsEENS1_15CaseSensitivityE', sb.value, cs.value))
+        'lagsEENS1_15CaseSensitivityE',
+        sb.value, cs.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStringTokenizerBaseBase) -> None:
@@ -545,7 +551,8 @@ class QStringTokenizerBaseBase(CuteMixin, metaclass=MetaCute):
     #      QStringTokenizerBaseBase &other)
     self._noteCreation(QStringTokenizerBaseBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QStringTokenizerBaseBaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -189,7 +189,8 @@ class ParsedDateTimeFormat(QtParseCommon.ParsedText):
     #  QtParseQtTemporalFormat::ParsedDateTimeFormat::ParsedDateTimeFormat()
     self._noteCreation(ParsedDateTimeFormat, lambda: Rituals.callFrom(
         'QtCore',
-        'ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatC1Ev'))
+        'ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ParsedDateTimeFormat) -> None:
@@ -216,7 +217,8 @@ class ParsedDateTimeFormat(QtParseCommon.ParsedText):
     self._noteCreation(ParsedDateTimeFormat, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QtParseQtTemporalFormat20ParsedDateTimeFormatC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

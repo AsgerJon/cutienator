@@ -137,7 +137,8 @@ class QQuickAnimationGroup(QQuickAbstractAnimation):
     #  QString QQuickAnimationGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickAnimationGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,7 +229,8 @@ class QQuickAnimationGroup(QQuickAbstractAnimation):
     #  QQuickAnimationGroup::QQuickAnimationGroup(QObject *parent)
     self._noteCreation(QQuickAnimationGroup, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQuickAnimationGroupPrivate, QObject)
   @overload(QQuickAnimationGroupPrivate, NoneType)
@@ -261,7 +263,9 @@ class QQuickAnimationGroup(QQuickAbstractAnimation):
     self._noteCreation(QQuickAnimationGroup, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickAnimationGroupC1ER27QQuickAnimationGroupPrivateP7'
-        'QObject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

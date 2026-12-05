@@ -221,7 +221,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QOcspResponse &lhs, const QOcspResponse &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZeqRK13QOcspResponseS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -250,7 +251,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QOcspResponse &lhs, const QOcspResponse &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZneRK13QOcspResponseS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -275,7 +277,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     """
     #  QOcspResponse::QOcspResponse()
     self._noteCreation(QOcspResponse, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN13QOcspResponseC1Ev'))
+        'QtNetwork', 'ritual_ZN13QOcspResponseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOcspResponse) -> None:
@@ -294,8 +297,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     """
     #  QOcspResponse::QOcspResponse(const QOcspResponse &other)
     self._noteCreation(QOcspResponse, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN13QOcspResponseC1ERKS_',
-        self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN13QOcspResponseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +354,7 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOcspResponse>': the list of QOcspResponse, which
 #  'QList[QOcspResponse]' gives. It is made here, so that there is one as
 #  soon as there can be a QOcspResponse.
-QList.createKind(
+QList.createSpecialization(
     QOcspResponse, 'value',
     make='ritual_list_make_QOcspResponse',
     add='ritual_list_add_QOcspResponse',

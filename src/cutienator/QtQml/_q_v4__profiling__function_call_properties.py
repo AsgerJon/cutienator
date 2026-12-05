@@ -227,7 +227,8 @@ class FunctionCallProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Profiling::FunctionCallProperties::FunctionCallProperties()
     self._noteCreation(FunctionCallProperties, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV49Profiling22FunctionCallPropertiesC1Ev'))
+        'QtQml', 'ritual_ZN3QV49Profiling22FunctionCallPropertiesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: FunctionCallProperties) -> None:
@@ -251,7 +252,8 @@ class FunctionCallProperties(CuteMixin, metaclass=MetaCute):
     #      QV4::Profiling::FunctionCallProperties &other)
     self._noteCreation(FunctionCallProperties, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49Profiling22FunctionCallPropertiesC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +280,7 @@ class FunctionCallProperties(CuteMixin, metaclass=MetaCute):
 #  QV4::Profiling::FunctionCallProperties, which
 #  'QList[FunctionCallProperties]' gives. It is made here, so that there is
 #  one as soon as there can be a QV4::Profiling::FunctionCallProperties.
-QList.createKind(
+QList.createSpecialization(
     FunctionCallProperties, 'value',
     make='ritual_list_make_QV4__Profiling__FunctionCallProperties',
     add='ritual_list_add_QV4__Profiling__FunctionCallProperties',

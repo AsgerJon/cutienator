@@ -378,7 +378,8 @@ class QInputEvent(QEvent):
     """
     #  QInputEvent::QInputEvent(const QInputEvent &a0)
     self._noteCreation(QInputEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QInputEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN11QInputEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QEvent.Type, QInputDevice)
   @overload(QEvent.Type, NoneType)
@@ -416,8 +417,9 @@ class QInputEvent(QEvent):
     self._noteCreation(QInputEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QInputEventC1EN6QEvent4TypeEPK12QInputDevice6QFlagsIN2Q'
-        't16KeyboardModifierEE', type.value, self._addressOf(m_dev),
-        modifiers.value))
+        't16KeyboardModifierEE',
+        type.value, self._addressOf(m_dev), modifiers.value,
+    ))
 
   @overload(QEvent.Type, QEvent.PointerEventTag, QInputDevice)
   @overload(QEvent.Type, QEvent.PointerEventTag, NoneType)
@@ -465,8 +467,9 @@ class QInputEvent(QEvent):
     self._noteCreation(QInputEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QInputEventC1EN6QEvent4TypeENS0_15PointerEventTagEPK12Q'
-        'InputDevice6QFlagsIN2Qt16KeyboardModifierEE', type.value,
-        self._valueOf(a1), self._addressOf(dev), modifiers.value))
+        'InputDevice6QFlagsIN2Qt16KeyboardModifierEE',
+        type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
+    ))
 
   @overload(QEvent.Type, QEvent.SinglePointEventTag, QInputDevice)
   @overload(QEvent.Type, QEvent.SinglePointEventTag, NoneType)
@@ -515,8 +518,9 @@ class QInputEvent(QEvent):
     self._noteCreation(QInputEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QInputEventC1EN6QEvent4TypeENS0_19SinglePointEventTagEP'
-        'K12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE', type.value,
-        self._valueOf(a1), self._addressOf(dev), modifiers.value))
+        'K12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE',
+        type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

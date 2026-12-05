@@ -836,3 +836,145 @@ void ritual_set_20QModbusServerPrivate15m_serverOptions(
     const QHash<int, QVariant> *value) {
   self->m_serverOptions = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtSerialBus/qmodbusdataunit.h>
+
+//  QModbusResponse QModbusServerPrivate::readBytes(const QModbusPdu
+//      &request, QModbusDataUnit::RegisterType unitType)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate9readBytesERK10QModbusPduN15QModbusDataUnit12RegisterTypeE(
+    QModbusServerPrivate *self,
+    const QModbusPdu *request,
+    QModbusDataUnit::RegisterType unitType) {
+  return new QModbusResponse(self->readBytes(*request, unitType));
+}
+
+//  QModbusResponse QModbusServerPrivate::writeSingle(const QModbusPdu
+//      &request, QModbusDataUnit::RegisterType unitType)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate11writeSingleERK10QModbusPduN15QModbusDataUnit12RegisterTypeE(
+    QModbusServerPrivate *self,
+    const QModbusPdu *request,
+    QModbusDataUnit::RegisterType unitType) {
+  return new QModbusResponse(self->writeSingle(*request, unitType));
+}
+
+//  QModbusResponse
+//      QModbusServerPrivate::processReadExceptionStatusRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate33processReadExceptionStatusRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(
+      self->processReadExceptionStatusRequest(
+          *request));
+}
+
+//  QModbusResponse
+//      QModbusServerPrivate::processGetCommEventCounterRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate33processGetCommEventCounterRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(
+      self->processGetCommEventCounterRequest(
+          *request));
+}
+
+//  QModbusResponse QModbusServerPrivate::processGetCommEventLogRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate29processGetCommEventLogRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(self->processGetCommEventLogRequest(*request));
+}
+
+//  QModbusResponse
+//      QModbusServerPrivate::processWriteMultipleRegistersRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate36processWriteMultipleRegistersRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(
+      self->processWriteMultipleRegistersRequest(
+          *request));
+}
+
+//  QModbusResponse QModbusServerPrivate::processReportServerIdRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate28processReportServerIdRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(self->processReportServerIdRequest(*request));
+}
+
+//  QModbusResponse
+//      QModbusServerPrivate::processMaskWriteRegisterRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate31processMaskWriteRegisterRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(
+      self->processMaskWriteRegisterRequest(
+          *request));
+}
+
+//  QModbusResponse
+//      QModbusServerPrivate::processReadWriteMultipleRegistersRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate40processReadWriteMultipleRegistersRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(
+      self->processReadWriteMultipleRegistersRequest(
+          *request));
+}
+
+//  QModbusResponse QModbusServerPrivate::processReadFifoQueueRequest(const
+//      QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate27processReadFifoQueueRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(self->processReadFifoQueueRequest(*request));
+}
+
+//  QModbusResponse
+//      QModbusServerPrivate::processEncapsulatedInterfaceTransportRequest(co
+//      nst QModbusRequest &request)
+extern "C" Q_DECL_EXPORT
+QModbusResponse *ritual_ZN20QModbusServerPrivate44processEncapsulatedInterfaceTransportRequestERK14QModbusRequest(
+    QModbusServerPrivate *self,
+    const QModbusRequest *request) {
+  return new QModbusResponse(
+      self->processEncapsulatedInterfaceTransportRequest(
+          *request));
+}
+
+//  reads the data member QModbusDataUnitMap
+//      QModbusServerPrivate::m_modbusDataUnitMap
+extern "C" Q_DECL_EXPORT
+QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *ritual_get_20QModbusServerPrivate19m_modbusDataUnitMap(
+    QModbusServerPrivate *self) {
+  return &self->m_modbusDataUnitMap;
+}
+
+//  writes the data member QModbusDataUnitMap
+//      QModbusServerPrivate::m_modbusDataUnitMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusServerPrivate19m_modbusDataUnitMap(
+    QModbusServerPrivate *self,
+    const QMap<QModbusDataUnit::RegisterType, QModbusDataUnit> *value) {
+  self->m_modbusDataUnitMap = *value;
+}

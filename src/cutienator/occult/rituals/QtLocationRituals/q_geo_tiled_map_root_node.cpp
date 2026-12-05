@@ -196,3 +196,31 @@ void ritual_set_20QGeoTiledMapRootNode9wrapRight(
     QGeoTiledMapTileContainerNode *value) {
   self->wrapRight = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/qsgtexture.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QGeoTileSpec, QSGTexture *>
+//      QGeoTiledMapRootNode::textures
+extern "C" Q_DECL_EXPORT
+QHash<QGeoTileSpec, QSGTexture *> *ritual_get_20QGeoTiledMapRootNode8textures(
+    QGeoTiledMapRootNode *self) {
+  return &self->textures;
+}
+
+//  writes the data member QHash<QGeoTileSpec, QSGTexture *>
+//      QGeoTiledMapRootNode::textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoTiledMapRootNode8textures(
+    QGeoTiledMapRootNode *self,
+    const QHash<QGeoTileSpec, QSGTexture *> *value) {
+  self->textures = *value;
+}

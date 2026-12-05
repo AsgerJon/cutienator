@@ -11,10 +11,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 from . import QAbstractExtensionFactory
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +51,9 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
   Every function of Qt's QExtensionFactory that has a ritual and that Python
   can call so far, 6 names in all: 'metaObject', 'tr', 'extension',
   'extensionManager', 'objectDestroyed', 'createExtension'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QExtensionFactory that Python can read are attributes, 1 in all:
+  'm_extended'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,7 +128,8 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
     #  QString QExtensionFactory::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN17QExtensionFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,12 +169,33 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QExtensionFactory, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_extended = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_extended.GET
+  def _getM_extended(self) -> QHash[QObject, 'bool']:
+    """
+    Reads Qt's data member 'QHash<QObject *, bool>
+    QExtensionFactory::m_extended' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QExtensionFactory. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QObject *, bool>
+    #      QExtensionFactory::m_extended
+    address = self.uglySide.call(
+        'ritual_get_17QExtensionFactory10m_extended',
+    )
+    return QHash[QObject, 'bool']._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -312,6 +338,23 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_extended.SET
+  def _setM_extended(self, value: QHash[QObject, 'bool']) -> None:
+    """
+    Writes Qt's data member 'QHash<QObject *, bool>
+    QExtensionFactory::m_extended'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QObject, 'bool'](value)
+    if not isinstance(value, QHash[QObject, 'bool']):
+      raise TypeException('m_extended', value, QHash[QObject, 'bool'])
+    #  writes the data member QHash<QObject *, bool>
+    #      QExtensionFactory::m_extended
+    self.uglySide.call(
+        'ritual_set_17QExtensionFactory10m_extended', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,7 +389,8 @@ class QExtensionFactory(QObject, QAbstractExtensionFactory):
     #  QExtensionFactory::QExtensionFactory(QExtensionManager *parent)
     self._noteCreation(QExtensionFactory, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN17QExtensionFactoryC1EP17QExtensionManager',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -187,7 +187,8 @@ class QHeaderView(QAbstractItemView):
     #  QString QHeaderView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QHeaderView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1492,7 +1493,8 @@ class QHeaderView(QAbstractItemView):
     #  QHeaderView::QHeaderView(Qt::Orientation orientation, QWidget *parent)
     self._noteCreation(QHeaderView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QHeaderViewC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent)))
+        orientation.value, self._addressOf(parent),
+    ))
 
   @overload(QHeaderViewPrivate, Qt.Orientation)
   @overload(QHeaderViewPrivate, Qt.Orientation, QWidget)
@@ -1529,8 +1531,9 @@ class QHeaderView(QAbstractItemView):
     self._noteCreation(QHeaderView, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QHeaderViewC1ER18QHeaderViewPrivateN2Qt11OrientationEP7'
-        'QWidget', self._addressOf(dd), orientation.value,
-        self._addressOf(parent)))
+        'QWidget',
+        self._addressOf(dd), orientation.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,7 +127,8 @@ class AOTTrackedLocalsStorage(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::AOTTrackedLocalsStorage::AOTTrackedLocalsStorage()
     self._noteCreation(AOTTrackedLocalsStorage, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlPrivate23AOTTrackedLocalsStorageC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlPrivate23AOTTrackedLocalsStorageC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

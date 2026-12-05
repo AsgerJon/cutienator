@@ -29,3 +29,14 @@ void ritual_set_3QV44Moth17BytecodeGenerator9LabelInfo10labelIndex(
     int value) {
   self->labelIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QV4::Moth::BytecodeGenerator::LabelInfo::~LabelInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Moth17BytecodeGenerator9LabelInfoD1Ev(
+    QV4::Moth::BytecodeGenerator::LabelInfo *self) {
+  delete self;
+}

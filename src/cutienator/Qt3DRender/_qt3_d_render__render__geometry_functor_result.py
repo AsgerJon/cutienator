@@ -212,7 +212,8 @@ class GeometryFunctorResult(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::GeometryFunctorResult::GeometryFunctorResult()
     self._noteCreation(GeometryFunctorResult, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render21GeometryFunctorResultC1Ev'))
+        'ritual_ZN10Qt3DRender6Render21GeometryFunctorResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GeometryFunctorResult) -> None:
@@ -237,7 +238,8 @@ class GeometryFunctorResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GeometryFunctorResult, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render21GeometryFunctorResultC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

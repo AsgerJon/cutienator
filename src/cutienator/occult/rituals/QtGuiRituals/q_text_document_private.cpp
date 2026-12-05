@@ -1410,3 +1410,91 @@ void ritual_set_20QTextDocumentPrivate7baseUrl(
     const QUrl *value) {
   self->baseUrl = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/private/qtextcursor_p.h>
+#include <QtCore/qvariant.h>
+
+//  FragmentIterator QTextDocumentPrivate::find(int pos) const
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate::FragmentIterator *ritual_ZNK20QTextDocumentPrivate4findEi(
+    const QTextDocumentPrivate *self,
+    int pos) {
+  return new QTextDocumentPrivate::FragmentIterator(self->find(pos));
+}
+
+//  FragmentIterator QTextDocumentPrivate::begin() const
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate::FragmentIterator *ritual_ZNK20QTextDocumentPrivate5beginEv(
+    const QTextDocumentPrivate *self) {
+  return new QTextDocumentPrivate::FragmentIterator(self->begin());
+}
+
+//  FragmentIterator QTextDocumentPrivate::end() const
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate::FragmentIterator *ritual_ZNK20QTextDocumentPrivate3endEv(
+    const QTextDocumentPrivate *self) {
+  return new QTextDocumentPrivate::FragmentIterator(self->end());
+}
+
+//  reads the data member QSet<QTextCursorPrivate *>
+//      QTextDocumentPrivate::cursors
+extern "C" Q_DECL_EXPORT
+QSet<QTextCursorPrivate *> *ritual_get_20QTextDocumentPrivate7cursors(
+    QTextDocumentPrivate *self) {
+  return &self->cursors;
+}
+
+//  writes the data member QSet<QTextCursorPrivate *>
+//      QTextDocumentPrivate::cursors
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate7cursors(
+    QTextDocumentPrivate *self,
+    const QSet<QTextCursorPrivate *> *value) {
+  self->cursors = *value;
+}
+
+//  reads the data member QMap<QUrl, QVariant>
+//      QTextDocumentPrivate::resources
+extern "C" Q_DECL_EXPORT
+QMap<QUrl, QVariant> *ritual_get_20QTextDocumentPrivate9resources(
+    QTextDocumentPrivate *self) {
+  return &self->resources;
+}
+
+//  writes the data member QMap<QUrl, QVariant>
+//      QTextDocumentPrivate::resources
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate9resources(
+    QTextDocumentPrivate *self,
+    const QMap<QUrl, QVariant> *value) {
+  self->resources = *value;
+}
+
+//  reads the data member QMap<QUrl, QVariant>
+//      QTextDocumentPrivate::cachedResources
+extern "C" Q_DECL_EXPORT
+QMap<QUrl, QVariant> *ritual_get_20QTextDocumentPrivate15cachedResources(
+    QTextDocumentPrivate *self) {
+  return &self->cachedResources;
+}
+
+//  writes the data member QMap<QUrl, QVariant>
+//      QTextDocumentPrivate::cachedResources
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextDocumentPrivate15cachedResources(
+    QTextDocumentPrivate *self,
+    const QMap<QUrl, QVariant> *value) {
+  self->cachedResources = *value;
+}
+
+//  a QTextDocumentPrivate::FragmentIterator a ritual of QTextDocumentPrivate
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QTextDocumentPrivate__QTextDocumentPrivate_FragmentIterator(
+    QTextDocumentPrivate::FragmentIterator *self) {
+  delete self;
+}

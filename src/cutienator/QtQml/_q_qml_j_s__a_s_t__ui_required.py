@@ -264,7 +264,8 @@ class UiRequired(QQmlJS.AST.Node):
     #  QQmlJS::AST::UiRequired::UiRequired(QStringView name)
     self._noteCreation(UiRequired, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST10UiRequiredC1E11QStringView',
-        self._addressOf(pool), name))
+        self._addressOf(pool), name,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

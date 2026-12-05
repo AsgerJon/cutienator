@@ -181,7 +181,8 @@ class QWindowsPrinterSupport(QPlatformPrinterSupport):
     """
     #  QWindowsPrinterSupport::QWindowsPrinterSupport()
     self._noteCreation(QWindowsPrinterSupport, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN22QWindowsPrinterSupportC1Ev'))
+        'QtPrintSupport', 'ritual_ZN22QWindowsPrinterSupportC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

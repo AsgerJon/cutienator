@@ -183,7 +183,8 @@ class QSSGRenderContextInterface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderContextInterface, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGRenderContextInterfaceC1EP4QRhi',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

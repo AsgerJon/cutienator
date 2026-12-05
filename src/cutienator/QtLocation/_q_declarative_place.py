@@ -204,7 +204,8 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     #  QString QDeclarativePlace::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QDeclarativePlace2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QDeclarativeCategory)
@@ -241,7 +242,9 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QDeclarativePlace15category_appendEP16QQmlListPropertyI'
-        '20QDeclarativeCategoryEPS1_', prop, CuteMixin._addressOf(value))
+        '20QDeclarativeCategoryEPS1_',
+        prop, CuteMixin._addressOf(value),
+    )
 
   @staticmethod
   @overload(int)
@@ -268,7 +271,9 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QDeclarativePlace14category_countEP16QQmlListPropertyI2'
-        '0QDeclarativeCategoryE', prop)
+        '0QDeclarativeCategoryE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -307,7 +312,9 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QDeclarativePlace11category_atEP16QQmlListPropertyI20QD'
-        'eclarativeCategoryEx', prop, index)
+        'eclarativeCategoryEx',
+        prop, index,
+    )
     from . import QDeclarativeCategory
     return QDeclarativeCategory._cuteAt(address)
 
@@ -336,7 +343,9 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QDeclarativePlace14category_clearEP16QQmlListPropertyI2'
-        '0QDeclarativeCategoryE', prop)
+        '0QDeclarativeCategoryE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1641,7 +1650,8 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     #  QDeclarativePlace::QDeclarativePlace(QObject *parent)
     self._noteCreation(QDeclarativePlace, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QDeclarativePlaceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QPlace, QDeclarativeGeoServiceProvider)
   @overload(QPlace, NoneType)
@@ -1684,8 +1694,10 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
     self._noteCreation(QDeclarativePlace, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QDeclarativePlaceC1ERK6QPlaceP30QDeclarativeGeoServiceP'
-        'roviderP7QObject', self._valueOf(src), self._addressOf(plugin),
-        self._addressOf(parent, 'QObject')))
+        'roviderP7QObject',
+        self._valueOf(src), self._addressOf(plugin), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2251,7 +2263,7 @@ class QDeclarativePlace(QObject, QQmlParserStatus):
 #  Qt's 'QList<QDeclarativePlace *>': the list of QDeclarativePlace, which
 #  'QList[QDeclarativePlace]' gives. It is made here, so that there is one as
 #  soon as there can be a QDeclarativePlace.
-QList.createKind(
+QList.createSpecialization(
     QDeclarativePlace, 'address',
     make='ritual_list_make_QDeclarativePlace_ptr',
     add='ritual_list_add_QDeclarativePlace_ptr',

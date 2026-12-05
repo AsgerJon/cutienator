@@ -175,7 +175,8 @@ class QLocalUnixSocket(QTcpSocket):
     """
     #  QLocalUnixSocket::QLocalUnixSocket()
     self._noteCreation(QLocalUnixSocket, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN16QLocalUnixSocketC1Ev'))
+        'QtNetwork', 'ritual_ZN16QLocalUnixSocketC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

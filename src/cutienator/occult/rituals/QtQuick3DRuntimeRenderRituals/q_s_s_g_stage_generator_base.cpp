@@ -803,3 +803,125 @@ void ritual_set_22QSSGStageGeneratorBase14m_mergeContext(
     QSSGShaderResourceMergeContext *value) {
   self->m_mergeContext = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member TStrTableStrMap QSSGStageGeneratorBase::m_incoming
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QByteArray> *ritual_get_22QSSGStageGeneratorBase10m_incoming(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_incoming;
+}
+
+//  writes the data member TStrTableStrMap QSSGStageGeneratorBase::m_incoming
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase10m_incoming(
+    QSSGStageGeneratorBase *self,
+    const QMap<QByteArray, QByteArray> *value) {
+  self->m_incoming = *value;
+}
+
+//  reads the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_flatIncoming
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QByteArray> *ritual_get_22QSSGStageGeneratorBase14m_flatIncoming(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_flatIncoming;
+}
+
+//  writes the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_flatIncoming
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase14m_flatIncoming(
+    QSSGStageGeneratorBase *self,
+    const QMap<QByteArray, QByteArray> *value) {
+  self->m_flatIncoming = *value;
+}
+
+//  reads the data member QSet<QByteArray> QSSGStageGeneratorBase::m_includes
+extern "C" Q_DECL_EXPORT
+QSet<QByteArray> *ritual_get_22QSSGStageGeneratorBase10m_includes(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_includes;
+}
+
+//  writes the data member QSet<QByteArray>
+//      QSSGStageGeneratorBase::m_includes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase10m_includes(
+    QSSGStageGeneratorBase *self,
+    const QSet<QByteArray> *value) {
+  self->m_includes = *value;
+}
+
+//  reads the data member TStrTableStrMap QSSGStageGeneratorBase::m_uniforms
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QByteArray> *ritual_get_22QSSGStageGeneratorBase10m_uniforms(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_uniforms;
+}
+
+//  writes the data member TStrTableStrMap QSSGStageGeneratorBase::m_uniforms
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase10m_uniforms(
+    QSSGStageGeneratorBase *self,
+    const QMap<QByteArray, QByteArray> *value) {
+  self->m_uniforms = *value;
+}
+
+//  reads the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_constantBuffers
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QByteArray> *ritual_get_22QSSGStageGeneratorBase17m_constantBuffers(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_constantBuffers;
+}
+
+//  writes the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_constantBuffers
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase17m_constantBuffers(
+    QSSGStageGeneratorBase *self,
+    const QMap<QByteArray, QByteArray> *value) {
+  self->m_constantBuffers = *value;
+}
+
+//  reads the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_addedTypeDeclarations
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QByteArray> *ritual_get_22QSSGStageGeneratorBase23m_addedTypeDeclarations(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_addedTypeDeclarations;
+}
+
+//  writes the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_addedTypeDeclarations
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase23m_addedTypeDeclarations(
+    QSSGStageGeneratorBase *self,
+    const QMap<QByteArray, QByteArray> *value) {
+  self->m_addedTypeDeclarations = *value;
+}
+
+//  reads the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_addedDefinitions
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QByteArray> *ritual_get_22QSSGStageGeneratorBase18m_addedDefinitions(
+    QSSGStageGeneratorBase *self) {
+  return &self->m_addedDefinitions;
+}
+
+//  writes the data member TStrTableStrMap
+//      QSSGStageGeneratorBase::m_addedDefinitions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGStageGeneratorBase18m_addedDefinitions(
+    QSSGStageGeneratorBase *self,
+    const QMap<QByteArray, QByteArray> *value) {
+  self->m_addedDefinitions = *value;
+}

@@ -933,3 +933,30 @@ void ritual_set_21QSGSoftwareRenderLoop11grabContent(
     const QImage *value) {
   self->grabContent = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickwindow.h>
+#include <QtGui/qbackingstore.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QQuickWindow *, QBackingStore *>
+//      QSGSoftwareRenderLoop::m_backingStores
+extern "C" Q_DECL_EXPORT
+QHash<QQuickWindow *, QBackingStore *> *ritual_get_21QSGSoftwareRenderLoop15m_backingStores(
+    QSGSoftwareRenderLoop *self) {
+  return &self->m_backingStores;
+}
+
+//  writes the data member QHash<QQuickWindow *, QBackingStore *>
+//      QSGSoftwareRenderLoop::m_backingStores
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareRenderLoop15m_backingStores(
+    QSGSoftwareRenderLoop *self,
+    const QHash<QQuickWindow *, QBackingStore *> *value) {
+  self->m_backingStores = *value;
+}

@@ -1666,3 +1666,49 @@ void ritual_own_ZN26QQuickSwipeDelegatePrivate13resizeContentEv(
     QQuickSwipeDelegatePrivate *self) {
   self->QQuickSwipeDelegatePrivate::resizeContent();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QQuickSwipeDelegatePrivate::handleMousePressEvent(QQuickItem *item,
+//      QMouseEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN26QQuickSwipeDelegatePrivate21handleMousePressEventEP10QQuickItemP11QMouseEvent(
+    QQuickSwipeDelegatePrivate *self,
+    QQuickItem *item,
+    QMouseEvent *event) {
+  return self->handleMousePressEvent(item, event);
+}
+
+//  bool QQuickSwipeDelegatePrivate::handleMouseMoveEvent(QQuickItem *item,
+//      QMouseEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN26QQuickSwipeDelegatePrivate20handleMouseMoveEventEP10QQuickItemP11QMouseEvent(
+    QQuickSwipeDelegatePrivate *self,
+    QQuickItem *item,
+    QMouseEvent *event) {
+  return self->handleMouseMoveEvent(item, event);
+}
+
+//  bool QQuickSwipeDelegatePrivate::handleMouseReleaseEvent(QQuickItem
+//      *item, QMouseEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN26QQuickSwipeDelegatePrivate23handleMouseReleaseEventEP10QQuickItemP11QMouseEvent(
+    QQuickSwipeDelegatePrivate *self,
+    QQuickItem *item,
+    QMouseEvent *event) {
+  return self->handleMouseReleaseEvent(item, event);
+}
+
+//  bool QQuickSwipeDelegatePrivate::attachedObjectsSetPressed(QQuickItem
+//      *item, QPointF scenePos, bool pressed, bool cancel)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN26QQuickSwipeDelegatePrivate25attachedObjectsSetPressedEP10QQuickItem7QPointFbb(
+    QQuickSwipeDelegatePrivate *self,
+    QQuickItem *item,
+    const QPointF *scenePos,
+    bool pressed,
+    bool cancel) {
+  return self->attachedObjectsSetPressed(item, *scenePos, pressed, cancel);
+}

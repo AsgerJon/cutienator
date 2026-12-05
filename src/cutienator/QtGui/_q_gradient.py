@@ -404,7 +404,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
       """
       #  QGradient::QGradientData::QGradientData()
       self._noteCreation(QGradient.QGradientData, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN9QGradient13QGradientDataC1Ev'))
+          'QtGui', 'ritual_ZN9QGradient13QGradientDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QGradient.QGradientData) -> None:
@@ -427,7 +428,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
       #      QGradient::QGradientData &other)
       self._noteCreation(QGradient.QGradientData, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN9QGradient13QGradientDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -855,7 +857,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     """
     #  QGradient::QGradient()
     self._noteCreation(QGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QGradientC1Ev'))
+        'QtGui', 'ritual_ZN9QGradientC1Ev',
+    ))
 
   @overload(Preset)
   def __init__(self, preset: Preset) -> None:
@@ -873,7 +876,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     """
     #  QGradient::QGradient(Preset a0)
     self._noteCreation(QGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QGradientC1ENS_6PresetE', preset.value))
+        'QtGui', 'ritual_ZN9QGradientC1ENS_6PresetE', preset.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGradient) -> None:
@@ -892,7 +896,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     """
     #  QGradient::QGradient(const QGradient &other)
     self._noteCreation(QGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QGradientC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QGradientC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -940,7 +945,7 @@ class QGradient(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGradient>': the list of QGradient, which 'QList[QGradient]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QGradient.
-QList.createKind(
+QList.createSpecialization(
     QGradient, 'value',
     make='ritual_list_make_QGradient',
     add='ritual_list_add_QGradient',

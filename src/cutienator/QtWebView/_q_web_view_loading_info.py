@@ -258,7 +258,8 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug ds, const QWebViewLoadingInfo &info)
     address = Rituals.callFrom(
         'QtWebView', 'ritual_Zls6QDebugRK19QWebViewLoadingInfo',
-        CuteMixin._valueOf(ds), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(ds), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -287,7 +288,8 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebViewLoadingInfo::QWebViewLoadingInfo()
     self._noteCreation(QWebViewLoadingInfo, lambda: Rituals.callFrom(
-        'QtWebView', 'ritual_ZN19QWebViewLoadingInfoC1Ev'))
+        'QtWebView', 'ritual_ZN19QWebViewLoadingInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebViewLoadingInfo) -> None:
@@ -310,7 +312,8 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QWebViewLoadingInfo, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN19QWebViewLoadingInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QUrl, LoadStatus, str)
   def __init__(
@@ -344,7 +347,8 @@ class QWebViewLoadingInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebViewLoadingInfo, lambda: Rituals.callFrom(
         'QtWebView',
         'ritual_ZN19QWebViewLoadingInfoC1ERK4QUrlNS_10LoadStatusERK7QString',
-        self._valueOf(url), status.value, errorString))
+        self._valueOf(url), status.value, errorString,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

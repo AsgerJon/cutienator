@@ -206,7 +206,8 @@ class QDashedStrokeProcessor(CuteMixin, metaclass=MetaCute):
     """
     #  QDashedStrokeProcessor::QDashedStrokeProcessor()
     self._noteCreation(QDashedStrokeProcessor, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QDashedStrokeProcessorC1Ev'))
+        'QtGui', 'ritual_ZN22QDashedStrokeProcessorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

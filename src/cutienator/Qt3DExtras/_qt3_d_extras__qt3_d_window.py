@@ -134,7 +134,8 @@ class Qt3DWindow(QWindow):
     #      n)
     return Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras10Qt3DWindow2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +378,8 @@ class Qt3DWindow(QWindow):
     self._noteCreation(Qt3DWindow, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras10Qt3DWindowC1EP7QScreenN10Qt3DRender3APIE',
-        self._addressOf(screen), api.value))
+        self._addressOf(screen), api.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

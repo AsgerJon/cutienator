@@ -40,6 +40,9 @@
     "ritual_get_3QV44Heap8Sequence14m_metaSequence": ["address", "address"],
     "ritual_set_3QV44Heap8Sequence14m_metaSequence": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV44Heap8Sequence21createElementWrappersEPKv": [
+      "nothing", "address", "address"
     ]
   }
 }

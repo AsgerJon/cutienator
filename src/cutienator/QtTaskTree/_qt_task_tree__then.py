@@ -125,7 +125,8 @@ class Then(CuteMixin, metaclass=MetaCute):
     #  QtTaskTree::Then::Then(const Then &other)
     self._noteCreation(Then, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree4ThenC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

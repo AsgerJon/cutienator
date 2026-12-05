@@ -141,7 +141,8 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
     return Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN30QOAuth2DeviceAuthorizationFlow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,8 +321,8 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
     #  QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow()
     self._noteCreation(
         QOAuth2DeviceAuthorizationFlow, lambda: Rituals.callFrom(
-            'QtNetworkAuth',
-            'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1Ev'))
+            'QtNetworkAuth', 'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1Ev',
+        ))
 
   @overload(QNetworkAccessManager)
   @overload(QNetworkAccessManager, QObject)
@@ -358,9 +359,10 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
     self._noteCreation(
         QOAuth2DeviceAuthorizationFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP21QNetworkAccessMa'
-            'nag' 'erP7QObject', self._addressOf(manager),
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP21QNetworkAccessM'
+            'anagerP7QObject',
+            self._addressOf(manager), self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -386,7 +388,8 @@ class QOAuth2DeviceAuthorizationFlow(QAbstractOAuth2):
         QOAuth2DeviceAuthorizationFlow, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN30QOAuth2DeviceAuthorizationFlowC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

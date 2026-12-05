@@ -422,7 +422,8 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     #  QQmlTreeRow::QQmlTreeRow(QQmlTreeRow *parentItem)
     self._noteCreation(QQmlTreeRow, lambda: Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN11QQmlTreeRowC1EPS_',
-        self._addressOf(parentItem)))
+        self._addressOf(parentItem),
+    ))
 
   @overload(QVariant)
   @overload(QVariant, THIS)
@@ -453,7 +454,8 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     #      *parentItem)
     self._noteCreation(QQmlTreeRow, lambda: Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN11QQmlTreeRowC1ERK8QVariantPS_',
-        self._valueOf(data), self._addressOf(parentItem)))
+        self._valueOf(data), self._addressOf(parentItem),
+    ))
 
   @overload(QMap[str, QVariant])
   @overload(QMap[str, QVariant], THIS)
@@ -487,7 +489,8 @@ class QQmlTreeRow(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlTreeRow, lambda: Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN11QQmlTreeRowC1ERK4QMapI7QString8QVariantEPS_',
-        self._valueOf(data), self._addressOf(parentItem)))
+        self._valueOf(data), self._addressOf(parentItem),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

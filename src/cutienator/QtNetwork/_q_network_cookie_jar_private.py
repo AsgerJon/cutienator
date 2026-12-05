@@ -162,7 +162,8 @@ class QNetworkCookieJarPrivate(QObjectPrivate):
     """
     #  QNetworkCookieJarPrivate::QNetworkCookieJarPrivate()
     self._noteCreation(QNetworkCookieJarPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN24QNetworkCookieJarPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN24QNetworkCookieJarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

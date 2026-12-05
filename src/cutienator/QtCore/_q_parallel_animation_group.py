@@ -127,7 +127,8 @@ class QParallelAnimationGroup(QAnimationGroup):
     #      n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN23QParallelAnimationGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,7 +234,8 @@ class QParallelAnimationGroup(QAnimationGroup):
     #  QParallelAnimationGroup::QParallelAnimationGroup(QObject *parent)
     self._noteCreation(QParallelAnimationGroup, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN23QParallelAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QParallelAnimationGroupPrivate, QObject)
   @overload(QParallelAnimationGroupPrivate, NoneType)
@@ -267,8 +269,9 @@ class QParallelAnimationGroup(QAnimationGroup):
     self._noteCreation(QParallelAnimationGroup, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QParallelAnimationGroupC1ER30QParallelAnimationGroupPri'
-        'vateP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'vateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

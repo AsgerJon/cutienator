@@ -171,7 +171,8 @@ class InlineComponent(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::InlineComponent::InlineComponent()
     self._noteCreation(InlineComponent, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData15InlineComponentC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData15InlineComponentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: InlineComponent) -> None:
@@ -195,7 +196,8 @@ class InlineComponent(CuteMixin, metaclass=MetaCute):
     #      QV4::CompiledData::InlineComponent &other)
     self._noteCreation(InlineComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData15InlineComponentC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

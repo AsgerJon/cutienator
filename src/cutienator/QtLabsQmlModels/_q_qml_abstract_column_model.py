@@ -258,7 +258,8 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlAbstractColumnModel.ColumnMetadata, lambda: Rituals.callFrom(
               'QtLabsQmlModels',
-              'ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataC1Ev'))
+              'ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -287,7 +288,8 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
           QQmlAbstractColumnModel.ColumnMetadata, lambda: Rituals.callFrom(
               'QtLabsQmlModels',
               'ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,7 +315,7 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   #  QQmlAbstractColumnModel::ColumnMetadata, which 'QList[ColumnMetadata]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQmlAbstractColumnModel::ColumnMetadata.
-  QList.createKind(
+  QList.createSpecialization(
       ColumnMetadata, 'value',
       make='ritual_list_make_QQmlAbstractColumnModel__ColumnMetadata',
       add='ritual_list_add_QQmlAbstractColumnModel__ColumnMetadata',
@@ -558,7 +560,8 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
           QQmlAbstractColumnModel.ColumnRoleMetadata,
           lambda: Rituals.callFrom(
               'QtLabsQmlModels',
-              'ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataC1Ev'))
+              'ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -589,7 +592,9 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtLabsQmlModels',
               'ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,7 +661,8 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     #      n)
     return Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN23QQmlAbstractColumnModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QQmlTableModelColumn)
@@ -693,8 +699,9 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN23QQmlAbstractColumnModel14columns_appendEP16QQmlListProp'
-        'ertyI20QQmlTableModelColumnEPS1_', property,
-        CuteMixin._addressOf(value))
+        'ertyI20QQmlTableModelColumnEPS1_',
+        property, CuteMixin._addressOf(value),
+    )
 
   @staticmethod
   @overload(int)
@@ -720,7 +727,9 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN23QQmlAbstractColumnModel13columns_countEP16QQmlListPrope'
-        'rtyI20QQmlTableModelColumnE', property)
+        'rtyI20QQmlTableModelColumnE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -759,7 +768,9 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN23QQmlAbstractColumnModel10columns_atEP16QQmlListProperty'
-        'I20QQmlTableModelColumnEx', property, index)
+        'I20QQmlTableModelColumnEx',
+        property, index,
+    )
     from . import QQmlTableModelColumn
     return QQmlTableModelColumn._cuteAt(address)
 
@@ -787,7 +798,9 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN23QQmlAbstractColumnModel13columns_clearEP16QQmlListPrope'
-        'rtyI20QQmlTableModelColumnE', property)
+        'rtyI20QQmlTableModelColumnE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int, QQmlTableModelColumn)
@@ -828,8 +841,9 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN23QQmlAbstractColumnModel15columns_replaceEP16QQmlListPro'
-        'pertyI20QQmlTableModelColumnExPS1_', property, index,
-        CuteMixin._addressOf(value))
+        'pertyI20QQmlTableModelColumnExPS1_',
+        property, index, CuteMixin._addressOf(value),
+    )
 
   @staticmethod
   @overload(int)
@@ -855,7 +869,9 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN23QQmlAbstractColumnModel18columns_removeLastEP16QQmlList'
-        'PropertyI20QQmlTableModelColumnE', property)
+        'PropertyI20QQmlTableModelColumnE',
+        property,
+    )
 
   @staticmethod
   @overload(QJSValue)
@@ -885,7 +901,8 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLabsQmlModels',
         'ritual_ZN23QQmlAbstractColumnModel10jsTypeNameERK8QJSValue',
-        CuteMixin._valueOf(v))
+        CuteMixin._valueOf(v),
+    )
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -1598,7 +1615,8 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
     #  QQmlAbstractColumnModel::QQmlAbstractColumnModel(QObject *parent)
     self._noteCreation(QQmlAbstractColumnModel, lambda: Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN23QQmlAbstractColumnModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

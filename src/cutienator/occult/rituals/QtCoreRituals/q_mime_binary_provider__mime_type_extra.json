@@ -17,6 +17,9 @@
     ],
     "ritual_set_19QMimeBinaryProvider13MimeTypeExtra16hasGlobDeleteAll": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN19QMimeBinaryProvider13MimeTypeExtraD1Ev": [
+      "nothing", "address"
     ]
   }
 }

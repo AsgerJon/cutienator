@@ -148,7 +148,8 @@ class QQmlQVariantMapForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQVariantMapForeign::QQmlQVariantMapForeign()
     self._noteCreation(QQmlQVariantMapForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN22QQmlQVariantMapForeignC1Ev'))
+        'QtQml', 'ritual_ZN22QQmlQVariantMapForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlQVariantMapForeign) -> None:
@@ -171,7 +172,8 @@ class QQmlQVariantMapForeign(CuteMixin, metaclass=MetaCute):
     #      QQmlQVariantMapForeign &other)
     self._noteCreation(QQmlQVariantMapForeign, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlQVariantMapForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

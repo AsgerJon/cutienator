@@ -103,7 +103,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     #  void QQmlDebuggingEnabler::enableDebugging(bool printWarning)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlDebuggingEnabler15enableDebuggingEb',
-        printWarning)
+        printWarning,
+    )
 
   @staticmethod
   def debuggerServices() -> QStringList:
@@ -121,7 +122,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QQmlDebuggingEnabler::debuggerServices()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler16debuggerServicesEv')
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler16debuggerServicesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -140,7 +142,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QQmlDebuggingEnabler::inspectorServices()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler17inspectorServicesEv')
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler17inspectorServicesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -159,7 +162,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QQmlDebuggingEnabler::profilerServices()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler16profilerServicesEv')
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler16profilerServicesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -178,7 +182,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QQmlDebuggingEnabler::nativeDebuggerServices()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler22nativeDebuggerServicesEv')
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnabler22nativeDebuggerServicesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -203,7 +208,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler11setServicesERK5QListI7QStringE',
-        CuteMixin._valueOf(services))
+        CuteMixin._valueOf(services),
+    )
 
   @staticmethod
   @overload(int)
@@ -240,7 +246,9 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler19startTcpDebugServerEiNS_9StartMod'
-        'eERK7QString', port, mode.value, hostName)
+        'eERK7QString',
+        port, mode.value, hostName,
+    )
 
   @staticmethod
   @overload(str)
@@ -271,7 +279,9 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler22connectToLocalDebuggerERK7QString'
-        'NS_9StartModeE', socketFileName, mode.value)
+        'NS_9StartModeE',
+        socketFileName, mode.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -307,7 +317,9 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebuggingEnabler19startDebugConnectorERK7QStringRK5'
-        'QHashIS0_8QVariantE', pluginName, CuteMixin._valueOf(configuration))
+        'QHashIS0_8QVariantE',
+        pluginName, CuteMixin._valueOf(configuration),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,7 +393,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDebuggingEnabler::QQmlDebuggingEnabler(bool printWarning)
     self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebuggingEnablerC1Eb', printWarning))
+        'QtQml', 'ritual_ZN20QQmlDebuggingEnablerC1Eb', printWarning,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlDebuggingEnabler) -> None:
@@ -404,7 +417,8 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlDebuggingEnablerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

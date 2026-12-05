@@ -127,7 +127,8 @@ class QQmlXmlListModelRole(QObject):
     #  QString QQmlXmlListModelRole::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlXmlListModel', 'ritual_ZN20QQmlXmlListModelRole2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,7 +402,8 @@ class QQmlXmlListModelRole(QObject):
     """
     #  QQmlXmlListModelRole::QQmlXmlListModelRole()
     self._noteCreation(QQmlXmlListModelRole, lambda: Rituals.callFrom(
-        'QtQmlXmlListModel', 'ritual_ZN20QQmlXmlListModelRoleC1Ev'))
+        'QtQmlXmlListModel', 'ritual_ZN20QQmlXmlListModelRoleC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +463,7 @@ class QQmlXmlListModelRole(QObject):
 #  Qt's 'QList<QQmlXmlListModelRole *>': the list of QQmlXmlListModelRole,
 #  which 'QList[QQmlXmlListModelRole]' gives. It is made here, so that there
 #  is one as soon as there can be a QQmlXmlListModelRole.
-QList.createKind(
+QList.createSpecialization(
     QQmlXmlListModelRole, 'address',
     make='ritual_list_make_QQmlXmlListModelRole_ptr',
     add='ritual_list_add_QQmlXmlListModelRole_ptr',

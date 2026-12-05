@@ -393,7 +393,8 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
     #  QGraphicsPathItem::QGraphicsPathItem(QGraphicsItem *parent)
     self._noteCreation(QGraphicsPathItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QGraphicsPathItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(QPainterPath)
   @overload(QPainterPath, QGraphicsItem)
@@ -427,7 +428,8 @@ class QGraphicsPathItem(QAbstractGraphicsShapeItem):
     self._noteCreation(QGraphicsPathItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QGraphicsPathItemC1ERK12QPainterPathP13QGraphicsItem',
-        self._valueOf(path), self._addressOf(parent, 'QGraphicsItem')))
+        self._valueOf(path), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

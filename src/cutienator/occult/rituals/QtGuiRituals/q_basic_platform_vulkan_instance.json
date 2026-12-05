@@ -138,6 +138,60 @@
     ],
     "ritual_own_ZNK28QBasicPlatformVulkanInstance17enabledExtensionsEv": [
       "address", "address"
+    ],
+    "ritual_ZNK28QBasicPlatformVulkanInstance15supportedLayersEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK28QBasicPlatformVulkanInstance19supportedExtensionsEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK28QBasicPlatformVulkanInstance9errorCodeEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK28QBasicPlatformVulkanInstance10vkInstanceEv": [
+      "address", "address"
+    ],
+    "ritual_ZN28QBasicPlatformVulkanInstance19getInstanceProcAddrEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN28QBasicPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevice_TjP7QWindow": [
+      "bool", "address", "address", "unsigned int", "address"
+    ],
+    "ritual_ZN28QBasicPlatformVulkanInstance15setDebugFiltersERK5QListIPFbj26VkDebugReportObjectTypeEXTmmiPKcS3_EE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN28QBasicPlatformVulkanInstance20setDebugUtilsFiltersERK5QListISt8functionIFb6QFlagsIN15QVulkanInstance24DebugMessageSeverityFlagEES2_INS3_20DebugMessageTypeFlagEEPKvEEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK28QBasicPlatformVulkanInstance14destroySurfaceEP14VkSurfaceKHR_T": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK28QBasicPlatformVulkanInstance12debugFiltersEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK28QBasicPlatformVulkanInstance17debugUtilsFiltersEv": [
+      "address", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanLayer": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanExtension": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__VkResult": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__VkInstance": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__PFN_vkVoidFunction": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugFilter": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugUtilsFilter": [
+      "nothing", "address"
     ]
   }
 }

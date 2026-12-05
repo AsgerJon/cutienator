@@ -140,7 +140,8 @@ class AbstractState(DocumentModel.StateContainer):
     """
     #  DocumentModel::AbstractState::AbstractState()
     self._noteCreation(AbstractState, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN13DocumentModel13AbstractStateC1Ev'))
+        'QtScxml', 'ritual_ZN13DocumentModel13AbstractStateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,7 +191,7 @@ class AbstractState(DocumentModel.StateContainer):
 #  DocumentModel::AbstractState, which 'QList[AbstractState]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  DocumentModel::AbstractState.
-QList.createKind(
+QList.createSpecialization(
     AbstractState, 'address',
     make='ritual_list_make_DocumentModel__AbstractState_ptr',
     add='ritual_list_add_DocumentModel__AbstractState_ptr',

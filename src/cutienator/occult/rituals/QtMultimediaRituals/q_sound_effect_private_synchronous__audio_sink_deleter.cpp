@@ -51,3 +51,14 @@ extern "C" Q_DECL_EXPORT
 QSoundEffectPrivateSynchronous::AudioSinkDeleter *ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC1Ev() {
   return new QSoundEffectPrivateSynchronous::AudioSinkDeleter();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSoundEffectPrivateSynchronous::AudioSinkDeleter::~AudioSinkDeleter()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterD1Ev(
+    QSoundEffectPrivateSynchronous::AudioSinkDeleter *self) {
+  delete self;
+}

@@ -89,7 +89,9 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
     #      &name)
     address = Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN17QSslEllipticCurve13fromShortNameERK7QString', name)
+        'ritual_ZN17QSslEllipticCurve13fromShortNameERK7QString',
+        name,
+    )
     return QSslEllipticCurve._cuteOwning(address)
 
   @staticmethod
@@ -118,7 +120,8 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
     #  QSslEllipticCurve QSslEllipticCurve::fromLongName(const QString &name)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QSslEllipticCurve12fromLongNameERK7QString',
-        name)
+        name,
+    )
     return QSslEllipticCurve._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,7 +267,8 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
     #  bool operator==(QSslEllipticCurve lhs, QSslEllipticCurve rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_Zeq17QSslEllipticCurveS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -293,7 +297,8 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(QSslEllipticCurve lhs, QSslEllipticCurve rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_Zne17QSslEllipticCurveS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -319,7 +324,8 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
     """
     #  QSslEllipticCurve::QSslEllipticCurve()
     self._noteCreation(QSslEllipticCurve, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QSslEllipticCurveC1Ev'))
+        'QtNetwork', 'ritual_ZN17QSslEllipticCurveC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslEllipticCurve) -> None:
@@ -341,7 +347,8 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
     #  QSslEllipticCurve::QSslEllipticCurve(const QSslEllipticCurve &other)
     self._noteCreation(QSslEllipticCurve, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QSslEllipticCurveC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,7 +374,7 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSslEllipticCurve>': the list of QSslEllipticCurve, which
 #  'QList[QSslEllipticCurve]' gives. It is made here, so that there is one as
 #  soon as there can be a QSslEllipticCurve.
-QList.createKind(
+QList.createSpecialization(
     QSslEllipticCurve, 'value',
     make='ritual_list_make_QSslEllipticCurve',
     add='ritual_list_add_QSslEllipticCurve',

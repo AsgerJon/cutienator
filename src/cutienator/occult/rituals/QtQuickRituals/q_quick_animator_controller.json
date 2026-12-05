@@ -65,6 +65,15 @@
     "ritual_get_24QQuickAnimatorController8m_window": ["address", "address"],
     "ritual_set_24QQuickAnimatorController8m_window": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN24QQuickAnimatorController20windowNodesDestroyedEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_24QQuickAnimatorController18m_runningAnimators": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickAnimatorController18m_runningAnimators": [
+      "nothing", "address", "address"
     ]
   }
 }

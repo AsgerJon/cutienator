@@ -631,7 +631,8 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLine::QTextLine()
     self._noteCreation(QTextLine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QTextLineC1Ev'))
+        'QtGui', 'ritual_ZN9QTextLineC1Ev',
+    ))
 
   @overload(int, QTextEngine)
   @overload(int, NoneType)
@@ -654,8 +655,9 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLine::QTextLine(int line, QTextEngine *e)
     self._noteCreation(QTextLine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QTextLineC1EiP11QTextEngine', line,
-        self._addressOf(e)))
+        'QtGui', 'ritual_ZN9QTextLineC1EiP11QTextEngine',
+        line, self._addressOf(e),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextLine) -> None:
@@ -674,7 +676,8 @@ class QTextLine(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLine::QTextLine(const QTextLine &other)
     self._noteCreation(QTextLine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QTextLineC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QTextLineC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

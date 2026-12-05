@@ -178,7 +178,8 @@ class QWidgetTextControl(QInputControl):
     #  QString QWidgetTextControl::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QWidgetTextControl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1566,7 +1567,8 @@ class QWidgetTextControl(QInputControl):
     self._noteCreation(QWidgetTextControl, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN18QWidgetTextControlC1EP13QTextDocumentP7QObject',
-        self._addressOf(doc), self._addressOf(parent, 'QObject')))
+        self._addressOf(doc), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -1590,7 +1592,8 @@ class QWidgetTextControl(QInputControl):
     #  QWidgetTextControl::QWidgetTextControl(QObject *parent)
     self._noteCreation(QWidgetTextControl, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QWidgetTextControlC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -1618,7 +1621,8 @@ class QWidgetTextControl(QInputControl):
     #      *parent)
     self._noteCreation(QWidgetTextControl, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QWidgetTextControlC1ERK7QStringP7QObject',
-        text, self._addressOf(parent, 'QObject')))
+        text, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

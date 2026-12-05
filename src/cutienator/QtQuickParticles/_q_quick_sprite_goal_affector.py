@@ -137,7 +137,8 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
     #      n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN24QQuickSpriteGoalAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,7 +474,8 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
     self._noteCreation(QQuickSpriteGoalAffector, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN24QQuickSpriteGoalAffectorC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

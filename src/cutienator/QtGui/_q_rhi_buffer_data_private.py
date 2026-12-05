@@ -180,7 +180,8 @@ class QRhiBufferDataPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiBufferDataPrivate::QRhiBufferDataPrivate()
     self._noteCreation(QRhiBufferDataPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QRhiBufferDataPrivateC1Ev'))
+        'QtGui', 'ritual_ZN21QRhiBufferDataPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

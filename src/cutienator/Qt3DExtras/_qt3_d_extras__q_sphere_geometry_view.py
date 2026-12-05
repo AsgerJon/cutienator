@@ -122,7 +122,8 @@ class QSphereGeometryView(Qt3DCore.QGeometryView):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QSphereGeometryView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,7 +346,8 @@ class QSphereGeometryView(Qt3DCore.QGeometryView):
     self._noteCreation(QSphereGeometryView, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QSphereGeometryViewC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,6 +20,9 @@
     ],
     "ritual_set_21QStyleKitStylePrivate15MetricsCacheKey5state": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN21QStyleKitStylePrivate15MetricsCacheKeyD1Ev": [
+      "nothing", "address"
     ]
   }
 }

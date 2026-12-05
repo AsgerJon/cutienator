@@ -215,7 +215,8 @@ class QQuickShapeGenericNode(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapeGenericNode::QQuickShapeGenericNode()
     self._noteCreation(QQuickShapeGenericNode, lambda: Rituals.callFrom(
-        'QtQuickShapes', 'ritual_ZN22QQuickShapeGenericNodeC1Ev'))
+        'QtQuickShapes', 'ritual_ZN22QQuickShapeGenericNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

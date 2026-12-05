@@ -156,7 +156,8 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN33QDeclarativeGeoMapCopyrightNotice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,7 +643,8 @@ class QDeclarativeGeoMapCopyrightNotice(QQuickPaintedItem):
         QDeclarativeGeoMapCopyrightNotice, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN33QDeclarativeGeoMapCopyrightNoticeC1EP10QQuickItem',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

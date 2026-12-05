@@ -147,7 +147,8 @@ class QQuickCurve(QQuickPathElement):
     #  QString QQuickCurve::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickCurve2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +350,8 @@ class QQuickCurve(QQuickPathElement):
     #  QQuickCurve::QQuickCurve(QObject *parent)
     self._noteCreation(QQuickCurve, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickCurveC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -476,7 +478,7 @@ class QQuickCurve(QQuickPathElement):
 #  Qt's 'QList<QQuickCurve *>': the list of QQuickCurve, which
 #  'QList[QQuickCurve]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuickCurve.
-QList.createKind(
+QList.createSpecialization(
     QQuickCurve, 'address',
     make='ritual_list_make_QQuickCurve_ptr',
     add='ritual_list_add_QQuickCurve_ptr',

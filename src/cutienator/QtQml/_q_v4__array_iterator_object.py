@@ -104,7 +104,9 @@ class ArrayIteratorObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV419ArrayIteratorObject16defaultPrototypeEPNS_15Executi'
-        'onEngineE', CuteMixin._addressOf(e))
+        'onEngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -264,7 +264,9 @@ class QDeclarativeRectangleMapItemPrivate(CuteMixin, metaclass=MetaCute):
         QDeclarativeRectangleMapItemPrivate, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN35QDeclarativeRectangleMapItemPrivateC1ER28QDeclarati'
-            'veRectangleMapItem', self._addressOf(rect)))
+            'veRectangleMapItem',
+            self._addressOf(rect),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -316,8 +316,8 @@ class RenderTargetOutput(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::RenderTargetOutput::RenderTargetOutput()
     self._noteCreation(RenderTargetOutput, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render18RenderTargetOutputC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render18RenderTargetOutputC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

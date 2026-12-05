@@ -338,7 +338,8 @@ class BarsRenderer(QQuickItem):
       #  BarsRenderer::BarSelectionRect::BarSelectionRect()
       self._noteCreation(
           BarsRenderer.BarSelectionRect, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN12BarsRenderer16BarSelectionRectC1Ev'))
+              'QtGraphs', 'ritual_ZN12BarsRenderer16BarSelectionRectC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: BarsRenderer.BarSelectionRect) -> None:
@@ -364,7 +365,8 @@ class BarsRenderer(QQuickItem):
           BarsRenderer.BarSelectionRect, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN12BarsRenderer16BarSelectionRectC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -731,7 +733,8 @@ class BarsRenderer(QQuickItem):
       #  BarsRenderer::BarSeriesData::BarSeriesData()
       self._noteCreation(
           BarsRenderer.BarSeriesData, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN12BarsRenderer13BarSeriesDataC1Ev'))
+              'QtGraphs', 'ritual_ZN12BarsRenderer13BarSeriesDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: BarsRenderer.BarSeriesData) -> None:
@@ -755,7 +758,8 @@ class BarsRenderer(QQuickItem):
       self._noteCreation(
           BarsRenderer.BarSeriesData, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN12BarsRenderer13BarSeriesDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

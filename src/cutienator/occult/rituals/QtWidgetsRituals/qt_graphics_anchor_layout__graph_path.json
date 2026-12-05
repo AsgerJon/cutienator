@@ -9,6 +9,18 @@
     "ritual_ZN22QtGraphicsAnchorLayout9GraphPathD1Ev": ["nothing", "address"],
     "ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout9GraphPath9positives": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout9GraphPath9positives": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout9GraphPath9negatives": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout9GraphPath9negatives": [
+      "nothing", "address", "address"
     ]
   }
 }

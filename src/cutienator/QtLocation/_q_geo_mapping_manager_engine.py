@@ -146,7 +146,8 @@ class QGeoMappingManagerEngine(QObject):
     #      n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN24QGeoMappingManagerEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,7 +521,8 @@ class QGeoMappingManagerEngine(QObject):
     #  QGeoMappingManagerEngine::QGeoMappingManagerEngine(QObject *parent)
     self._noteCreation(QGeoMappingManagerEngine, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN24QGeoMappingManagerEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

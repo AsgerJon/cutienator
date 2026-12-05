@@ -73,6 +73,12 @@
     ],
     "ritual_own_ZNK18QDomElementPrivate9afterSaveER11QTextStreamii": [
       "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_ZN18QDomElementPrivate12setAttributeERK7QStringS2_": [
+      "nothing", "address", "text", "text"
+    ],
+    "ritual_ZN18QDomElementPrivate14setAttributeNSERK7QStringS2_S2_": [
+      "nothing", "address", "text", "text", "text"
     ]
   }
 }

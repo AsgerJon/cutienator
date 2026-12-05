@@ -205,7 +205,8 @@ class QLegendData(CuteMixin, metaclass=MetaCute):
     """
     #  QLegendData::QLegendData()
     self._noteCreation(QLegendData, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN11QLegendDataC1Ev'))
+        'QtGraphs', 'ritual_ZN11QLegendDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLegendData) -> None:
@@ -224,7 +225,8 @@ class QLegendData(CuteMixin, metaclass=MetaCute):
     """
     #  QLegendData::QLegendData(const QLegendData &other)
     self._noteCreation(QLegendData, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN11QLegendDataC1ERKS_', self._valueOf(other)))
+        'QtGraphs', 'ritual_ZN11QLegendDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,7 +252,7 @@ class QLegendData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QLegendData>': the list of QLegendData, which
 #  'QList[QLegendData]' gives. It is made here, so that there is one as soon
 #  as there can be a QLegendData.
-QList.createKind(
+QList.createSpecialization(
     QLegendData, 'value',
     make='ritual_list_make_QLegendData',
     add='ritual_list_add_QLegendData',

@@ -183,7 +183,8 @@ class QBufferUpdate(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QBufferUpdate::QBufferUpdate()
     self._noteCreation(QBufferUpdate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore13QBufferUpdateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QBufferUpdateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBufferUpdate) -> None:
@@ -206,7 +207,8 @@ class QBufferUpdate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QBufferUpdate, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore13QBufferUpdateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

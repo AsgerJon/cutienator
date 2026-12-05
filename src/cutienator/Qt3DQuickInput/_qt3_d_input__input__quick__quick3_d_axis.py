@@ -132,7 +132,8 @@ class Quick3DAxis(QObject):
     return Rituals.callFrom(
         'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick11Quick3DAxis2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,7 +243,8 @@ class Quick3DAxis(QObject):
     self._noteCreation(Quick3DAxis, lambda: Rituals.callFrom(
         'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick11Quick3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

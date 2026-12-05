@@ -352,7 +352,8 @@ class QLayoutStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QLayoutStruct::QLayoutStruct()
     self._noteCreation(QLayoutStruct, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QLayoutStructC1Ev'))
+        'QtWidgets', 'ritual_ZN13QLayoutStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLayoutStruct) -> None:
@@ -371,8 +372,8 @@ class QLayoutStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QLayoutStruct::QLayoutStruct(const QLayoutStruct &other)
     self._noteCreation(QLayoutStruct, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QLayoutStructC1ERKS_',
-        self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN13QLayoutStructC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,7 +431,7 @@ class QLayoutStruct(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QLayoutStruct>': the list of QLayoutStruct, which
 #  'QList[QLayoutStruct]' gives. It is made here, so that there is one as
 #  soon as there can be a QLayoutStruct.
-QList.createKind(
+QList.createSpecialization(
     QLayoutStruct, 'value',
     make='ritual_list_make_QLayoutStruct',
     add='ritual_list_add_QLayoutStruct',

@@ -132,7 +132,8 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     """
     #  int QGridLayoutEngine::grossRoundUp(int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGridLayoutEngine12grossRoundUpEi', n)
+        'QtGui', 'ritual_ZN17QGridLayoutEngine12grossRoundUpEi', n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1640,7 +1641,8 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGridLayoutEngine, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QGridLayoutEngineC1E6QFlagsIN2Qt13AlignmentFlagEEb',
-        defaultAlignment.value, snapToPixelGrid))
+        defaultAlignment.value, snapToPixelGrid,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGridLayoutEngine) -> None:
@@ -1661,8 +1663,8 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QGridLayoutEngine::QGridLayoutEngine(const QGridLayoutEngine &other)
     self._noteCreation(QGridLayoutEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGridLayoutEngineC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QGridLayoutEngineC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

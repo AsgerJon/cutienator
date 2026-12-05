@@ -157,7 +157,8 @@ class QCRhiCanvasGrab(CuteMixin, metaclass=MetaCute):
     """
     #  QCRhiCanvasGrab::QCRhiCanvasGrab()
     self._noteCreation(QCRhiCanvasGrab, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN15QCRhiCanvasGrabC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN15QCRhiCanvasGrabC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

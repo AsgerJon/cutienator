@@ -1255,3 +1255,33 @@ void ritual_set_15QQmlContextData20m_componentAttacheds(
     QQmlComponentAttached *value) {
   self->m_componentAttacheds = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int QQmlContextData::propertyIndex(const QString &name) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK15QQmlContextData13propertyIndexERK7QString(
+    const QQmlContextData *self,
+    const QString *name) {
+  return self->propertyIndex(*name);
+}
+
+//  int QQmlContextData::propertyIndex(QV4::Heap::String *name) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK15QQmlContextData13propertyIndexEPN3QV44Heap6StringE(
+    const QQmlContextData *self,
+    QV4::Heap::String *name) {
+  return self->propertyIndex(name);
+}
+
+//  void QQmlContextData::addPropertyNameAndIndex(const QString &name, int
+//      index)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQmlContextData23addPropertyNameAndIndexERK7QStringi(
+    QQmlContextData *self,
+    const QString *name,
+    int index) {
+  self->addPropertyNameAndIndex(*name, index);
+}

@@ -157,7 +157,8 @@ class ColorMask(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::ColorMask::ColorMask()
     self._noteCreation(ColorMask, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ColorMaskC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ColorMaskC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ColorMask) -> None:
@@ -180,7 +181,8 @@ class ColorMask(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::ColorMask &other)
     self._noteCreation(ColorMask, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ColorMaskC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

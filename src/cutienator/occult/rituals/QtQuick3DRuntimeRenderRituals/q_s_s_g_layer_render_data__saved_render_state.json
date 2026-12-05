@@ -23,6 +23,9 @@
     ],
     "ritual_set_19QSSGLayerRenderData16SavedRenderState3dpr": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN19QSSGLayerRenderData16SavedRenderStateD1Ev": [
+      "nothing", "address"
     ]
   }
 }

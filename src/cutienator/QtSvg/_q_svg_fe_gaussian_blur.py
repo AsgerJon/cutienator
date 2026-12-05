@@ -412,8 +412,10 @@ class QSvgFeGaussianBlur(QSvgFeFilterPrimitive):
     self._noteCreation(QSvgFeGaussianBlur, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN18QSvgFeGaussianBlurC1EP8QSvgNodeRK7QStringS4_RK9QSvgRect'
-        'FddNS_8EdgeModeE', self._addressOf(parent), input, result,
-        self._valueOf(rect), stdDeviationX, stdDeviationY, edgemode.value))
+        'FddNS_8EdgeModeE',
+        self._addressOf(parent), input, result, self._valueOf(rect),
+        stdDeviationX, stdDeviationY, edgemode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

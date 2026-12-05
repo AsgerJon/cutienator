@@ -332,7 +332,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
       """
       #  QTextOption::Tab::Tab()
       self._noteCreation(QTextOption.Tab, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QTextOption3TabC1Ev'))
+          'QtGui', 'ritual_ZN11QTextOption3TabC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextOption.Tab) -> None:
@@ -352,7 +353,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
       #  QTextOption::Tab::Tab(const QTextOption::Tab &other)
       self._noteCreation(QTextOption.Tab, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QTextOption3TabC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +379,7 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QTextOption::Tab>': the list of QTextOption::Tab, which
   #  'QList[Tab]' gives. It is made here, so that there is one as soon as
   #  there can be a QTextOption::Tab.
-  QList.createKind(
+  QList.createSpecialization(
       Tab, 'value',
       make='ritual_list_make_QTextOption__Tab',
       add='ritual_list_add_QTextOption__Tab',
@@ -885,7 +887,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     """
     #  QTextOption::QTextOption()
     self._noteCreation(QTextOption, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextOptionC1Ev'))
+        'QtGui', 'ritual_ZN11QTextOptionC1Ev',
+    ))
 
   @overload(Qt.Alignment)
   def __init__(self, alignment: Qt.Alignment) -> None:
@@ -904,7 +907,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     #  QTextOption::QTextOption(Qt::Alignment alignment)
     self._noteCreation(QTextOption, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextOptionC1E6QFlagsIN2Qt13AlignmentFlagEE',
-        alignment.value))
+        alignment.value,
+    ))
 
   @overload(THIS)
   def __init__(self, o: QTextOption) -> None:
@@ -923,7 +927,8 @@ class QTextOption(CuteMixin, metaclass=MetaCute):
     """
     #  QTextOption::QTextOption(const QTextOption &o)
     self._noteCreation(QTextOption, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextOptionC1ERKS_', self._valueOf(o)))
+        'QtGui', 'ritual_ZN11QTextOptionC1ERKS_', self._valueOf(o),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

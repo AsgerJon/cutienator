@@ -15,14 +15,24 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QScxmlInvokableServiceFactoryPrivate
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QScxmlExecutableContent, QScxmlInvokableServiceFactoryPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
+
+  from ..QtCore import QMetaObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMetaObject = WAIT['QMetaObject']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,21 +52,10 @@ class QScxmlStaticScxmlServiceFactoryPrivate(QScxmlInvokableServiceFactoryPrivat
   What exists
   -----------
 
-  No function of Qt's QScxmlStaticScxmlServiceFactoryPrivate yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QScxmlStaticScxmlServiceFactoryPrivate
-  that Python can read are attributes, 1 in all: 'metaObject'; see the
-  section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QScxmlStaticScxmlServiceFactoryPrivate::
-    QScxmlStaticScxmlServiceFactoryPrivate(const QMetaObject *metaObject,
-    const QScxmlExecutableContent::InvokeInfo &invokeInfo, const
-    QList<QScxmlExecutableContent::StringId> &names, const
-    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names
-    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
+  No function of Qt's QScxmlStaticScxmlServiceFactoryPrivate yet. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QScxmlStaticScxmlServiceFactoryPrivate that Python can read are attributes,
+  1 in all: 'metaObject'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -69,9 +68,6 @@ class QScxmlStaticScxmlServiceFactoryPrivate(QScxmlInvokableServiceFactoryPrivat
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QScxmlStaticScxmlServiceFactoryPrivate.
-  - Each name of Qt's QScxmlStaticScxmlServiceFactoryPrivate that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,26 +153,69 @@ class QScxmlStaticScxmlServiceFactoryPrivate(QScxmlInvokableServiceFactoryPrivat
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(
+      QMetaObject, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']],
+  )
+  @overload(
+      NoneType, WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']],
+  )
+  def __init__(
+      self,
+      metaObject: Optional[QMetaObject],
+      invokeInfo: QScxmlExecutableContent.InvokeInfo,
+      names: QList[int],
+      parameters: QList[QScxmlExecutableContent.ParameterInfo],
+  ) -> None:
     """
-    Qt's 'QScxmlStaticScxmlServiceFactoryPrivate::
+    Notes what was given, for Qt's 'QScxmlStaticScxmlServiceFactoryPrivate::
     QScxmlStaticScxmlServiceFactoryPrivate(const QMetaObject *metaObject,
     const QScxmlExecutableContent::InvokeInfo &invokeInfo, const
     QList<QScxmlExecutableContent::StringId> &names, const
-    QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names
-    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
+    QList<QScxmlExecutableContent::ParameterInfo> &parameters)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstaticscxmlservicefactoryprivate.html
+
+    Parameters
+    ----------
+
+    metaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    invokeInfo : QScxmlExecutableContent.InvokeInfo
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::InvokeInfo, which stays Python's own.
+
+    names : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    parameters : QList[QScxmlExecutableContent.ParameterInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'QScxmlStaticScxmlServiceFactoryPrivate.__init__' has no cute "
-        "function yet. Qt's "
-        "'QScxmlStaticScxmlServiceFactoryPrivate::QScxmlStaticScxmlServiceFa"
-        "ctoryPrivate(const QMetaObject *metaObject, const "
-        "QScxmlExecutableContent::InvokeInfo &invokeInfo, const "
-        "QList<QScxmlExecutableContent::StringId> &names, const "
-        "QList<QScxmlExecutableContent::ParameterInfo> &parameters)': names "
-        "'QList<QScxmlExecutableContent::StringId>', which has no cute "
-        "class yet.")
+    #  QScxmlStaticScxmlServiceFactoryPrivate::
+    #      QScxmlStaticScxmlServiceFactoryPrivate(const QMetaObject
+    #      *metaObject, const QScxmlExecutableContent::InvokeInfo
+    #      &invokeInfo, const QList<QScxmlExecutableContent::StringId>
+    #      &names, const QList<QScxmlExecutableContent::ParameterInfo>
+    #      &parameters)
+    self._noteCreation(
+        QScxmlStaticScxmlServiceFactoryPrivate, lambda: Rituals.callFrom(
+            'QtScxml',
+            'ritual_ZN38QScxmlStaticScxmlServiceFactoryPrivateC1EPK11QMetaO'
+            'bjectRKN23QScxmlExecutableContent10InvokeInfoERK5QListIiERKS7_'
+            'INS3_13ParameterInfoEE',
+            self._addressOf(metaObject, 'QMetaObject'),
+            self._valueOf(invokeInfo), self._valueOf(names),
+            self._valueOf(parameters),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

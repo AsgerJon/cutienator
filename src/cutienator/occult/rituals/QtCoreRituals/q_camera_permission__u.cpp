@@ -42,3 +42,34 @@ void ritual_set_17QCameraPermission1U1d(
 
 #endif  // QT_CONFIG(permissions)
 #endif  // QT_CONFIG(permissions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(permissions)
+#if QT_CONFIG(permissions)
+
+//  QCameraPermission::U::~U()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QCameraPermission1UD1Ev(QCameraPermission::U *self) {
+  delete self;
+}
+
+//  reads the data member ShortData QCameraPermission::U::data
+extern "C" Q_DECL_EXPORT
+QCameraPermission::ShortData *ritual_get_17QCameraPermission1U4data(
+    QCameraPermission::U *self) {
+  return &self->data;
+}
+
+//  writes the data member ShortData QCameraPermission::U::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCameraPermission1U4data(
+    QCameraPermission::U *self,
+    const QCameraPermission::ShortData *value) {
+  self->data = *value;
+}
+
+#endif  // QT_CONFIG(permissions)
+#endif  // QT_CONFIG(permissions)

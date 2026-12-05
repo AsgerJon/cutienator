@@ -212,8 +212,9 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
         QDomProcessingInstructionPrivate, lambda: Rituals.callFrom(
             'QtXml',
             'ritual_ZN32QDomProcessingInstructionPrivateC1EP19QDomDocumentP'
-            'rivateP15QDomNodePrivateRK7QStringS6_', self._addressOf(d),
-            self._addressOf(parent), target, data))
+            'rivateP15QDomNodePrivateRK7QStringS6_',
+            self._addressOf(d), self._addressOf(parent), target, data,
+        ))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -247,7 +248,8 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
     self._noteCreation(
         QDomProcessingInstructionPrivate, lambda: Rituals.callFrom(
             'QtXml', 'ritual_ZN32QDomProcessingInstructionPrivateC1EPS_b',
-            self._addressOf(n), deep))
+            self._addressOf(n), deep,
+        ))
 
   @overload(THIS)
   def __init__(self, other: QDomProcessingInstructionPrivate) -> None:
@@ -273,7 +275,8 @@ class QDomProcessingInstructionPrivate(QDomNodePrivate):
     self._noteCreation(
         QDomProcessingInstructionPrivate, lambda: Rituals.callFrom(
             'QtXml', 'ritual_ZN32QDomProcessingInstructionPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

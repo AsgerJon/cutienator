@@ -504,3 +504,26 @@ void ritual_list_drop_QQDMIncubationTask_ptr(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  void
+//      QQDMIncubationTask::initializeRequiredProperties(QQmlDelegateModelIte
+//      m *modelItemToIncubate, QObject *object,
+//      QQmlDelegateModel::DelegateModelAccess access)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQDMIncubationTask28initializeRequiredPropertiesEP21QQmlDelegateModelItemP7QObjectN17QQmlDelegateModel19DelegateModelAccessE(
+    QQDMIncubationTask *self,
+    QQmlDelegateModelItem *modelItemToIncubate,
+    QObject *object,
+    QQmlDelegateModel::DelegateModelAccess access) {
+  self->initializeRequiredProperties(modelItemToIncubate, object, access);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

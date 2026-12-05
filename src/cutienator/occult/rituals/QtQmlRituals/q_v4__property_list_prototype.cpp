@@ -125,3 +125,34 @@ QV4::Object *ritual_ZN3QV421PropertyListPrototype16defaultPrototypeEPNS_15Execut
     QV4::ExecutionEngine *e) {
   return QV4::PropertyListPrototype::defaultPrototype(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ReturnedValue QV4::PropertyListPrototype::method_pop(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV421PropertyListPrototype10method_popEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::PropertyListPrototype::method_pop(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::PropertyListPrototype::method_shift(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV421PropertyListPrototype12method_shiftEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::PropertyListPrototype::method_shift(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}

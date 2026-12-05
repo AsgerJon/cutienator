@@ -178,7 +178,9 @@ class QPollingFileSystemWatcherEngine(QFileSystemWatcherEngine):
       address = Rituals.callFrom(
           'QtCore',
           'ritual_ZN31QPollingFileSystemWatcherEngine8FileInfo12dirEntryLis'
-          'tERK9QFileInfo', CuteMixin._valueOf(fileInfo))
+          'tERK9QFileInfo',
+          CuteMixin._valueOf(fileInfo),
+      )
       return QStringList._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,7 +470,9 @@ class QPollingFileSystemWatcherEngine(QFileSystemWatcherEngine):
           QPollingFileSystemWatcherEngine.FileInfo, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN31QPollingFileSystemWatcherEngine8FileInfoC1ERK9QFi'
-              'leInfo', self._valueOf(fileInfo)))
+              'leInfo',
+              self._valueOf(fileInfo),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -497,7 +501,8 @@ class QPollingFileSystemWatcherEngine(QFileSystemWatcherEngine):
           QPollingFileSystemWatcherEngine.FileInfo, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN31QPollingFileSystemWatcherEngine8FileInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

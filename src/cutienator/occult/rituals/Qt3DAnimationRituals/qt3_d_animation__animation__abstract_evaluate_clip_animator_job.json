@@ -5,5 +5,8 @@
     "Qt 6.12.0, from Qt's source."
   ],
   "sigils": {
+    "ritual_ZN13Qt3DAnimation9Animation31AbstractEvaluateClipAnimatorJob16setPostFrameDataERKNS0_15AnimationRecordERK5QListINS0_25AnimationCallbackAndValueEE": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

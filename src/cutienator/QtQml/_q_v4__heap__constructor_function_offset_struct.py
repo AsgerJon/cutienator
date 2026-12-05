@@ -136,7 +136,8 @@ class ConstructorFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         ConstructorFunctionOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV44Heap31ConstructorFunctionOffsetStructC1Ev'))
+            'ritual_ZN3QV44Heap31ConstructorFunctionOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ConstructorFunctionOffsetStruct) -> None:
@@ -164,7 +165,9 @@ class ConstructorFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
         ConstructorFunctionOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap31ConstructorFunctionOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::ConstructorFunctionOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::ConstructorFunctionOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

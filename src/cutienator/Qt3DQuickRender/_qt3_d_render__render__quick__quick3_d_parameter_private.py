@@ -161,7 +161,8 @@ class Quick3DParameterPrivate(Qt3DRender.QParameterPrivate):
     #      Quick3DParameterPrivate()
     self._noteCreation(Quick3DParameterPrivate, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
-        'ritual_ZN10Qt3DRender6Render5Quick23Quick3DParameterPrivateC1Ev'))
+        'ritual_ZN10Qt3DRender6Render5Quick23Quick3DParameterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

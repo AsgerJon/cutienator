@@ -311,8 +311,8 @@ class QSSGAssetImporterPluginInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGAssetImporterPluginInfo::QSSGAssetImporterPluginInfo()
     self._noteCreation(QSSGAssetImporterPluginInfo, lambda: Rituals.callFrom(
-        'QtQuick3DAssetImport',
-        'ritual_ZN27QSSGAssetImporterPluginInfoC1Ev'))
+        'QtQuick3DAssetImport', 'ritual_ZN27QSSGAssetImporterPluginInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGAssetImporterPluginInfo) -> None:
@@ -336,7 +336,8 @@ class QSSGAssetImporterPluginInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGAssetImporterPluginInfo, lambda: Rituals.callFrom(
         'QtQuick3DAssetImport',
         'ritual_ZN27QSSGAssetImporterPluginInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +364,7 @@ class QSSGAssetImporterPluginInfo(CuteMixin, metaclass=MetaCute):
 #  QSSGAssetImporterPluginInfo, which 'QList[QSSGAssetImporterPluginInfo]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSSGAssetImporterPluginInfo.
-QList.createKind(
+QList.createSpecialization(
     QSSGAssetImporterPluginInfo, 'value',
     make='ritual_list_make_QSSGAssetImporterPluginInfo',
     add='ritual_list_add_QSSGAssetImporterPluginInfo',

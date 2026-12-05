@@ -166,7 +166,8 @@ class QSpatialSound(QObject):
     #  QString QSpatialSound::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN13QSpatialSound2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -707,7 +708,8 @@ class QSpatialSound(QObject):
     #  QSpatialSound::QSpatialSound(QAudioEngine *engine)
     self._noteCreation(QSpatialSound, lambda: Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN13QSpatialSoundC1EP12QAudioEngine',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -372,7 +372,8 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           TorusGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
-              'ritual_ZN13TorusGeometry12GeometryDataC1Ev'))
+              'ritual_ZN13TorusGeometry12GeometryDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: TorusGeometry.GeometryData) -> None:
@@ -397,7 +398,8 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
           TorusGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
               'ritual_ZN13TorusGeometry12GeometryDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,7 +465,8 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     #  QString TorusGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN13TorusGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, int, float, float)
@@ -507,8 +510,9 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     #      rings, int segments, float radius, float tubeRadius)
     address = Rituals.callFrom(
         'QtQuick3DHelpers',
-        'ritual_ZN13TorusGeometry21generateTorusGeometryEiiff', rings,
-        segments, radius, tubeRadius)
+        'ritual_ZN13TorusGeometry21generateTorusGeometryEiiff',
+        rings, segments, radius, tubeRadius,
+    )
     return TorusGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -921,7 +925,8 @@ class TorusGeometry(CuteMixin, metaclass=MetaCute):
     #  TorusGeometry::TorusGeometry(QQuick3DObject *parent)
     self._noteCreation(TorusGeometry, lambda: Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN13TorusGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

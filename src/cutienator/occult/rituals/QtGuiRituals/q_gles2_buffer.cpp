@@ -568,3 +568,28 @@ void ritual_own_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPKvj(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  char *QGles2Buffer::beginFullDynamicBufferUpdateForCurrentFrame()
+extern "C" Q_DECL_EXPORT
+char *ritual_ZN12QGles2Buffer43beginFullDynamicBufferUpdateForCurrentFrameEv(
+    QGles2Buffer *self) {
+  return self->beginFullDynamicBufferUpdateForCurrentFrame();
+}
+
+//  void QGles2Buffer::fullDynamicBufferUpdateForCurrentFrame(const void
+//      *data, quint32 size)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPKvj(
+    QGles2Buffer *self,
+    const void *data,
+    quint32 size) {
+  self->fullDynamicBufferUpdateForCurrentFrame(data, size);
+}
+
+#endif  // QT_CONFIG(opengl)

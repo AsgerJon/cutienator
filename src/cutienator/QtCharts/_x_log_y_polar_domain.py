@@ -144,7 +144,8 @@ class XLogYPolarDomain(PolarDomain):
     #  QString XLogYPolarDomain::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16XLogYPolarDomain2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,7 +436,8 @@ class XLogYPolarDomain(PolarDomain):
     #  XLogYPolarDomain::XLogYPolarDomain(QObject *object)
     self._noteCreation(XLogYPolarDomain, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN16XLogYPolarDomainC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -120,8 +120,9 @@ class QLottiePrecomposition(QLottieBase):
     address = Rituals.callFrom(
         'QtLottie',
         'ritual_ZN21QLottiePrecomposition9constructERK11QJsonObjectRK4QMapI'
-        '7QStringS0_E', CuteMixin._valueOf(definition),
-        CuteMixin._valueOf(assets))
+        '7QStringS0_E',
+        CuteMixin._valueOf(definition), CuteMixin._valueOf(assets),
+    )
     return QLottiePrecomposition._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QLottiePrecomposition(QLottieBase):
     """
     #  QLottiePrecomposition::QLottiePrecomposition()
     self._noteCreation(QLottiePrecomposition, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN21QLottiePrecompositionC1Ev'))
+        'QtLottie', 'ritual_ZN21QLottiePrecompositionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottiePrecomposition) -> None:
@@ -277,7 +279,8 @@ class QLottiePrecomposition(QLottieBase):
     #      QLottiePrecomposition &other)
     self._noteCreation(QLottiePrecomposition, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN21QLottiePrecompositionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,10 +346,10 @@ class QLottiePrecomposition(QLottieBase):
     self.uglySide.call(ritual, self._addressOf(renderer))
 
 
-#  Qt's 'QMap<QString, QLottiePrecomposition *>': the QMap from text to
-#  QLottiePrecomposition, which 'QMap[str, QLottiePrecomposition]' gives. It
-#  is completed here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<QString, QLottiePrecomposition *>', which 'QMap[str,
+#  QLottiePrecomposition]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QMap.createSpecialization(
     str, QLottiePrecomposition, 'address',
     make='ritual_map_make_QMap_QString_QLottiePrecomposition_ptr',
     put='ritual_map_put_QMap_QString_QLottiePrecomposition_ptr',

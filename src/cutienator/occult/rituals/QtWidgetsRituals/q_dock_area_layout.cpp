@@ -2182,3 +2182,79 @@ void ritual_set_15QDockAreaLayout16separatorWidgets(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+
+//  QDockAreaLayoutItem &QDockAreaLayout::item(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutItem *ritual_ZN15QDockAreaLayout4itemERK5QListIiE(
+    QDockAreaLayout *self,
+    const QList<int> *path) {
+  return &(self->item(*path));
+}
+
+//  QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutInfo *ritual_ZN15QDockAreaLayout4infoERK5QListIiE(
+    QDockAreaLayout *self,
+    const QList<int> *path) {
+  return self->info(*path);
+}
+
+//  const QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int> &path)
+//      const
+extern "C" Q_DECL_EXPORT
+const QDockAreaLayoutInfo *ritual_ZNK15QDockAreaLayout4infoERK5QListIiE(
+    const QDockAreaLayout *self,
+    const QList<int> *path) {
+  return self->info(*path);
+}
+
+//  QDockAreaLayoutInfo *QDockAreaLayout::info(QWidget *widget)
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutInfo *ritual_ZN15QDockAreaLayout4infoEP7QWidget(
+    QDockAreaLayout *self,
+    QWidget *widget) {
+  return self->info(widget);
+}
+
+//  QLayoutItem *QDockAreaLayout::unplug(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_ZN15QDockAreaLayout6unplugERK5QListIiE(
+    QDockAreaLayout *self,
+    const QList<int> *path) {
+  return self->unplug(*path);
+}
+
+//  void QDockAreaLayout::remove(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QDockAreaLayout6removeERK5QListIiE(
+    QDockAreaLayout *self,
+    const QList<int> *path) {
+  self->remove(*path);
+}
+
+//  void QDockAreaLayout::deleteAllLayoutItems()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QDockAreaLayout20deleteAllLayoutItemsEv(
+    QDockAreaLayout *self) {
+  self->deleteAllLayoutItems();
+}
+
+//  void QDockAreaLayout::keepSize(QDockWidget *w)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QDockAreaLayout8keepSizeEP11QDockWidget(
+    QDockAreaLayout *self,
+    QDockWidget *w) {
+  self->keepSize(w);
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

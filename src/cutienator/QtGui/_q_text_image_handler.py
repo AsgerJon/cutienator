@@ -133,7 +133,8 @@ class QTextImageHandler(QObject, QTextObjectInterface):
     #  QString QTextImageHandler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN17QTextImageHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +228,8 @@ class QTextImageHandler(QObject, QTextObjectInterface):
     #  QTextImageHandler::QTextImageHandler(QObject *parent)
     self._noteCreation(QTextImageHandler, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QTextImageHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

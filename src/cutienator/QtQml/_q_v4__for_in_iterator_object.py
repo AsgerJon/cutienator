@@ -100,7 +100,9 @@ class ForInIteratorObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV419ForInIteratorObject16defaultPrototypeEPNS_15Executi'
-        'onEngineE', CuteMixin._addressOf(e))
+        'onEngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -125,7 +127,8 @@ class ForInIteratorObject(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV419ForInIteratorObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

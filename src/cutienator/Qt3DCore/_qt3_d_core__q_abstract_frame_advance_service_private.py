@@ -128,7 +128,9 @@ class QAbstractFrameAdvanceServicePrivate(Qt3DCore.QAbstractServiceProviderPriva
         QAbstractFrameAdvanceServicePrivate, lambda: Rituals.callFrom(
             'Qt3DCore',
             'ritual_ZN8Qt3DCore35QAbstractFrameAdvanceServicePrivateC1ERK7Q'
-            'String', description))
+            'String',
+            description,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

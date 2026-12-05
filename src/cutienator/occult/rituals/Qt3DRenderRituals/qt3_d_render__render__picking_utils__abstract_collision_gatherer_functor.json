@@ -40,6 +40,9 @@
     ],
     "ritual_set_10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctor5m_ray": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctorclEPKNS0_6EntityE": [
+      "address", "address", "address"
     ]
   }
 }

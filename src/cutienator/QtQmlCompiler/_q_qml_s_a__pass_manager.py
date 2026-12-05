@@ -168,7 +168,8 @@ class PassManager(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::PassManager::PassManager()
     self._noteCreation(PassManager, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlSA11PassManagerC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA11PassManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

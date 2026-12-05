@@ -236,7 +236,8 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::DiagnosticMessage::DiagnosticMessage()
     self._noteCreation(DiagnosticMessage, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS17DiagnosticMessageC1Ev'))
+        'QtQml', 'ritual_ZN6QQmlJS17DiagnosticMessageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DiagnosticMessage) -> None:
@@ -259,7 +260,8 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
     #      QQmlJS::DiagnosticMessage &other)
     self._noteCreation(DiagnosticMessage, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS17DiagnosticMessageC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,7 +288,7 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
 #  QQmlJS::DiagnosticMessage, which 'QList[DiagnosticMessage]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QQmlJS::DiagnosticMessage.
-QList.createKind(
+QList.createSpecialization(
     DiagnosticMessage, 'value',
     make='ritual_list_make_QQmlJS__DiagnosticMessage',
     add='ritual_list_add_QQmlJS__DiagnosticMessage',

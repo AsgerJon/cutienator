@@ -147,7 +147,8 @@ class QFontComboBox(QComboBox):
     #  QString QFontComboBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QFontComboBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,7 +540,8 @@ class QFontComboBox(QComboBox):
     #  QFontComboBox::QFontComboBox(QWidget *parent)
     self._noteCreation(QFontComboBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QFontComboBoxC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -12,3 +12,14 @@ extern "C" Q_DECL_EXPORT
 QPlatformVideoDevices::PrivateTag *ritual_ZN21QPlatformVideoDevices10PrivateTagC1Ev() {
   return new QPlatformVideoDevices::PrivateTag();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QPlatformVideoDevices::PrivateTag::~PrivateTag()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QPlatformVideoDevices10PrivateTagD1Ev(
+    QPlatformVideoDevices::PrivateTag *self) {
+  delete self;
+}

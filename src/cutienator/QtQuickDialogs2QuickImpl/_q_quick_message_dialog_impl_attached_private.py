@@ -124,7 +124,8 @@ class QQuickMessageDialogImplAttachedPrivate(QObjectPrivate):
     self._noteCreation(
         QQuickMessageDialogImplAttachedPrivate, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
-            'ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev'))
+            'ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,10 +19,10 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QStringList
+from ..QtCore import QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QString
   from . import QtResourceSet
@@ -50,12 +50,12 @@ class QtResourceModel(QObject):
   -----------
 
   Every function of Qt's QtResourceModel that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'loadedQrcFiles',
+  can call so far, 18 names in all: 'metaObject', 'tr', 'loadedQrcFiles',
   'isModified', 'setModified', 'resourceSets', 'currentResourceSet',
   'setCurrentResourceSet', 'addResourceSet', 'removeResourceSet', 'reload',
-  'qrcPath', 'setWatcherEnabled', 'isWatcherEnabled', 'resourceSetActivated',
-  'qrcFileModifiedExternally', 'd_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  'contents', 'qrcPath', 'setWatcherEnabled', 'isWatcherEnabled',
+  'resourceSetActivated', 'qrcFileModifiedExternally', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,8 +66,6 @@ class QtResourceModel(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QtResourceModel::~QtResourceModel()': the destructor: Python never
     removes a C++ QtResourceModel.
-  - Qt's 'QMap<QString, QString> QtResourceModel::contents() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QtResourceModelPrivate *QtResourceModel::d_func() const':
     takes in Python what 'QtResourceModelPrivate *QtResourceModel::d_func()'
     takes.
@@ -91,9 +89,6 @@ class QtResourceModel(QObject):
   - Qt tells when it has removed the C++ QtResourceModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QtResourceModel that has no cute function yet,
-    'contents', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,7 +135,8 @@ class QtResourceModel(QObject):
     #  QString QtResourceModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN15QtResourceModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,6 +267,22 @@ class QtResourceModel(QObject):
     )
     from . import QtResourceSet
     return QtResourceSet._cuteAt(address)
+
+  def contents(self) -> QMap[str, str]:
+    """
+    Calls Qt's 'QMap<QString, QString> QtResourceModel::contents() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtresourcemodel.html#contents
+
+    Returns
+    -------
+
+    QMap[str, str]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMap<QString, QString> QtResourceModel::contents() const
+    address = self.uglySide.call('ritual_ZNK15QtResourceModel8contentsEv')
+    return QMap[str, str]._cuteOwning(address)
 
   @overload(str)
   def qrcPath(self, file: str) -> str:
@@ -473,7 +485,8 @@ class QtResourceModel(QObject):
     #  QtResourceModel::QtResourceModel(QObject *parent)
     self._noteCreation(QtResourceModel, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN15QtResourceModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -688,14 +701,3 @@ class QtResourceModel(QObject):
     """
     #  QtResourceModelPrivate *QtResourceModel::d_func()
     return self.uglySide.call('ritual_ZN15QtResourceModel6d_funcEv')
-
-  @staticmethod
-  def contents(*__, **_) -> Never:
-    """
-    Qt's 'QMap<QString, QString> QtResourceModel::contents() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtResourceModel.contents' has no cute function yet. Qt's "
-        "'QMap<QString, QString> QtResourceModel::contents() const': gives "
-        "a type Python has no way to take yet.")

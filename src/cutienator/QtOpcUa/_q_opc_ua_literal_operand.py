@@ -222,7 +222,8 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaLiteralOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK20QOpcUaLiteralOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -253,7 +254,8 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaLiteralOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK20QOpcUaLiteralOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -280,7 +282,8 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaLiteralOperand::QOpcUaLiteralOperand()
     self._noteCreation(QOpcUaLiteralOperand, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN20QOpcUaLiteralOperandC1Ev'))
+        'QtOpcUa', 'ritual_ZN20QOpcUaLiteralOperandC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaLiteralOperand) -> None:
@@ -303,7 +306,8 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QOpcUaLiteralOperand, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN20QOpcUaLiteralOperandC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   @overload(QVariant)
   @overload(QVariant, QOpcUa.Types)
@@ -336,7 +340,8 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaLiteralOperand, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN20QOpcUaLiteralOperandC1ERK8QVariantN6QOpcUa5TypesE',
-        self._valueOf(value), type.value))
+        self._valueOf(value), type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

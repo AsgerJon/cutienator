@@ -130,7 +130,8 @@ class QGenericInputDevice(Qt3DInput.QAbstractPhysicalDevice):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput19QGenericInputDevice2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,7 +321,8 @@ class QGenericInputDevice(Qt3DInput.QAbstractPhysicalDevice):
     self._noteCreation(QGenericInputDevice, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput19QGenericInputDeviceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -267,7 +267,8 @@ class QResizeEvent(QEvent):
     """
     #  QResizeEvent::QResizeEvent(const QResizeEvent &a0)
     self._noteCreation(QResizeEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QResizeEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN12QResizeEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QSize, QSize)
   def __init__(self, size: QSize, oldSize: QSize) -> None:
@@ -289,7 +290,8 @@ class QResizeEvent(QEvent):
     #  QResizeEvent::QResizeEvent(const QSize &size, const QSize &oldSize)
     self._noteCreation(QResizeEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QResizeEventC1ERK5QSizeS2_',
-        self._valueOf(size), self._valueOf(oldSize)))
+        self._valueOf(size), self._valueOf(oldSize),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

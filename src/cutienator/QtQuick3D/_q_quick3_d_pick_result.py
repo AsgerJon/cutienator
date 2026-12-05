@@ -615,7 +615,8 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DPickResult::QQuick3DPickResult()
     self._noteCreation(QQuick3DPickResult, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN18QQuick3DPickResultC1Ev'))
+        'QtQuick3D', 'ritual_ZN18QQuick3DPickResultC1Ev',
+    ))
 
   @overload(
       QQuick3DModel, float, QVector2D, QVector3D, QVector3D, QVector3D,
@@ -709,11 +710,12 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DPickResult, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN18QQuick3DPickResultC1EP13QQuick3DModelfRK9QVector2DRK9QV'
-        'ector3DS7_S7_S7_iP10QQuickItem', self._addressOf(hitObject),
-        distanceFromCamera, self._valueOf(uvPosition),
-        self._valueOf(scenePosition), self._valueOf(position),
-        self._valueOf(normal), self._valueOf(sceneNormal), instanceIndex,
-        self._addressOf(itemHit)))
+        'ector3DS7_S7_S7_iP10QQuickItem',
+        self._addressOf(hitObject), distanceFromCamera,
+        self._valueOf(uvPosition), self._valueOf(scenePosition),
+        self._valueOf(position), self._valueOf(normal),
+        self._valueOf(sceneNormal), instanceIndex, self._addressOf(itemHit),
+    ))
 
   @overload(QQuickItem, float, QVector2D, QVector3D, QVector3D, QVector3D)
   @overload(NoneType, float, QVector2D, QVector3D, QVector3D, QVector3D)
@@ -769,9 +771,11 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DPickResult, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN18QQuick3DPickResultC1EP10QQuickItemfRK9QVector2DRK9QVect'
-        'or3DS7_S7_', self._addressOf(itemHit), distanceFromCamera,
+        'or3DS7_S7_',
+        self._addressOf(itemHit), distanceFromCamera,
         self._valueOf(uvPosition), self._valueOf(scenePosition),
-        self._valueOf(position), self._valueOf(sceneNormal)))
+        self._valueOf(position), self._valueOf(sceneNormal),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DPickResult) -> None:
@@ -794,7 +798,8 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuick3DPickResult, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN18QQuick3DPickResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -820,7 +825,7 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuick3DPickResult>': the list of QQuick3DPickResult, which
 #  'QList[QQuick3DPickResult]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuick3DPickResult.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DPickResult, 'value',
     make='ritual_list_make_QQuick3DPickResult',
     add='ritual_list_add_QQuick3DPickResult',

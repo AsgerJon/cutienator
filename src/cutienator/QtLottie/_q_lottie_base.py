@@ -25,15 +25,16 @@ from . import QLottieLiteral
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QLottieRenderer
-  from ..QtCore import QJsonObject, QSize, QVariant
+  from ..QtCore import QJsonObject, QLatin1String, QSize, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
+  QLatin1String = WAIT['QLatin1String']
   QLottieRenderer = WAIT['QLottieRenderer']
   QVariant = WAIT['QVariant']
 
@@ -55,27 +56,23 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLottieBase that has a ritual and that Python can
-  call so far, 27 names in all: 'clone', 'setProperty', 'name', 'setName',
+  call so far, 28 names in all: 'clone', 'setProperty', 'name', 'setName',
   'type', 'setType', 'isShapeElement', 'isPathElement', 'parse',
   'definition', 'active', 'hidden', 'parent', 'setParent', 'children',
   'prependChild', 'insertChildBeforeLast', 'appendChild', 'findChild',
   'updateProperties', 'render', 'renderChildren', 'layerSize',
-  'isStructureDumping', 'resolveTopRoot', 'topRoot', 'resolveExpression'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QLottieBase that Python can read are attributes, 9 in all:
-  'm_definition', 'm_type', 'm_hidden', 'm_structureDumping', 'm_name',
-  'm_matchName', 'm_parent', 'm_children', 'm_topRoot'; see the section
-  'NAMESPACE'.
+  'isStructureDumping', 'resolveTopRoot', 'topRoot', 'resolveExpression',
+  'checkRequiredKeys'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QLottieBase that Python can read are attributes, 9
+  in all: 'm_definition', 'm_type', 'm_hidden', 'm_structureDumping',
+  'm_name', 'm_matchName', 'm_parent', 'm_children', 'm_topRoot'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QLottieBase::~QLottieBase()': the destructor: Python removes its
     C++ QLottieBase by it, and has no other use for it.
-  - Qt's 'bool QLottieBase::checkRequiredKeys(const QJsonObject &definition,
-    const QLatin1StringView type, const QList<QLatin1StringView> &keys, const
-    QString &name) const': names 'QList<QLatin1StringView>', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -89,9 +86,6 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLottieBase back gives a copy the ritual made for
     Python, in a new cute QLottieBase.
-  - Each name of Qt's QLottieBase that has no cute function yet,
-    'checkRequiredKeys', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,6 +467,52 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QLottieBase7topRootEv')
     return QLottieBase._cuteAt(address)
 
+  @overload(QJsonObject, QLatin1String, QList[QLatin1String])
+  @overload(QJsonObject, QLatin1String, QList[QLatin1String], str)
+  def checkRequiredKeys(
+      self,
+      definition: QJsonObject,
+      type: QLatin1String,
+      keys: QList[QLatin1String],
+      name: str = '',
+  ) -> bool:
+    """
+    Calls Qt's 'bool QLottieBase::checkRequiredKeys(const QJsonObject
+    &definition, const QLatin1StringView type, const QList<QLatin1StringView>
+    &keys, const QString &name) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlottiebase.html#checkRequiredKeys
+
+    Parameters
+    ----------
+
+    definition : QJsonObject
+      Passed on as a value: Qt reads the C++ QJsonObject, which stays
+      Python's own.
+
+    type : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    keys : QList[QLatin1String]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  bool QLottieBase::checkRequiredKeys(const QJsonObject &definition,
+    #      const QLatin1StringView type, const QList<QLatin1StringView>
+    #      &keys, const QString &name) const
+    return self.uglySide.call(
+        'ritual_ZNK11QLottieBase17checkRequiredKeysERK11QJsonObject13QLatin'
+        '1StringRK5QListIS3_ERK7QString',
+        self._valueOf(definition), self._valueOf(type), self._valueOf(keys),
+        name,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -707,7 +747,8 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
     """
     #  QLottieBase::QLottieBase()
     self._noteCreation(QLottieBase, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN11QLottieBaseC1Ev'))
+        'QtLottie', 'ritual_ZN11QLottieBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieBase) -> None:
@@ -726,7 +767,8 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
     """
     #  QLottieBase::QLottieBase(const QLottieBase &other)
     self._noteCreation(QLottieBase, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN11QLottieBaseC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN11QLottieBaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -957,26 +999,11 @@ class QLottieBase(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QJsonObject
     return QJsonObject._cuteOwning(address)
 
-  @staticmethod
-  def checkRequiredKeys(*__, **_) -> Never:
-    """
-    Qt's 'bool QLottieBase::checkRequiredKeys(const QJsonObject &definition,
-    const QLatin1StringView type, const QList<QLatin1StringView> &keys, const
-    QString &name) const': names 'QList<QLatin1StringView>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLottieBase.checkRequiredKeys' has no cute function yet. Qt's "
-        "'bool QLottieBase::checkRequiredKeys(const QJsonObject "
-        "&definition, const QLatin1StringView type, const "
-        "QList<QLatin1StringView> &keys, const QString &name) const': names "
-        "'QList<QLatin1StringView>', which has no cute class yet.")
-
 
 #  Qt's 'QList<QLottieBase *>': the list of QLottieBase, which
 #  'QList[QLottieBase]' gives. It is made here, so that there is one as soon
 #  as there can be a QLottieBase.
-QList.createKind(
+QList.createSpecialization(
     QLottieBase, 'address',
     make='ritual_list_make_QLottieBase_ptr',
     add='ritual_list_add_QLottieBase_ptr',

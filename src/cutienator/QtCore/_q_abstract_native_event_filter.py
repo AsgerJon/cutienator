@@ -224,7 +224,7 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
 #  QAbstractNativeEventFilter, which 'QList[QAbstractNativeEventFilter]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QAbstractNativeEventFilter.
-QList.createKind(
+QList.createSpecialization(
     QAbstractNativeEventFilter, 'address',
     make='ritual_list_make_QAbstractNativeEventFilter_ptr',
     add='ritual_list_add_QAbstractNativeEventFilter_ptr',

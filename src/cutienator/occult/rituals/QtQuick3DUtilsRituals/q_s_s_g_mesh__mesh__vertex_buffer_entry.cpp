@@ -105,3 +105,47 @@ void ritual_set_8QSSGMesh4Mesh17VertexBufferEntry4name(
     const QByteArray *value) {
   self->name = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGMesh::Mesh::VertexBufferEntry>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::Mesh::VertexBufferEntry> *ritual_list_make_QSSGMesh__Mesh__VertexBufferEntry() {
+  return new QList<QSSGMesh::Mesh::VertexBufferEntry>();
+}
+
+//  void QList<QSSGMesh::Mesh::VertexBufferEntry>::append(const
+//      QSSGMesh::Mesh::VertexBufferEntry &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGMesh__Mesh__VertexBufferEntry(
+    QList<QSSGMesh::Mesh::VertexBufferEntry> *self,
+    const QSSGMesh::Mesh::VertexBufferEntry *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGMesh::Mesh::VertexBufferEntry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGMesh__Mesh__VertexBufferEntry(
+    const QList<QSSGMesh::Mesh::VertexBufferEntry> *self) {
+  return self->size();
+}
+
+//  const QSSGMesh::Mesh::VertexBufferEntry
+//      &QList<QSSGMesh::Mesh::VertexBufferEntry>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::VertexBufferEntry *ritual_list_at_QSSGMesh__Mesh__VertexBufferEntry(
+    const QList<QSSGMesh::Mesh::VertexBufferEntry> *self,
+    long long index) {
+  return new QSSGMesh::Mesh::VertexBufferEntry(self->at(index));
+}
+
+//  QList<QSSGMesh::Mesh::VertexBufferEntry>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGMesh__Mesh__VertexBufferEntry(
+    QList<QSSGMesh::Mesh::VertexBufferEntry> *self) {
+  delete self;
+}

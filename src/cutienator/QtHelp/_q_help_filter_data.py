@@ -243,7 +243,8 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpFilterData::QHelpFilterData()
     self._noteCreation(QHelpFilterData, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN15QHelpFilterDataC1Ev'))
+        'QtHelp', 'ritual_ZN15QHelpFilterDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHelpFilterData) -> None:
@@ -263,7 +264,8 @@ class QHelpFilterData(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpFilterData::QHelpFilterData(const QHelpFilterData &other)
     self._noteCreation(QHelpFilterData, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN15QHelpFilterDataC1ERKS_', self._valueOf(other)))
+        'QtHelp', 'ritual_ZN15QHelpFilterDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

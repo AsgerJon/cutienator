@@ -239,7 +239,8 @@ class QGraphicsView(QAbstractScrollArea):
     #  QString QGraphicsView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1793,7 +1794,8 @@ class QGraphicsView(QAbstractScrollArea):
     #  QGraphicsView::QGraphicsView(QWidget *parent)
     self._noteCreation(QGraphicsView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QGraphicsScene)
   @overload(QGraphicsScene, QWidget)
@@ -1826,7 +1828,8 @@ class QGraphicsView(QAbstractScrollArea):
     #  QGraphicsView::QGraphicsView(QGraphicsScene *scene, QWidget *parent)
     self._noteCreation(QGraphicsView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsViewC1EP14QGraphicsSceneP7QWidget',
-        self._addressOf(scene), self._addressOf(parent)))
+        self._addressOf(scene), self._addressOf(parent),
+    ))
 
   @overload(QGraphicsViewPrivate)
   @overload(QGraphicsViewPrivate, QWidget)
@@ -1859,7 +1862,8 @@ class QGraphicsView(QAbstractScrollArea):
     self._noteCreation(QGraphicsView, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN13QGraphicsViewC1ER20QGraphicsViewPrivateP7QWidget',
-        self._addressOf(a0), self._addressOf(parent)))
+        self._addressOf(a0), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3070,7 +3074,7 @@ class QGraphicsView(QAbstractScrollArea):
 #  Qt's 'QList<QGraphicsView *>': the list of QGraphicsView, which
 #  'QList[QGraphicsView]' gives. It is made here, so that there is one as
 #  soon as there can be a QGraphicsView.
-QList.createKind(
+QList.createSpecialization(
     QGraphicsView, 'address',
     make='ritual_list_make_QGraphicsView_ptr',
     add='ritual_list_add_QGraphicsView_ptr',

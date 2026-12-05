@@ -17,6 +17,9 @@
     ],
     "ritual_set_30QQuick3DPropertyChangedTracker7Tracked3pid": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN30QQuick3DPropertyChangedTracker7TrackedD1Ev": [
+      "nothing", "address"
     ]
   }
 }

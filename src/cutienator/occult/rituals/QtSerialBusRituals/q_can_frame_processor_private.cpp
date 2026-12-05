@@ -852,3 +852,68 @@ void ritual_set_25QCanFrameProcessorPrivate14uidDescription(
     const QCanUniqueIdDescription *value) {
   self->uidDescription = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+
+//  QVariant QCanFrameProcessorPrivate::decodeSignal(const QCanBusFrame
+//      &frame, const QCanSignalDescription &signalDesc)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZN25QCanFrameProcessorPrivate12decodeSignalERK12QCanBusFrameRK21QCanSignalDescription(
+    QCanFrameProcessorPrivate *self,
+    const QCanBusFrame *frame,
+    const QCanSignalDescription *signalDesc) {
+  return new QVariant(self->decodeSignal(*frame, *signalDesc));
+}
+
+//  QVariant QCanFrameProcessorPrivate::parseData(const unsigned char *data,
+//      const QCanSignalDescription &signalDesc)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZN25QCanFrameProcessorPrivate9parseDataEPKhRK21QCanSignalDescription(
+    QCanFrameProcessorPrivate *self,
+    const unsigned char *data,
+    const QCanSignalDescription *signalDesc) {
+  return new QVariant(self->parseData(data, *signalDesc));
+}
+
+//  void QCanFrameProcessorPrivate::encodeSignal(unsigned char *data, const
+//      QVariant &value, const QCanSignalDescription &signalDesc)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QCanFrameProcessorPrivate12encodeSignalEPhRK8QVariantRK21QCanSignalDescription(
+    QCanFrameProcessorPrivate *self,
+    unsigned char *data,
+    const QVariant *value,
+    const QCanSignalDescription *signalDesc) {
+  self->encodeSignal(data, *value, *signalDesc);
+}
+
+//  std::optional<QtCanBus::UniqueId>
+//      QCanFrameProcessorPrivate::extractUniqueId(const QCanBusFrame &frame)
+//      const
+extern "C" Q_DECL_EXPORT
+long long *ritual_ZNK25QCanFrameProcessorPrivate15extractUniqueIdERK12QCanBusFrame(
+    const QCanFrameProcessorPrivate *self,
+    const QCanBusFrame *frame) {
+  static thread_local long long held;
+  return [](const std::optional<QtCanBus::UniqueId> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->extractUniqueId(
+          *frame));
+}
+
+//  bool QCanFrameProcessorPrivate::fillUniqueId(unsigned char *data, quint16
+//      sizeInBits, QtCanBus::UniqueId uniqueId)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN25QCanFrameProcessorPrivate12fillUniqueIdEPhtN8QtCanBus8UniqueIdE(
+    QCanFrameProcessorPrivate *self,
+    unsigned char *data,
+    quint16 sizeInBits,
+    QtCanBus::UniqueId uniqueId) {
+  return self->fillUniqueId(data, sizeInBits, uniqueId);
+}

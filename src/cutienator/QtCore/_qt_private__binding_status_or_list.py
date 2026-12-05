@@ -98,7 +98,9 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     #  bool QtPrivate::BindingStatusOrList::isBindingStatus(quintptr data)
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN9QtPrivate19BindingStatusOrList15isBindingStatusEy', data)
+        'ritual_ZN9QtPrivate19BindingStatusOrList15isBindingStatusEy',
+        data,
+    )
 
   @staticmethod
   @overload(int)
@@ -117,7 +119,8 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     """
     #  bool QtPrivate::BindingStatusOrList::isList(quintptr data)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate19BindingStatusOrList6isListEy', data)
+        'QtCore', 'ritual_ZN9QtPrivate19BindingStatusOrList6isListEy', data,
+    )
 
   @staticmethod
   @overload(int)
@@ -136,7 +139,8 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     """
     #  bool QtPrivate::BindingStatusOrList::isNull(quintptr data)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate19BindingStatusOrList6isNullEy', data)
+        'QtCore', 'ritual_ZN9QtPrivate19BindingStatusOrList6isNullEy', data,
+    )
 
   @staticmethod
   @overload(int)
@@ -164,7 +168,8 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     #  List *QtPrivate::BindingStatusOrList::decodeList(quintptr ptr)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate19BindingStatusOrList10decodeListEy',
-        ptr)
+        ptr,
+    )
 
   @staticmethod
   @overload(QBindingStatus)
@@ -191,7 +196,9 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate19BindingStatusOrList19encodeBindingStatusEP14Q'
-        'BindingStatus', CuteMixin._addressOf(status))
+        'BindingStatus',
+        CuteMixin._addressOf(status),
+    )
 
   @staticmethod
   @overload(int)
@@ -216,7 +223,9 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate19BindingStatusOrList10encodeListEPSt6vectorIP7'
-        'QObjectSaIS3_EE', list)
+        'QObjectSaIS3_EE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,7 +342,8 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::BindingStatusOrList::BindingStatusOrList()
     self._noteCreation(BindingStatusOrList, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate19BindingStatusOrListC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate19BindingStatusOrListC1Ev',
+    ))
 
   @overload(QBindingStatus)
   @overload(NoneType)
@@ -358,7 +368,8 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BindingStatusOrList, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate19BindingStatusOrListC1EP14QBindingStatus',
-        self._addressOf(status)))
+        self._addressOf(status),
+    ))
 
   @overload(int)
   def __init__(self, list: Optional[int]) -> None:
@@ -382,7 +393,9 @@ class BindingStatusOrList(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BindingStatusOrList, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate19BindingStatusOrListC1EPSt6vectorIP7QObjectSaI'
-        'S3_EE', list))
+        'S3_EE',
+        list,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -683,3 +683,41 @@ QHash<QString, QRemoteObjectSourceLocationInfo> *ritual_own_ZNK24QRemoteObjectNo
   return new QHash<QString, QRemoteObjectSourceLocationInfo>(
       self->QRemoteObjectNodePrivate::remoteObjectAddresses());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtRemoteObjects/qconnectionfactories.h>
+
+//  reads the data member QSet<QtROClientIoDevice *>
+//      QRemoteObjectNodePrivate::pendingReconnect
+extern "C" Q_DECL_EXPORT
+QSet<QtROClientIoDevice *> *ritual_get_24QRemoteObjectNodePrivate16pendingReconnect(
+    QRemoteObjectNodePrivate *self) {
+  return &self->pendingReconnect;
+}
+
+//  writes the data member QSet<QtROClientIoDevice *>
+//      QRemoteObjectNodePrivate::pendingReconnect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate16pendingReconnect(
+    QRemoteObjectNodePrivate *self,
+    const QSet<QtROClientIoDevice *> *value) {
+  self->pendingReconnect = *value;
+}
+
+//  reads the data member QSet<QUrl> QRemoteObjectNodePrivate::requestedUrls
+extern "C" Q_DECL_EXPORT
+QSet<QUrl> *ritual_get_24QRemoteObjectNodePrivate13requestedUrls(
+    QRemoteObjectNodePrivate *self) {
+  return &self->requestedUrls;
+}
+
+//  writes the data member QSet<QUrl> QRemoteObjectNodePrivate::requestedUrls
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate13requestedUrls(
+    QRemoteObjectNodePrivate *self,
+    const QSet<QUrl> *value) {
+  self->requestedUrls = *value;
+}

@@ -170,6 +170,12 @@
     ],
     "ritual_set_24QSslConfigurationPrivate18missingCertIsFatal": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSslConfigurationPrivate13backendConfig": [
+      "address", "address"
+    ],
+    "ritual_set_24QSslConfigurationPrivate13backendConfig": [
+      "nothing", "address", "address"
     ]
   }
 }

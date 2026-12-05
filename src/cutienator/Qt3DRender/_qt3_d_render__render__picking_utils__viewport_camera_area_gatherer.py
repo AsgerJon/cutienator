@@ -275,7 +275,9 @@ class ViewportCameraAreaGatherer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ViewportCameraAreaGatherer, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGath'
-        'ererC1ERKN8Qt3DCore7QNodeIdE', self._valueOf(nodeId)))
+        'ererC1ERKN8Qt3DCore7QNodeIdE',
+        self._valueOf(nodeId),
+    ))
 
   @overload(THIS)
   def __init__(self, other: ViewportCameraAreaGatherer) -> None:
@@ -304,7 +306,9 @@ class ViewportCameraAreaGatherer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ViewportCameraAreaGatherer, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils26ViewportCameraAreaGath'
-        'ererC1ERKS2_', self._valueOf(other)))
+        'ererC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

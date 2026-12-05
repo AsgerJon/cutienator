@@ -148,7 +148,8 @@ class QFileInfoGatherer(QThread):
     #  QString QFileInfoGatherer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN17QFileInfoGatherer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,7 +501,8 @@ class QFileInfoGatherer(QThread):
     #  QFileInfoGatherer::QFileInfoGatherer(QObject *parent)
     self._noteCreation(QFileInfoGatherer, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QFileInfoGathererC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

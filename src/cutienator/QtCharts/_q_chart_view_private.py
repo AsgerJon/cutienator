@@ -353,7 +353,8 @@ class QChartViewPrivate(CuteMixin, metaclass=MetaCute):
     #  QChartViewPrivate::QChartViewPrivate(QChartView *q, QChart *chart)
     self._noteCreation(QChartViewPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QChartViewPrivateC1EP10QChartViewP6QChart',
-        self._addressOf(q), self._addressOf(chart)))
+        self._addressOf(q), self._addressOf(chart),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QChartViewPrivate) -> None:
@@ -375,7 +376,8 @@ class QChartViewPrivate(CuteMixin, metaclass=MetaCute):
     #  QChartViewPrivate::QChartViewPrivate(const QChartViewPrivate &other)
     self._noteCreation(QChartViewPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QChartViewPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

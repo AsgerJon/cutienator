@@ -292,7 +292,8 @@ class DomLocale(CuteMixin, metaclass=MetaCute):
     """
     #  DomLocale::DomLocale()
     self._noteCreation(DomLocale, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN9DomLocaleC1Ev'))
+        'QtDesigner', 'ritual_ZN9DomLocaleC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

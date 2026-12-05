@@ -25,6 +25,9 @@
     ],
     "ritual_set_34QQuick3DParticleModelBlendParticle14PerEmitterData7emitter": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -133,7 +133,8 @@ class QClearBuffersForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QClearBuffersForeign::QClearBuffersForeign()
     self._noteCreation(QClearBuffersForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN20QClearBuffersForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN20QClearBuffersForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QClearBuffersForeign) -> None:
@@ -156,7 +157,8 @@ class QClearBuffersForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QClearBuffersForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN20QClearBuffersForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

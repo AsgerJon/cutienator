@@ -388,7 +388,8 @@ class QSvgEllipse(QSvgNode):
     #  QSvgEllipse::QSvgEllipse(QSvgNode *parent, const QRectF &rect)
     self._noteCreation(QSvgEllipse, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN11QSvgEllipseC1EP8QSvgNodeRK6QRectF',
-        self._addressOf(parent), self._valueOf(rect)))
+        self._addressOf(parent), self._valueOf(rect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

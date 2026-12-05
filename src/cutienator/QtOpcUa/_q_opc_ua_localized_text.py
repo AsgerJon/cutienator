@@ -248,7 +248,8 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QOpcUaLocalizedText &lt)
     address = Rituals.callFrom(
         'QtOpcUa', 'ritual_Zls6QDebugRK19QOpcUaLocalizedText',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -277,7 +278,8 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaLocalizedText::QOpcUaLocalizedText()
     self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1Ev'))
+        'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaLocalizedText) -> None:
@@ -300,7 +302,8 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   @overload(str, str)
   def __init__(self, locale: str, text: str) -> None:
@@ -324,8 +327,9 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
     #  QOpcUaLocalizedText::QOpcUaLocalizedText(const QString &locale, const
     #      QString &text)
     self._noteCreation(QOpcUaLocalizedText, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1ERK7QStringS2_', locale,
-        text))
+        'QtOpcUa', 'ritual_ZN19QOpcUaLocalizedTextC1ERK7QStringS2_',
+        locale, text,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +355,7 @@ class QOpcUaLocalizedText(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaLocalizedText>': the list of QOpcUaLocalizedText, which
 #  'QList[QOpcUaLocalizedText]' gives. It is made here, so that there is one
 #  as soon as there can be a QOpcUaLocalizedText.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaLocalizedText, 'value',
     make='ritual_list_make_QOpcUaLocalizedText',
     add='ritual_list_add_QOpcUaLocalizedText',

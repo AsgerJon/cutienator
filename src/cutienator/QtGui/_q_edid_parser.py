@@ -427,7 +427,8 @@ class QEdidParser(CuteMixin, metaclass=MetaCute):
     """
     #  QEdidParser::QEdidParser()
     self._noteCreation(QEdidParser, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QEdidParserC1Ev'))
+        'QtGui', 'ritual_ZN11QEdidParserC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QEdidParser) -> None:
@@ -446,7 +447,8 @@ class QEdidParser(CuteMixin, metaclass=MetaCute):
     """
     #  QEdidParser::QEdidParser(const QEdidParser &other)
     self._noteCreation(QEdidParser, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QEdidParserC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QEdidParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

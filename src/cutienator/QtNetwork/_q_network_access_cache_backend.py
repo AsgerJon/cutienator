@@ -175,7 +175,8 @@ class QNetworkAccessCacheBackend(QNetworkAccessBackend):
     """
     #  QNetworkAccessCacheBackend::QNetworkAccessCacheBackend()
     self._noteCreation(QNetworkAccessCacheBackend, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN26QNetworkAccessCacheBackendC1Ev'))
+        'QtNetwork', 'ritual_ZN26QNetworkAccessCacheBackendC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -158,7 +158,8 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13NewFormWidget2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(
@@ -215,7 +216,8 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
         'ritual_ZN18qdesigner_internal13NewFormWidget8grabFormEP28QDesigner'
         'FormEditorInterfaceR9QIODeviceRK7QStringRKNS_13DeviceProfileE',
         CuteMixin._addressOf(core), CuteMixin._addressOf(file), workingDir,
-        CuteMixin._valueOf(dp))
+        CuteMixin._valueOf(dp),
+    )
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
 
@@ -706,8 +708,9 @@ class NewFormWidget(QDesignerNewFormWidgetInterface):
     self._noteCreation(NewFormWidget, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13NewFormWidgetC1EP28QDesignerFormEdi'
-        'torInterfaceP7QWidget', self._addressOf(core),
-        self._addressOf(parentWidget)))
+        'torInterfaceP7QWidget',
+        self._addressOf(core), self._addressOf(parentWidget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

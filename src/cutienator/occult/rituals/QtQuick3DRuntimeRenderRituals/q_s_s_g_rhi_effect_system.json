@@ -111,6 +111,18 @@
     ],
     "ritual_set_19QSSGRhiEffectSystem17m_currentUBufData": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem17m_currentTextures": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem17m_currentTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem15m_pendingClears": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem15m_pendingClears": [
+      "nothing", "address", "address"
     ]
   }
 }

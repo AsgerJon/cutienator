@@ -298,7 +298,8 @@ class QEnterEvent(QSinglePointEvent):
     """
     #  QEnterEvent::QEnterEvent(const QEnterEvent &a0)
     self._noteCreation(QEnterEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QEnterEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN11QEnterEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QPointF, QPointF, QPointF)
   @overload(QPointF, QPointF, QPointF, QPointingDevice)
@@ -346,9 +347,10 @@ class QEnterEvent(QSinglePointEvent):
     self._noteCreation(QEnterEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QEnterEventC1ERK7QPointFS2_S2_PK15QPointingDevice',
-        self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'), self._addressOf(device)))
+        self._valueOf(localPos, 'QPointF'), self._valueOf(scenePos,
+        'QPointF'), self._valueOf(globalPos, 'QPointF'),
+        self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

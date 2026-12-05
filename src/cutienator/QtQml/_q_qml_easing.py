@@ -183,8 +183,9 @@ class QQmlEasing(QObject):
     """
     #  QString QQmlEasing::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN10QQmlEasing2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQml', 'ritual_ZN10QQmlEasing2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,8 @@ class QQmlEasing(QObject):
     """
     #  QQmlEasing::QQmlEasing()
     self._noteCreation(QQmlEasing, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN10QQmlEasingC1Ev'))
+        'QtQml', 'ritual_ZN10QQmlEasingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

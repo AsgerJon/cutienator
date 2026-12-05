@@ -204,7 +204,8 @@ class QShaderNodePort(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderNodePort::QShaderNodePort()
     self._noteCreation(QShaderNodePort, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender15QShaderNodePortC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender15QShaderNodePortC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderNodePort) -> None:
@@ -227,7 +228,8 @@ class QShaderNodePort(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QShaderNodePort &other)
     self._noteCreation(QShaderNodePort, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender15QShaderNodePortC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +256,7 @@ class QShaderNodePort(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::QShaderNodePort, which 'QList[QShaderNodePort]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DRender::QShaderNodePort.
-QList.createKind(
+QList.createSpecialization(
     QShaderNodePort, 'value',
     make='ritual_list_make_Qt3DRender__QShaderNodePort',
     add='ritual_list_add_Qt3DRender__QShaderNodePort',

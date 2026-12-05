@@ -134,7 +134,8 @@ class QAbstractAspectJobManager(QObject):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QAbstractAspectJobManager2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

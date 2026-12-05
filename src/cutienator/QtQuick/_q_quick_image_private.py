@@ -382,7 +382,8 @@ class QQuickImagePrivate(QQuickImageBasePrivate):
     """
     #  QQuickImagePrivate::QQuickImagePrivate()
     self._noteCreation(QQuickImagePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickImagePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN18QQuickImagePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

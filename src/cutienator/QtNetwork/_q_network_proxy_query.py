@@ -423,7 +423,8 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkProxyQuery::QNetworkProxyQuery()
     self._noteCreation(QNetworkProxyQuery, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN18QNetworkProxyQueryC1Ev'))
+        'QtNetwork', 'ritual_ZN18QNetworkProxyQueryC1Ev',
+    ))
 
   @overload(QUrl)
   @overload(QUrl, QueryType)
@@ -454,7 +455,8 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     #      QueryType queryType)
     self._noteCreation(QNetworkProxyQuery, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN18QNetworkProxyQueryC1ERK4QUrlNS_9QueryTypeE',
-        self._valueOf(requestUrl), queryType.value))
+        self._valueOf(requestUrl), queryType.value,
+    ))
 
   @overload(str, int)
   @overload(str, int, str)
@@ -497,7 +499,8 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkProxyQuery, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN18QNetworkProxyQueryC1ERK7QStringiS2_NS_9QueryTypeE',
-        hostname, port, protocolTag, queryType.value))
+        hostname, port, protocolTag, queryType.value,
+    ))
 
   @overload(int)
   @overload(int, str)
@@ -535,7 +538,8 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkProxyQuery, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN18QNetworkProxyQueryC1EtRK7QStringNS_9QueryTypeE',
-        bindPort, protocolTag, queryType.value))
+        bindPort, protocolTag, queryType.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkProxyQuery) -> None:
@@ -558,7 +562,8 @@ class QNetworkProxyQuery(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QNetworkProxyQuery, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN18QNetworkProxyQueryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

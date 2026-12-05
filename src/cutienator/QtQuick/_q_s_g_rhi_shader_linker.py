@@ -55,8 +55,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   can call so far, 4 names in all: 'reset', 'feedConstants', 'feedSamplers',
   'linkTextureSubRects'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QSGRhiShaderLinker that Python can
-  read are attributes, 5 in all: 'm_error', 'm_vs', 'm_fs', 'm_samplers',
-  'm_subRectBindings'; see the section 'NAMESPACE'.
+  read are attributes, 6 in all: 'm_error', 'm_vs', 'm_fs', 'm_samplers',
+  'm_samplerNameMap', 'm_subRectBindings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -329,7 +329,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
       #  QSGRhiShaderLinker::Constant::Constant()
       self._noteCreation(
           QSGRhiShaderLinker.Constant, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN18QSGRhiShaderLinker8ConstantC1Ev'))
+              'QtQuick', 'ritual_ZN18QSGRhiShaderLinker8ConstantC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGRhiShaderLinker.Constant) -> None:
@@ -354,7 +355,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGRhiShaderLinker.Constant, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN18QSGRhiShaderLinker8ConstantC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,6 +409,7 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   m_vs = Field()
   m_fs = Field()
   m_samplers = Field()
+  m_samplerNameMap = Field()
   m_subRectBindings = Field()
 
   #  Virtual Variables
@@ -464,6 +467,22 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QHash[int, QVariant]._cuteInside(address, self)
+
+  @m_samplerNameMap.GET
+  def _getM_samplerNameMap(self) -> QHash[QByteArray, int]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, int>
+    QSGRhiShaderLinker::m_samplerNameMap' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGRhiShaderLinker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QByteArray, int>
+    #      QSGRhiShaderLinker::m_samplerNameMap
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiShaderLinker16m_samplerNameMap',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, int]._cuteInside(address, self)
 
   @m_subRectBindings.GET
   def _getM_subRectBindings(self) -> QSet[int]:
@@ -540,6 +559,25 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
         'ritual_set_18QSGRhiShaderLinker10m_samplers', self._valueOf(value),
     )
 
+  @m_samplerNameMap.SET
+  def _setM_samplerNameMap(self, value: QHash[QByteArray, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, int>
+    QSGRhiShaderLinker::m_samplerNameMap'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, int](value)
+    if not isinstance(value, QHash[QByteArray, int]):
+      raise TypeException('m_samplerNameMap', value, QHash[QByteArray, int])
+    #  writes the data member QHash<QByteArray, int>
+    #      QSGRhiShaderLinker::m_samplerNameMap
+    self.uglySide.call(
+        'ritual_set_18QSGRhiShaderLinker16m_samplerNameMap',
+        self._valueOf(value),
+    )
+
   @m_subRectBindings.SET
   def _setM_subRectBindings(self, value: QSet[int]) -> None:
     """
@@ -593,7 +631,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRhiShaderLinker::QSGRhiShaderLinker()
     self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QSGRhiShaderLinkerC1Ev'))
+        'QtQuick', 'ritual_ZN18QSGRhiShaderLinkerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGRhiShaderLinker) -> None:
@@ -616,7 +655,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSGRhiShaderLinker, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QSGRhiShaderLinkerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

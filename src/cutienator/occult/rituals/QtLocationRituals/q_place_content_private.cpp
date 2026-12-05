@@ -75,3 +75,29 @@ QPlaceContent::Type ritual_get_20QPlaceContentPrivate6m_type(
     QPlaceContentPrivate *self) {
   return self->m_type;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<QPlaceContent::DataTag, QVariant>
+//      QPlaceContentPrivate::data
+extern "C" Q_DECL_EXPORT
+QMap<QPlaceContent::DataTag, QVariant> *ritual_get_20QPlaceContentPrivate4data(
+    QPlaceContentPrivate *self) {
+  return &self->data;
+}
+
+//  writes the data member QMap<QPlaceContent::DataTag, QVariant>
+//      QPlaceContentPrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlaceContentPrivate4data(
+    QPlaceContentPrivate *self,
+    const QMap<QPlaceContent::DataTag, QVariant> *value) {
+  self->data = *value;
+}

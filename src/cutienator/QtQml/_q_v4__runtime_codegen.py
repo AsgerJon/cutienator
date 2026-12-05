@@ -180,8 +180,9 @@ class RuntimeCodegen(QV4.Compiler.Codegen):
     self._noteCreation(RuntimeCodegen, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414RuntimeCodegenC1EPNS_15ExecutionEngineEPNS_8Compile'
-        'r15JSUnitGeneratorEb', self._addressOf(engine),
-        self._addressOf(jsUnitGenerator), strict))
+        'r15JSUnitGeneratorEb',
+        self._addressOf(engine), self._addressOf(jsUnitGenerator), strict,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

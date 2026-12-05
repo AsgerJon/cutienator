@@ -309,7 +309,8 @@ class ComputeCommand(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::ComputeCommand::ComputeCommand()
     self._noteCreation(ComputeCommand, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14ComputeCommandC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14ComputeCommandC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

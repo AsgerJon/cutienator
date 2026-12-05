@@ -141,7 +141,8 @@ class QTabWidgetEventFilter(QObject):
     #  QString QTabWidgetEventFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN21QTabWidgetEventFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QTabWidget)
@@ -163,7 +164,8 @@ class QTabWidgetEventFilter(QObject):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN21QTabWidgetEventFilter7installEP10QTabWidget',
-        CuteMixin._addressOf(tabWidget))
+        CuteMixin._addressOf(tabWidget),
+    )
 
   @staticmethod
   @overload(QTabWidget)
@@ -197,7 +199,8 @@ class QTabWidgetEventFilter(QObject):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN21QTabWidgetEventFilter13eventFilterOfEPK10QTabWidget',
-        CuteMixin._addressOf(tabWidget))
+        CuteMixin._addressOf(tabWidget),
+    )
     return QTabWidgetEventFilter._cuteAt(address)
 
   @staticmethod
@@ -240,8 +243,9 @@ class QTabWidgetEventFilter(QObject):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN21QTabWidgetEventFilter30addTabWidgetContextMenuActionsEP'
-        'K10QTabWidgetP5QMenu', CuteMixin._addressOf(tabWidget),
-        CuteMixin._addressOf(popup))
+        'K10QTabWidgetP5QMenu',
+        CuteMixin._addressOf(tabWidget), CuteMixin._addressOf(popup),
+    )
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 
@@ -760,7 +764,8 @@ class QTabWidgetEventFilter(QObject):
     #  QTabWidgetEventFilter::QTabWidgetEventFilter(QTabWidget *parent)
     self._noteCreation(QTabWidgetEventFilter, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN21QTabWidgetEventFilterC1EP10QTabWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

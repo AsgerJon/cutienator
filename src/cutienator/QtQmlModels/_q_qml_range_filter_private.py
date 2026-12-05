@@ -240,7 +240,8 @@ class QQmlRangeFilterPrivate(QQmlRoleFilterPrivate):
     """
     #  QQmlRangeFilterPrivate::QQmlRangeFilterPrivate()
     self._noteCreation(QQmlRangeFilterPrivate, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN22QQmlRangeFilterPrivateC1Ev'))
+        'QtQmlModels', 'ritual_ZN22QQmlRangeFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

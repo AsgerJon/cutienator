@@ -206,7 +206,8 @@ class QQmlCustomParserScriptIndexer(QQmlCompilePass):
         QQmlCustomParserScriptIndexer, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN29QQmlCustomParserScriptIndexerC1EP16QQmlTypeCompiler',
-            self._addressOf(typeCompiler)))
+            self._addressOf(typeCompiler),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlCustomParserScriptIndexer) -> None:
@@ -230,7 +231,8 @@ class QQmlCustomParserScriptIndexer(QQmlCompilePass):
     self._noteCreation(
         QQmlCustomParserScriptIndexer, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN29QQmlCustomParserScriptIndexerC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -97,3 +97,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_Message(QList<Message> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<QQmlJSFixSuggestion>
+//      Message::fixSuggestion
+extern "C" Q_DECL_EXPORT
+QQmlJSFixSuggestion *ritual_get_7Message13fixSuggestion(Message *self) {
+  return [](std::optional<QQmlJSFixSuggestion> given) -> QQmlJSFixSuggestion * {
+    return given ? new QQmlJSFixSuggestion(std::move(*given)) : nullptr;
+  }(self->fixSuggestion);
+}
+
+//  writes the data member std::optional<QQmlJSFixSuggestion>
+//      Message::fixSuggestion
+extern "C" Q_DECL_EXPORT
+void ritual_set_7Message13fixSuggestion(
+    Message *self,
+    const QQmlJSFixSuggestion *value) {
+  self->fixSuggestion = value ? std::optional<QQmlJSFixSuggestion>(*value) : std::optional<QQmlJSFixSuggestion>();
+}
+
+//  reads the data member std::optional<quint32>
+//      Message::customLineForDisabling
+extern "C" Q_DECL_EXPORT
+unsigned long long *ritual_get_7Message22customLineForDisabling(
+    Message *self) {
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint32> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(self->customLineForDisabling);
+}
+
+//  writes the data member std::optional<quint32>
+//      Message::customLineForDisabling
+extern "C" Q_DECL_EXPORT
+void ritual_set_7Message22customLineForDisabling(
+    Message *self,
+    const unsigned long long *value) {
+  self->customLineForDisabling = value ? std::optional<quint32>(static_cast<quint32>(*value)) : std::optional<quint32>();
+}

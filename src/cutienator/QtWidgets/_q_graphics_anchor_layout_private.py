@@ -64,7 +64,7 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   -----------
 
   Every function of Qt's QGraphicsAnchorLayoutPrivate that has a ritual and
-  that Python can call so far, 25 names in all: 'q_func', 'get',
+  that Python can call so far, 24 names in all: 'q_func', 'get',
   'oppositeEdge', 'edgeOrientation', 'pickEdge', 'removeCenterConstraints',
   'acquireGraphicsAnchor', 'getAnchor', 'styleInfo',
   'restoreSimplifiedGraph', 'restoreSimplifiedAnchor',
@@ -72,8 +72,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   'updateAnchorSizes', 'getGraphParts', 'identifyNonFloatItems_helper',
   'internalVertex', 'changeLayoutVertex', 'addInternalVertex',
   'setItemsGeometries', 'calculateVertexPositions',
-  'setupEdgesInterpolation', 'interpolateEdge', 'dumpGraph'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  'setupEdgesInterpolation', 'interpolateEdge'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's
   QGraphicsAnchorLayoutPrivate that Python can read are attributes, 4 in all:
   'items', 'calculateGraphCacheDirty', 'styleInfoDirty', 'cachedStyleInfo';
   see the section 'NAMESPACE'.
@@ -115,7 +115,7 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   What has no ritual
   ------------------
 
-  23 of the 59 functions Qt declares: 22 leans on 'QtGraphicsAnchorLayout; 1
+  23 of the 58 functions Qt declares: 22 leans on 'QtGraphicsAnchorLayout; 1
   takes or gives a type that cannot be passed yet.
 
   What to expect
@@ -367,7 +367,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
       self._noteCreation(
           QGraphicsAnchorLayoutPrivate.GraphParts, lambda: Rituals.callFrom(
               'QtWidgets',
-              'ritual_ZN28QGraphicsAnchorLayoutPrivate10GraphPartsC1Ev'))
+              'ritual_ZN28QGraphicsAnchorLayoutPrivate10GraphPartsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -396,7 +397,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
           QGraphicsAnchorLayoutPrivate.GraphParts, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN28QGraphicsAnchorLayoutPrivate10GraphPartsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,7 +456,9 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN28QGraphicsAnchorLayoutPrivate3getEP21QGraphicsAnchorLayo'
-        'ut', CuteMixin._addressOf(q))
+        'ut',
+        CuteMixin._addressOf(q),
+    )
     return QGraphicsAnchorLayoutPrivate._cuteAt(address)
 
   @staticmethod
@@ -486,7 +490,9 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     return Qt.AnchorPoint(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN28QGraphicsAnchorLayoutPrivate12oppositeEdgeEN2Qt11Anchor'
-        'PointE', edge.value))
+        'PointE',
+        edge.value,
+    ))
 
   @staticmethod
   @overload(Qt.AnchorPoint)
@@ -518,7 +524,9 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     return Qt.Orientation(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN28QGraphicsAnchorLayoutPrivate15edgeOrientationEN2Qt11Anc'
-        'horPointE', edge.value))
+        'horPointE',
+        edge.value,
+    ))
 
   @staticmethod
   @overload(Qt.AnchorPoint, Qt.Orientation)
@@ -556,7 +564,9 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     return Qt.AnchorPoint(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN28QGraphicsAnchorLayoutPrivate8pickEdgeEN2Qt11AnchorPoint'
-        'ENS0_11OrientationE', edge.value, orientation.value))
+        'ENS0_11OrientationE',
+        edge.value, orientation.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -846,7 +856,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     #  QGraphicsAnchorLayoutPrivate::QGraphicsAnchorLayoutPrivate()
     self._noteCreation(
         QGraphicsAnchorLayoutPrivate, lambda: Rituals.callFrom(
-            'QtWidgets', 'ritual_ZN28QGraphicsAnchorLayoutPrivateC1Ev'))
+            'QtWidgets', 'ritual_ZN28QGraphicsAnchorLayoutPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsAnchorLayoutPrivate) -> None:
@@ -870,7 +881,8 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     self._noteCreation(
         QGraphicsAnchorLayoutPrivate, lambda: Rituals.callFrom(
             'QtWidgets', 'ritual_ZN28QGraphicsAnchorLayoutPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1428,28 +1440,6 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
         'ritual_ZN28QGraphicsAnchorLayoutPrivate15interpolateEdgeEPN22QtGra'
         'phicsAnchorLayout12AnchorVertexEPNS0_10AnchorDataE',
         base, edge,
-    )
-
-  @overload()
-  @overload(str)
-  def dumpGraph(self, name: str = '') -> None:
-    """
-    Calls Qt's 'void QGraphicsAnchorLayoutPrivate::dumpGraph(const QString
-    &name)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html#dumpGraph
-
-    Parameters
-    ----------
-
-    name : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
-    """
-    #  void QGraphicsAnchorLayoutPrivate::dumpGraph(const QString &name)
-    self.uglySide.call(
-        'ritual_ZN28QGraphicsAnchorLayoutPrivate9dumpGraphERK7QString', name,
     )
 
   @staticmethod

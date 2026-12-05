@@ -167,7 +167,8 @@ class QSkeletonMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
     #  Qt3DAnimation::QSkeletonMappingPrivate::QSkeletonMappingPrivate()
     self._noteCreation(QSkeletonMappingPrivate, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation23QSkeletonMappingPrivateC1Ev'))
+        'ritual_ZN13Qt3DAnimation23QSkeletonMappingPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

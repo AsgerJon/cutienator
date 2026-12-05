@@ -138,7 +138,8 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QDeclarativeGeoMapItemGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,7 +385,8 @@ class QDeclarativeGeoMapItemGroup(QQuickItem):
     self._noteCreation(QDeclarativeGeoMapItemGroup, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN27QDeclarativeGeoMapItemGroupC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -249,3 +249,24 @@ void ritual_ZN10Qt3DRender6Render17FrustumCullingJob3runEv(
     Qt3DRender::Render::FrustumCullingJob *self) {
   self->run();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::Render::FrustumCullingJob::~FrustumCullingJob()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render17FrustumCullingJobD1Ev(
+    Qt3DRender::Render::FrustumCullingJob *self) {
+  delete self;
+}
+
+//  void Qt3DRender::Render::FrustumCullingJob::cullScene(Entity *e, const
+//      Plane *planes)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render17FrustumCullingJob9cullSceneEPNS0_6EntityEPKNS1_5PlaneE(
+    Qt3DRender::Render::FrustumCullingJob *self,
+    Qt3DRender::Render::Entity *e,
+    const Qt3DRender::Render::FrustumCullingJob::Plane *planes) {
+  self->cullScene(e, planes);
+}

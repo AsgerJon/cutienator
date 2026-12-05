@@ -111,7 +111,8 @@ class NoDraw(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::NoDraw::NoDraw()
     self._noteCreation(NoDraw, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6NoDrawC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6NoDrawC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,13 +16,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSysInfo, QUuid
+from ..QtCore import QList, QMultiHash, QUuid
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Tuple
 
   from ..QtCore import QDebug
-  from . import quint128
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,8 +45,8 @@ class QBluetoothUuid(QUuid):
   -----------
 
   Every function of Qt's QBluetoothUuid that has a ritual and that Python can
-  call so far, 11 names in all: '__eq__', '__ne__', '__rlshift__',
-  'minimumSize', 'toUInt16', 'toUInt32', 'toUInt128', 'serviceClassToString',
+  call so far, 10 names in all: '__eq__', '__ne__', '__rlshift__',
+  'minimumSize', 'toUInt16', 'toUInt32', 'serviceClassToString',
   'protocolToString', 'characteristicToString', 'descriptorToString'. It can
   be made from Python, in 8 ways; see '__init__'.
 
@@ -64,7 +63,7 @@ class QBluetoothUuid(QUuid):
   What has no ritual
   ------------------
 
-  1 of the 23 functions Qt declares: 1 a template.
+  1 of the 22 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -411,7 +410,9 @@ class QBluetoothUuid(QUuid):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN14QBluetoothUuid20serviceClassToStringENS_16ServiceClassU'
-        'uidE', uuid.value)
+        'uidE',
+        uuid.value,
+    )
 
   @staticmethod
   @overload(ProtocolUuid)
@@ -438,7 +439,8 @@ class QBluetoothUuid(QUuid):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN14QBluetoothUuid16protocolToStringENS_12ProtocolUuidE',
-        uuid.value)
+        uuid.value,
+    )
 
   @staticmethod
   @overload(CharacteristicType)
@@ -467,7 +469,9 @@ class QBluetoothUuid(QUuid):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN14QBluetoothUuid22characteristicToStringENS_18Characteris'
-        'ticTypeE', uuid.value)
+        'ticTypeE',
+        uuid.value,
+    )
 
   @staticmethod
   @overload(DescriptorType)
@@ -495,7 +499,8 @@ class QBluetoothUuid(QUuid):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN14QBluetoothUuid18descriptorToStringENS_14DescriptorTypeE',
-        uuid.value)
+        uuid.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,39 +583,6 @@ class QBluetoothUuid(QUuid):
     )
     return given, ok.value
 
-  @overload()
-  @overload(QSysInfo.Endian)
-  def toUInt128(
-      self,
-      order: QSysInfo.Endian = QSysInfo.Endian.BigEndian,
-  ) -> quint128:
-    """
-    Calls Qt's 'quint128 QBluetoothUuid::toUInt128(QSysInfo::Endian order)
-    const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbluetoothuuid.html#toUInt128
-
-    Parameters
-    ----------
-
-    order : QSysInfo.Endian
-      Passed on as its number. May be left out, as in Qt: it is then
-      QSysInfo.Endian.BigEndian.
-
-    Returns
-    -------
-
-    quint128
-      A new cute quint128 around the copy Qt gave back. Python owns it.
-    """
-    #  quint128 QBluetoothUuid::toUInt128(QSysInfo::Endian order) const
-    address = self.uglySide.call(
-        'ritual_ZNK14QBluetoothUuid9toUInt128EN8QSysInfo6EndianE',
-        order.value,
-    )
-    from . import quint128
-    return quint128._cuteOwning(address)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,7 +625,8 @@ class QBluetoothUuid(QUuid):
     #  bool operator==(const QBluetoothUuid &a, const QBluetoothUuid &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK14QBluetoothUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -682,7 +655,8 @@ class QBluetoothUuid(QUuid):
     #  bool operator!=(const QBluetoothUuid &a, const QBluetoothUuid &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK14QBluetoothUuidS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -716,7 +690,8 @@ class QBluetoothUuid(QUuid):
     #  QDebug operator<<(QDebug debug, const QBluetoothUuid &uuid)
     address = Rituals.callFrom(
         'QtBluetooth', 'ritual_Zls6QDebugRK14QBluetoothUuid',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -743,7 +718,8 @@ class QBluetoothUuid(QUuid):
     """
     #  QBluetoothUuid::QBluetoothUuid()
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1Ev'))
+        'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1Ev',
+    ))
 
   @overload(ProtocolUuid)
   def __init__(self, uuid: ProtocolUuid) -> None:
@@ -763,7 +739,8 @@ class QBluetoothUuid(QUuid):
     #  QBluetoothUuid::QBluetoothUuid(ProtocolUuid uuid)
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1ENS_12ProtocolUuidE',
-        uuid.value))
+        uuid.value,
+    ))
 
   @overload(ServiceClassUuid)
   def __init__(self, uuid: ServiceClassUuid) -> None:
@@ -783,7 +760,8 @@ class QBluetoothUuid(QUuid):
     #  QBluetoothUuid::QBluetoothUuid(ServiceClassUuid uuid)
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1ENS_16ServiceClassUuidE',
-        uuid.value))
+        uuid.value,
+    ))
 
   @overload(CharacteristicType)
   def __init__(self, uuid: CharacteristicType) -> None:
@@ -803,7 +781,9 @@ class QBluetoothUuid(QUuid):
     #  QBluetoothUuid::QBluetoothUuid(CharacteristicType uuid)
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
         'QtBluetooth',
-        'ritual_ZN14QBluetoothUuidC1ENS_18CharacteristicTypeE', uuid.value))
+        'ritual_ZN14QBluetoothUuidC1ENS_18CharacteristicTypeE',
+        uuid.value,
+    ))
 
   @overload(DescriptorType)
   def __init__(self, uuid: DescriptorType) -> None:
@@ -823,7 +803,8 @@ class QBluetoothUuid(QUuid):
     #  QBluetoothUuid::QBluetoothUuid(DescriptorType uuid)
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1ENS_14DescriptorTypeE',
-        uuid.value))
+        uuid.value,
+    ))
 
   @overload(int)
   def __init__(self, uuid: int) -> None:
@@ -841,7 +822,8 @@ class QBluetoothUuid(QUuid):
     """
     #  QBluetoothUuid::QBluetoothUuid(quint16 uuid)
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1Et', uuid))
+        'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1Et', uuid,
+    ))
 
   @overload(THIS)
   def __init__(self, uuid: QBluetoothUuid) -> None:
@@ -861,7 +843,8 @@ class QBluetoothUuid(QUuid):
     #  QBluetoothUuid::QBluetoothUuid(const QBluetoothUuid &uuid)
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1ERKS_',
-        self._valueOf(uuid)))
+        self._valueOf(uuid),
+    ))
 
   @overload(QUuid)
   def __init__(self, uuid: QUuid) -> None:
@@ -880,7 +863,8 @@ class QBluetoothUuid(QUuid):
     #  QBluetoothUuid::QBluetoothUuid(const QUuid &uuid)
     self._noteCreation(QBluetoothUuid, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN14QBluetoothUuidC1ERK5QUuid',
-        self._valueOf(uuid)))
+        self._valueOf(uuid),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -906,11 +890,29 @@ class QBluetoothUuid(QUuid):
 #  Qt's 'QList<QBluetoothUuid>': the list of QBluetoothUuid, which
 #  'QList[QBluetoothUuid]' gives. It is made here, so that there is one as
 #  soon as there can be a QBluetoothUuid.
-QList.createKind(
+QList.createSpecialization(
     QBluetoothUuid, 'value',
     make='ritual_list_make_QBluetoothUuid',
     add='ritual_list_add_QBluetoothUuid',
     size='ritual_list_size_QBluetoothUuid',
     at='ritual_list_at_QBluetoothUuid',
     drop='ritual_list_drop_QBluetoothUuid',
+)
+
+
+#  Qt's 'QMultiHash<QBluetoothUuid, QByteArray>', which
+#  'QMultiHash[QBluetoothUuid, QByteArray]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from ..QtCore import QByteArray
+QMultiHash.createSpecialization(
+    QBluetoothUuid, QByteArray, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QMultiHash_QBluetoothUuid_QByteArray',
+    put='ritual_map_put_QMultiHash_QBluetoothUuid_QByteArray',
+    size='ritual_map_size_QMultiHash_QBluetoothUuid_QByteArray',
+    key='ritual_map_key_QMultiHash_QBluetoothUuid_QByteArray',
+    value='ritual_map_value_QMultiHash_QBluetoothUuid_QByteArray',
+    has='ritual_map_has_QMultiHash_QBluetoothUuid_QByteArray',
+    get='ritual_map_get_QMultiHash_QBluetoothUuid_QByteArray',
+    drop='ritual_map_drop_QMultiHash_QBluetoothUuid_QByteArray',
 )

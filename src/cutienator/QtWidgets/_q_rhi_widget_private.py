@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QPlatformTextureList, QRhiTexture
 from . import QRhiWidget, QWidgetPrivate
 
@@ -57,22 +58,18 @@ class QRhiWidgetPrivate(QWidgetPrivate):
   'ensureTexture', 'invokeInitialize', 'resetColorBufferObjects',
   'resetRenderTargetObjects', 'releaseResources'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QRhiWidgetPrivate that
-  Python can read are attributes, 17 in all: 'rhi', 'noSize', 'config',
+  Python can read are attributes, 18 in all: 'rhi', 'noSize', 'config',
   'widgetTextureFormat', 'rhiTextureFormat', 'samples', 'fixedSize',
   'autoRenderTarget', 'mirrorVertically', 'offscreenRenderer',
   'textureInvalid', 'colorTexture', 'msaaColorBuffer', 'resolveTexture',
-  'depthStencilBuffer', 'renderTarget', 'renderPassDescriptor'; see the
-  section 'NAMESPACE'.
+  'depthStencilBuffer', 'renderTarget', 'renderPassDescriptor',
+  'pendingDeletes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QRhiWidget *QRhiWidgetPrivate::q_func() const': takes in
     Python what 'QRhiWidget *QRhiWidgetPrivate::q_func()' takes.
-  - Qt's 'reads the data member QVector<QRhiResource *>
-    QRhiWidgetPrivate::pendingDeletes': a list of 'QRhiResource', whose class
-    has no rituals of that list, so its cute class makes no kind of list of
-    it.
 
   What to expect
   --------------
@@ -131,6 +128,7 @@ class QRhiWidgetPrivate(QWidgetPrivate):
   depthStencilBuffer = Field()
   renderTarget = Field()
   renderPassDescriptor = Field()
+  pendingDeletes = Field()
 
   #  Virtual Variables
 
@@ -338,6 +336,22 @@ class QRhiWidgetPrivate(QWidgetPrivate):
     )
     from ..QtGui import QRhiRenderPassDescriptor
     return QRhiRenderPassDescriptor._cuteAt(address)
+
+  @pendingDeletes.GET
+  def _getPendingDeletes(self) -> QList[QRhiResource]:
+    """
+    Reads Qt's data member 'QVector<QRhiResource *>
+    QRhiWidgetPrivate::pendingDeletes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QRhiWidgetPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QRhiResource *>
+    #      QRhiWidgetPrivate::pendingDeletes
+    address = self.uglySide.call(
+        'ritual_get_17QRhiWidgetPrivate14pendingDeletes',
+    )
+    from ..QtGui import QRhiResource
+    return QList[QRhiResource]._cuteInside(address, self)
 
   def texture(self) -> QWidgetPrivate.TextureData:
     """
@@ -643,6 +657,25 @@ class QRhiWidgetPrivate(QWidgetPrivate):
         self._addressOf(value),
     )
 
+  @pendingDeletes.SET
+  def _setPendingDeletes(self, value: QList[QRhiResource]) -> None:
+    """
+    Writes Qt's data member 'QVector<QRhiResource *>
+    QRhiWidgetPrivate::pendingDeletes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiResource
+    if isinstance(value, (list, tuple)):
+      value = QList[QRhiResource](value)
+    if not isinstance(value, QList[QRhiResource]):
+      raise TypeException('pendingDeletes', value, QList[QRhiResource])
+    #  writes the data member QVector<QRhiResource *>
+    #      QRhiWidgetPrivate::pendingDeletes
+    self.uglySide.call(
+        'ritual_set_17QRhiWidgetPrivate14pendingDeletes',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,7 +699,8 @@ class QRhiWidgetPrivate(QWidgetPrivate):
     """
     #  QRhiWidgetPrivate::QRhiWidgetPrivate()
     self._noteCreation(QRhiWidgetPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN17QRhiWidgetPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN17QRhiWidgetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

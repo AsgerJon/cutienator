@@ -323,8 +323,10 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtGui',
           'ritual_ZN8QPainter14PixmapFragment6createERK7QPointFRK6QRectFddd'
-          'd', CuteMixin._valueOf(pos, 'QPointF'),
-          CuteMixin._valueOf(sourceRect), scaleX, scaleY, rotation, opacity)
+          'd',
+          CuteMixin._valueOf(pos, 'QPointF'), CuteMixin._valueOf(sourceRect),
+          scaleX, scaleY, rotation, opacity,
+      )
       return QPainter.PixmapFragment._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,7 +628,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       """
       #  QPainter::PixmapFragment::PixmapFragment()
       self._noteCreation(QPainter.PixmapFragment, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN8QPainter14PixmapFragmentC1Ev'))
+          'QtGui', 'ritual_ZN8QPainter14PixmapFragmentC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QPainter.PixmapFragment) -> None:
@@ -649,7 +652,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
       #      QPainter::PixmapFragment &other)
       self._noteCreation(QPainter.PixmapFragment, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN8QPainter14PixmapFragmentC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -675,7 +679,7 @@ class QPainter(CuteMixin, metaclass=MetaCute):
   #  QPainter::PixmapFragment, which 'QList[PixmapFragment]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QPainter::PixmapFragment.
-  QList.createKind(
+  QList.createSpecialization(
       PixmapFragment, 'value',
       make='ritual_list_make_QPainter__PixmapFragment',
       add='ritual_list_add_QPainter__PixmapFragment',
@@ -1900,7 +1904,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     """
     #  QPainter::QPainter()
     self._noteCreation(QPainter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QPainterC1Ev'))
+        'QtGui', 'ritual_ZN8QPainterC1Ev',
+    ))
 
   @overload(QPaintDevice)
   @overload(NoneType)
@@ -1921,7 +1926,8 @@ class QPainter(CuteMixin, metaclass=MetaCute):
     #  QPainter::QPainter(QPaintDevice *a0)
     self._noteCreation(QPainter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QPainterC1EP12QPaintDevice',
-        self._addressOf(pd, 'QPaintDevice')))
+        self._addressOf(pd, 'QPaintDevice'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

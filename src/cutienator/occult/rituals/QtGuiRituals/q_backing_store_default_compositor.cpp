@@ -845,3 +845,99 @@ void ritual_set_30QBackingStoreDefaultCompositor5m_rhi(
     QRhi *value) {
   self->m_rhi = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qpoint.h>
+
+//  QPlatformBackingStore::FlushResult
+//      QBackingStoreDefaultCompositor::flush(QPlatformBackingStore
+//      *backingStore, QRhi *rhi, QRhiSwapChain *swapchain, QWindow *window,
+//      qreal sourceDevicePixelRatio, const QRegion &region, const QPoint
+//      &offset, QPlatformTextureList *textures, bool translucentBackground,
+//      qreal sourceTransformFactor)
+extern "C" Q_DECL_EXPORT
+QPlatformBackingStore::FlushResult ritual_ZN30QBackingStoreDefaultCompositor5flushEP21QPlatformBackingStoreP4QRhiP13QRhiSwapChainP7QWindowdRK7QRegionRK6QPointP20QPlatformTextureListbd(
+    QBackingStoreDefaultCompositor *self,
+    QPlatformBackingStore *backingStore,
+    QRhi *rhi,
+    QRhiSwapChain *swapchain,
+    QWindow *window,
+    qreal sourceDevicePixelRatio,
+    const QRegion *region,
+    const QPoint *offset,
+    QPlatformTextureList *textures,
+    bool translucentBackground,
+    qreal sourceTransformFactor) {
+  return self->flush(
+      backingStore,
+      rhi,
+      swapchain,
+      window,
+      sourceDevicePixelRatio,
+      *region,
+      *offset,
+      textures,
+      translucentBackground,
+      sourceTransformFactor);
+}
+
+//  void
+//      QBackingStoreDefaultCompositor::ensureResources(QRhiResourceUpdateBat
+//      ch *resourceUpdates, QRhiRenderPassDescriptor *rpDesc)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QBackingStoreDefaultCompositor15ensureResourcesEP23QRhiResourceUpdateBatchP24QRhiRenderPassDescriptor(
+    QBackingStoreDefaultCompositor *self,
+    QRhiResourceUpdateBatch *resourceUpdates,
+    QRhiRenderPassDescriptor *rpDesc) {
+  self->ensureResources(resourceUpdates, rpDesc);
+}
+
+//  PerQuadData QBackingStoreDefaultCompositor::createPerQuadData(QRhiTexture
+//      *texture, QRhiTexture *textureExtra)
+extern "C" Q_DECL_EXPORT
+QBackingStoreDefaultCompositor::PerQuadData *ritual_ZN30QBackingStoreDefaultCompositor17createPerQuadDataEP11QRhiTextureS1_(
+    QBackingStoreDefaultCompositor *self,
+    QRhiTexture *texture,
+    QRhiTexture *textureExtra) {
+  return new QBackingStoreDefaultCompositor::PerQuadData(
+      self->createPerQuadData(
+          texture,
+          textureExtra));
+}
+
+//  void QBackingStoreDefaultCompositor::updatePerQuadData(PerQuadData *d,
+//      QRhiTexture *texture, QRhiTexture *textureExtra,
+//      UpdateQuadDataOptions options)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QBackingStoreDefaultCompositor17updatePerQuadDataEPNS_11PerQuadDataEP11QRhiTextureS3_6QFlagsINS_20UpdateQuadDataOptionEE(
+    QBackingStoreDefaultCompositor *self,
+    QBackingStoreDefaultCompositor::PerQuadData *d,
+    QRhiTexture *texture,
+    QRhiTexture *textureExtra,
+    int options) {
+  self->updatePerQuadData(
+      d,
+      texture,
+      textureExtra,
+      QFlags<QBackingStoreDefaultCompositor::UpdateQuadDataOption>::fromInt(options));
+}
+
+//  reads the data member PerQuadData
+//      QBackingStoreDefaultCompositor::m_widgetQuadData
+extern "C" Q_DECL_EXPORT
+QBackingStoreDefaultCompositor::PerQuadData *ritual_get_30QBackingStoreDefaultCompositor16m_widgetQuadData(
+    QBackingStoreDefaultCompositor *self) {
+  return &self->m_widgetQuadData;
+}
+
+//  writes the data member PerQuadData
+//      QBackingStoreDefaultCompositor::m_widgetQuadData
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QBackingStoreDefaultCompositor16m_widgetQuadData(
+    QBackingStoreDefaultCompositor *self,
+    const QBackingStoreDefaultCompositor::PerQuadData *value) {
+  self->m_widgetQuadData = *value;
+}

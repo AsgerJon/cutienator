@@ -120,7 +120,8 @@ class QPlatformPrinterSupportPlugin(QObject):
     return Rituals.callFrom(
         'QtPrintSupport',
         'ritual_ZN29QPlatformPrinterSupportPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def get() -> Optional[QPlatformPrinterSupport]:
@@ -140,7 +141,8 @@ class QPlatformPrinterSupportPlugin(QObject):
     """
     #  QPlatformPrinterSupport *QPlatformPrinterSupportPlugin::get()
     address = Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN29QPlatformPrinterSupportPlugin3getEv')
+        'QtPrintSupport', 'ritual_ZN29QPlatformPrinterSupportPlugin3getEv',
+    )
     from . import QPlatformPrinterSupport
     return QPlatformPrinterSupport._cuteAt(address)
 
@@ -246,7 +248,8 @@ class QPlatformPrinterSupportPlugin(QObject):
         QPlatformPrinterSupportPlugin, lambda: Rituals.callFrom(
             'QtPrintSupport',
             'ritual_ZN29QPlatformPrinterSupportPluginC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

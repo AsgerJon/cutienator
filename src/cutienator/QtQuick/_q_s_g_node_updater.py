@@ -262,7 +262,8 @@ class QSGNodeUpdater(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNodeUpdater::QSGNodeUpdater()
     self._noteCreation(QSGNodeUpdater, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QSGNodeUpdaterC1Ev'))
+        'QtQuick', 'ritual_ZN14QSGNodeUpdaterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

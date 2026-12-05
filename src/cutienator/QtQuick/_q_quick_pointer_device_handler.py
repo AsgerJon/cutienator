@@ -141,7 +141,8 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
     #      int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QQuickPointerDeviceHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +427,8 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
     #      *parent)
     self._noteCreation(QQuickPointerDeviceHandler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QQuickPointerDeviceHandlerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickPointerDeviceHandlerPrivate)
   @overload(QQuickPointerDeviceHandlerPrivate, QQuickItem)
@@ -461,8 +463,9 @@ class QQuickPointerDeviceHandler(QQuickPointerHandler):
     self._noteCreation(QQuickPointerDeviceHandler, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickPointerDeviceHandlerC1ER33QQuickPointerDeviceHand'
-        'lerPrivateP10QQuickItem', self._addressOf(dd),
-        self._addressOf(parent)))
+        'lerPrivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

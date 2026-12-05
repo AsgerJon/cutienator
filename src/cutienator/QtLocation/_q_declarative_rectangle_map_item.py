@@ -153,7 +153,8 @@ class QDeclarativeRectangleMapItem(QDeclarativeGeoMapItemBase):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN28QDeclarativeRectangleMapItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,7 +548,8 @@ class QDeclarativeRectangleMapItem(QDeclarativeGeoMapItemBase):
         QDeclarativeRectangleMapItem, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN28QDeclarativeRectangleMapItemC1EP10QQuickItem',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

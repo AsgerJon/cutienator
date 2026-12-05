@@ -130,7 +130,8 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QPickTriangleEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,7 +276,8 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     """
     #  Qt3DRender::QPickTriangleEvent::QPickTriangleEvent()
     self._noteCreation(QPickTriangleEvent, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QPickTriangleEventC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QPickTriangleEventC1Ev',
+    ))
 
   @overload(QPointF, QVector3D, QVector3D, float, int, int, int, int)
   def __init__(
@@ -337,9 +339,11 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
     self._noteCreation(QPickTriangleEvent, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender18QPickTriangleEventC1ERK7QPointFRK9QVector3D'
-        'S6_fjjjj', self._valueOf(position, 'QPointF'),
-        self._valueOf(worldIntersection), self._valueOf(localIntersection),
-        distance, triangleIndex, vertex1Index, vertex2Index, vertex3Index))
+        'S6_fjjjj',
+        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(localIntersection), distance, triangleIndex,
+        vertex1Index, vertex2Index, vertex3Index,
+    ))
 
   @overload(
       QPointF, QVector3D, QVector3D, float, int, int, int, int,
@@ -427,7 +431,8 @@ class QPickTriangleEvent(Qt3DRender.QPickEvent):
         self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
         self._valueOf(localIntersection), distance, triangleIndex,
         vertex1Index, vertex2Index, vertex3Index, button.value, buttons,
-        modifiers, self._valueOf(uvw)))
+        modifiers, self._valueOf(uvw),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

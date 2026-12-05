@@ -175,7 +175,8 @@ class Script(DocumentModel.Instruction):
     #  DocumentModel::Script::Script(const XmlLocation &xmlLocation)
     self._noteCreation(Script, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel6ScriptC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

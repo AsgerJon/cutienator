@@ -77,6 +77,20 @@
     "ritual_list_add_QShader__Variant": ["nothing", "address", "int"],
     "ritual_list_size_QShader__Variant": ["long long", "address"],
     "ritual_list_at_QShader__Variant": ["int", "address", "long long"],
-    "ritual_list_drop_QShader__Variant": ["nothing", "address"]
+    "ritual_list_drop_QShader__Variant": ["nothing", "address"],
+    "ritual_map_make_QHash_QShader__Stage_QString": ["address"],
+    "ritual_map_put_QHash_QShader__Stage_QString": [
+      "nothing", "address", "int", "text"
+    ],
+    "ritual_map_size_QHash_QShader__Stage_QString": ["long long", "address"],
+    "ritual_map_key_QHash_QShader__Stage_QString": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QShader__Stage_QString": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QShader__Stage_QString": ["bool", "address", "int"],
+    "ritual_map_get_QHash_QShader__Stage_QString": ["text", "address", "int"],
+    "ritual_map_drop_QHash_QShader__Stage_QString": ["nothing", "address"]
   }
 }

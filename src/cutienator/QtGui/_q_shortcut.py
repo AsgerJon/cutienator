@@ -127,8 +127,9 @@ class QShortcut(QObject):
     """
     #  QString QShortcut::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QShortcut2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN9QShortcut2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,7 +431,8 @@ class QShortcut(QObject):
     #  QShortcut::QShortcut(QObject *parent)
     self._noteCreation(QShortcut, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QShortcutC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QKeySequence, QObject)
   @overload(QKeySequence, NoneType)
@@ -498,9 +500,10 @@ class QShortcut(QObject):
     self._noteCreation(QShortcut, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN9QShortcutC1ERK12QKeySequenceP7QObjectPKcS6_N2Qt15Shortcu'
-        'tContextE', self._valueOf(key), self._addressOf(parent, 'QObject'),
-        self._bytesOf(member), self._bytesOf(ambiguousMember),
-        context.value))
+        'tContextE',
+        self._valueOf(key), self._addressOf(parent, 'QObject'),
+        self._bytesOf(member), self._bytesOf(ambiguousMember), context.value,
+    ))
 
   @overload(QKeySequence.StandardKey, QObject)
   @overload(QKeySequence.StandardKey, NoneType)
@@ -582,9 +585,10 @@ class QShortcut(QObject):
     self._noteCreation(QShortcut, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN9QShortcutC1EN12QKeySequence11StandardKeyEP7QObjectPKcS5_'
-        'N2Qt15ShortcutContextE', key.value,
-        self._addressOf(parent, 'QObject'), self._bytesOf(member),
-        self._bytesOf(ambiguousMember), context.value))
+        'N2Qt15ShortcutContextE',
+        key.value, self._addressOf(parent, 'QObject'), self._bytesOf(member),
+        self._bytesOf(ambiguousMember), context.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -178,7 +178,8 @@ class QSGTexturePlatformVulkan(QNativeInterface.QSGVulkanTexture):
     #  QSGTexturePlatformVulkan::QSGTexturePlatformVulkan(QSGTexture *t)
     self._noteCreation(QSGTexturePlatformVulkan, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QSGTexturePlatformVulkanC1EP10QSGTexture',
-        self._addressOf(t)))
+        self._addressOf(t),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -160,7 +160,8 @@ class QImageCaptureForeign(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::QImageCaptureForeign::QImageCaptureForeign()
     self._noteCreation(QImageCaptureForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
-        'ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QImageCaptureForeign) -> None:
@@ -185,7 +186,8 @@ class QImageCaptureForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QImageCaptureForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

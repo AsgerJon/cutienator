@@ -2477,3 +2477,14 @@ void ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyydiaeresi
     bool value) {
   self->keyydiaeresis = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DInput::Input::KeyboardDevice::KeyStates::Buttons::~Buttons()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStates7ButtonsD1Ev(
+    Qt3DInput::Input::KeyboardDevice::KeyStates::Buttons *self) {
+  delete self;
+}

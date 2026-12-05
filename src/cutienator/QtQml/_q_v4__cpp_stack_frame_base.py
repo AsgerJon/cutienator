@@ -288,7 +288,8 @@ class CppStackFrameBase(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CppStackFrameBase::CppStackFrameBase()
     self._noteCreation(CppStackFrameBase, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV417CppStackFrameBaseC1Ev'))
+        'QtQml', 'ritual_ZN3QV417CppStackFrameBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppStackFrameBase) -> None:
@@ -311,7 +312,8 @@ class CppStackFrameBase(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(CppStackFrameBase, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV417CppStackFrameBaseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -236,7 +236,8 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
     """
     #  QStyleOptionHeaderV2::QStyleOptionHeaderV2()
     self._noteCreation(QStyleOptionHeaderV2, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN20QStyleOptionHeaderV2C1Ev'))
+        'QtWidgets', 'ritual_ZN20QStyleOptionHeaderV2C1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionHeaderV2) -> None:
@@ -259,7 +260,8 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
     #      &other)
     self._noteCreation(QStyleOptionHeaderV2, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QStyleOptionHeaderV2C1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -279,7 +281,8 @@ class QStyleOptionHeaderV2(QStyleOptionHeader):
     """
     #  QStyleOptionHeaderV2::QStyleOptionHeaderV2(int version)
     self._noteCreation(QStyleOptionHeaderV2, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN20QStyleOptionHeaderV2C1Ei', version))
+        'QtWidgets', 'ritual_ZN20QStyleOptionHeaderV2C1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

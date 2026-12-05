@@ -169,7 +169,8 @@ class QAbstractSlider(QWidget):
     #  QString QAbstractSlider::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QAbstractSlider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -657,7 +658,8 @@ class QAbstractSlider(QWidget):
     #  QAbstractSlider::QAbstractSlider(QWidget *parent)
     self._noteCreation(QAbstractSlider, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QAbstractSliderC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QAbstractSliderPrivate)
   @overload(QAbstractSliderPrivate, QWidget)
@@ -691,7 +693,8 @@ class QAbstractSlider(QWidget):
     self._noteCreation(QAbstractSlider, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QAbstractSliderC1ER22QAbstractSliderPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

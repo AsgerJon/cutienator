@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject
+from ..QtCore import Qt, QHash, QList, QObject
 from . import QGraphicsItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -129,7 +129,8 @@ class QGraphicsObject(QObject, QGraphicsItem):
     #  QString QGraphicsObject::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +228,8 @@ class QGraphicsObject(QObject, QGraphicsItem):
     #  QGraphicsObject::QGraphicsObject(QGraphicsItem *parent)
     self._noteCreation(QGraphicsObject, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsObjectC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(QGraphicsItemPrivate, QGraphicsItem)
   @overload(QGraphicsItemPrivate, NoneType)
@@ -260,7 +262,9 @@ class QGraphicsObject(QObject, QGraphicsItem):
     self._noteCreation(QGraphicsObject, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QGraphicsObjectC1ER20QGraphicsItemPrivateP13QGraphicsIt'
-        'em', self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem')))
+        'em',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,11 +484,29 @@ class QGraphicsObject(QObject, QGraphicsItem):
 #  Qt's 'QList<QGraphicsObject *>': the list of QGraphicsObject, which
 #  'QList[QGraphicsObject]' gives. It is made here, so that there is one as
 #  soon as there can be a QGraphicsObject.
-QList.createKind(
+QList.createSpecialization(
     QGraphicsObject, 'address',
     make='ritual_list_make_QGraphicsObject_ptr',
     add='ritual_list_add_QGraphicsObject_ptr',
     size='ritual_list_size_QGraphicsObject_ptr',
     at='ritual_list_at_QGraphicsObject_ptr',
     drop='ritual_list_drop_QGraphicsObject_ptr',
+)
+
+
+#  Qt's 'QHash<QGesture *, QGraphicsObject *>', which 'QHash[QGesture,
+#  QGraphicsObject]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+from . import QGesture
+QHash.createSpecialization(
+    QGesture, QGraphicsObject, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QGesture_ptr_QGraphicsObject_ptr',
+    put='ritual_map_put_QHash_QGesture_ptr_QGraphicsObject_ptr',
+    size='ritual_map_size_QHash_QGesture_ptr_QGraphicsObject_ptr',
+    key='ritual_map_key_QHash_QGesture_ptr_QGraphicsObject_ptr',
+    value='ritual_map_value_QHash_QGesture_ptr_QGraphicsObject_ptr',
+    has='ritual_map_has_QHash_QGesture_ptr_QGraphicsObject_ptr',
+    get='ritual_map_get_QHash_QGesture_ptr_QGraphicsObject_ptr',
+    drop='ritual_map_drop_QHash_QGesture_ptr_QGraphicsObject_ptr',
 )

@@ -187,7 +187,8 @@ class CompilationUnitMapper(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompilationUnitMapper::CompilationUnitMapper()
     self._noteCreation(CompilationUnitMapper, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV421CompilationUnitMapperC1Ev'))
+        'QtQml', 'ritual_ZN3QV421CompilationUnitMapperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CompilationUnitMapper) -> None:
@@ -210,7 +211,8 @@ class CompilationUnitMapper(CuteMixin, metaclass=MetaCute):
     #      QV4::CompilationUnitMapper &other)
     self._noteCreation(CompilationUnitMapper, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV421CompilationUnitMapperC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

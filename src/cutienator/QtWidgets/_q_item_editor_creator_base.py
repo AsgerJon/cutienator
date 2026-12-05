@@ -184,7 +184,8 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
     """
     #  QItemEditorCreatorBase::QItemEditorCreatorBase()
     self._noteCreation(QItemEditorCreatorBase, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QItemEditorCreatorBaseC1Ev'))
+        'QtWidgets', 'ritual_ZN22QItemEditorCreatorBaseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,10 +208,10 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<int, QItemEditorCreatorBase *>': the QHash from a number to
-#  QItemEditorCreatorBase, which 'QHash[int, QItemEditorCreatorBase]' gives.
-#  It is completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QItemEditorCreatorBase *>', which 'QHash[int,
+#  QItemEditorCreatorBase]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
     int, QItemEditorCreatorBase, 'address',
     make='ritual_map_make_QHash_int_QItemEditorCreatorBase_ptr',
     put='ritual_map_put_QHash_int_QItemEditorCreatorBase_ptr',

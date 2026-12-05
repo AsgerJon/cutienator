@@ -260,6 +260,14 @@
     "ritual_get_21QScxmlCompilerPrivate8m_errors": ["address", "address"],
     "ritual_set_21QScxmlCompilerPrivate8m_errors": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate8m_allIds": ["address", "address"],
+    "ritual_set_21QScxmlCompilerPrivate8m_allIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QScxmlCompilerPrivate7m_stack": ["address", "address"],
+    "ritual_set_21QScxmlCompilerPrivate7m_stack": [
+      "nothing", "address", "address"
     ]
   }
 }

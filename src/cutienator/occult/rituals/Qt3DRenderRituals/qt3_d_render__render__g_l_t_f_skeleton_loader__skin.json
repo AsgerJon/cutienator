@@ -20,6 +20,9 @@
     ],
     "ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader4Skin24inverseBindAccessorIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4SkinD1Ev": [
+      "nothing", "address"
     ]
   }
 }

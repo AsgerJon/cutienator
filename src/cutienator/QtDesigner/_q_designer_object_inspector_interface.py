@@ -131,7 +131,8 @@ class QDesignerObjectInspectorInterface(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN33QDesignerObjectInspectorInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +304,9 @@ class QDesignerObjectInspectorInterface(QWidget):
         QDesignerObjectInspectorInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN33QDesignerObjectInspectorInterfaceC1EP7QWidget6QFlag'
-            'sIN2Qt10WindowTypeEE', self._addressOf(parent), flags.value))
+            'sIN2Qt10WindowTypeEE',
+            self._addressOf(parent), flags.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

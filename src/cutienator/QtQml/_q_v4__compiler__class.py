@@ -272,7 +272,8 @@ class Class(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Class::Method::Method()
       self._noteCreation(Class.Method, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Compiler5Class6MethodC1Ev'))
+          'QtQml', 'ritual_ZN3QV48Compiler5Class6MethodC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Class.Method) -> None:
@@ -296,7 +297,8 @@ class Class(CuteMixin, metaclass=MetaCute):
       #      QV4::Compiler::Class::Method &other)
       self._noteCreation(Class.Method, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler5Class6MethodC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,7 +324,7 @@ class Class(CuteMixin, metaclass=MetaCute):
   #  QV4::Compiler::Class::Method, which 'QList[Method]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QV4::Compiler::Class::Method.
-  QList.createKind(
+  QList.createSpecialization(
       Method, 'value',
       make='ritual_list_make_QV4__Compiler__Class__Method',
       add='ritual_list_add_QV4__Compiler__Class__Method',
@@ -511,7 +513,8 @@ class Class(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::Class::Class()
     self._noteCreation(Class, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48Compiler5ClassC1Ev'))
+        'QtQml', 'ritual_ZN3QV48Compiler5ClassC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Class) -> None:
@@ -531,7 +534,8 @@ class Class(CuteMixin, metaclass=MetaCute):
     #  QV4::Compiler::Class::Class(const QV4::Compiler::Class &other)
     self._noteCreation(Class, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Compiler5ClassC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,7 +561,7 @@ class Class(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QV4::Compiler::Class>': the list of QV4::Compiler::Class,
 #  which 'QList[Class]' gives. It is made here, so that there is one as soon
 #  as there can be a QV4::Compiler::Class.
-QList.createKind(
+QList.createSpecialization(
     Class, 'value',
     make='ritual_list_make_QV4__Compiler__Class',
     add='ritual_list_add_QV4__Compiler__Class',

@@ -152,7 +152,8 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN19QWebEngineUrlScheme14registerSchemeERKS_',
-        CuteMixin._valueOf(scheme))
+        CuteMixin._valueOf(scheme),
+    )
 
   @staticmethod
   @overload(QByteArray)
@@ -183,7 +184,8 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN19QWebEngineUrlScheme12schemeByNameERK10QByteArray',
-        CuteMixin._valueOf(name))
+        CuteMixin._valueOf(name),
+    )
     return QWebEngineUrlScheme._cuteOwning(address)
 
   @staticmethod
@@ -196,7 +198,8 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineUrlScheme::lockSchemes()
     Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlScheme11lockSchemesEv')
+        'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlScheme11lockSchemesEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,7 +470,8 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineUrlScheme::QWebEngineUrlScheme()
     self._noteCreation(QWebEngineUrlScheme, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlSchemeC1Ev'))
+        'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlSchemeC1Ev',
+    ))
 
   @overload(QByteArray)
   def __init__(self, name: QByteArray) -> None:
@@ -489,7 +493,8 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     #  QWebEngineUrlScheme::QWebEngineUrlScheme(const QByteArray &name)
     self._noteCreation(QWebEngineUrlScheme, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlSchemeC1ERK10QByteArray',
-        self._valueOf(name)))
+        self._valueOf(name),
+    ))
 
   @overload(THIS)
   def __init__(self, that: QWebEngineUrlScheme) -> None:
@@ -512,7 +517,8 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     #      &that)
     self._noteCreation(QWebEngineUrlScheme, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN19QWebEngineUrlSchemeC1ERKS_',
-        self._valueOf(that)))
+        self._valueOf(that),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -537,7 +543,9 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
     #      *d)
     self._noteCreation(QWebEngineUrlScheme, lambda: Rituals.callFrom(
         'QtWebEngineCore',
-        'ritual_ZN19QWebEngineUrlSchemeC1EP26QWebEngineUrlSchemePrivate', d))
+        'ritual_ZN19QWebEngineUrlSchemeC1EP26QWebEngineUrlSchemePrivate',
+        d,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

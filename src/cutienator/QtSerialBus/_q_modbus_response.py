@@ -100,7 +100,8 @@ class QModbusResponse(QModbusPdu):
     #  int QModbusResponse::minimumDataSize(const QModbusResponse &pdu)
     return Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN15QModbusResponse15minimumDataSizeERKS_',
-        CuteMixin._valueOf(pdu))
+        CuteMixin._valueOf(pdu),
+    )
 
   @staticmethod
   @overload(THIS)
@@ -122,7 +123,8 @@ class QModbusResponse(QModbusPdu):
     #  int QModbusResponse::calculateDataSize(const QModbusResponse &pdu)
     return Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN15QModbusResponse17calculateDataSizeERKS_',
-        CuteMixin._valueOf(pdu))
+        CuteMixin._valueOf(pdu),
+    )
 
   @staticmethod
   @overload(QModbusPdu.FunctionCode, int)
@@ -154,7 +156,9 @@ class QModbusResponse(QModbusPdu):
     Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN15QModbusResponse26registerDataSizeCalculatorEN10QModbusP'
-        'du12FunctionCodeEPFiRKS_E', fc.value, func)
+        'du12FunctionCodeEPFiRKS_E',
+        fc.value, func,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +235,8 @@ class QModbusResponse(QModbusPdu):
     """
     #  QModbusResponse::QModbusResponse()
     self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN15QModbusResponseC1Ev'))
+        'QtSerialBus', 'ritual_ZN15QModbusResponseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModbusResponse) -> None:
@@ -252,7 +257,8 @@ class QModbusResponse(QModbusPdu):
     #  QModbusResponse::QModbusResponse(const QModbusResponse &other)
     self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN15QModbusResponseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QModbusPdu)
   def __init__(self, pdu: QModbusPdu) -> None:
@@ -273,7 +279,8 @@ class QModbusResponse(QModbusPdu):
     #  QModbusResponse::QModbusResponse(const QModbusPdu &pdu)
     self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN15QModbusResponseC1ERK10QModbusPdu',
-        self._valueOf(pdu)))
+        self._valueOf(pdu),
+    ))
 
   @overload(QModbusPdu.FunctionCode)
   @overload(QModbusPdu.FunctionCode, QByteArray)
@@ -308,7 +315,9 @@ class QModbusResponse(QModbusPdu):
     self._noteCreation(QModbusResponse, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN15QModbusResponseC1EN10QModbusPdu12FunctionCodeERK10QByte'
-        'Array', code.value, self._valueOf(newData)))
+        'Array',
+        code.value, self._valueOf(newData),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

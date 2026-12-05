@@ -412,7 +412,8 @@ class QQuickRenderTargetPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickRenderTargetPrivate.NativeTexture, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN25QQuickRenderTargetPrivate13NativeTextureC1Ev'))
+              'ritual_ZN25QQuickRenderTargetPrivate13NativeTextureC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -441,7 +442,8 @@ class QQuickRenderTargetPrivate(CuteMixin, metaclass=MetaCute):
           QQuickRenderTargetPrivate.NativeTexture, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN25QQuickRenderTargetPrivate13NativeTextureC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -807,8 +809,8 @@ class QQuickRenderTargetPrivate(CuteMixin, metaclass=MetaCute):
           QQuickRenderTargetPrivate.NativeTextureArray,
           lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN25QQuickRenderTargetPrivate18NativeTextureArrayC1E'
-              'v'))
+              'ritual_ZN25QQuickRenderTargetPrivate18NativeTextureArrayC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -840,7 +842,9 @@ class QQuickRenderTargetPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN25QQuickRenderTargetPrivate18NativeTextureArrayC1ER'
-              'KS0_', self._valueOf(other)))
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -897,7 +901,8 @@ class QQuickRenderTargetPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN25QQuickRenderTargetPrivate3getEP18QQuickRenderTarget',
-        CuteMixin._addressOf(rt))
+        CuteMixin._addressOf(rt),
+    )
     return QQuickRenderTargetPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1196,7 +1201,8 @@ class QQuickRenderTargetPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickRenderTargetPrivate::QQuickRenderTargetPrivate()
     self._noteCreation(QQuickRenderTargetPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN25QQuickRenderTargetPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN25QQuickRenderTargetPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickRenderTargetPrivate) -> None:
@@ -1219,7 +1225,8 @@ class QQuickRenderTargetPrivate(CuteMixin, metaclass=MetaCute):
     #      QQuickRenderTargetPrivate &other)
     self._noteCreation(QQuickRenderTargetPrivate, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickRenderTargetPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

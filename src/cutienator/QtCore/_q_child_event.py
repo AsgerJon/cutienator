@@ -253,7 +253,8 @@ class QChildEvent(QEvent):
     """
     #  QChildEvent::QChildEvent(const QChildEvent &a0)
     self._noteCreation(QChildEvent, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QChildEventC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN11QChildEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QEvent.Type, QObject)
   @overload(QEvent.Type, NoneType)
@@ -277,7 +278,8 @@ class QChildEvent(QEvent):
     #  QChildEvent::QChildEvent(Type type, QObject *child)
     self._noteCreation(QChildEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QChildEventC1EN6QEvent4TypeEP7QObject',
-        type.value, self._addressOf(child, 'QObject')))
+        type.value, self._addressOf(child, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -82,3 +82,14 @@ void ritual_set_16QStringConverter9Interface12fromUtf16Len(
     void *value) {
   self->fromUtf16Len = reinterpret_cast<QStringConverter::Interface::LengthFn>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QStringConverter::Interface::~Interface()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QStringConverter9InterfaceD1Ev(
+    QStringConverter::Interface *self) {
+  delete self;
+}

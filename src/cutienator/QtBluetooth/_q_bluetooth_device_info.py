@@ -18,7 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -72,12 +72,6 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBluetoothDeviceInfo &QBluetoothDeviceInfo::operator=(const
     QBluetoothDeviceInfo &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'QMultiHash<quint16, QByteArray>
-    QBluetoothDeviceInfo::manufacturerData() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'QMultiHash<QBluetoothUuid, QByteArray>
-    QBluetoothDeviceInfo::serviceData() const': gives a type Python has no
-    way to take yet.
   - Qt's 'const QBluetoothDeviceInfoPrivate *QBluetoothDeviceInfo::d_func()
     const': takes in Python what 'QBluetoothDeviceInfoPrivate
     *QBluetoothDeviceInfo::d_func()' takes.
@@ -339,7 +333,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     #      QBluetoothDeviceInfo &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -568,6 +563,29 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
+  @overload()
+  def manufacturerData(self) -> QMultiHash['quint16', QByteArray]:
+    """
+    Calls Qt's 'QMultiHash<quint16, QByteArray>
+    QBluetoothDeviceInfo::manufacturerData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#manufacturerData
+
+    Returns
+    -------
+
+    QMultiHash['quint16', QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiHash<quint16, QByteArray>
+    #      QBluetoothDeviceInfo::manufacturerData() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QBluetoothDeviceInfo16manufacturerDataEv',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash['quint16', QByteArray]._cuteOwning(address)
+
   def serviceIds(self) -> QList[QBluetoothUuid]:
     """
     Calls Qt's 'QList<QBluetoothUuid> QBluetoothDeviceInfo::serviceIds()
@@ -619,6 +637,29 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload()
+  def serviceData(self) -> QMultiHash[QBluetoothUuid, QByteArray]:
+    """
+    Calls Qt's 'QMultiHash<QBluetoothUuid, QByteArray>
+    QBluetoothDeviceInfo::serviceData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothdeviceinfo.html#serviceData
+
+    Returns
+    -------
+
+    QMultiHash[QBluetoothUuid, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiHash<QBluetoothUuid, QByteArray>
+    #      QBluetoothDeviceInfo::serviceData() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QBluetoothDeviceInfo11serviceDataEv',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QBluetoothUuid, QByteArray]._cuteOwning(address)
 
   def coreConfigurations(self) -> CoreConfigurations:
     """
@@ -906,7 +947,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     #      QBluetoothDeviceInfo &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK20QBluetoothDeviceInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -937,7 +979,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     #      QBluetoothDeviceInfo &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK20QBluetoothDeviceInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -964,7 +1007,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothDeviceInfo::QBluetoothDeviceInfo()
     self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfoC1Ev'))
+        'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfoC1Ev',
+    ))
 
   @overload(QBluetoothAddress, str, int)
   def __init__(
@@ -1000,7 +1044,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN20QBluetoothDeviceInfoC1ERK17QBluetoothAddressRK7QStringj',
-        self._valueOf(address), name, classOfDevice))
+        self._valueOf(address), name, classOfDevice,
+    ))
 
   @overload(QBluetoothUuid, str, int)
   def __init__(
@@ -1036,7 +1081,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN20QBluetoothDeviceInfoC1ERK14QBluetoothUuidRK7QStringj',
-        self._valueOf(uuid), name, classOfDevice))
+        self._valueOf(uuid), name, classOfDevice,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothDeviceInfo) -> None:
@@ -1059,7 +1105,8 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QBluetoothDeviceInfo, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN20QBluetoothDeviceInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1103,7 +1150,7 @@ class QBluetoothDeviceInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QBluetoothDeviceInfo>': the list of QBluetoothDeviceInfo,
 #  which 'QList[QBluetoothDeviceInfo]' gives. It is made here, so that there
 #  is one as soon as there can be a QBluetoothDeviceInfo.
-QList.createKind(
+QList.createSpecialization(
     QBluetoothDeviceInfo, 'value',
     make='ritual_list_make_QBluetoothDeviceInfo',
     add='ritual_list_add_QBluetoothDeviceInfo',

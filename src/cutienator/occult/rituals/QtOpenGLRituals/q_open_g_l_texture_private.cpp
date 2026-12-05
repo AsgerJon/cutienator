@@ -2978,3 +2978,47 @@ void ritual_set_21QOpenGLTexturePrivate8features(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_OPENGL)
+
+//  void QOpenGLTexturePrivate::initializeOpenGLFunctions()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QOpenGLTexturePrivate25initializeOpenGLFunctionsEv(
+    QOpenGLTexturePrivate *self) {
+  self->initializeOpenGLFunctions();
+}
+
+//  bool QOpenGLTexturePrivate::create()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN21QOpenGLTexturePrivate6createEv(QOpenGLTexturePrivate *self) {
+  return self->create();
+}
+
+//  void QOpenGLTexturePrivate::setCompressedData(int mipLevel, int layer,
+//      int layerCount, QOpenGLTexture::CubeMapFace cubeFace, int dataSize,
+//      const void *data, const QOpenGLPixelTransferOptions *const options)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QOpenGLTexturePrivate17setCompressedDataEiiiN14QOpenGLTexture11CubeMapFaceEiPKvPK27QOpenGLPixelTransferOptions(
+    QOpenGLTexturePrivate *self,
+    int mipLevel,
+    int layer,
+    int layerCount,
+    QOpenGLTexture::CubeMapFace cubeFace,
+    int dataSize,
+    const void *data,
+    const QOpenGLPixelTransferOptions *const options) {
+  self->setCompressedData(
+      mipLevel,
+      layer,
+      layerCount,
+      cubeFace,
+      dataSize,
+      data,
+      options);
+}
+
+#endif  // !defined(QT_NO_OPENGL)

@@ -173,8 +173,9 @@ class QJSEngine(QObject):
     """
     #  QString QJSEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN9QJSEngine2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQml', 'ritual_ZN9QJSEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject, ObjectOwnership)
@@ -203,7 +204,9 @@ class QJSEngine(QObject):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN9QJSEngine18setObjectOwnershipEP7QObjectNS_15ObjectOwners'
-        'hipE', CuteMixin._addressOf(object, 'QObject'), ownership.value)
+        'hipE',
+        CuteMixin._addressOf(object, 'QObject'), ownership.value,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -232,7 +235,8 @@ class QJSEngine(QObject):
     #  ObjectOwnership QJSEngine::objectOwnership(QObject *a0)
     return QJSEngine.ObjectOwnership(Rituals.callFrom(
         'QtQml', 'ritual_ZN9QJSEngine15objectOwnershipEP7QObject',
-        CuteMixin._addressOf(object, 'QObject')))
+        CuteMixin._addressOf(object, 'QObject'),
+    ))
 
   @staticmethod
   @overload(QJSPrimitiveValue, QMetaType, object)
@@ -271,7 +275,9 @@ class QJSEngine(QObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN9QJSEngine16convertPrimitiveERK17QJSPrimitiveValue9QMetaT'
-        'ypePv', CuteMixin._valueOf(value), CuteMixin._valueOf(type), ptr[0])
+        'ypePv',
+        CuteMixin._valueOf(value), CuteMixin._valueOf(type), ptr[0],
+    )
 
   @staticmethod
   @overload(QJSManagedValue, int, object)
@@ -305,7 +311,8 @@ class QJSEngine(QObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValueiPv',
-        CuteMixin._addressOf(value), type, ptr[0])
+        CuteMixin._addressOf(value), type, ptr[0],
+    )
 
   @staticmethod
   @overload(QJSManagedValue, QMetaType, object)
@@ -344,7 +351,9 @@ class QJSEngine(QObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN9QJSEngine14convertManagedERK15QJSManagedValue9QMetaTypeP'
-        'v', CuteMixin._addressOf(value), CuteMixin._valueOf(type), ptr[0])
+        'v',
+        CuteMixin._addressOf(value), CuteMixin._valueOf(type), ptr[0],
+    )
 
   @staticmethod
   @overload(QJSValue, QMetaType, object)
@@ -378,7 +387,8 @@ class QJSEngine(QObject):
     ptr = CuteMixin._memoryOf(ptr, None, True)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN9QJSEngine9convertV2ERK8QJSValue9QMetaTypePv',
-        CuteMixin._valueOf(value), CuteMixin._valueOf(metaType), ptr[0])
+        CuteMixin._valueOf(value), CuteMixin._valueOf(metaType), ptr[0],
+    )
 
   @staticmethod
   @overload(str, QMetaType, object)
@@ -411,7 +421,8 @@ class QJSEngine(QObject):
     ptr = CuteMixin._memoryOf(ptr, None, True)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN9QJSEngine13convertStringERK7QString9QMetaTypePv',
-        string, CuteMixin._valueOf(metaType), ptr[0])
+        string, CuteMixin._valueOf(metaType), ptr[0],
+    )
 
   @staticmethod
   @overload(QDateTime)
@@ -439,7 +450,8 @@ class QJSEngine(QObject):
     #  QDate QJSEngine::convertDateTimeToDate(const QDateTime &dateTime)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN9QJSEngine21convertDateTimeToDateERK9QDateTime',
-        CuteMixin._valueOf(dateTime))
+        CuteMixin._valueOf(dateTime),
+    )
     from ..QtCore import QDate
     return QDate._cuteOwning(address)
 
@@ -649,7 +661,8 @@ class QJSEngine(QObject):
     """
     #  QJSEngine::QJSEngine()
     self._noteCreation(QJSEngine, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN9QJSEngineC1Ev'))
+        'QtQml', 'ritual_ZN9QJSEngineC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -670,7 +683,8 @@ class QJSEngine(QObject):
     #  QJSEngine::QJSEngine(QObject *parent)
     self._noteCreation(QJSEngine, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN9QJSEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QJSEnginePrivate)
   @overload(QJSEnginePrivate, QObject)
@@ -700,7 +714,8 @@ class QJSEngine(QObject):
     #  QJSEngine::QJSEngine(QJSEnginePrivate &dd, QObject *parent)
     self._noteCreation(QJSEngine, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN9QJSEngineC1ER16QJSEnginePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

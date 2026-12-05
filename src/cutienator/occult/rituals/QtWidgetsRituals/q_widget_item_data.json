@@ -20,6 +20,15 @@
     "ritual_list_add_QWidgetItemData": ["nothing", "address", "address"],
     "ritual_list_size_QWidgetItemData": ["long long", "address"],
     "ritual_list_at_QWidgetItemData": ["address", "address", "long long"],
-    "ritual_list_drop_QWidgetItemData": ["nothing", "address"]
+    "ritual_list_drop_QWidgetItemData": ["nothing", "address"],
+    "ritual_list_make_QList_QWidgetItemData": ["address"],
+    "ritual_list_add_QList_QWidgetItemData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QList_QWidgetItemData": ["long long", "address"],
+    "ritual_list_at_QList_QWidgetItemData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QList_QWidgetItemData": ["nothing", "address"]
   }
 }

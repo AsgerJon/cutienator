@@ -154,7 +154,8 @@ class QQuickLoader(QQuickImplicitSizeItem):
     #  QString QQuickLoader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,7 +518,8 @@ class QQuickLoader(QQuickImplicitSizeItem):
     #  QQuickLoader::QQuickLoader(QQuickItem *parent)
     self._noteCreation(QQuickLoader, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickLoaderC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

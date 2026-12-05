@@ -227,7 +227,8 @@ class DomIncludes(CuteMixin, metaclass=MetaCute):
     """
     #  DomIncludes::DomIncludes()
     self._noteCreation(DomIncludes, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN11DomIncludesC1Ev'))
+        'QtDesigner', 'ritual_ZN11DomIncludesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

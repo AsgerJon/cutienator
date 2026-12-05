@@ -20,6 +20,12 @@
     ],
     "ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob16processAxisInputEN8Qt3DCore7QNodeIdE": [
       "float", "address", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob12updateActionEPNS0_13LogicalDeviceE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob10updateAxisEPNS0_13LogicalDeviceE": [
+      "nothing", "address", "address"
     ]
   }
 }

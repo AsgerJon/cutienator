@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QHash, QSharedData
 from . import QGeoSatelliteInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +46,8 @@ class QGeoSatelliteInfoPrivate(QSharedData):
   Every function of Qt's QGeoSatelliteInfoPrivate that has a ritual and that
   Python can call so far, 2 names in all: '__eq__', 'get'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGeoSatelliteInfoPrivate that Python can read are attributes, 3 in all:
-  'signal', 'satId', 'system'; see the section 'NAMESPACE'.
+  QGeoSatelliteInfoPrivate that Python can read are attributes, 4 in all:
+  'signal', 'satId', 'system', 'doubleAttribs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,7 +102,8 @@ class QGeoSatelliteInfoPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN24QGeoSatelliteInfoPrivate3getERK17QGeoSatelliteInfo',
-        CuteMixin._valueOf(info))
+        CuteMixin._valueOf(info),
+    )
     return QGeoSatelliteInfoPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +132,7 @@ class QGeoSatelliteInfoPrivate(QSharedData):
   signal = Field()
   satId = Field()
   system = Field()
+  doubleAttribs = Field()
 
   #  Virtual Variables
 
@@ -165,6 +167,21 @@ class QGeoSatelliteInfoPrivate(QSharedData):
     return QGeoSatelliteInfo.SatelliteSystem(self.uglySide.call(
         'ritual_get_24QGeoSatelliteInfoPrivate6system',
     ))
+
+  @doubleAttribs.GET
+  def _getDoubleAttribs(self) -> QHash[QGeoSatelliteInfo.Attribute, float]:
+    """
+    Reads Qt's data member 'QHash<QGeoSatelliteInfo::Attribute, qreal>
+    QGeoSatelliteInfoPrivate::doubleAttribs' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoSatelliteInfoPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGeoSatelliteInfo::Attribute, qreal>
+    #      QGeoSatelliteInfoPrivate::doubleAttribs
+    address = self.uglySide.call(
+        'ritual_get_24QGeoSatelliteInfoPrivate13doubleAttribs',
+    )
+    return QHash[QGeoSatelliteInfo.Attribute, float]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +222,28 @@ class QGeoSatelliteInfoPrivate(QSharedData):
     #      QGeoSatelliteInfoPrivate::system
     self.uglySide.call(
         'ritual_set_24QGeoSatelliteInfoPrivate6system', value.value,
+    )
+
+  @doubleAttribs.SET
+  def _setDoubleAttribs(
+      self,
+      value: QHash[QGeoSatelliteInfo.Attribute, float],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGeoSatelliteInfo::Attribute, qreal>
+    QGeoSatelliteInfoPrivate::doubleAttribs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGeoSatelliteInfo.Attribute, float](value)
+    if not isinstance(value, QHash[QGeoSatelliteInfo.Attribute, float]):
+      raise TypeException(
+          'doubleAttribs', value, QHash[QGeoSatelliteInfo.Attribute, float])
+    #  writes the data member QHash<QGeoSatelliteInfo::Attribute, qreal>
+    #      QGeoSatelliteInfoPrivate::doubleAttribs
+    self.uglySide.call(
+        'ritual_set_24QGeoSatelliteInfoPrivate13doubleAttribs',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,7 +313,8 @@ class QGeoSatelliteInfoPrivate(QSharedData):
     """
     #  QGeoSatelliteInfoPrivate::QGeoSatelliteInfoPrivate()
     self._noteCreation(QGeoSatelliteInfoPrivate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN24QGeoSatelliteInfoPrivateC1Ev'))
+        'QtPositioning', 'ritual_ZN24QGeoSatelliteInfoPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoSatelliteInfoPrivate) -> None:
@@ -297,7 +337,8 @@ class QGeoSatelliteInfoPrivate(QSharedData):
     #      QGeoSatelliteInfoPrivate &other)
     self._noteCreation(QGeoSatelliteInfoPrivate, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN24QGeoSatelliteInfoPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

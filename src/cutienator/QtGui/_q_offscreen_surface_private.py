@@ -113,7 +113,8 @@ class QOffscreenSurfacePrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN24QOffscreenSurfacePrivate3getEP17QOffscreenSurface',
-        CuteMixin._addressOf(surface))
+        CuteMixin._addressOf(surface),
+    )
     return QOffscreenSurfacePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,7 +365,8 @@ class QOffscreenSurfacePrivate(QObjectPrivate):
     """
     #  QOffscreenSurfacePrivate::QOffscreenSurfacePrivate()
     self._noteCreation(QOffscreenSurfacePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QOffscreenSurfacePrivateC1Ev'))
+        'QtGui', 'ritual_ZN24QOffscreenSurfacePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

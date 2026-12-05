@@ -311,8 +311,9 @@ class ShaderFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(ShaderFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13ShaderFunctorC1EPNS0_16AbstractRende'
-        'rerEPNS0_13ShaderManagerE', self._addressOf(renderer),
-        self._addressOf(manager)))
+        'rerEPNS0_13ShaderManagerE',
+        self._addressOf(renderer), self._addressOf(manager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: ShaderFunctor) -> None:
@@ -336,7 +337,8 @@ class ShaderFunctor(Qt3DCore.QBackendNodeMapper):
     #      Qt3DRender::Render::ShaderFunctor &other)
     self._noteCreation(ShaderFunctor, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ShaderFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

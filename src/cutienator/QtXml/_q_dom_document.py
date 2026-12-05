@@ -322,7 +322,8 @@ class QDomDocument(QDomNode):
       """
       #  QDomDocument::ParseResult::ParseResult()
       self._noteCreation(QDomDocument.ParseResult, lambda: Rituals.callFrom(
-          'QtXml', 'ritual_ZN12QDomDocument11ParseResultC1Ev'))
+          'QtXml', 'ritual_ZN12QDomDocument11ParseResultC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDomDocument.ParseResult) -> None:
@@ -345,7 +346,8 @@ class QDomDocument(QDomNode):
       #      QDomDocument::ParseResult &other)
       self._noteCreation(QDomDocument.ParseResult, lambda: Rituals.callFrom(
           'QtXml', 'ritual_ZN12QDomDocument11ParseResultC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1072,7 +1074,8 @@ class QDomDocument(QDomNode):
     """
     #  QDomDocument::QDomDocument()
     self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN12QDomDocumentC1Ev'))
+        'QtXml', 'ritual_ZN12QDomDocumentC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -1090,7 +1093,8 @@ class QDomDocument(QDomNode):
     """
     #  QDomDocument::QDomDocument(const QString &name)
     self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN12QDomDocumentC1ERK7QString', name))
+        'QtXml', 'ritual_ZN12QDomDocumentC1ERK7QString', name,
+    ))
 
   @overload(QDomDocumentType)
   def __init__(self, doctype: QDomDocumentType) -> None:
@@ -1110,7 +1114,8 @@ class QDomDocument(QDomNode):
     #  QDomDocument::QDomDocument(const QDomDocumentType &doctype)
     self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN12QDomDocumentC1ERK16QDomDocumentType',
-        self._valueOf(doctype)))
+        self._valueOf(doctype),
+    ))
 
   @overload(THIS)
   def __init__(self, document: QDomDocument) -> None:
@@ -1129,7 +1134,8 @@ class QDomDocument(QDomNode):
     """
     #  QDomDocument::QDomDocument(const QDomDocument &document)
     self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN12QDomDocumentC1ERKS_', self._valueOf(document)))
+        'QtXml', 'ritual_ZN12QDomDocumentC1ERKS_', self._valueOf(document),
+    ))
 
   @overload(QDomDocumentPrivate)
   @overload(NoneType)
@@ -1151,7 +1157,8 @@ class QDomDocument(QDomNode):
     #  QDomDocument::QDomDocument(QDomDocumentPrivate *a0)
     self._noteCreation(QDomDocument, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN12QDomDocumentC1EP19QDomDocumentPrivate',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

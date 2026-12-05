@@ -185,7 +185,8 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -890,7 +891,8 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
     #  QDeclarativeGeoRouteModel::QDeclarativeGeoRouteModel(QObject *parent)
     self._noteCreation(QDeclarativeGeoRouteModel, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

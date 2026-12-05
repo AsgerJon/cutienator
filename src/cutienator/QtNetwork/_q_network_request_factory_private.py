@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QHash, QSharedData
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,10 +56,10 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   Every function of Qt's QNetworkRequestFactoryPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'newRequest'. It can be made
   from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QNetworkRequestFactoryPrivate that Python can read are attributes, 9 in
+  QNetworkRequestFactoryPrivate that Python can read are attributes, 10 in
   all: 'sslConfig', 'baseUrl', 'headers', 'bearerToken', 'userName',
-  'password', 'queryParameters', 'priority', 'transferTimeout'; see the
-  section 'NAMESPACE'.
+  'password', 'queryParameters', 'priority', 'transferTimeout', 'attributes';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,6 +130,7 @@ class QNetworkRequestFactoryPrivate(QSharedData):
   queryParameters = Field()
   priority = Field()
   transferTimeout = Field()
+  attributes = Field()
 
   #  Virtual Variables
 
@@ -263,6 +264,23 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     return self.uglySide.call(
         'ritual_get_29QNetworkRequestFactoryPrivate15transferTimeout',
     )
+
+  @attributes.GET
+  def _getAttributes(self) -> QHash[QNetworkRequest.Attribute, QVariant]:
+    """
+    Reads Qt's data member 'QHash<QNetworkRequest::Attribute, QVariant>
+    QNetworkRequestFactoryPrivate::attributes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QNetworkRequestFactoryPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QNetworkRequest::Attribute, QVariant>
+    #      QNetworkRequestFactoryPrivate::attributes
+    address = self.uglySide.call(
+        'ritual_get_29QNetworkRequestFactoryPrivate10attributes',
+    )
+    from ..QtCore import QVariant
+    return QHash[QNetworkRequest.Attribute, QVariant]._cuteInside(address, self)
 
   @overload(QUrl)
   def newRequest(self, url: QUrl) -> QNetworkRequest:
@@ -424,6 +442,29 @@ class QNetworkRequestFactoryPrivate(QSharedData):
         'ritual_set_29QNetworkRequestFactoryPrivate8priority', value.value,
     )
 
+  @attributes.SET
+  def _setAttributes(
+      self,
+      value: QHash[QNetworkRequest.Attribute, QVariant],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QNetworkRequest::Attribute, QVariant>
+    QNetworkRequestFactoryPrivate::attributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[QNetworkRequest.Attribute, QVariant](value)
+    if not isinstance(value, QHash[QNetworkRequest.Attribute, QVariant]):
+      raise TypeException(
+          'attributes', value, QHash[QNetworkRequest.Attribute, QVariant])
+    #  writes the data member QHash<QNetworkRequest::Attribute, QVariant>
+    #      QNetworkRequestFactoryPrivate::attributes
+    self.uglySide.call(
+        'ritual_set_29QNetworkRequestFactoryPrivate10attributes',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +502,8 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     #  QNetworkRequestFactoryPrivate::QNetworkRequestFactoryPrivate()
     self._noteCreation(
         QNetworkRequestFactoryPrivate, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN29QNetworkRequestFactoryPrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN29QNetworkRequestFactoryPrivateC1Ev',
+        ))
 
   @overload(QUrl)
   def __init__(self, baseUrl: QUrl) -> None:
@@ -485,7 +527,8 @@ class QNetworkRequestFactoryPrivate(QSharedData):
         QNetworkRequestFactoryPrivate, lambda: Rituals.callFrom(
             'QtNetwork',
             'ritual_ZN29QNetworkRequestFactoryPrivateC1ERK4QUrl',
-            self._valueOf(baseUrl)))
+            self._valueOf(baseUrl),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkRequestFactoryPrivate) -> None:
@@ -509,7 +552,8 @@ class QNetworkRequestFactoryPrivate(QSharedData):
     self._noteCreation(
         QNetworkRequestFactoryPrivate, lambda: Rituals.callFrom(
             'QtNetwork', 'ritual_ZN29QNetworkRequestFactoryPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

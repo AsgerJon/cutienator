@@ -151,6 +151,12 @@
     ],
     "ritual_own_ZN19Scatter3DController17scatterSeriesListEv": [
       "address", "address"
+    ],
+    "ritual_get_19Scatter3DController21m_insertRemoveRecords": [
+      "address", "address"
+    ],
+    "ritual_set_19Scatter3DController21m_insertRemoveRecords": [
+      "nothing", "address", "address"
     ]
   }
 }

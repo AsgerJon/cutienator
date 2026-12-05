@@ -166,7 +166,8 @@ class QNetworkReplyFileImplPrivate(QNetworkReplyPrivate):
     #  QNetworkReplyFileImplPrivate::QNetworkReplyFileImplPrivate()
     self._noteCreation(
         QNetworkReplyFileImplPrivate, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN28QNetworkReplyFileImplPrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN28QNetworkReplyFileImplPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

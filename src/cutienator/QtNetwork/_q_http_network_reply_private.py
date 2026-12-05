@@ -901,7 +901,8 @@ class QHttpNetworkReplyPrivate(QObjectPrivate, QHttpNetworkHeaderPrivate):
       newUrl = QUrl()
     self._noteCreation(QHttpNetworkReplyPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN24QHttpNetworkReplyPrivateC1ERK4QUrl',
-        self._valueOf(newUrl)))
+        self._valueOf(newUrl),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,7 +132,8 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     #      *expr)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlExpressionPrivate3getEP14QQmlExpression',
-        CuteMixin._addressOf(expr))
+        CuteMixin._addressOf(expr),
+    )
     return QQmlExpressionPrivate._cuteAt(address)
 
   @staticmethod
@@ -162,7 +163,8 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     #      *expr)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlExpressionPrivate3getEPS_',
-        CuteMixin._addressOf(expr))
+        CuteMixin._addressOf(expr),
+    )
     from . import QQmlExpression
     return QQmlExpression._cuteAt(address)
 
@@ -398,7 +400,8 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
     """
     #  QQmlExpressionPrivate::QQmlExpressionPrivate()
     self._noteCreation(QQmlExpressionPrivate, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN21QQmlExpressionPrivateC1Ev'))
+        'QtQml', 'ritual_ZN21QQmlExpressionPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

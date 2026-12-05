@@ -147,7 +147,8 @@ class QBoxLayout(QLayout):
     #  QString QBoxLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QBoxLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,7 +576,8 @@ class QBoxLayout(QLayout):
     #  QBoxLayout::QBoxLayout(Direction a0, QWidget *parent)
     self._noteCreation(QBoxLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QBoxLayoutC1ENS_9DirectionEP7QWidget',
-        dir.value, self._addressOf(parent)))
+        dir.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -40,15 +40,16 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSimplexConstraint that has a ritual and that Python
-  can call so far, 3 names in all: 'invert', 'isSatisfied', 'toString'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSimplexConstraint that Python can read are attributes, 3 in all:
-  'constant', 'ratio', 'artificial'; see the section 'NAMESPACE'.
+  can call so far, 2 names in all: 'invert', 'isSatisfied'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSimplexConstraint that Python can read are attributes, 4 in all:
+  'variables', 'constant', 'ratio', 'artificial'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 4 forbidden.
+  4 of the 7 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -98,6 +99,7 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  variables = Field()
   constant = Field()
   ratio = Field()
   artificial = Field()
@@ -107,6 +109,20 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @variables.GET
+  def _getVariables(self) -> QHash[QSimplexVariable, float]:
+    """
+    Reads Qt's data member 'QHash<QSimplexVariable *, qreal>
+    QSimplexConstraint::variables' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSimplexConstraint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QSimplexVariable *, qreal>
+    #      QSimplexConstraint::variables
+    address = self.uglySide.call('ritual_get_18QSimplexConstraint9variables')
+    from . import QSimplexVariable
+    return QHash[QSimplexVariable, float]._cuteInside(address, self)
 
   @constant.GET
   def _getConstant(self) -> float:
@@ -144,6 +160,24 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @variables.SET
+  def _setVariables(self, value: QHash[QSimplexVariable, float]) -> None:
+    """
+    Writes Qt's data member 'QHash<QSimplexVariable *, qreal>
+    QSimplexConstraint::variables'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSimplexVariable
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSimplexVariable, float](value)
+    if not isinstance(value, QHash[QSimplexVariable, float]):
+      raise TypeException('variables', value, QHash[QSimplexVariable, float])
+    #  writes the data member QHash<QSimplexVariable *, qreal>
+    #      QSimplexConstraint::variables
+    self.uglySide.call(
+        'ritual_set_18QSimplexConstraint9variables', self._valueOf(value),
+    )
 
   @constant.SET
   def _setConstant(self, value: float) -> None:
@@ -210,7 +244,8 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
     """
     #  QSimplexConstraint::QSimplexConstraint()
     self._noteCreation(QSimplexConstraint, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QSimplexConstraintC1Ev'))
+        'QtWidgets', 'ritual_ZN18QSimplexConstraintC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,26 +286,11 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
     #  bool QSimplexConstraint::isSatisfied()
     return self.uglySide.call('ritual_ZN18QSimplexConstraint11isSatisfiedEv')
 
-  def toString(self) -> str:
-    """
-    Calls Qt's 'QString QSimplexConstraint::toString()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsimplexconstraint.html#toString
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QSimplexConstraint::toString()
-    return self.uglySide.call('ritual_ZN18QSimplexConstraint8toStringEv')
-
 
 #  Qt's 'QList<QSimplexConstraint *>': the list of QSimplexConstraint, which
 #  'QList[QSimplexConstraint]' gives. It is made here, so that there is one
 #  as soon as there can be a QSimplexConstraint.
-QList.createKind(
+QList.createSpecialization(
     QSimplexConstraint, 'address',
     make='ritual_list_make_QSimplexConstraint_ptr',
     add='ritual_list_add_QSimplexConstraint_ptr',

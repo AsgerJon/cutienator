@@ -328,7 +328,8 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtProtobuf',
               'ritual_ZN26QProtobufSerializerPrivate28ProtobufSerialization'
-              'HandlerC1Ev'))
+              'HandlerC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -361,7 +362,9 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtProtobuf',
               'ritual_ZN26QProtobufSerializerPrivate28ProtobufSerialization'
-              'HandlerC1ERKS0_', self._valueOf(other)))
+              'HandlerC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

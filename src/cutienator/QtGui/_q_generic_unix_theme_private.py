@@ -183,7 +183,8 @@ class QGenericUnixThemePrivate(QPlatformThemePrivate):
     """
     #  QGenericUnixThemePrivate::QGenericUnixThemePrivate()
     self._noteCreation(QGenericUnixThemePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QGenericUnixThemePrivateC1Ev'))
+        'QtGui', 'ritual_ZN24QGenericUnixThemePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGenericUnixThemePrivate) -> None:
@@ -206,7 +207,8 @@ class QGenericUnixThemePrivate(QPlatformThemePrivate):
     #      QGenericUnixThemePrivate &other)
     self._noteCreation(QGenericUnixThemePrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QGenericUnixThemePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

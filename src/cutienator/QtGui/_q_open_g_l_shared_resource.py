@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -222,7 +222,8 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
     #      *group)
     self._noteCreation(QOpenGLSharedResource, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QOpenGLSharedResourceC1EP19QOpenGLContextGroup',
-        self._addressOf(group)))
+        self._addressOf(group),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,11 +291,30 @@ class QOpenGLSharedResource(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpenGLSharedResource *>': the list of QOpenGLSharedResource,
 #  which 'QList[QOpenGLSharedResource]' gives. It is made here, so that there
 #  is one as soon as there can be a QOpenGLSharedResource.
-QList.createKind(
+QList.createSpecialization(
     QOpenGLSharedResource, 'address',
     make='ritual_list_make_QOpenGLSharedResource_ptr',
     add='ritual_list_add_QOpenGLSharedResource_ptr',
     size='ritual_list_size_QOpenGLSharedResource_ptr',
     at='ritual_list_at_QOpenGLSharedResource_ptr',
     drop='ritual_list_drop_QOpenGLSharedResource_ptr',
+)
+
+
+#  Qt's 'QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>',
+#  which 'QHash[QOpenGLMultiGroupSharedResource, QOpenGLSharedResource]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+from . import QOpenGLMultiGroupSharedResource
+QHash.createSpecialization(
+    QOpenGLMultiGroupSharedResource, QOpenGLSharedResource, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
+    put='ritual_map_put_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
+    size='ritual_map_size_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
+    key='ritual_map_key_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
+    value='ritual_map_value_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
+    has='ritual_map_has_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
+    get='ritual_map_get_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
+    drop='ritual_map_drop_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr',
 )

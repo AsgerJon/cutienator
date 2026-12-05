@@ -201,3 +201,25 @@ void ritual_set_8Qt3DCore26CalculateBoundingVolumeJob6m_root(
     Qt3DCore::QEntity *value) {
   self->m_root = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DCore::CalculateBoundingVolumeJob::addWatcher(QWeakPointer<Boundi
+//      ngVolumeJobProcessor> watcher)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore26CalculateBoundingVolumeJob10addWatcherE12QWeakPointerINS_26BoundingVolumeJobProcessorEE(
+    Qt3DCore::CalculateBoundingVolumeJob *self,
+    const QWeakPointer<Qt3DCore::BoundingVolumeJobProcessor> *watcher) {
+  self->addWatcher(*watcher);
+}
+
+//  void Qt3DCore::CalculateBoundingVolumeJob::removeWatcher(QWeakPointer<Bou
+//      ndingVolumeJobProcessor> watcher)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore26CalculateBoundingVolumeJob13removeWatcherE12QWeakPointerINS_26BoundingVolumeJobProcessorEE(
+    Qt3DCore::CalculateBoundingVolumeJob *self,
+    const QWeakPointer<Qt3DCore::BoundingVolumeJobProcessor> *watcher) {
+  self->removeWatcher(*watcher);
+}

@@ -140,7 +140,8 @@ class CompareAgainstLiteralZero(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::CompareAgainstLiteralZero &other)
     self._noteCreation(CompareAgainstLiteralZero, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate25CompareAgainstLiteralZeroC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -662,7 +662,8 @@ class QSensorPrivate(QObjectPrivate):
     """
     #  QSensorPrivate::QSensorPrivate()
     self._noteCreation(QSensorPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN14QSensorPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN14QSensorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

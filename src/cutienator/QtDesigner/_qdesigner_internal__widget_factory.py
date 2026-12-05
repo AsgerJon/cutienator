@@ -151,7 +151,8 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13WidgetFactory2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QObject)
@@ -191,8 +192,9 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13WidgetFactory11classNameOfEP28QDesi'
-        'gnerFormEditorInterfacePK7QObject', CuteMixin._addressOf(core),
-        CuteMixin._addressOf(o, 'QObject'))
+        'gnerFormEditorInterfacePK7QObject',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(o, 'QObject'),
+    )
 
   @staticmethod
   @overload(QWidget, int)
@@ -232,7 +234,9 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13WidgetFactory21createUnmanagedLayou'
-        'tEP7QWidgeti', CuteMixin._addressOf(parentWidget), type)
+        'tEP7QWidgeti',
+        CuteMixin._addressOf(parentWidget), type,
+    )
     from ..QtWidgets import QLayout
     return QLayout._cuteAt(address)
 
@@ -269,8 +273,9 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13WidgetFactory20applyStyleToTopLevel'
-        'EP6QStyleP7QWidget', CuteMixin._addressOf(style),
-        CuteMixin._addressOf(widget))
+        'EP6QStyleP7QWidget',
+        CuteMixin._addressOf(style), CuteMixin._addressOf(widget),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -295,7 +300,9 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13WidgetFactory18isFormEditorObjectEP'
-        'K7QObject', CuteMixin._addressOf(o, 'QObject'))
+        'K7QObject',
+        CuteMixin._addressOf(o, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -963,8 +970,9 @@ class WidgetFactory(QDesignerWidgetFactoryInterface):
     self._noteCreation(WidgetFactory, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13WidgetFactoryC1EP28QDesignerFormEdi'
-        'torInterfaceP7QObject', self._addressOf(core),
-        self._addressOf(parent, 'QObject')))
+        'torInterfaceP7QObject',
+        self._addressOf(core), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

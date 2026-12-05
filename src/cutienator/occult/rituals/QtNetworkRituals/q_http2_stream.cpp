@@ -820,3 +820,55 @@ QHttp2Stream::Configuration *ritual_get_12QHttp2Stream15m_configuration(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+
+//  reads the data member std::optional<quint32>
+//      QHttp2Stream::m_RST_STREAM_received
+extern "C" Q_DECL_EXPORT
+unsigned long long *ritual_get_12QHttp2Stream21m_RST_STREAM_received(
+    QHttp2Stream *self) {
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint32> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(self->m_RST_STREAM_received);
+}
+
+//  writes the data member std::optional<quint32>
+//      QHttp2Stream::m_RST_STREAM_received
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream21m_RST_STREAM_received(
+    QHttp2Stream *self,
+    const unsigned long long *value) {
+  self->m_RST_STREAM_received = value ? std::optional<quint32>(static_cast<quint32>(*value)) : std::optional<quint32>();
+}
+
+//  reads the data member std::optional<quint32>
+//      QHttp2Stream::m_RST_STREAM_sent
+extern "C" Q_DECL_EXPORT
+unsigned long long *ritual_get_12QHttp2Stream17m_RST_STREAM_sent(
+    QHttp2Stream *self) {
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint32> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(self->m_RST_STREAM_sent);
+}
+
+//  writes the data member std::optional<quint32>
+//      QHttp2Stream::m_RST_STREAM_sent
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QHttp2Stream17m_RST_STREAM_sent(
+    QHttp2Stream *self,
+    const unsigned long long *value) {
+  self->m_RST_STREAM_sent = value ? std::optional<quint32>(static_cast<quint32>(*value)) : std::optional<quint32>();
+}
+
+#endif  // QT_CONFIG(http)

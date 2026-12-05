@@ -128,7 +128,9 @@ class QStyleOptionGraphicsItem(QQC2.QStyleOption):
     return Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC224QStyleOptionGraphicsItem26levelOfDetailFromTransfo'
-        'rmERK10QTransform', CuteMixin._valueOf(worldTransform))
+        'rmERK10QTransform',
+        CuteMixin._valueOf(worldTransform),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,8 +272,8 @@ class QStyleOptionGraphicsItem(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionGraphicsItem::QStyleOptionGraphicsItem()
     self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle',
-        'ritual_ZN4QQC224QStyleOptionGraphicsItemC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC224QStyleOptionGraphicsItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionGraphicsItem) -> None:
@@ -295,7 +297,8 @@ class QStyleOptionGraphicsItem(QQC2.QStyleOption):
     self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC224QStyleOptionGraphicsItemC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -316,7 +319,8 @@ class QStyleOptionGraphicsItem(QQC2.QStyleOption):
     #  QQC2::QStyleOptionGraphicsItem::QStyleOptionGraphicsItem(int version)
     self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC224QStyleOptionGraphicsItemC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

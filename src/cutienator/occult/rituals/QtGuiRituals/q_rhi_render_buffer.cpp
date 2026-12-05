@@ -309,3 +309,45 @@ void ritual_set_16QRhiRenderBuffer19m_backingFormatHint(
     QRhiTexture::Format value) {
   self->m_backingFormatHint = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QRhiRenderBuffer *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiRenderBuffer *> *ritual_list_make_QRhiRenderBuffer_ptr() {
+  return new QList<QRhiRenderBuffer *>();
+}
+
+//  void QList<QRhiRenderBuffer *>::append(const QRhiRenderBuffer * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiRenderBuffer_ptr(
+    QList<QRhiRenderBuffer *> *self,
+    QRhiRenderBuffer *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QRhiRenderBuffer *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiRenderBuffer_ptr(
+    const QList<QRhiRenderBuffer *> *self) {
+  return self->size();
+}
+
+//  const QRhiRenderBuffer * &QList<QRhiRenderBuffer *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_list_at_QRhiRenderBuffer_ptr(
+    const QList<QRhiRenderBuffer *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QRhiRenderBuffer *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiRenderBuffer_ptr(QList<QRhiRenderBuffer *> *self) {
+  delete self;
+}

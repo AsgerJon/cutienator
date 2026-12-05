@@ -1180,3 +1180,32 @@ void ritual_own_ZN30QQuickMenuItemIconLabelPrivate13displayChangeEv(
   self->QQuickMenuItemIconLabelPrivate::displayChange();
 }
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(shortcut)
+//  bool QQuickMenuItemIconLabelPrivate::updateShortcutLabel()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN30QQuickMenuItemIconLabelPrivate19updateShortcutLabelEv(
+    QQuickMenuItemIconLabelPrivate *self) {
+  return self->updateShortcutLabel();
+}
+#endif  // QT_CONFIG(shortcut)
+
+//  bool QQuickMenuItemIconLabelPrivate::destroyShortcutLabel()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN30QQuickMenuItemIconLabelPrivate20destroyShortcutLabelEv(
+    QQuickMenuItemIconLabelPrivate *self) {
+  return self->destroyShortcutLabel();
+}
+
+#if QT_CONFIG(shortcut)
+//  void QQuickMenuItemIconLabelPrivate::updateOrSyncShortcutLabel()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QQuickMenuItemIconLabelPrivate25updateOrSyncShortcutLabelEv(
+    QQuickMenuItemIconLabelPrivate *self) {
+  self->updateOrSyncShortcutLabel();
+}
+#endif  // QT_CONFIG(shortcut)

@@ -204,3 +204,86 @@ void ritual_set_25QPersistentModelIndexData3ref(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData
+//      *>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *ritual_map_make_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr() {
+  return new QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>();
+}
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr(
+    QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *self,
+    const QtPrivate::QModelIndexWrapper *key,
+    QPersistentModelIndexData *value) {
+  self->insert(*key, value);
+}
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr(
+    const QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      the key at a place
+extern "C" Q_DECL_EXPORT
+QtPrivate::QModelIndexWrapper *ritual_map_key_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr(
+    const QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *self,
+    long long index) {
+  return new QtPrivate::QModelIndexWrapper(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      the value at a place
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndexData *ritual_map_value_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr(
+    const QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr(
+    const QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *self,
+    const QtPrivate::QModelIndexWrapper *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndexData *ritual_map_get_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr(
+    const QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *self,
+    const QtPrivate::QModelIndexWrapper *key) {
+  return self->value(*key);
+}
+
+//  QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>:
+//      ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr(
+    QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

@@ -97,7 +97,8 @@ class AxisSettingManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::AxisSettingManager::AxisSettingManager()
     self._noteCreation(AxisSettingManager, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input18AxisSettingManagerC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input18AxisSettingManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

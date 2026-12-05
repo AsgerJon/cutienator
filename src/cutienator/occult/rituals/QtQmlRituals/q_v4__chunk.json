@@ -25,6 +25,9 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN3QV45ChunkC1Ev": ["address"],
-    "ritual_ZN3QV45ChunkC1ERKS0_": ["address", "address"]
+    "ritual_ZN3QV45ChunkC1ERKS0_": ["address", "address"],
+    "ritual_ZN3QV45Chunk12sortIntoBinsEPPNS_8HeapItemEj": [
+      "nothing", "address", "address", "unsigned int"
+    ]
   }
 }

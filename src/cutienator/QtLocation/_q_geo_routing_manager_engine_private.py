@@ -472,7 +472,8 @@ class QGeoRoutingManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
     #  QGeoRoutingManagerEnginePrivate::QGeoRoutingManagerEnginePrivate()
     self._noteCreation(
         QGeoRoutingManagerEnginePrivate, lambda: Rituals.callFrom(
-            'QtLocation', 'ritual_ZN31QGeoRoutingManagerEnginePrivateC1Ev'))
+            'QtLocation', 'ritual_ZN31QGeoRoutingManagerEnginePrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QGeoRoutingManagerEnginePrivate) -> None:
@@ -498,7 +499,8 @@ class QGeoRoutingManagerEnginePrivate(CuteMixin, metaclass=MetaCute):
         QGeoRoutingManagerEnginePrivate, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN31QGeoRoutingManagerEnginePrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

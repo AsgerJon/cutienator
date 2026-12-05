@@ -291,8 +291,10 @@ class QStencilTestArgumentsPrivate(QObjectPrivate):
     self._noteCreation(
         QStencilTestArgumentsPrivate, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender28QStencilTestArgumentsPrivateC1ENS_21QSte'
-            'nci' 'lTestArguments15StencilFaceModeE', face.value))
+            'ritual_ZN10Qt3DRender28QStencilTestArgumentsPrivateC1ENS_21QSt'
+            'encilTestArguments15StencilFaceModeE',
+            face.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -268,7 +268,8 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
     #  QmlIR::CompiledFunctionOrExpression::CompiledFunctionOrExpression()
     self._noteCreation(
         CompiledFunctionOrExpression, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1Ev'))
+            'QtQml', 'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: CompiledFunctionOrExpression) -> None:
@@ -293,7 +294,8 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         CompiledFunctionOrExpression, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,7 +323,7 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
 #  'QList[CompiledFunctionOrExpression]' gives. It is made here, so that
 #  there is one as soon as there can be a
 #  QmlIR::CompiledFunctionOrExpression.
-QList.createKind(
+QList.createSpecialization(
     CompiledFunctionOrExpression, 'value',
     make='ritual_list_make_QmlIR__CompiledFunctionOrExpression',
     add='ritual_list_add_QmlIR__CompiledFunctionOrExpression',

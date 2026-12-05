@@ -152,3 +152,51 @@ void ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData12emitterInd
     int value) {
   self->emitterIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DParticleSpriteParticle::SpriteParticleData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleSpriteParticle::SpriteParticleData> *ritual_list_make_QQuick3DParticleSpriteParticle__SpriteParticleData() {
+  return new QList<QQuick3DParticleSpriteParticle::SpriteParticleData>();
+}
+
+//  void
+//      QList<QQuick3DParticleSpriteParticle::SpriteParticleData>::append(con
+//      st QQuick3DParticleSpriteParticle::SpriteParticleData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleSpriteParticle__SpriteParticleData(
+    QList<QQuick3DParticleSpriteParticle::SpriteParticleData> *self,
+    const QQuick3DParticleSpriteParticle::SpriteParticleData *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<QQuick3DParticleSpriteParticle::SpriteParticleData>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleSpriteParticle__SpriteParticleData(
+    const QList<QQuick3DParticleSpriteParticle::SpriteParticleData> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleSpriteParticle::SpriteParticleData
+//      &QList<QQuick3DParticleSpriteParticle::SpriteParticleData>::at(qsizet
+//      ype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::SpriteParticleData *ritual_list_at_QQuick3DParticleSpriteParticle__SpriteParticleData(
+    const QList<QQuick3DParticleSpriteParticle::SpriteParticleData> *self,
+    long long index) {
+  return new QQuick3DParticleSpriteParticle::SpriteParticleData(self->at(index));
+}
+
+//  QList<QQuick3DParticleSpriteParticle::SpriteParticleData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleSpriteParticle__SpriteParticleData(
+    QList<QQuick3DParticleSpriteParticle::SpriteParticleData> *self) {
+  delete self;
+}

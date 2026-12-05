@@ -171,7 +171,8 @@ class QBlendEquationData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QBlendEquationData::QBlendEquationData()
     self._noteCreation(QBlendEquationData, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QBlendEquationDataC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QBlendEquationDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBlendEquationData) -> None:
@@ -195,7 +196,8 @@ class QBlendEquationData(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QBlendEquationData &other)
     self._noteCreation(QBlendEquationData, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QBlendEquationDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

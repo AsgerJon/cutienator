@@ -155,7 +155,8 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QArrayData8allocateEPPS_xxxNS_16AllocationOptionE',
-        pdata[0], objectSize, alignment, capacity, option.value)
+        pdata[0], objectSize, alignment, capacity, option.value,
+    )
 
   @staticmethod
   @overload(object, int)
@@ -201,7 +202,8 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QArrayData9allocate1EPPS_xNS_16AllocationOptionE',
-        pdata[0], capacity, option.value)
+        pdata[0], capacity, option.value,
+    )
 
   @staticmethod
   @overload(object, int)
@@ -247,7 +249,8 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QArrayData9allocate2EPPS_xNS_16AllocationOptionE',
-        pdata[0], capacity, option.value)
+        pdata[0], capacity, option.value,
+    )
 
   @staticmethod
   @overload(THIS, int, int)
@@ -280,7 +283,8 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     #      qsizetype alignment)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN10QArrayData10deallocateEPS_xx',
-        CuteMixin._addressOf(data), objectSize, alignment)
+        CuteMixin._addressOf(data), objectSize, alignment,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,7 +419,8 @@ class QArrayData(CuteMixin, metaclass=MetaCute):
     """
     #  QArrayData::QArrayData()
     self._noteCreation(QArrayData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QArrayDataC1Ev'))
+        'QtCore', 'ritual_ZN10QArrayDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -245,7 +245,8 @@ class QCRhiCachedPathDrawArgs(CuteMixin, metaclass=MetaCute):
     #      QCRhiCachedPathDrawArgs &other)
     self._noteCreation(QCRhiCachedPathDrawArgs, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN23QCRhiCachedPathDrawArgsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -264,7 +264,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
           QOpenGLProgramBinaryCache.MemCacheEntry, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     @overload(object, int, int)
     def __init__(self, p: object, size: int, format: int) -> None:
@@ -298,7 +299,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
           QOpenGLProgramBinaryCache.MemCacheEntry, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryC1EPKvxj',
-              p[0], size, format))
+              p[0], size, format,
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,7 +462,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QOpenGLProgramBinaryCache.ProgramDesc, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1Ev'))
+              'ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QOpenGLProgramBinaryCache.ProgramDesc) -> None:
@@ -486,7 +489,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
           QOpenGLProgramBinaryCache.ProgramDesc, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -706,7 +710,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QOpenGLProgramBinaryCache.ShaderDesc, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN25QOpenGLProgramBinaryCache10ShaderDescC1Ev'))
+              'ritual_ZN25QOpenGLProgramBinaryCache10ShaderDescC1Ev',
+          ))
 
     @overload(QShader.Stage)
     @overload(QShader.Stage, QByteArray)
@@ -743,7 +748,9 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
           QOpenGLProgramBinaryCache.ShaderDesc, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QOpenGLProgramBinaryCache10ShaderDescC1EN7QShader'
-              '5StageERK10QByteArray', stage.value, self._valueOf(source)))
+              '5StageERK10QByteArray',
+              stage.value, self._valueOf(source),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QOpenGLProgramBinaryCache.ShaderDesc) -> None:
@@ -769,7 +776,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
           QOpenGLProgramBinaryCache.ShaderDesc, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN25QOpenGLProgramBinaryCache10ShaderDescC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -795,7 +803,7 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
   #  QOpenGLProgramBinaryCache::ShaderDesc, which 'QList[ShaderDesc]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QOpenGLProgramBinaryCache::ShaderDesc.
-  QList.createKind(
+  QList.createSpecialization(
       ShaderDesc, 'value',
       make='ritual_list_make_QOpenGLProgramBinaryCache__ShaderDesc',
       add='ritual_list_add_QOpenGLProgramBinaryCache__ShaderDesc',
@@ -1004,7 +1012,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLProgramBinaryCache::QOpenGLProgramBinaryCache()
     self._noteCreation(QOpenGLProgramBinaryCache, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QOpenGLProgramBinaryCacheC1Ev'))
+        'QtGui', 'ritual_ZN25QOpenGLProgramBinaryCacheC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

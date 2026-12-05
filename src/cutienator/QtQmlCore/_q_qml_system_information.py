@@ -146,7 +146,8 @@ class QQmlSystemInformation(QObject):
     #  QString QQmlSystemInformation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlCore', 'ritual_ZN21QQmlSystemInformation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,7 +464,8 @@ class QQmlSystemInformation(QObject):
     #  QQmlSystemInformation::QQmlSystemInformation(QObject *parent)
     self._noteCreation(QQmlSystemInformation, lambda: Rituals.callFrom(
         'QtQmlCore', 'ritual_ZN21QQmlSystemInformationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

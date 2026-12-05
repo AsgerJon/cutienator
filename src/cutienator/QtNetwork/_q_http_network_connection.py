@@ -167,7 +167,8 @@ class QHttpNetworkConnection(QObject):
     #      n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN22QHttpNetworkConnection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,9 +643,10 @@ class QHttpNetworkConnection(QObject):
     self._noteCreation(QHttpNetworkConnection, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QHttpNetworkConnectionC1EtRK7QStringtbbP7QObjectNS_14Co'
-        'nnectionTypeE', channelCount, hostName, port, encrypt,
-        isLocalSocket, self._addressOf(parent, 'QObject'),
-        connectionType.value))
+        'nnectionTypeE',
+        channelCount, hostName, port, encrypt, isLocalSocket,
+        self._addressOf(parent, 'QObject'), connectionType.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

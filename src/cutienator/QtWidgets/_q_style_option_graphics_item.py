@@ -121,7 +121,9 @@ class QStyleOptionGraphicsItem(QStyleOption):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN24QStyleOptionGraphicsItem26levelOfDetailFromTransformERK'
-        '10QTransform', CuteMixin._valueOf(worldTransform))
+        '10QTransform',
+        CuteMixin._valueOf(worldTransform),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +232,8 @@ class QStyleOptionGraphicsItem(QStyleOption):
     """
     #  QStyleOptionGraphicsItem::QStyleOptionGraphicsItem()
     self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1Ev'))
+        'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionGraphicsItem) -> None:
@@ -253,7 +256,8 @@ class QStyleOptionGraphicsItem(QStyleOption):
     #      QStyleOptionGraphicsItem &other)
     self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -273,7 +277,8 @@ class QStyleOptionGraphicsItem(QStyleOption):
     """
     #  QStyleOptionGraphicsItem::QStyleOptionGraphicsItem(int version)
     self._noteCreation(QStyleOptionGraphicsItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1Ei', version))
+        'QtWidgets', 'ritual_ZN24QStyleOptionGraphicsItemC1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,7 +305,7 @@ class QStyleOptionGraphicsItem(QStyleOption):
 #  QStyleOptionGraphicsItem, which 'QList[QStyleOptionGraphicsItem]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QStyleOptionGraphicsItem.
-QList.createKind(
+QList.createSpecialization(
     QStyleOptionGraphicsItem, 'value',
     make='ritual_list_make_QStyleOptionGraphicsItem',
     add='ritual_list_add_QStyleOptionGraphicsItem',

@@ -249,8 +249,9 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGrpcStatus &lhs, const QGrpcStatus &rhs)
     return Rituals.callFrom(
-        'QtGrpc', 'ritual_ZeqRK11QGrpcStatusS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGrpc', 'ritual_ZeqRK11QGrpcStatusS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -278,8 +279,9 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGrpcStatus &lhs, const QGrpcStatus &rhs)
     return Rituals.callFrom(
-        'QtGrpc', 'ritual_ZneRK11QGrpcStatusS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGrpc', 'ritual_ZneRK11QGrpcStatusS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -313,7 +315,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QGrpcStatus &status)
     address = Rituals.callFrom(
         'QtGrpc', 'ritual_Zls6QDebugRK11QGrpcStatus',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -342,7 +345,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &out, const QGrpcStatus &status)
     address = Rituals.callFrom(
         'QtGrpc', 'ritual_ZlsR11QDataStreamRK11QGrpcStatus',
-        CuteMixin._addressOf(out), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(out), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -384,7 +388,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGrpcStatus, lambda: Rituals.callFrom(
         'QtGrpc',
         'ritual_ZN11QGrpcStatusC1EN6QtGrpc10StatusCodeE14QAnyStringView',
-        code.value, message))
+        code.value, message,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGrpcStatus) -> None:
@@ -403,7 +408,8 @@ class QGrpcStatus(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcStatus::QGrpcStatus(const QGrpcStatus &other)
     self._noteCreation(QGrpcStatus, lambda: Rituals.callFrom(
-        'QtGrpc', 'ritual_ZN11QGrpcStatusC1ERKS_', self._valueOf(other)))
+        'QtGrpc', 'ritual_ZN11QGrpcStatusC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

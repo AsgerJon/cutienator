@@ -282,7 +282,8 @@ class Association(CuteMixin, metaclass=MetaCute):
     """
     #  QtMetaContainerPrivate::Association::Association()
     self._noteCreation(Association, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN22QtMetaContainerPrivate11AssociationC1Ev'))
+        'QtCore', 'ritual_ZN22QtMetaContainerPrivate11AssociationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Association) -> None:
@@ -306,7 +307,8 @@ class Association(CuteMixin, metaclass=MetaCute):
     #      QtMetaContainerPrivate::Association &other)
     self._noteCreation(Association, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN22QtMetaContainerPrivate11AssociationC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QMetaAssociation, QMetaType, object)
   def __init__(
@@ -349,8 +351,9 @@ class Association(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Association, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN22QtMetaContainerPrivate11AssociationC1ERK16QMetaAssociat'
-        'ion9QMetaTypePv', self._valueOf(metaAssociation),
-        self._valueOf(metaType), iterable[0]))
+        'ion9QMetaTypePv',
+        self._valueOf(metaAssociation), self._valueOf(metaType), iterable[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

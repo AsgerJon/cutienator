@@ -208,7 +208,8 @@ class QGeoTileTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoTileTexture::QGeoTileTexture()
     self._noteCreation(QGeoTileTexture, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN15QGeoTileTextureC1Ev'))
+        'QtLocation', 'ritual_ZN15QGeoTileTextureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoTileTexture) -> None:
@@ -229,7 +230,8 @@ class QGeoTileTexture(CuteMixin, metaclass=MetaCute):
     #  QGeoTileTexture::QGeoTileTexture(const QGeoTileTexture &other)
     self._noteCreation(QGeoTileTexture, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN15QGeoTileTextureC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

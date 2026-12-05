@@ -117,7 +117,8 @@ class QMutex(QBasicMutex):
     """
     #  QMutex::QMutex()
     self._noteCreation(QMutex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QMutexC1Ev'))
+        'QtCore', 'ritual_ZN6QMutexC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

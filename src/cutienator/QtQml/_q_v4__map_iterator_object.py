@@ -103,7 +103,9 @@ class MapIteratorObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417MapIteratorObject16defaultPrototypeEPNS_15Execution'
-        'EngineE', CuteMixin._addressOf(e))
+        'EngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

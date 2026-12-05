@@ -402,7 +402,8 @@ class DomButtonGroup(CuteMixin, metaclass=MetaCute):
     """
     #  DomButtonGroup::DomButtonGroup()
     self._noteCreation(DomButtonGroup, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN14DomButtonGroupC1Ev'))
+        'QtDesigner', 'ritual_ZN14DomButtonGroupC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,7 +486,7 @@ class DomButtonGroup(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomButtonGroup *>': the list of DomButtonGroup, which
 #  'QList[DomButtonGroup]' gives. It is made here, so that there is one as
 #  soon as there can be a DomButtonGroup.
-QList.createKind(
+QList.createSpecialization(
     DomButtonGroup, 'address',
     make='ritual_list_make_DomButtonGroup_ptr',
     add='ritual_list_add_DomButtonGroup_ptr',

@@ -298,7 +298,8 @@ class QPdfPage(QPdf.ByteStream):
     """
     #  QPdfPage::QPdfPage()
     self._noteCreation(QPdfPage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QPdfPageC1Ev'))
+        'QtGui', 'ritual_ZN8QPdfPageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPdfPage) -> None:
@@ -317,7 +318,8 @@ class QPdfPage(QPdf.ByteStream):
     """
     #  QPdfPage::QPdfPage(const QPdfPage &other)
     self._noteCreation(QPdfPage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QPdfPageC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN8QPdfPageC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

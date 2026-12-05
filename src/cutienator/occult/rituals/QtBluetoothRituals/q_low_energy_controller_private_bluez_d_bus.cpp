@@ -355,3 +355,30 @@ void ritual_set_36QLowEnergyControllerPrivateBluezDBus10jobPending(
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  reads the data member QList<GattJob>
+//      QLowEnergyControllerPrivateBluezDBus::jobs
+extern "C" Q_DECL_EXPORT
+QList<QLowEnergyControllerPrivateBluezDBus::GattJob> *ritual_get_36QLowEnergyControllerPrivateBluezDBus4jobs(
+    QLowEnergyControllerPrivateBluezDBus *self) {
+  return &self->jobs;
+}
+
+//  writes the data member QList<GattJob>
+//      QLowEnergyControllerPrivateBluezDBus::jobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus4jobs(
+    QLowEnergyControllerPrivateBluezDBus *self,
+    const QList<QLowEnergyControllerPrivateBluezDBus::GattJob> *value) {
+  self->jobs = *value;
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

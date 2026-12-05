@@ -155,7 +155,8 @@ class QClockPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DAnimation::QClockPrivate::QClockPrivate()
     self._noteCreation(QClockPrivate, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation13QClockPrivateC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation13QClockPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

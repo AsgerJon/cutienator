@@ -281,7 +281,8 @@ class QAccessibleTextUpdateEvent(QAccessibleTextCursorEvent):
     self._noteCreation(QAccessibleTextUpdateEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QAccessibleTextUpdateEventC1EP7QObjectiRK7QStringS4_',
-        self._addressOf(obj, 'QObject'), position, oldText, text))
+        self._addressOf(obj, 'QObject'), position, oldText, text,
+    ))
 
   @overload(QAccessibleInterface, int, str, str)
   def __init__(
@@ -322,8 +323,10 @@ class QAccessibleTextUpdateEvent(QAccessibleTextCursorEvent):
     self._noteCreation(QAccessibleTextUpdateEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QAccessibleTextUpdateEventC1EP20QAccessibleInterfaceiRK'
-        '7QStringS4_', self._addressOf(iface, 'QAccessibleInterface'),
-        position, oldText, text))
+        '7QStringS4_',
+        self._addressOf(iface, 'QAccessibleInterface'), position, oldText,
+        text,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -229,7 +229,8 @@ class BackgroundData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::BackgroundData::BackgroundData()
     self._noteCreation(BackgroundData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss14BackgroundDataC1Ev'))
+        'QtGui', 'ritual_ZN4QCss14BackgroundDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BackgroundData) -> None:
@@ -252,7 +253,8 @@ class BackgroundData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(BackgroundData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QCss14BackgroundDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

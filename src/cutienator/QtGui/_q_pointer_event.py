@@ -478,7 +478,8 @@ class QPointerEvent(QInputEvent):
     """
     #  QPointerEvent::QPointerEvent(const QPointerEvent &a0)
     self._noteCreation(QPointerEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QPointerEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN13QPointerEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QEvent.Type, QPointingDevice)
   @overload(QEvent.Type, NoneType)
@@ -530,8 +531,10 @@ class QPointerEvent(QInputEvent):
     self._noteCreation(QPointerEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QPointerEventC1EN6QEvent4TypeEPK15QPointingDevice6QFlag'
-        'sIN2Qt16KeyboardModifierEERK5QListI11QEventPointE', type.value,
-        self._addressOf(dev), modifiers.value, self._valueOf(points)))
+        'sIN2Qt16KeyboardModifierEERK5QListI11QEventPointE',
+        type.value, self._addressOf(dev), modifiers.value,
+        self._valueOf(points),
+    ))
 
   @overload(QEvent.Type, QEvent.SinglePointEventTag, QInputDevice)
   @overload(QEvent.Type, QEvent.SinglePointEventTag, NoneType)
@@ -580,8 +583,9 @@ class QPointerEvent(QInputEvent):
     self._noteCreation(QPointerEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QPointerEventC1EN6QEvent4TypeENS0_19SinglePointEventTag'
-        'EPK12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE', type.value,
-        self._valueOf(a1), self._addressOf(dev), modifiers.value))
+        'EPK12QInputDevice6QFlagsIN2Qt16KeyboardModifierEE',
+        type.value, self._valueOf(a1), self._addressOf(dev), modifiers.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

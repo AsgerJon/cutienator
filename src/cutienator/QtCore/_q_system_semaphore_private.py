@@ -277,7 +277,8 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
       #  QSystemSemaphorePrivate::Backend::Backend()
       self._noteCreation(
           QSystemSemaphorePrivate.Backend, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN23QSystemSemaphorePrivate7BackendC1Ev'))
+              'QtCore', 'ritual_ZN23QSystemSemaphorePrivate7BackendC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,7 +535,8 @@ class QSystemSemaphorePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSystemSemaphorePrivate, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN23QSystemSemaphorePrivateC1EN13QNativeIpcKey4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

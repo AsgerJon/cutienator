@@ -281,7 +281,8 @@ class QQsbIODeviceCollection(QQsbCollection):
     #      &filePath)
     self._noteCreation(QQsbIODeviceCollection, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN22QQsbIODeviceCollectionC1ERK7QString',
-        filePath))
+        filePath,
+    ))
 
   @overload(QIODevice)
   def __init__(self, dev: QIODevice) -> None:
@@ -303,7 +304,8 @@ class QQsbIODeviceCollection(QQsbCollection):
     #  QQsbIODeviceCollection::QQsbIODeviceCollection(QIODevice &dev)
     self._noteCreation(QQsbIODeviceCollection, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN22QQsbIODeviceCollectionC1ER9QIODevice',
-        self._addressOf(dev)))
+        self._addressOf(dev),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,7 +466,9 @@ class QQsbIODeviceCollection(QQsbCollection):
     #  void QQsbIODeviceCollection::dumpInfo(const QString &device)
     Rituals.callFrom(
         'QtQuick3DUtils',
-        'ritual_ZN22QQsbIODeviceCollection8dumpInfoERK7QString', device)
+        'ritual_ZN22QQsbIODeviceCollection8dumpInfoERK7QString',
+        device,
+    )
 
   @staticmethod
   @overload(QIODevice)
@@ -486,4 +490,5 @@ class QQsbIODeviceCollection(QQsbCollection):
     Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN22QQsbIODeviceCollection8dumpInfoER9QIODevice',
-        CuteMixin._addressOf(device))
+        CuteMixin._addressOf(device),
+    )

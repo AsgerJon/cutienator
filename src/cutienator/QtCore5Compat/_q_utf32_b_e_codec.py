@@ -159,7 +159,8 @@ class QUtf32BECodec(QUtf32Codec):
     """
     #  QUtf32BECodec::QUtf32BECodec()
     self._noteCreation(QUtf32BECodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN13QUtf32BECodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN13QUtf32BECodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

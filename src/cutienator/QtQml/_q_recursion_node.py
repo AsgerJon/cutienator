@@ -123,7 +123,8 @@ class QRecursionNode(CuteMixin, metaclass=MetaCute):
     """
     #  QRecursionNode::QRecursionNode()
     self._noteCreation(QRecursionNode, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QRecursionNodeC1Ev'))
+        'QtQml', 'ritual_ZN14QRecursionNodeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRecursionNode) -> None:
@@ -142,7 +143,8 @@ class QRecursionNode(CuteMixin, metaclass=MetaCute):
     """
     #  QRecursionNode::QRecursionNode(const QRecursionNode &other)
     self._noteCreation(QRecursionNode, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QRecursionNodeC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN14QRecursionNodeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -101,7 +101,9 @@ class StringObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412StringObject20defaultInternalClassEPNS_10EngineBase'
-        'E', CuteMixin._addressOf(e))
+        'E',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -136,7 +138,9 @@ class StringObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412StringObject16defaultPrototypeEPNS_15ExecutionEngin'
-        'eE', CuteMixin._addressOf(e))
+        'eE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -169,7 +173,9 @@ class StringObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412StringObject21virtualDeletePropertyEPNS_7ManagedENS'
-        '_11PropertyKeyE', CuteMixin._addressOf(m), CuteMixin._valueOf(id))
+        '_11PropertyKeyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -216,8 +222,10 @@ class StringObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412StringObject21virtualGetOwnPropertyEPKNS_7ManagedEN'
-        'S_11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
+        'S_11PropertyKeyEPNS_8PropertyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(p),
+    )
     return QV4.PropertyAttributes._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

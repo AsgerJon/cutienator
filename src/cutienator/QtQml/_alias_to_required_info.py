@@ -188,7 +188,8 @@ class AliasToRequiredInfo(CuteMixin, metaclass=MetaCute):
     """
     #  AliasToRequiredInfo::AliasToRequiredInfo()
     self._noteCreation(AliasToRequiredInfo, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN19AliasToRequiredInfoC1Ev'))
+        'QtQml', 'ritual_ZN19AliasToRequiredInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AliasToRequiredInfo) -> None:
@@ -211,7 +212,8 @@ class AliasToRequiredInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(AliasToRequiredInfo, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19AliasToRequiredInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,7 +239,7 @@ class AliasToRequiredInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<AliasToRequiredInfo>': the list of AliasToRequiredInfo, which
 #  'QList[AliasToRequiredInfo]' gives. It is made here, so that there is one
 #  as soon as there can be a AliasToRequiredInfo.
-QList.createKind(
+QList.createSpecialization(
     AliasToRequiredInfo, 'value',
     make='ritual_list_make_AliasToRequiredInfo',
     add='ritual_list_add_AliasToRequiredInfo',

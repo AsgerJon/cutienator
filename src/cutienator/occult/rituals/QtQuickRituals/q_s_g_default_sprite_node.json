@@ -85,6 +85,9 @@
     "ritual_get_20QSGDefaultSpriteNode6m_size": ["address", "address"],
     "ritual_set_20QSGDefaultSpriteNode6m_size": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20QSGDefaultSpriteNode14updateGeometryEv": [
+      "nothing", "address"
     ]
   }
 }

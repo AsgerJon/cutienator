@@ -57,6 +57,10 @@
     ],
     "ritual_own_ZNK22QQsbIODeviceCollection16availableEntriesEv": [
       "address", "address"
+    ],
+    "ritual_get_22QQsbIODeviceCollection7entries": ["address", "address"],
+    "ritual_set_22QQsbIODeviceCollection7entries": [
+      "nothing", "address", "address"
     ]
   }
 }

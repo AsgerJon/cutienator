@@ -130,7 +130,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     """
     #  QString QRegExp::escape(const QString &str)
     return Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN7QRegExp6escapeERK7QString', str)
+        'QtCore5Compat', 'ritual_ZN7QRegExp6escapeERK7QString', str,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -821,7 +822,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     """
     #  QRegExp::QRegExp()
     self._noteCreation(QRegExp, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN7QRegExpC1Ev'))
+        'QtCore5Compat', 'ritual_ZN7QRegExpC1Ev',
+    ))
 
   @overload(str)
   @overload(str, Qt.CaseSensitivity)
@@ -858,7 +860,9 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRegExp, lambda: Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN7QRegExpC1ERK7QStringN2Qt15CaseSensitivityENS_13PatternSy'
-        'ntaxE', pattern, cs.value, syntax.value))
+        'ntaxE',
+        pattern, cs.value, syntax.value,
+    ))
 
   @overload(THIS)
   def __init__(self, rx: QRegExp) -> None:
@@ -877,7 +881,8 @@ class QRegExp(CuteMixin, metaclass=MetaCute):
     """
     #  QRegExp::QRegExp(const QRegExp &rx)
     self._noteCreation(QRegExp, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN7QRegExpC1ERKS_', self._valueOf(rx)))
+        'QtCore5Compat', 'ritual_ZN7QRegExpC1ERKS_', self._valueOf(rx),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

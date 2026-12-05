@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QMap, QMultiMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,7 +53,7 @@ class QAbstractOAuth(QObject):
   -----------
 
   Every function of Qt's QAbstractOAuth that has a ritual and that Python can
-  call so far, 37 names in all: 'metaObject', 'tr', 'clientIdentifier',
+  call so far, 38 names in all: 'metaObject', 'tr', 'clientIdentifier',
   'setClientIdentifier', 'token', 'setToken', 'networkAccessManager',
   'setNetworkAccessManager', 'status', 'authorizationUrl',
   'setAuthorizationUrl', 'extraTokens', 'replyHandler', 'setReplyHandler',
@@ -62,8 +62,8 @@ class QAbstractOAuth(QObject):
   'tokenChanged', 'statusChanged', 'authorizationUrlChanged',
   'extraTokensChanged', 'contentTypeChanged', 'authorizeWithBrowser',
   'granted', 'finished', 'replyDataReceived', 'setStatus', 'callback',
-  'generateRandomString', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'resourceOwnerAuthorization', 'generateRandomString', 'd_func'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +81,6 @@ class QAbstractOAuth(QObject):
     'QAbstractOAuth::ModifyParametersFunction', which has no cute class yet.
   - Qt's 'void QAbstractOAuth::requestFailed(const Error error)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &url,
-    const QMultiMap<QString, QVariant> &parameters)': names
-    'QMultiMap<QString, QVariant>', which has no cute class yet.
   - Qt's 'const QAbstractOAuthPrivate *QAbstractOAuth::d_func() const': takes
     in Python what 'QAbstractOAuthPrivate *QAbstractOAuth::d_func()' takes.
 
@@ -108,8 +105,8 @@ class QAbstractOAuth(QObject):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractOAuth that has no cute function yet,
     'modifyParametersFunction', 'requestFailed',
-    'resourceOwnerAuthorization', 'setModifyParametersFunction', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'setModifyParametersFunction', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractOAuth, each a class in here as in
@@ -209,7 +206,8 @@ class QAbstractOAuth(QObject):
     #  QString QAbstractOAuth::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN14QAbstractOAuth2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -236,7 +234,8 @@ class QAbstractOAuth(QObject):
     #  QByteArray QAbstractOAuth::generateRandomString(quint8 length)
     address = Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN14QAbstractOAuth20generateRandomStringEh',
-        length)
+        length,
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -262,17 +261,6 @@ class QAbstractOAuth(QObject):
   __take_ritual__ = 'ritual_take_QAbstractOAuth'
 
   #  The functions Qt calls itself that QAbstractOAuth is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'resourceOwnerAuthorization': (
-          'void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &, '
-          'const QMultiMap<QString, QVariant> &)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QAbstractOAuth is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -282,7 +270,7 @@ class QAbstractOAuth(QObject):
            ('address', 'address', 'QtNetwork:QNetworkReply'),
            (
                ('address', 'value', 'QtCore:QUrl'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'get': (
@@ -290,7 +278,7 @@ class QAbstractOAuth(QObject):
            ('address', 'address', 'QtNetwork:QNetworkReply'),
            (
                ('address', 'value', 'QtCore:QUrl'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'post': (
@@ -298,7 +286,7 @@ class QAbstractOAuth(QObject):
            ('address', 'address', 'QtNetwork:QNetworkReply'),
            (
                ('address', 'value', 'QtCore:QUrl'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'put': (
@@ -306,7 +294,7 @@ class QAbstractOAuth(QObject):
            ('address', 'address', 'QtNetwork:QNetworkReply'),
            (
                ('address', 'value', 'QtCore:QUrl'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'deleteResource': (
@@ -315,7 +303,7 @@ class QAbstractOAuth(QObject):
            ('address', 'address', 'QtNetwork:QNetworkReply'),
            (
                ('address', 'value', 'QtCore:QUrl'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'prepareRequest': (
@@ -332,6 +320,15 @@ class QAbstractOAuth(QObject):
           ('_ZN14QAbstractOAuth5grantEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'resourceOwnerAuthorization': (
+          ('_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMult'
+           'iMapI7QString8QVariantE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'map', 'QMultiMap|text|QtCore:QVariant'),
+           )),
       ),
   }
 
@@ -732,7 +729,8 @@ class QAbstractOAuth(QObject):
     self._noteCreation(QAbstractOAuth, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1163,6 +1161,41 @@ class QAbstractOAuth(QObject):
         self._valueOf(data),
     )
 
+  @overload(QUrl, QMultiMap[str, QVariant])
+  def resourceOwnerAuthorization(
+      self,
+      url: QUrl,
+      parameters: QMultiMap[str, QVariant],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractOAuth::resourceOwnerAuthorization(const QUrl
+    &url, const QMultiMap<QString, QVariant> &parameters)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth.html#resourceOwnerAuthorization
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    parameters : QMultiMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &url, const
+    #      QMultiMap<QString, QVariant> &parameters)
+    ritual = (
+        'ritual_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QM'
+        'ultiMapI7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUr'
+          'lRK9QMultiMapI7QString8QVariantE')
+    self.uglySide.call(ritual, self._valueOf(url), self._valueOf(parameters))
+
   def d_func(self) -> Optional[QAbstractOAuthPrivate]:
     """
     Calls Qt's 'QAbstractOAuthPrivate *QAbstractOAuth::d_func()'.
@@ -1203,19 +1236,6 @@ class QAbstractOAuth(QObject):
         "'QAbstractOAuth.requestFailed' has no cute function yet. Qt's "
         "'void QAbstractOAuth::requestFailed(const Error error)': takes a "
         "type Python has no way to hand over yet.")
-
-  @staticmethod
-  def resourceOwnerAuthorization(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &url,
-    const QMultiMap<QString, QVariant> &parameters)': names
-    'QMultiMap<QString, QVariant>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth.resourceOwnerAuthorization' has no cute function "
-        "yet. Qt's 'void QAbstractOAuth::resourceOwnerAuthorization(const "
-        "QUrl &url, const QMultiMap<QString, QVariant> &parameters)': names "
-        "'QMultiMap<QString, QVariant>', which has no cute class yet.")
 
   @staticmethod
   def setModifyParametersFunction(*__, **_) -> Never:

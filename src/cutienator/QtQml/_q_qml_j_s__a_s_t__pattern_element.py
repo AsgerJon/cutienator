@@ -705,7 +705,9 @@ class PatternElement(QQmlJS.AST.Node):
     self._noteCreation(PatternElement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST14PatternElementC1EPNS0_14ExpressionNodeENS1_4'
-        'TypeE', self._addressOf(pool), self._addressOf(i), t.value))
+        'TypeE',
+        self._addressOf(pool), self._addressOf(i), t.value,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], str)
   @overload(NoneType, str)
@@ -799,8 +801,10 @@ class PatternElement(QQmlJS.AST.Node):
     self._noteCreation(PatternElement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST14PatternElementC1E11QStringViewPNS0_14TypeAnn'
-        'otationEPNS0_14ExpressionNodeENS1_4TypeE', self._addressOf(pool), n,
-        self._addressOf(typeAnnotation), self._addressOf(i), t.value))
+        'otationEPNS0_14ExpressionNodeENS1_4TypeE',
+        self._addressOf(pool), n, self._addressOf(typeAnnotation),
+        self._addressOf(i), t.value,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.Pattern'])
   @overload(NoneType, WAIT['QQmlJS.AST.Pattern'])
@@ -878,8 +882,10 @@ class PatternElement(QQmlJS.AST.Node):
     self._noteCreation(PatternElement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST14PatternElementC1EPNS0_7PatternEPNS0_14Expres'
-        'sionNodeENS1_4TypeE', self._addressOf(pool),
-        self._addressOf(pattern), self._addressOf(i), t.value))
+        'sionNodeENS1_4TypeE',
+        self._addressOf(pool), self._addressOf(pattern), self._addressOf(i),
+        t.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

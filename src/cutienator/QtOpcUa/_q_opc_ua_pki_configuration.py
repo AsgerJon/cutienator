@@ -431,7 +431,8 @@ class QOpcUaPkiConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaPkiConfiguration::QOpcUaPkiConfiguration()
     self._noteCreation(QOpcUaPkiConfiguration, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN22QOpcUaPkiConfigurationC1Ev'))
+        'QtOpcUa', 'ritual_ZN22QOpcUaPkiConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaPkiConfiguration) -> None:
@@ -454,7 +455,8 @@ class QOpcUaPkiConfiguration(CuteMixin, metaclass=MetaCute):
     #      QOpcUaPkiConfiguration &other)
     self._noteCreation(QOpcUaPkiConfiguration, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN22QOpcUaPkiConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

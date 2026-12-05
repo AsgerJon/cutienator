@@ -249,7 +249,8 @@ class QRhiStats(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiStats::QRhiStats()
     self._noteCreation(QRhiStats, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QRhiStatsC1Ev'))
+        'QtGui', 'ritual_ZN9QRhiStatsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiStats) -> None:
@@ -268,7 +269,8 @@ class QRhiStats(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiStats::QRhiStats(const QRhiStats &other)
     self._noteCreation(QRhiStats, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QRhiStatsC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QRhiStatsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

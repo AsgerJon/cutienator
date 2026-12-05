@@ -75,3 +75,26 @@ void ritual_set_16QMetaStringTable11m_className(
     const QByteArray *value) {
   self->m_className = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member Entries QMetaStringTable::m_entries
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, int> *ritual_get_16QMetaStringTable9m_entries(
+    QMetaStringTable *self) {
+  return &self->m_entries;
+}
+
+//  writes the data member Entries QMetaStringTable::m_entries
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMetaStringTable9m_entries(
+    QMetaStringTable *self,
+    const QHash<QByteArray, int> *value) {
+  self->m_entries = *value;
+}

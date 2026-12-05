@@ -97,7 +97,8 @@ class ArmatureManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::ArmatureManager::ArmatureManager()
     self._noteCreation(ArmatureManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15ArmatureManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15ArmatureManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

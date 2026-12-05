@@ -168,7 +168,8 @@ class QGeoAreaMonitorSource(QObject):
     #  QString QGeoAreaMonitorSource::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN21QGeoAreaMonitorSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -202,7 +203,8 @@ class QGeoAreaMonitorSource(QObject):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN21QGeoAreaMonitorSource19createDefaultSourceEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(parent, 'QObject'),
+    )
     return QGeoAreaMonitorSource._cuteAt(address)
 
   @staticmethod
@@ -242,7 +244,8 @@ class QGeoAreaMonitorSource(QObject):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN21QGeoAreaMonitorSource12createSourceERK7QStringP7QObject',
-        sourceName, CuteMixin._addressOf(parent, 'QObject'))
+        sourceName, CuteMixin._addressOf(parent, 'QObject'),
+    )
     return QGeoAreaMonitorSource._cuteAt(address)
 
   @staticmethod
@@ -262,7 +265,8 @@ class QGeoAreaMonitorSource(QObject):
     #  QStringList QGeoAreaMonitorSource::availableSources()
     address = Rituals.callFrom(
         'QtPositioning',
-        'ritual_ZN21QGeoAreaMonitorSource16availableSourcesEv')
+        'ritual_ZN21QGeoAreaMonitorSource16availableSourcesEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

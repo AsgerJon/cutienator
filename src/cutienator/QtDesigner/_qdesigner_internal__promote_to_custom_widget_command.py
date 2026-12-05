@@ -192,9 +192,10 @@ class PromoteToCustomWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand
     self._noteCreation(
         PromoteToCustomWidgetCommand, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN18qdesigner_internal28PromoteToCustomWidgetCommandC1EP'
-            '28Q' 'DesignerFormWindowInterface',
-            self._addressOf(formWindow)))
+            'ritual_ZN18qdesigner_internal28PromoteToCustomWidgetCommandC1E'
+            'P28QDesignerFormWindowInterface',
+            self._addressOf(formWindow),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

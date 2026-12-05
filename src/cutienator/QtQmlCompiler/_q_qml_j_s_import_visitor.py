@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSet, QStringList
+from ..QtCore import QHash, QList, QSet, QStringList
 from ..QtQml import QQmlJS
 from . import QQmlSA, QQmlJSImporter, QQmlJSScope
 
@@ -30,8 +30,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QQmlJSAnnotation, QQmlJSFixSuggestion, QQmlJSLogger
-  from . import QQmlJSMetaPropertyBinding, QQmlJSResourceFileMapper
-  from . import QQmlJSScopesById
+  from . import QQmlJSMetaPropertyBinding, QQmlJSMetaSignalHandler
+  from . import QQmlJSResourceFileMapper, QQmlJSScopesById
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -58,10 +58,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   -----------
 
   Every function of Qt's QQmlJSImportVisitor that has a ritual and that
-  Python can call so far, 44 names in all: 'logger', 'imports',
-  'addressableScopes', 'knownUnresolvedTypes', 'implicitImportDirectory',
-  'importer', 'seenModuleQualifiers', 'visit', 'endVisit',
-  'throwRecursionDepthError', 'createAttachedAndGroupedScopes',
+  Python can call so far, 45 names in all: 'logger', 'imports',
+  'addressableScopes', 'knownUnresolvedTypes', 'signalHandlers',
+  'implicitImportDirectory', 'importer', 'seenModuleQualifiers', 'visit',
+  'endVisit', 'throwRecursionDepthError', 'createAttachedAndGroupedScopes',
   'openAttachedAndGroupedScopes', 'forgetFunctionExpression',
   'populateRuntimeFunctionIndicesForDocument', 'enterEnvironment',
   'enterEnvironmentNonUnique', 'leaveEnvironment',
@@ -77,15 +77,15 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   'addImportWithLocation', 'populateCurrentScope', 'enterRootScope',
   'importFromHost', 'importFromQrc'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQmlJSImportVisitor that Python
-  can read are attributes, 19 in all: 'm_implicitImportDirectory',
+  can read are attributes, 20 in all: 'm_implicitImportDirectory',
   'm_qmldirFiles', 'm_importer', 'm_logger', 'm_nextIsInlineComponent',
   'm_rootIsSingleton', 'm_scopesById', 'm_rootScopeImports',
   'm_importLocations', 'm_usedTypes', 'm_bindings',
   'm_thisScriptBindingIsJavaScript', 'm_pendingMethodAnnotations',
   'm_pendingPropertyTypes', 'm_pendingMethodTypeAnnotations',
   'm_pendingPropertyObjectBindings', 'm_requiredProperties',
-  'm_pendingSignalHandler', 'm_seenModuleQualifiers'; see the section
-  'NAMESPACE'.
+  'm_signalHandlers', 'm_pendingSignalHandler', 'm_seenModuleQualifiers'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,9 +96,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     Python has no way to take yet.
   - Qt's 'QQmlJSLogger *QQmlJSImportVisitor::logger()': takes in Python what
     'const QQmlJSLogger *QQmlJSImportVisitor::logger() const' takes.
-  - Qt's 'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
-    QQmlJSImportVisitor::signalHandlers() const': gives a type Python has no
-    way to take yet.
   - Qt's 'QList<QQmlJSScope::ConstPtr> QQmlJSImportVisitor::qmlTypes()
     const': gives a type Python has no way to take yet.
   - Qt's 'QHash<QV4::CompiledData::Location, QQmlJSScope::ConstPtr>
@@ -167,10 +164,9 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     'checkDeprecation', 'checkForComponentTypeWithProperties',
     'checkGroupedAndAttachedScopes', 'checkSignal', 'checkTypeResolved',
     'qmlTypes', 'result', 'safeInsertJSIdentifier', 'scopesBylocation',
-    'setScopeName', 'signalHandlers',
-    'synthesizeCompilationUnitRuntimeFunctionIndices', 'warnUnresolvedType',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'setScopeName', 'synthesizeCompilationUnitRuntimeFunctionIndices',
+    'warnUnresolvedType', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJSImportVisitor, each a class in here as
@@ -360,7 +356,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotations'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -393,7 +390,9 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotations'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,7 +419,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  'QList[PendingMethodTypeAnnotations]' gives. It is made here, so that
   #  there is one as soon as there can be a
   #  QQmlJSImportVisitor::PendingMethodTypeAnnotations.
-  QList.createKind(
+  QList.createSpecialization(
       PendingMethodTypeAnnotations, 'value',
       make='ritual_list_make_QQmlJSImportVisitor__PendingMethodTypeAnnotations',
       add='ritual_list_add_QQmlJSImportVisitor__PendingMethodTypeAnnotations',
@@ -654,7 +653,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBinding'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -687,7 +687,9 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBinding'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -714,7 +716,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  'QList[PendingPropertyObjectBinding]' gives. It is made here, so that
   #  there is one as soon as there can be a
   #  QQmlJSImportVisitor::PendingPropertyObjectBinding.
-  QList.createKind(
+  QList.createSpecialization(
       PendingPropertyObjectBinding, 'value',
       make='ritual_list_make_QQmlJSImportVisitor__PendingPropertyObjectBinding',
       add='ritual_list_add_QQmlJSImportVisitor__PendingPropertyObjectBinding',
@@ -907,7 +909,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       self._noteCreation(
           QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1Ev'))
+              'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -936,7 +939,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           QQmlJSImportVisitor.PendingPropertyType, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,7 +966,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  QQmlJSImportVisitor::PendingPropertyType, which
   #  'QList[PendingPropertyType]' gives. It is made here, so that there is
   #  one as soon as there can be a QQmlJSImportVisitor::PendingPropertyType.
-  QList.createKind(
+  QList.createSpecialization(
       PendingPropertyType, 'value',
       make='ritual_list_make_QQmlJSImportVisitor__PendingPropertyType',
       add='ritual_list_add_QQmlJSImportVisitor__PendingPropertyType',
@@ -1153,7 +1157,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       self._noteCreation(
           QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1Ev'))
+              'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSImportVisitor.RequiredProperty) -> None:
@@ -1179,7 +1184,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           QQmlJSImportVisitor.RequiredProperty, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor16RequiredPropertyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1205,7 +1211,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  QQmlJSImportVisitor::RequiredProperty, which 'QList[RequiredProperty]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQmlJSImportVisitor::RequiredProperty.
-  QList.createKind(
+  QList.createSpecialization(
       RequiredProperty, 'value',
       make='ritual_list_make_QQmlJSImportVisitor__RequiredProperty',
       add='ritual_list_add_QQmlJSImportVisitor__RequiredProperty',
@@ -1368,7 +1374,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
       self._noteCreation(
           QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1Ev'))
+              'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSImportVisitor.UnfinishedBinding) -> None:
@@ -1394,7 +1401,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
           QQmlJSImportVisitor.UnfinishedBinding, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1420,7 +1428,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  QQmlJSImportVisitor::UnfinishedBinding, which 'QList[UnfinishedBinding]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQmlJSImportVisitor::UnfinishedBinding.
-  QList.createKind(
+  QList.createSpecialization(
       UnfinishedBinding, 'value',
       make='ritual_list_make_QQmlJSImportVisitor__UnfinishedBinding',
       add='ritual_list_add_QQmlJSImportVisitor__UnfinishedBinding',
@@ -1468,8 +1476,9 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN19QQmlJSImportVisitor23implicitImportDirectoryERK7QString'
-        'PK24QQmlJSResourceFileMapper', localFile,
-        CuteMixin._addressOf(mapper))
+        'PK24QQmlJSResourceFileMapper',
+        localFile, CuteMixin._addressOf(mapper),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1560,6 +1569,7 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   m_pendingMethodTypeAnnotations = Field()
   m_pendingPropertyObjectBindings = Field()
   m_requiredProperties = Field()
+  m_signalHandlers = Field()
   m_pendingSignalHandler = Field()
   m_seenModuleQualifiers = Field()
 
@@ -1808,6 +1818,25 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     )
     return QList[QQmlJSImportVisitor.RequiredProperty]._cuteInside(address, self)
 
+  @m_signalHandlers.GET
+  def _getM_signalHandlers(
+      self,
+  ) -> QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]:
+    """
+    Reads Qt's data member 'QHash<QQmlJS::SourceLocation,
+    QQmlJSMetaSignalHandler> QQmlJSImportVisitor::m_signalHandlers' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlJSImportVisitor. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QQmlJS::SourceLocation,
+    #      QQmlJSMetaSignalHandler> QQmlJSImportVisitor::m_signalHandlers
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor16m_signalHandlers',
+    )
+    from . import QQmlJSMetaSignalHandler
+    return QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]._cuteInside(address, self)
+
   @m_pendingSignalHandler.GET
   def _getM_pendingSignalHandler(self) -> QQmlJS.SourceLocation:
     """
@@ -1895,6 +1924,30 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     )
     from . import QQmlJSScopesById
     return QQmlJSScopesById._cuteOwning(address)
+
+  def signalHandlers(
+      self,
+  ) -> QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]:
+    """
+    Calls Qt's 'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
+    QQmlJSImportVisitor::signalHandlers() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsimportvisitor.html#signalHandlers
+
+    Returns
+    -------
+
+    QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
+    #      QQmlJSImportVisitor::signalHandlers() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QQmlJSImportVisitor14signalHandlersEv',
+    )
+    from . import QQmlJSMetaSignalHandler
+    return QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]._cuteOwning(address)
 
   def seenModuleQualifiers(self) -> QStringList:
     """
@@ -2260,6 +2313,29 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         self._valueOf(value),
     )
 
+  @m_signalHandlers.SET
+  def _setM_signalHandlers(
+      self,
+      value: QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQmlJS::SourceLocation,
+    QQmlJSMetaSignalHandler> QQmlJSImportVisitor::m_signalHandlers'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaSignalHandler
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler](value)
+    if not isinstance(value, QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]):
+      raise TypeException(
+          'm_signalHandlers', value, QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler])
+    #  writes the data member QHash<QQmlJS::SourceLocation,
+    #      QQmlJSMetaSignalHandler> QQmlJSImportVisitor::m_signalHandlers
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor16m_signalHandlers',
+        self._valueOf(value),
+    )
+
   @m_pendingSignalHandler.SET
   def _setM_pendingSignalHandler(self, value: QQmlJS.SourceLocation) -> None:
     """
@@ -2369,9 +2445,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     self._noteCreation(QQmlJSImportVisitor, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN19QQmlJSImportVisitorC1EP14QQmlJSImporterP12QQmlJSLoggerR'
-        'K7QStringRK5QListIS4_E', self._addressOf(importer),
-        self._addressOf(logger), implicitImportDirectory,
-        self._valueOf(qmldirFiles)))
+        'K7QStringRK5QListIS4_E',
+        self._addressOf(importer), self._addressOf(logger),
+        implicitImportDirectory, self._valueOf(qmldirFiles),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4694,19 +4771,6 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         "'void QQmlJSImportVisitor::setScopeName(QQmlJSScope::Ptr &scope, "
         "QQmlJSScope::ScopeType type, const QString &name)': names "
         "'QQmlJSScope::Ptr', which has no cute class yet.")
-
-  @staticmethod
-  def signalHandlers(*__, **_) -> Never:
-    """
-    Qt's 'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
-    QQmlJSImportVisitor::signalHandlers() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImportVisitor.signalHandlers' has no cute function yet. "
-        "Qt's 'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> "
-        "QQmlJSImportVisitor::signalHandlers() const': gives a type Python "
-        "has no way to take yet.")
 
   @staticmethod
   def synthesizeCompilationUnitRuntimeFunctionIndices(*__, **_) -> Never:

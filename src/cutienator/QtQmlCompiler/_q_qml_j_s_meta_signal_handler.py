@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QHash, QStringList
 
 
 class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
@@ -194,7 +194,8 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaSignalHandler::QQmlJSMetaSignalHandler()
     self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN23QQmlJSMetaSignalHandlerC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN23QQmlJSMetaSignalHandlerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaSignalHandler) -> None:
@@ -217,7 +218,8 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
     #      QQmlJSMetaSignalHandler &other)
     self._noteCreation(QQmlJSMetaSignalHandler, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN23QQmlJSMetaSignalHandlerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,3 +240,21 @@ class QQmlJSMetaSignalHandler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>', which
+#  'QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from ..QtQml import QQmlJS
+QHash.createSpecialization(
+    QQmlJS.SourceLocation, QQmlJSMetaSignalHandler, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+    put='ritual_map_put_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+    size='ritual_map_size_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+    key='ritual_map_key_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+    value='ritual_map_value_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+    has='ritual_map_has_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+    get='ritual_map_get_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+    drop='ritual_map_drop_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler',
+)

@@ -142,7 +142,9 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN28QNetworkAccessManagerPrivate20clearConnectionCacheEP21Q'
-        'NetworkAccessManager', CuteMixin._addressOf(manager))
+        'NetworkAccessManager',
+        CuteMixin._addressOf(manager),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

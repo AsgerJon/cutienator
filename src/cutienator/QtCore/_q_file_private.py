@@ -184,7 +184,8 @@ class QFilePrivate(QFileDevicePrivate):
     """
     #  QFilePrivate::QFilePrivate()
     self._noteCreation(QFilePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QFilePrivateC1Ev'))
+        'QtCore', 'ritual_ZN12QFilePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

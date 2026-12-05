@@ -131,7 +131,8 @@ class QVkConvenience(CuteMixin, metaclass=MetaCute):
     """
     #  QVkConvenience::QVkConvenience()
     self._noteCreation(QVkConvenience, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN14QVkConvenienceC1Ev'))
+        'QtOpenGL', 'ritual_ZN14QVkConvenienceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVkConvenience) -> None:
@@ -150,8 +151,8 @@ class QVkConvenience(CuteMixin, metaclass=MetaCute):
     """
     #  QVkConvenience::QVkConvenience(const QVkConvenience &other)
     self._noteCreation(QVkConvenience, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN14QVkConvenienceC1ERKS_',
-        self._valueOf(other)))
+        'QtOpenGL', 'ritual_ZN14QVkConvenienceC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

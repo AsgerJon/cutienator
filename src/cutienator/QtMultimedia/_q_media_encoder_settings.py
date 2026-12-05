@@ -879,7 +879,8 @@ class QMediaEncoderSettings(CuteMixin, metaclass=MetaCute):
     """
     #  QMediaEncoderSettings::QMediaEncoderSettings()
     self._noteCreation(QMediaEncoderSettings, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN21QMediaEncoderSettingsC1Ev'))
+        'QtMultimedia', 'ritual_ZN21QMediaEncoderSettingsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMediaEncoderSettings) -> None:
@@ -902,7 +903,8 @@ class QMediaEncoderSettings(CuteMixin, metaclass=MetaCute):
     #      QMediaEncoderSettings &other)
     self._noteCreation(QMediaEncoderSettings, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN21QMediaEncoderSettingsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

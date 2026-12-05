@@ -152,7 +152,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
       #  QLoggingCategory::AtomicBools::AtomicBools()
       self._noteCreation(
           QLoggingCategory.AtomicBools, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN16QLoggingCategory11AtomicBoolsC1Ev'))
+              'QtCore', 'ritual_ZN16QLoggingCategory11AtomicBoolsC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +290,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
           QLoggingCategory.UnregisteredInitialization,
           lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN16QLoggingCategory26UnregisteredInitializationC1Ev'))
+              'ritual_ZN16QLoggingCategory26UnregisteredInitializationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -322,7 +324,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN16QLoggingCategory26UnregisteredInitializationC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,7 +369,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     """
     #  QLoggingCategory *QLoggingCategory::defaultCategory()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QLoggingCategory15defaultCategoryEv')
+        'QtCore', 'ritual_ZN16QLoggingCategory15defaultCategoryEv',
+    )
     return QLoggingCategory._cuteAt(address)
 
   @staticmethod
@@ -397,7 +402,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     #  CategoryFilter QLoggingCategory::installFilter(CategoryFilter a0)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN16QLoggingCategory13installFilterEPFvPS_E',
-        filter)
+        filter,
+    )
 
   @staticmethod
   @overload(str)
@@ -417,7 +423,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     #  void QLoggingCategory::setFilterRules(const QString &rules)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN16QLoggingCategory14setFilterRulesERK7QString',
-        rules)
+        rules,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -647,7 +654,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     #      severityLevel)
     self._noteCreation(QLoggingCategory, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QLoggingCategoryC1EPKc9QtMsgType',
-        self._bytesOf(category), severityLevel.value))
+        self._bytesOf(category), severityLevel.value,
+    ))
 
   @overload(UnregisteredInitialization, str)
   @overload(UnregisteredInitialization, NoneType)
@@ -679,7 +687,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLoggingCategory, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QLoggingCategoryC1ENS_26UnregisteredInitializationEPKc',
-        self._valueOf(a0), self._bytesOf(category)))
+        self._valueOf(a0), self._bytesOf(category),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

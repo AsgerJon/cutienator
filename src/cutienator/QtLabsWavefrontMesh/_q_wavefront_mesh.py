@@ -157,7 +157,8 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
     #  QString QWavefrontMesh::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsWavefrontMesh', 'ritual_ZN14QWavefrontMesh2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +427,8 @@ class QWavefrontMesh(CuteMixin, metaclass=MetaCute):
     #  QWavefrontMesh::QWavefrontMesh(QObject *parent)
     self._noteCreation(QWavefrontMesh, lambda: Rituals.callFrom(
         'QtLabsWavefrontMesh', 'ritual_ZN14QWavefrontMeshC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

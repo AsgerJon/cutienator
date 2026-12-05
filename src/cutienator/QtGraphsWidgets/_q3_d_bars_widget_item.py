@@ -152,7 +152,8 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
     #  QString Q3DBarsWidgetItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN17Q3DBarsWidgetItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -673,7 +674,8 @@ class Q3DBarsWidgetItem(Q3DGraphsWidgetItem):
     #  Q3DBarsWidgetItem::Q3DBarsWidgetItem(QObject *parent)
     self._noteCreation(Q3DBarsWidgetItem, lambda: Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN17Q3DBarsWidgetItemC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

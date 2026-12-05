@@ -388,3 +388,109 @@ void ritual_set_17QQStyleKitControl15m_writtenStates(
     int value) {
   self->m_writtenStates = QFlags<QQSK::StateFlag>::fromInt(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QQStyleKitControls *QQStyleKitControl::controls() const
+extern "C" Q_DECL_EXPORT
+QQStyleKitControls *ritual_ZNK17QQStyleKitControl8controlsEv(
+    const QQStyleKitControl *self) {
+  return self->controls();
+}
+
+//  QQStyleKitExtendableControlType QQStyleKitControl::controlType() const
+extern "C" Q_DECL_EXPORT
+QQStyleKitExtendableControlType ritual_ZNK17QQStyleKitControl11controlTypeEv(
+    const QQStyleKitControl *self) {
+  return self->controlType();
+}
+
+//  reads the data member QQStyleKitPropertyStorage
+//      QQStyleKitControl::m_storage
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QVariant> *ritual_get_17QQStyleKitControl9m_storage(
+    QQStyleKitControl *self) {
+  return &self->m_storage;
+}
+
+//  writes the data member QQStyleKitPropertyStorage
+//      QQStyleKitControl::m_storage
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQStyleKitControl9m_storage(
+    QQStyleKitControl *self,
+    const QHash<unsigned int, QVariant> *value) {
+  self->m_storage = *value;
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>:
+//      QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>()
+extern "C" Q_DECL_EXPORT
+QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *ritual_map_make_QHash_quint32_QQStyleKitControl_ptr() {
+  return new QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>();
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>: insert(const
+//      Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint32_QQStyleKitControl_ptr(
+    QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *self,
+    QQStyleKitExtendableControlType key,
+    QQStyleKitControl *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint32_QQStyleKitControl_ptr(
+    const QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *self) {
+  return self->size();
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QQStyleKitExtendableControlType ritual_map_key_QHash_quint32_QQStyleKitControl_ptr(
+    const QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>: the value at
+//      a place
+extern "C" Q_DECL_EXPORT
+QQStyleKitControl *ritual_map_value_QHash_quint32_QQStyleKitControl_ptr(
+    const QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint32_QQStyleKitControl_ptr(
+    const QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *self,
+    QQStyleKitExtendableControlType key) {
+  return self->contains(key);
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>: value(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+QQStyleKitControl *ritual_map_get_QHash_quint32_QQStyleKitControl_ptr(
+    const QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *self,
+    QQStyleKitExtendableControlType key) {
+  return self->value(key);
+}
+
+//  QHash<QQStyleKitExtendableControlType, QQStyleKitControl *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint32_QQStyleKitControl_ptr(
+    QHash<QQStyleKitExtendableControlType, QQStyleKitControl *> *self) {
+  delete self;
+}

@@ -56,6 +56,9 @@
     "ritual_get_20QTemporaryFileEngine11unnamedFile": ["bool", "address"],
     "ritual_set_20QTemporaryFileEngine11unnamedFile": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN20QTemporaryFileEngine10initializeERK7QStringjb": [
+      "nothing", "address", "text", "unsigned int", "bool"
     ]
   }
 }

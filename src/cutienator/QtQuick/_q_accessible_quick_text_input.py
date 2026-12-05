@@ -202,7 +202,8 @@ class QAccessibleQuickTextInput(QAccessibleQuickItem, QAccessibleEditableTextInt
     self._noteCreation(QAccessibleQuickTextInput, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN25QAccessibleQuickTextInputC1EP15QQuickTextInput',
-        self._addressOf(textEdit)))
+        self._addressOf(textEdit),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

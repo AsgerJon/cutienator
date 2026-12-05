@@ -138,7 +138,8 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
     #      n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN23QQuickTableViewDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,7 +387,8 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
     self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN23QQuickTableViewDelegateC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickTableViewDelegatePrivate, QQuickItem)
   @overload(QQuickTableViewDelegatePrivate, NoneType)
@@ -420,7 +422,9 @@ class QQuickTableViewDelegate(QQuickItemDelegate):
     self._noteCreation(QQuickTableViewDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN23QQuickTableViewDelegateC1ER30QQuickTableViewDelegatePri'
-        'vateP10QQuickItem', self._addressOf(dd), self._addressOf(parent)))
+        'vateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

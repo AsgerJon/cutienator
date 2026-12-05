@@ -126,7 +126,8 @@ class QAccessibilityHints(QObject):
     #  QString QAccessibilityHints::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN19QAccessibilityHints2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +258,8 @@ class QAccessibilityHints(QObject):
     #  QAccessibilityHints::QAccessibilityHints(QObject *parent)
     self._noteCreation(QAccessibilityHints, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QAccessibilityHintsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

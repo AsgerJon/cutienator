@@ -126,7 +126,9 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtSvg',
         'ritual_ZN14QSvgCssHandler17parseDecltoStringERKN4QCss11Declaration'
-        'E', CuteMixin._valueOf(decl))
+        'E',
+        CuteMixin._valueOf(decl),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +223,8 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgCssHandler::QSvgCssHandler()
     self._noteCreation(QSvgCssHandler, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN14QSvgCssHandlerC1Ev'))
+        'QtSvg', 'ritual_ZN14QSvgCssHandlerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgCssHandler) -> None:
@@ -240,7 +243,8 @@ class QSvgCssHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgCssHandler::QSvgCssHandler(const QSvgCssHandler &other)
     self._noteCreation(QSvgCssHandler, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN14QSvgCssHandlerC1ERKS_', self._valueOf(other)))
+        'QtSvg', 'ritual_ZN14QSvgCssHandlerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

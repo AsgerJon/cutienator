@@ -60,6 +60,7 @@
     ],
     "ritual_set_13PointRenderer10PointGroup9shapePath": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13PointRenderer10PointGroupD1Ev": ["nothing", "address"]
   }
 }

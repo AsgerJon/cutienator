@@ -245,7 +245,8 @@ class QQuickFlickable(QQuickItem):
     #  QString QQuickFlickable::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickFlickable2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1370,7 +1371,8 @@ class QQuickFlickable(QQuickItem):
     #  QQuickFlickable::QQuickFlickable(QQuickItem *parent)
     self._noteCreation(QQuickFlickable, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickFlickableC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickFlickablePrivate, QQuickItem)
   @overload(QQuickFlickablePrivate, NoneType)
@@ -1403,7 +1405,9 @@ class QQuickFlickable(QQuickItem):
     self._noteCreation(QQuickFlickable, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN15QQuickFlickableC1ER22QQuickFlickablePrivateP10QQuickIte'
-        'm', self._addressOf(dd), self._addressOf(parent)))
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1810,3 +1810,118 @@ void ritual_own_ZN12QQmlTypeData14scriptImportedERK14QQmlRefPointerI14QQmlScript
       *nameSpace,
       *qualifier);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/qqmlerror.h>
+
+//  bool QQmlTypeData::tryLoadFromDiskCache()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QQmlTypeData20tryLoadFromDiskCacheEv(QQmlTypeData *self) {
+  return self->tryLoadFromDiskCache();
+}
+
+//  bool QQmlTypeData::loadFromDiskCache(const
+//      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QQmlTypeData17loadFromDiskCacheERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE(
+    QQmlTypeData *self,
+    const QQmlRefPointer<QV4::CompiledData::CompilationUnit> *unit) {
+  return self->loadFromDiskCache(*unit);
+}
+
+//  bool QQmlTypeData::loadFromSource()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QQmlTypeData14loadFromSourceEv(QQmlTypeData *self) {
+  return self->loadFromSource();
+}
+
+//  void QQmlTypeData::restoreIR(const
+//      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &unit)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QQmlTypeData9restoreIRERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE(
+    QQmlTypeData *self,
+    const QQmlRefPointer<QV4::CompiledData::CompilationUnit> *unit) {
+  self->restoreIR(*unit);
+}
+
+//  void QQmlTypeData::continueLoadFromIR()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QQmlTypeData18continueLoadFromIREv(QQmlTypeData *self) {
+  self->continueLoadFromIR();
+}
+
+//  bool QQmlTypeData::resolveTypes()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QQmlTypeData12resolveTypesEv(QQmlTypeData *self) {
+  return self->resolveTypes();
+}
+
+//  QQmlError
+//      QQmlTypeData::buildTypeResolutionCaches(QQmlRefPointer<QQmlTypeNameCa
+//      che> *typeNameCache, QV4::CompiledData::ResolvedTypeReferenceMap
+//      *resolvedTypeCache) const
+extern "C" Q_DECL_EXPORT
+QQmlError *ritual_ZNK12QQmlTypeData25buildTypeResolutionCachesEP14QQmlRefPointerI17QQmlTypeNameCacheEPN3QV412CompiledData24ResolvedTypeReferenceMapE(
+    const QQmlTypeData *self,
+    QQmlRefPointer<QQmlTypeNameCache> *typeNameCache,
+    QV4::CompiledData::ResolvedTypeReferenceMap *resolvedTypeCache) {
+  return new QQmlError(
+      self->buildTypeResolutionCaches(
+          typeNameCache,
+          resolvedTypeCache));
+}
+
+//  bool QQmlTypeData::resolveType(const QString &typeName, QTypeRevision
+//      &version, TypeReference &ref, int lineNumber, int columnNumber, bool
+//      reportErrors, QQmlType::RegistrationType registrationType, bool
+//      *typeRecursionDetected)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QQmlTypeData11resolveTypeERK7QStringR13QTypeRevisionRNS_13TypeReferenceEiibN8QQmlType16RegistrationTypeEPb(
+    QQmlTypeData *self,
+    const QString *typeName,
+    QTypeRevision *version,
+    QQmlTypeData::TypeReference *ref,
+    int lineNumber,
+    int columnNumber,
+    bool reportErrors,
+    QQmlType::RegistrationType registrationType,
+    bool *typeRecursionDetected) {
+  return self->resolveType(
+      *typeName,
+      *version,
+      *ref,
+      lineNumber,
+      columnNumber,
+      reportErrors,
+      registrationType,
+      typeRecursionDetected);
+}
+
+//  bool QQmlTypeData::loadImplicitImport()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QQmlTypeData18loadImplicitImportEv(QQmlTypeData *self) {
+  return self->loadImplicitImport();
+}
+
+//  bool QQmlTypeData::rebuildFromSource()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN12QQmlTypeData17rebuildFromSourceEv(QQmlTypeData *self) {
+  return self->rebuildFromSource();
+}
+
+//  reads the data member QSet<QString> QQmlTypeData::m_namespaces
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_12QQmlTypeData12m_namespaces(QQmlTypeData *self) {
+  return &self->m_namespaces;
+}
+
+//  writes the data member QSet<QString> QQmlTypeData::m_namespaces
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData12m_namespaces(
+    QQmlTypeData *self,
+    const QSet<QString> *value) {
+  self->m_namespaces = *value;
+}

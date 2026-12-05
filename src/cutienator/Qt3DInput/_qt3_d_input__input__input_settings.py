@@ -135,7 +135,8 @@ class InputSettings(Qt3DInput.Input.BackendNode):
     """
     #  Qt3DInput::Input::InputSettings::InputSettings()
     self._noteCreation(InputSettings, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13InputSettingsC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13InputSettingsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,7 +125,9 @@ class QQuickLabsPlatformMenuItemGroup(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformMenuItemGroup11items_countEP16QQmlLis'
-        'tPropertyI26QQuickLabsPlatformMenuItemE', prop)
+        'tPropertyI26QQuickLabsPlatformMenuItemE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -166,7 +168,9 @@ class QQuickLabsPlatformMenuItemGroup(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLabsPlatform',
         'ritual_ZN31QQuickLabsPlatformMenuItemGroup8items_atEP16QQmlListPro'
-        'pertyI26QQuickLabsPlatformMenuItemEx', prop, index)
+        'pertyI26QQuickLabsPlatformMenuItemEx',
+        prop, index,
+    )
     from . import QQuickLabsPlatformMenuItem
     return QQuickLabsPlatformMenuItem._cuteAt(address)
 

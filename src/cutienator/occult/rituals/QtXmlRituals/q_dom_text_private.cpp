@@ -1108,3 +1108,23 @@ void ritual_own_ZNK15QDomTextPrivate4saveER11QTextStreamii(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  QDomTextPrivate *QDomTextPrivate::splitText(int offset)
+extern "C" Q_DECL_EXPORT
+QDomTextPrivate *ritual_ZN15QDomTextPrivate9splitTextEi(
+    QDomTextPrivate *self,
+    int offset) {
+  return self->splitText(offset);
+}
+#endif  // QT_CONFIG(dom)
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

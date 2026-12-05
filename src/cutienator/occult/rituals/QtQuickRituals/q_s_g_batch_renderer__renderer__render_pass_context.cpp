@@ -149,3 +149,14 @@ void ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext15timeUploadAlpha(
     quint64 value) {
   self->timeUploadAlpha = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGBatchRenderer::Renderer::RenderPassContext::~RenderPassContext()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextD1Ev(
+    QSGBatchRenderer::Renderer::RenderPassContext *self) {
+  delete self;
+}

@@ -326,3 +326,18 @@ extern "C" Q_DECL_EXPORT
 QV4::Heap::DateCtor *ritual_ZNK3QV48DateCtor1dEv(const QV4::DateCtor *self) {
   return self->d();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ReturnedValue QV4::DateCtor::virtualCall(const FunctionObject *f, const
+//      Value *thisObject, const Value *argv, int a3)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV48DateCtor11virtualCallEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *f,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int a3) {
+  return QV4::DateCtor::virtualCall(f, thisObject, argv, a3);
+}

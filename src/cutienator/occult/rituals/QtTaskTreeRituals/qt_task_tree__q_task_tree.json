@@ -56,6 +56,19 @@
     ],
     "ritual_ZN10QtTaskTree9QTaskTree5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree9QTaskTree11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10QtTaskTree9QTaskTreeD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree9QTaskTree11runBlockingERK7QFutureIvE": [
+      "int", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupERK7QFutureIvE": [
+      "int", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree9QTaskTree19setupStorageHandlerERKNS_11StorageBaseERKSt8functionIFvPvEES9_": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

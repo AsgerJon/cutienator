@@ -1525,3 +1525,17 @@ QObject *ritual_own_ZNK13QWidgetWindow11focusObjectEv(
     const QWidgetWindow *self) {
   return self->QWidgetWindow::focusObject();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(draganddrop)
+//  void QWidgetWindow::handleDragMoveEvent(QDragMoveEvent *a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QWidgetWindow19handleDragMoveEventEP14QDragMoveEvent(
+    QWidgetWindow *self,
+    QDragMoveEvent *a0) {
+  self->handleDragMoveEvent(a0);
+}
+#endif  // QT_CONFIG(draganddrop)

@@ -264,7 +264,9 @@ class QOpenGLFunctions_2_1(QAbstractOpenGLFunctions):
     return Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN20QOpenGLFunctions_2_119isContextCompatibleEP14QOpenGLCon'
-        'text', CuteMixin._addressOf(context))
+        'text',
+        CuteMixin._addressOf(context),
+    )
 
   @staticmethod
   def versionProfile() -> QOpenGLVersionProfile:
@@ -284,7 +286,8 @@ class QOpenGLFunctions_2_1(QAbstractOpenGLFunctions):
     """
     #  QOpenGLVersionProfile QOpenGLFunctions_2_1::versionProfile()
     address = Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_2_114versionProfileEv')
+        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_2_114versionProfileEv',
+    )
     from . import QOpenGLVersionProfile
     return QOpenGLVersionProfile._cuteOwning(address)
 
@@ -813,7 +816,8 @@ class QOpenGLFunctions_2_1(QAbstractOpenGLFunctions):
     """
     #  QOpenGLFunctions_2_1::QOpenGLFunctions_2_1()
     self._noteCreation(QOpenGLFunctions_2_1, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_2_1C1Ev'))
+        'QtOpenGL', 'ritual_ZN20QOpenGLFunctions_2_1C1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

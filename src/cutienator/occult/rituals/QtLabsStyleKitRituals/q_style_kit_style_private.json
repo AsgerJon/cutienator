@@ -101,6 +101,15 @@
     "ritual_get_21QStyleKitStylePrivate9stylePath": ["text", "address"],
     "ritual_set_21QStyleKitStylePrivate9stylePath": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZNK21QStyleKitStylePrivate18drawStyledItemRectEPK28QQStyleKitDelegatePropertiesRK6QRectFP8QPainter": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_21QStyleKitStylePrivate26subElementAnimationReaders": [
+      "address", "address"
+    ],
+    "ritual_set_21QStyleKitStylePrivate26subElementAnimationReaders": [
+      "nothing", "address", "address"
     ]
   }
 }

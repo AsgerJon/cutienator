@@ -2792,3 +2792,36 @@ void ritual_set_29QHttpNetworkConnectionChannel5proxy(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+#if !defined(QT_NO_SSL)
+//  reads the data member std::optional<QSslConfiguration>
+//      QHttpNetworkConnectionChannel::sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_29QHttpNetworkConnectionChannel16sslConfiguration(
+    QHttpNetworkConnectionChannel *self) {
+  return [](std::optional<QSslConfiguration> given) -> QSslConfiguration * {
+    return given ? new QSslConfiguration(std::move(*given)) : nullptr;
+  }(self->sslConfiguration);
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member std::optional<QSslConfiguration>
+//      QHttpNetworkConnectionChannel::sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel16sslConfiguration(
+    QHttpNetworkConnectionChannel *self,
+    const QSslConfiguration *value) {
+  self->sslConfiguration = value ? std::optional<QSslConfiguration>(*value) : std::optional<QSslConfiguration>();
+}
+#endif  // !defined(QT_NO_SSL)
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

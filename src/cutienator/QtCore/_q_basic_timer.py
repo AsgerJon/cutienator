@@ -190,7 +190,8 @@ class QBasicTimer(CuteMixin, metaclass=MetaCute):
     """
     #  QBasicTimer::QBasicTimer()
     self._noteCreation(QBasicTimer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QBasicTimerC1Ev'))
+        'QtCore', 'ritual_ZN11QBasicTimerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

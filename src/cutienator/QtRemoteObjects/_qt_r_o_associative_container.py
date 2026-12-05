@@ -378,7 +378,8 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
     """
     #  QtROAssociativeContainer::QtROAssociativeContainer()
     self._noteCreation(QtROAssociativeContainer, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN24QtROAssociativeContainerC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN24QtROAssociativeContainerC1Ev',
+    ))
 
   @overload(WAIT['QtMetaContainerPrivate.Association'])
   def __init__(self, map: QtMetaContainerPrivate.Association) -> None:
@@ -402,7 +403,9 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QtROAssociativeContainer, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN24QtROAssociativeContainerC1ERKN22QtMetaContainerPrivate1'
-        '1AssociationE', self._valueOf(map)))
+        '1AssociationE',
+        self._valueOf(map),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QtROAssociativeContainer) -> None:
@@ -425,7 +428,8 @@ class QtROAssociativeContainer(CuteMixin, metaclass=MetaCute):
     #      QtROAssociativeContainer &other)
     self._noteCreation(QtROAssociativeContainer, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN24QtROAssociativeContainerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

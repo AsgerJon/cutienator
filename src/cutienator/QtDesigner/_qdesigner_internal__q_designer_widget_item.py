@@ -150,7 +150,8 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QLayout, QWidget)
@@ -200,7 +201,8 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem5checkEPK7QLayou'
         'tP7QWidgetP6QFlagsIN2Qt11OrientationEE',
         CuteMixin._addressOf(layout), CuteMixin._addressOf(w),
-        ptrToOrientations)
+        ptrToOrientations,
+    )
 
   @staticmethod
   def install() -> None:
@@ -213,7 +215,8 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     #  void qdesigner_internal::QDesignerWidgetItem::install()
     Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem7installEv')
+        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem7installEv',
+    )
 
   @staticmethod
   def deinstall() -> None:
@@ -226,7 +229,8 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     #  void qdesigner_internal::QDesignerWidgetItem::deinstall()
     Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem9deinstallEv')
+        'ritual_ZN18qdesigner_internal19QDesignerWidgetItem9deinstallEv',
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -262,7 +266,8 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem11isContainerEPK'
         '28QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w))
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
+    )
 
   @staticmethod
   @overload(QLayout, QWidget)
@@ -297,8 +302,9 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItem16subjectToStret'
-        'chEPK7QLayoutP7QWidget', CuteMixin._addressOf(layout),
-        CuteMixin._addressOf(w))
+        'chEPK7QLayoutP7QWidget',
+        CuteMixin._addressOf(layout), CuteMixin._addressOf(w),
+    )
 
   @overload()
   def subjectToStretch(self) -> bool:
@@ -747,7 +753,8 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19QDesignerWidgetItemC1EPK7QLayoutP7Q'
         'Widget6QFlagsIN2Qt11OrientationEE',
-        self._addressOf(containingLayout), self._addressOf(w), o.value))
+        self._addressOf(containingLayout), self._addressOf(w), o.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

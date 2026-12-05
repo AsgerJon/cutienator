@@ -142,7 +142,9 @@ class ReferenceObject(QV4.Heap.Object, QV4.Heap.ReferenceObjectData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap15ReferenceObject11markObjectsEPNS0_4BaseEPNS_9M'
-        'arkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'arkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

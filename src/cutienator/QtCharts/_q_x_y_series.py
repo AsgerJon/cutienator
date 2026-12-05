@@ -14,13 +14,13 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QPointF
+  from ..QtCore import QMetaObject, QPointF, QVariant
   from ..QtGui import QBrush, QColor, QFont, QImage, QLinearGradient, QPen
   from . import QXYSeriesPrivate
 else:
@@ -34,6 +34,7 @@ else:
   QLinearGradient = WAIT['QLinearGradient']
   QPen = WAIT['QPen']
   QPointF = WAIT['QPointF']
+  QVariant = WAIT['QVariant']
   QXYSeriesPrivate = WAIT['QXYSeriesPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -53,7 +54,7 @@ class QXYSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QXYSeries that has a ritual and that Python can call
-  so far, 85 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
+  so far, 87 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
   'removePoints', 'insert', 'clear', 'count', 'points', 'pointsVector', 'at',
   '__lshift__', 'setPen', 'pen', 'setBrush', 'brush', 'setColor', 'color',
   'setSelectedColor', 'selectedColor', 'setPointsVisible', 'pointsVisible',
@@ -67,9 +68,10 @@ class QXYSeries(QAbstractSeries):
   'setMarkerSize', 'markerSize', 'setBestFitLineVisible',
   'bestFitLineVisible', 'setBestFitLinePen', 'bestFitLinePen',
   'setBestFitLineColor', 'bestFitLineColor', 'clearPointConfiguration',
-  'clearPointsConfiguration', 'sizeBy', 'colorBy', 'clicked', 'hovered',
-  'pressed', 'released', 'doubleClicked', 'pointReplaced', 'pointRemoved',
-  'pointAdded', 'colorChanged', 'selectedColorChanged', 'pointsReplaced',
+  'clearPointsConfiguration', 'setPointConfiguration', 'pointConfiguration',
+  'sizeBy', 'colorBy', 'clicked', 'hovered', 'pressed', 'released',
+  'doubleClicked', 'pointReplaced', 'pointRemoved', 'pointAdded',
+  'colorChanged', 'selectedColorChanged', 'pointsReplaced',
   'pointLabelsFormatChanged', 'pointLabelsVisibilityChanged',
   'pointLabelsFontChanged', 'pointLabelsColorChanged',
   'pointLabelsClippingChanged', 'pointsRemoved', 'penChanged',
@@ -95,19 +97,12 @@ class QXYSeries(QAbstractSeries):
   - Qt's 'void QXYSeries::clearPointsConfiguration(const PointConfiguration
     key)': takes a type Python has no way to hand over yet.
   - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
-    QHash<PointConfiguration, QVariant> &configuration)': names
-    'QHash<QXYSeries::PointConfiguration, QVariant>', which has no cute class
-    yet.
-  - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
     PointConfiguration key, const QVariant &value)': takes a type Python has
     no way to hand over yet.
   - Qt's 'void QXYSeries::setPointsConfiguration(const QHash<int,
     QHash<QXYSeries::PointConfiguration, QVariant>> &pointsConfiguration)':
     names 'QHash<int, QHash<QXYSeries::PointConfiguration, QVariant>>', which
     has no cute class yet.
-  - Qt's 'QHash<PointConfiguration, QVariant>
-    QXYSeries::pointConfiguration(const int index) const': gives a type
-    Python has no way to take yet.
   - Qt's 'PointsConfigurationHash QXYSeries::pointsConfiguration() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QXYSeries::pointsConfigurationChanged(const
@@ -135,10 +130,9 @@ class QXYSeries(QAbstractSeries):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QXYSeries that has no cute function yet,
-    'bestFitLineEquation', 'pointConfiguration', 'pointsConfiguration',
-    'pointsConfigurationChanged', 'setPointConfiguration',
-    'setPointsConfiguration', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'bestFitLineEquation', 'pointsConfiguration',
+    'pointsConfigurationChanged', 'setPointsConfiguration', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QXYSeries, each a class in here as in C++,
@@ -199,8 +193,9 @@ class QXYSeries(QAbstractSeries):
     """
     #  QString QXYSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN9QXYSeries2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCharts', 'ritual_ZN9QXYSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -612,6 +607,37 @@ class QXYSeries(QAbstractSeries):
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
+  @overload(int)
+  def pointConfiguration(
+      self,
+      index: int,
+  ) -> QHash[PointConfiguration, QVariant]:
+    """
+    Calls Qt's 'QHash<PointConfiguration, QVariant>
+    QXYSeries::pointConfiguration(const int index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseries.html#pointConfiguration
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QHash[PointConfiguration, QVariant]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<PointConfiguration, QVariant>
+    #      QXYSeries::pointConfiguration(const int index) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QXYSeries18pointConfigurationEi', index,
+    )
+    from ..QtCore import QVariant
+    return QHash[QXYSeries.PointConfiguration, QVariant]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -948,6 +974,38 @@ class QXYSeries(QAbstractSeries):
         self._valueOf(color),
     )
 
+  @overload(int, QHash[PointConfiguration, QVariant])
+  def setPointConfiguration(
+      self,
+      index: int,
+      configuration: QHash[PointConfiguration, QVariant],
+  ) -> None:
+    """
+    Calls Qt's 'void QXYSeries::setPointConfiguration(const int index, const
+    QHash<PointConfiguration, QVariant> &configuration)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseries.html#setPointConfiguration
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    configuration : QHash[PointConfiguration, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QXYSeries::setPointConfiguration(const int index, const
+    #      QHash<PointConfiguration, QVariant> &configuration)
+    self.uglySide.call(
+        'ritual_ZN9QXYSeries21setPointConfigurationEiRK5QHashINS_18PointCon'
+        'figurationE8QVariantE',
+        index, self._valueOf(configuration),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1053,7 +1111,8 @@ class QXYSeries(QAbstractSeries):
     #  QXYSeries::QXYSeries(QXYSeriesPrivate &d, QObject *parent)
     self._noteCreation(QXYSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2097,19 +2156,6 @@ class QXYSeries(QAbstractSeries):
         "const': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def pointConfiguration(*__, **_) -> Never:
-    """
-    Qt's 'QHash<PointConfiguration, QVariant>
-    QXYSeries::pointConfiguration(const int index) const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.pointConfiguration' has no cute function yet. Qt's "
-        "'QHash<PointConfiguration, QVariant> "
-        "QXYSeries::pointConfiguration(const int index) const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def pointsConfiguration(*__, **_) -> Never:
     """
     Qt's 'PointsConfigurationHash QXYSeries::pointsConfiguration() const':
@@ -2134,26 +2180,6 @@ class QXYSeries(QAbstractSeries):
         "'QXYSeries::PointsConfigurationHash', which has no cute class yet.")
 
   @staticmethod
-  def setPointConfiguration(*__, **_) -> Never:
-    """
-    - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
-      QHash<PointConfiguration, QVariant> &configuration)': names
-      'QHash<QXYSeries::PointConfiguration, QVariant>', which has no cute
-      class yet.
-    - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
-      PointConfiguration key, const QVariant &value)': takes a type Python
-      has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeries.setPointConfiguration' has no cute function yet. Qt's "
-        "'void QXYSeries::setPointConfiguration(const int index, const "
-        "QHash<PointConfiguration, QVariant> &configuration)': names "
-        "'QHash<QXYSeries::PointConfiguration, QVariant>', which has no "
-        "cute class yet. Qt's 'void QXYSeries::setPointConfiguration(const "
-        "int index, const PointConfiguration key, const QVariant &value)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def setPointsConfiguration(*__, **_) -> Never:
     """
     Qt's 'void QXYSeries::setPointsConfiguration(const QHash<int,
@@ -2168,3 +2194,21 @@ class QXYSeries(QAbstractSeries):
         "&pointsConfiguration)': names 'QHash<int, "
         "QHash<QXYSeries::PointConfiguration, QVariant>>', which has no "
         "cute class yet.")
+
+
+#  Qt's 'QHash<QXYSeries::PointConfiguration, QVariant>', which
+#  'QHash[QXYSeries.PointConfiguration, QVariant]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+from ..QtCore import QVariant
+QHash.createSpecialization(
+    QXYSeries.PointConfiguration, QVariant, 'value',
+    keyCrossing='enum',
+    make='ritual_map_make_QHash_QXYSeries__PointConfiguration_QVariant',
+    put='ritual_map_put_QHash_QXYSeries__PointConfiguration_QVariant',
+    size='ritual_map_size_QHash_QXYSeries__PointConfiguration_QVariant',
+    key='ritual_map_key_QHash_QXYSeries__PointConfiguration_QVariant',
+    value='ritual_map_value_QHash_QXYSeries__PointConfiguration_QVariant',
+    has='ritual_map_has_QHash_QXYSeries__PointConfiguration_QVariant',
+    get='ritual_map_get_QHash_QXYSeries__PointConfiguration_QVariant',
+    drop='ritual_map_drop_QHash_QXYSeries__PointConfiguration_QVariant',
+)

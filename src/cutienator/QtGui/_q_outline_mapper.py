@@ -388,7 +388,8 @@ class QOutlineMapper(CuteMixin, metaclass=MetaCute):
     """
     #  QOutlineMapper::QOutlineMapper()
     self._noteCreation(QOutlineMapper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QOutlineMapperC1Ev'))
+        'QtGui', 'ritual_ZN14QOutlineMapperC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

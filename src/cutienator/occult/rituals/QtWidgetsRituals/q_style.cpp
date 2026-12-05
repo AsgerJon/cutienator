@@ -1303,3 +1303,70 @@ void ritual_own_ZN6QStyle6polishER8QPalette(
     QPalette *palette) {
   self->QStyle::polish(*palette);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+
+//  QHash<QStyle::SubControl, QRect>: QHash<QStyle::SubControl, QRect>()
+extern "C" Q_DECL_EXPORT
+QHash<QStyle::SubControl, QRect> *ritual_map_make_QHash_QStyle__SubControl_QRect() {
+  return new QHash<QStyle::SubControl, QRect>();
+}
+
+//  QHash<QStyle::SubControl, QRect>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QStyle__SubControl_QRect(
+    QHash<QStyle::SubControl, QRect> *self,
+    QStyle::SubControl key,
+    const QRect *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QStyle::SubControl, QRect>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QStyle__SubControl_QRect(
+    const QHash<QStyle::SubControl, QRect> *self) {
+  return self->size();
+}
+
+//  QHash<QStyle::SubControl, QRect>: the key at a place
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_map_key_QHash_QStyle__SubControl_QRect(
+    const QHash<QStyle::SubControl, QRect> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QStyle::SubControl, QRect>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRect *ritual_map_value_QHash_QStyle__SubControl_QRect(
+    const QHash<QStyle::SubControl, QRect> *self,
+    long long index) {
+  return new QRect(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QStyle::SubControl, QRect>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QStyle__SubControl_QRect(
+    const QHash<QStyle::SubControl, QRect> *self,
+    QStyle::SubControl key) {
+  return self->contains(key);
+}
+
+//  QHash<QStyle::SubControl, QRect>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRect *ritual_map_get_QHash_QStyle__SubControl_QRect(
+    const QHash<QStyle::SubControl, QRect> *self,
+    QStyle::SubControl key) {
+  return new QRect(self->value(key));
+}
+
+//  QHash<QStyle::SubControl, QRect>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QStyle__SubControl_QRect(
+    QHash<QStyle::SubControl, QRect> *self) {
+  delete self;
+}

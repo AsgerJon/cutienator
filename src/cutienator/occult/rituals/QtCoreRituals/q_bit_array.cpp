@@ -408,3 +408,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_9QBitArray1d(QBitArray *self, const QByteArray *value) {
   self->d = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QBitArray>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QBitArray> *ritual_list_make_QBitArray() {
+  return new QList<QBitArray>();
+}
+
+//  void QList<QBitArray>::append(const QBitArray &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QBitArray(
+    QList<QBitArray> *self,
+    const QBitArray *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QBitArray>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QBitArray(const QList<QBitArray> *self) {
+  return self->size();
+}
+
+//  const QBitArray &QList<QBitArray>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QBitArray *ritual_list_at_QBitArray(
+    const QList<QBitArray> *self,
+    long long index) {
+  return new QBitArray(self->at(index));
+}
+
+//  QList<QBitArray>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QBitArray(QList<QBitArray> *self) {
+  delete self;
+}

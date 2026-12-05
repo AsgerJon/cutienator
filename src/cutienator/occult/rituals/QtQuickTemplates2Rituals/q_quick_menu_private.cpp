@@ -1316,3 +1316,30 @@ void ritual_set_17QQuickMenuPrivate20lastDevicePixelRatio(
 }
 
 #endif  // QT_CONFIG(qml_object_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+
+#if QT_CONFIG(qml_object_model)
+
+//  reads the data member QSet<QQuickItem *>
+//      QQuickMenuPrivate::collapsedSeparators
+extern "C" Q_DECL_EXPORT
+QSet<QQuickItem *> *ritual_get_17QQuickMenuPrivate19collapsedSeparators(
+    QQuickMenuPrivate *self) {
+  return &self->collapsedSeparators;
+}
+
+//  writes the data member QSet<QQuickItem *>
+//      QQuickMenuPrivate::collapsedSeparators
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate19collapsedSeparators(
+    QQuickMenuPrivate *self,
+    const QSet<QQuickItem *> *value) {
+  self->collapsedSeparators = *value;
+}
+
+#endif  // QT_CONFIG(qml_object_model)

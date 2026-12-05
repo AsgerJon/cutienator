@@ -124,7 +124,8 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTheme *QQuickTheme::instance()
     address = Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN11QQuickTheme8instanceEv')
+        'QtQuickTemplates2', 'ritual_ZN11QQuickTheme8instanceEv',
+    )
     return QQuickTheme._cuteAt(address)
 
   @staticmethod
@@ -150,7 +151,8 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
     #  QFont QQuickTheme::font(Scope scope)
     address = Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN11QQuickTheme4fontENS_5ScopeE',
-        scope.value)
+        scope.value,
+    )
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
 
@@ -177,7 +179,8 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
     #  QPalette QQuickTheme::palette(Scope scope)
     address = Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN11QQuickTheme7paletteENS_5ScopeE',
-        scope.value)
+        scope.value,
+    )
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
@@ -321,7 +324,8 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTheme::QQuickTheme()
     self._noteCreation(QQuickTheme, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN11QQuickThemeC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN11QQuickThemeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

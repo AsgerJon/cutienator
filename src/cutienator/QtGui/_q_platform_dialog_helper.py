@@ -213,7 +213,8 @@ class QPlatformDialogHelper(QObject):
     #  QString QPlatformDialogHelper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN21QPlatformDialogHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(StyleHint)
@@ -244,7 +245,8 @@ class QPlatformDialogHelper(QObject):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QPlatformDialogHelper16defaultStyleHintENS_9StyleHintE',
-        hint.value)
+        hint.value,
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -287,7 +289,9 @@ class QPlatformDialogHelper(QObject):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QPlatformDialogHelper12buttonLayoutEN2Qt11OrientationEN'
-        'S_12ButtonLayoutE', orientation.value, policy.value)
+        'S_12ButtonLayoutE',
+        orientation.value, policy.value,
+    )
 
   @staticmethod
   @overload(StandardButton)
@@ -317,7 +321,8 @@ class QPlatformDialogHelper(QObject):
     return QPlatformDialogHelper.ButtonRole(Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QPlatformDialogHelper10buttonRoleENS_14StandardButtonE',
-        button.value))
+        button.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +466,8 @@ class QPlatformDialogHelper(QObject):
     """
     #  QPlatformDialogHelper::QPlatformDialogHelper()
     self._noteCreation(QPlatformDialogHelper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QPlatformDialogHelperC1Ev'))
+        'QtGui', 'ritual_ZN21QPlatformDialogHelperC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

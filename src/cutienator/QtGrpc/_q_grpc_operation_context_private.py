@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObjectPrivate
+from ..QtCore import QHash, QMultiHash, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,8 +43,9 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
   that Python can call so far, 1 name in all: 'q_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QGrpcOperationContextPrivate that Python can read
-  are attributes, 4 in all: 'descriptor', 'options', 'responseMetaType',
-  'operationId'; see the section 'NAMESPACE'.
+  are attributes, 7 in all: 'descriptor', 'options', 'responseMetaType',
+  'serverInitialMetadata', 'deprServerInitialMetadata',
+  'serverTrailingMetadata', 'operationId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,6 +104,9 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
   descriptor = Field()
   options = Field()
   responseMetaType = Field()
+  serverInitialMetadata = Field()
+  deprServerInitialMetadata = Field()
+  serverTrailingMetadata = Field()
   operationId = Field()
 
   #  Virtual Variables
@@ -160,6 +164,58 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
     )
     from ..QtCore import QMetaType
     return QMetaType._cuteInside(address, self)
+
+  @serverInitialMetadata.GET
+  def _getServerInitialMetadata(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QGrpcOperationContextPrivate::serverInitialMetadata' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGrpcOperationContextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMultiHash<QByteArray, QByteArray>
+    #      QGrpcOperationContextPrivate::serverInitialMetadata
+    address = self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate21serverInitialMetadata',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteInside(address, self)
+
+  @deprServerInitialMetadata.GET
+  def _getDeprServerInitialMetadata(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, QByteArray>
+    QGrpcOperationContextPrivate::deprServerInitialMetadata' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGrpcOperationContextPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHash<QByteArray, QByteArray>
+    #      QGrpcOperationContextPrivate::deprServerInitialMetadata
+    address = self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate25deprServerInitialMetada'
+        'ta',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteInside(address, self)
+
+  @serverTrailingMetadata.GET
+  def _getServerTrailingMetadata(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QGrpcOperationContextPrivate::serverTrailingMetadata' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGrpcOperationContextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMultiHash<QByteArray, QByteArray>
+    #      QGrpcOperationContextPrivate::serverTrailingMetadata
+    address = self.uglySide.call(
+        'ritual_get_28QGrpcOperationContextPrivate22serverTrailingMetadata',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteInside(address, self)
 
   @operationId.GET
   def _getOperationId(self) -> int:
@@ -224,6 +280,76 @@ class QGrpcOperationContextPrivate(QObjectPrivate):
     #      QGrpcOperationContextPrivate::responseMetaType
     self.uglySide.call(
         'ritual_set_28QGrpcOperationContextPrivate16responseMetaType',
+        self._valueOf(value),
+    )
+
+  @serverInitialMetadata.SET
+  def _setServerInitialMetadata(
+      self,
+      value: QMultiHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QGrpcOperationContextPrivate::serverInitialMetadata'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QMultiHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'serverInitialMetadata', value, QMultiHash[QByteArray, QByteArray])
+    #  writes the data member QMultiHash<QByteArray, QByteArray>
+    #      QGrpcOperationContextPrivate::serverInitialMetadata
+    self.uglySide.call(
+        'ritual_set_28QGrpcOperationContextPrivate21serverInitialMetadata',
+        self._valueOf(value),
+    )
+
+  @deprServerInitialMetadata.SET
+  def _setDeprServerInitialMetadata(
+      self,
+      value: QHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, QByteArray>
+    QGrpcOperationContextPrivate::deprServerInitialMetadata'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'deprServerInitialMetadata', value, QHash[QByteArray, QByteArray])
+    #  writes the data member QHash<QByteArray, QByteArray>
+    #      QGrpcOperationContextPrivate::deprServerInitialMetadata
+    self.uglySide.call(
+        'ritual_set_28QGrpcOperationContextPrivate25deprServerInitialMetada'
+        'ta',
+        self._valueOf(value),
+    )
+
+  @serverTrailingMetadata.SET
+  def _setServerTrailingMetadata(
+      self,
+      value: QMultiHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QGrpcOperationContextPrivate::serverTrailingMetadata'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QMultiHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'serverTrailingMetadata', value, QMultiHash[QByteArray, QByteArray])
+    #  writes the data member QMultiHash<QByteArray, QByteArray>
+    #      QGrpcOperationContextPrivate::serverTrailingMetadata
+    self.uglySide.call(
+        'ritual_set_28QGrpcOperationContextPrivate22serverTrailingMetadata',
         self._valueOf(value),
     )
 

@@ -129,7 +129,8 @@ class QSvgLinearEasing(QSvgEasingInterface):
     """
     #  QSvgLinearEasing::QSvgLinearEasing()
     self._noteCreation(QSvgLinearEasing, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN16QSvgLinearEasingC1Ev'))
+        'QtSvg', 'ritual_ZN16QSvgLinearEasingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

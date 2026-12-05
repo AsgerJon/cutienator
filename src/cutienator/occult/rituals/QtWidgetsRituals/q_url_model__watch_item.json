@@ -18,6 +18,7 @@
     "ritual_list_at_QUrlModel__WatchItem": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QUrlModel__WatchItem": ["nothing", "address"]
+    "ritual_list_drop_QUrlModel__WatchItem": ["nothing", "address"],
+    "ritual_ZN9QUrlModel9WatchItemD1Ev": ["nothing", "address"]
   }
 }

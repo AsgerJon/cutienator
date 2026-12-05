@@ -230,3 +230,33 @@ void ritual_set_16QDateTimePattern10m_calendar(
 
 #endif  // QT_CONFIG(datestring)
 #endif  // QT_CONFIG(datestring)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(datestring)
+#if QT_CONFIG(datestring)
+
+//  reads the data member std::optional<int> QDateTimePattern::m_baseYear
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_16QDateTimePattern10m_baseYear(
+    QDateTimePattern *self) {
+  static thread_local long long held;
+  return [](const std::optional<int> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_baseYear);
+}
+
+//  writes the data member std::optional<int> QDateTimePattern::m_baseYear
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePattern10m_baseYear(
+    QDateTimePattern *self,
+    const long long *value) {
+  self->m_baseYear = value ? std::optional<int>(static_cast<int>(*value)) : std::optional<int>();
+}
+
+#endif  // QT_CONFIG(datestring)
+#endif  // QT_CONFIG(datestring)

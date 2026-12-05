@@ -152,3 +152,26 @@ void ritual_set_23QRemoteObjectSourceBase7Private4root(
     QRemoteObjectRootSource *value) {
   self->root = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QSet<QString>
+//      QRemoteObjectSourceBase::Private::sentTypes
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_23QRemoteObjectSourceBase7Private9sentTypes(
+    QRemoteObjectSourceBase::Private *self) {
+  return &self->sentTypes;
+}
+
+//  writes the data member QSet<QString>
+//      QRemoteObjectSourceBase::Private::sentTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRemoteObjectSourceBase7Private9sentTypes(
+    QRemoteObjectSourceBase::Private *self,
+    const QSet<QString> *value) {
+  self->sentTypes = *value;
+}

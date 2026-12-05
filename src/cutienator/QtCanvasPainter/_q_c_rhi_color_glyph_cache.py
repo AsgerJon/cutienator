@@ -329,7 +329,8 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QCRhiColorGlyphCache.GlyphData, lambda: Rituals.callFrom(
               'QtCanvasPainter',
-              'ritual_ZN20QCRhiColorGlyphCache9GlyphDataC1Ev'))
+              'ritual_ZN20QCRhiColorGlyphCache9GlyphDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QCRhiColorGlyphCache.GlyphData) -> None:
@@ -355,7 +356,8 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
           QCRhiColorGlyphCache.GlyphData, lambda: Rituals.callFrom(
               'QtCanvasPainter',
               'ritual_ZN20QCRhiColorGlyphCache9GlyphDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,7 +661,8 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QCRhiColorGlyphCache.GlyphKey, lambda: Rituals.callFrom(
               'QtCanvasPainter',
-              'ritual_ZN20QCRhiColorGlyphCache8GlyphKeyC1Ev'))
+              'ritual_ZN20QCRhiColorGlyphCache8GlyphKeyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QCRhiColorGlyphCache.GlyphKey) -> None:
@@ -685,7 +688,8 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
           QCRhiColorGlyphCache.GlyphKey, lambda: Rituals.callFrom(
               'QtCanvasPainter',
               'ritual_ZN20QCRhiColorGlyphCache8GlyphKeyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -711,7 +715,7 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   #  QCRhiColorGlyphCache::GlyphKey, which 'QSet[GlyphKey]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QCRhiColorGlyphCache::GlyphKey.
-  QSet.createKind(
+  QSet.createSpecialization(
       GlyphKey, 'value',
       make='ritual_qset_make_QCRhiColorGlyphCache__GlyphKey',
       add='ritual_qset_add_QCRhiColorGlyphCache__GlyphKey',
@@ -1161,7 +1165,8 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     #  QCRhiColorGlyphCache::QCRhiColorGlyphCache(QRhi *rhi)
     self._noteCreation(QCRhiColorGlyphCache, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN20QCRhiColorGlyphCacheC1EP4QRhi',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCRhiColorGlyphCache) -> None:
@@ -1184,7 +1189,8 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QCRhiColorGlyphCache, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN20QCRhiColorGlyphCacheC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

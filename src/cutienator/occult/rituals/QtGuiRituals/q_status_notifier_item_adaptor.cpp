@@ -982,3 +982,32 @@ void ritual_set_26QStatusNotifierItemAdaptor10m_trayIcon(
 
 #endif  // QT_CONFIG(systemtrayicon)
 #endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(systemtrayicon)
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+//  QXdgDBusImageVector QStatusNotifierItemAdaptor::attentionIconPixmap()
+//      const
+extern "C" Q_DECL_EXPORT
+QList<QXdgDBusImageStruct> *ritual_ZNK26QStatusNotifierItemAdaptor19attentionIconPixmapEv(
+    const QStatusNotifierItemAdaptor *self) {
+  return new QList<QXdgDBusImageStruct>(self->attentionIconPixmap());
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+//  QXdgDBusImageVector QStatusNotifierItemAdaptor::iconPixmap() const
+extern "C" Q_DECL_EXPORT
+QList<QXdgDBusImageStruct> *ritual_ZNK26QStatusNotifierItemAdaptor10iconPixmapEv(
+    const QStatusNotifierItemAdaptor *self) {
+  return new QList<QXdgDBusImageStruct>(self->iconPixmap());
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+#endif  // QT_CONFIG(systemtrayicon)
+#endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

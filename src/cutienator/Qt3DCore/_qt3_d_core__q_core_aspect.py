@@ -129,7 +129,8 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     #  QString Qt3DCore::QCoreAspect::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore11QCoreAspect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,7 +217,8 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     #  Qt3DCore::QCoreAspect::QCoreAspect(QObject *parent)
     self._noteCreation(QCoreAspect, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore11QCoreAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

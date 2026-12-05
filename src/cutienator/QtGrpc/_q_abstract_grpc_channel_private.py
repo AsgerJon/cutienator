@@ -109,7 +109,9 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGrpc',
         'ritual_ZN27QAbstractGrpcChannelPrivate3getEPK20QAbstractGrpcChanne'
-        'l', CuteMixin._addressOf(ch))
+        'l',
+        CuteMixin._addressOf(ch),
+    )
     return QAbstractGrpcChannelPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,8 +234,9 @@ class QAbstractGrpcChannelPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAbstractGrpcChannelPrivate, lambda: Rituals.callFrom(
         'QtGrpc',
         'ritual_ZN27QAbstractGrpcChannelPrivateC1ERK19QGrpcChannelOptionsP2'
-        '0QAbstractGrpcChannel', self._valueOf(options),
-        self._addressOf(parent)))
+        '0QAbstractGrpcChannel',
+        self._valueOf(options), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

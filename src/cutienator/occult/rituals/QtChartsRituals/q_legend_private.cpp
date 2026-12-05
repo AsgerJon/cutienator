@@ -722,3 +722,28 @@ void ritual_set_14QLegendPrivate8m_series(
     const QList<QAbstractSeries *> *value) {
   self->m_series = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QGraphicsItem *, QLegendMarker *>
+//      QLegendPrivate::m_markerHash
+extern "C" Q_DECL_EXPORT
+QHash<QGraphicsItem *, QLegendMarker *> *ritual_get_14QLegendPrivate12m_markerHash(
+    QLegendPrivate *self) {
+  return &self->m_markerHash;
+}
+
+//  writes the data member QHash<QGraphicsItem *, QLegendMarker *>
+//      QLegendPrivate::m_markerHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate12m_markerHash(
+    QLegendPrivate *self,
+    const QHash<QGraphicsItem *, QLegendMarker *> *value) {
+  self->m_markerHash = *value;
+}

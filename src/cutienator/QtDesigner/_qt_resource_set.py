@@ -188,7 +188,8 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
     """
     #  QtResourceSet::QtResourceSet()
     self._noteCreation(QtResourceSet, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN13QtResourceSetC1Ev'))
+        'QtDesigner', 'ritual_ZN13QtResourceSetC1Ev',
+    ))
 
   @overload(QtResourceModel)
   @overload(NoneType)
@@ -210,7 +211,8 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
     #  QtResourceSet::QtResourceSet(QtResourceModel *model)
     self._noteCreation(QtResourceSet, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN13QtResourceSetC1EP15QtResourceModel',
-        self._addressOf(model)))
+        self._addressOf(model),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,7 +298,7 @@ class QtResourceSet(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QtResourceSet *>': the list of QtResourceSet, which
 #  'QList[QtResourceSet]' gives. It is made here, so that there is one as
 #  soon as there can be a QtResourceSet.
-QList.createKind(
+QList.createSpecialization(
     QtResourceSet, 'address',
     make='ritual_list_make_QtResourceSet_ptr',
     add='ritual_list_add_QtResourceSet_ptr',

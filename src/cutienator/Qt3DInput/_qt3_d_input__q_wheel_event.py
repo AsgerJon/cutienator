@@ -151,7 +151,8 @@ class QWheelEvent(QObject):
     #      n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput11QWheelEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

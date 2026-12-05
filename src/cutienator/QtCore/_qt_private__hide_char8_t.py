@@ -120,7 +120,8 @@ class hide_char8_t(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::hide_char8_t::hide_char8_t()
     self._noteCreation(hide_char8_t, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate12hide_char8_tC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate12hide_char8_tC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: hide_char8_t) -> None:
@@ -143,7 +144,8 @@ class hide_char8_t(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(hide_char8_t, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate12hide_char8_tC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,3 +31,87 @@ QScxmlInternal::GeneratedTableData::DataModelInfo *ritual_ZN14QScxmlInternal18Ge
     const QScxmlInternal::GeneratedTableData::DataModelInfo *other) {
   return new QScxmlInternal::GeneratedTableData::DataModelInfo(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::stringEvaluators
+extern "C" Q_DECL_EXPORT
+QHash<int, QString> *ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo16stringEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self) {
+  return &self->stringEvaluators;
+}
+
+//  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::stringEvaluators
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo16stringEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self,
+    const QHash<int, QString> *value) {
+  self->stringEvaluators = *value;
+}
+
+//  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::boolEvaluators
+extern "C" Q_DECL_EXPORT
+QHash<int, QString> *ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo14boolEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self) {
+  return &self->boolEvaluators;
+}
+
+//  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::boolEvaluators
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo14boolEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self,
+    const QHash<int, QString> *value) {
+  self->boolEvaluators = *value;
+}
+
+//  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::variantEvaluators
+extern "C" Q_DECL_EXPORT
+QHash<int, QString> *ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo17variantEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self) {
+  return &self->variantEvaluators;
+}
+
+//  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::variantEvaluators
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo17variantEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self,
+    const QHash<int, QString> *value) {
+  self->variantEvaluators = *value;
+}
+
+//  reads the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::voidEvaluators
+extern "C" Q_DECL_EXPORT
+QHash<int, QString> *ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo14voidEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self) {
+  return &self->voidEvaluators;
+}
+
+//  writes the data member QHash<QScxmlExecutableContent::EvaluatorId,
+//      QString>
+//      QScxmlInternal::GeneratedTableData::DataModelInfo::voidEvaluators
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo14voidEvaluators(
+    QScxmlInternal::GeneratedTableData::DataModelInfo *self,
+    const QHash<int, QString> *value) {
+  self->voidEvaluators = *value;
+}

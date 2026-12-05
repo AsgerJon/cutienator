@@ -208,7 +208,8 @@ class QVulkanWindow(QWindow):
     #  QString QVulkanWindow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QVulkanWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,7 +542,8 @@ class QVulkanWindow(QWindow):
     #  QVulkanWindow::QVulkanWindow(QWindow *parent)
     self._noteCreation(QVulkanWindow, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QVulkanWindowC1EP7QWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

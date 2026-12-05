@@ -147,7 +147,8 @@ class QQuickItemParticle(QQuickParticlePainter):
     #  QString QQuickItemParticle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN18QQuickItemParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -181,7 +182,8 @@ class QQuickItemParticle(QQuickParticlePainter):
     address = Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN18QQuickItemParticle21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickItemParticleAttached
     return QQuickItemParticleAttached._cuteAt(address)
 
@@ -726,7 +728,8 @@ class QQuickItemParticle(QQuickParticlePainter):
     #  QQuickItemParticle::QQuickItemParticle(QQuickItem *parent)
     self._noteCreation(QQuickItemParticle, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN18QQuickItemParticleC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

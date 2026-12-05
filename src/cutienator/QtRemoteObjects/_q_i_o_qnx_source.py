@@ -127,7 +127,8 @@ class QIOQnxSource(QIODevice):
     #  QString QIOQnxSource::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN12QIOQnxSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,8 +269,9 @@ class QIOQnxSource(QIODevice):
     """
     #  QIOQnxSource::QIOQnxSource(int rcvid, QObject *parent)
     self._noteCreation(QIOQnxSource, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN12QIOQnxSourceC1EiP7QObject', rcvid,
-        self._addressOf(parent, 'QObject')))
+        'QtRemoteObjects', 'ritual_ZN12QIOQnxSourceC1EiP7QObject',
+        rcvid, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

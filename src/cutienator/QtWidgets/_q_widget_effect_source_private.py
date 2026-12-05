@@ -466,7 +466,8 @@ class QWidgetEffectSourcePrivate(QGraphicsEffectSourcePrivate):
     #      *widget)
     self._noteCreation(QWidgetEffectSourcePrivate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN26QWidgetEffectSourcePrivateC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

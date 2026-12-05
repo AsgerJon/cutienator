@@ -97,6 +97,12 @@
     ],
     "ritual_set_23SurfaceItemModelHandler17m_haveZPosPattern": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_23SurfaceItemModelHandler12m_proxyArray": [
+      "address", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler12m_proxyArray": [
+      "nothing", "address", "address"
     ]
   }
 }

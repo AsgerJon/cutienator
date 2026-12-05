@@ -191,7 +191,9 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN24QMutableSinglePointEvent14setDoubleClickEP17QSinglePoin'
-        'tEventb', CuteMixin._addressOf(ev), d)
+        'tEventb',
+        CuteMixin._addressOf(ev), d,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,7 +240,8 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     #      QMutableSinglePointEvent &other)
     self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QMutableSinglePointEventC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QSinglePointEvent)
   def __init__(self, other: QSinglePointEvent) -> None:
@@ -262,7 +265,8 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN24QMutableSinglePointEventC1ERK17QSinglePointEvent',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QEvent.Type, QPointingDevice, QEventPoint)
   @overload(QEvent.Type, NoneType, QEventPoint)
@@ -350,9 +354,10 @@ class QMutableSinglePointEvent(QSinglePointEvent):
         'QtGui',
         'ritual_ZN24QMutableSinglePointEventC1EN6QEvent4TypeEPK15QPointingD'
         'eviceRK11QEventPointN2Qt11MouseButtonE6QFlagsIS9_ESA_INS8_16Keyboa'
-        'rdModifierEENS8_16MouseEventSourceE', type.value,
-        self._addressOf(device), self._valueOf(point), button.value,
-        buttons.value, modifiers.value, source.value))
+        'rdModifierEENS8_16MouseEventSourceE',
+        type.value, self._addressOf(device), self._valueOf(point),
+        button.value, buttons.value, modifiers.value, source.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,4 +415,6 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN24QMutableSinglePointEvent13isDoubleClickEPK17QSinglePoin'
-        'tEvent', CuteMixin._addressOf(ev))
+        'tEvent',
+        CuteMixin._addressOf(ev),
+    )

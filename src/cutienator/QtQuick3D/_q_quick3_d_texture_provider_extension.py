@@ -166,7 +166,8 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN32QQuick3DTextureProviderExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +306,9 @@ class QQuick3DTextureProviderExtension(QQuick3DRenderExtension):
         QQuick3DTextureProviderExtension, lambda: Rituals.callFrom(
             'QtQuick3D',
             'ritual_ZN32QQuick3DTextureProviderExtensionC1EP14QQuick3DObjec'
-            't', self._addressOf(parent)))
+            't',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

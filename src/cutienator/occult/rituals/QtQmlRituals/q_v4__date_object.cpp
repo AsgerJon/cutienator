@@ -695,3 +695,47 @@ QDateTime *ritual_ZN3QV410DateObject19timestampToDateTimeEd9QTimeZone(
           timestamp,
           *zone));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qstring.h>
+
+//  void QV4::DateObject::setDate(double date)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV410DateObject7setDateEd(
+    QV4::DateObject *self,
+    double date) {
+  self->setDate(date);
+}
+
+//  QString QV4::DateObject::toString() const
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK3QV410DateObject8toStringEv(const QV4::DateObject *self) {
+  return new QString(self->toString());
+}
+
+//  double QV4::DateObject::componentsToTimestamp(double year, double month,
+//      double day, double hours, double mins, double secs, double ms,
+//      ExecutionEngine *v4)
+extern "C" Q_DECL_EXPORT
+double ritual_ZN3QV410DateObject21componentsToTimestampEdddddddPNS_15ExecutionEngineE(
+    double year,
+    double month,
+    double day,
+    double hours,
+    double mins,
+    double secs,
+    double ms,
+    QV4::ExecutionEngine *v4) {
+  return QV4::DateObject::componentsToTimestamp(
+      year,
+      month,
+      day,
+      hours,
+      mins,
+      secs,
+      ms,
+      v4);
+}

@@ -52,3 +52,18 @@ void ritual_set_27QQuickHeaderViewBasePrivate11SectionSize12previousSize(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_tableview)
+
+//  QQuickHeaderViewBasePrivate::SectionSize::~SectionSize()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeD1Ev(
+    QQuickHeaderViewBasePrivate::SectionSize *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

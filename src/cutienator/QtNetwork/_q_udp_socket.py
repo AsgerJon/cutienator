@@ -128,7 +128,8 @@ class QUdpSocket(QAbstractSocket):
     #  QString QUdpSocket::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QUdpSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,7 +276,8 @@ class QUdpSocket(QAbstractSocket):
     #  QUdpSocket::QUdpSocket(QObject *parent)
     self._noteCreation(QUdpSocket, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QUdpSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

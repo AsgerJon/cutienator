@@ -246,3 +246,47 @@ void ritual_set_15QWebEngineFrame4m_id(
     quint64 value) {
   self->m_id = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_DEPRECATED_SINCE(6, 15)
+//  void QWebEngineFrame::runJavaScript(const QString &script, std::nullptr_t
+//      a1)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringDn(
+    QWebEngineFrame *self,
+    const QString *script) {
+  self->runJavaScript(*script, nullptr);
+}
+#endif  // QT_DEPRECATED_SINCE(6, 15)
+
+#if QT_DEPRECATED_SINCE(6, 15)
+//  void QWebEngineFrame::runJavaScript(const QString &script, quint32
+//      worldId, std::nullptr_t a2)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringjDn(
+    QWebEngineFrame *self,
+    const QString *script,
+    quint32 worldId) {
+  self->runJavaScript(*script, worldId, nullptr);
+}
+#endif  // QT_DEPRECATED_SINCE(6, 15)
+
+#if QT_DEPRECATED_SINCE(6, 12)
+//  void QWebEngineFrame::printToPdf(std::nullptr_t a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QWebEngineFrame10printToPdfEDn(QWebEngineFrame *self) {
+  self->printToPdf(nullptr);
+}
+#endif  // QT_DEPRECATED_SINCE(6, 12)
+
+//  void QWebEngineFrame::printToPdfImpl(QtPrivate::QSlotObjectBase
+//      *callback)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QWebEngineFrame14printToPdfImplEPN9QtPrivate15QSlotObjectBaseE(
+    QWebEngineFrame *self,
+    QtPrivate::QSlotObjectBase *callback) {
+  self->printToPdfImpl(callback);
+}

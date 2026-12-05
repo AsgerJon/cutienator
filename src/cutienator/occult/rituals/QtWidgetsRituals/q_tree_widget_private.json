@@ -55,6 +55,12 @@
     "ritual_get_18QTreeWidgetPrivate18explicitSortColumn": ["int", "address"],
     "ritual_set_18QTreeWidgetPrivate18explicitSortColumn": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18QTreeWidgetPrivate20supportedDragActions": [
+      "address", "address"
+    ],
+    "ritual_set_18QTreeWidgetPrivate20supportedDragActions": [
+      "nothing", "address", "address"
     ]
   }
 }

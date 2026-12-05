@@ -210,7 +210,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QDBusObjectPath &a1)
     address = Rituals.callFrom(
         'QtDBus', 'ritual_Zls6QDebugRK15QDBusObjectPath',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -238,7 +239,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusObjectPath::QDBusObjectPath()
     self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusObjectPathC1Ev'))
+        'QtDBus', 'ritual_ZN15QDBusObjectPathC1Ev',
+    ))
 
   @overload(str)
   @overload(NoneType)
@@ -258,7 +260,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusObjectPath::QDBusObjectPath(const char *path)
     self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusObjectPathC1EPKc', self._bytesOf(path)))
+        'QtDBus', 'ritual_ZN15QDBusObjectPathC1EPKc', self._bytesOf(path),
+    ))
 
   @overload(QLatin1String)
   def __init__(self, path: QLatin1String) -> None:
@@ -280,7 +283,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     #  QDBusObjectPath::QDBusObjectPath(QLatin1StringView path)
     self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN15QDBusObjectPathC1E13QLatin1String',
-        self._valueOf(path)))
+        self._valueOf(path),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusObjectPath) -> None:
@@ -300,7 +304,8 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusObjectPath::QDBusObjectPath(const QDBusObjectPath &other)
     self._noteCreation(QDBusObjectPath, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusObjectPathC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN15QDBusObjectPathC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,7 +359,7 @@ class QDBusObjectPath(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDBusObjectPath>': the list of QDBusObjectPath, which
 #  'QList[QDBusObjectPath]' gives. It is made here, so that there is one as
 #  soon as there can be a QDBusObjectPath.
-QList.createKind(
+QList.createSpecialization(
     QDBusObjectPath, 'value',
     make='ritual_list_make_QDBusObjectPath',
     add='ritual_list_add_QDBusObjectPath',

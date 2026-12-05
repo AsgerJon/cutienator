@@ -168,3 +168,34 @@ void ritual_set_26QOpenGLContextGroupPrivate17m_pendingDeletion(
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+
+//  reads the data member QHash<QOpenGLMultiGroupSharedResource *,
+//      QOpenGLSharedResource *> QOpenGLContextGroupPrivate::m_resources
+extern "C" Q_DECL_EXPORT
+QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *ritual_get_26QOpenGLContextGroupPrivate11m_resources(
+    QOpenGLContextGroupPrivate *self) {
+  return &self->m_resources;
+}
+
+//  writes the data member QHash<QOpenGLMultiGroupSharedResource *,
+//      QOpenGLSharedResource *> QOpenGLContextGroupPrivate::m_resources
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLContextGroupPrivate11m_resources(
+    QOpenGLContextGroupPrivate *self,
+    const QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *value) {
+  self->m_resources = *value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

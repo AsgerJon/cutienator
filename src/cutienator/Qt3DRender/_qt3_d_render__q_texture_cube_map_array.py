@@ -120,7 +120,8 @@ class QTextureCubeMapArray(Qt3DRender.QAbstractTexture):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QTextureCubeMapArray2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,7 +211,8 @@ class QTextureCubeMapArray(Qt3DRender.QAbstractTexture):
     self._noteCreation(QTextureCubeMapArray, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QTextureCubeMapArrayC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

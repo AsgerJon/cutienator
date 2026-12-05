@@ -137,8 +137,9 @@ class QToolBar(QWidget):
     """
     #  QString QToolBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QToolBar2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN8QToolBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,8 +600,9 @@ class QToolBar(QWidget):
     """
     #  QToolBar::QToolBar(const QString &title, QWidget *parent)
     self._noteCreation(QToolBar, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QToolBarC1ERK7QStringP7QWidget', title,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN8QToolBarC1ERK7QStringP7QWidget',
+        title, self._addressOf(parent),
+    ))
 
   @overload()
   @overload(QWidget)
@@ -622,7 +624,8 @@ class QToolBar(QWidget):
     #  QToolBar::QToolBar(QWidget *parent)
     self._noteCreation(QToolBar, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QToolBarC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1054,7 +1057,7 @@ class QToolBar(QWidget):
 #  Qt's 'QList<QToolBar *>': the list of QToolBar, which 'QList[QToolBar]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QToolBar.
-QList.createKind(
+QList.createSpecialization(
     QToolBar, 'address',
     make='ritual_list_make_QToolBar_ptr',
     add='ritual_list_add_QToolBar_ptr',

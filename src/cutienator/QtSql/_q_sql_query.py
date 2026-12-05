@@ -659,7 +659,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlQuery::QSqlQuery(QSqlResult *r)
     self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlQueryC1EP10QSqlResult', self._addressOf(r)))
+        'QtSql', 'ritual_ZN9QSqlQueryC1EP10QSqlResult', self._addressOf(r),
+    ))
 
   @overload()
   @overload(str)
@@ -692,8 +693,9 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
       from . import QSqlDatabase
       db = QSqlDatabase()
     self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlQueryC1ERK7QStringRK12QSqlDatabase', query,
-        self._valueOf(db)))
+        'QtSql', 'ritual_ZN9QSqlQueryC1ERK7QStringRK12QSqlDatabase',
+        query, self._valueOf(db),
+    ))
 
   @overload(QSqlDatabase)
   def __init__(self, db: QSqlDatabase) -> None:
@@ -712,8 +714,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlQuery::QSqlQuery(const QSqlDatabase &db)
     self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlQueryC1ERK12QSqlDatabase',
-        self._valueOf(db)))
+        'QtSql', 'ritual_ZN9QSqlQueryC1ERK12QSqlDatabase', self._valueOf(db),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSqlQuery) -> None:
@@ -732,7 +734,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlQuery::QSqlQuery(const QSqlQuery &other)
     self._noteCreation(QSqlQuery, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlQueryC1ERKS_', self._valueOf(other)))
+        'QtSql', 'ritual_ZN9QSqlQueryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

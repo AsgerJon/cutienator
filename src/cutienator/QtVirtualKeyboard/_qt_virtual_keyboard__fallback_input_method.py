@@ -129,7 +129,8 @@ class FallbackInputMethod(QVirtualKeyboardAbstractInputMethod):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard19FallbackInputMethod2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +283,8 @@ class FallbackInputMethod(QVirtualKeyboardAbstractInputMethod):
     self._noteCreation(FallbackInputMethod, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard19FallbackInputMethodC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,14 +334,11 @@ class FallbackInputMethod(QVirtualKeyboardAbstractInputMethod):
     #  QList<QVirtualKeyboardInputEngine::InputMode>
     #      QtVirtualKeyboard::FallbackInputMethod::inputModes(const QString
     #      &locale)
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZN17QtVirtualKeyboard19FallbackInputMethod10inputModesERK7Q'
-        'String')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN17QtVirtualKeyboard19FallbackInputMethod10inputMode'
-          'sERK7QString')
-    address = self.uglySide.call(ritual, locale)
+        'String',
+        locale,
+    )
     return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)

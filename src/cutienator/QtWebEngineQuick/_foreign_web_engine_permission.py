@@ -135,7 +135,8 @@ class ForeignWebEnginePermission(CuteMixin, metaclass=MetaCute):
     """
     #  ForeignWebEnginePermission::ForeignWebEnginePermission()
     self._noteCreation(ForeignWebEnginePermission, lambda: Rituals.callFrom(
-        'QtWebEngineQuick', 'ritual_ZN26ForeignWebEnginePermissionC1Ev'))
+        'QtWebEngineQuick', 'ritual_ZN26ForeignWebEnginePermissionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ForeignWebEnginePermission) -> None:
@@ -158,7 +159,8 @@ class ForeignWebEnginePermission(CuteMixin, metaclass=MetaCute):
     #      ForeignWebEnginePermission &other)
     self._noteCreation(ForeignWebEnginePermission, lambda: Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN26ForeignWebEnginePermissionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,6 +22,12 @@
     "ritual_get_9ListModel8m_layout": ["address", "address"],
     "ritual_set_9ListModel8m_layout": ["nothing", "address", "address"],
     "ritual_get_9ListModel12m_modelCache": ["address", "address"],
-    "ritual_set_9ListModel12m_modelCache": ["nothing", "address", "address"]
+    "ritual_set_9ListModel12m_modelCache": ["nothing", "address", "address"],
+    "ritual_ZNK9ListModel15getExistingRoleEPN3QV46StringE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN9ListModel19getOrCreateListRoleERK7QString": [
+      "address", "address", "text"
+    ]
   }
 }

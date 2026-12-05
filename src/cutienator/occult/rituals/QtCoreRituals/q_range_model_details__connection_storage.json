@@ -13,6 +13,12 @@
     ],
     "ritual_set_18QRangeModelDetails17ConnectionStorage7context": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QRangeModelDetails17ConnectionStorage11connections": [
+      "address", "address"
+    ],
+    "ritual_set_18QRangeModelDetails17ConnectionStorage11connections": [
+      "nothing", "address", "address"
     ]
   }
 }

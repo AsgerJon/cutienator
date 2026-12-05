@@ -30,6 +30,10 @@
     ],
     "ritual_ZN12QTriggerBody21collisionCountChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_12QTriggerBody12m_collisions": ["address", "address"],
+    "ritual_set_12QTriggerBody12m_collisions": [
+      "nothing", "address", "address"
     ]
   }
 }

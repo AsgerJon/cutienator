@@ -224,7 +224,8 @@ class QExposeEvent(QEvent):
     #  QExposeEvent::QExposeEvent(const QExposeEvent &a0)
     self._noteCreation(QExposeEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QExposeEventC1ERKS_',
-        self._valueOf(exposeRegion)))
+        self._valueOf(exposeRegion),
+    ))
 
   @overload(QRegion)
   def __init__(self, m_region: QRegion) -> None:
@@ -244,7 +245,8 @@ class QExposeEvent(QEvent):
     #  QExposeEvent::QExposeEvent(const QRegion &m_region)
     self._noteCreation(QExposeEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QExposeEventC1ERK7QRegion',
-        self._valueOf(m_region)))
+        self._valueOf(m_region),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

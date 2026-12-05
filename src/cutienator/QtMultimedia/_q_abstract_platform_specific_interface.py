@@ -133,7 +133,8 @@ class QAbstractPlatformSpecificInterface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QAbstractPlatformSpecificInterface, lambda: Rituals.callFrom(
             'QtMultimedia',
-            'ritual_ZN34QAbstractPlatformSpecificInterfaceC1Ev'))
+            'ritual_ZN34QAbstractPlatformSpecificInterfaceC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QAbstractPlatformSpecificInterface) -> None:
@@ -160,7 +161,8 @@ class QAbstractPlatformSpecificInterface(CuteMixin, metaclass=MetaCute):
         QAbstractPlatformSpecificInterface, lambda: Rituals.callFrom(
             'QtMultimedia',
             'ritual_ZN34QAbstractPlatformSpecificInterfaceC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

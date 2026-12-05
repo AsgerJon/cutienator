@@ -225,7 +225,8 @@ class CoapFrame(CuteMixin, metaclass=MetaCute):
     #      quint16 portNumber)
     self._noteCreation(CoapFrame, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN9CoapFrameC1ERK10QByteArrayRK7QStringt',
-        self._valueOf(pdu), hostName, portNumber))
+        self._valueOf(pdu), hostName, portNumber,
+    ))
 
   @overload(THIS)
   def __init__(self, other: CoapFrame) -> None:
@@ -244,7 +245,8 @@ class CoapFrame(CuteMixin, metaclass=MetaCute):
     """
     #  CoapFrame::CoapFrame(const CoapFrame &other)
     self._noteCreation(CoapFrame, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN9CoapFrameC1ERKS_', self._valueOf(other)))
+        'QtCoap', 'ritual_ZN9CoapFrameC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

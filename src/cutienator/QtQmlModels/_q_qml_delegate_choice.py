@@ -132,7 +132,8 @@ class QQmlDelegateChoice(QObject):
     #  QString QQmlDelegateChoice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN18QQmlDelegateChoice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,7 +486,8 @@ class QQmlDelegateChoice(QObject):
     """
     #  QQmlDelegateChoice::QQmlDelegateChoice()
     self._noteCreation(QQmlDelegateChoice, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN18QQmlDelegateChoiceC1Ev'))
+        'QtQmlModels', 'ritual_ZN18QQmlDelegateChoiceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +571,7 @@ class QQmlDelegateChoice(QObject):
 #  Qt's 'QList<QQmlDelegateChoice *>': the list of QQmlDelegateChoice, which
 #  'QList[QQmlDelegateChoice]' gives. It is made here, so that there is one
 #  as soon as there can be a QQmlDelegateChoice.
-QList.createKind(
+QList.createSpecialization(
     QQmlDelegateChoice, 'address',
     make='ritual_list_make_QQmlDelegateChoice_ptr',
     add='ritual_list_add_QQmlDelegateChoice_ptr',

@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QMap
 from . import QImage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,11 +58,12 @@ class QImageData(CuteMixin, metaclass=MetaCute):
   call so far, 6 names in all: 'create', 'get', 'checkForAlphaPixels',
   'convertInPlace', 'doImageIO', 'calculateImageParameters'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's QImageData
-  that Python can read are attributes, 22 in all: 'ref', 'width', 'height',
+  that Python can read are attributes, 23 in all: 'ref', 'width', 'height',
   'depth', 'nbytes', 'devicePixelRatio', 'colortable', 'format',
   'bytes_per_line', 'ser_no', 'detach_no', 'dpmx', 'dpmy', 'offset',
   'own_data', 'ro_data', 'has_alpha_clut', 'is_cached', 'cleanupFunction',
-  'cleanupInfo', 'paintEngine', 'colorSpace'; see the section 'NAMESPACE'.
+  'cleanupInfo', 'text', 'paintEngine', 'colorSpace'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -278,7 +279,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
       #  QImageData::ImageSizeParameters::ImageSizeParameters()
       self._noteCreation(
           QImageData.ImageSizeParameters, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN10QImageData19ImageSizeParametersC1Ev'))
+              'QtGui', 'ritual_ZN10QImageData19ImageSizeParametersC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QImageData.ImageSizeParameters) -> None:
@@ -303,7 +305,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QImageData.ImageSizeParameters, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN10QImageData19ImageSizeParametersC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,7 +361,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     #      format)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN10QImageData6createERK5QSizeN6QImage6FormatE',
-        CuteMixin._valueOf(size), format.value)
+        CuteMixin._valueOf(size), format.value,
+    )
     return QImageData._cuteAt(address)
 
   @staticmethod
@@ -429,7 +433,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN10QImageData6createEPhiixN6QImage6FormatEbPFvPvES3_',
         ctypes.addressof(data), w, h, bpl, format.value, readOnly,
-        cleanupFunction, cleanupInfo[0])
+        cleanupFunction, cleanupInfo[0],
+    )
     given = QImageData._cuteAt(address)
     return given, data.value
 
@@ -458,7 +463,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     #  QImageData *QImageData::get(QImage &img)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN10QImageData3getER6QImage',
-        CuteMixin._addressOf(img))
+        CuteMixin._addressOf(img),
+    )
     return QImageData._cuteAt(address)
 
   @staticmethod
@@ -499,7 +505,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     #      width, qsizetype height, qsizetype depth)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN10QImageData24calculateImageParametersExxx',
-        width, height, depth)
+        width, height, depth,
+    )
     return QImageData.ImageSizeParameters._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -544,6 +551,7 @@ class QImageData(CuteMixin, metaclass=MetaCute):
   is_cached = Field()
   cleanupFunction = Field()
   cleanupInfo = Field()
+  text = Field()
   paintEngine = Field()
   colorSpace = Field()
 
@@ -727,6 +735,18 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member void * QImageData::cleanupInfo
     return self.uglySide.call('ritual_get_10QImageData11cleanupInfo')
+
+  @text.GET
+  def _getText(self) -> QMap[str, str]:
+    """
+    Reads Qt's data member 'QMap<QString, QString> QImageData::text' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QImageData. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QMap<QString, QString> QImageData::text
+    address = self.uglySide.call('ritual_get_10QImageData4text')
+    return QMap[str, str]._cuteInside(address, self)
 
   @paintEngine.GET
   def _getPaintEngine(self) -> Optional[QPaintEngine]:
@@ -1009,6 +1029,19 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     #  writes the data member uint QImageData::is_cached
     self.uglySide.call('ritual_set_10QImageData9is_cached', value)
 
+  @text.SET
+  def _setText(self, value: QMap[str, str]) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QString> QImageData::text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, str](value)
+    if not isinstance(value, QMap[str, str]):
+      raise TypeException('text', value, QMap[str, str])
+    #  writes the data member QMap<QString, QString> QImageData::text
+    self.uglySide.call('ritual_set_10QImageData4text', self._valueOf(value))
+
   @paintEngine.SET
   def _setPaintEngine(self, value: QPaintEngine) -> None:
     """
@@ -1070,7 +1103,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     """
     #  QImageData::QImageData()
     self._noteCreation(QImageData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QImageDataC1Ev'))
+        'QtGui', 'ritual_ZN10QImageDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QImageData) -> None:
@@ -1089,7 +1123,8 @@ class QImageData(CuteMixin, metaclass=MetaCute):
     """
     #  QImageData::QImageData(const QImageData &other)
     self._noteCreation(QImageData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QImageDataC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN10QImageDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

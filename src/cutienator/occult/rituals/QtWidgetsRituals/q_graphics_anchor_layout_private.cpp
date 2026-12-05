@@ -2269,3 +2269,87 @@ void ritual_set_28QGraphicsAnchorLayoutPrivate15cachedStyleInfo(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  void QGraphicsAnchorLayoutPrivate::restoreVertices(Qt::Orientation
+//      orientation)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QGraphicsAnchorLayoutPrivate15restoreVerticesEN2Qt11OrientationE(
+    QGraphicsAnchorLayoutPrivate *self,
+    Qt::Orientation orientation) {
+  self->restoreVertices(orientation);
+}
+
+//  bool QGraphicsAnchorLayoutPrivate::calculateTrunk(Qt::Orientation
+//      orientation, const GraphPath &trunkPath, const
+//      QList<QSimplexConstraint *> &constraints, const QList<AnchorData *>
+//      &variables)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN28QGraphicsAnchorLayoutPrivate14calculateTrunkEN2Qt11OrientationERKN22QtGraphicsAnchorLayout9GraphPathERK5QListIP18QSimplexConstraintERKS6_IPNS2_10AnchorDataEE(
+    QGraphicsAnchorLayoutPrivate *self,
+    Qt::Orientation orientation,
+    const GraphPath *trunkPath,
+    const QList<QSimplexConstraint *> *constraints,
+    const QList<AnchorData *> *variables) {
+  return self->calculateTrunk(
+      orientation,
+      *trunkPath,
+      *constraints,
+      *variables);
+}
+
+//  bool QGraphicsAnchorLayoutPrivate::calculateNonTrunk(const
+//      QList<QSimplexConstraint *> &constraints, const QList<AnchorData *>
+//      &variables)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN28QGraphicsAnchorLayoutPrivate17calculateNonTrunkERK5QListIP18QSimplexConstraintERKS0_IPN22QtGraphicsAnchorLayout10AnchorDataEE(
+    QGraphicsAnchorLayoutPrivate *self,
+    const QList<QSimplexConstraint *> *constraints,
+    const QList<AnchorData *> *variables) {
+  return self->calculateNonTrunk(*constraints, *variables);
+}
+
+//  QList<QSimplexConstraint *>
+//      QGraphicsAnchorLayoutPrivate::constraintsFromSizeHints(const
+//      QList<AnchorData *> &anchors)
+extern "C" Q_DECL_EXPORT
+QList<QSimplexConstraint *> *ritual_ZN28QGraphicsAnchorLayoutPrivate24constraintsFromSizeHintsERK5QListIPN22QtGraphicsAnchorLayout10AnchorDataEE(
+    QGraphicsAnchorLayoutPrivate *self,
+    const QList<AnchorData *> *anchors) {
+  return new QList<QSimplexConstraint *>(
+      self->constraintsFromSizeHints(
+          *anchors));
+}
+
+//  bool QGraphicsAnchorLayoutPrivate::solveMinMax(const
+//      QList<QSimplexConstraint *> &constraints, const GraphPath &path,
+//      qreal *min, qreal *max)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN28QGraphicsAnchorLayoutPrivate11solveMinMaxERK5QListIP18QSimplexConstraintERKN22QtGraphicsAnchorLayout9GraphPathEPdSA_(
+    QGraphicsAnchorLayoutPrivate *self,
+    const QList<QSimplexConstraint *> *constraints,
+    const GraphPath *path,
+    qreal *min,
+    qreal *max) {
+  return self->solveMinMax(*constraints, *path, min, max);
+}
+
+//  bool QGraphicsAnchorLayoutPrivate::solvePreferred(const
+//      QList<QSimplexConstraint *> &constraints, const QList<AnchorData *>
+//      &variables)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN28QGraphicsAnchorLayoutPrivate14solvePreferredERK5QListIP18QSimplexConstraintERKS0_IPN22QtGraphicsAnchorLayout10AnchorDataEE(
+    QGraphicsAnchorLayoutPrivate *self,
+    const QList<QSimplexConstraint *> *constraints,
+    const QList<AnchorData *> *variables) {
+  return self->solvePreferred(*constraints, *variables);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

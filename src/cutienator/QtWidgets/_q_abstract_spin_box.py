@@ -203,7 +203,8 @@ class QAbstractSpinBox(QWidget):
     #  QString QAbstractSpinBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QAbstractSpinBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -867,7 +868,8 @@ class QAbstractSpinBox(QWidget):
     #  QAbstractSpinBox::QAbstractSpinBox(QWidget *parent)
     self._noteCreation(QAbstractSpinBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QAbstractSpinBoxC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QAbstractSpinBoxPrivate)
   @overload(QAbstractSpinBoxPrivate, QWidget)
@@ -901,7 +903,8 @@ class QAbstractSpinBox(QWidget):
     self._noteCreation(QAbstractSpinBox, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QAbstractSpinBoxC1ER23QAbstractSpinBoxPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

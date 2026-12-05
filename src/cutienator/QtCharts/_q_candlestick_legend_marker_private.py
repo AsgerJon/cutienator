@@ -145,7 +145,8 @@ class QCandlestickLegendMarkerPrivate(QLegendMarkerPrivate):
     #      *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN31QCandlestickLegendMarkerPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,9 +324,11 @@ class QCandlestickLegendMarkerPrivate(QLegendMarkerPrivate):
     self._noteCreation(
         QCandlestickLegendMarkerPrivate, lambda: Rituals.callFrom(
             'QtCharts',
-            'ritual_ZN31QCandlestickLegendMarkerPrivateC1EP24QCandlestickLeg'
-            'end' 'MarkerP18QCandlestickSeriesP7QLegend', self._addressOf(q),
-            self._addressOf(series), self._addressOf(legend)))
+            'ritual_ZN31QCandlestickLegendMarkerPrivateC1EP24QCandlestickLe'
+            'gendMarkerP18QCandlestickSeriesP7QLegend',
+            self._addressOf(q), self._addressOf(series),
+            self._addressOf(legend),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

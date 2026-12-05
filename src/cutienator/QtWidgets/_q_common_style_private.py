@@ -118,7 +118,8 @@ class QCommonStylePrivate(QStylePrivate):
     #  bool QCommonStylePrivate::rtl(const QStyleOption *option)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QCommonStylePrivate3rtlEPK12QStyleOption',
-        CuteMixin._addressOf(option))
+        CuteMixin._addressOf(option),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -802,7 +803,8 @@ class QCommonStylePrivate(QStylePrivate):
     """
     #  QCommonStylePrivate::QCommonStylePrivate()
     self._noteCreation(QCommonStylePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QCommonStylePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN19QCommonStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

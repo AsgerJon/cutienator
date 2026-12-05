@@ -433,7 +433,8 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
       self._noteCreation(
           QTreeViewPrivate.AnimatedOperation, lambda: Rituals.callFrom(
               'QtWidgets',
-              'ritual_ZN16QTreeViewPrivate17AnimatedOperationC1Ev'))
+              'ritual_ZN16QTreeViewPrivate17AnimatedOperationC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2049,7 +2050,8 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     """
     #  QTreeViewPrivate::QTreeViewPrivate()
     self._noteCreation(QTreeViewPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QTreeViewPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN16QTreeViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

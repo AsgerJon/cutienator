@@ -193,7 +193,8 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::PropertyPassInvocation::PropertyPassInvocation()
     self._noteCreation(PropertyPassInvocation, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlSA22PropertyPassInvocationC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA22PropertyPassInvocationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertyPassInvocation) -> None:
@@ -217,7 +218,8 @@ class PropertyPassInvocation(CuteMixin, metaclass=MetaCute):
     #      QQmlSA::PropertyPassInvocation &other)
     self._noteCreation(PropertyPassInvocation, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA22PropertyPassInvocationC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

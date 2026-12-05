@@ -122,6 +122,46 @@
     "ritual_get_21QSSGRhiContextPrivate7m_stats": ["address", "address"],
     "ritual_set_21QSSGRhiContextPrivate7m_stats": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate10m_textures": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate10m_textures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate8m_meshes": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate8m_meshes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate14m_drawCallData": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiContextPrivate14m_drawCallData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate10m_srbCache": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate10m_srbCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate11m_pipelines": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate11m_pipelines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate18m_computePipelines": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiContextPrivate18m_computePipelines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate15m_dummyTextures": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiContextPrivate15m_dummyTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate17m_instanceBuffers": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiContextPrivate17m_instanceBuffers": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -17,6 +17,7 @@
     ],
     "ritual_set_12LegendLayout17LegendWidthStruct5width": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_ZN12LegendLayout17LegendWidthStructD1Ev": ["nothing", "address"]
   }
 }

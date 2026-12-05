@@ -128,7 +128,8 @@ class BoundFunctionData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::BoundFunctionData::BoundFunctionData()
     self._noteCreation(BoundFunctionData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap17BoundFunctionDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap17BoundFunctionDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BoundFunctionData) -> None:
@@ -151,7 +152,8 @@ class BoundFunctionData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::BoundFunctionData &other)
     self._noteCreation(BoundFunctionData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap17BoundFunctionDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::BoundFunctionData')))
+        self._valueOf(other, 'QV4::Heap::BoundFunctionData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

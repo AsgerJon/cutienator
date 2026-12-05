@@ -222,7 +222,8 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
     #      QTcpKeepAliveConfiguration &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZeqRK26QTcpKeepAliveConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -253,7 +254,8 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
     #      QTcpKeepAliveConfiguration &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZneRK26QTcpKeepAliveConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -280,7 +282,8 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QTcpKeepAliveConfiguration::QTcpKeepAliveConfiguration()
     self._noteCreation(QTcpKeepAliveConfiguration, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN26QTcpKeepAliveConfigurationC1Ev'))
+        'QtNetwork', 'ritual_ZN26QTcpKeepAliveConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTcpKeepAliveConfiguration) -> None:
@@ -303,7 +306,8 @@ class QTcpKeepAliveConfiguration(CuteMixin, metaclass=MetaCute):
     #      QTcpKeepAliveConfiguration &other)
     self._noteCreation(QTcpKeepAliveConfiguration, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN26QTcpKeepAliveConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

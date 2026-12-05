@@ -130,7 +130,8 @@ class QConcreteSimplexVariable(QSimplexVariable):
     """
     #  QConcreteSimplexVariable::QConcreteSimplexVariable()
     self._noteCreation(QConcreteSimplexVariable, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN24QConcreteSimplexVariableC1Ev'))
+        'QtWidgets', 'ritual_ZN24QConcreteSimplexVariableC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QConcreteSimplexVariable) -> None:
@@ -153,7 +154,8 @@ class QConcreteSimplexVariable(QSimplexVariable):
     #      QConcreteSimplexVariable &other)
     self._noteCreation(QConcreteSimplexVariable, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN24QConcreteSimplexVariableC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

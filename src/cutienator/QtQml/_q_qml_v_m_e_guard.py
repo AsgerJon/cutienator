@@ -236,7 +236,8 @@ class QQmlVMEGuard(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlVMEGuard::QQmlVMEGuard()
     self._noteCreation(QQmlVMEGuard, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlVMEGuardC1Ev'))
+        'QtQml', 'ritual_ZN12QQmlVMEGuardC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlVMEGuard) -> None:
@@ -255,7 +256,8 @@ class QQmlVMEGuard(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlVMEGuard::QQmlVMEGuard(const QQmlVMEGuard &other)
     self._noteCreation(QQmlVMEGuard, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlVMEGuardC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN12QQmlVMEGuardC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

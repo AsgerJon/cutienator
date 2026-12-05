@@ -119,7 +119,8 @@ class QComboBoxDelegate(QStyledItemDelegate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QComboBoxDelegate11isSeparatorERK11QModelIndex',
-        CuteMixin._valueOf(index))
+        CuteMixin._valueOf(index),
+    )
 
   @staticmethod
   @overload(QAbstractItemModel, QModelIndex)
@@ -151,8 +152,9 @@ class QComboBoxDelegate(QStyledItemDelegate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QComboBoxDelegate12setSeparatorEP18QAbstractItemModelRK'
-        '11QModelIndex', CuteMixin._addressOf(model),
-        CuteMixin._valueOf(index))
+        '11QModelIndex',
+        CuteMixin._addressOf(model), CuteMixin._valueOf(index),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

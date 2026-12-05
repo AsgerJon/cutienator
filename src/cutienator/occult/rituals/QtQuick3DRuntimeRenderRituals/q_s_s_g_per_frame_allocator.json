@@ -11,6 +11,18 @@
     ],
     "ritual_ZN21QSSGPerFrameAllocator5resetEv": ["nothing", "address"],
     "ritual_ZN21QSSGPerFrameAllocatorD1Ev": ["nothing", "address"],
-    "ritual_ZN21QSSGPerFrameAllocatorC1ERKS_": ["address", "address"]
+    "ritual_ZN21QSSGPerFrameAllocatorC1ERKS_": ["address", "address"],
+    "ritual_get_21QSSGPerFrameAllocator15m_fastAllocator": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGPerFrameAllocator15m_fastAllocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGPerFrameAllocator16m_largeAllocator": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGPerFrameAllocator16m_largeAllocator": [
+      "nothing", "address", "address"
+    ]
   }
 }

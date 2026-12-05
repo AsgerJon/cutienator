@@ -207,7 +207,8 @@ class QQuick3DMaterial(QQuick3DObject):
     #  QString QQuick3DMaterial::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN16QQuick3DMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,7 +517,9 @@ class QQuick3DMaterial(QQuick3DObject):
     self._noteCreation(QQuick3DMaterial, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN16QQuick3DMaterialC1ER21QQuick3DObjectPrivateP14QQuick3DO'
-        'bject', self._addressOf(dd), self._addressOf(parent)))
+        'bject',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

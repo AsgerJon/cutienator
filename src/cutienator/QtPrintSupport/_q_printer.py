@@ -191,7 +191,7 @@ class QPrinter(QPagedPaintDevice):
   #  Qt's 'QList<QPrinter::DuplexMode>': the list of QPrinter::DuplexMode,
   #  which 'QList[DuplexMode]' gives. It is made here, so that there is one
   #  as soon as there can be a QPrinter::DuplexMode.
-  QList.createKind(
+  QList.createSpecialization(
       DuplexMode, 'enum',
       make='ritual_list_make_QPrinter__DuplexMode',
       add='ritual_list_add_QPrinter__DuplexMode',
@@ -203,7 +203,7 @@ class QPrinter(QPagedPaintDevice):
   #  Qt's 'QList<QPrinter::ColorMode>': the list of QPrinter::ColorMode,
   #  which 'QList[ColorMode]' gives. It is made here, so that there is one as
   #  soon as there can be a QPrinter::ColorMode.
-  QList.createKind(
+  QList.createSpecialization(
       ColorMode, 'enum',
       make='ritual_list_make_QPrinter__ColorMode',
       add='ritual_list_add_QPrinter__ColorMode',
@@ -1117,7 +1117,8 @@ class QPrinter(QPagedPaintDevice):
     #  QPrinter::QPrinter(PrinterMode mode)
     self._noteCreation(QPrinter, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN8QPrinterC1ENS_11PrinterModeE',
-        mode.value))
+        mode.value,
+    ))
 
   @overload(QPrinterInfo)
   @overload(QPrinterInfo, PrinterMode)
@@ -1147,7 +1148,8 @@ class QPrinter(QPagedPaintDevice):
     self._noteCreation(QPrinter, lambda: Rituals.callFrom(
         'QtPrintSupport',
         'ritual_ZN8QPrinterC1ERK12QPrinterInfoNS_11PrinterModeE',
-        self._valueOf(printer), mode.value))
+        self._valueOf(printer), mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

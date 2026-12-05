@@ -220,7 +220,8 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
     """
     #  QWidgetItemData::QWidgetItemData()
     self._noteCreation(QWidgetItemData, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QWidgetItemDataC1Ev'))
+        'QtWidgets', 'ritual_ZN15QWidgetItemDataC1Ev',
+    ))
 
   @overload(int, QVariant)
   def __init__(self, r: int, v: QVariant) -> None:
@@ -243,8 +244,9 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
     """
     #  QWidgetItemData::QWidgetItemData(int r, const QVariant &v)
     self._noteCreation(QWidgetItemData, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QWidgetItemDataC1EiRK8QVariant', r,
-        self._valueOf(v)))
+        'QtWidgets', 'ritual_ZN15QWidgetItemDataC1EiRK8QVariant',
+        r, self._valueOf(v),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWidgetItemData) -> None:
@@ -265,7 +267,8 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
     #  QWidgetItemData::QWidgetItemData(const QWidgetItemData &other)
     self._noteCreation(QWidgetItemData, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QWidgetItemDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,11 +294,24 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QWidgetItemData>': the list of QWidgetItemData, which
 #  'QList[QWidgetItemData]' gives. It is made here, so that there is one as
 #  soon as there can be a QWidgetItemData.
-QList.createKind(
+QList.createSpecialization(
     QWidgetItemData, 'value',
     make='ritual_list_make_QWidgetItemData',
     add='ritual_list_add_QWidgetItemData',
     size='ritual_list_size_QWidgetItemData',
     at='ritual_list_at_QWidgetItemData',
     drop='ritual_list_drop_QWidgetItemData',
+)
+
+
+#  Qt's 'QList<QList<QWidgetItemData>>': the list of QList<QWidgetItemData>,
+#  which 'QList[QList[QWidgetItemData]]' gives. It is made here, so that
+#  there is one as soon as there can be a QList<QWidgetItemData>.
+QList.createSpecialization(
+    QList[QWidgetItemData], 'list',
+    make='ritual_list_make_QList_QWidgetItemData',
+    add='ritual_list_add_QList_QWidgetItemData',
+    size='ritual_list_size_QList_QWidgetItemData',
+    at='ritual_list_at_QList_QWidgetItemData',
+    drop='ritual_list_drop_QList_QWidgetItemData',
 )

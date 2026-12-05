@@ -121,7 +121,8 @@ class QRhiSwapChainProxyData(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiSwapChainProxyData::QRhiSwapChainProxyData()
     self._noteCreation(QRhiSwapChainProxyData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QRhiSwapChainProxyDataC1Ev'))
+        'QtGui', 'ritual_ZN22QRhiSwapChainProxyDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiSwapChainProxyData) -> None:
@@ -144,7 +145,8 @@ class QRhiSwapChainProxyData(CuteMixin, metaclass=MetaCute):
     #      QRhiSwapChainProxyData &other)
     self._noteCreation(QRhiSwapChainProxyData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QRhiSwapChainProxyDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

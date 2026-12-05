@@ -150,7 +150,8 @@ class QSSGFrustum(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGFrustum::QSSGFrustum()
     self._noteCreation(QSSGFrustum, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN11QSSGFrustumC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN11QSSGFrustumC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGFrustum) -> None:
@@ -170,7 +171,8 @@ class QSSGFrustum(CuteMixin, metaclass=MetaCute):
     #  QSSGFrustum::QSSGFrustum(const QSSGFrustum &other)
     self._noteCreation(QSSGFrustum, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN11QSSGFrustumC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

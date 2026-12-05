@@ -178,7 +178,8 @@ class UIDelegatesManager(CuteMixin, metaclass=MetaCute):
         'QtWebEngineQuick',
         'ritual_ZN15QtWebEngineCore18UIDelegatesManager2trEPKcS2_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

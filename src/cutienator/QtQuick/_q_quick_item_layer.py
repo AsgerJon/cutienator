@@ -169,7 +169,8 @@ class QQuickItemLayer(QObject):
     #  QString QQuickItemLayer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickItemLayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1154,7 +1155,8 @@ class QQuickItemLayer(QObject):
     #  QQuickItemLayer::QQuickItemLayer(QQuickItem *item)
     self._noteCreation(QQuickItemLayer, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickItemLayerC1EP10QQuickItem',
-        self._addressOf(item)))
+        self._addressOf(item),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

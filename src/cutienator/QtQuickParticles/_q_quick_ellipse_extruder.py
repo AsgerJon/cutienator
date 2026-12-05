@@ -131,7 +131,8 @@ class QQuickEllipseExtruder(QQuickParticleExtruder):
     #  QString QQuickEllipseExtruder::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN21QQuickEllipseExtruder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,7 +267,8 @@ class QQuickEllipseExtruder(QQuickParticleExtruder):
     #  QQuickEllipseExtruder::QQuickEllipseExtruder(QObject *parent)
     self._noteCreation(QQuickEllipseExtruder, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN21QQuickEllipseExtruderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

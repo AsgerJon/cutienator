@@ -165,7 +165,8 @@ class EnumValue(QV4.CompiledData.EnumValue):
     """
     #  QmlIR::EnumValue::EnumValue()
     self._noteCreation(EnumValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR9EnumValueC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR9EnumValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: EnumValue) -> None:
@@ -184,7 +185,8 @@ class EnumValue(QV4.CompiledData.EnumValue):
     """
     #  QmlIR::EnumValue::EnumValue(const QmlIR::EnumValue &other)
     self._noteCreation(EnumValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR9EnumValueC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR9EnumValueC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

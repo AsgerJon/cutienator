@@ -154,7 +154,8 @@ class ZoomProxyWidget(QGraphicsProxyWidget):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15ZoomProxyWidgetC1EP13QGraphicsItem6'
         'QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent, 'QGraphicsItem'), wFlags.value))
+        self._addressOf(parent, 'QGraphicsItem'), wFlags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

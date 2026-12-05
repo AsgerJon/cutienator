@@ -161,7 +161,8 @@ class QCameraSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QCameraSelectorPrivate::QCameraSelectorPrivate()
     self._noteCreation(QCameraSelectorPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender22QCameraSelectorPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender22QCameraSelectorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

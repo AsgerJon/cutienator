@@ -225,7 +225,9 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertySheetEnumValue, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1EiRKNS_16De'
-        'signerMetaEnumE', v, self._valueOf(me)))
+        'signerMetaEnumE',
+        v, self._valueOf(me),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -240,7 +242,8 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetEnumValue::PropertySheetEnumValue()
     self._noteCreation(PropertySheetEnumValue, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1Ev'))
+        'ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetEnumValue) -> None:
@@ -266,7 +269,8 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertySheetEnumValue, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

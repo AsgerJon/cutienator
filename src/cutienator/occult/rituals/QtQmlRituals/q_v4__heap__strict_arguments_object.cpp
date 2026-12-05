@@ -62,3 +62,15 @@ QV4::Heap::StrictArgumentsObjectData *ritual_cast_QV4_Heap_StrictArgumentsObject
     QV4::Heap::StrictArgumentsObject *self) {
   return static_cast<QV4::Heap::StrictArgumentsObjectData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QV4::Heap::StrictArgumentsObject::init(JSTypesStackFrame *frame)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap21StrictArgumentsObject4initEPNS_17JSTypesStackFrameE(
+    QV4::Heap::StrictArgumentsObject *self,
+    QV4::JSTypesStackFrame *frame) {
+  self->init(frame);
+}

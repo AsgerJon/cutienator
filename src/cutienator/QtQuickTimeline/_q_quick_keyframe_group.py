@@ -140,7 +140,8 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
     #  QString QQuickKeyframeGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTimeline', 'ritual_ZN19QQuickKeyframeGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,7 +441,8 @@ class QQuickKeyframeGroup(QObject, QQmlParserStatus):
     #  QQuickKeyframeGroup::QQuickKeyframeGroup(QObject *parent)
     self._noteCreation(QQuickKeyframeGroup, lambda: Rituals.callFrom(
         'QtQuickTimeline', 'ritual_ZN19QQuickKeyframeGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

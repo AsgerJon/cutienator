@@ -722,7 +722,8 @@ class Unit(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Unit::Unit()
     self._noteCreation(Unit, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData4UnitC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData4UnitC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Unit) -> None:
@@ -742,7 +743,8 @@ class Unit(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::Unit::Unit(const QV4::CompiledData::Unit &other)
     self._noteCreation(Unit, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData4UnitC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

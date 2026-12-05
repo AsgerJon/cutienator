@@ -23,6 +23,10 @@
     "ritual_get_3QV43JIT11BaselineJIT8function": ["address", "address"],
     "ritual_set_3QV43JIT11BaselineJIT8function": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_3QV43JIT11BaselineJIT6labels": ["address", "address"],
+    "ritual_set_3QV43JIT11BaselineJIT6labels": [
+      "nothing", "address", "address"
     ]
   }
 }

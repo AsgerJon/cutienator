@@ -258,7 +258,8 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
     """
     #  QQuickRepeaterPrivate::QQuickRepeaterPrivate()
     self._noteCreation(QQuickRepeaterPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickRepeaterPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN21QQuickRepeaterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

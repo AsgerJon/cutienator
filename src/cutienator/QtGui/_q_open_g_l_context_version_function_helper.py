@@ -131,7 +131,8 @@ class QOpenGLContextVersionFunctionHelper(CuteMixin, metaclass=MetaCute):
     #      QOpenGLContextVersionFunctionHelper()
     self._noteCreation(
         QOpenGLContextVersionFunctionHelper, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN35QOpenGLContextVersionFunctionHelperC1Ev'))
+            'QtGui', 'ritual_ZN35QOpenGLContextVersionFunctionHelperC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLContextVersionFunctionHelper) -> None:
@@ -157,7 +158,8 @@ class QOpenGLContextVersionFunctionHelper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpenGLContextVersionFunctionHelper, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN35QOpenGLContextVersionFunctionHelperC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

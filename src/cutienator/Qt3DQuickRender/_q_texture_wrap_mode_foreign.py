@@ -133,7 +133,8 @@ class QTextureWrapModeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QTextureWrapModeForeign::QTextureWrapModeForeign()
     self._noteCreation(QTextureWrapModeForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN23QTextureWrapModeForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN23QTextureWrapModeForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextureWrapModeForeign) -> None:
@@ -156,7 +157,8 @@ class QTextureWrapModeForeign(CuteMixin, metaclass=MetaCute):
     #      QTextureWrapModeForeign &other)
     self._noteCreation(QTextureWrapModeForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN23QTextureWrapModeForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

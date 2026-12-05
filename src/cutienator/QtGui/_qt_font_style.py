@@ -312,7 +312,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
       """
       #  QtFontStyle::Key::Key(const QString &styleString)
       self._noteCreation(QtFontStyle.Key, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1ERK7QString', styleString))
+          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1ERK7QString', styleString,
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -324,7 +325,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
       """
       #  QtFontStyle::Key::Key()
       self._noteCreation(QtFontStyle.Key, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1Ev'))
+          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, o: QtFontStyle.Key) -> None:
@@ -343,7 +345,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
       """
       #  QtFontStyle::Key::Key(const Key &o)
       self._noteCreation(QtFontStyle.Key, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1ERKS0_', self._valueOf(o)))
+          'QtGui', 'ritual_ZN11QtFontStyle3KeyC1ERKS0_', self._valueOf(o),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,7 +599,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontStyle::QtFontStyle(const Key &k)
     self._noteCreation(QtFontStyle, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QtFontStyleC1ERKNS_3KeyE', self._valueOf(k)))
+        'QtGui', 'ritual_ZN11QtFontStyleC1ERKNS_3KeyE', self._valueOf(k),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QtFontStyle) -> None:
@@ -615,7 +619,8 @@ class QtFontStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontStyle::QtFontStyle(const QtFontStyle &other)
     self._noteCreation(QtFontStyle, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QtFontStyleC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QtFontStyleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

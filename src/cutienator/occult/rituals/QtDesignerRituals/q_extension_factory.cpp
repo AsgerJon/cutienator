@@ -119,3 +119,29 @@ QObject *ritual_own_ZNK17QExtensionFactory15createExtensionEP7QObjectRK7QStringS
       *iid,
       parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QObject *, bool>
+//      QExtensionFactory::m_extended
+extern "C" Q_DECL_EXPORT
+QHash<QObject *, bool> *ritual_get_17QExtensionFactory10m_extended(
+    QExtensionFactory *self) {
+  return &self->m_extended;
+}
+
+//  writes the data member QHash<QObject *, bool>
+//      QExtensionFactory::m_extended
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QExtensionFactory10m_extended(
+    QExtensionFactory *self,
+    const QHash<QObject *, bool> *value) {
+  self->m_extended = *value;
+}

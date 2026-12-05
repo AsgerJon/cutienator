@@ -121,7 +121,9 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA19DocumentEditPrivate12documentEditERKNS_12Documen'
-        'tEditE', CuteMixin._valueOf(edit))
+        'tEditE',
+        CuteMixin._valueOf(edit),
+    )
     from . import QQmlJSDocumentEdit
     return QQmlJSDocumentEdit._cuteOwning(address)
 
@@ -158,7 +160,9 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA19DocumentEditPrivate13documentEditsERK5QListINS_1'
-        '2DocumentEditEE', CuteMixin._valueOf(edits))
+        '2DocumentEditEE',
+        CuteMixin._valueOf(edits),
+    )
     from . import QQmlJSDocumentEdit
     return QList[QQmlJSDocumentEdit]._cuteOwning(address)
 
@@ -195,7 +199,9 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA19DocumentEditPrivate24createQQmlSADocumentEditERK'
-        '18QQmlJSDocumentEdit', CuteMixin._valueOf(edit))
+        '18QQmlJSDocumentEdit',
+        CuteMixin._valueOf(edit),
+    )
     return QQmlSA.DocumentEdit._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,8 +426,10 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DocumentEditPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA19DocumentEditPrivateC1EPNS_12DocumentEditERK7QStr'
-        'ingRKNS_14SourceLocationES5_', self._addressOf(iface), filename,
-        self._valueOf(location), replacement))
+        'ingRKNS_14SourceLocationES5_',
+        self._addressOf(iface), filename, self._valueOf(location),
+        replacement,
+    ))
 
   @overload(WAIT['QQmlSA.DocumentEdit'], THIS)
   @overload(NoneType, THIS)
@@ -454,7 +462,8 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DocumentEditPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA19DocumentEditPrivateC1EPNS_12DocumentEditERKS0_',
-        self._addressOf(iface), self._valueOf(other)))
+        self._addressOf(iface), self._valueOf(other),
+    ))
 
   @overload(THIS)
   def __init__(self, other: DocumentEditPrivate) -> None:
@@ -477,7 +486,8 @@ class DocumentEditPrivate(CuteMixin, metaclass=MetaCute):
     #      QQmlSA::DocumentEditPrivate &other)
     self._noteCreation(DocumentEditPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA19DocumentEditPrivateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

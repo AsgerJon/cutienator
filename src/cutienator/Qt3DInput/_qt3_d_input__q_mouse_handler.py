@@ -125,7 +125,8 @@ class QMouseHandler(Qt3DCore.QComponent):
     #      n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput13QMouseHandler2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,7 +302,8 @@ class QMouseHandler(Qt3DCore.QComponent):
     self._noteCreation(QMouseHandler, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput13QMouseHandlerC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

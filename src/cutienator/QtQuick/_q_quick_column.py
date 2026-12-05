@@ -124,7 +124,8 @@ class QQuickColumn(QQuickBasePositioner):
     #  QString QQuickColumn::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickColumn2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,7 +212,8 @@ class QQuickColumn(QQuickBasePositioner):
     #  QQuickColumn::QQuickColumn(QQuickItem *parent)
     self._noteCreation(QQuickColumn, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickColumnC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

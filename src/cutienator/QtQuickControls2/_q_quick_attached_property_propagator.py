@@ -130,7 +130,8 @@ class QQuickAttachedPropertyPropagator(QObject):
     return Rituals.callFrom(
         'QtQuickControls2',
         'ritual_ZN32QQuickAttachedPropertyPropagator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +283,8 @@ class QQuickAttachedPropertyPropagator(QObject):
         QQuickAttachedPropertyPropagator, lambda: Rituals.callFrom(
             'QtQuickControls2',
             'ritual_ZN32QQuickAttachedPropertyPropagatorC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,7 +386,7 @@ class QQuickAttachedPropertyPropagator(QObject):
 #  QQuickAttachedPropertyPropagator, which
 #  'QList[QQuickAttachedPropertyPropagator]' gives. It is made here, so that
 #  there is one as soon as there can be a QQuickAttachedPropertyPropagator.
-QList.createKind(
+QList.createSpecialization(
     QQuickAttachedPropertyPropagator, 'address',
     make='ritual_list_make_QQuickAttachedPropertyPropagator_ptr',
     add='ritual_list_add_QQuickAttachedPropertyPropagator_ptr',

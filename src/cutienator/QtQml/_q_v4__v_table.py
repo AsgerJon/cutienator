@@ -651,7 +651,8 @@ class VTable(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::VTable::VTable(const QV4::VTable &other)
     self._noteCreation(VTable, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV46VTableC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV46VTableC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,7 +678,7 @@ class VTable(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QV4::VTable>': the list of QV4::VTable, which 'QList[VTable]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QV4::VTable.
-QList.createKind(
+QList.createSpecialization(
     VTable, 'value',
     make='ritual_list_make_QV4__VTable',
     add='ritual_list_add_QV4__VTable',

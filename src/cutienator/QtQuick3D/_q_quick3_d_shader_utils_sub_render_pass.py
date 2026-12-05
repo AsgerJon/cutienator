@@ -143,7 +143,8 @@ class QQuick3DShaderUtilsSubRenderPass(QQuick3DShaderUtilsRenderCommand):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN32QQuick3DShaderUtilsSubRenderPass2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,7 +348,8 @@ class QQuick3DShaderUtilsSubRenderPass(QQuick3DShaderUtilsRenderCommand):
     #  QQuick3DShaderUtilsSubRenderPass::QQuick3DShaderUtilsSubRenderPass()
     self._noteCreation(
         QQuick3DShaderUtilsSubRenderPass, lambda: Rituals.callFrom(
-            'QtQuick3D', 'ritual_ZN32QQuick3DShaderUtilsSubRenderPassC1Ev'))
+            'QtQuick3D', 'ritual_ZN32QQuick3DShaderUtilsSubRenderPassC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

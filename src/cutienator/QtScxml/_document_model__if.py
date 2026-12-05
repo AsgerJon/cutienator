@@ -164,7 +164,8 @@ class If(DocumentModel.Instruction):
     #  DocumentModel::If::If(const XmlLocation &xmlLocation)
     self._noteCreation(If, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel2IfC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

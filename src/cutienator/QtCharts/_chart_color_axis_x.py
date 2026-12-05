@@ -133,7 +133,8 @@ class ChartColorAxisX(HorizontalAxis):
     #  QString ChartColorAxisX::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN15ChartColorAxisX2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,7 +322,8 @@ class ChartColorAxisX(HorizontalAxis):
     self._noteCreation(ChartColorAxisX, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN15ChartColorAxisXC1EP10QColorAxisP13QGraphicsItem',
-        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem')))
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

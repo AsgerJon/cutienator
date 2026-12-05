@@ -5672,3 +5672,47 @@ void ritual_own_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbstract
     const QList<QAbstract3DSeries *> *seriesList) {
   self->Abstract3DRenderer::modifiedSeriesList(*seriesList);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/seriesrendercache_p.h>
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/customrenderitem_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QAbstract3DSeries *, SeriesRenderCache *>
+//      Abstract3DRenderer::m_renderCacheList
+extern "C" Q_DECL_EXPORT
+QHash<QAbstract3DSeries *, SeriesRenderCache *> *ritual_get_18Abstract3DRenderer17m_renderCacheList(
+    Abstract3DRenderer *self) {
+  return &self->m_renderCacheList;
+}
+
+//  writes the data member QHash<QAbstract3DSeries *, SeriesRenderCache *>
+//      Abstract3DRenderer::m_renderCacheList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer17m_renderCacheList(
+    Abstract3DRenderer *self,
+    const QHash<QAbstract3DSeries *, SeriesRenderCache *> *value) {
+  self->m_renderCacheList = *value;
+}
+
+//  reads the data member CustomRenderItemArray
+//      Abstract3DRenderer::m_customRenderCache
+extern "C" Q_DECL_EXPORT
+QHash<QCustom3DItem *, CustomRenderItem *> *ritual_get_18Abstract3DRenderer19m_customRenderCache(
+    Abstract3DRenderer *self) {
+  return &self->m_customRenderCache;
+}
+
+//  writes the data member CustomRenderItemArray
+//      Abstract3DRenderer::m_customRenderCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_18Abstract3DRenderer19m_customRenderCache(
+    Abstract3DRenderer *self,
+    const QHash<QCustom3DItem *, CustomRenderItem *> *value) {
+  self->m_customRenderCache = *value;
+}

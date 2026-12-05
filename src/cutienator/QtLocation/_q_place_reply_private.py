@@ -197,7 +197,8 @@ class QPlaceReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceReplyPrivate::QPlaceReplyPrivate()
     self._noteCreation(QPlaceReplyPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN18QPlaceReplyPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN18QPlaceReplyPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceReplyPrivate) -> None:
@@ -220,7 +221,8 @@ class QPlaceReplyPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPlaceReplyPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN18QPlaceReplyPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

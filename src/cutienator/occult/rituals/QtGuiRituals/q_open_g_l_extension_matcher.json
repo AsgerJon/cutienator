@@ -16,6 +16,12 @@
     "ritual_drop_QOpenGLExtensionMatcher__QSet_QByteArray": [
       "nothing", "address"
     ],
-    "ritual_ZN23QOpenGLExtensionMatcherC1ERKS_": ["address", "address"]
+    "ritual_ZN23QOpenGLExtensionMatcherC1ERKS_": ["address", "address"],
+    "ritual_get_23QOpenGLExtensionMatcher12m_extensions": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLExtensionMatcher12m_extensions": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -135,7 +135,8 @@ class QQuickScriptAction(QQuickAbstractAnimation):
     #  QString QQuickScriptAction::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickScriptAction2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,7 +305,8 @@ class QQuickScriptAction(QQuickAbstractAnimation):
     #  QQuickScriptAction::QQuickScriptAction(QObject *parent)
     self._noteCreation(QQuickScriptAction, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickScriptActionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

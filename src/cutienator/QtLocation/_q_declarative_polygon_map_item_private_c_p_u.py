@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick import QQuickItem
 from . import QDeclarativePolygonMapItemPrivate
 
@@ -62,9 +63,9 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   'onGeoGeometryUpdated', 'onItemGeometryChanged', 'updatePolish',
   'updateMapItemPaintNode', 'contains'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's
-  QDeclarativePolygonMapItemPrivateCPU that Python can read are attributes, 3
-  in all: 'm_shape', 'm_shapePath', 'm_painterPath'; see the section
-  'NAMESPACE'.
+  QDeclarativePolygonMapItemPrivateCPU that Python can read are attributes, 4
+  in all: 'm_geopathProjected', 'm_shape', 'm_shapePath', 'm_painterPath';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,6 +121,7 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_geopathProjected = Field()
   m_shape = Field()
   m_shapePath = Field()
   m_painterPath = Field()
@@ -129,6 +131,24 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geopathProjected.GET
+  def _getM_geopathProjected(self) -> QList[QList[QDoubleVector2D]]:
+    """
+    Reads Qt's data member 'QList<QList<QDoubleVector2D>>
+    QDeclarativePolygonMapItemPrivateCPU::m_geopathProjected' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QDeclarativePolygonMapItemPrivateCPU. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QList<QDoubleVector2D>>
+    #      QDeclarativePolygonMapItemPrivateCPU::m_geopathProjected
+    address = self.uglySide.call(
+        'ritual_get_36QDeclarativePolygonMapItemPrivateCPU18m_geopathProjec'
+        'ted',
+    )
+    from ..QtPositioning import QDoubleVector2D
+    return QList[QList[QDoubleVector2D]]._cuteInside(address, self)
 
   @m_shape.GET
   def _getM_shape(self) -> Optional[QQuickShape]:
@@ -202,6 +222,30 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_geopathProjected.SET
+  def _setM_geopathProjected(
+      self,
+      value: QList[QList[QDoubleVector2D]],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QList<QDoubleVector2D>>
+    QDeclarativePolygonMapItemPrivateCPU::m_geopathProjected'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QDoubleVector2D]](value)
+    if not isinstance(value, QList[QList[QDoubleVector2D]]):
+      raise TypeException(
+          'm_geopathProjected', value, QList[QList[QDoubleVector2D]])
+    #  writes the data member QList<QList<QDoubleVector2D>>
+    #      QDeclarativePolygonMapItemPrivateCPU::m_geopathProjected
+    self.uglySide.call(
+        'ritual_set_36QDeclarativePolygonMapItemPrivateCPU18m_geopathProjec'
+        'ted',
+        self._valueOf(value),
+    )
 
   @m_shape.SET
   def _setM_shape(self, value: QQuickShape) -> None:
@@ -291,7 +335,9 @@ class QDeclarativePolygonMapItemPrivateCPU(QDeclarativePolygonMapItemPrivate):
         QDeclarativePolygonMapItemPrivateCPU, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN36QDeclarativePolygonMapItemPrivateCPUC1ER26QDeclarat'
-            'ivePolygonMapItem', self._addressOf(polygon)))
+            'ivePolygonMapItem',
+            self._addressOf(polygon),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMultiHash
 from . import QDomNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -891,7 +891,8 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
     #      QDomNodePrivate *parent)
     self._noteCreation(QDomNodePrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN15QDomNodePrivateC1EP19QDomDocumentPrivatePS_',
-        self._addressOf(a0), self._addressOf(parent)))
+        self._addressOf(a0), self._addressOf(parent),
+    ))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -916,8 +917,9 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QDomNodePrivate::QDomNodePrivate(QDomNodePrivate *n, bool deep)
     self._noteCreation(QDomNodePrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN15QDomNodePrivateC1EPS_b', self._addressOf(n),
-        deep))
+        'QtXml', 'ritual_ZN15QDomNodePrivateC1EPS_b',
+        self._addressOf(n), deep,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDomNodePrivate) -> None:
@@ -937,7 +939,8 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QDomNodePrivate::QDomNodePrivate(const QDomNodePrivate &other)
     self._noteCreation(QDomNodePrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN15QDomNodePrivateC1ERKS_', self._valueOf(other)))
+        'QtXml', 'ritual_ZN15QDomNodePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1354,11 +1357,27 @@ class QDomNodePrivate(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDomNodePrivate *>': the list of QDomNodePrivate, which
 #  'QList[QDomNodePrivate]' gives. It is made here, so that there is one as
 #  soon as there can be a QDomNodePrivate.
-QList.createKind(
+QList.createSpecialization(
     QDomNodePrivate, 'address',
     make='ritual_list_make_QDomNodePrivate_ptr',
     add='ritual_list_add_QDomNodePrivate_ptr',
     size='ritual_list_size_QDomNodePrivate_ptr',
     at='ritual_list_at_QDomNodePrivate_ptr',
     drop='ritual_list_drop_QDomNodePrivate_ptr',
+)
+
+
+#  Qt's 'QMultiHash<QString, QDomNodePrivate *>', which 'QMultiHash[str,
+#  QDomNodePrivate]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QMultiHash.createSpecialization(
+    str, QDomNodePrivate, 'address',
+    make='ritual_map_make_QMultiHash_QString_QDomNodePrivate_ptr',
+    put='ritual_map_put_QMultiHash_QString_QDomNodePrivate_ptr',
+    size='ritual_map_size_QMultiHash_QString_QDomNodePrivate_ptr',
+    key='ritual_map_key_QMultiHash_QString_QDomNodePrivate_ptr',
+    value='ritual_map_value_QMultiHash_QString_QDomNodePrivate_ptr',
+    has='ritual_map_has_QMultiHash_QString_QDomNodePrivate_ptr',
+    get='ritual_map_get_QMultiHash_QString_QDomNodePrivate_ptr',
+    drop='ritual_map_drop_QMultiHash_QString_QDomNodePrivate_ptr',
 )

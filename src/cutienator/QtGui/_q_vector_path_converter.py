@@ -237,8 +237,9 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
           QVectorPathConverter.QVectorPathData, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN20QVectorPathConverter15QVectorPathDataC1ERK5QListI'
-              'N12QPainterPath7ElementEEbb', self._valueOf(path),
-              hasWindingFill, convex))
+              'N12QPainterPath7ElementEEbb',
+              self._valueOf(path), hasWindingFill, convex,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QVectorPathConverter.QVectorPathData) -> None:
@@ -264,7 +265,8 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
           QVectorPathConverter.QVectorPathData, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN20QVectorPathConverter15QVectorPathDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,7 +399,9 @@ class QVectorPathConverter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVectorPathConverter, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QVectorPathConverterC1ERK5QListIN12QPainterPath7Element'
-        'EEbb', self._valueOf(path), hasWindingFill, convex))
+        'EEbb',
+        self._valueOf(path), hasWindingFill, convex,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

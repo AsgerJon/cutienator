@@ -82,7 +82,8 @@ class QProcessTaskDeleter(CuteMixin, metaclass=MetaCute):
     """
     #  void QtTaskTree::QProcessTaskDeleter::syncAll()
     Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree19QProcessTaskDeleter7syncAllEv')
+        'QtTaskTree', 'ritual_ZN10QtTaskTree19QProcessTaskDeleter7syncAllEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,7 +174,8 @@ class QProcessTaskDeleter(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::QProcessTaskDeleter::QProcessTaskDeleter()
     self._noteCreation(QProcessTaskDeleter, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree19QProcessTaskDeleterC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree19QProcessTaskDeleterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProcessTaskDeleter) -> None:
@@ -197,7 +199,8 @@ class QProcessTaskDeleter(CuteMixin, metaclass=MetaCute):
     #      QtTaskTree::QProcessTaskDeleter &other)
     self._noteCreation(QProcessTaskDeleter, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree19QProcessTaskDeleterC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -506,7 +506,8 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgAbstractAnimation::QSvgAbstractAnimation()
     self._noteCreation(QSvgAbstractAnimation, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN21QSvgAbstractAnimationC1Ev'))
+        'QtSvg', 'ritual_ZN21QSvgAbstractAnimationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,7 +603,7 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSvgAbstractAnimation *>': the list of QSvgAbstractAnimation,
 #  which 'QList[QSvgAbstractAnimation]' gives. It is made here, so that there
 #  is one as soon as there can be a QSvgAbstractAnimation.
-QList.createKind(
+QList.createSpecialization(
     QSvgAbstractAnimation, 'address',
     make='ritual_list_make_QSvgAbstractAnimation_ptr',
     add='ritual_list_add_QSvgAbstractAnimation_ptr',

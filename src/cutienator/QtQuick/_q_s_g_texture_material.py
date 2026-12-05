@@ -167,7 +167,8 @@ class QSGTextureMaterial(QSGOpaqueTextureMaterial):
     """
     #  QSGTextureMaterial::QSGTextureMaterial()
     self._noteCreation(QSGTextureMaterial, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QSGTextureMaterialC1Ev'))
+        'QtQuick', 'ritual_ZN18QSGTextureMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

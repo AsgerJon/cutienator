@@ -28,7 +28,7 @@ class MapExpert(TypeExpert):
   A map needs rituals of its own, which the class of its values
   writes; see 'planMaps'. The specializations of maps the functions of the
   tree hand around are found in the same going through the tree as those of
-  the lists; see 'ListExpert.getListKinds'.
+  the lists; see 'ListExpert.getListSpecializations'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -56,8 +56,8 @@ class MapExpert(TypeExpert):
   #  and value.
   __map_patterns__ = ('QMap', 'QHash', 'QMultiMap', 'QMultiHash')
   #  The specializations of maps of text and numbers alone; see
-  #  'getPlainKinds'.
-  __plain_kinds__ = (
+  #  'getPlainSpecializations'.
+  __plain_specializations__ = (
       ('QHash', 'int', 'int'),
       ('QHash', 'int', 'QString'),
       ('QHash', 'qsizetype', 'qsizetype'),
@@ -73,14 +73,15 @@ class MapExpert(TypeExpert):
     """Gives the one kind of record this expert gives."""
     return ('map',)
 
-  def getOwnMapKinds(self) -> List[Record]:
+  def getOwnMapSpecializations(self) -> List[Record]:
     """Gives the specializations of maps whose values are of the class, as
     'QMap<int, QVariant>' for QVariant: most classes none. They are
     found in the same going through the tree as the lists."""
     generator = self.getGenerator()
     className, partName = generator.getClassName(), generator.getPartName()
     return [
-        mapped for (holder, _), mapped in generator.getListKinds().items()
+        mapped
+        for (holder, _), mapped in generator.getListSpecializations().items()
         if 'mapType' in mapped and mapped['holds'] == className
         and holder == partName
     ]
@@ -100,7 +101,7 @@ class MapExpert(TypeExpert):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
-  def getPlainKinds(cls) -> Tuple[Tuple[str, str, str], ...]:
+  def getPlainSpecializations(cls) -> Tuple[Tuple[str, str, str], ...]:
     """
     Gives the specializations of maps that hold only text and numbers, as
     the pattern and the tags of the keys and the values: ('QMap', 'QString',
@@ -109,7 +110,7 @@ class MapExpert(TypeExpert):
     'q_map_of_numbers_and_text.cpp', as those of the lists of numbers
     are; a map of text and numbers not named here has no specialization.
     """
-    return cls.__plain_kinds__
+    return cls.__plain_specializations__
 
   def findSide(self, cppType: str) -> Optional[Record]:
     """
@@ -130,18 +131,20 @@ class MapExpert(TypeExpert):
       None where the side cannot cross yet. Else 'cpp': the type as C++
       writes it; 'crossing': 'text', 'number', 'enum', 'value' or
       'address'; 'holds': the class, the enum, or for a number the name
-      of its specialization, as 'quint32' (see 'ListExpert.getNumberKinds'),
-      or 'QString' for text; 'tag': the side as the names of the rituals
-      have it, as 'QByteArray', 'quint32' or 'QObject_ptr'.
+      of its specialization, as 'quint32' (see
+      'ListExpert.getNumberSpecializations'), or 'QString' for text; 'tag':
+      the side as the names of the rituals have it, as 'QByteArray',
+      'quint32' or 'QObject_ptr'.
     """
     from . import ListExpert
     generator = self.getGenerator()
     tables = generator._getTypeTables()
     cpp = cppType.strip()
-    numbers = ListExpert.getNumberKinds()
+    numbers = ListExpert.getNumberSpecializations()
     numberKind = numbers.get(cpp)
     if numberKind is None:
-      numberKind = generator.getExpert(ListExpert)._findNumberKind(cpp)
+      listExpert = generator.getExpert(ListExpert)
+      numberKind = listExpert._findNumberSpecialization(cpp)
     if numberKind is not None:
       return dict(cpp=cpp, crossing='number', holds=numberKind,
                   tag=numberKind)
@@ -228,7 +231,7 @@ class MapExpert(TypeExpert):
         return holder
     return None
 
-  def findMapKind(self, cppType: str) -> Optional[Record]:
+  def findMapSpecialization(self, cppType: str) -> Optional[Record]:
     """
     Says which specialization of a map a type hands around as a value. Qt
     has one class of map for each type of key and value: 'QMap<int,
@@ -256,9 +259,9 @@ class MapExpert(TypeExpert):
       'findSide' says; 'holds': the class whose ritual file writes the
       rituals of the specialization, the class of the values where it has
       one, else that of the keys, or '' for a specialization of text and
-      numbers alone, whose rituals QtCore has by hand (see 'getPlainKinds');
-      'tag': the specialization as the names of its rituals have it, as
-      'QMap_int_QVariant'.
+      numbers alone, whose rituals QtCore has by hand (see
+      'getPlainSpecializations'); 'tag': the specialization as the names of
+      its rituals have it, as 'QMap_int_QVariant'.
     """
     if cppType.endswith(' &'):
       if not cppType.startswith('const '):
@@ -290,7 +293,7 @@ class MapExpert(TypeExpert):
       return None
     if not holds:
       plain = (pattern, keySide['tag'], valueSide['tag'])
-      if plain not in self.getPlainKinds():
+      if plain not in self.getPlainSpecializations():
         return None
     elif '::' in holds:
       return None
@@ -301,13 +304,13 @@ class MapExpert(TypeExpert):
     )
 
   def claims(self, written: str, plain: str) -> bool:
-    """Claims a map handed around as a value; see 'findMapKind'."""
-    return True if self.findMapKind(plain) else False
+    """Claims a map handed around as a value; see 'findMapSpecialization'."""
+    return True if self.findMapSpecialization(plain) else False
 
   def findPassing(self, written: str, plain: str) -> Optional[Record]:
     """Says that the map crosses as a value does too. The specialization is
     under 'mapped'."""
-    mapped = self.findMapKind(plain)
+    mapped = self.findMapSpecialization(plain)
     return dict(
         kind='map', word='address', className=mapped['mapType'],
         mapped=mapped,
@@ -388,10 +391,10 @@ class MapExpert(TypeExpert):
   def planMaps(self) -> List[Record]:
     """
     Works out the eight rituals of each specialization of a map the class
-    writes (see 'findMapKind'): the one making an empty map, the one putting
-    a value at a key, the one giving how many keys it has, the ones giving
-    the key and the value at a place, the one saying whether it has a
-    key, the one giving the value at a key, and the one removing the
+    writes (see 'findMapSpecialization'): the one making an empty map, the
+    one putting a value at a key, the one giving how many keys it has, the
+    ones giving the key and the value at a place, the one saying whether it
+    has a key, the one giving the value at a key, and the one removing the
     map. Putting a value at a key is Qt's 'insert', which in a QMap and
     a QHash puts the value in the place of the one there, and in a
     QMultiMap and a QMultiHash puts it beside it.
@@ -399,7 +402,7 @@ class MapExpert(TypeExpert):
     from . import RitualFileExpert
     fileExpert = self.getGenerator().getExpert(RitualFileExpert)
     plans = []  # type: List[Record]
-    for mapped in self.getOwnMapKinds():
+    for mapped in self.getOwnMapSpecializations():
       mapType = mapped['mapType']
       key = self._sideShapes(mapped['keySide'])
       value = self._sideShapes(mapped['valueSide'])

@@ -638,8 +638,9 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
     #  QPlatformSessionManager::QPlatformSessionManager(const QString &id,
     #      const QString &key)
     self._noteCreation(QPlatformSessionManager, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN23QPlatformSessionManagerC1ERK7QStringS2_', id,
-        key))
+        'QtGui', 'ritual_ZN23QPlatformSessionManagerC1ERK7QStringS2_',
+        id, key,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

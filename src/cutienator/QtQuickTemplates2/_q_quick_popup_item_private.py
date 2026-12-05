@@ -122,7 +122,8 @@ class QQuickPopupItemPrivate(QQuickPagePrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickPopupItemPrivate3getEP15QQuickPopupItem',
-        CuteMixin._addressOf(popupItem))
+        CuteMixin._addressOf(popupItem),
+    )
     return QQuickPopupItemPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,7 +414,8 @@ class QQuickPopupItemPrivate(QQuickPagePrivate):
     self._noteCreation(QQuickPopupItemPrivate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickPopupItemPrivateC1EP11QQuickPopup',
-        self._addressOf(popup)))
+        self._addressOf(popup),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

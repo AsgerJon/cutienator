@@ -109,7 +109,9 @@ class QScxmlDataModelPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtScxml',
         'ritual_ZN22QScxmlDataModelPrivate20instantiateDataModelEN13Documen'
-        'tModel5Scxml13DataModelTypeE', type.value)
+        'tModel5Scxml13DataModelTypeE',
+        type.value,
+    )
     from . import QScxmlDataModel
     return QScxmlDataModel._cuteAt(address)
 
@@ -126,7 +128,8 @@ class QScxmlDataModelPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN22QScxmlDataModelPrivate34_qt_property_m_stateMachine_off'
-        'setEv')
+        'setEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,7 +213,8 @@ class QScxmlDataModelPrivate(QObjectPrivate):
     """
     #  QScxmlDataModelPrivate::QScxmlDataModelPrivate()
     self._noteCreation(QScxmlDataModelPrivate, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN22QScxmlDataModelPrivateC1Ev'))
+        'QtScxml', 'ritual_ZN22QScxmlDataModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

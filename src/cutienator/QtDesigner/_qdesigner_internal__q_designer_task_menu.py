@@ -164,7 +164,8 @@ class QDesignerTaskMenu(QObject, QDesignerTaskMenuExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerTaskMenu2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface)
@@ -193,7 +194,8 @@ class QDesignerTaskMenu(QObject, QDesignerTaskMenuExtension):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerTaskMenu23isSlotNavigation'
         'EnabledEPK28QDesignerFormEditorInterface',
-        CuteMixin._addressOf(core))
+        CuteMixin._addressOf(core),
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QObject)
@@ -240,7 +242,8 @@ class QDesignerTaskMenu(QObject, QDesignerTaskMenuExtension):
         'ritual_ZN18qdesigner_internal17QDesignerTaskMenu14navigateToSlotEP'
         '28QDesignerFormEditorInterfaceP7QObjectRK7QString',
         CuteMixin._addressOf(core), CuteMixin._addressOf(o, 'QObject'),
-        defaultSignal)
+        defaultSignal,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,13 +341,9 @@ class QDesignerTaskMenu(QObject, QDesignerTaskMenuExtension):
     """
     #  QList<QAction *> qdesigner_internal::QDesignerTaskMenu::taskActions()
     #      const
-    ritual = (
-        'ritual_ZNK18qdesigner_internal17QDesignerTaskMenu11taskActionsEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK18qdesigner_internal17QDesignerTaskMenu11taskActio'
-          'nsEv')
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal17QDesignerTaskMenu11taskActionsEv',
+    )
     from ..QtGui import QAction
     return QList[QAction]._cuteOwning(address)
 
@@ -547,7 +546,9 @@ class QDesignerTaskMenu(QObject, QDesignerTaskMenuExtension):
     self._noteCreation(QDesignerTaskMenu, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17QDesignerTaskMenuC1EP7QWidgetP7QObj'
-        'ect', self._addressOf(widget), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(widget), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

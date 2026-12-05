@@ -119,7 +119,8 @@ class QWaylandViewPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandViewPrivate3getEP12QWaylandView',
-        CuteMixin._addressOf(view))
+        CuteMixin._addressOf(view),
+    )
     return QWaylandViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,7 +577,8 @@ class QWaylandViewPrivate(QObjectPrivate):
     """
     #  QWaylandViewPrivate::QWaylandViewPrivate()
     self._noteCreation(QWaylandViewPrivate, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN19QWaylandViewPrivateC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -396,7 +396,8 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
       """
       #  QZipReader::FileInfo::FileInfo()
       self._noteCreation(QZipReader.FileInfo, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN10QZipReader8FileInfoC1Ev'))
+          'QtCore', 'ritual_ZN10QZipReader8FileInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QZipReader.FileInfo) -> None:
@@ -417,7 +418,8 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
       #  QZipReader::FileInfo::FileInfo(const QZipReader::FileInfo &other)
       self._noteCreation(QZipReader.FileInfo, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN10QZipReader8FileInfoC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,7 +444,7 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QZipReader::FileInfo>': the list of QZipReader::FileInfo,
   #  which 'QList[FileInfo]' gives. It is made here, so that there is one as
   #  soon as there can be a QZipReader::FileInfo.
-  QList.createKind(
+  QList.createSpecialization(
       FileInfo, 'value',
       make='ritual_list_make_QZipReader__FileInfo',
       add='ritual_list_add_QZipReader__FileInfo',
@@ -684,7 +686,9 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QZipReader, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QZipReaderC1ERK7QString6QFlagsIN13QIODeviceBase12OpenMo'
-        'deFlagEE', fileName, mode.value))
+        'deFlagEE',
+        fileName, mode.value,
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -705,7 +709,8 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     #  QZipReader::QZipReader(QIODevice *device)
     self._noteCreation(QZipReader, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QZipReaderC1EP9QIODevice',
-        self._addressOf(device)))
+        self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,7 +135,8 @@ class VariantAssociationObjectData(CuteMixin, metaclass=MetaCute):
     #      VariantAssociationObjectData()
     self._noteCreation(
         VariantAssociationObjectData, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN3QV44Heap28VariantAssociationObjectDataC1Ev'))
+            'QtQml', 'ritual_ZN3QV44Heap28VariantAssociationObjectDataC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: VariantAssociationObjectData) -> None:
@@ -162,7 +163,8 @@ class VariantAssociationObjectData(CuteMixin, metaclass=MetaCute):
         VariantAssociationObjectData, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap28VariantAssociationObjectDataC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::VariantAssociationObjectData')))
+            self._valueOf(other, 'QV4::Heap::VariantAssociationObjectData'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

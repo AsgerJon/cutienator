@@ -146,7 +146,8 @@ class QSpriteSheetForeign(CuteMixin, metaclass=MetaCute):
     #  Qt3DExtras::Extras::Quick::QSpriteSheetForeign::QSpriteSheetForeign()
     self._noteCreation(QSpriteSheetForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras',
-        'ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignC1Ev'))
+        'ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSpriteSheetForeign) -> None:
@@ -173,7 +174,8 @@ class QSpriteSheetForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSpriteSheetForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras6Extras5Quick19QSpriteSheetForeignC1ERKS2_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -240,7 +240,8 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapPrivateKey::QCoapPrivateKey()
     self._noteCreation(QCoapPrivateKey, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN15QCoapPrivateKeyC1Ev'))
+        'QtCoap', 'ritual_ZN15QCoapPrivateKeyC1Ev',
+    ))
 
   @overload(QByteArray, QSsl.KeyAlgorithm)
   @overload(QByteArray, QSsl.KeyAlgorithm, QSsl.EncodingFormat)
@@ -287,8 +288,10 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCoapPrivateKey, lambda: Rituals.callFrom(
         'QtCoap',
         'ritual_ZN15QCoapPrivateKeyC1ERK10QByteArrayN4QSsl12KeyAlgorithmENS'
-        '3_14EncodingFormatES2_', self._valueOf(key), algorithm.value,
-        format.value, self._valueOf(passPhrase)))
+        '3_14EncodingFormatES2_',
+        self._valueOf(key), algorithm.value, format.value,
+        self._valueOf(passPhrase),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCoapPrivateKey) -> None:
@@ -308,7 +311,8 @@ class QCoapPrivateKey(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapPrivateKey::QCoapPrivateKey(const QCoapPrivateKey &other)
     self._noteCreation(QCoapPrivateKey, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN15QCoapPrivateKeyC1ERKS_', self._valueOf(other)))
+        'QtCoap', 'ritual_ZN15QCoapPrivateKeyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -275,7 +275,8 @@ class QQuickScriptActionPrivate(QQuickAbstractAnimationPrivate):
     """
     #  QQuickScriptActionPrivate::QQuickScriptActionPrivate()
     self._noteCreation(QQuickScriptActionPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN25QQuickScriptActionPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN25QQuickScriptActionPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

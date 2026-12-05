@@ -263,7 +263,8 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::PropertyHash::Entry::Entry()
       self._noteCreation(PropertyHash.Entry, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV412PropertyHash5EntryC1Ev'))
+          'QtQml', 'ritual_ZN3QV412PropertyHash5EntryC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: PropertyHash.Entry) -> None:
@@ -285,7 +286,8 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(PropertyHash.Entry, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV412PropertyHash5EntryC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,7 +433,8 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PropertyHash::PropertyHash()
     self._noteCreation(PropertyHash, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412PropertyHashC1Ev'))
+        'QtQml', 'ritual_ZN3QV412PropertyHashC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertyHash) -> None:
@@ -450,8 +453,8 @@ class PropertyHash(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PropertyHash::PropertyHash(const PropertyHash &other)
     self._noteCreation(PropertyHash, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412PropertyHashC1ERKS0_',
-        self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV412PropertyHashC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

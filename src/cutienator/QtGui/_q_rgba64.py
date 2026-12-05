@@ -136,8 +136,9 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     #  QRgba64 QRgba64::fromRgba64(quint16 red, quint16 green, quint16 blue,
     #      quint16 alpha)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QRgba6410fromRgba64Etttt', red, green, blue,
-        alpha)
+        'QtGui', 'ritual_ZN7QRgba6410fromRgba64Etttt',
+        red, green, blue, alpha,
+    )
     return QRgba64._cuteOwning(address)
 
   @staticmethod
@@ -173,7 +174,8 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     #  QRgba64 QRgba64::fromRgba(quint8 red, quint8 green, quint8 blue,
     #      quint8 alpha)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QRgba648fromRgbaEhhhh', red, green, blue, alpha)
+        'QtGui', 'ritual_ZN7QRgba648fromRgbaEhhhh', red, green, blue, alpha,
+    )
     return QRgba64._cuteOwning(address)
 
   @staticmethod
@@ -198,7 +200,8 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     """
     #  QRgba64 QRgba64::fromArgb32(uint rgb)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QRgba6410fromArgb32Ej', rgb)
+        'QtGui', 'ritual_ZN7QRgba6410fromArgb32Ej', rgb,
+    )
     return QRgba64._cuteOwning(address)
 
   @staticmethod
@@ -577,7 +580,8 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     """
     #  QRgba64::QRgba64(quint64 c)
     self._noteCreation(QRgba64, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QRgba64C1Ey', c))
+        'QtGui', 'ritual_ZN7QRgba64C1Ey', c,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -589,7 +593,8 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     """
     #  QRgba64::QRgba64()
     self._noteCreation(QRgba64, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QRgba64C1Ev'))
+        'QtGui', 'ritual_ZN7QRgba64C1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRgba64) -> None:
@@ -608,7 +613,8 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
     """
     #  QRgba64::QRgba64(const QRgba64 &other)
     self._noteCreation(QRgba64, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QRgba64C1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN7QRgba64C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

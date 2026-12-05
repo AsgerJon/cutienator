@@ -92,7 +92,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     """
     #  bool QXmlUtils::isEncName(QStringView encName)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QXmlUtils9isEncNameE11QStringView', encName)
+        'QtCore', 'ritual_ZN9QXmlUtils9isEncNameE11QStringView', encName,
+    )
 
   @staticmethod
   @overload(int)
@@ -128,7 +129,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isNameChar(const QChar c)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QXmlUtils10isNameCharE5QChar',
-        CuteMixin._valueOf(c))
+        CuteMixin._valueOf(c),
+    )
 
   @staticmethod
   @overload(QChar)
@@ -147,7 +149,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isLetter(const QChar c)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QXmlUtils8isLetterE5QChar',
-        CuteMixin._valueOf(c))
+        CuteMixin._valueOf(c),
+    )
 
   @staticmethod
   @overload(str)
@@ -165,7 +168,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     """
     #  bool QXmlUtils::isNCName(QStringView ncName)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QXmlUtils8isNCNameE11QStringView', ncName)
+        'QtCore', 'ritual_ZN9QXmlUtils8isNCNameE11QStringView', ncName,
+    )
 
   @staticmethod
   @overload(str)
@@ -183,7 +187,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     """
     #  bool QXmlUtils::isPublicID(QStringView candidate)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QXmlUtils10isPublicIDE11QStringView', candidate)
+        'QtCore', 'ritual_ZN9QXmlUtils10isPublicIDE11QStringView', candidate,
+    )
 
   @staticmethod
   @overload(int, int, QChar)
@@ -220,7 +225,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QXmlUtils13rangeContainsEPK13QXmlCharRangeS2_5QChar',
-        begin, end, CuteMixin._valueOf(c))
+        begin, end, CuteMixin._valueOf(c),
+    )
 
   @staticmethod
   @overload(QChar)
@@ -239,7 +245,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isBaseChar(const QChar c)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QXmlUtils10isBaseCharE5QChar',
-        CuteMixin._valueOf(c))
+        CuteMixin._valueOf(c),
+    )
 
   @staticmethod
   @overload(QChar)
@@ -258,7 +265,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isDigit(const QChar c)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QXmlUtils7isDigitE5QChar',
-        CuteMixin._valueOf(c))
+        CuteMixin._valueOf(c),
+    )
 
   @staticmethod
   @overload(QChar)
@@ -277,7 +285,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isExtender(const QChar c)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QXmlUtils10isExtenderE5QChar',
-        CuteMixin._valueOf(c))
+        CuteMixin._valueOf(c),
+    )
 
   @staticmethod
   @overload(QChar)
@@ -296,7 +305,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isIdeographic(const QChar c)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QXmlUtils13isIdeographicE5QChar',
-        CuteMixin._valueOf(c))
+        CuteMixin._valueOf(c),
+    )
 
   @staticmethod
   @overload(QChar)
@@ -315,7 +325,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     #  bool QXmlUtils::isCombiningChar(const QChar c)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QXmlUtils15isCombiningCharE5QChar',
-        CuteMixin._valueOf(c))
+        CuteMixin._valueOf(c),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,7 +389,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlUtils::QXmlUtils()
     self._noteCreation(QXmlUtils, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QXmlUtilsC1Ev'))
+        'QtCore', 'ritual_ZN9QXmlUtilsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QXmlUtils) -> None:
@@ -397,7 +409,8 @@ class QXmlUtils(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlUtils::QXmlUtils(const QXmlUtils &other)
     self._noteCreation(QXmlUtils, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QXmlUtilsC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QXmlUtilsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

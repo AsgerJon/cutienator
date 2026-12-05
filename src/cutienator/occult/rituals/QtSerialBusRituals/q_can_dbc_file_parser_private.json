@@ -72,6 +72,33 @@
     ],
     "ritual_set_24QCanDbcFileParserPrivate16m_currentMessage": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate9parseDataE11QStringView": [
+      "bool", "address", "text"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate11processLineE11QStringView": [
+      "bool", "address", "text"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate12parseMessageE11QStringView": [
+      "bool", "address", "text"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate13extractSignalERK23QRegularExpressionMatch": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate15parseSignalTypeE11QStringView": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate12parseCommentE11QStringView": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate16parseExtendedMuxE11QStringView": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate22parseValueDescriptionsE11QStringView": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN24QCanDbcFileParserPrivate29postProcessSignalMultiplexingEv": [
+      "nothing", "address"
     ]
   }
 }

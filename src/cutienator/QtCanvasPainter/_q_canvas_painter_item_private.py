@@ -266,7 +266,8 @@ class QCanvasPainterItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPainterItemPrivate::QCanvasPainterItemPrivate()
     self._noteCreation(QCanvasPainterItemPrivate, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN25QCanvasPainterItemPrivateC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN25QCanvasPainterItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

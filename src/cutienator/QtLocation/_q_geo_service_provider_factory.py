@@ -467,7 +467,8 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoServiceProviderFactory::QGeoServiceProviderFactory()
     self._noteCreation(QGeoServiceProviderFactory, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN26QGeoServiceProviderFactoryC1Ev'))
+        'QtLocation', 'ritual_ZN26QGeoServiceProviderFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoServiceProviderFactory) -> None:
@@ -490,7 +491,8 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     #      QGeoServiceProviderFactory &other)
     self._noteCreation(QGeoServiceProviderFactory, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QGeoServiceProviderFactoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

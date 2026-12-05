@@ -727,6 +727,62 @@
     "ritual_qset_add_QWidget_ptr": ["nothing", "address", "address"],
     "ritual_qset_size_QWidget_ptr": ["long long", "address"],
     "ritual_qset_at_QWidget_ptr": ["address", "address", "long long"],
-    "ritual_qset_drop_QWidget_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QWidget_ptr": ["nothing", "address"],
+    "ritual_map_make_QHash_QWidget_ptr_QRect": ["address"],
+    "ritual_map_put_QHash_QWidget_ptr_QRect": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QWidget_ptr_QRect": ["long long", "address"],
+    "ritual_map_key_QHash_QWidget_ptr_QRect": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QWidget_ptr_QRect": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QWidget_ptr_QRect": ["bool", "address", "address"],
+    "ritual_map_get_QHash_QWidget_ptr_QRect": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QWidget_ptr_QRect": ["nothing", "address"],
+    "ritual_map_make_QHash_QAction_ptr_QWidget_ptr": ["address"],
+    "ritual_map_put_QHash_QAction_ptr_QWidget_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QAction_ptr_QWidget_ptr": ["long long", "address"],
+    "ritual_map_key_QHash_QAction_ptr_QWidget_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QAction_ptr_QWidget_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QAction_ptr_QWidget_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QAction_ptr_QWidget_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QAction_ptr_QWidget_ptr": ["nothing", "address"],
+    "ritual_map_make_QHash_QWidget_ptr_QPersistentModelIndex": ["address"],
+    "ritual_map_put_QHash_QWidget_ptr_QPersistentModelIndex": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QWidget_ptr_QPersistentModelIndex": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QWidget_ptr_QPersistentModelIndex": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QWidget_ptr_QPersistentModelIndex": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QWidget_ptr_QPersistentModelIndex": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QWidget_ptr_QPersistentModelIndex": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QWidget_ptr_QPersistentModelIndex": [
+      "nothing", "address"
+    ]
   }
 }

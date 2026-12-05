@@ -79,6 +79,9 @@
     ],
     "ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle10renderNode": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleD1Ev": [
+      "nothing", "address"
     ]
   }
 }

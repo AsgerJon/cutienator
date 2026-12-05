@@ -288,8 +288,8 @@ class QSSGShaderReflectionProbe(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderReflectionProbe::QSSGShaderReflectionProbe()
     self._noteCreation(QSSGShaderReflectionProbe, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGShaderReflectionProbeC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN25QSSGShaderReflectionProbeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderReflectionProbe) -> None:
@@ -312,7 +312,9 @@ class QSSGShaderReflectionProbe(CuteMixin, metaclass=MetaCute):
     #      QSSGShaderReflectionProbe &other)
     self._noteCreation(QSSGShaderReflectionProbe, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGShaderReflectionProbeC1ERKS_', self._valueOf(other)))
+        'ritual_ZN25QSSGShaderReflectionProbeC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

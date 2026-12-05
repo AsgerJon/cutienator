@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QHash, QList
 from . import QGraphicsItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -92,17 +92,18 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
   'ensureSequentialSiblingIndex', 'sendScenePosChange', 'siblingOrderChange',
   'width', 'setWidth', 'resetWidth', 'height', 'setHeight', 'resetHeight'. It
   can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QGraphicsItemPrivate that Python can read are attributes, 71 in all:
-  'extras', 'childrenBoundingRect', 'needsRepaint', 'pos', 'z', 'opacity',
-  'scene', 'parent', 'children', 'transformData', 'graphicsEffect',
-  'sceneTransform', 'index', 'siblingIndex', 'itemDepth', 'focusProxy',
-  'subFocusItem', 'focusScopeItem', 'imHints', 'panelModality',
-  'acceptedMouseButtons', 'visible', 'explicitlyHidden', 'enabled',
-  'explicitlyDisabled', 'selected', 'acceptsHover', 'acceptDrops',
-  'isMemberOfGroup', 'handlesChildEvents', 'itemDiscovered', 'hasCursor',
-  'ancestorFlags', 'cacheMode', 'hasBoundingRegionGranularity', 'isWidget',
-  'dirty', 'dirtyChildren', 'localCollisionHack', 'inSetPosHelper',
-  'needSortChildren', 'allChildrenDirty', 'fullUpdatePending', 'flags',
+  Qt's QGraphicsItemPrivate that Python can read are attributes, 72 in all:
+  'extras', 'childrenBoundingRect', 'needsRepaint',
+  'paintedViewBoundingRects', 'pos', 'z', 'opacity', 'scene', 'parent',
+  'children', 'transformData', 'graphicsEffect', 'sceneTransform', 'index',
+  'siblingIndex', 'itemDepth', 'focusProxy', 'subFocusItem',
+  'focusScopeItem', 'imHints', 'panelModality', 'acceptedMouseButtons',
+  'visible', 'explicitlyHidden', 'enabled', 'explicitlyDisabled', 'selected',
+  'acceptsHover', 'acceptDrops', 'isMemberOfGroup', 'handlesChildEvents',
+  'itemDiscovered', 'hasCursor', 'ancestorFlags', 'cacheMode',
+  'hasBoundingRegionGranularity', 'isWidget', 'dirty', 'dirtyChildren',
+  'localCollisionHack', 'inSetPosHelper', 'needSortChildren',
+  'allChildrenDirty', 'fullUpdatePending', 'flags',
   'paintedViewBoundingRectsNeedRepaint', 'dirtySceneTransform',
   'geometryChanged', 'inDestructor', 'isObject', 'ignoreVisible',
   'ignoreOpacity', 'acceptTouchEvents', 'acceptedTouchBeginEvent',
@@ -340,7 +341,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QGraphicsItemPrivate.ExtraStruct, lambda: Rituals.callFrom(
               'QtWidgets',
-              'ritual_ZN20QGraphicsItemPrivate11ExtraStructC1Ev'))
+              'ritual_ZN20QGraphicsItemPrivate11ExtraStructC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsItemPrivate.ExtraStruct) -> None:
@@ -366,7 +368,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
           QGraphicsItemPrivate.ExtraStruct, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN20QGraphicsItemPrivate11ExtraStructC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,7 +395,7 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
   #  QGraphicsItemPrivate::ExtraStruct, which 'QList[ExtraStruct]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QGraphicsItemPrivate::ExtraStruct.
-  QList.createKind(
+  QList.createSpecialization(
       ExtraStruct, 'value',
       make='ritual_list_make_QGraphicsItemPrivate__ExtraStruct',
       add='ritual_list_add_QGraphicsItemPrivate__ExtraStruct',
@@ -785,7 +788,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QGraphicsItemPrivate.TransformData, lambda: Rituals.callFrom(
               'QtWidgets',
-              'ritual_ZN20QGraphicsItemPrivate13TransformDataC1Ev'))
+              'ritual_ZN20QGraphicsItemPrivate13TransformDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsItemPrivate.TransformData) -> None:
@@ -811,7 +815,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
           QGraphicsItemPrivate.TransformData, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN20QGraphicsItemPrivate13TransformDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,7 +870,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     #      QGraphicsItem *item)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QGraphicsItemPrivate3getEPK13QGraphicsItem',
-        CuteMixin._addressOf(item, 'QGraphicsItem'))
+        CuteMixin._addressOf(item, 'QGraphicsItem'),
+    )
     return QGraphicsItemPrivate._cuteAt(address)
 
   @staticmethod
@@ -891,7 +897,9 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN20QGraphicsItemPrivate25movableAncestorIsSelectedEPK13QGr'
-        'aphicsItem', CuteMixin._addressOf(item, 'QGraphicsItem'))
+        'aphicsItem',
+        CuteMixin._addressOf(item, 'QGraphicsItem'),
+    )
 
   @staticmethod
   @overload(QGraphicsItem, QGraphicsItem)
@@ -925,8 +933,10 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN20QGraphicsItemPrivate14insertionOrderEP13QGraphicsItemS1'
-        '_', CuteMixin._addressOf(a, 'QGraphicsItem'),
-        CuteMixin._addressOf(b, 'QGraphicsItem'))
+        '_',
+        CuteMixin._addressOf(a, 'QGraphicsItem'), CuteMixin._addressOf(b,
+        'QGraphicsItem'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1053,6 +1063,7 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
   extras = Field()
   childrenBoundingRect = Field()
   needsRepaint = Field()
+  paintedViewBoundingRects = Field()
   pos = Field()
   z = Field()
   opacity = Field()
@@ -1170,6 +1181,22 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QRectF
     return QRectF._cuteInside(address, self)
+
+  @paintedViewBoundingRects.GET
+  def _getPaintedViewBoundingRects(self) -> QHash[QWidget, QRect]:
+    """
+    Reads Qt's data member 'QHash<QWidget *, QRect>
+    QGraphicsItemPrivate::paintedViewBoundingRects' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QWidget *, QRect>
+    #      QGraphicsItemPrivate::paintedViewBoundingRects
+    address = self.uglySide.call(
+        'ritual_get_20QGraphicsItemPrivate24paintedViewBoundingRects',
+    )
+    from ..QtCore import QRect
+    return QHash[QWidget, QRect]._cuteInside(address, self)
 
   @pos.GET
   def _getPos(self) -> QPointF:
@@ -2238,7 +2265,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     #  bool QGraphicsItemPrivate::isOpacityNull(qreal opacity)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QGraphicsItemPrivate13isOpacityNullEd',
-        opacity)
+        opacity,
+    )
 
   def isFullyTransparent(self) -> bool:
     """
@@ -2416,6 +2444,29 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     #  writes the data member QRectF QGraphicsItemPrivate::needsRepaint
     self.uglySide.call(
         'ritual_set_20QGraphicsItemPrivate12needsRepaint',
+        self._valueOf(value),
+    )
+
+  @paintedViewBoundingRects.SET
+  def _setPaintedViewBoundingRects(
+      self,
+      value: QHash[QWidget, QRect],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QWidget *, QRect>
+    QGraphicsItemPrivate::paintedViewBoundingRects'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if isinstance(value, (list, tuple)):
+      value = QHash[QWidget, QRect](value)
+    if not isinstance(value, QHash[QWidget, QRect]):
+      raise TypeException(
+          'paintedViewBoundingRects', value, QHash[QWidget, QRect])
+    #  writes the data member QHash<QWidget *, QRect>
+    #      QGraphicsItemPrivate::paintedViewBoundingRects
+    self.uglySide.call(
+        'ritual_set_20QGraphicsItemPrivate24paintedViewBoundingRects',
         self._valueOf(value),
     )
 
@@ -3712,7 +3763,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsItemPrivate::QGraphicsItemPrivate()
     self._noteCreation(QGraphicsItemPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN20QGraphicsItemPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN20QGraphicsItemPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsItemPrivate) -> None:
@@ -3735,7 +3787,8 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QGraphicsItemPrivate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QGraphicsItemPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

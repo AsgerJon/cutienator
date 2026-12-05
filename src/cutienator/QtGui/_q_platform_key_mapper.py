@@ -225,7 +225,8 @@ class QPlatformKeyMapper(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformKeyMapper::QPlatformKeyMapper()
     self._noteCreation(QPlatformKeyMapper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QPlatformKeyMapperC1Ev'))
+        'QtGui', 'ritual_ZN18QPlatformKeyMapperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformKeyMapper) -> None:
@@ -248,7 +249,8 @@ class QPlatformKeyMapper(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPlatformKeyMapper, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QPlatformKeyMapperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

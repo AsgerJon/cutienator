@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,12 +54,13 @@ class QQuick3DProfiler(QObject):
   -----------
 
   Every function of Qt's QQuick3DProfiler that has a ritual and that Python
-  can call so far, 11 names in all: 'metaObject', 'tr', 'timestamp',
-  'initialize', 'registerObject', 'registerString', 'processMessage',
-  'startProfilingImpl', 'stopProfilingImpl', 'reportDataImpl', 'setTimer'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DProfiler that Python can read are attributes, 2 in all: 'm_timer',
-  'm_sceneGraphData'; see the section 'NAMESPACE'.
+  can call so far, 12 names in all: 'metaObject', 'tr', 'timestamp',
+  'initialize', 'registerObject', 'registerString', 'dataReady',
+  'processMessage', 'startProfilingImpl', 'stopProfilingImpl',
+  'reportDataImpl', 'setTimer'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuick3DProfiler that Python can read
+  are attributes, 3 in all: 'm_timer', 'm_data', 'm_sceneGraphData'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,14 +71,6 @@ class QQuick3DProfiler(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DProfiler::~QQuick3DProfiler()': the destructor: Python
     never removes a C++ QQuick3DProfiler.
-  - Qt's 'void QQuick3DProfiler::dataReady(const
-    QVector<QQuick3DProfilerData> &data, const QHash<int, QByteArray>
-    &eventData)': names 'QVector<QQuick3DProfilerData>', which has no cute
-    class yet.
-  - Qt's 'reads the data member QVector<QQuick3DProfilerData>
-    QQuick3DProfiler::m_data': a list of 'QQuick3DProfilerData', whose class
-    has no rituals of that list, so its cute class makes no kind of list of
-    it.
 
   What has no ritual
   ------------------
@@ -99,8 +92,8 @@ class QQuick3DProfiler(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DProfiler that has no cute function yet,
-    'dataReady', 'recordSceneGraphTimestamp', 'reportQuick3DFrame', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'recordSceneGraphTimestamp', 'reportQuick3DFrame', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DProfiler, each a class in here as in
@@ -159,7 +152,8 @@ class QQuick3DProfiler(QObject):
     #  QString QQuick3DProfiler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN16QQuick3DProfiler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -181,7 +175,8 @@ class QQuick3DProfiler(QObject):
     Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN16QQuick3DProfiler10initializeEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(parent, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -204,7 +199,8 @@ class QQuick3DProfiler(QObject):
     return Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN16QQuick3DProfiler14registerObjectEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QByteArray)
@@ -227,7 +223,8 @@ class QQuick3DProfiler(QObject):
     return Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN16QQuick3DProfiler14registerStringERK10QByteArray',
-        CuteMixin._valueOf(string))
+        CuteMixin._valueOf(string),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,6 +259,7 @@ class QQuick3DProfiler(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_timer = Field()
+  m_data = Field()
   m_sceneGraphData = Field()
 
   #  Virtual Variables
@@ -282,6 +280,20 @@ class QQuick3DProfiler(QObject):
     address = self.uglySide.call('ritual_get_16QQuick3DProfiler7m_timer')
     from ..QtCore import QElapsedTimer
     return QElapsedTimer._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QQuick3DProfilerData]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DProfilerData>
+    QQuick3DProfiler::m_data' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuick3DProfiler. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DProfilerData>
+    #      QQuick3DProfiler::m_data
+    address = self.uglySide.call('ritual_get_16QQuick3DProfiler6m_data')
+    from . import QQuick3DProfilerData
+    return QList[QQuick3DProfilerData]._cuteInside(address, self)
 
   @m_sceneGraphData.GET
   def _getM_sceneGraphData(self) -> QQuick3DProfilerSceneGraphData:
@@ -335,6 +347,24 @@ class QQuick3DProfiler(QObject):
     #  writes the data member QElapsedTimer QQuick3DProfiler::m_timer
     self.uglySide.call(
         'ritual_set_16QQuick3DProfiler7m_timer', self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QQuick3DProfilerData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DProfilerData>
+    QQuick3DProfiler::m_data'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuick3DProfilerData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DProfilerData](value)
+    if not isinstance(value, QList[QQuick3DProfilerData]):
+      raise TypeException('m_data', value, QList[QQuick3DProfilerData])
+    #  writes the data member QVector<QQuick3DProfilerData>
+    #      QQuick3DProfiler::m_data
+    self.uglySide.call(
+        'ritual_set_16QQuick3DProfiler6m_data', self._valueOf(value),
     )
 
   @m_sceneGraphData.SET
@@ -411,7 +441,8 @@ class QQuick3DProfiler(QObject):
     #  QQuick3DProfiler::QQuick3DProfiler(QObject *parent)
     self._noteCreation(QQuick3DProfiler, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN16QQuick3DProfilerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,6 +472,40 @@ class QQuick3DProfiler(QObject):
     """
     #  qint64 QQuick3DProfiler::timestamp()
     return self.uglySide.call('ritual_ZN16QQuick3DProfiler9timestampEv')
+
+  @overload(QList[QQuick3DProfilerData], QHash[int, QByteArray])
+  def dataReady(
+      self,
+      data: QList[QQuick3DProfilerData],
+      eventData: QHash[int, QByteArray],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DProfiler::dataReady(const
+    QVector<QQuick3DProfilerData> &data, const QHash<int, QByteArray>
+    &eventData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquick3dprofiler.html#dataReady
+
+    Parameters
+    ----------
+
+    data : QList[QQuick3DProfilerData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    eventData : QHash[int, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QQuick3DProfiler::dataReady(const QVector<QQuick3DProfilerData>
+    #      &data, const QHash<int, QByteArray> &eventData)
+    self.uglySide.call(
+        'ritual_ZN16QQuick3DProfiler9dataReadyERK5QListI20QQuick3DProfilerD'
+        'ataERK5QHashIi10QByteArrayE',
+        self._valueOf(data), self._valueOf(eventData),
+    )
 
   @overload(QQuick3DProfilerData)
   def processMessage(self, message: QQuick3DProfilerData) -> None:
@@ -504,20 +569,6 @@ class QQuick3DProfiler(QObject):
     """
     #  void QQuick3DProfiler::reportDataImpl()
     self.uglySide.call('ritual_ZN16QQuick3DProfiler14reportDataImplEv')
-
-  @staticmethod
-  def dataReady(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DProfiler::dataReady(const
-    QVector<QQuick3DProfilerData> &data, const QHash<int, QByteArray>
-    &eventData)': names 'QVector<QQuick3DProfilerData>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DProfiler.dataReady' has no cute function yet. Qt's 'void "
-        "QQuick3DProfiler::dataReady(const QVector<QQuick3DProfilerData> "
-        "&data, const QHash<int, QByteArray> &eventData)': names "
-        "'QVector<QQuick3DProfilerData>', which has no cute class yet.")
 
   @staticmethod
   def recordSceneGraphTimestamp(*__, **_) -> Never:

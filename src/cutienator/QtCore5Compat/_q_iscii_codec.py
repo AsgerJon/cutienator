@@ -287,7 +287,8 @@ class QIsciiCodec(QTextCodec):
     """
     #  QIsciiCodec::QIsciiCodec(int i)
     self._noteCreation(QIsciiCodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QIsciiCodecC1Ei', i))
+        'QtCore5Compat', 'ritual_ZN11QIsciiCodecC1Ei', i,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

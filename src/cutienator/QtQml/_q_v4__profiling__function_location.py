@@ -272,8 +272,9 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
     #      &name, const QString &file, int line, int column)
     self._noteCreation(FunctionLocation, lambda: Rituals.callFrom(
         'QtQml',
-        'ritual_ZN3QV49Profiling16FunctionLocationC1ERK7QStringS4_ii', name,
-        file, line, column))
+        'ritual_ZN3QV49Profiling16FunctionLocationC1ERK7QStringS4_ii',
+        name, file, line, column,
+    ))
 
   @overload(THIS)
   def __init__(self, other: FunctionLocation) -> None:
@@ -297,7 +298,8 @@ class FunctionLocation(CuteMixin, metaclass=MetaCute):
     #      QV4::Profiling::FunctionLocation &other)
     self._noteCreation(FunctionLocation, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49Profiling16FunctionLocationC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

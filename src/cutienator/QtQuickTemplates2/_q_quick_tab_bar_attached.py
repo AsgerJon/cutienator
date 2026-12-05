@@ -123,7 +123,8 @@ class QQuickTabBarAttached(QObject):
     #  QString QQuickTabBarAttached::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN20QQuickTabBarAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,7 +254,8 @@ class QQuickTabBarAttached(QObject):
     #  QQuickTabBarAttached::QQuickTabBarAttached(QObject *parent)
     self._noteCreation(QQuickTabBarAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN20QQuickTabBarAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

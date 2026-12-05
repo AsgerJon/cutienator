@@ -138,8 +138,10 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN29QQmlPropertyToPropertyBinding6createEP10QQmlEngineRK12Q'
-        'QmlPropertyS4_', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(source), CuteMixin._valueOf(target))
+        'QmlPropertyS4_',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(source),
+        CuteMixin._valueOf(target),
+    )
     from . import QQmlAnyBinding
     return QQmlAnyBinding._cuteOwning(address)
 
@@ -331,8 +333,10 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlPropertyToPropertyBinding, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN29QQmlPropertyToPropertyBindingC1EP10QQmlEngineRK12QQm'
-            'lPr' 'operty', self._addressOf(engine), self._valueOf(source)))
+            'ritual_ZN29QQmlPropertyToPropertyBindingC1EP10QQmlEngineRK12QQ'
+            'mlProperty',
+            self._addressOf(engine), self._valueOf(source),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyToPropertyBinding) -> None:
@@ -356,7 +360,8 @@ class QQmlPropertyToPropertyBinding(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlPropertyToPropertyBinding, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN29QQmlPropertyToPropertyBindingC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

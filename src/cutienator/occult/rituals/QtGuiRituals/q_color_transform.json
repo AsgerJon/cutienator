@@ -25,6 +25,14 @@
     "ritual_ZneRK15QColorTransformS1_": ["bool", "address", "address"],
     "ritual_ZNK15QColorTransform7compareERKS_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZNK15QColorTransform3mapE10QRgbaFloatI8qfloat16E": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK15QColorTransform3mapE10QRgbaFloatIfE": [
+      "address", "address", "address"
+    ],
+    "ritual_drop_QColorTransform__QRgbaFloat16": ["nothing", "address"],
+    "ritual_drop_QColorTransform__QRgbaFloat32": ["nothing", "address"]
   }
 }

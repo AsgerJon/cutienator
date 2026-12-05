@@ -216,7 +216,8 @@ class FalseLiteral(QQmlJS.AST.LeftHandSideExpression):
     #  QQmlJS::AST::FalseLiteral::FalseLiteral()
     self._noteCreation(FalseLiteral, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST12FalseLiteralC1Ev',
-        self._addressOf(pool)))
+        self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -119,7 +119,8 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
     #      const QLowEnergyServiceData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN21QLowEnergyServiceData6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,7 +373,8 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyServiceData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK21QLowEnergyServiceDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -403,7 +405,8 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyServiceData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK21QLowEnergyServiceDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -430,7 +433,8 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
     """
     #  QLowEnergyServiceData::QLowEnergyServiceData()
     self._noteCreation(QLowEnergyServiceData, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN21QLowEnergyServiceDataC1Ev'))
+        'QtBluetooth', 'ritual_ZN21QLowEnergyServiceDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyServiceData) -> None:
@@ -453,7 +457,8 @@ class QLowEnergyServiceData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyServiceData &other)
     self._noteCreation(QLowEnergyServiceData, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN21QLowEnergyServiceDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

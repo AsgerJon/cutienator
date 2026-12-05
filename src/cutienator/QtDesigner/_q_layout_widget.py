@@ -135,7 +135,8 @@ class QLayoutWidget(QWidget):
     #  QString QLayoutWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN13QLayoutWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +481,9 @@ class QLayoutWidget(QWidget):
     self._noteCreation(QLayoutWidget, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN13QLayoutWidgetC1EP28QDesignerFormWindowInterfaceP7QWidge'
-        't', self._addressOf(formWindow), self._addressOf(parent)))
+        't',
+        self._addressOf(formWindow), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

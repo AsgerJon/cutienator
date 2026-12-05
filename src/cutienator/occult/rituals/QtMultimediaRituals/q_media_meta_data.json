@@ -43,6 +43,30 @@
     "ritual_list_add_QMediaMetaData__Key": ["nothing", "address", "int"],
     "ritual_list_size_QMediaMetaData__Key": ["long long", "address"],
     "ritual_list_at_QMediaMetaData__Key": ["int", "address", "long long"],
-    "ritual_list_drop_QMediaMetaData__Key": ["nothing", "address"]
+    "ritual_list_drop_QMediaMetaData__Key": ["nothing", "address"],
+    "ritual_get_14QMediaMetaData4data": ["address", "address"],
+    "ritual_set_14QMediaMetaData4data": ["nothing", "address", "address"],
+    "ritual_map_make_QHash_QMediaMetaData__Key_QVariant": ["address"],
+    "ritual_map_put_QHash_QMediaMetaData__Key_QVariant": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QHash_QMediaMetaData__Key_QVariant": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QMediaMetaData__Key_QVariant": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QMediaMetaData__Key_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QMediaMetaData__Key_QVariant": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QHash_QMediaMetaData__Key_QVariant": [
+      "address", "address", "int"
+    ],
+    "ritual_map_drop_QHash_QMediaMetaData__Key_QVariant": [
+      "nothing", "address"
+    ]
   }
 }

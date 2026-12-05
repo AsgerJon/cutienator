@@ -144,7 +144,8 @@ class QGnomePortalInterface(QObject):
     #  QString QGnomePortalInterface::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN21QGnomePortalInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,7 +431,8 @@ class QGnomePortalInterface(QObject):
     #  QGnomePortalInterface::QGnomePortalInterface(QObject *parent)
     self._noteCreation(QGnomePortalInterface, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QGnomePortalInterfaceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

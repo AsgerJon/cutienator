@@ -157,7 +157,8 @@ class QSGRootNode(QSGNode):
     """
     #  QSGRootNode::QSGRootNode()
     self._noteCreation(QSGRootNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN11QSGRootNodeC1Ev'))
+        'QtQuick', 'ritual_ZN11QSGRootNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

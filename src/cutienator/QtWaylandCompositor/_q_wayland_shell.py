@@ -148,7 +148,8 @@ class QWaylandShell(QWaylandCompositorExtension):
     #  QString QWaylandShell::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN13QWaylandShell2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,7 +267,8 @@ class QWaylandShell(QWaylandCompositorExtension):
     """
     #  QWaylandShell::QWaylandShell()
     self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN13QWaylandShellC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN13QWaylandShellC1Ev',
+    ))
 
   @overload(QWaylandObject)
   @overload(NoneType)
@@ -289,7 +291,8 @@ class QWaylandShell(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN13QWaylandShellC1EP14QWaylandObject',
-        self._addressOf(waylandObject)))
+        self._addressOf(waylandObject),
+    ))
 
   @overload(QWaylandShellPrivate)
   def __init__(self, dd: QWaylandShellPrivate) -> None:
@@ -311,7 +314,8 @@ class QWaylandShell(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN13QWaylandShellC1ER20QWaylandShellPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   @overload(QWaylandObject, QWaylandShellPrivate)
   @overload(NoneType, QWaylandShellPrivate)
@@ -343,7 +347,9 @@ class QWaylandShell(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShell, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN13QWaylandShellC1EP14QWaylandObjectR20QWaylandShellPrivat'
-        'e', self._addressOf(container), self._addressOf(dd)))
+        'e',
+        self._addressOf(container), self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

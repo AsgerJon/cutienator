@@ -241,7 +241,8 @@ class QGraphicsFrameCapture(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsFrameCapture::QGraphicsFrameCapture()
     self._noteCreation(QGraphicsFrameCapture, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QGraphicsFrameCaptureC1Ev'))
+        'QtGui', 'ritual_ZN21QGraphicsFrameCaptureC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

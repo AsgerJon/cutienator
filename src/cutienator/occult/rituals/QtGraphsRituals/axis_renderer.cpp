@@ -3370,3 +3370,58 @@ void ritual_set_12AxisRenderer13m_dragHandler(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  reads the data member QList<AxisProperties> AxisRenderer::m_axes1
+extern "C" Q_DECL_EXPORT
+QList<AxisRenderer::AxisProperties> *ritual_get_12AxisRenderer7m_axes1(
+    AxisRenderer *self) {
+  return &self->m_axes1;
+}
+
+//  writes the data member QList<AxisProperties> AxisRenderer::m_axes1
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer7m_axes1(
+    AxisRenderer *self,
+    const QList<AxisRenderer::AxisProperties> *value) {
+  self->m_axes1 = *value;
+}
+
+//  reads the data member QList<AxisProperties> AxisRenderer::m_axes2
+extern "C" Q_DECL_EXPORT
+QList<AxisRenderer::AxisProperties> *ritual_get_12AxisRenderer7m_axes2(
+    AxisRenderer *self) {
+  return &self->m_axes2;
+}
+
+//  writes the data member QList<AxisProperties> AxisRenderer::m_axes2
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer7m_axes2(
+    AxisRenderer *self,
+    const QList<AxisRenderer::AxisProperties> *value) {
+  self->m_axes2 = *value;
+}
+
+//  reads the data member DragState AxisRenderer::m_dragState
+extern "C" Q_DECL_EXPORT
+AxisRenderer::DragState *ritual_get_12AxisRenderer11m_dragState(
+    AxisRenderer *self) {
+  return &self->m_dragState;
+}
+
+//  writes the data member DragState AxisRenderer::m_dragState
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AxisRenderer11m_dragState(
+    AxisRenderer *self,
+    const AxisRenderer::DragState *value) {
+  self->m_dragState = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

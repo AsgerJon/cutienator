@@ -51,6 +51,10 @@
     ],
     "ritual_set_25QQuickTextDocumentPrivate6status": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_25QQuickTextDocumentPrivate8encoding": ["address", "address"],
+    "ritual_set_25QQuickTextDocumentPrivate8encoding": [
+      "nothing", "address", "address"
     ]
   }
 }

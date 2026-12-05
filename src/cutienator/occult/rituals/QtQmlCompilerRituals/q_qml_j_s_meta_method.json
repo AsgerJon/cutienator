@@ -199,6 +199,28 @@
     ],
     "ritual_list_drop_QQmlJSMetaMethod__AbsoluteFunctionIndex": [
       "nothing", "address"
+    ],
+    "ritual_map_make_QMultiHash_QString_QQmlJSMetaMethod": ["address"],
+    "ritual_map_put_QMultiHash_QString_QQmlJSMetaMethod": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_map_size_QMultiHash_QString_QQmlJSMetaMethod": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiHash_QString_QQmlJSMetaMethod": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QString_QQmlJSMetaMethod": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QString_QQmlJSMetaMethod": [
+      "bool", "address", "text"
+    ],
+    "ritual_map_get_QMultiHash_QString_QQmlJSMetaMethod": [
+      "address", "address", "text"
+    ],
+    "ritual_map_drop_QMultiHash_QString_QQmlJSMetaMethod": [
+      "nothing", "address"
     ]
   }
 }

@@ -37,6 +37,12 @@
     "ritual_get_17QDnsLookupPrivate10isFinished": ["bool", "address"],
     "ritual_set_17QDnsLookupPrivate10isFinished": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17QDnsLookupPrivate16sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_17QDnsLookupPrivate16sslConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

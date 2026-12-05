@@ -37,6 +37,15 @@
     ],
     "ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest3url": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequestD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_get_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest7headers": [
+      "address", "address"
+    ],
+    "ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest7headers": [
+      "nothing", "address", "address"
     ]
   }
 }

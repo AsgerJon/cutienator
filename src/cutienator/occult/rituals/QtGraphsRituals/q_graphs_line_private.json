@@ -57,6 +57,8 @@
     "ritual_get_18QGraphsLinePrivate6m_bits": ["address", "address"],
     "ritual_set_18QGraphsLinePrivate6m_bits": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZeqRK18QGraphsLinePrivateS1_": ["bool", "address", "address"],
+    "ritual_ZneRK18QGraphsLinePrivateS1_": ["bool", "address", "address"]
   }
 }

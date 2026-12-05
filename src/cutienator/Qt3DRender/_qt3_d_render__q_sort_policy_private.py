@@ -167,7 +167,8 @@ class QSortPolicyPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QSortPolicyPrivate::QSortPolicyPrivate()
     self._noteCreation(QSortPolicyPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QSortPolicyPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QSortPolicyPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -203,7 +203,8 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     #      *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN29QDeclarativeSearchResultModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QDeclarativeCategory)
@@ -240,8 +241,9 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel17categories_appendEP16QQm'
-        'lListPropertyI20QDeclarativeCategoryEPS1_', list,
-        CuteMixin._addressOf(category))
+        'lListPropertyI20QDeclarativeCategoryEPS1_',
+        list, CuteMixin._addressOf(category),
+    )
 
   @staticmethod
   @overload(int)
@@ -267,7 +269,9 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel16categories_countEP16QQml'
-        'ListPropertyI20QDeclarativeCategoryE', list)
+        'ListPropertyI20QDeclarativeCategoryE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -307,7 +311,9 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel11category_atEP16QQmlListP'
-        'ropertyI20QDeclarativeCategoryEx', list, index)
+        'ropertyI20QDeclarativeCategoryEx',
+        list, index,
+    )
     from . import QDeclarativeCategory
     return QDeclarativeCategory._cuteAt(address)
 
@@ -335,7 +341,9 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN29QDeclarativeSearchResultModel16categories_clearEP16QQml'
-        'ListPropertyI20QDeclarativeCategoryE', list)
+        'ListPropertyI20QDeclarativeCategoryE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1203,7 +1211,8 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
         QDeclarativeSearchResultModel, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN29QDeclarativeSearchResultModelC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

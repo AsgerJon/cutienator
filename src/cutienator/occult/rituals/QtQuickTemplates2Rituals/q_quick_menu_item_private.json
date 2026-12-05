@@ -51,6 +51,9 @@
     ],
     "ritual_set_21QQuickMenuItemPrivate19implicitTextPadding": [
       "nothing", "address", "double"
+    ],
+    "ritual_ZN21QQuickMenuItemPrivate12executeArrowEb": [
+      "nothing", "address", "bool"
     ]
   }
 }

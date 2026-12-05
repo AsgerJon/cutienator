@@ -98,7 +98,8 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
     #  QFixedSize QFixedSize::fromSizeF(const QSizeF &s)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN10QFixedSize9fromSizeFERK6QSizeF',
-        CuteMixin._valueOf(s))
+        CuteMixin._valueOf(s),
+    )
     return QFixedSize._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +237,8 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
     """
     #  QFixedSize::QFixedSize()
     self._noteCreation(QFixedSize, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QFixedSizeC1Ev'))
+        'QtGui', 'ritual_ZN10QFixedSizeC1Ev',
+    ))
 
   @overload(QFixed, QFixed)
   def __init__(self, _width: QFixed, _height: QFixed) -> None:
@@ -259,8 +261,9 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
     """
     #  QFixedSize::QFixedSize(QFixed _width, QFixed _height)
     self._noteCreation(QFixedSize, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QFixedSizeC1E6QFixedS0_', self._valueOf(_width),
-        self._valueOf(_height)))
+        'QtGui', 'ritual_ZN10QFixedSizeC1E6QFixedS0_',
+        self._valueOf(_width), self._valueOf(_height),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFixedSize) -> None:
@@ -279,7 +282,8 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
     """
     #  QFixedSize::QFixedSize(const QFixedSize &other)
     self._noteCreation(QFixedSize, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QFixedSizeC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN10QFixedSizeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

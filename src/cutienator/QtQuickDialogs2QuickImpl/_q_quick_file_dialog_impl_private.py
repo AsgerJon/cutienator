@@ -119,7 +119,8 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickFileDialogImplPrivate3getEP20QQuickFileDialogImpl',
-        CuteMixin._addressOf(dialog))
+        CuteMixin._addressOf(dialog),
+    )
     return QQuickFileDialogImplPrivate._cuteAt(address)
 
   @staticmethod
@@ -140,7 +141,8 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     #  QDir::SortFlags QQuickFileDialogImplPrivate::fileListSortFlags()
     return QDir.SortFlags(Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
-        'ritual_ZN27QQuickFileDialogImplPrivate17fileListSortFlagsEv'))
+        'ritual_ZN27QQuickFileDialogImplPrivate17fileListSortFlagsEv',
+    ))
 
   @staticmethod
   @overload(QDir)
@@ -168,7 +170,8 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickFileDialogImplPrivate8fileListERK4QDir',
-        CuteMixin._valueOf(dir))
+        CuteMixin._valueOf(dir),
+    )
     from ..QtCore import QFileInfo
     return QList[QFileInfo]._cuteOwning(address)
 
@@ -595,7 +598,8 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickFileDialogImplPrivate::QQuickFileDialogImplPrivate()
     self._noteCreation(QQuickFileDialogImplPrivate, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
-        'ritual_ZN27QQuickFileDialogImplPrivateC1Ev'))
+        'ritual_ZN27QQuickFileDialogImplPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -516,7 +516,8 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeDatabase::QMimeDatabase()
     self._noteCreation(QMimeDatabase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QMimeDatabaseC1Ev'))
+        'QtCore', 'ritual_ZN13QMimeDatabaseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

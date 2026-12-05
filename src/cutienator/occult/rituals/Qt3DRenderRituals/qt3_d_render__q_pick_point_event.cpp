@@ -318,3 +318,33 @@ uint ritual_ZNK10Qt3DRender15QPickPointEvent10pointIndexEv(
     const Qt3DRender::QPickPointEvent *self) {
   return self->pointIndex();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *Qt3DRender::QPickPointEvent::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN10Qt3DRender15QPickPointEvent11qt_metacastEPKc(
+    Qt3DRender::QPickPointEvent *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int Qt3DRender::QPickPointEvent::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender15QPickPointEvent11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::QPickPointEvent *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  Qt3DRender::QPickPointEvent::~QPickPointEvent()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender15QPickPointEventD1Ev(
+    Qt3DRender::QPickPointEvent *self) {
+  delete self;
+}

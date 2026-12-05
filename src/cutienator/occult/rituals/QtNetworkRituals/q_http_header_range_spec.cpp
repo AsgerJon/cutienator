@@ -61,3 +61,47 @@ QHttpHeaderRangeSpec *ritual_ZN20QHttpHeaderRangeSpecC1ERKS_(
     const QHttpHeaderRangeSpec *other) {
   return new QHttpHeaderRangeSpec(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<qint64> QHttpHeaderRangeSpec::start
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_20QHttpHeaderRangeSpec5start(
+    QHttpHeaderRangeSpec *self) {
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->start);
+}
+
+//  writes the data member std::optional<qint64> QHttpHeaderRangeSpec::start
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QHttpHeaderRangeSpec5start(
+    QHttpHeaderRangeSpec *self,
+    const long long *value) {
+  self->start = value ? std::optional<qint64>(static_cast<qint64>(*value)) : std::optional<qint64>();
+}
+
+//  reads the data member std::optional<qint64> QHttpHeaderRangeSpec::end
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_20QHttpHeaderRangeSpec3end(
+    QHttpHeaderRangeSpec *self) {
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->end);
+}
+
+//  writes the data member std::optional<qint64> QHttpHeaderRangeSpec::end
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QHttpHeaderRangeSpec3end(
+    QHttpHeaderRangeSpec *self,
+    const long long *value) {
+  self->end = value ? std::optional<qint64>(static_cast<qint64>(*value)) : std::optional<qint64>();
+}

@@ -138,7 +138,8 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN16QSystemSemaphore2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   @overload(QNativeIpcKey.Type)
@@ -160,7 +161,9 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QSystemSemaphore18isKeyTypeSupportedEN13QNativeIpcKey4T'
-        'ypeE', type.value)
+        'ypeE',
+        type.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -197,7 +200,9 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QSystemSemaphore15platformSafeKeyERK7QStringN13QNativeI'
-        'pcKey4TypeE', key, type.value)
+        'pcKey4TypeE',
+        key, type.value,
+    )
     return QNativeIpcKey._cuteOwning(address)
 
   @staticmethod
@@ -230,7 +235,9 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QSystemSemaphore15legacyNativeKeyERK7QStringN13QNativeI'
-        'pcKey4TypeE', key, type.value)
+        'pcKey4TypeE',
+        key, type.value,
+    )
     return QNativeIpcKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,7 +494,8 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSystemSemaphore, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QSystemSemaphoreC1ERK13QNativeIpcKeyiNS_10AccessModeE',
-        self._valueOf(key), initialValue, mode.value))
+        self._valueOf(key), initialValue, mode.value,
+    ))
 
   @overload(str)
   @overload(str, int)
@@ -523,8 +531,9 @@ class QSystemSemaphore(CuteMixin, metaclass=MetaCute):
     #      initialValue, AccessMode mode)
     self._noteCreation(QSystemSemaphore, lambda: Rituals.callFrom(
         'QtCore',
-        'ritual_ZN16QSystemSemaphoreC1ERK7QStringiNS_10AccessModeE', key,
-        initialValue, mode.value))
+        'ritual_ZN16QSystemSemaphoreC1ERK7QStringiNS_10AccessModeE',
+        key, initialValue, mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,7 +127,8 @@ class QmlHumiditySensor(QmlSensor):
     #  QString QmlHumiditySensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN17QmlHumiditySensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,7 +286,8 @@ class QmlHumiditySensor(QmlSensor):
     #  QmlHumiditySensor::QmlHumiditySensor(QObject *parent)
     self._noteCreation(QmlHumiditySensor, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN17QmlHumiditySensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

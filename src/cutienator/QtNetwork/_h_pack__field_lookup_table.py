@@ -359,7 +359,8 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           FieldLookupTable.SearchEntry, lambda: Rituals.callFrom(
               'QtNetwork',
-              'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1Ev'))
+              'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: FieldLookupTable.SearchEntry) -> None:
@@ -385,7 +386,8 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
           FieldLookupTable.SearchEntry, lambda: Rituals.callFrom(
               'QtNetwork',
               'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     @overload(WAIT['HPack.HeaderField'], int, int, FieldLookupTable)
     @overload(WAIT['HPack.HeaderField'], int, int, NoneType)
@@ -435,9 +437,10 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           FieldLookupTable.SearchEntry, lambda: Rituals.callFrom(
               'QtNetwork',
-              'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1EPKNS_11Heade'
-              'rFi' 'eldEPKSt6vectorIS2_SaIS2_EEjPKS0_', self._addressOf(f),
-              c, o, self._addressOf(t)))
+              'ritual_ZN5HPack16FieldLookupTable11SearchEntryC1EPKNS_11Head'
+              'erFieldEPKSt6vectorIS2_SaIS2_EEjPKS0_',
+              self._addressOf(f), c, o, self._addressOf(t),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1086,8 +1089,9 @@ class FieldLookupTable(CuteMixin, metaclass=MetaCute):
     #  HPack::FieldLookupTable::FieldLookupTable(quint32 maxTableSize, bool
     #      useIndex)
     self._noteCreation(FieldLookupTable, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5HPack16FieldLookupTableC1Ejb', maxTableSize,
-        useIndex))
+        'QtNetwork', 'ritual_ZN5HPack16FieldLookupTableC1Ejb',
+        maxTableSize, useIndex,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

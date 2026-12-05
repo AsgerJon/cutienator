@@ -125,8 +125,9 @@ class QPdfFile(QFile):
     """
     #  QString QPdfFile::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfFile2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtPdf', 'ritual_ZN8QPdfFile2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,7 +238,8 @@ class QPdfFile(QFile):
     #  QPdfFile::QPdfFile(QPdfDocument *doc)
     self._noteCreation(QPdfFile, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN8QPdfFileC1EP12QPdfDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

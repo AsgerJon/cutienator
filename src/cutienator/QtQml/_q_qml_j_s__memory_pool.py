@@ -217,7 +217,8 @@ class MemoryPool(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::MemoryPool::MemoryPool()
     self._noteCreation(MemoryPool, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS10MemoryPoolC1Ev'))
+        'QtQml', 'ritual_ZN6QQmlJS10MemoryPoolC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

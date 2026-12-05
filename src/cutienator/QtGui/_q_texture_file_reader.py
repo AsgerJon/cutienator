@@ -99,7 +99,8 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QByteArray> QTextureFileReader::supportedFileFormats()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QTextureFileReader20supportedFileFormatsEv')
+        'QtGui', 'ritual_ZN18QTextureFileReader20supportedFileFormatsEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -293,7 +294,8 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
     #      QString &fileName)
     self._noteCreation(QTextureFileReader, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QTextureFileReaderC1EP9QIODeviceRK7QString',
-        self._addressOf(device), fileName))
+        self._addressOf(device), fileName,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextureFileReader) -> None:
@@ -316,7 +318,8 @@ class QTextureFileReader(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTextureFileReader, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QTextureFileReaderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

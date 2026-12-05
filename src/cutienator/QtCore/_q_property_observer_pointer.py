@@ -347,7 +347,8 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyObserverPointer::QPropertyObserverPointer()
     self._noteCreation(QPropertyObserverPointer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN24QPropertyObserverPointerC1Ev'))
+        'QtCore', 'ritual_ZN24QPropertyObserverPointerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPropertyObserverPointer) -> None:
@@ -370,7 +371,8 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
     #      QPropertyObserverPointer &other)
     self._noteCreation(QPropertyObserverPointer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QPropertyObserverPointerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,7 +447,7 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
     """
     Calls Qt's 'void
     QPropertyObserverPointer::noSelfDependencies(QPropertyBindingPrivate
-    *binding)'.
+    *a0)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qpropertyobserverpointer.html#noSelfDependencies
@@ -458,7 +460,7 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
       object.
     """
     #  void QPropertyObserverPointer::noSelfDependencies(
-    #      QPropertyBindingPrivate *binding)
+    #      QPropertyBindingPrivate *a0)
     self.uglySide.call(
         'ritual_ZN24QPropertyObserverPointer18noSelfDependenciesEP23QProper'
         'tyBindingPrivate',

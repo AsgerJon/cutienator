@@ -114,7 +114,8 @@ class QJSManagedValuePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN22QJSManagedValuePrivate6memberEPK15QJSManagedValue',
-        CuteMixin._addressOf(jsmv))
+        CuteMixin._addressOf(jsmv),
+    )
     return QV4.Value._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,7 +183,8 @@ class QJSManagedValuePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QJSManagedValuePrivate::QJSManagedValuePrivate()
     self._noteCreation(QJSManagedValuePrivate, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN22QJSManagedValuePrivateC1Ev'))
+        'QtQml', 'ritual_ZN22QJSManagedValuePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJSManagedValuePrivate) -> None:
@@ -205,7 +207,8 @@ class QJSManagedValuePrivate(CuteMixin, metaclass=MetaCute):
     #      QJSManagedValuePrivate &other)
     self._noteCreation(QJSManagedValuePrivate, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN22QJSManagedValuePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

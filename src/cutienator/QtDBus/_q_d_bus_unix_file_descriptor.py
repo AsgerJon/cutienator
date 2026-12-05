@@ -75,7 +75,8 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDBusUnixFileDescriptor::isSupported()
     return Rituals.callFrom(
-        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptor11isSupportedEv')
+        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptor11isSupportedEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,7 +188,8 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusUnixFileDescriptor::QDBusUnixFileDescriptor()
     self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1Ev'))
+        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, fileDescriptor: int) -> None:
@@ -207,7 +209,8 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusUnixFileDescriptor::QDBusUnixFileDescriptor(int fileDescriptor)
     self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1Ei', fileDescriptor))
+        'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1Ei', fileDescriptor,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusUnixFileDescriptor) -> None:
@@ -230,7 +233,8 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
     #      QDBusUnixFileDescriptor &other)
     self._noteCreation(QDBusUnixFileDescriptor, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN23QDBusUnixFileDescriptorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

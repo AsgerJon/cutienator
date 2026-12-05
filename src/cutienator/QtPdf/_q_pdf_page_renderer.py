@@ -141,7 +141,8 @@ class QPdfPageRenderer(QObject):
     #  QString QPdfPageRenderer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtPdf', 'ritual_ZN16QPdfPageRenderer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,7 +297,8 @@ class QPdfPageRenderer(QObject):
     """
     #  QPdfPageRenderer::QPdfPageRenderer()
     self._noteCreation(QPdfPageRenderer, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN16QPdfPageRendererC1Ev'))
+        'QtPdf', 'ritual_ZN16QPdfPageRendererC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -319,7 +321,8 @@ class QPdfPageRenderer(QObject):
     #  QPdfPageRenderer::QPdfPageRenderer(QObject *parent)
     self._noteCreation(QPdfPageRenderer, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN16QPdfPageRendererC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

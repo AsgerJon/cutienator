@@ -128,7 +128,8 @@ class tag(CuteMixin, metaclass=MetaCute):
     """
     #  q23::detail::swap_adl_tests::tag::tag()
     self._noteCreation(tag, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q236detail14swap_adl_tests3tagC1Ev'))
+        'QtCore', 'ritual_ZN3q236detail14swap_adl_tests3tagC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: tag) -> None:
@@ -152,7 +153,8 @@ class tag(CuteMixin, metaclass=MetaCute):
     #      q23::detail::swap_adl_tests::tag &other)
     self._noteCreation(tag, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN3q236detail14swap_adl_tests3tagC1ERKS2_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

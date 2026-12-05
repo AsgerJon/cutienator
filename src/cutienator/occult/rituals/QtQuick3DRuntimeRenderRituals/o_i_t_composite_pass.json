@@ -24,6 +24,12 @@
     "ritual_get_16OITCompositePass14shaderFeatures": ["address", "address"],
     "ritual_set_16OITCompositePass14shaderFeatures": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16OITCompositePass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN16OITCompositePass10renderPassER12QSSGRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

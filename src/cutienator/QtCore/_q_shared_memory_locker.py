@@ -171,7 +171,8 @@ class QSharedMemoryLocker(CuteMixin, metaclass=MetaCute):
     #  QSharedMemoryLocker::QSharedMemoryLocker(QSharedMemory *sharedMemory)
     self._noteCreation(QSharedMemoryLocker, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QSharedMemoryLockerC1EP13QSharedMemory',
-        self._addressOf(sharedMemory)))
+        self._addressOf(sharedMemory),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

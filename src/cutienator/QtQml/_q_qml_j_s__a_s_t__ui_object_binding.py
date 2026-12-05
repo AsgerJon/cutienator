@@ -407,9 +407,10 @@ class UiObjectBinding(QQmlJS.AST.UiObjectMember):
     self._noteCreation(UiObjectBinding, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15UiObjectBindingC1EPNS0_13UiQualifiedIdES3_PN'
-        'S0_19UiObjectInitializerE', self._addressOf(pool),
-        self._addressOf(qualifiedId), self._addressOf(qualifiedTypeNameId),
-        self._addressOf(initializer)))
+        'S0_19UiObjectInitializerE',
+        self._addressOf(pool), self._addressOf(qualifiedId),
+        self._addressOf(qualifiedTypeNameId), self._addressOf(initializer),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

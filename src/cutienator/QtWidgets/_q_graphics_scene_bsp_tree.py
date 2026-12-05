@@ -54,7 +54,7 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   'removeItems', 'leafCount', 'firstChildIndex', 'parentIndex', 'debug',
   'rectForIndex'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QGraphicsSceneBspTree that Python can read are
-  attributes, 3 in all: 'nodes', 'leafCnt', 'rect'; see the section
+  attributes, 4 in all: 'nodes', 'leaves', 'leafCnt', 'rect'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -244,7 +244,8 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
       #  QGraphicsSceneBspTree::Node::Node()
       self._noteCreation(
           QGraphicsSceneBspTree.Node, lambda: Rituals.callFrom(
-              'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTree4NodeC1Ev'))
+              'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTree4NodeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsSceneBspTree.Node) -> None:
@@ -267,7 +268,8 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QGraphicsSceneBspTree.Node, lambda: Rituals.callFrom(
               'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTree4NodeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +295,7 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   #  QGraphicsSceneBspTree::Node, which 'QList[Node]' gives. It is made here,
   #  so that there is one as soon as there can be a
   #  QGraphicsSceneBspTree::Node.
-  QList.createKind(
+  QList.createSpecialization(
       Node, 'value',
       make='ritual_list_make_QGraphicsSceneBspTree__Node',
       add='ritual_list_add_QGraphicsSceneBspTree__Node',
@@ -330,6 +332,7 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   nodes = Field()
+  leaves = Field()
   leafCnt = Field()
   rect = Field()
 
@@ -350,6 +353,20 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     #  reads the data member QList<Node> QGraphicsSceneBspTree::nodes
     address = self.uglySide.call('ritual_get_21QGraphicsSceneBspTree5nodes')
     return QList[QGraphicsSceneBspTree.Node]._cuteInside(address, self)
+
+  @leaves.GET
+  def _getLeaves(self) -> QList[QList[QGraphicsItem]]:
+    """
+    Reads Qt's data member 'QList<QList<QGraphicsItem *>>
+    QGraphicsSceneBspTree::leaves' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGraphicsSceneBspTree. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QList<QGraphicsItem *>>
+    #      QGraphicsSceneBspTree::leaves
+    address = self.uglySide.call('ritual_get_21QGraphicsSceneBspTree6leaves')
+    from . import QGraphicsItem
+    return QList[QList[QGraphicsItem]]._cuteInside(address, self)
 
   @leafCnt.GET
   def _getLeafCnt(self) -> int:
@@ -493,6 +510,24 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
         'ritual_set_21QGraphicsSceneBspTree5nodes', self._valueOf(value),
     )
 
+  @leaves.SET
+  def _setLeaves(self, value: QList[QList[QGraphicsItem]]) -> None:
+    """
+    Writes Qt's data member 'QList<QList<QGraphicsItem *>>
+    QGraphicsSceneBspTree::leaves'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QGraphicsItem]](value)
+    if not isinstance(value, QList[QList[QGraphicsItem]]):
+      raise TypeException('leaves', value, QList[QList[QGraphicsItem]])
+    #  writes the data member QList<QList<QGraphicsItem *>>
+    #      QGraphicsSceneBspTree::leaves
+    self.uglySide.call(
+        'ritual_set_21QGraphicsSceneBspTree6leaves', self._valueOf(value),
+    )
+
   @leafCnt.SET
   def _setLeafCnt(self, value: int) -> None:
     """
@@ -554,7 +589,8 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsSceneBspTree::QGraphicsSceneBspTree()
     self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTreeC1Ev'))
+        'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTreeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsSceneBspTree) -> None:
@@ -577,7 +613,8 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     #      QGraphicsSceneBspTree &other)
     self._noteCreation(QGraphicsSceneBspTree, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QGraphicsSceneBspTreeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

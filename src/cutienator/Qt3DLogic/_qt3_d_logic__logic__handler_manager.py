@@ -97,7 +97,8 @@ class HandlerManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DLogic::Logic::HandlerManager::HandlerManager()
     self._noteCreation(HandlerManager, lambda: Rituals.callFrom(
-        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic14HandlerManagerC1Ev'))
+        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic14HandlerManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

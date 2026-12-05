@@ -97,7 +97,8 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     dd = CuteMixin._memoryOf(dd, None, True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN19QBasicReadWriteLock20describeLockInternalEPv',
-        dd[0])
+        dd[0],
+    )
 
   @staticmethod
   @overload(QReadWriteLockPrivate)
@@ -131,7 +132,9 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QBasicReadWriteLock19describeLockForTSanEP21QReadWriteL'
-        'ockPrivatej', CuteMixin._addressOf(d), flags)
+        'ockPrivatej',
+        CuteMixin._addressOf(d), flags,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,7 +190,8 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     """
     #  QBasicReadWriteLock::QBasicReadWriteLock()
     self._noteCreation(QBasicReadWriteLock, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QBasicReadWriteLockC1Ev'))
+        'QtCore', 'ritual_ZN19QBasicReadWriteLockC1Ev',
+    ))
 
   @overload(QReadWriteLockPrivate)
   @overload(NoneType)
@@ -211,7 +215,8 @@ class QBasicReadWriteLock(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBasicReadWriteLock, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QBasicReadWriteLockC1EP21QReadWriteLockPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

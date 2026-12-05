@@ -245,8 +245,9 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QProtobufLazyMessagePointerBase, lambda: Rituals.callFrom(
             'QtProtobuf',
-            'ritual_ZN17QtProtobufPrivate31QProtobufLazyMessagePointerBaseC1'
-            'Ev'))
+            'ritual_ZN17QtProtobufPrivate31QProtobufLazyMessagePointerBaseC'
+            '1Ev',
+        ))
 
   @overload(QProtobufMessage)
   @overload(NoneType)
@@ -272,8 +273,10 @@ class QProtobufLazyMessagePointerBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QProtobufLazyMessagePointerBase, lambda: Rituals.callFrom(
             'QtProtobuf',
-            'ritual_ZN17QtProtobufPrivate31QProtobufLazyMessagePointerBaseC1'
-            'EP1' '6QProtobufMessage', self._addressOf(ptr)))
+            'ritual_ZN17QtProtobufPrivate31QProtobufLazyMessagePointerBaseC'
+            '1EP16QProtobufMessage',
+            self._addressOf(ptr),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

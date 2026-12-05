@@ -84,7 +84,8 @@ class StringOrSymbol(QV4.Managed):
     """
     #  const QV4::VTable *QV4::StringOrSymbol::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV414StringOrSymbol12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV414StringOrSymbol12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -109,7 +110,8 @@ class StringOrSymbol(QV4.Managed):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414StringOrSymbol14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

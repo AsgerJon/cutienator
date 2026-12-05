@@ -98,7 +98,8 @@ class Proxy(QV4.Heap.FunctionObject, QV4.Heap.ProxyData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap5Proxy11markObjectsEPNS0_4BaseEPNS_9MarkStackE',
-        CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

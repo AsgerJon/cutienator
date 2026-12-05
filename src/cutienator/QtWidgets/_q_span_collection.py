@@ -347,7 +347,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
       """
       #  QSpanCollection::Span::Span()
       self._noteCreation(QSpanCollection.Span, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN15QSpanCollection4SpanC1Ev'))
+          'QtWidgets', 'ritual_ZN15QSpanCollection4SpanC1Ev',
+      ))
 
     @overload(int, int, int, int)
     def __init__(
@@ -382,8 +383,9 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
       #  QSpanCollection::Span::Span(int row, int column, int rowCount, int
       #      columnCount)
       self._noteCreation(QSpanCollection.Span, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN15QSpanCollection4SpanC1Eiiii', row, column,
-          rowCount, columnCount))
+          'QtWidgets', 'ritual_ZN15QSpanCollection4SpanC1Eiiii',
+          row, column, rowCount, columnCount,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSpanCollection.Span) -> None:
@@ -403,7 +405,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
       #  QSpanCollection::Span::Span(const QSpanCollection::Span &other)
       self._noteCreation(QSpanCollection.Span, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN15QSpanCollection4SpanC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,7 +431,7 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QSet<QSpanCollection::Span *>': the set of QSpanCollection::Span,
   #  which 'QSet[Span]' gives. It is made here, so that there is one as soon
   #  as there can be a QSpanCollection::Span.
-  QSet.createKind(
+  QSet.createSpecialization(
       Span, 'address',
       make='ritual_qset_make_QSpanCollection__Span_ptr',
       add='ritual_qset_add_QSpanCollection__Span_ptr',
@@ -570,7 +573,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
     """
     #  QSpanCollection::QSpanCollection()
     self._noteCreation(QSpanCollection, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QSpanCollectionC1Ev'))
+        'QtWidgets', 'ritual_ZN15QSpanCollectionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSpanCollection) -> None:
@@ -591,7 +595,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
     #  QSpanCollection::QSpanCollection(const QSpanCollection &other)
     self._noteCreation(QSpanCollection, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QSpanCollectionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

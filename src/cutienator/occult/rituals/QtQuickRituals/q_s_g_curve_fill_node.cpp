@@ -476,3 +476,26 @@ void ritual_set_16QSGCurveFillNode24m_useStandardDerivatives(
     bool value) {
   self->m_useStandardDerivatives = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<CurveNodeVertex>
+//      QSGCurveFillNode::m_uncookedVertexes
+extern "C" Q_DECL_EXPORT
+QList<QSGCurveFillNode::CurveNodeVertex> *ritual_get_16QSGCurveFillNode18m_uncookedVertexes(
+    QSGCurveFillNode *self) {
+  return &self->m_uncookedVertexes;
+}
+
+//  writes the data member QList<CurveNodeVertex>
+//      QSGCurveFillNode::m_uncookedVertexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGCurveFillNode18m_uncookedVertexes(
+    QSGCurveFillNode *self,
+    const QList<QSGCurveFillNode::CurveNodeVertex> *value) {
+  self->m_uncookedVertexes = *value;
+}

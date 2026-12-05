@@ -123,7 +123,8 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender15QRenderStateSet2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +233,8 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QRenderStateSet, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QRenderStateSetC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QRenderStateSetPrivate'])
   @overload(WAIT['Qt3DRender.QRenderStateSetPrivate'], Qt3DCore.QNode)
@@ -266,8 +268,9 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QRenderStateSet, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QRenderStateSetC1ERNS_22QRenderStateSetPriv'
-        'ateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'ateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

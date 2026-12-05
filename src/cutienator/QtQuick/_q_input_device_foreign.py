@@ -148,7 +148,8 @@ class QInputDeviceForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QInputDeviceForeign::QInputDeviceForeign()
     self._noteCreation(QInputDeviceForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN19QInputDeviceForeignC1Ev'))
+        'QtQuick', 'ritual_ZN19QInputDeviceForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QInputDeviceForeign) -> None:
@@ -171,7 +172,8 @@ class QInputDeviceForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QInputDeviceForeign, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QInputDeviceForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

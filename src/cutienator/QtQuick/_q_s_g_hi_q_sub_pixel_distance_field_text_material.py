@@ -215,7 +215,8 @@ class QSGHiQSubPixelDistanceFieldTextMaterial(QSGDistanceFieldTextMaterial):
     self._noteCreation(
         QSGHiQSubPixelDistanceFieldTextMaterial, lambda: Rituals.callFrom(
             'QtQuick',
-            'ritual_ZN39QSGHiQSubPixelDistanceFieldTextMaterialC1Ev'))
+            'ritual_ZN39QSGHiQSubPixelDistanceFieldTextMaterialC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

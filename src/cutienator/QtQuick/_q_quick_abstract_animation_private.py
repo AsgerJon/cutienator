@@ -149,9 +149,11 @@ class QQuickAbstractAnimationPrivate(QObjectPrivate, QAnimationJobChangeListener
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN30QQuickAbstractAnimationPrivate14createPropertyEP7QObjec'
-        'tRK7QStringS1_PS2_', CuteMixin._addressOf(obj, 'QObject'), str,
+        'tRK7QStringS1_PS2_',
+        CuteMixin._addressOf(obj, 'QObject'), str,
         CuteMixin._addressOf(infoObj, 'QObject'),
-        CuteMixin._addressOf(errorMessage))
+        CuteMixin._addressOf(errorMessage),
+    )
     from ..QtQml import QQmlProperty
     return QQmlProperty._cuteOwning(address)
 
@@ -543,7 +545,8 @@ class QQuickAbstractAnimationPrivate(QObjectPrivate, QAnimationJobChangeListener
     #  QQuickAbstractAnimationPrivate::QQuickAbstractAnimationPrivate()
     self._noteCreation(
         QQuickAbstractAnimationPrivate, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN30QQuickAbstractAnimationPrivateC1Ev'))
+            'QtQuick', 'ritual_ZN30QQuickAbstractAnimationPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

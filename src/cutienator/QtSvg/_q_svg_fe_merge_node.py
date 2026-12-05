@@ -256,7 +256,8 @@ class QSvgFeMergeNode(QSvgFeFilterPrimitive):
     self._noteCreation(QSvgFeMergeNode, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN15QSvgFeMergeNodeC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectF',
-        self._addressOf(parent), input, result, self._valueOf(rect)))
+        self._addressOf(parent), input, result, self._valueOf(rect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1060,7 +1060,8 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCa'
-              'cheC1Ev'))
+              'cheC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1093,7 +1094,9 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCa'
-              'cheC1ERKS0_', self._valueOf(other)))
+              'cheC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1614,8 +1617,10 @@ class QSSGRenderSkyMaterialManager(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGRenderSkyMaterialManager, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN28QSSGRenderSkyMaterialManagerC1ERK26QSSGRenderContext'
-            'Int' 'erface', self._addressOf(inContext)))
+            'ritual_ZN28QSSGRenderSkyMaterialManagerC1ERK26QSSGRenderContex'
+            'tInterface',
+            self._addressOf(inContext),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

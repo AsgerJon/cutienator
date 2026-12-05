@@ -570,9 +570,11 @@ class QSvgSymbolLike(QSvgStructureNode):
     self._noteCreation(QSvgSymbolLike, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN14QSvgSymbolLikeC1EP8QSvgNode6QRectFS2_7QPointF6QFlagsINS'
-        '_19PreserveAspectRatioEENS_8OverflowE', self._addressOf(parent),
-        self._valueOf(bounds), self._valueOf(viewBox),
-        self._valueOf(refP, 'QPointF'), pAspectRatios.value, overflow.value))
+        '_19PreserveAspectRatioEENS_8OverflowE',
+        self._addressOf(parent), self._valueOf(bounds),
+        self._valueOf(viewBox), self._valueOf(refP, 'QPointF'),
+        pAspectRatios.value, overflow.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

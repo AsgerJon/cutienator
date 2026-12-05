@@ -93,3 +93,29 @@ void ritual_set_22QVideoFrameTexturePool15m_texturesDirty(
     bool value) {
   self->m_texturesDirty = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<int>
+//      QVideoFrameTexturePool::m_currentSlot
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_22QVideoFrameTexturePool13m_currentSlot(
+    QVideoFrameTexturePool *self) {
+  static thread_local long long held;
+  return [](const std::optional<int> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_currentSlot);
+}
+
+//  writes the data member std::optional<int>
+//      QVideoFrameTexturePool::m_currentSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QVideoFrameTexturePool13m_currentSlot(
+    QVideoFrameTexturePool *self,
+    const long long *value) {
+  self->m_currentSlot = value ? std::optional<int>(static_cast<int>(*value)) : std::optional<int>();
+}

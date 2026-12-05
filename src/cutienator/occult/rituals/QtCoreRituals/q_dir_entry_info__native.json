@@ -13,6 +13,7 @@
     "ritual_get_13QDirEntryInfo6Native8metaData": ["address", "address"],
     "ritual_set_13QDirEntryInfo6Native8metaData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13QDirEntryInfo6NativeD1Ev": ["nothing", "address"]
   }
 }

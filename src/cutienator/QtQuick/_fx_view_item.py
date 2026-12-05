@@ -213,8 +213,10 @@ class FxViewItem(QQuickItemViewFxItem):
     self._noteCreation(FxViewItem, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN10FxViewItemC1EP10QQuickItemP14QQuickItemViewbP22QQuickIt'
-        'emViewAttached', self._addressOf(i), self._addressOf(v), own,
-        self._addressOf(attached)))
+        'emViewAttached',
+        self._addressOf(i), self._addressOf(v), own,
+        self._addressOf(attached),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,7 +242,7 @@ class FxViewItem(QQuickItemViewFxItem):
 #  Qt's 'QList<FxViewItem *>': the list of FxViewItem, which
 #  'QList[FxViewItem]' gives. It is made here, so that there is one as soon
 #  as there can be a FxViewItem.
-QList.createKind(
+QList.createSpecialization(
     FxViewItem, 'address',
     make='ritual_list_make_FxViewItem_ptr',
     add='ritual_list_add_FxViewItem_ptr',

@@ -389,7 +389,8 @@ class QMqttSubscriptionPrivate(QObjectPrivate):
     """
     #  QMqttSubscriptionPrivate::QMqttSubscriptionPrivate()
     self._noteCreation(QMqttSubscriptionPrivate, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN24QMqttSubscriptionPrivateC1Ev'))
+        'QtMqtt', 'ritual_ZN24QMqttSubscriptionPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

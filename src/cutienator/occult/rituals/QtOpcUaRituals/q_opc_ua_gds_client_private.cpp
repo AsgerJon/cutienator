@@ -1060,3 +1060,39 @@ void ritual_set_22QOpcUaGdsClientPrivate16m_configFilePath(
 }
 
 #endif  // QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)
+
+//  const QOpcUaGdsClient *QOpcUaGdsClientPrivate::q_func() const
+extern "C" Q_DECL_EXPORT
+const QOpcUaGdsClient *ritual_ZNK22QOpcUaGdsClientPrivate6q_funcEv(
+    const QOpcUaGdsClientPrivate *self) {
+  return self->q_func();
+}
+
+//  reads the data member QMap<QString, QString>
+//      QOpcUaGdsClientPrivate::m_directoryNodes
+extern "C" Q_DECL_EXPORT
+QMap<QString, QString> *ritual_get_22QOpcUaGdsClientPrivate16m_directoryNodes(
+    QOpcUaGdsClientPrivate *self) {
+  return &self->m_directoryNodes;
+}
+
+//  writes the data member QMap<QString, QString>
+//      QOpcUaGdsClientPrivate::m_directoryNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QOpcUaGdsClientPrivate16m_directoryNodes(
+    QOpcUaGdsClientPrivate *self,
+    const QMap<QString, QString> *value) {
+  self->m_directoryNodes = *value;
+}
+
+#endif  // QT_CONFIG(gds) && QT_CONFIG(openssl) && !defined(Q_OS_DARWIN) && !defined(Q_OS_WINRT)

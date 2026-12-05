@@ -903,8 +903,8 @@ class FunctionPlan:
     """
     viewer = self.getViewer()
     rituals = viewer.getRitualGenerator()
-    listed = rituals._findListKind(pointed)
-    mapped = None if listed else rituals._findMapKind(pointed)
+    listed = rituals._findListSpecialization(pointed)
+    mapped = None if listed else rituals._findMapSpecialization(pointed)
     if listed is None and mapped is None:
       return None
     if listed is not None:
@@ -923,7 +923,8 @@ class FunctionPlan:
         words=' '.join(infoSpec.split()), late=found['late'],
         lateName=found['lateName'], className=found['className'],
         bring=found['bring'], hint=found['hint'], holder=found['holder'],
-        key=self._keyOfList(listed, found),
+        key=('list %s' % found['className'] if listed is None
+             else self._keyOfList(listed, found)),
     )
 
   @staticmethod

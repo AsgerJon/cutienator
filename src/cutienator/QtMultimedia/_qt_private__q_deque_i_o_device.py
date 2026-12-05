@@ -133,7 +133,8 @@ class QDequeIODevice(QIODevice):
     #  QtPrivate::QDequeIODevice::QDequeIODevice(QObject *parent)
     self._noteCreation(QDequeIODevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN9QtPrivate14QDequeIODeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

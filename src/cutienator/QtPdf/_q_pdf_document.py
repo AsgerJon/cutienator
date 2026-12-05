@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import Qt, QObject
 from ..QtGui import QImage
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -72,7 +72,7 @@ class QPdfDocument(QObject):
   What has no ritual
   ------------------
 
-  2 of the 33 functions Qt declares: 2 not a gap.
+  2 of the 32 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -191,8 +191,9 @@ class QPdfDocument(QObject):
     """
     #  QString QPdfDocument::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtPdf', 'ritual_ZN12QPdfDocument2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtPdf', 'ritual_ZN12QPdfDocument2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,7 +415,8 @@ class QPdfDocument(QObject):
     """
     #  QPdfDocument::QPdfDocument()
     self._noteCreation(QPdfDocument, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN12QPdfDocumentC1Ev'))
+        'QtPdf', 'ritual_ZN12QPdfDocumentC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -435,7 +437,8 @@ class QPdfDocument(QObject):
     #  QPdfDocument::QPdfDocument(QObject *parent)
     self._noteCreation(QPdfDocument, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN12QPdfDocumentC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,15 +575,20 @@ class QPdfDocument(QObject):
 
   @overload(int, QSize)
   @overload(int, QSize, QPdfDocumentRenderOptions)
+  @overload(int, QSize, QPdfDocumentRenderOptions, QImage.Format)
+  @overload(int, QSize, QPdfDocumentRenderOptions, QImage.Format, QColor)
   def render(
       self,
       page: int,
       imageSize: QSize,
       options: Optional[QPdfDocumentRenderOptions] = None,
+      format: QImage.Format = QImage.Format.Format_ARGB32,
+      fillColor: Optional[QColor] = None,
   ) -> QImage:
     """
     Calls Qt's 'QImage QPdfDocument::render(int page, QSize imageSize,
-    QPdfDocumentRenderOptions options)'.
+    QPdfDocumentRenderOptions options, QImage::Format format, QColor
+    fillColor)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qpdfdocument.html#render
 
@@ -598,6 +606,15 @@ class QPdfDocument(QObject):
       stays Python's own. May be left out, as in Qt: a new
       'QPdfDocumentRenderOptions()' is then passed on.
 
+    format : QImage.Format
+      Passed on as its number. May be left out, as in Qt: it is then
+      QImage.Format.Format_ARGB32.
+
+    fillColor : Optional[QColor]
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own. May be left out, as in Qt: a new
+      'QColor(Qt.GlobalColor.transparent)' is then passed on.
+
     Returns
     -------
 
@@ -605,64 +622,17 @@ class QPdfDocument(QObject):
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
     #  QImage QPdfDocument::render(int page, QSize imageSize,
-    #      QPdfDocumentRenderOptions options)
+    #      QPdfDocumentRenderOptions options, QImage::Format format, QColor
+    #      fillColor)
     if options is None:
       from . import QPdfDocumentRenderOptions
       options = QPdfDocumentRenderOptions()
-    address = self.uglySide.call(
-        'ritual_ZN12QPdfDocument6renderEi5QSize25QPdfDocumentRenderOptions',
-        page, self._valueOf(imageSize), self._valueOf(options),
-    )
-    return QImage._cuteOwning(address)
-
-  @overload(int, QSize, QPdfDocumentRenderOptions, QImage.Format, QColor)
-  def render(
-      self,
-      page: int,
-      imageSize: QSize,
-      options: QPdfDocumentRenderOptions,
-      format: QImage.Format,
-      fillColor: QColor,
-  ) -> QImage:
-    """
-    Calls Qt's 'QImage QPdfDocument::render(int page, QSize imageSize,
-    QPdfDocumentRenderOptions options, QImage::Format format, const QColor
-    &fillColor)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qpdfdocument.html#render
-
-    Parameters
-    ----------
-
-    page : int
-      Passed on as it is.
-
-    imageSize : QSize
-      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
-
-    options : QPdfDocumentRenderOptions
-      Passed on as a value: Qt reads the C++ QPdfDocumentRenderOptions, which
-      stays Python's own.
-
-    format : QImage.Format
-      Passed on as its number.
-
-    fillColor : QColor
-      Passed on as a value: Qt reads the C++ QColor, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QImage
-      A new cute QImage around the copy Qt gave back. Python owns it.
-    """
-    #  QImage QPdfDocument::render(int page, QSize imageSize,
-    #      QPdfDocumentRenderOptions options, QImage::Format format, const
-    #      QColor &fillColor)
+    if fillColor is None:
+      from ..QtGui import QColor
+      fillColor = QColor(Qt.GlobalColor.transparent)
     address = self.uglySide.call(
         'ritual_ZN12QPdfDocument6renderEi5QSize25QPdfDocumentRenderOptionsN'
-        '6QImage6FormatERK6QColor',
+        '6QImage6FormatE6QColor',
         page, self._valueOf(imageSize), self._valueOf(options), format.value,
         self._valueOf(fillColor),
     )

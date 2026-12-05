@@ -174,7 +174,8 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()
     self._noteCreation(QDesignerTaskMenuExtension, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN26QDesignerTaskMenuExtensionC1Ev'))
+        'QtDesigner', 'ritual_ZN26QDesignerTaskMenuExtensionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

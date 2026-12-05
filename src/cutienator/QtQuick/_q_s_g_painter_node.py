@@ -476,7 +476,8 @@ class QSGPainterNode(QSGVisitableNode):
     """
     #  QSGPainterNode::QSGPainterNode()
     self._noteCreation(QSGPainterNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QSGPainterNodeC1Ev'))
+        'QtQuick', 'ritual_ZN14QSGPainterNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

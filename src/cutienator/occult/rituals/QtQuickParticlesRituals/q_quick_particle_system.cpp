@@ -1515,3 +1515,39 @@ void ritual_set_20QQuickParticleSystem7m_empty(
     bool value) {
   self->m_empty = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QQuickParticleData *>
+//      QQuickParticleSystem::needsReset
+extern "C" Q_DECL_EXPORT
+QSet<QQuickParticleData *> *ritual_get_20QQuickParticleSystem10needsReset(
+    QQuickParticleSystem *self) {
+  return &self->needsReset;
+}
+
+//  writes the data member QSet<QQuickParticleData *>
+//      QQuickParticleSystem::needsReset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem10needsReset(
+    QQuickParticleSystem *self,
+    const QSet<QQuickParticleData *> *value) {
+  self->needsReset = *value;
+}
+
+//  reads the data member QSet<int> QQuickParticleSystem::m_reusableIndexes
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_20QQuickParticleSystem17m_reusableIndexes(
+    QQuickParticleSystem *self) {
+  return &self->m_reusableIndexes;
+}
+
+//  writes the data member QSet<int> QQuickParticleSystem::m_reusableIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickParticleSystem17m_reusableIndexes(
+    QQuickParticleSystem *self,
+    const QSet<int> *value) {
+  self->m_reusableIndexes = *value;
+}

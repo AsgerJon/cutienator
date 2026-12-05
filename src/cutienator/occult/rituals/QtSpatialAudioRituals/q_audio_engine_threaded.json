@@ -30,6 +30,7 @@
     ],
     "ritual_ZN20QAudioEngineThreaded9setPausedEb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN20QAudioEngineThreaded4stopEv": ["nothing", "address"]
   }
 }

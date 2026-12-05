@@ -235,7 +235,8 @@ class QDockWidgetGroupWindowItem(QWidgetItem):
     self._noteCreation(QDockWidgetGroupWindowItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN26QDockWidgetGroupWindowItemC1EP22QDockWidgetGroupWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

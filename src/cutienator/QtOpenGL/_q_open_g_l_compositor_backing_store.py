@@ -512,7 +512,8 @@ class QOpenGLCompositorBackingStore(QPlatformBackingStore):
         QOpenGLCompositorBackingStore, lambda: Rituals.callFrom(
             'QtOpenGL',
             'ritual_ZN29QOpenGLCompositorBackingStoreC1EP7QWindow',
-            self._addressOf(window)))
+            self._addressOf(window),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLCompositorBackingStore) -> None:
@@ -536,7 +537,8 @@ class QOpenGLCompositorBackingStore(QPlatformBackingStore):
     self._noteCreation(
         QOpenGLCompositorBackingStore, lambda: Rituals.callFrom(
             'QtOpenGL', 'ritual_ZN29QOpenGLCompositorBackingStoreC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

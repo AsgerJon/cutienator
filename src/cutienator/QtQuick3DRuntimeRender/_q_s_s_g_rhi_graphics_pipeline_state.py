@@ -346,7 +346,8 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerState'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -379,7 +380,9 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerState'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -966,7 +969,8 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGRhiGraphicsPipelineState, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN28QSSGRhiGraphicsPipelineStateC1Ev'))
+            'ritual_ZN28QSSGRhiGraphicsPipelineStateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiGraphicsPipelineState) -> None:
@@ -991,7 +995,8 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
         QSSGRhiGraphicsPipelineState, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN28QSSGRhiGraphicsPipelineStateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -270,7 +270,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
       #  QAnyStringView::QCharContainer::QCharContainer()
       self._noteCreation(
           QAnyStringView.QCharContainer, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN14QAnyStringView14QCharContainerC1Ev'))
+              'QtCore', 'ritual_ZN14QAnyStringView14QCharContainerC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAnyStringView.QCharContainer) -> None:
@@ -295,7 +296,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QAnyStringView.QCharContainer, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN14QAnyStringView14QCharContainerC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,7 +347,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #  QChar QAnyStringView::toQChar(char ch)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QAnyStringView7toQCharEc',
-        ch.encode('latin-1'))
+        ch.encode('latin-1'),
+    )
     from . import QChar
     return QChar._cuteOwning(address)
 
@@ -372,7 +375,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #  QChar QAnyStringView::toQChar(QChar ch)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QAnyStringView7toQCharE5QChar',
-        CuteMixin._valueOf(ch))
+        CuteMixin._valueOf(ch),
+    )
     from . import QChar
     return QChar._cuteOwning(address)
 
@@ -400,7 +404,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #  QChar QAnyStringView::toQChar(QLatin1Char ch)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QAnyStringView7toQCharE11QLatin1Char',
-        CuteMixin._valueOf(ch))
+        CuteMixin._valueOf(ch),
+    )
     from . import QChar
     return QChar._cuteOwning(address)
 
@@ -435,8 +440,9 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #      Qt::CaseSensitivity cs)
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN14QAnyStringView7compareES_S_N2Qt15CaseSensitivityE', lhs,
-        rhs, cs.value)
+        'ritual_ZN14QAnyStringView7compareES_S_N2Qt15CaseSensitivityE',
+        lhs, rhs, cs.value,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -458,7 +464,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     """
     #  bool QAnyStringView::equal(QAnyStringView lhs, QAnyStringView rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QAnyStringView5equalES_S_', lhs, rhs)
+        'QtCore', 'ritual_ZN14QAnyStringView5equalES_S_', lhs, rhs,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -962,7 +969,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     """
     #  QAnyStringView::QAnyStringView()
     self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QAnyStringViewC1Ev'))
+        'QtCore', 'ritual_ZN14QAnyStringViewC1Ev',
+    ))
 
   @overload(QByteArray)
   def __init__(self, str: QByteArray) -> None:
@@ -982,7 +990,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #  QAnyStringView::QAnyStringView(const QByteArray &str)
     self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QAnyStringViewC1ERK10QByteArray',
-        self._valueOf(str)))
+        self._valueOf(str),
+    ))
 
   @overload(str)
   def __init__(self, str: str) -> None:
@@ -1000,7 +1009,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     """
     #  QAnyStringView::QAnyStringView(const QString &str)
     self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QAnyStringViewC1ERK7QString', str))
+        'QtCore', 'ritual_ZN14QAnyStringViewC1ERK7QString', str,
+    ))
 
   @overload(QLatin1String)
   def __init__(self, str: QLatin1String) -> None:
@@ -1021,7 +1031,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #  QAnyStringView::QAnyStringView(QLatin1StringView str)
     self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QAnyStringViewC1E13QLatin1String',
-        self._valueOf(str)))
+        self._valueOf(str),
+    ))
 
   @overload(object, int, int)
   def __init__(self, d: object, n: int, sizeAndType: int) -> None:
@@ -1051,7 +1062,8 @@ class QAnyStringView(CuteMixin, metaclass=MetaCute):
     #      sizeAndType)
     d = self._memoryOf(d, None, False)
     self._noteCreation(QAnyStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QAnyStringViewC1EPKvxm', d[0], n, sizeAndType))
+        'QtCore', 'ritual_ZN14QAnyStringViewC1EPKvxm', d[0], n, sizeAndType,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

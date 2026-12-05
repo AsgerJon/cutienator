@@ -80,7 +80,8 @@ class QPlatformThemePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  unsigned int QPlatformThemePrivate::currentKeyPlatforms()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QPlatformThemePrivate19currentKeyPlatformsEv')
+        'QtGui', 'ritual_ZN21QPlatformThemePrivate19currentKeyPlatformsEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,7 +202,8 @@ class QPlatformThemePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformThemePrivate::QPlatformThemePrivate()
     self._noteCreation(QPlatformThemePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QPlatformThemePrivateC1Ev'))
+        'QtGui', 'ritual_ZN21QPlatformThemePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformThemePrivate) -> None:
@@ -224,7 +226,8 @@ class QPlatformThemePrivate(CuteMixin, metaclass=MetaCute):
     #      QPlatformThemePrivate &other)
     self._noteCreation(QPlatformThemePrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QPlatformThemePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

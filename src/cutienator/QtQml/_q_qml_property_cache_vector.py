@@ -220,7 +220,8 @@ class QQmlPropertyCacheVector(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPropertyCacheVector::QQmlPropertyCacheVector()
     self._noteCreation(QQmlPropertyCacheVector, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlPropertyCacheVectorC1Ev'))
+        'QtQml', 'ritual_ZN23QQmlPropertyCacheVectorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

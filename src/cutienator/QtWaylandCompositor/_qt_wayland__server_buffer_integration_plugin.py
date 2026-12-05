@@ -130,7 +130,8 @@ class ServerBufferIntegrationPlugin(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland29ServerBufferIntegrationPlugin2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +240,8 @@ class ServerBufferIntegrationPlugin(QObject):
         ServerBufferIntegrationPlugin, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN9QtWayland29ServerBufferIntegrationPluginC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

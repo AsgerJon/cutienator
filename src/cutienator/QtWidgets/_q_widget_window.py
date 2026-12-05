@@ -165,7 +165,8 @@ class QWidgetWindow(QWindow):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN13QWidgetWindow18focusNextPrevChildEP7QWidgetb',
-        CuteMixin._addressOf(widget), next)
+        CuteMixin._addressOf(widget), next,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

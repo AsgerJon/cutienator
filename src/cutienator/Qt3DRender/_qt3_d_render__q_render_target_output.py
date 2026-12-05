@@ -119,7 +119,7 @@ class QRenderTargetOutput(Qt3DCore.QNode):
   #  of Qt3DRender::QRenderTargetOutput::AttachmentPoint, which
   #  'QList[AttachmentPoint]' gives. It is made here, so that there is one as
   #  soon as there can be a Qt3DRender::QRenderTargetOutput::AttachmentPoint.
-  QList.createKind(
+  QList.createSpecialization(
       AttachmentPoint, 'enum',
       make='ritual_list_make_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
       add='ritual_list_add_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
@@ -175,7 +175,8 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderTargetOutput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,7 +475,8 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     self._noteCreation(QRenderTargetOutput, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderTargetOutputC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QRenderTargetOutputPrivate'])
   @overload(WAIT['Qt3DRender.QRenderTargetOutputPrivate'], Qt3DCore.QNode)
@@ -509,8 +511,9 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     self._noteCreation(QRenderTargetOutput, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderTargetOutputC1ERNS_26QRenderTargetOu'
-        'tputPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'tputPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -679,7 +682,7 @@ class QRenderTargetOutput(Qt3DCore.QNode):
 #  Qt3DRender::QRenderTargetOutput, which 'QList[QRenderTargetOutput]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  Qt3DRender::QRenderTargetOutput.
-QList.createKind(
+QList.createSpecialization(
     QRenderTargetOutput, 'address',
     make='ritual_list_make_Qt3DRender__QRenderTargetOutput_ptr',
     add='ritual_list_add_Qt3DRender__QRenderTargetOutput_ptr',

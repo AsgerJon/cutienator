@@ -562,7 +562,8 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     #  QToolBarAreaLayout::QToolBarAreaLayout(const QMainWindow *win)
     self._noteCreation(QToolBarAreaLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QToolBarAreaLayoutC1EPK11QMainWindow',
-        self._addressOf(win)))
+        self._addressOf(win),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QToolBarAreaLayout) -> None:
@@ -585,7 +586,8 @@ class QToolBarAreaLayout(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QToolBarAreaLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QToolBarAreaLayoutC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

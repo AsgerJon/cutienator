@@ -219,7 +219,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItem::QBarDataItem()
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN12QBarDataItemC1Ev'))
+        'QtGraphs', 'ritual_ZN12QBarDataItemC1Ev',
+    ))
 
   @overload(float)
   def __init__(self, value: float) -> None:
@@ -237,7 +238,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItem::QBarDataItem(float value)
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN12QBarDataItemC1Ef', value))
+        'QtGraphs', 'ritual_ZN12QBarDataItemC1Ef', value,
+    ))
 
   @overload(float, float)
   def __init__(self, value: float, angle: float) -> None:
@@ -258,7 +260,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItem::QBarDataItem(float value, float angle)
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN12QBarDataItemC1Eff', value, angle))
+        'QtGraphs', 'ritual_ZN12QBarDataItemC1Eff', value, angle,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBarDataItem) -> None:
@@ -277,7 +280,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItem::QBarDataItem(const QBarDataItem &other)
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN12QBarDataItemC1ERKS_', self._valueOf(other)))
+        'QtGraphs', 'ritual_ZN12QBarDataItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +307,7 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QBarDataItem>': the list of QBarDataItem, which
 #  'QList[QBarDataItem]' gives. It is made here, so that there is one as soon
 #  as there can be a QBarDataItem. Qt has a name of its own for it.
-QBarDataRow = QList.createKind(
+QBarDataRow = QList.createSpecialization(
     QBarDataItem, 'value',
     name='QBarDataRow',
     make='ritual_list_make_QBarDataItem',
@@ -311,4 +315,19 @@ QBarDataRow = QList.createKind(
     size='ritual_list_size_QBarDataItem',
     at='ritual_list_at_QBarDataItem',
     drop='ritual_list_drop_QBarDataItem',
+)
+
+
+#  Qt's 'QList<QList<QBarDataItem>>': the list of QList<QBarDataItem>, which
+#  'QList[QList[QBarDataItem]]' gives. It is made here, so that there is one
+#  as soon as there can be a QList<QBarDataItem>. Qt has a name of its own
+#  for it.
+QBarDataArray = QList.createSpecialization(
+    QList[QBarDataItem], 'list',
+    name='QBarDataArray',
+    make='ritual_list_make_QList_QBarDataItem',
+    add='ritual_list_add_QList_QBarDataItem',
+    size='ritual_list_size_QList_QBarDataItem',
+    at='ritual_list_at_QList_QBarDataItem',
+    drop='ritual_list_drop_QList_QBarDataItem',
 )

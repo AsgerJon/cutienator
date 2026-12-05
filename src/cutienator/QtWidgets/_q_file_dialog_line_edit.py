@@ -168,7 +168,8 @@ class QFileDialogLineEdit(QLineEdit):
     #  QFileDialogLineEdit::QFileDialogLineEdit(QWidget *parent)
     self._noteCreation(QFileDialogLineEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QFileDialogLineEditC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

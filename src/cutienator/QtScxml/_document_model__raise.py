@@ -155,7 +155,8 @@ class Raise(DocumentModel.Instruction):
     #  DocumentModel::Raise::Raise(const XmlLocation &xmlLocation)
     self._noteCreation(Raise, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel5RaiseC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

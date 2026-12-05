@@ -115,7 +115,8 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickVectorImage',
         'ritual_ZN24QQuickVectorImagePrivate3getEP17QQuickVectorImage',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QQuickVectorImagePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,7 +448,8 @@ class QQuickVectorImagePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickVectorImagePrivate::QQuickVectorImagePrivate()
     self._noteCreation(QQuickVectorImagePrivate, lambda: Rituals.callFrom(
-        'QtQuickVectorImage', 'ritual_ZN24QQuickVectorImagePrivateC1Ev'))
+        'QtQuickVectorImage', 'ritual_ZN24QQuickVectorImagePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

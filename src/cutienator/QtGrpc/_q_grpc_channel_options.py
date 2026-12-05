@@ -15,18 +15,20 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QMultiHash
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QByteArrayView, QDebug
+  from ..QtCore import QByteArray, QByteArrayView, QDebug
   from ..QtNetwork import QSslConfiguration
   from . import QGrpcSerializationFormat
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QDebug = WAIT['QDebug']
   QGrpcSerializationFormat = WAIT['QGrpcSerializationFormat']
@@ -46,15 +48,16 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcChannelOptions that has a ritual and that
-  Python can call so far, 21 names in all: 'swap', 'deadlineTimeout',
-  'setDeadlineTimeout', 'addMetadata', 'filterServerMetadata',
-  'setFilterServerMetadata', 'maximumReceiveMessageSize',
-  'setMaximumReceiveMessageSize', 'requestCompression',
-  'setRequestCompression', 'supportedCompressionAlgorithms',
-  'acceptedCompressionAlgorithms', 'setAcceptedCompressionAlgorithms',
-  'serializationFormat', 'setSerializationFormat', 'sslConfiguration',
-  'setSslConfiguration', '__eq__', '__ne__', '__rlshift__', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 23 names in all: 'swap', 'deadlineTimeout',
+  'setDeadlineTimeout', 'metadata', 'setMetadata', 'addMetadata',
+  'filterServerMetadata', 'setFilterServerMetadata',
+  'maximumReceiveMessageSize', 'setMaximumReceiveMessageSize',
+  'requestCompression', 'setRequestCompression',
+  'supportedCompressionAlgorithms', 'acceptedCompressionAlgorithms',
+  'setAcceptedCompressionAlgorithms', 'serializationFormat',
+  'setSerializationFormat', 'sslConfiguration', 'setSslConfiguration',
+  '__eq__', '__ne__', '__rlshift__', 'd_func'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,21 +75,9 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QGrpcChannelOptions::operator QVariant() const': an
     operator Python has no name for.
-  - Qt's 'const QHash<QByteArray, QByteArray>
-    &QGrpcChannelOptions::metadata() const': gives 'QHash<QByteArray,
-    QByteArray>', which has no cute class yet.
-  - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-    QHash<QByteArray, QByteArray> &metadata)': names 'QHash<QByteArray,
-    QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcChannelOptions
     &QGrpcChannelOptions::setMetadata(QHash<QByteArray, QByteArray>
     &&metadata)': takes a type Python has no way to hand over yet.
-  - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-  - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-    QMultiHash<QByteArray, QByteArray> &metadata)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QGrpcChannelOptions
     &QGrpcChannelOptions::setMetadata(QMultiHash<QByteArray, QByteArray>
     &&metadata)': takes a type Python has no way to hand over yet.
@@ -115,9 +106,6 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGrpcChannelOptions back gives a copy the ritual made
     for Python, in a new cute QGrpcChannelOptions.
-  - Each name of Qt's QGrpcChannelOptions that has no cute function yet,
-    'metadata', 'setMetadata', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,7 +131,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     #      QGrpcChannelOptions::supportedCompressionAlgorithms()
     return QtGrpc.CompressionAlgorithms(Rituals.callFrom(
         'QtGrpc',
-        'ritual_ZN19QGrpcChannelOptions30supportedCompressionAlgorithmsEv'))
+        'ritual_ZN19QGrpcChannelOptions30supportedCompressionAlgorithmsEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +184,61 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
       return None
     found = ctypes.c_longlong.from_address(address).value
     return found
+
+  @overload()
+  def metadata(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QHash<QByteArray, QByteArray>
+    &QGrpcChannelOptions::metadata() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcchanneloptions.html#metadata
+
+    Returns
+    -------
+
+    QHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QHash<QByteArray, QByteArray> &QGrpcChannelOptions::metadata()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNKR19QGrpcChannelOptions8metadataEv',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteOwning(address)
+
+  @overload(WAIT['QtGrpc.MultiValue_t'])
+  def metadata(
+      self,
+      tag: QtGrpc.MultiValue_t,
+  ) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QMultiHash<QByteArray, QByteArray>
+    &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpcchanneloptions.html#metadata
+
+    Parameters
+    ----------
+
+    tag : QtGrpc.MultiValue_t
+      Passed on as a value: Qt reads the C++ QtGrpc::MultiValue_t, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QMultiHash<QByteArray, QByteArray>
+    #      &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const
+    address = self.uglySide.call(
+        'ritual_ZNKR19QGrpcChannelOptions8metadataEN6QtGrpc12MultiValue_tE',
+        self._valueOf(tag),
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteOwning(address)
 
   def filterServerMetadata(self) -> Optional[bool]:
     """
@@ -376,6 +420,78 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QGrpcChannelOptions18setDeadlineTimeoutENSt6chrono8dura'
         'tionIlSt5ratioILl1ELl1000EEEE',
         timeout,
+    )
+    return QGrpcChannelOptions._cuteAt(address)
+
+  @overload(QHash[QByteArray, QByteArray])
+  def setMetadata(
+      self,
+      metadata: QHash[QByteArray, QByteArray],
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
+    QHash<QByteArray, QByteArray> &metadata)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html#setMetadata
+
+    Parameters
+    ----------
+
+    metadata : QHash[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
+    #      QHash<QByteArray, QByteArray> &metadata)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions11setMetadataERK5QHashI10QByteArrayS'
+        '1_E',
+        self._valueOf(metadata),
+    )
+    return QGrpcChannelOptions._cuteAt(address)
+
+  @overload(QMultiHash[QByteArray, QByteArray])
+  def setMetadata(
+      self,
+      metadata: QMultiHash[QByteArray, QByteArray],
+  ) -> Optional[QGrpcChannelOptions]:
+    """
+    Calls Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
+    QMultiHash<QByteArray, QByteArray> &metadata)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcchanneloptions.html#setMetadata
+
+    Parameters
+    ----------
+
+    metadata : QMultiHash[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    Optional[QGrpcChannelOptions]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
+    #      QMultiHash<QByteArray, QByteArray> &metadata)
+    address = self.uglySide.call(
+        'ritual_ZN19QGrpcChannelOptions11setMetadataERK10QMultiHashI10QByte'
+        'ArrayS1_E',
+        self._valueOf(metadata),
     )
     return QGrpcChannelOptions._cuteAt(address)
 
@@ -628,7 +744,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     #      QGrpcChannelOptions &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZeqRK19QGrpcChannelOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -659,7 +776,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     #      QGrpcChannelOptions &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZneRK19QGrpcChannelOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -695,7 +813,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QGrpcChannelOptions &chOpts)
     address = Rituals.callFrom(
         'QtGrpc', 'ritual_Zls6QDebugRK19QGrpcChannelOptions',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -724,7 +843,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcChannelOptions::QGrpcChannelOptions()
     self._noteCreation(QGrpcChannelOptions, lambda: Rituals.callFrom(
-        'QtGrpc', 'ritual_ZN19QGrpcChannelOptionsC1Ev'))
+        'QtGrpc', 'ritual_ZN19QGrpcChannelOptionsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGrpcChannelOptions) -> None:
@@ -747,7 +867,8 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QGrpcChannelOptions, lambda: Rituals.callFrom(
         'QtGrpc', 'ritual_ZN19QGrpcChannelOptionsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -843,62 +964,3 @@ class QGrpcChannelOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcChannelOptionsPrivate *QGrpcChannelOptions::d_func()
     return self.uglySide.call('ritual_ZN19QGrpcChannelOptions6d_funcEv')
-
-  @staticmethod
-  def metadata(*__, **_) -> Never:
-    """
-    - Qt's 'const QHash<QByteArray, QByteArray>
-      &QGrpcChannelOptions::metadata() const': gives 'QHash<QByteArray,
-      QByteArray>', which has no cute class yet.
-    - Qt's 'const QMultiHash<QByteArray, QByteArray>
-      &QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
-      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.metadata' has no cute function yet. Qt's "
-        "'const QHash<QByteArray, QByteArray> "
-        "&QGrpcChannelOptions::metadata() const': gives 'QHash<QByteArray, "
-        "QByteArray>', which has no cute class yet. Qt's 'const "
-        "QMultiHash<QByteArray, QByteArray> "
-        "&QGrpcChannelOptions::metadata(QtGrpc::MultiValue_t a0) const': "
-        "gives 'QMultiHash<QByteArray, QByteArray>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setMetadata(*__, **_) -> Never:
-    """
-    - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-      QHash<QByteArray, QByteArray> &metadata)': names 'QHash<QByteArray,
-      QByteArray>', which has no cute class yet.
-    - Qt's 'QGrpcChannelOptions
-      &QGrpcChannelOptions::setMetadata(QHash<QByteArray, QByteArray>
-      &&metadata)': takes a type Python has no way to hand over yet.
-    - Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const
-      QMultiHash<QByteArray, QByteArray> &metadata)': names
-      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    - Qt's 'QGrpcChannelOptions
-      &QGrpcChannelOptions::setMetadata(QMultiHash<QByteArray, QByteArray>
-      &&metadata)': takes a type Python has no way to hand over yet.
-    - Qt's 'QGrpcChannelOptions
-      &QGrpcChannelOptions::setMetadata(std::initializer_list<std::
-      pair<QByteArray, QByteArray>> list)': takes a type Python has no way to
-      hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcChannelOptions.setMetadata' has no cute function yet. Qt's "
-        "'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const "
-        "QHash<QByteArray, QByteArray> &metadata)': names "
-        "'QHash<QByteArray, QByteArray>', which has no cute class yet. Qt's "
-        "'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setMetadata(QHash<QByteArray, QByteArray> "
-        "&&metadata)': takes a type Python has no way to hand over yet. "
-        "Qt's 'QGrpcChannelOptions &QGrpcChannelOptions::setMetadata(const "
-        "QMultiHash<QByteArray, QByteArray> &metadata)': names "
-        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet. "
-        "Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setMetadata(QMultiHash<QByteArray, "
-        "QByteArray> &&metadata)': takes a type Python has no way to hand "
-        "over yet. Qt's 'QGrpcChannelOptions "
-        "&QGrpcChannelOptions::setMetadata(std::initializer_list<std::pair<Q"
-        "ByteArray, QByteArray>> list)': takes a type Python has no way to "
-        "hand over yet.")

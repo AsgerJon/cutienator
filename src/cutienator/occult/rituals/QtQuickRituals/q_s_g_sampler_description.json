@@ -30,6 +30,21 @@
     "ritual_get_21QSGSamplerDescription15anisotropylevel": ["int", "address"],
     "ritual_set_21QSGSamplerDescription15anisotropylevel": [
       "nothing", "address", "int"
+    ],
+    "ritual_map_make_QHash_QSGSamplerDescription_QRhiSampler_ptr": [
+      "address"
+    ],
+    "ritual_map_size_QHash_QSGSamplerDescription_QRhiSampler_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QSGSamplerDescription_QRhiSampler_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QSGSamplerDescription_QRhiSampler_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_drop_QHash_QSGSamplerDescription_QRhiSampler_ptr": [
+      "nothing", "address"
     ]
   }
 }

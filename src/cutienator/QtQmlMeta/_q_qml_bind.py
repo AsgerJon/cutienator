@@ -151,8 +151,9 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     """
     #  QString QQmlBind::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQmlMeta', 'ritual_ZN8QQmlBind2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQmlMeta', 'ritual_ZN8QQmlBind2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,7 +469,8 @@ class QQmlBind(QObject, QQmlPropertyValueSource, QQmlParserStatus):
     #  QQmlBind::QQmlBind(QObject *parent)
     self._noteCreation(QQmlBind, lambda: Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN8QQmlBindC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -251,7 +251,8 @@ class QUndoCommandPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QUndoCommandPrivate::QUndoCommandPrivate()
     self._noteCreation(QUndoCommandPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QUndoCommandPrivateC1Ev'))
+        'QtGui', 'ritual_ZN19QUndoCommandPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUndoCommandPrivate) -> None:
@@ -274,7 +275,8 @@ class QUndoCommandPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QUndoCommandPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QUndoCommandPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

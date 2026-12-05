@@ -164,7 +164,8 @@ class QPhysicsJoint(QObject):
     #  QString QPhysicsJoint::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN13QPhysicsJoint2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -750,7 +751,8 @@ class QPhysicsJoint(QObject):
     """
     #  QPhysicsJoint::QPhysicsJoint()
     self._noteCreation(QPhysicsJoint, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsJointC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN13QPhysicsJointC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -881,7 +883,7 @@ class QPhysicsJoint(QObject):
 #  Qt's 'QList<QPhysicsJoint *>': the list of QPhysicsJoint, which
 #  'QList[QPhysicsJoint]' gives. It is made here, so that there is one as
 #  soon as there can be a QPhysicsJoint.
-QList.createKind(
+QList.createSpecialization(
     QPhysicsJoint, 'address',
     make='ritual_list_make_QPhysicsJoint_ptr',
     add='ritual_list_add_QPhysicsJoint_ptr',

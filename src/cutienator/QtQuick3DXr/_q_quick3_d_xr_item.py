@@ -514,7 +514,7 @@ class QQuick3DXrItem(QQuick3DNode):
 #  Qt's 'QList<QQuick3DXrItem *>': the list of QQuick3DXrItem, which
 #  'QList[QQuick3DXrItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuick3DXrItem.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DXrItem, 'address',
     make='ritual_list_make_QQuick3DXrItem_ptr',
     add='ritual_list_add_QQuick3DXrItem_ptr',

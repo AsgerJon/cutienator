@@ -80,6 +80,28 @@
     ],
     "ritual_own_ZN12QQmlTypeData14scriptImportedERK14QQmlRefPointerI14QQmlScriptBlobERKN3QV412CompiledData8LocationERK7QStringSC_": [
       "nothing", "address", "address", "address", "text", "text"
+    ],
+    "ritual_ZN12QQmlTypeData20tryLoadFromDiskCacheEv": ["bool", "address"],
+    "ritual_ZN12QQmlTypeData17loadFromDiskCacheERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN12QQmlTypeData14loadFromSourceEv": ["bool", "address"],
+    "ritual_ZN12QQmlTypeData9restoreIRERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN12QQmlTypeData18continueLoadFromIREv": ["nothing", "address"],
+    "ritual_ZN12QQmlTypeData12resolveTypesEv": ["bool", "address"],
+    "ritual_ZNK12QQmlTypeData25buildTypeResolutionCachesEP14QQmlRefPointerI17QQmlTypeNameCacheEPN3QV412CompiledData24ResolvedTypeReferenceMapE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN12QQmlTypeData11resolveTypeERK7QStringR13QTypeRevisionRNS_13TypeReferenceEiibN8QQmlType16RegistrationTypeEPb": [
+      "bool", "address", "text", "address", "address", "int", "int", "bool", "int", "address"
+    ],
+    "ritual_ZN12QQmlTypeData18loadImplicitImportEv": ["bool", "address"],
+    "ritual_ZN12QQmlTypeData17rebuildFromSourceEv": ["bool", "address"],
+    "ritual_get_12QQmlTypeData12m_namespaces": ["address", "address"],
+    "ritual_set_12QQmlTypeData12m_namespaces": [
+      "nothing", "address", "address"
     ]
   }
 }

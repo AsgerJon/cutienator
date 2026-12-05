@@ -97,7 +97,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     """
     #  Flags QVulkanDefaultInstance::flags()
     return QVulkanDefaultInstance.Flags(Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QVulkanDefaultInstance5flagsEv'))
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstance5flagsEv',
+    ))
 
   @staticmethod
   @overload(Flag)
@@ -121,7 +122,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     #  void QVulkanDefaultInstance::setFlag(Flag flag, bool on)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN22QVulkanDefaultInstance7setFlagENS_4FlagEb',
-        flag.value, on)
+        flag.value, on,
+    )
 
   @staticmethod
   def hasInstance() -> bool:
@@ -133,7 +135,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     """
     #  bool QVulkanDefaultInstance::hasInstance()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QVulkanDefaultInstance11hasInstanceEv')
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstance11hasInstanceEv',
+    )
 
   @staticmethod
   def instance() -> Optional[QVulkanInstance]:
@@ -152,7 +155,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     """
     #  QVulkanInstance *QVulkanDefaultInstance::instance()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QVulkanDefaultInstance8instanceEv')
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstance8instanceEv',
+    )
     from . import QVulkanInstance
     return QVulkanInstance._cuteAt(address)
 
@@ -232,7 +236,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     """
     #  QVulkanDefaultInstance::QVulkanDefaultInstance()
     self._noteCreation(QVulkanDefaultInstance, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QVulkanDefaultInstanceC1Ev'))
+        'QtGui', 'ritual_ZN22QVulkanDefaultInstanceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVulkanDefaultInstance) -> None:
@@ -255,7 +260,8 @@ class QVulkanDefaultInstance(CuteMixin, metaclass=MetaCute):
     #      QVulkanDefaultInstance &other)
     self._noteCreation(QVulkanDefaultInstance, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QVulkanDefaultInstanceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

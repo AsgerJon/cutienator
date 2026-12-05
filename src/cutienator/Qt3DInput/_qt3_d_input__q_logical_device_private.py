@@ -193,7 +193,8 @@ class QLogicalDevicePrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DInput::QLogicalDevicePrivate::QLogicalDevicePrivate()
     self._noteCreation(QLogicalDevicePrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput21QLogicalDevicePrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput21QLogicalDevicePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -354,7 +354,8 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::BufferInfo::BufferInfo()
     self._noteCreation(BufferInfo, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10BufferInfoC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10BufferInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BufferInfo) -> None:
@@ -378,7 +379,8 @@ class BufferInfo(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::BufferInfo &other)
     self._noteCreation(BufferInfo, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10BufferInfoC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

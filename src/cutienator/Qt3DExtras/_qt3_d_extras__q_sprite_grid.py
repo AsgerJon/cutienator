@@ -122,7 +122,8 @@ class QSpriteGrid(Qt3DExtras.QAbstractSpriteSheet):
     #      n)
     return Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras11QSpriteGrid2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,7 +271,8 @@ class QSpriteGrid(Qt3DExtras.QAbstractSpriteSheet):
     self._noteCreation(QSpriteGrid, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras11QSpriteGridC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -348,7 +348,8 @@ class AspectCommandDebugger(QTcpServer):
           AspectCommandDebugger.ReadBuffer, lambda: Rituals.callFrom(
               'Qt3DCore',
               'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: AspectCommandDebugger.ReadBuffer) -> None:
@@ -375,7 +376,9 @@ class AspectCommandDebugger(QTcpServer):
           AspectCommandDebugger.ReadBuffer, lambda: Rituals.callFrom(
               'Qt3DCore',
               'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger10ReadBufferC'
-              '1ERKS2_', self._valueOf(other)))
+              '1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,7 +487,8 @@ class AspectCommandDebugger(QTcpServer):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore5Debug21AspectCommandDebugger2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -682,7 +686,9 @@ class AspectCommandDebugger(QTcpServer):
     self._noteCreation(AspectCommandDebugger, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore5Debug21AspectCommandDebuggerC1EPNS_25QSystemInf'
-        'ormationServiceE', self._addressOf(parent)))
+        'ormationServiceE',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

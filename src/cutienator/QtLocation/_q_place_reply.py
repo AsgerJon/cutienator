@@ -159,7 +159,8 @@ class QPlaceReply(QObject):
     #  QString QPlaceReply::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN11QPlaceReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,7 +392,8 @@ class QPlaceReply(QObject):
     #  QPlaceReply::QPlaceReply(QObject *parent)
     self._noteCreation(QPlaceReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN11QPlaceReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QPlaceReplyPrivate)
   @overload(QPlaceReplyPrivate, QObject)
@@ -425,7 +427,8 @@ class QPlaceReply(QObject):
     self._noteCreation(QPlaceReply, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN11QPlaceReplyC1EP18QPlaceReplyPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

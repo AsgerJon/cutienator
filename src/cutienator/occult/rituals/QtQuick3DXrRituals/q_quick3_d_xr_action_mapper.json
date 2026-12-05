@@ -30,6 +30,16 @@
     "ritual_ZN22QQuick3DXrActionMapperC1EP7QObject": ["address", "address"],
     "ritual_drop_QQuick3DXrActionMapper__QList_QPointer_QQuick3DXrHapticFeedback": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuick3DXrActionMapper9m_actions": ["address", "address"],
+    "ritual_set_22QQuick3DXrActionMapper9m_actions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DXrActionMapper15m_customActions": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DXrActionMapper15m_customActions": [
+      "nothing", "address", "address"
     ]
   }
 }

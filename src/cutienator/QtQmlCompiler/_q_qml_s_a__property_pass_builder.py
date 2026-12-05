@@ -176,7 +176,8 @@ class PropertyPassBuilder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertyPassBuilder, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA19PropertyPassBuilderC1EPNS_11PassManagerE',
-        self._addressOf(passManager)))
+        self._addressOf(passManager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

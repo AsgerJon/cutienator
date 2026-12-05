@@ -131,7 +131,8 @@ class QFrontFaceForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QFrontFaceForeign::QFrontFaceForeign()
     self._noteCreation(QFrontFaceForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN17QFrontFaceForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN17QFrontFaceForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFrontFaceForeign) -> None:
@@ -153,7 +154,8 @@ class QFrontFaceForeign(CuteMixin, metaclass=MetaCute):
     #  QFrontFaceForeign::QFrontFaceForeign(const QFrontFaceForeign &other)
     self._noteCreation(QFrontFaceForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN17QFrontFaceForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

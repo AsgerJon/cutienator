@@ -18,6 +18,7 @@
     ],
     "ritual_set_18QQmlListCompositor10MovedFlags5flags": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN18QQmlListCompositor10MovedFlagsD1Ev": ["nothing", "address"]
   }
 }

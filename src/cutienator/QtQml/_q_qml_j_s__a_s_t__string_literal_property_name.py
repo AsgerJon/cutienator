@@ -189,7 +189,8 @@ class StringLiteralPropertyName(QQmlJS.AST.PropertyName):
     self._noteCreation(StringLiteralPropertyName, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST25StringLiteralPropertyNameC1E11QStringView',
-        self._addressOf(pool), n))
+        self._addressOf(pool), n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

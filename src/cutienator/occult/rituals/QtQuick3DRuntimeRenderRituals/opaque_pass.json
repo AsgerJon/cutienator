@@ -21,6 +21,12 @@
     "ritual_get_10OpaquePass14shaderFeatures": ["address", "address"],
     "ritual_set_10OpaquePass14shaderFeatures": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10OpaquePass6renderERK26QSSGRenderContextInterfaceRK28QSSGRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandleE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN10OpaquePass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

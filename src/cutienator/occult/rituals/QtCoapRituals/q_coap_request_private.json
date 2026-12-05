@@ -28,6 +28,10 @@
     "ritual_get_19QCoapRequestPrivate6method": ["unsigned char", "address"],
     "ritual_set_19QCoapRequestPrivate6method": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_ZN19QCoapRequestPrivate11adjustedUrlERK4QUrlb": [
+      "address", "address", "bool"
+    ],
+    "ritual_ZN19QCoapRequestPrivate10isUrlValidERK4QUrl": ["bool", "address"]
   }
 }

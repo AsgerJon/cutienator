@@ -134,7 +134,8 @@ class PolarChartLogValueAxisRadial(PolarChartAxisRadial):
     #      int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN28PolarChartLogValueAxisRadial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,9 +255,10 @@ class PolarChartLogValueAxisRadial(PolarChartAxisRadial):
     self._noteCreation(
         PolarChartLogValueAxisRadial, lambda: Rituals.callFrom(
             'QtCharts',
-            'ritual_ZN28PolarChartLogValueAxisRadialC1EP13QLogValueAxisP13QG'
-            'rap' 'hicsItem', self._addressOf(axis),
-            self._addressOf(item, 'QGraphicsItem')))
+            'ritual_ZN28PolarChartLogValueAxisRadialC1EP13QLogValueAxisP13Q'
+            'GraphicsItem',
+            self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

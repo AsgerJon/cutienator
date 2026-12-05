@@ -148,7 +148,8 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
     #  QString QQStyleKitStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN15QQStyleKitStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def current() -> Optional[QQStyleKitStyle]:
@@ -166,7 +167,8 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
     """
     #  QQStyleKitStyle *QQStyleKitStyle::current()
     address = Rituals.callFrom(
-        'QtLabsStyleKit', 'ritual_ZN15QQStyleKitStyle7currentEv')
+        'QtLabsStyleKit', 'ritual_ZN15QQStyleKitStyle7currentEv',
+    )
     return QQStyleKitStyle._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -845,7 +847,8 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
     #  QQStyleKitStyle::QQStyleKitStyle(QObject *parent)
     self._noteCreation(QQStyleKitStyle, lambda: Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN15QQStyleKitStyleC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

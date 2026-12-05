@@ -130,7 +130,9 @@ class QObjectMethod(QV4.Heap.FunctionObject, QV4.Heap.QObjectMethodData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap13QObjectMethod11markObjectsEPNS0_4BaseEPNS_9Mar'
-        'kStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'kStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

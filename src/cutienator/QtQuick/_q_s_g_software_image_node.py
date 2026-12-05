@@ -737,7 +737,8 @@ class QSGSoftwareImageNode(QSGImageNode):
     """
     #  QSGSoftwareImageNode::QSGSoftwareImageNode()
     self._noteCreation(QSGSoftwareImageNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QSGSoftwareImageNodeC1Ev'))
+        'QtQuick', 'ritual_ZN20QSGSoftwareImageNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

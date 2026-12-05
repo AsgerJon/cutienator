@@ -451,7 +451,8 @@ class QGeoCirclePrivate(QGeoShapePrivate):
     """
     #  QGeoCirclePrivate::QGeoCirclePrivate()
     self._noteCreation(QGeoCirclePrivate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN17QGeoCirclePrivateC1Ev'))
+        'QtPositioning', 'ritual_ZN17QGeoCirclePrivateC1Ev',
+    ))
 
   @overload(QGeoCoordinate, float)
   def __init__(self, center: QGeoCoordinate, radius: float) -> None:
@@ -478,7 +479,8 @@ class QGeoCirclePrivate(QGeoShapePrivate):
     self._noteCreation(QGeoCirclePrivate, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN17QGeoCirclePrivateC1ERK14QGeoCoordinated',
-        self._valueOf(center), radius))
+        self._valueOf(center), radius,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoCirclePrivate) -> None:
@@ -500,7 +502,8 @@ class QGeoCirclePrivate(QGeoShapePrivate):
     #  QGeoCirclePrivate::QGeoCirclePrivate(const QGeoCirclePrivate &other)
     self._noteCreation(QGeoCirclePrivate, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN17QGeoCirclePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

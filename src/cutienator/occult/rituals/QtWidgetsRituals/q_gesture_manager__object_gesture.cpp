@@ -61,3 +61,18 @@ void ritual_set_15QGestureManager13ObjectGesture7gesture(
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_GESTURES)
+
+//  QGestureManager::ObjectGesture::~ObjectGesture()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QGestureManager13ObjectGestureD1Ev(
+    QGestureManager::ObjectGesture *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

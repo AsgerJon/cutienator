@@ -149,7 +149,8 @@ class QXmlDTDHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlDTDHandler::QXmlDTDHandler()
     self._noteCreation(QXmlDTDHandler, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN14QXmlDTDHandlerC1Ev'))
+        'QtCore5Compat', 'ritual_ZN14QXmlDTDHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

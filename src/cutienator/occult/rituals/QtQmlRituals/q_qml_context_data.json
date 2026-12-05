@@ -347,6 +347,15 @@
     ],
     "ritual_set_15QQmlContextData20m_componentAttacheds": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK15QQmlContextData13propertyIndexERK7QString": [
+      "int", "address", "text"
+    ],
+    "ritual_ZNK15QQmlContextData13propertyIndexEPN3QV44Heap6StringE": [
+      "int", "address", "address"
+    ],
+    "ritual_ZN15QQmlContextData23addPropertyNameAndIndexERK7QStringi": [
+      "nothing", "address", "text", "int"
     ]
   }
 }

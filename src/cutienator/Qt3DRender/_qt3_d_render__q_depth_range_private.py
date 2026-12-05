@@ -171,7 +171,8 @@ class QDepthRangePrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QDepthRangePrivate::QDepthRangePrivate()
     self._noteCreation(QDepthRangePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QDepthRangePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QDepthRangePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

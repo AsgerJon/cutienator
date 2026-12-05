@@ -254,7 +254,8 @@ class ComponentRelationshipChange(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::ComponentRelationshipChange::ComponentRelationshipChange()
     self._noteCreation(ComponentRelationshipChange, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore27ComponentRelationshipChangeC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore27ComponentRelationshipChangeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ComponentRelationshipChange) -> None:
@@ -280,7 +281,8 @@ class ComponentRelationshipChange(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ComponentRelationshipChange, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore27ComponentRelationshipChangeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +309,7 @@ class ComponentRelationshipChange(CuteMixin, metaclass=MetaCute):
 #  Qt3DCore::ComponentRelationshipChange, which
 #  'QList[ComponentRelationshipChange]' gives. It is made here, so that there
 #  is one as soon as there can be a Qt3DCore::ComponentRelationshipChange.
-QList.createKind(
+QList.createSpecialization(
     ComponentRelationshipChange, 'value',
     make='ritual_list_make_Qt3DCore__ComponentRelationshipChange',
     add='ritual_list_add_Qt3DCore__ComponentRelationshipChange',

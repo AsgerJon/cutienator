@@ -160,7 +160,8 @@ class QDepthTestPrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QDepthTestPrivate::QDepthTestPrivate()
     self._noteCreation(QDepthTestPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QDepthTestPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QDepthTestPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

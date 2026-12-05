@@ -150,7 +150,8 @@ class QWaylandCompositorExtension(QWaylandObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,7 +344,8 @@ class QWaylandCompositorExtension(QWaylandObject):
     """
     #  QWaylandCompositorExtension::QWaylandCompositorExtension()
     self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN27QWaylandCompositorExtensionC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN27QWaylandCompositorExtensionC1Ev',
+    ))
 
   @overload(QWaylandObject)
   @overload(NoneType)
@@ -368,7 +370,8 @@ class QWaylandCompositorExtension(QWaylandObject):
     self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObject',
-        self._addressOf(container)))
+        self._addressOf(container),
+    ))
 
   @overload(QWaylandCompositorExtensionPrivate)
   def __init__(self, dd: QWaylandCompositorExtensionPrivate) -> None:
@@ -393,7 +396,9 @@ class QWaylandCompositorExtension(QWaylandObject):
     self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtensionC1ER34QWaylandCompositorExte'
-        'nsionPrivate', self._addressOf(dd)))
+        'nsionPrivate',
+        self._addressOf(dd),
+    ))
 
   @overload(QWaylandObject, QWaylandCompositorExtensionPrivate)
   @overload(NoneType, QWaylandCompositorExtensionPrivate)
@@ -427,8 +432,9 @@ class QWaylandCompositorExtension(QWaylandObject):
     self._noteCreation(QWaylandCompositorExtension, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN27QWaylandCompositorExtensionC1EP14QWaylandObjectR34QWayl'
-        'andCompositorExtensionPrivate', self._addressOf(container),
-        self._addressOf(dd)))
+        'andCompositorExtensionPrivate',
+        self._addressOf(container), self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,7 +519,7 @@ class QWaylandCompositorExtension(QWaylandObject):
 #  QWaylandCompositorExtension, which 'QList[QWaylandCompositorExtension]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QWaylandCompositorExtension.
-QList.createKind(
+QList.createSpecialization(
     QWaylandCompositorExtension, 'address',
     make='ritual_list_make_QWaylandCompositorExtension_ptr',
     add='ritual_list_add_QWaylandCompositorExtension_ptr',

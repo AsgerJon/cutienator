@@ -40,6 +40,12 @@
     ],
     "ritual_set_22QGles2RenderTargetData18srgbUpdateAndBlend": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_22QGles2RenderTargetData12stereoTarget": [
+      "address", "address"
+    ],
+    "ritual_set_22QGles2RenderTargetData12stereoTarget": [
+      "nothing", "address", "address"
     ]
   }
 }

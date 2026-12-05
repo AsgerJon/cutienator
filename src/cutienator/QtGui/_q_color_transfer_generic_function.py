@@ -100,7 +100,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferGenericFunction QColorTransferGenericFunction::hlg()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN29QColorTransferGenericFunction3hlgEv')
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction3hlgEv',
+    )
     return QColorTransferGenericFunction._cuteOwning(address)
 
   @staticmethod
@@ -121,7 +122,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferGenericFunction QColorTransferGenericFunction::pq()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN29QColorTransferGenericFunction2pqEv')
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction2pqEv',
+    )
     return QColorTransferGenericFunction._cuteOwning(address)
 
   @staticmethod
@@ -142,7 +144,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     #  float QColorTransferGenericFunction::hlgFromLinear(float x)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN29QColorTransferGenericFunction13hlgFromLinearEf',
-        x)
+        x,
+    )
 
   @staticmethod
   @overload(float)
@@ -162,7 +165,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     #  float QColorTransferGenericFunction::hlgToLinear(float x)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN29QColorTransferGenericFunction11hlgToLinearEf',
-        x)
+        x,
+    )
 
   @staticmethod
   @overload(float)
@@ -181,7 +185,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     """
     #  float QColorTransferGenericFunction::pqToLinear(float e)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN29QColorTransferGenericFunction10pqToLinearEf', e)
+        'QtGui', 'ritual_ZN29QColorTransferGenericFunction10pqToLinearEf', e,
+    )
 
   @staticmethod
   @overload(float)
@@ -201,7 +206,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     #  float QColorTransferGenericFunction::pqFromLinear(float fd)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN29QColorTransferGenericFunction12pqFromLinearEf',
-        fd)
+        fd,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,7 +416,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QColorTransferGenericFunction, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN29QColorTransferGenericFunctionC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   @overload()
   @overload(int)
@@ -451,7 +458,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QColorTransferGenericFunction, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN29QColorTransferGenericFunctionC1EPFffES1_',
-            toLinear, fromLinear))
+            toLinear, fromLinear,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

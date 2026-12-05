@@ -156,7 +156,8 @@ class QSoundEffect(QObject):
     #  QString QSoundEffect::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QSoundEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def supportedMimeTypes() -> QStringList:
@@ -174,7 +175,8 @@ class QSoundEffect(QObject):
     """
     #  QStringList QSoundEffect::supportedMimeTypes()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN12QSoundEffect18supportedMimeTypesEv')
+        'QtMultimedia', 'ritual_ZN12QSoundEffect18supportedMimeTypesEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,7 +455,8 @@ class QSoundEffect(QObject):
     #  QSoundEffect::QSoundEffect(QObject *parent)
     self._noteCreation(QSoundEffect, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QSoundEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAudioDevice)
   @overload(QAudioDevice, QObject)
@@ -486,7 +489,8 @@ class QSoundEffect(QObject):
     self._noteCreation(QSoundEffect, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN12QSoundEffectC1ERK12QAudioDeviceP7QObject',
-        self._valueOf(audioDevice), self._addressOf(parent, 'QObject')))
+        self._valueOf(audioDevice), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

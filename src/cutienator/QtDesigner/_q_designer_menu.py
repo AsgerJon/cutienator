@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QHash
 from ..QtWidgets import QMenu, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -92,10 +92,11 @@ class QDesignerMenu(QMenu):
   'hasSubMenuPixmap', 'selectCurrentAction', 'hideSubMenuOnCursorKey',
   'showSubMenuOnCursorKey'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QDesignerMenu that Python can read are
-  attributes, 11 in all: 'm_subMenuPixmap', 'm_startPosition',
-  'm_currentIndex', 'm_addItem', 'm_addSeparator', 'm_showSubMenuTimer',
-  'm_deactivateWindowTimer', 'm_adjustSizeTimer', 'm_editor', 'm_dragging',
-  'm_lastSubMenuIndex'; see the section 'NAMESPACE'.
+  attributes, 12 in all: 'm_subMenuPixmap', 'm_startPosition',
+  'm_currentIndex', 'm_addItem', 'm_addSeparator', 'm_subMenus',
+  'm_showSubMenuTimer', 'm_deactivateWindowTimer', 'm_adjustSizeTimer',
+  'm_editor', 'm_dragging', 'm_lastSubMenuIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,7 +195,8 @@ class QDesignerMenu(QMenu):
     #  QString QDesignerMenu::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN13QDesignerMenu2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QPainter, QRect)
@@ -220,7 +222,8 @@ class QDesignerMenu(QMenu):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN13QDesignerMenu13drawSelectionEP8QPainterRK5QRect',
-        CuteMixin._addressOf(p), CuteMixin._valueOf(r))
+        CuteMixin._addressOf(p), CuteMixin._valueOf(r),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,6 +259,7 @@ class QDesignerMenu(QMenu):
   m_currentIndex = Field()
   m_addItem = Field()
   m_addSeparator = Field()
+  m_subMenus = Field()
   m_showSubMenuTimer = Field()
   m_deactivateWindowTimer = Field()
   m_adjustSizeTimer = Field()
@@ -324,6 +328,19 @@ class QDesignerMenu(QMenu):
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  @m_subMenus.GET
+  def _getM_subMenus(self) -> QHash[QAction, QDesignerMenu]:
+    """
+    Reads Qt's data member 'QHash<QAction *, QDesignerMenu *>
+    QDesignerMenu::m_subMenus' in place: what it gives stands for the member
+    itself, and a change made through it changes this QDesignerMenu. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<QAction *, QDesignerMenu *>
+    #      QDesignerMenu::m_subMenus
+    address = self.uglySide.call('ritual_get_13QDesignerMenu10m_subMenus')
+    return QHash[QAction, QDesignerMenu]._cuteInside(address, self)
 
   @m_showSubMenuTimer.GET
   def _getM_showSubMenuTimer(self) -> Optional[QTimer]:
@@ -782,6 +799,23 @@ class QDesignerMenu(QMenu):
         'ritual_set_13QDesignerMenu14m_addSeparator', self._addressOf(value),
     )
 
+  @m_subMenus.SET
+  def _setM_subMenus(self, value: QHash[QAction, QDesignerMenu]) -> None:
+    """
+    Writes Qt's data member 'QHash<QAction *, QDesignerMenu *>
+    QDesignerMenu::m_subMenus'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QAction, QDesignerMenu](value)
+    if not isinstance(value, QHash[QAction, QDesignerMenu]):
+      raise TypeException('m_subMenus', value, QHash[QAction, QDesignerMenu])
+    #  writes the data member QHash<QAction *, QDesignerMenu *>
+    #      QDesignerMenu::m_subMenus
+    self.uglySide.call(
+        'ritual_set_13QDesignerMenu10m_subMenus', self._valueOf(value),
+    )
+
   @m_showSubMenuTimer.SET
   def _setM_showSubMenuTimer(self, value: QTimer) -> None:
     """
@@ -922,7 +956,8 @@ class QDesignerMenu(QMenu):
     #  QDesignerMenu::QDesignerMenu(QWidget *parent)
     self._noteCreation(QDesignerMenu, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN13QDesignerMenuC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1774,3 +1809,21 @@ class QDesignerMenu(QMenu):
     return self.uglySide.call(
         'ritual_ZN13QDesignerMenu22showSubMenuOnCursorKeyEv',
     )
+
+
+#  Qt's 'QHash<QAction *, QDesignerMenu *>', which 'QHash[QAction,
+#  QDesignerMenu]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+from ..QtGui import QAction
+QHash.createSpecialization(
+    QAction, QDesignerMenu, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QAction_ptr_QDesignerMenu_ptr',
+    put='ritual_map_put_QHash_QAction_ptr_QDesignerMenu_ptr',
+    size='ritual_map_size_QHash_QAction_ptr_QDesignerMenu_ptr',
+    key='ritual_map_key_QHash_QAction_ptr_QDesignerMenu_ptr',
+    value='ritual_map_value_QHash_QAction_ptr_QDesignerMenu_ptr',
+    has='ritual_map_has_QHash_QAction_ptr_QDesignerMenu_ptr',
+    get='ritual_map_get_QHash_QAction_ptr_QDesignerMenu_ptr',
+    drop='ritual_map_drop_QHash_QAction_ptr_QDesignerMenu_ptr',
+)

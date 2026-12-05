@@ -150,7 +150,8 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
     #  QString QPlatformAudioSink::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN18QPlatformAudioSink2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QAudioSink)
@@ -178,7 +179,8 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
     #  QPlatformAudioSink *QPlatformAudioSink::get(const QAudioSink &a0)
     address = Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN18QPlatformAudioSink3getERK10QAudioSink',
-        CuteMixin._addressOf(sink))
+        CuteMixin._addressOf(sink),
+    )
     return QPlatformAudioSink._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,8 +480,10 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
     self._noteCreation(QPlatformAudioSink, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN18QPlatformAudioSinkC1E12QAudioDeviceRK12QAudioFormatP7QO'
-        'bject', self._valueOf(device), self._valueOf(format),
-        self._addressOf(parent, 'QObject')))
+        'bject',
+        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

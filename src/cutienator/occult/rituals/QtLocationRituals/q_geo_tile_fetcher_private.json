@@ -19,6 +19,10 @@
     "ritual_get_22QGeoTileFetcherPrivate8enabled_": ["bool", "address"],
     "ritual_set_22QGeoTileFetcherPrivate8enabled_": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_22QGeoTileFetcherPrivate7invmap_": ["address", "address"],
+    "ritual_set_22QGeoTileFetcherPrivate7invmap_": [
+      "nothing", "address", "address"
     ]
   }
 }

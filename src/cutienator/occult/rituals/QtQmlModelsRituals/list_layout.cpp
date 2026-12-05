@@ -402,3 +402,35 @@ void ritual_set_10ListLayout5roles(
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  const Role *ListLayout::getRoleOrCreate(const QString &key, const
+//      QVariant &data)
+extern "C" Q_DECL_EXPORT
+const ListLayout::Role *ritual_ZN10ListLayout15getRoleOrCreateERK7QStringRK8QVariant(
+    ListLayout *self,
+    const QString *key,
+    const QVariant *data) {
+  return self->getRoleOrCreate(*key, *data);
+}
+
+//  const Role &ListLayout::getRoleOrCreate(const QString &key,
+//      Role::DataType type)
+extern "C" Q_DECL_EXPORT
+ListLayout::Role *ritual_ZN10ListLayout15getRoleOrCreateERK7QStringNS_4Role8DataTypeE(
+    ListLayout *self,
+    const QString *key,
+    ListLayout::Role::DataType type) {
+  return new ListLayout::Role(self->getRoleOrCreate(*key, type));
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

@@ -282,7 +282,9 @@ class MoveTabPageCommand(qdesigner_internal.TabWidgetCommand):
     self._noteCreation(MoveTabPageCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18MoveTabPageCommandC1EP28QDesignerFo'
-        'rmWindowInterface', self._addressOf(formWindow)))
+        'rmWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

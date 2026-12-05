@@ -119,7 +119,8 @@ class Q3DSurfaceWidgetItemPrivate(Q3DGraphsWidgetItemPrivate):
     """
     #  Q3DSurfaceWidgetItemPrivate::Q3DSurfaceWidgetItemPrivate()
     self._noteCreation(Q3DSurfaceWidgetItemPrivate, lambda: Rituals.callFrom(
-        'QtGraphsWidgets', 'ritual_ZN27Q3DSurfaceWidgetItemPrivateC1Ev'))
+        'QtGraphsWidgets', 'ritual_ZN27Q3DSurfaceWidgetItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

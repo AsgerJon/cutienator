@@ -159,7 +159,8 @@ class BaselineAssembler(CuteMixin, metaclass=MetaCute):
     #      QV4::JIT::BaselineAssembler &other)
     self._noteCreation(BaselineAssembler, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV43JIT17BaselineAssemblerC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

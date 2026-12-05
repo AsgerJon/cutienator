@@ -43,6 +43,9 @@
     "ritual_get_21QNetworkCookiePrivate8httpOnly": ["bool", "address"],
     "ritual_set_21QNetworkCookiePrivate8httpOnly": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN21QNetworkCookiePrivate24parseSetCookieHeaderLineE14QByteArrayView": [
+      "address", "address"
     ]
   }
 }

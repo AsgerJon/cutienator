@@ -824,3 +824,25 @@ void ritual_own_ZN20QCoapInternalRequest9addOptionERK11QCoapOption(
     const QCoapOption *option) {
   self->QCoapInternalRequest::addOption(*option);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QByteArray QCoapInternalRequest::toQByteArray() const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZNK20QCoapInternalRequest12toQByteArrayEv(
+    const QCoapInternalRequest *self) {
+  return new QByteArray(self->toQByteArray());
+}
+
+//  QCoapOption QCoapInternalRequest::blockOption(QCoapOption::OptionName
+//      name, uint blockNumber, uint blockSize) const
+extern "C" Q_DECL_EXPORT
+QCoapOption *ritual_ZNK20QCoapInternalRequest11blockOptionEN11QCoapOption10OptionNameEjj(
+    const QCoapInternalRequest *self,
+    QCoapOption::OptionName name,
+    uint blockNumber,
+    uint blockSize) {
+  return new QCoapOption(self->blockOption(name, blockNumber, blockSize));
+}

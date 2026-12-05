@@ -19,3 +19,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_8qfloat164Wrap3b16(qfloat16::Wrap *self, quint16 value) {
   self->b16 = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  qfloat16::Wrap::~Wrap()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8qfloat164WrapD1Ev(qfloat16::Wrap *self) {
+  delete self;
+}

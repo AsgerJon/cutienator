@@ -65,6 +65,9 @@
     ],
     "ritual_set_22QDockWidgetGroupWindow18m_removedFrameSize": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN22QDockWidgetGroupWindow11adjustFlagsEv": [
+      "nothing", "address"
     ]
   }
 }

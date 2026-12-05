@@ -10,6 +10,28 @@
     "ritual_ZN11QEditorInfoD1Ev": ["nothing", "address"],
     "ritual_ZN11QEditorInfoC1ERKS_": ["address", "address"],
     "ritual_get_11QEditorInfo8isStatic": ["bool", "address"],
-    "ritual_set_11QEditorInfo8isStatic": ["nothing", "address", "bool"]
+    "ritual_set_11QEditorInfo8isStatic": ["nothing", "address", "bool"],
+    "ritual_map_make_QHash_QPersistentModelIndex_QEditorInfo": ["address"],
+    "ritual_map_put_QHash_QPersistentModelIndex_QEditorInfo": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QPersistentModelIndex_QEditorInfo": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QPersistentModelIndex_QEditorInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QPersistentModelIndex_QEditorInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QPersistentModelIndex_QEditorInfo": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QPersistentModelIndex_QEditorInfo": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QPersistentModelIndex_QEditorInfo": [
+      "nothing", "address"
+    ]
   }
 }

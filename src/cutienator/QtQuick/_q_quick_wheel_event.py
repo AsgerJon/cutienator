@@ -146,7 +146,8 @@ class QQuickWheelEvent(QObject):
     #  QString QQuickWheelEvent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickWheelEvent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,7 +604,8 @@ class QQuickWheelEvent(QObject):
     """
     #  QQuickWheelEvent::QQuickWheelEvent()
     self._noteCreation(QQuickWheelEvent, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QQuickWheelEventC1Ev'))
+        'QtQuick', 'ritual_ZN16QQuickWheelEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

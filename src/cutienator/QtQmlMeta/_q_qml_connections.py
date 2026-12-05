@@ -130,7 +130,8 @@ class QQmlConnections(QObject, QQmlParserStatus):
     #  QString QQmlConnections::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN15QQmlConnections2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +324,8 @@ class QQmlConnections(QObject, QQmlParserStatus):
     #  QQmlConnections::QQmlConnections(QObject *parent)
     self._noteCreation(QQmlConnections, lambda: Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN15QQmlConnectionsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

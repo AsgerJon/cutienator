@@ -120,7 +120,8 @@ class QQuickImageResponse(QObject):
     #  QString QQuickImageResponse::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickImageResponse2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,7 +260,8 @@ class QQuickImageResponse(QObject):
     """
     #  QQuickImageResponse::QQuickImageResponse()
     self._noteCreation(QQuickImageResponse, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN19QQuickImageResponseC1Ev'))
+        'QtQuick', 'ritual_ZN19QQuickImageResponseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

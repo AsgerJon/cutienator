@@ -249,7 +249,8 @@ class QMessageBox(QDialog):
     #  QString QMessageBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMessageBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QWidget, str, str)
@@ -307,8 +308,10 @@ class QMessageBox(QDialog):
     return QMessageBox.StandardButton(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox11informationEP7QWidgetRK7QStringS4_6QFlagsI'
-        'NS_14StandardButtonEES6_', CuteMixin._addressOf(parent), title,
-        text, buttons.value, defaultButton.value))
+        'NS_14StandardButtonEES6_',
+        CuteMixin._addressOf(parent), title, text, buttons.value,
+        defaultButton.value,
+    ))
 
   @staticmethod
   @overload(QWidget, str, str, int)
@@ -358,7 +361,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox11informationEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2)
+        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+    )
 
   @staticmethod
   @overload(QWidget, str, str, str)
@@ -426,8 +430,10 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox11informationEP7QWidgetRK7QStringS4_S4_S4_S4'
-        '_ii', CuteMixin._addressOf(parent), title, text, button0Text,
-        button1Text, button2Text, defaultButtonNumber, escapeButtonNumber)
+        '_ii',
+        CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
+        button2Text, defaultButtonNumber, escapeButtonNumber,
+    )
 
   @staticmethod
   @overload(QWidget, str, str)
@@ -485,8 +491,10 @@ class QMessageBox(QDialog):
     return QMessageBox.StandardButton(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8questionEP7QWidgetRK7QStringS4_6QFlagsINS_1'
-        '4StandardButtonEES6_', CuteMixin._addressOf(parent), title, text,
-        buttons.value, defaultButton.value))
+        '4StandardButtonEES6_',
+        CuteMixin._addressOf(parent), title, text, buttons.value,
+        defaultButton.value,
+    ))
 
   @staticmethod
   @overload(QWidget, str, str, int)
@@ -536,7 +544,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8questionEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2)
+        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+    )
 
   @staticmethod
   @overload(QWidget, str, str, str)
@@ -605,7 +614,8 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox8questionEP7QWidgetRK7QStringS4_S4_S4_S4_ii',
         CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
-        button2Text, defaultButtonNumber, escapeButtonNumber)
+        button2Text, defaultButtonNumber, escapeButtonNumber,
+    )
 
   @staticmethod
   @overload(QWidget, str, str)
@@ -663,8 +673,10 @@ class QMessageBox(QDialog):
     return QMessageBox.StandardButton(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox7warningEP7QWidgetRK7QStringS4_6QFlagsINS_14'
-        'StandardButtonEES6_', CuteMixin._addressOf(parent), title, text,
-        buttons.value, defaultButton.value))
+        'StandardButtonEES6_',
+        CuteMixin._addressOf(parent), title, text, buttons.value,
+        defaultButton.value,
+    ))
 
   @staticmethod
   @overload(QWidget, str, str, int, int)
@@ -712,7 +724,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox7warningEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2)
+        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+    )
 
   @staticmethod
   @overload(QWidget, str, str, str)
@@ -781,7 +794,8 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox7warningEP7QWidgetRK7QStringS4_S4_S4_S4_ii',
         CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
-        button2Text, defaultButtonNumber, escapeButtonNumber)
+        button2Text, defaultButtonNumber, escapeButtonNumber,
+    )
 
   @staticmethod
   @overload(QWidget, str, str)
@@ -839,8 +853,10 @@ class QMessageBox(QDialog):
     return QMessageBox.StandardButton(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8criticalEP7QWidgetRK7QStringS4_6QFlagsINS_1'
-        '4StandardButtonEES6_', CuteMixin._addressOf(parent), title, text,
-        buttons.value, defaultButton.value))
+        '4StandardButtonEES6_',
+        CuteMixin._addressOf(parent), title, text, buttons.value,
+        defaultButton.value,
+    ))
 
   @staticmethod
   @overload(QWidget, str, str, int, int)
@@ -888,7 +904,8 @@ class QMessageBox(QDialog):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBox8criticalEP7QWidgetRK7QStringS4_iii',
-        CuteMixin._addressOf(parent), title, text, button0, button1, button2)
+        CuteMixin._addressOf(parent), title, text, button0, button1, button2,
+    )
 
   @staticmethod
   @overload(QWidget, str, str, str)
@@ -957,7 +974,8 @@ class QMessageBox(QDialog):
         'QtWidgets',
         'ritual_ZN11QMessageBox8criticalEP7QWidgetRK7QStringS4_S4_S4_S4_ii',
         CuteMixin._addressOf(parent), title, text, button0Text, button1Text,
-        button2Text, defaultButtonNumber, escapeButtonNumber)
+        button2Text, defaultButtonNumber, escapeButtonNumber,
+    )
 
   @staticmethod
   @overload(QWidget, str, str)
@@ -986,7 +1004,8 @@ class QMessageBox(QDialog):
     #      QString &text)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMessageBox5aboutEP7QWidgetRK7QStringS4_',
-        CuteMixin._addressOf(parent), title, text)
+        CuteMixin._addressOf(parent), title, text,
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -1014,7 +1033,8 @@ class QMessageBox(QDialog):
     #  void QMessageBox::aboutQt(QWidget *parent, const QString &title)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMessageBox7aboutQtEP7QWidgetRK7QString',
-        CuteMixin._addressOf(parent), title)
+        CuteMixin._addressOf(parent), title,
+    )
 
   @staticmethod
   @overload(Icon)
@@ -1039,7 +1059,8 @@ class QMessageBox(QDialog):
     #  QPixmap QMessageBox::standardIcon(Icon icon)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMessageBox12standardIconENS_4IconE',
-        icon.value)
+        icon.value,
+    )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -1857,7 +1878,8 @@ class QMessageBox(QDialog):
     #  QMessageBox::QMessageBox(QWidget *parent)
     self._noteCreation(QMessageBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QMessageBoxC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(Icon, str, str)
   @overload(Icon, str, str, StandardButtons)
@@ -1913,8 +1935,10 @@ class QMessageBox(QDialog):
     self._noteCreation(QMessageBox, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBoxC1ENS_4IconERK7QStringS3_6QFlagsINS_14Standa'
-        'rdButtonEEP7QWidgetS4_IN2Qt10WindowTypeEE', icon.value, title, text,
-        buttons.value, self._addressOf(parent), flags.value))
+        'rdButtonEEP7QWidgetS4_IN2Qt10WindowTypeEE',
+        icon.value, title, text, buttons.value, self._addressOf(parent),
+        flags.value,
+    ))
 
   @overload(str, str, Icon, int, int, int)
   @overload(str, str, Icon, int, int, int, QWidget)
@@ -1977,8 +2001,10 @@ class QMessageBox(QDialog):
     self._noteCreation(QMessageBox, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QMessageBoxC1ERK7QStringS2_NS_4IconEiiiP7QWidget6QFlags'
-        'IN2Qt10WindowTypeEE', title, text, icon.value, button0, button1,
-        button2, self._addressOf(parent), f.value))
+        'IN2Qt10WindowTypeEE',
+        title, text, icon.value, button0, button1, button2,
+        self._addressOf(parent), f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -306,7 +306,8 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     #      QTableWidgetSelectionRange &rhs)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZeqRK26QTableWidgetSelectionRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -337,7 +338,8 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     #      QTableWidgetSelectionRange &rhs)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZneRK26QTableWidgetSelectionRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -364,7 +366,8 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetSelectionRange::QTableWidgetSelectionRange()
     self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1Ev'))
+        'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1Ev',
+    ))
 
   @overload(int, int, int, int)
   def __init__(self, top: int, left: int, bottom: int, right: int) -> None:
@@ -394,8 +397,9 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     #  QTableWidgetSelectionRange::QTableWidgetSelectionRange(int top, int
     #      left, int bottom, int right)
     self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1Eiiii', top,
-        left, bottom, right))
+        'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1Eiiii',
+        top, left, bottom, right,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTableWidgetSelectionRange) -> None:
@@ -418,7 +422,8 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
     #      QTableWidgetSelectionRange &other)
     self._noteCreation(QTableWidgetSelectionRange, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN26QTableWidgetSelectionRangeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,7 +450,7 @@ class QTableWidgetSelectionRange(CuteMixin, metaclass=MetaCute):
 #  QTableWidgetSelectionRange, which 'QList[QTableWidgetSelectionRange]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QTableWidgetSelectionRange.
-QList.createKind(
+QList.createSpecialization(
     QTableWidgetSelectionRange, 'value',
     make='ritual_list_make_QTableWidgetSelectionRange',
     add='ritual_list_add_QTableWidgetSelectionRange',

@@ -83,7 +83,8 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  QStringList QGregorianCalendar::nameList()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar8nameListEv')
+        'QtCore', 'ritual_ZN18QGregorianCalendar8nameListEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -103,7 +104,8 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  int QGregorianCalendar::weekDayOfJulian(qint64 jd)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar15weekDayOfJulianEx', jd)
+        'QtCore', 'ritual_ZN18QGregorianCalendar15weekDayOfJulianEx', jd,
+    )
 
   @staticmethod
   @overload(int)
@@ -121,7 +123,8 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  bool QGregorianCalendar::leapTest(int year)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar8leapTestEi', year)
+        'QtCore', 'ritual_ZN18QGregorianCalendar8leapTestEi', year,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -143,8 +146,9 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  int QGregorianCalendar::monthLength(int month, int year)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar11monthLengthEii', month,
-        year)
+        'QtCore', 'ritual_ZN18QGregorianCalendar11monthLengthEii',
+        month, year,
+    )
 
   @staticmethod
   @overload(int, int, int)
@@ -169,8 +173,9 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  bool QGregorianCalendar::validParts(int year, int month, int day)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar10validPartsEiii', year,
-        month, day)
+        'QtCore', 'ritual_ZN18QGregorianCalendar10validPartsEiii',
+        year, month, day,
+    )
 
   @staticmethod
   @overload(int)
@@ -197,7 +202,8 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  QCalendar::YearMonthDay QGregorianCalendar::partsFromJulian(qint64 jd)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar15partsFromJulianEx', jd)
+        'QtCore', 'ritual_ZN18QGregorianCalendar15partsFromJulianEx', jd,
+    )
     return QCalendar.YearMonthDay._cuteOwning(address)
 
   @staticmethod
@@ -231,8 +237,9 @@ class QGregorianCalendar(QRomanCalendar):
     #  std::optional<qint64> QGregorianCalendar::julianFromParts(int year,
     #      int month, int day)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar15julianFromPartsEiii', year,
-        month, day)
+        'QtCore', 'ritual_ZN18QGregorianCalendar15julianFromPartsEiii',
+        year, month, day,
+    )
     if address is None:
       return None
     found = ctypes.c_longlong.from_address(address).value
@@ -255,7 +262,8 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  int QGregorianCalendar::yearStartWeekDay(int year)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendar16yearStartWeekDayEi', year)
+        'QtCore', 'ritual_ZN18QGregorianCalendar16yearStartWeekDayEi', year,
+    )
 
   @staticmethod
   @overload(QDate)
@@ -276,7 +284,8 @@ class QGregorianCalendar(QRomanCalendar):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QGregorianCalendar19yearSharingWeekDaysE5QDate',
-        CuteMixin._valueOf(date))
+        CuteMixin._valueOf(date),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,7 +482,8 @@ class QGregorianCalendar(QRomanCalendar):
     """
     #  QGregorianCalendar::QGregorianCalendar()
     self._noteCreation(QGregorianCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QGregorianCalendarC1Ev'))
+        'QtCore', 'ritual_ZN18QGregorianCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

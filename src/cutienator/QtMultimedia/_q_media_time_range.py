@@ -329,7 +329,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       #  bool operator==(Interval lhs, Interval rhs)
       return Rituals.callFrom(
           'QtMultimedia', 'ritual_ZeqN15QMediaTimeRange8IntervalES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -358,7 +359,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(Interval lhs, Interval rhs)
       return Rituals.callFrom(
           'QtMultimedia', 'ritual_ZneN15QMediaTimeRange8IntervalES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -384,7 +386,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       """
       #  QMediaTimeRange::Interval::Interval()
       self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.callFrom(
-          'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1Ev'))
+          'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1Ev',
+      ))
 
     @overload(int, int)
     def __init__(self, start: int, end: int) -> None:
@@ -407,8 +410,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       """
       #  QMediaTimeRange::Interval::Interval(qint64 start, qint64 end)
       self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.callFrom(
-          'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1Exx', start,
-          end))
+          'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1Exx',
+          start, end,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QMediaTimeRange.Interval) -> None:
@@ -431,7 +435,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.callFrom(
           'QtMultimedia', 'ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,7 +462,7 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   #  QMediaTimeRange::Interval, which 'QList[Interval]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QMediaTimeRange::Interval.
-  QList.createKind(
+  QList.createSpecialization(
       Interval, 'value',
       make='ritual_list_make_QMediaTimeRange__Interval',
       add='ritual_list_add_QMediaTimeRange__Interval',
@@ -717,7 +722,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZeqRK15QMediaTimeRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -747,7 +753,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZneRK15QMediaTimeRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -773,7 +780,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     """
     #  QMediaTimeRange::QMediaTimeRange()
     self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1Ev'))
+        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1Ev',
+    ))
 
   @overload(int, int)
   def __init__(self, start: int, end: int) -> None:
@@ -795,7 +803,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     """
     #  QMediaTimeRange::QMediaTimeRange(qint64 start, qint64 end)
     self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1Exx', start, end))
+        'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1Exx', start, end,
+    ))
 
   @overload(Interval)
   def __init__(self, a0: Interval) -> None:
@@ -816,7 +825,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #  QMediaTimeRange::QMediaTimeRange(const Interval &a0)
     self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1ERKNS_8IntervalE',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(THIS)
   def __init__(self, range: QMediaTimeRange) -> None:
@@ -837,7 +847,8 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #  QMediaTimeRange::QMediaTimeRange(const QMediaTimeRange &range)
     self._noteCreation(QMediaTimeRange, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN15QMediaTimeRangeC1ERKS_',
-        self._valueOf(range)))
+        self._valueOf(range),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

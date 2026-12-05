@@ -136,7 +136,9 @@ class DeleteStatusBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(DeleteStatusBarCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22DeleteStatusBarCommandC1EP28QDesign'
-        'erFormWindowInterface', self._addressOf(formWindow)))
+        'erFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

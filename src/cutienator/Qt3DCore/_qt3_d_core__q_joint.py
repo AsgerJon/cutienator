@@ -133,7 +133,8 @@ class QJoint(Qt3DCore.QNode):
     #  QString Qt3DCore::QJoint::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore6QJoint2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,7 +516,8 @@ class QJoint(Qt3DCore.QNode):
     #  Qt3DCore::QJoint::QJoint(Qt3DCore::QNode *parent)
     self._noteCreation(QJoint, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore6QJointC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,7 +766,7 @@ class QJoint(Qt3DCore.QNode):
 #  Qt's 'QList<Qt3DCore::QJoint *>': the list of Qt3DCore::QJoint, which
 #  'QList[QJoint]' gives. It is made here, so that there is one as soon as
 #  there can be a Qt3DCore::QJoint.
-QList.createKind(
+QList.createSpecialization(
     QJoint, 'address',
     make='ritual_list_make_Qt3DCore__QJoint_ptr',
     add='ritual_list_add_Qt3DCore__QJoint_ptr',

@@ -121,7 +121,8 @@ class QDesignerMetaDataBaseInterface(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN30QDesignerMetaDataBaseInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +324,8 @@ class QDesignerMetaDataBaseInterface(QObject):
         QDesignerMetaDataBaseInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -255,7 +255,8 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
     #  QRegularExpressionMatchIterator::QRegularExpressionMatchIterator()
     self._noteCreation(
         QRegularExpressionMatchIterator, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN31QRegularExpressionMatchIteratorC1Ev'))
+            'QtCore', 'ritual_ZN31QRegularExpressionMatchIteratorC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, iterator: QRegularExpressionMatchIterator) -> None:
@@ -280,7 +281,8 @@ class QRegularExpressionMatchIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QRegularExpressionMatchIterator, lambda: Rituals.callFrom(
             'QtCore', 'ritual_ZN31QRegularExpressionMatchIteratorC1ERKS_',
-            self._valueOf(iterator)))
+            self._valueOf(iterator),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -263,7 +263,8 @@ class HandlerFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(HandlerFunctor, lambda: Rituals.callFrom(
         'Qt3DLogic',
         'ritual_ZN9Qt3DLogic5Logic14HandlerFunctorC1EPNS0_7ManagerE',
-        self._addressOf(handler)))
+        self._addressOf(handler),
+    ))
 
   @overload(THIS)
   def __init__(self, other: HandlerFunctor) -> None:
@@ -287,7 +288,8 @@ class HandlerFunctor(Qt3DCore.QBackendNodeMapper):
     #      Qt3DLogic::Logic::HandlerFunctor &other)
     self._noteCreation(HandlerFunctor, lambda: Rituals.callFrom(
         'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic14HandlerFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

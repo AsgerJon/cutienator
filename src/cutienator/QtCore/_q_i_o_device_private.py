@@ -513,7 +513,8 @@ class QIODevicePrivate(QObjectPrivate):
       #  QIODevicePrivate::QRingBufferRef::QRingBufferRef()
       self._noteCreation(
           QIODevicePrivate.QRingBufferRef, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN16QIODevicePrivate14QRingBufferRefC1Ev'))
+              'QtCore', 'ritual_ZN16QIODevicePrivate14QRingBufferRefC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QIODevicePrivate.QRingBufferRef) -> None:
@@ -539,7 +540,8 @@ class QIODevicePrivate(QObjectPrivate):
           QIODevicePrivate.QRingBufferRef, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN16QIODevicePrivate14QRingBufferRefC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1519,7 +1521,8 @@ class QIODevicePrivate(QObjectPrivate):
     #      version)
     self._noteCreation(QIODevicePrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QIODevicePrivateC1E16QtPrivate_6_12_0',
-        version.value))
+        version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

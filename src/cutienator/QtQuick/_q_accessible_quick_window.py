@@ -410,7 +410,8 @@ class QAccessibleQuickWindow(QAccessibleObject):
     #  QAccessibleQuickWindow::QAccessibleQuickWindow(QQuickWindow *object)
     self._noteCreation(QAccessibleQuickWindow, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QAccessibleQuickWindowC1EP12QQuickWindow',
-        self._addressOf(object)))
+        self._addressOf(object),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

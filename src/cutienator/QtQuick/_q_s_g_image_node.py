@@ -149,7 +149,8 @@ class QSGImageNode(QSGGeometryNode):
         'reRK6QRectFS4_6QFlagsINS_31TextureCoordinatesTransformFlagEE',
         CuteMixin._addressOf(g), CuteMixin._addressOf(texture),
         CuteMixin._valueOf(rect), CuteMixin._valueOf(sourceRect),
-        texCoordMode.value)
+        texCoordMode.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -655,7 +656,8 @@ class QSGImageNode(QSGGeometryNode):
     """
     #  QSGImageNode::QSGImageNode()
     self._noteCreation(QSGImageNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN12QSGImageNodeC1Ev'))
+        'QtQuick', 'ritual_ZN12QSGImageNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

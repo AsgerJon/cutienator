@@ -222,7 +222,8 @@ class QAccessibleValueChangeEvent(QAccessibleEvent):
     self._noteCreation(QAccessibleValueChangeEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN27QAccessibleValueChangeEventC1EP7QObjectRK8QVariant',
-        self._addressOf(obj, 'QObject'), self._valueOf(val)))
+        self._addressOf(obj, 'QObject'), self._valueOf(val),
+    ))
 
   @overload(QAccessibleInterface, QVariant)
   def __init__(
@@ -255,8 +256,9 @@ class QAccessibleValueChangeEvent(QAccessibleEvent):
     self._noteCreation(QAccessibleValueChangeEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN27QAccessibleValueChangeEventC1EP20QAccessibleInterfaceRK'
-        '8QVariant', self._addressOf(iface, 'QAccessibleInterface'),
-        self._valueOf(val)))
+        '8QVariant',
+        self._addressOf(iface, 'QAccessibleInterface'), self._valueOf(val),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

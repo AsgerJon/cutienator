@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -142,8 +142,10 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender',
         'ritual_ZN28QSSGGraphicsPipelineStateKey6createERK28QSSGRhiGraphics'
         'PipelineStatePK24QRhiRenderPassDescriptorPK26QRhiShaderResourceBin'
-        'dings', CuteMixin._valueOf(state), CuteMixin._addressOf(rpDesc),
-        CuteMixin._addressOf(srb))
+        'dings',
+        CuteMixin._valueOf(state), CuteMixin._addressOf(rpDesc),
+        CuteMixin._addressOf(srb),
+    )
     return QSSGGraphicsPipelineStateKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +325,8 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGGraphicsPipelineStateKey, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN28QSSGGraphicsPipelineStateKeyC1Ev'))
+            'ritual_ZN28QSSGGraphicsPipelineStateKeyC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGGraphicsPipelineStateKey) -> None:
@@ -348,7 +351,8 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
         QSSGGraphicsPipelineStateKey, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN28QSSGGraphicsPipelineStateKeyC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,3 +373,21 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>', which
+#  'QHash[QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from ..QtGui import QRhiGraphicsPipeline
+QHash.createSpecialization(
+    QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+    put='ritual_map_put_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+    size='ritual_map_size_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+    key='ritual_map_key_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+    value='ritual_map_value_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+    has='ritual_map_has_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+    get='ritual_map_get_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+    drop='ritual_map_drop_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr',
+)

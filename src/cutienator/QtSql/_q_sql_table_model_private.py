@@ -189,7 +189,9 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
       Rituals.callFrom(
           'QtSql',
           'ritual_ZN21QSqlTableModelPrivate11ModifiedRow12setGeneratedER10Q'
-          'SqlRecordb', CuteMixin._addressOf(r), g)
+          'SqlRecordb',
+          CuteMixin._addressOf(r), g,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,7 +521,8 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
           QSqlTableModelPrivate.ModifiedRow, lambda: Rituals.callFrom(
               'QtSql',
               'ritual_ZN21QSqlTableModelPrivate11ModifiedRowC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1067,7 +1070,8 @@ class QSqlTableModelPrivate(QSqlQueryModelPrivate):
     """
     #  QSqlTableModelPrivate::QSqlTableModelPrivate()
     self._noteCreation(QSqlTableModelPrivate, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN21QSqlTableModelPrivateC1Ev'))
+        'QtSql', 'ritual_ZN21QSqlTableModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -964,7 +964,8 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QListWidgetItem::QListWidgetItem(QListWidget *listview, int type)
     self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QListWidgetItemC1EP11QListWidgeti',
-        self._addressOf(listview), type))
+        self._addressOf(listview), type,
+    ))
 
   @overload(str)
   @overload(str, QListWidget)
@@ -1002,8 +1003,9 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     #      *listview, int type)
     self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN15QListWidgetItemC1ERK7QStringP11QListWidgeti', text,
-        self._addressOf(listview), type))
+        'ritual_ZN15QListWidgetItemC1ERK7QStringP11QListWidgeti',
+        text, self._addressOf(listview), type,
+    ))
 
   @overload(QIcon, str)
   @overload(QIcon, str, QListWidget)
@@ -1046,7 +1048,8 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QListWidgetItemC1ERK5QIconRK7QStringP11QListWidgeti',
-        self._valueOf(icon), text, self._addressOf(listview), type))
+        self._valueOf(icon), text, self._addressOf(listview), type,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QListWidgetItem) -> None:
@@ -1067,7 +1070,8 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QListWidgetItem::QListWidgetItem(const QListWidgetItem &other)
     self._noteCreation(QListWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QListWidgetItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,7 +1137,7 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QListWidgetItem *>': the list of QListWidgetItem, which
 #  'QList[QListWidgetItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QListWidgetItem.
-QList.createKind(
+QList.createSpecialization(
     QListWidgetItem, 'address',
     make='ritual_list_make_QListWidgetItem_ptr',
     add='ritual_list_add_QListWidgetItem_ptr',
@@ -1143,10 +1147,10 @@ QList.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QListWidgetItem *>': the QHash from text to
-#  QListWidgetItem, which 'QHash[str, QListWidgetItem]' gives. It is
-#  completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QListWidgetItem *>', which 'QHash[str,
+#  QListWidgetItem]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QHash.createSpecialization(
     str, QListWidgetItem, 'address',
     make='ritual_map_make_QHash_QString_QListWidgetItem_ptr',
     put='ritual_map_put_QHash_QString_QListWidgetItem_ptr',
@@ -1156,4 +1160,21 @@ QHash.createKind(
     has='ritual_map_has_QHash_QString_QListWidgetItem_ptr',
     get='ritual_map_get_QHash_QString_QListWidgetItem_ptr',
     drop='ritual_map_drop_QHash_QString_QListWidgetItem_ptr',
+)
+
+
+#  Qt's 'QHash<QListWidgetItem *, QString>', which 'QHash[QListWidgetItem,
+#  str]' gives. It is completed here, in the file of the class whose rituals
+#  it has.
+QHash.createSpecialization(
+    QListWidgetItem, str, 'text',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QListWidgetItem_ptr_QString',
+    put='ritual_map_put_QHash_QListWidgetItem_ptr_QString',
+    size='ritual_map_size_QHash_QListWidgetItem_ptr_QString',
+    key='ritual_map_key_QHash_QListWidgetItem_ptr_QString',
+    value='ritual_map_value_QHash_QListWidgetItem_ptr_QString',
+    has='ritual_map_has_QHash_QListWidgetItem_ptr_QString',
+    get='ritual_map_get_QHash_QListWidgetItem_ptr_QString',
+    drop='ritual_map_drop_QHash_QListWidgetItem_ptr_QString',
 )

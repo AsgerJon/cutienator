@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QList
+from . import Qt, QAbstractEventDispatcher, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,19 +53,17 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTimerInfoList that has a ritual and that Python can
-  call so far, 11 names in all: 'timerWait', 'timerInsert',
+  call so far, 12 names in all: 'timerWait', 'timerInsert',
   'remainingDuration', 'registerTimer', 'unregisterTimer',
-  'unregisterTimers', 'activateTimers', 'hasPendingTimers', 'clearTimers',
-  'isEmpty', 'size'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QTimerInfoList that Python can read are
-  attributes, 2 in all: 'firstTimerInfo', 'timers'; see the section
-  'NAMESPACE'.
+  'unregisterTimers', 'registeredTimers', 'activateTimers',
+  'hasPendingTimers', 'clearTimers', 'isEmpty', 'size'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QTimerInfoList
+  that Python can read are attributes, 2 in all: 'firstTimerInfo', 'timers';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<TimerInfo> QTimerInfoList::registeredTimers(QObject *object)
-    const': gives a type Python has no way to take yet.
   - Qt's 'QList<QTimerInfo *>::const_iterator
     QTimerInfoList::findTimerById(Qt::TimerId timerId) const': gives an
     iterator of C++, 'QList<QTimerInfo *>::const_iterator', which has no cute
@@ -90,8 +88,8 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
   - A function giving a QTimerInfoList back gives a copy the ritual made for
     Python, in a new cute QTimerInfoList.
   - Each name of Qt's QTimerInfoList that has no cute function yet,
-    'findTimerById', 'registeredTimers', 'updateCurrentTime', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'findTimerById', 'updateCurrentTime', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +181,40 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
         timerId.value,
     )
 
+  @overload(QObject)
+  @overload(NoneType)
+  def registeredTimers(
+      self,
+      object: Optional[QObject],
+  ) -> QList[QAbstractEventDispatcher.TimerInfoV2]:
+    """
+    Calls Qt's 'QList<TimerInfo> QTimerInfoList::registeredTimers(QObject
+    *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtimerinfolist.html#registeredTimers
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QAbstractEventDispatcher.TimerInfoV2]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TimerInfo> QTimerInfoList::registeredTimers(QObject *object)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK14QTimerInfoList16registeredTimersEP7QObject',
+        self._addressOf(object, 'QObject'),
+    )
+    return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
+
   def isEmpty(self) -> bool:
     """
     Calls Qt's 'bool QTimerInfoList::isEmpty() const'.
@@ -270,7 +302,8 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
     """
     #  QTimerInfoList::QTimerInfoList()
     self._noteCreation(QTimerInfoList, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QTimerInfoListC1Ev'))
+        'QtCore', 'ritual_ZN14QTimerInfoListC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTimerInfoList) -> None:
@@ -289,7 +322,8 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
     """
     #  QTimerInfoList::QTimerInfoList(const QTimerInfoList &other)
     self._noteCreation(QTimerInfoList, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QTimerInfoListC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QTimerInfoListC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,17 +516,6 @@ class QTimerInfoList(CuteMixin, metaclass=MetaCute):
         "an iterator of C++, 'QList<QTimerInfo *>::const_iterator', which "
         "has no cute class: '__iter__' goes through the elements where the "
         "class has 'at' and 'size'.")
-
-  @staticmethod
-  def registeredTimers(*__, **_) -> Never:
-    """
-    Qt's 'QList<TimerInfo> QTimerInfoList::registeredTimers(QObject *object)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTimerInfoList.registeredTimers' has no cute function yet. Qt's "
-        "'QList<TimerInfo> QTimerInfoList::registeredTimers(QObject "
-        "*object) const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def updateCurrentTime(*__, **_) -> Never:

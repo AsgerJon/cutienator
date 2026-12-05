@@ -1385,3 +1385,41 @@ void ritual_set_17QTextHtmlImporter11currentNode(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  reads the data member QList<List> QTextHtmlImporter::lists
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlImporter::List> *ritual_get_17QTextHtmlImporter5lists(
+    QTextHtmlImporter *self) {
+  return &self->lists;
+}
+
+//  writes the data member QList<List> QTextHtmlImporter::lists
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter5lists(
+    QTextHtmlImporter *self,
+    const QList<QTextHtmlImporter::List> *value) {
+  self->lists = *value;
+}
+
+//  reads the data member QList<Table> QTextHtmlImporter::tables
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlImporter::Table> *ritual_get_17QTextHtmlImporter6tables(
+    QTextHtmlImporter *self) {
+  return &self->tables;
+}
+
+//  writes the data member QList<Table> QTextHtmlImporter::tables
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter6tables(
+    QTextHtmlImporter *self,
+    const QList<QTextHtmlImporter::Table> *value) {
+  self->tables = *value;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

@@ -400,7 +400,8 @@ class UpdateLevelOfDetailJob(Qt3DCore.QAspectJob):
     #  Qt3DRender::Render::UpdateLevelOfDetailJob::UpdateLevelOfDetailJob()
     self._noteCreation(UpdateLevelOfDetailJob, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render22UpdateLevelOfDetailJobC1Ev'))
+        'ritual_ZN10Qt3DRender6Render22UpdateLevelOfDetailJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

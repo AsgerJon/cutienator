@@ -117,7 +117,8 @@ class QIRProximityReading(QSensorReading):
     #  QString QIRProximityReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN19QIRProximityReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,7 +235,8 @@ class QIRProximityReading(QSensorReading):
     #  QIRProximityReading::QIRProximityReading(QObject *parent)
     self._noteCreation(QIRProximityReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN19QIRProximityReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

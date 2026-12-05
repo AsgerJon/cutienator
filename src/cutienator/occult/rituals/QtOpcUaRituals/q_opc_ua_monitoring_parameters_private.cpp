@@ -319,3 +319,26 @@ void ritual_set_33QOpcUaMonitoringParametersPrivate6shared(
     QOpcUaMonitoringParameters::SubscriptionType value) {
   self->shared = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<quint32>
+//      QOpcUaMonitoringParametersPrivate::triggeredItemIds
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_33QOpcUaMonitoringParametersPrivate16triggeredItemIds(
+    QOpcUaMonitoringParametersPrivate *self) {
+  return &self->triggeredItemIds;
+}
+
+//  writes the data member QSet<quint32>
+//      QOpcUaMonitoringParametersPrivate::triggeredItemIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QOpcUaMonitoringParametersPrivate16triggeredItemIds(
+    QOpcUaMonitoringParametersPrivate *self,
+    const QSet<unsigned int> *value) {
+  self->triggeredItemIds = *value;
+}

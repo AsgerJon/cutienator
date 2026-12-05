@@ -522,3 +522,32 @@ void ritual_set_16ScatterChartItem14m_mousePressed(
 }
 
 #endif  // QT_CONFIG(charts_scatter_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_scatter_chart)
+
+//  reads the data member QHash<QGraphicsItem *, QPointF>
+//      ScatterChartItem::m_markerMap
+extern "C" Q_DECL_EXPORT
+QHash<QGraphicsItem *, QPointF> *ritual_get_16ScatterChartItem11m_markerMap(
+    ScatterChartItem *self) {
+  return &self->m_markerMap;
+}
+
+//  writes the data member QHash<QGraphicsItem *, QPointF>
+//      ScatterChartItem::m_markerMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_16ScatterChartItem11m_markerMap(
+    ScatterChartItem *self,
+    const QHash<QGraphicsItem *, QPointF> *value) {
+  self->m_markerMap = *value;
+}
+
+#endif  // QT_CONFIG(charts_scatter_chart)

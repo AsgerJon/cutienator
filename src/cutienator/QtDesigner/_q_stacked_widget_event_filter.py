@@ -136,7 +136,8 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN25QStackedWidgetEventFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QStackedWidget)
@@ -160,7 +161,8 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilter7installEP14QStackedWidget',
-        CuteMixin._addressOf(stackedWidget))
+        CuteMixin._addressOf(stackedWidget),
+    )
 
   @staticmethod
   @overload(QStackedWidget)
@@ -196,7 +198,9 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilter13eventFilterOfEPK14QStackedWi'
-        'dget', CuteMixin._addressOf(stackedWidget))
+        'dget',
+        CuteMixin._addressOf(stackedWidget),
+    )
     return QStackedWidgetEventFilter._cuteAt(address)
 
   @staticmethod
@@ -240,7 +244,8 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
         'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilter34addStackedWidgetContextMenuA'
         'ctionsEPK14QStackedWidgetP5QMenu',
-        CuteMixin._addressOf(stackedWidget), CuteMixin._addressOf(popup))
+        CuteMixin._addressOf(stackedWidget), CuteMixin._addressOf(popup),
+    )
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 
@@ -560,7 +565,8 @@ class QStackedWidgetEventFilter(QStackedWidgetPreviewEventFilter):
     self._noteCreation(QStackedWidgetEventFilter, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN25QStackedWidgetEventFilterC1EP14QStackedWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

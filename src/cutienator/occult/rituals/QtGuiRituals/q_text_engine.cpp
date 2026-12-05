@@ -946,3 +946,22 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QTextEngine6buffer(QTextEngine *self, hb_buffer_t *value) {
   self->buffer = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member FontEngineCache QTextEngine::feCache
+extern "C" Q_DECL_EXPORT
+QTextEngine::FontEngineCache *ritual_get_11QTextEngine7feCache(
+    QTextEngine *self) {
+  return &self->feCache;
+}
+
+//  writes the data member FontEngineCache QTextEngine::feCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine7feCache(
+    QTextEngine *self,
+    const QTextEngine::FontEngineCache *value) {
+  self->feCache = *value;
+}

@@ -47,3 +47,32 @@ void ritual_set_18QRangeModelDetails17ConnectionStorage7context(
 
 #endif  // !defined(Q_QDOC)
 #endif  // QT_CONFIG(rangemodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(rangemodel)
+#if !defined(Q_QDOC)
+
+//  reads the data member QSet<Connection>
+//      QRangeModelDetails::ConnectionStorage::connections
+extern "C" Q_DECL_EXPORT
+QSet<QRangeModelDetails::ConnectionStorage::Connection> *ritual_get_18QRangeModelDetails17ConnectionStorage11connections(
+    QRangeModelDetails::ConnectionStorage *self) {
+  return &self->connections;
+}
+
+//  writes the data member QSet<Connection>
+//      QRangeModelDetails::ConnectionStorage::connections
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRangeModelDetails17ConnectionStorage11connections(
+    QRangeModelDetails::ConnectionStorage *self,
+    const QSet<QRangeModelDetails::ConnectionStorage::Connection> *value) {
+  self->connections = *value;
+}
+
+#endif  // !defined(Q_QDOC)
+#endif  // QT_CONFIG(rangemodel)

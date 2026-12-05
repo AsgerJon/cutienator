@@ -137,7 +137,8 @@ class QRenderSurfaceSelectorForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QRenderSurfaceSelectorForeign, lambda: Rituals.callFrom(
             'Qt3DQuickRender',
-            'ritual_ZN29QRenderSurfaceSelectorForeignC1Ev'))
+            'ritual_ZN29QRenderSurfaceSelectorForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QRenderSurfaceSelectorForeign) -> None:
@@ -162,7 +163,8 @@ class QRenderSurfaceSelectorForeign(CuteMixin, metaclass=MetaCute):
         QRenderSurfaceSelectorForeign, lambda: Rituals.callFrom(
             'Qt3DQuickRender',
             'ritual_ZN29QRenderSurfaceSelectorForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

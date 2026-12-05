@@ -261,7 +261,8 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
     """
     #  QGridLayoutBox::QGridLayoutBox()
     self._noteCreation(QGridLayoutBox, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QGridLayoutBoxC1Ev'))
+        'QtGui', 'ritual_ZN14QGridLayoutBoxC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGridLayoutBox) -> None:
@@ -280,7 +281,8 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
     """
     #  QGridLayoutBox::QGridLayoutBox(const QGridLayoutBox &other)
     self._noteCreation(QGridLayoutBox, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QGridLayoutBoxC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN14QGridLayoutBoxC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,7 +364,7 @@ class QGridLayoutBox(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGridLayoutBox>': the list of QGridLayoutBox, which
 #  'QList[QGridLayoutBox]' gives. It is made here, so that there is one as
 #  soon as there can be a QGridLayoutBox.
-QList.createKind(
+QList.createSpecialization(
     QGridLayoutBox, 'value',
     make='ritual_list_make_QGridLayoutBox',
     add='ritual_list_add_QGridLayoutBox',

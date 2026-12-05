@@ -28,6 +28,9 @@
     ],
     "ritual_set_13Qt3DAnimation25QuickAnimationNodeFactory4Type8resolved": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactory4TypeD1Ev": [
+      "nothing", "address"
     ]
   }
 }

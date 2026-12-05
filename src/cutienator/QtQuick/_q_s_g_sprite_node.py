@@ -346,7 +346,8 @@ class QSGSpriteNode(QSGVisitableNode):
     """
     #  QSGSpriteNode::QSGSpriteNode()
     self._noteCreation(QSGSpriteNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGSpriteNodeC1Ev'))
+        'QtQuick', 'ritual_ZN13QSGSpriteNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

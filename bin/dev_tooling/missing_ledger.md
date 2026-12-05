@@ -307,6 +307,36 @@ here and the gcloud step run again from where it failed.
 
 ## Log
 
+- 2026-12-04, gap category 3 (lists, maps, sets), the finishing class
+  run on gcheap (96 min, 20 workers; tmp/keep/finish/gen/finish_run.py
+  with RitualGenerator.retake). RitualGenerator: ListExpert takes
+  QVector<T> and number aliases, lists of lists (QList<QList<X>>, as
+  QBarDataArray; QList<QStringList> by hand in QtCore); MapExpert takes
+  keys and values of any crossing and QMultiMap/QMultiHash (maps of text
+  and numbers by hand in QtCore); RetakeExpert appends EVERY ritual the
+  shipped file lacks (3,941 added, 1,433 files changed, 268 of them
+  edited by hand: appended only). Every ritual is run from its part
+  (Rituals.call is gone), which ends the name collisions between parts;
+  the code names say 'specialization'. Run: 8,813 classes, 38
+  stand-ins (21 raised: 6 of the cycle, fixed and written again with
+  the 7 classes naming them; 15 as before: 8 QT_FT_*, 7 of
+  kept_from_before.txt). The 89 Python files of by_hand.txt and the
+  files of kept_from_before.txt were kept as the repository had them.
+  Summon of every part on gcheap: 132 target files (15 parts need
+  system libraries gcheap lacks: libpulse, libwayland-server, libnspr4,
+  libpcsclite); left out: 137 method lists of private classes (S1), 4
+  new rituals the compiler refuses (Qt3DRender::Render::Sphere takes
+  Qt3D's own vector, not QVector3D; QFileSystemMetaData::
+  fillFromDirEnt), and QtCore's time zone and collator files for want
+  of ICU's headers on gcheap. Suite on gcheap 748 OK; here 748, 1 fail
+  (test_cute_d_bus_receiver, as before the cycle). End to end on
+  gcheap: 5 of 5 map calls, 5 of 5 list calls (QBarDataProxy.addRows of
+  lists of Python; Qt's proxy needs its series first). Count
+  (stubs_detail_20261204c.tsv): 8,280 items, 1,273 public, 7,007
+  private (was 8,438 / 1,353); lists, maps, sets 167 -> 92 public, 528
+  -> 376 in all. The hand files keep their stubs of the category until
+  done by hand.
+
 - 2026-12-04, gap category 14 QBindable DONE, by hand (his pick): the
   hand class QtCore/_q_bindable.py, QBindable on QUntypedBindable, made
   of a QObject and a property (QMetaProperty::bindable): value and

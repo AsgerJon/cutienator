@@ -154,7 +154,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QSSGRenderHelpers16prepareForRenderERK13QSSGFrameDataRK'
         '19QSSGRenderExtension12QSSGCameraIdj',
         CuteMixin._valueOf(frameData), CuteMixin._addressOf(ext),
-        cameraId.value, slot))
+        cameraId.value, slot,
+    ))
 
   @staticmethod
   @overload(QSSGFrameData, QSSGPrepContextId, QSSGRenderablesId)
@@ -202,8 +203,10 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     return QSSGPrepResultId(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGRenderHelpers6commitERK13QSSGFrameData17QSSGPrepCon'
-        'textId17QSSGRenderablesIdf', CuteMixin._valueOf(frameData),
-        prepId.value, renderablesId.value, lodThreshold))
+        'textId17QSSGRenderablesIdf',
+        CuteMixin._valueOf(frameData), prepId.value, renderablesId.value,
+        lodThreshold,
+    ))
 
   @staticmethod
   @overload(
@@ -271,7 +274,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
         'elineState6QFlagsI21QSSGRenderablesFilterE',
         CuteMixin._valueOf(frameData), prepId.value,
         CuteMixin._addressOf(renderPassDescriptor), CuteMixin._addressOf(ps),
-        filter.value)
+        filter.value,
+    )
 
   @staticmethod
   @overload(QSSGFrameData, QSSGPrepResultId)
@@ -301,7 +305,9 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGRenderHelpers17renderRenderablesERK13QSSGFrameData1'
-        '6QSSGPrepResultId', CuteMixin._valueOf(frameData), prepId.value)
+        '6QSSGPrepResultId',
+        CuteMixin._valueOf(frameData), prepId.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,7 +373,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderHelpers::QSSGRenderHelpers()
     self._noteCreation(QSSGRenderHelpers, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGRenderHelpersC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGRenderHelpersC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderHelpers) -> None:
@@ -389,7 +396,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderHelpers::QSSGRenderHelpers(const QSSGRenderHelpers &other)
     self._noteCreation(QSSGRenderHelpers, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGRenderHelpersC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

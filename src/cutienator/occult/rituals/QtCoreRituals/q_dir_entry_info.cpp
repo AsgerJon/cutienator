@@ -263,3 +263,39 @@ extern "C" Q_DECL_EXPORT
 QDirEntryInfo *ritual_ZN13QDirEntryInfoC1ERKS_(const QDirEntryInfo *other) {
   return new QDirEntryInfo(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_LINUX)
+//  QString QDirEntryInfo::baseName()
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN13QDirEntryInfo8baseNameEv(QDirEntryInfo *self) {
+  return new QString(self->baseName());
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  QString QDirEntryInfo::completeBaseName()
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN13QDirEntryInfo16completeBaseNameEv(QDirEntryInfo *self) {
+  return new QString(self->completeBaseName());
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  QString QDirEntryInfo::suffix()
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN13QDirEntryInfo6suffixEv(QDirEntryInfo *self) {
+  return new QString(self->suffix());
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  QString QDirEntryInfo::completeSuffix()
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN13QDirEntryInfo14completeSuffixEv(QDirEntryInfo *self) {
+  return new QString(self->completeSuffix());
+}
+#endif  // defined(Q_OS_LINUX)

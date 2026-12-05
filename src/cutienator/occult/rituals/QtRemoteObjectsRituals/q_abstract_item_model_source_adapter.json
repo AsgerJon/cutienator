@@ -82,6 +82,9 @@
     ],
     "ritual_set_31QAbstractItemModelSourceAdapter16m_availableRoles": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN31QAbstractItemModelSourceAdapter9fetchTreeERK11QModelIndexRmRK5QListIiE": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

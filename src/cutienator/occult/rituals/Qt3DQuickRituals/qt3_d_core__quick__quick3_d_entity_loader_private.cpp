@@ -473,3 +473,49 @@ void ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status(
     Qt3DCore::Quick::Quick3DEntityLoader::Status value) {
   self->m_status = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::clear()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate5clearEv(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  self->clear();
+}
+
+//  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadFromSource()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate14loadFromSourceEv(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  self->loadFromSource();
+}
+
+//  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(const
+//      QUrl &source)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponentERK4QUrl(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    const QUrl *source) {
+  self->loadComponent(*source);
+}
+
+//  void
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::loadComponent(QQmlCompon
+//      ent *component)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponentEP13QQmlComponent(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    QQmlComponent *component) {
+  self->loadComponent(component);
+}
+
+//  void Qt3DCore::Quick::Quick3DEntityLoaderPrivate::_q_componentStatusChang
+//      ed(QQmlComponent::Status status)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate25_q_componentStatusChangedEN13QQmlComponent6StatusE(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    QQmlComponent::Status status) {
+  self->_q_componentStatusChanged(status);
+}

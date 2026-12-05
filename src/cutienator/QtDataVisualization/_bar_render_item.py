@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import AbstractRenderItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -301,7 +302,8 @@ class BarRenderItem(AbstractRenderItem):
     """
     #  BarRenderItem::BarRenderItem()
     self._noteCreation(BarRenderItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN13BarRenderItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN13BarRenderItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BarRenderItem) -> None:
@@ -321,7 +323,8 @@ class BarRenderItem(AbstractRenderItem):
     #  BarRenderItem::BarRenderItem(const BarRenderItem &other)
     self._noteCreation(BarRenderItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13BarRenderItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,3 +345,18 @@ class BarRenderItem(AbstractRenderItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QList<BarRenderItem>>': the list of QList<BarRenderItem>,
+#  which 'QList[QList[BarRenderItem]]' gives. It is made here, so that there
+#  is one as soon as there can be a QList<BarRenderItem>. Qt has a name of
+#  its own for it.
+BarRenderItemArray = QList.createSpecialization(
+    QList[BarRenderItem], 'list',
+    name='BarRenderItemArray',
+    make='ritual_list_make_QList_BarRenderItem',
+    add='ritual_list_add_QList_BarRenderItem',
+    size='ritual_list_size_QList_BarRenderItem',
+    at='ritual_list_at_QList_BarRenderItem',
+    drop='ritual_list_drop_QList_BarRenderItem',
+)

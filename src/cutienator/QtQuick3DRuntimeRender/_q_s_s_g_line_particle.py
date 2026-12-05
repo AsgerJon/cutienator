@@ -329,7 +329,8 @@ class QSSGLineParticle(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLineParticle::QSSGLineParticle()
     self._noteCreation(QSSGLineParticle, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGLineParticleC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGLineParticleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGLineParticle) -> None:
@@ -350,7 +351,8 @@ class QSSGLineParticle(CuteMixin, metaclass=MetaCute):
     #  QSSGLineParticle::QSSGLineParticle(const QSSGLineParticle &other)
     self._noteCreation(QSSGLineParticle, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGLineParticleC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -198,8 +198,10 @@ class AreaBoundItem(LineChartItem):
     self._noteCreation(AreaBoundItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN13AreaBoundItemC1EP13AreaChartItemP11QLineSeriesP13QGraph'
-        'icsItem', self._addressOf(area), self._addressOf(lineSeries),
-        self._addressOf(item, 'QGraphicsItem')))
+        'icsItem',
+        self._addressOf(area), self._addressOf(lineSeries),
+        self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

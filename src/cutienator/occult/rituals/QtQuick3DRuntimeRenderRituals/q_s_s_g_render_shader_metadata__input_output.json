@@ -38,6 +38,19 @@
     ],
     "ritual_set_24QSSGRenderShaderMetadata11InputOutput4flat": [
       "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QSSGRenderShaderMetadata__InputOutput": ["address"],
+    "ritual_list_add_QSSGRenderShaderMetadata__InputOutput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGRenderShaderMetadata__InputOutput": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSSGRenderShaderMetadata__InputOutput": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGRenderShaderMetadata__InputOutput": [
+      "nothing", "address"
     ]
   }
 }

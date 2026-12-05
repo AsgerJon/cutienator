@@ -203,8 +203,8 @@ class DnsMode(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineGlobalSettings::DnsMode::DnsMode()
     self._noteCreation(DnsMode, lambda: Rituals.callFrom(
-        'QtWebEngineCore',
-        'ritual_ZN24QWebEngineGlobalSettings7DnsModeC1Ev'))
+        'QtWebEngineCore', 'ritual_ZN24QWebEngineGlobalSettings7DnsModeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DnsMode) -> None:
@@ -229,7 +229,8 @@ class DnsMode(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DnsMode, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN24QWebEngineGlobalSettings7DnsModeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -44,6 +44,12 @@
     ],
     "ritual_own_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPKvj": [
       "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_ZN12QGles2Buffer43beginFullDynamicBufferUpdateForCurrentFrameEv": [
+      "address", "address"
+    ],
+    "ritual_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPKvj": [
+      "nothing", "address", "address", "unsigned int"
     ]
   }
 }

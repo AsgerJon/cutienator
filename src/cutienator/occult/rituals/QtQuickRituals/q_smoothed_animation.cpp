@@ -988,3 +988,74 @@ void ritual_set_18QSmoothedAnimation17animationTemplate(
     QQuickSmoothedAnimationPrivate *value) {
   self->animationTemplate = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: QHash<QQmlProperty,
+//      QSmoothedAnimation *>()
+extern "C" Q_DECL_EXPORT
+QHash<QQmlProperty, QSmoothedAnimation *> *ritual_map_make_QHash_QQmlProperty_QSmoothedAnimation_ptr() {
+  return new QHash<QQmlProperty, QSmoothedAnimation *>();
+}
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQmlProperty_QSmoothedAnimation_ptr(
+    QHash<QQmlProperty, QSmoothedAnimation *> *self,
+    const QQmlProperty *key,
+    QSmoothedAnimation *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQmlProperty_QSmoothedAnimation_ptr(
+    const QHash<QQmlProperty, QSmoothedAnimation *> *self) {
+  return self->size();
+}
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQmlProperty *ritual_map_key_QHash_QQmlProperty_QSmoothedAnimation_ptr(
+    const QHash<QQmlProperty, QSmoothedAnimation *> *self,
+    long long index) {
+  return new QQmlProperty(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSmoothedAnimation *ritual_map_value_QHash_QQmlProperty_QSmoothedAnimation_ptr(
+    const QHash<QQmlProperty, QSmoothedAnimation *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQmlProperty_QSmoothedAnimation_ptr(
+    const QHash<QQmlProperty, QSmoothedAnimation *> *self,
+    const QQmlProperty *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSmoothedAnimation *ritual_map_get_QHash_QQmlProperty_QSmoothedAnimation_ptr(
+    const QHash<QQmlProperty, QSmoothedAnimation *> *self,
+    const QQmlProperty *key) {
+  return self->value(*key);
+}
+
+//  QHash<QQmlProperty, QSmoothedAnimation *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQmlProperty_QSmoothedAnimation_ptr(
+    QHash<QQmlProperty, QSmoothedAnimation *> *self) {
+  delete self;
+}

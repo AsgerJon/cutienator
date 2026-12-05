@@ -19,6 +19,9 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation12GLTFImporter7RawData10byteLength": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7RawDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

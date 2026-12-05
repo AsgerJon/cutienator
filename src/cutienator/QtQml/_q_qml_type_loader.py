@@ -689,8 +689,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
         #  QQmlTypeLoader::Blob::PendingImport::PendingImport()
         self._noteCreation(
             QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.callFrom(
-                'QtQml',
-                'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1Ev'))
+                'QtQml', 'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1Ev',
+            ))
 
       @overload(THIS)
       def __init__(self, other: QQmlTypeLoader.Blob.PendingImport) -> None:
@@ -716,7 +716,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
             QQmlTypeLoader.Blob.PendingImport, lambda: Rituals.callFrom(
                 'QtQml',
                 'ritual_ZN14QQmlTypeLoader4Blob13PendingImportC1ERKS1_',
-                self._valueOf(other)))
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -959,7 +960,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QQmlTypeLoader.Blob, lambda: Rituals.callFrom(
           'QtQml',
           'ritual_ZN14QQmlTypeLoader4BlobC1ERK4QUrlN12QQmlDataBlob4TypeEPS_',
-          self._valueOf(url), type.value, self._addressOf(loader)))
+          self._valueOf(url), type.value, self._addressOf(loader),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1304,7 +1306,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlTypeLoader2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   @overload(QString)
@@ -1326,7 +1329,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     #  void QQmlTypeLoader::sanitizeUNCPath(QString *path)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlTypeLoader15sanitizeUNCPathEP7QString',
-        CuteMixin._addressOf(path))
+        CuteMixin._addressOf(path),
+    )
 
   @staticmethod
   @overload(str)
@@ -1344,7 +1348,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlTypeLoader::isResource(const QString &path)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlTypeLoader10isResourceERK7QString', path)
+        'QtQml', 'ritual_ZN14QQmlTypeLoader10isResourceERK7QString', path,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1946,7 +1951,8 @@ class QQmlTypeLoader(CuteMixin, metaclass=MetaCute):
     #  QQmlTypeLoader::QQmlTypeLoader(QV4::ExecutionEngine *engine)
     self._noteCreation(QQmlTypeLoader, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlTypeLoaderC1EPN3QV415ExecutionEngineE',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

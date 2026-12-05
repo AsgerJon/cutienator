@@ -262,7 +262,8 @@ class ManageWidgetCommandHelper(CuteMixin, metaclass=MetaCute):
     #      ManageWidgetCommandHelper()
     self._noteCreation(ManageWidgetCommandHelper, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal25ManageWidgetCommandHelperC1Ev'))
+        'ritual_ZN18qdesigner_internal25ManageWidgetCommandHelperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ManageWidgetCommandHelper) -> None:
@@ -290,7 +291,8 @@ class ManageWidgetCommandHelper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ManageWidgetCommandHelper, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal25ManageWidgetCommandHelperC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,7 +137,8 @@ class QDeclarativeRouteMapItem(QDeclarativePolylineMapItem):
     #      n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN24QDeclarativeRouteMapItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +333,8 @@ class QDeclarativeRouteMapItem(QDeclarativePolylineMapItem):
     #  QDeclarativeRouteMapItem::QDeclarativeRouteMapItem(QQuickItem *parent)
     self._noteCreation(QDeclarativeRouteMapItem, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN24QDeclarativeRouteMapItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

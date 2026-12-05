@@ -126,7 +126,9 @@ class QOpenGLInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
         QOpenGLInformationServicePrivate, lambda: Rituals.callFrom(
             'Qt3DCore',
             'ritual_ZN8Qt3DCore32QOpenGLInformationServicePrivateC1ERK7QStr'
-            'ing', description))
+            'ing',
+            description,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

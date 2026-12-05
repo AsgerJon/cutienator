@@ -200,7 +200,8 @@ class QDeclarativeGeoMap(QQuickItem):
     #  QString QDeclarativeGeoMap::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN18QDeclarativeGeoMap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2132,7 +2133,8 @@ class QDeclarativeGeoMap(QQuickItem):
     #  QDeclarativeGeoMap::QDeclarativeGeoMap(QQuickItem *parent)
     self._noteCreation(QDeclarativeGeoMap, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN18QDeclarativeGeoMapC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

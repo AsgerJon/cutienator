@@ -344,7 +344,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTime::Data::Data()
       self._noteCreation(QDateTime.Data, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QDateTime4DataC1Ev'))
+          'QtCore', 'ritual_ZN9QDateTime4DataC1Ev',
+      ))
 
     @overload(QTimeZone)
     def __init__(self, a0: QTimeZone) -> None:
@@ -364,7 +365,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       #  QDateTime::Data::Data(const QTimeZone &a0)
       self._noteCreation(QDateTime.Data, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN9QDateTime4DataC1ERK9QTimeZone',
-          self._valueOf(a0)))
+          self._valueOf(a0),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDateTime.Data) -> None:
@@ -383,8 +385,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTime::Data::Data(const Data &other)
       self._noteCreation(QDateTime.Data, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QDateTime4DataC1ERKS0_',
-          self._valueOf(other)))
+          'QtCore', 'ritual_ZN9QDateTime4DataC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -611,7 +613,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       #  bool operator==(ShortData lhs, ShortData rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqN9QDateTime9ShortDataES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -637,7 +640,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTime::ShortData::ShortData()
       self._noteCreation(QDateTime.ShortData, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QDateTime9ShortDataC1Ev'))
+          'QtCore', 'ritual_ZN9QDateTime9ShortDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDateTime.ShortData) -> None:
@@ -658,7 +662,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
       #  QDateTime::ShortData::ShortData(const QDateTime::ShortData &other)
       self._noteCreation(QDateTime.ShortData, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN9QDateTime9ShortDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -708,7 +713,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #  QDateTime QDateTime::currentDateTime(const QTimeZone &zone)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QDateTime15currentDateTimeERK9QTimeZone',
-        CuteMixin._valueOf(zone))
+        CuteMixin._valueOf(zone),
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -727,7 +733,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTime QDateTime::currentDateTime()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTime15currentDateTimeEv')
+        'QtCore', 'ritual_ZN9QDateTime15currentDateTimeEv',
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -745,7 +752,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTime QDateTime::currentDateTimeUtc()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTime18currentDateTimeUtcEv')
+        'QtCore', 'ritual_ZN9QDateTime18currentDateTimeUtcEv',
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -782,7 +790,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QDateTime10fromStringE11QStringViewN2Qt10DateFormatE',
-        string, format.value)
+        string, format.value,
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -817,8 +826,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #      format, QCalendar cal)
     address = Rituals.callFrom(
         'QtCore',
-        'ritual_ZN9QDateTime10fromStringE11QStringViewS0_9QCalendar', string,
-        format, CuteMixin._valueOf(cal))
+        'ritual_ZN9QDateTime10fromStringE11QStringViewS0_9QCalendar',
+        string, format, CuteMixin._valueOf(cal),
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -857,7 +867,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #      format, int baseYear)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QDateTime10fromStringE11QStringViewS0_i',
-        string, format, baseYear)
+        string, format, baseYear,
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -901,7 +912,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QDateTime10fromStringE11QStringViewS0_i9QCalendar',
-        string, format, baseYear, CuteMixin._valueOf(cal))
+        string, format, baseYear, CuteMixin._valueOf(cal),
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -940,8 +952,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #      spec, int offsetFromUtc)
     address = Rituals.callFrom(
         'QtCore',
-        'ritual_ZN9QDateTime19fromMSecsSinceEpochExN2Qt8TimeSpecEi', msecs,
-        spec.value, offsetFromUtc)
+        'ritual_ZN9QDateTime19fromMSecsSinceEpochExN2Qt8TimeSpecEi',
+        msecs, spec.value, offsetFromUtc,
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -973,7 +986,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #      &timeZone)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QDateTime19fromMSecsSinceEpochExRK9QTimeZone',
-        msecs, CuteMixin._valueOf(timeZone))
+        msecs, CuteMixin._valueOf(timeZone),
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -998,7 +1012,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTime QDateTime::fromMSecsSinceEpoch(qint64 msecs)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTime19fromMSecsSinceEpochEx', msecs)
+        'QtCore', 'ritual_ZN9QDateTime19fromMSecsSinceEpochEx', msecs,
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -1037,7 +1052,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #      spec, int offsetFromUtc)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QDateTime18fromSecsSinceEpochExN2Qt8TimeSpecEi',
-        secs, spec.value, offsetFromUtc)
+        secs, spec.value, offsetFromUtc,
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -1069,7 +1085,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #      &timeZone)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN9QDateTime18fromSecsSinceEpochExRK9QTimeZone',
-        secs, CuteMixin._valueOf(timeZone))
+        secs, CuteMixin._valueOf(timeZone),
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -1094,7 +1111,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTime QDateTime::fromSecsSinceEpoch(qint64 secs)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTime18fromSecsSinceEpochEx', secs)
+        'QtCore', 'ritual_ZN9QDateTime18fromSecsSinceEpochEx', secs,
+    )
     return QDateTime._cuteOwning(address)
 
   @staticmethod
@@ -1107,7 +1125,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  qint64 QDateTime::currentMSecsSinceEpoch()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTime22currentMSecsSinceEpochEv')
+        'QtCore', 'ritual_ZN9QDateTime22currentMSecsSinceEpochEv',
+    )
 
   @staticmethod
   def currentSecsSinceEpoch() -> int:
@@ -1119,7 +1138,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  qint64 QDateTime::currentSecsSinceEpoch()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTime21currentSecsSinceEpochEv')
+        'QtCore', 'ritual_ZN9QDateTime21currentSecsSinceEpochEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1949,8 +1969,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #  std::chrono::milliseconds operator-(const QDateTime &lhs, const
     #      QDateTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZmiRK9QDateTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZmiRK9QDateTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(int)
   def __sub__(self, duration: int) -> QDateTime:
@@ -1978,7 +1999,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZmiRK9QDateTimeNSt6chrono8durationIlSt5ratioILl1ELl1000EEEE',
-        CuteMixin._valueOf(self), duration)
+        CuteMixin._valueOf(self), duration,
+    )
     return QDateTime._cuteOwning(address)
 
   @overload.fallback
@@ -2016,7 +2038,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZplRK9QDateTimeNSt6chrono8durationIlSt5ratioILl1ELl1000EEEE',
-        CuteMixin._valueOf(self), duration)
+        CuteMixin._valueOf(self), duration,
+    )
     return QDateTime._cuteOwning(address)
 
   @overload.fallback
@@ -2054,7 +2077,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZplNSt6chrono8durationIlSt5ratioILl1ELl1000EEEERK9QDateTime',
-        duration, CuteMixin._valueOf(self))
+        duration, CuteMixin._valueOf(self),
+    )
     return QDateTime._cuteOwning(address)
 
   @overload.fallback
@@ -2144,8 +2168,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QDateTime &lhs, const QDateTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK9QDateTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK9QDateTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2172,8 +2197,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QDateTime &lhs, const QDateTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK9QDateTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK9QDateTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2200,8 +2226,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QDateTime &lhs, const QDateTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK9QDateTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK9QDateTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -2228,8 +2255,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QDateTime &lhs, const QDateTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK9QDateTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK9QDateTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -2256,8 +2284,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QDateTime &lhs, const QDateTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK9QDateTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK9QDateTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -2284,8 +2313,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QDateTime &lhs, const QDateTime &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK9QDateTimeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK9QDateTimeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -2321,7 +2351,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QDateTime &a1)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZlsR11QDataStreamRK9QDateTime',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -2347,8 +2378,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug operator<<(QDebug a0, const QDateTime &a1)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_Zls6QDebugRK9QDateTime', CuteMixin._valueOf(a0),
-        CuteMixin._valueOf(self))
+        'QtCore', 'ritual_Zls6QDebugRK9QDateTime',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -2375,7 +2407,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTime::QDateTime()
     self._noteCreation(QDateTime, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTimeC1Ev'))
+        'QtCore', 'ritual_ZN9QDateTimeC1Ev',
+    ))
 
   @overload(QDate, QTime, Qt.TimeSpec)
   @overload(QDate, QTime, Qt.TimeSpec, int)
@@ -2412,7 +2445,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     #      offsetSeconds)
     self._noteCreation(QDateTime, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QDateTimeC1E5QDate5QTimeN2Qt8TimeSpecEi',
-        self._valueOf(date), self._valueOf(time), spec.value, offsetSeconds))
+        self._valueOf(date), self._valueOf(time), spec.value, offsetSeconds,
+    ))
 
   @overload(QDate, QTime, QTimeZone)
   @overload(QDate, QTime, QTimeZone, TransitionResolution)
@@ -2452,8 +2486,10 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDateTime, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QDateTimeC1E5QDate5QTimeRK9QTimeZoneNS_20TransitionResol'
-        'utionE', self._valueOf(date), self._valueOf(time),
-        self._valueOf(timeZone), resolve.value))
+        'utionE',
+        self._valueOf(date), self._valueOf(time), self._valueOf(timeZone),
+        resolve.value,
+    ))
 
   @overload(QDate, QTime)
   @overload(QDate, QTime, TransitionResolution)
@@ -2487,7 +2523,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDateTime, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QDateTimeC1E5QDate5QTimeNS_20TransitionResolutionE',
-        self._valueOf(date), self._valueOf(time), resolve.value))
+        self._valueOf(date), self._valueOf(time), resolve.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDateTime) -> None:
@@ -2506,7 +2543,8 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
     """
     #  QDateTime::QDateTime(const QDateTime &other)
     self._noteCreation(QDateTime, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QDateTimeC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QDateTimeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

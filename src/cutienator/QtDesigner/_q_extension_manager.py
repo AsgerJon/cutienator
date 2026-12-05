@@ -129,7 +129,8 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
     #  QString QExtensionManager::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN17QExtensionManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,7 +265,8 @@ class QExtensionManager(QObject, QAbstractExtensionManager):
     #  QExtensionManager::QExtensionManager(QObject *parent)
     self._noteCreation(QExtensionManager, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN17QExtensionManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,7 +125,8 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
     #  QString QWaylandWlShell::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN15QWaylandWlShell2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -143,7 +144,8 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
     """
     #  const struct wl_interface *QWaylandWlShell::interface()
     return Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN15QWaylandWlShell9interfaceEv')
+        'QtWaylandCompositor', 'ritual_ZN15QWaylandWlShell9interfaceEv',
+    )
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -160,7 +162,8 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QWaylandWlShell::interfaceName()
     address = Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN15QWaylandWlShell13interfaceNameEv')
+        'QtWaylandCompositor', 'ritual_ZN15QWaylandWlShell13interfaceNameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -352,7 +355,8 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandWlShell::QWaylandWlShell()
     self._noteCreation(QWaylandWlShell, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN15QWaylandWlShellC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN15QWaylandWlShellC1Ev',
+    ))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -376,7 +380,8 @@ class QWaylandWlShell(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandWlShell, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN15QWaylandWlShellC1EP18QWaylandCompositor',
-        self._addressOf(compositor)))
+        self._addressOf(compositor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

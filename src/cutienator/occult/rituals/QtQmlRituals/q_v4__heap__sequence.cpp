@@ -607,3 +607,15 @@ void ritual_set_3QV44Heap8Sequence14m_metaSequence(
     const QtMetaContainerPrivate::QMetaSequenceInterface *value) {
   self->m_metaSequence = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QV4::Heap::Sequence::createElementWrappers(const void *container)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap8Sequence21createElementWrappersEPKv(
+    QV4::Heap::Sequence *self,
+    const void *container) {
+  self->createElementWrappers(container);
+}

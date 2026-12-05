@@ -112,7 +112,8 @@ class NoPicking(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::NoPicking::NoPicking()
     self._noteCreation(NoPicking, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9NoPickingC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9NoPickingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

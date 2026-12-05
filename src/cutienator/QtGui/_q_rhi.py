@@ -293,9 +293,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN4QRhi6createENS_14ImplementationEP14QRhiInitParams6QFlags'
-        'INS_4FlagEEP17QRhiNativeHandles', impl.value,
-        CuteMixin._addressOf(params), flags.value,
-        CuteMixin._addressOf(importDevice))
+        'INS_4FlagEEP17QRhiNativeHandles',
+        impl.value, CuteMixin._addressOf(params), flags.value,
+        CuteMixin._addressOf(importDevice),
+    )
     return QRhi._cuteAt(address)
 
   @staticmethod
@@ -358,9 +359,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN4QRhi6createENS_14ImplementationEP14QRhiInitParams6QFlags'
-        'INS_4FlagEEP17QRhiNativeHandlesP11QRhiAdapter', impl.value,
-        CuteMixin._addressOf(params), flags.value,
-        CuteMixin._addressOf(importDevice), CuteMixin._addressOf(adapter))
+        'INS_4FlagEEP17QRhiNativeHandlesP11QRhiAdapter',
+        impl.value, CuteMixin._addressOf(params), flags.value,
+        CuteMixin._addressOf(importDevice), CuteMixin._addressOf(adapter),
+    )
     return QRhi._cuteAt(address)
 
   @staticmethod
@@ -387,7 +389,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN4QRhi5probeENS_14ImplementationEP14QRhiInitParams',
-        impl.value, CuteMixin._addressOf(params))
+        impl.value, CuteMixin._addressOf(params),
+    )
 
   @staticmethod
   @overload(Implementation, QRhiInitParams)
@@ -432,8 +435,10 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN4QRhi17enumerateAdaptersENS_14ImplementationEP14QRhiInitP'
-        'aramsP17QRhiNativeHandles', impl.value,
-        CuteMixin._addressOf(params), CuteMixin._addressOf(nativeHandles))
+        'aramsP17QRhiNativeHandles',
+        impl.value, CuteMixin._addressOf(params),
+        CuteMixin._addressOf(nativeHandles),
+    )
     from . import QRhiAdapter
     return QList[QRhiAdapter]._cuteOwning(address)
 
@@ -454,7 +459,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  int QRhi::mipLevelsForSize(const QSize &size)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN4QRhi16mipLevelsForSizeERK5QSize',
-        CuteMixin._valueOf(size))
+        CuteMixin._valueOf(size),
+    )
 
   @staticmethod
   @overload(int, QSize)
@@ -482,8 +488,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  QSize QRhi::sizeForMipLevel(int mipLevel, const QSize &baseLevelSize)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QRhi15sizeForMipLevelEiRK5QSize', mipLevel,
-        CuteMixin._valueOf(baseLevelSize))
+        'QtGui', 'ritual_ZN4QRhi15sizeForMipLevelEiRK5QSize',
+        mipLevel, CuteMixin._valueOf(baseLevelSize),
+    )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -522,7 +529,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN4QRhi24updateSwapChainProxyDataENS_14ImplementationEP7QWi'
-        'ndow', impl.value, CuteMixin._addressOf(window))
+        'ndow',
+        impl.value, CuteMixin._addressOf(window),
+    )
     from . import QRhiSwapChainProxyData
     return QRhiSwapChainProxyData._cuteOwning(address)
 
@@ -621,7 +630,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     #  const char *QRhi::backendName(Implementation impl)
     chars = Rituals.callFrom(
         'QtGui', 'ritual_ZN4QRhi11backendNameENS_14ImplementationE',
-        impl.value)
+        impl.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   def driverInfo(self) -> QRhiDriverInfo:
@@ -964,7 +974,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  QRhi::QRhi()
     self._noteCreation(QRhi, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QRhiC1Ev'))
+        'QtGui', 'ritual_ZN4QRhiC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

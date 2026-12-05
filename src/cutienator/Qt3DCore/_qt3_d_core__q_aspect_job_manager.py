@@ -132,7 +132,8 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
     #      int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore17QAspectJobManager2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def idealThreadCount() -> int:
@@ -145,7 +146,8 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
     #  int Qt3DCore::QAspectJobManager::idealThreadCount()
     return Rituals.callFrom(
         'Qt3DCore',
-        'ritual_ZN8Qt3DCore17QAspectJobManager16idealThreadCountEv')
+        'ritual_ZN8Qt3DCore17QAspectJobManager16idealThreadCountEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +305,8 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
     self._noteCreation(QAspectJobManager, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore17QAspectJobManagerC1EPNS_14QAspectManagerE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

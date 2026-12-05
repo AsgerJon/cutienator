@@ -119,7 +119,8 @@ class QQuickSoundEffect(QSoundEffect):
     #  QString QQuickSoundEffect::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimediaQuick', 'ritual_ZN17QQuickSoundEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,7 +211,8 @@ class QQuickSoundEffect(QSoundEffect):
     #  QQuickSoundEffect::QQuickSoundEffect(QObject *parent)
     self._noteCreation(QQuickSoundEffect, lambda: Rituals.callFrom(
         'QtMultimediaQuick', 'ritual_ZN17QQuickSoundEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

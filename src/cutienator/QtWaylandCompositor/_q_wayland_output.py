@@ -200,7 +200,8 @@ class QWaylandOutput(QWaylandObject):
     #  QString QWaylandOutput::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN14QWaylandOutput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -229,7 +230,9 @@ class QWaylandOutput(QWaylandObject):
     #  QWaylandOutput *QWaylandOutput::fromResource(wl_resource *resource)
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN14QWaylandOutput12fromResourceEP11wl_resource', resource)
+        'ritual_ZN14QWaylandOutput12fromResourceEP11wl_resource',
+        resource,
+    )
     return QWaylandOutput._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -793,7 +796,8 @@ class QWaylandOutput(QWaylandObject):
     """
     #  QWaylandOutput::QWaylandOutput()
     self._noteCreation(QWaylandOutput, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN14QWaylandOutputC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN14QWaylandOutputC1Ev',
+    ))
 
   @overload(QWaylandCompositor, QWindow)
   @overload(QWaylandCompositor, NoneType)
@@ -827,7 +831,8 @@ class QWaylandOutput(QWaylandObject):
     self._noteCreation(QWaylandOutput, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandOutputC1EP18QWaylandCompositorP7QWindow',
-        self._addressOf(compositor), self._addressOf(window)))
+        self._addressOf(compositor), self._addressOf(window),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1233,7 +1238,7 @@ class QWaylandOutput(QWaylandObject):
 #  Qt's 'QList<QWaylandOutput *>': the list of QWaylandOutput, which
 #  'QList[QWaylandOutput]' gives. It is made here, so that there is one as
 #  soon as there can be a QWaylandOutput.
-QList.createKind(
+QList.createSpecialization(
     QWaylandOutput, 'address',
     make='ritual_list_make_QWaylandOutput_ptr',
     add='ritual_list_add_QWaylandOutput_ptr',

@@ -351,7 +351,8 @@ class DomInclude(CuteMixin, metaclass=MetaCute):
     """
     #  DomInclude::DomInclude()
     self._noteCreation(DomInclude, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN10DomIncludeC1Ev'))
+        'QtDesigner', 'ritual_ZN10DomIncludeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +445,7 @@ class DomInclude(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomInclude *>': the list of DomInclude, which
 #  'QList[DomInclude]' gives. It is made here, so that there is one as soon
 #  as there can be a DomInclude.
-QList.createKind(
+QList.createSpecialization(
     DomInclude, 'address',
     make='ritual_list_make_DomInclude_ptr',
     add='ritual_list_add_DomInclude_ptr',

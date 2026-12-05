@@ -138,8 +138,9 @@ class QQuickFlow(QQuickBasePositioner):
     """
     #  QString QQuickFlow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QQuickFlow2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQuick', 'ritual_ZN10QQuickFlow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,7 +321,8 @@ class QQuickFlow(QQuickBasePositioner):
     #  QQuickFlow::QQuickFlow(QQuickItem *parent)
     self._noteCreation(QQuickFlow, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN10QQuickFlowC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -121,7 +121,8 @@ class QTextFrameLayoutData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFrameLayoutData::QTextFrameLayoutData()
     self._noteCreation(QTextFrameLayoutData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QTextFrameLayoutDataC1Ev'))
+        'QtGui', 'ritual_ZN20QTextFrameLayoutDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextFrameLayoutData) -> None:
@@ -144,7 +145,8 @@ class QTextFrameLayoutData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTextFrameLayoutData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20QTextFrameLayoutDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

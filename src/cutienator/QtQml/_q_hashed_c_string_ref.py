@@ -271,7 +271,8 @@ class QHashedCStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedCStringRef::QHashedCStringRef()
     self._noteCreation(QHashedCStringRef, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QHashedCStringRefC1Ev'))
+        'QtQml', 'ritual_ZN17QHashedCStringRefC1Ev',
+    ))
 
   @overload(str, int)
   @overload(NoneType, int)
@@ -295,8 +296,9 @@ class QHashedCStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedCStringRef::QHashedCStringRef(const char *a0, int a1)
     self._noteCreation(QHashedCStringRef, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QHashedCStringRefC1EPKci', self._bytesOf(a0),
-        a1))
+        'QtQml', 'ritual_ZN17QHashedCStringRefC1EPKci',
+        self._bytesOf(a0), a1,
+    ))
 
   @overload(str, int, int)
   @overload(NoneType, int, int)
@@ -324,8 +326,9 @@ class QHashedCStringRef(CuteMixin, metaclass=MetaCute):
     #  QHashedCStringRef::QHashedCStringRef(const char *a0, int a1, quint32
     #      a2)
     self._noteCreation(QHashedCStringRef, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QHashedCStringRefC1EPKcij', self._bytesOf(a0),
-        a1, a2))
+        'QtQml', 'ritual_ZN17QHashedCStringRefC1EPKcij',
+        self._bytesOf(a0), a1, a2,
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QHashedCStringRef) -> None:
@@ -346,7 +349,8 @@ class QHashedCStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedCStringRef::QHashedCStringRef(const QHashedCStringRef &a0)
     self._noteCreation(QHashedCStringRef, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QHashedCStringRefC1ERKS_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN17QHashedCStringRefC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

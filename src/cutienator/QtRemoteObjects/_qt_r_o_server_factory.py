@@ -99,7 +99,8 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QtROServerFactory *QtROServerFactory::instance()
     address = Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN17QtROServerFactory8instanceEv')
+        'QtRemoteObjects', 'ritual_ZN17QtROServerFactory8instanceEv',
+    )
     return QtROServerFactory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,7 +176,8 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
     #  QtROServerFactory::QtROServerFactory(const QtROServerFactory &other)
     self._noteCreation(QtROServerFactory, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QtROServerFactoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,7 @@
     ],
     "ritual_set_19QLocationPermission9ShortData12availability": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_ZN19QLocationPermission9ShortDataD1Ev": ["nothing", "address"]
   }
 }

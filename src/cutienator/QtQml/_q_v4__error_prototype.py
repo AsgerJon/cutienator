@@ -113,8 +113,10 @@ class ErrorPrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414ErrorPrototype15method_toStringEPKNS_14FunctionObje'
-        'ctEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ctEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,4 +265,5 @@ class ErrorPrototype(QV4.Object):
         'ritual_ZN3QV414ErrorPrototype4initEPNS_15ExecutionEngineEPNS_6Obje'
         'ctES4_NS_4Heap11ErrorObject9ErrorTypeE',
         CuteMixin._addressOf(engine), CuteMixin._addressOf(ctor),
-        CuteMixin._addressOf(obj), t.value)
+        CuteMixin._addressOf(obj), t.value,
+    )

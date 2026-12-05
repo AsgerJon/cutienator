@@ -363,7 +363,8 @@ class Codegen(QQmlJS.AST.Visitor):
       """
       #  QV4::Compiler::Codegen::Arguments::Arguments()
       self._noteCreation(Codegen.Arguments, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Compiler7Codegen9ArgumentsC1Ev'))
+          'QtQml', 'ritual_ZN3QV48Compiler7Codegen9ArgumentsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Codegen.Arguments) -> None:
@@ -387,7 +388,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #      QV4::Compiler::Codegen::Arguments &other)
       self._noteCreation(Codegen.Arguments, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen9ArgumentsC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,7 +655,8 @@ class Codegen(QQmlJS.AST.Visitor):
       self._noteCreation(
           Codegen.ObjectPropertyValue, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV48Compiler7Codegen19ObjectPropertyValueC1Ev'))
+              'ritual_ZN3QV48Compiler7Codegen19ObjectPropertyValueC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Codegen.ObjectPropertyValue) -> None:
@@ -681,7 +684,8 @@ class Codegen(QQmlJS.AST.Visitor):
           Codegen.ObjectPropertyValue, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV48Compiler7Codegen19ObjectPropertyValueC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -885,7 +889,8 @@ class Codegen(QQmlJS.AST.Visitor):
       self._noteCreation(
           Codegen.OptionalChainState, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV48Compiler7Codegen18OptionalChainStateC1Ev'))
+              'ritual_ZN3QV48Compiler7Codegen18OptionalChainStateC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1021,8 +1026,9 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen6RValue13fromStackSlotEPS1_NS_4Mot'
-          'h9StackSlotE', CuteMixin._addressOf(codegen),
-          CuteMixin._valueOf(stackSlot))
+          'h9StackSlotE',
+          CuteMixin._addressOf(codegen), CuteMixin._valueOf(stackSlot),
+      )
       return Codegen.RValue._cuteOwning(address)
 
     @staticmethod
@@ -1055,7 +1061,8 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen6RValue15fromAccumulatorEPS1_',
-          CuteMixin._addressOf(codegen))
+          CuteMixin._addressOf(codegen),
+      )
       return Codegen.RValue._cuteOwning(address)
 
     @staticmethod
@@ -1090,7 +1097,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #      QV4::ReturnedValue value)
       address = Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen6RValue9fromConstEPS1_y',
-          CuteMixin._addressOf(codegen), value)
+          CuteMixin._addressOf(codegen), value,
+      )
       return Codegen.RValue._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1310,7 +1318,8 @@ class Codegen(QQmlJS.AST.Visitor):
       """
       #  QV4::Compiler::Codegen::RValue::RValue()
       self._noteCreation(Codegen.RValue, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Compiler7Codegen6RValueC1Ev'))
+          'QtQml', 'ritual_ZN3QV48Compiler7Codegen6RValueC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Codegen.RValue) -> None:
@@ -1334,7 +1343,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #      QV4::Compiler::Codegen::RValue &other)
       self._noteCreation(Codegen.RValue, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen6RValueC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1524,7 +1534,8 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen9Reference15fromAccumulatorEPS1_',
-          CuteMixin._addressOf(cg))
+          CuteMixin._addressOf(cg),
+      )
       return Codegen.Reference._cuteOwning(address)
 
     @staticmethod
@@ -1555,7 +1566,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #  Reference QV4::Compiler::Codegen::Reference::fromSuper(Codegen *cg)
       address = Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen9Reference9fromSuperEPS1_',
-          CuteMixin._addressOf(cg))
+          CuteMixin._addressOf(cg),
+      )
       return Codegen.Reference._cuteOwning(address)
 
     @staticmethod
@@ -1599,7 +1611,8 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen9Reference15fromScopedLocalEPS1_ii',
-          CuteMixin._addressOf(cg), index, scope)
+          CuteMixin._addressOf(cg), index, scope,
+      )
       return Codegen.Reference._cuteOwning(address)
 
     @staticmethod
@@ -1635,7 +1648,8 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen9Reference10fromImportEPS1_i',
-          CuteMixin._addressOf(cg), index)
+          CuteMixin._addressOf(cg), index,
+      )
       return Codegen.Reference._cuteOwning(address)
 
     @staticmethod
@@ -1672,7 +1686,8 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen9Reference8fromNameEPS1_RK7QString',
-          CuteMixin._addressOf(cg), name)
+          CuteMixin._addressOf(cg), name,
+      )
       return Codegen.Reference._cuteOwning(address)
 
     @staticmethod
@@ -1705,7 +1720,9 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen9Reference17fromSuperPropertyERKS2'
-          '_', CuteMixin._valueOf(property))
+          '_',
+          CuteMixin._valueOf(property),
+      )
       return Codegen.Reference._cuteOwning(address)
 
     @staticmethod
@@ -1742,7 +1759,8 @@ class Codegen(QQmlJS.AST.Visitor):
       address = Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen9Reference9fromConstEPS1_y',
-          CuteMixin._addressOf(cg), constant)
+          CuteMixin._addressOf(cg), constant,
+      )
       return Codegen.Reference._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2614,7 +2632,8 @@ class Codegen(QQmlJS.AST.Visitor):
       self._noteCreation(Codegen.Reference, lambda: Rituals.callFrom(
           'QtQml',
           'ritual_ZN3QV48Compiler7Codegen9ReferenceC1EPS1_NS2_4TypeE',
-          self._addressOf(cg), t.value))
+          self._addressOf(cg), t.value,
+      ))
 
     @overload()
     @overload(str)
@@ -2637,7 +2656,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #  QV4::Compiler::Codegen::Reference::Reference(const QString &name)
       self._noteCreation(Codegen.Reference, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen9ReferenceC1ERK7QString',
-          name))
+          name,
+      ))
 
     @overload(THIS)
     def __init__(self, a0: Codegen.Reference) -> None:
@@ -2659,7 +2679,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #  QV4::Compiler::Codegen::Reference::Reference(const Reference &a0)
       self._noteCreation(Codegen.Reference, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen9ReferenceC1ERKS2_',
-          self._valueOf(a0)))
+          self._valueOf(a0),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3194,7 +3215,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #  QV4::Compiler::Codegen::RegisterScope::RegisterScope(Codegen *cg)
       self._noteCreation(Codegen.RegisterScope, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen13RegisterScopeC1EPS1_',
-          self._addressOf(cg)))
+          self._addressOf(cg),
+      ))
 
     @overload(THIS)
     def __init__(self, other: Codegen.RegisterScope) -> None:
@@ -3218,7 +3240,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #      QV4::Compiler::Codegen::RegisterScope &other)
       self._noteCreation(Codegen.RegisterScope, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen13RegisterScopeC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3452,7 +3475,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #  QV4::Compiler::Codegen::Result::Result(const QString &name)
       self._noteCreation(Codegen.Result, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen6ResultC1ERK7QString',
-          name))
+          name,
+      ))
 
     @overload(THIS)
     def __init__(self, other: Codegen.Result) -> None:
@@ -3476,7 +3500,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #      QV4::Compiler::Codegen::Result &other)
       self._noteCreation(Codegen.Result, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen6ResultC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3835,7 +3860,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #      *cg, bool onoff)
       self._noteCreation(Codegen.TailCallBlocker, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen15TailCallBlockerC1EPS1_b',
-          self._addressOf(cg), onoff))
+          self._addressOf(cg), onoff,
+      ))
 
     @overload(THIS)
     def __init__(self, other: Codegen.TailCallBlocker) -> None:
@@ -3859,7 +3885,8 @@ class Codegen(QQmlJS.AST.Visitor):
       #      QV4::Compiler::Codegen::TailCallBlocker &other)
       self._noteCreation(Codegen.TailCallBlocker, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Codegen15TailCallBlockerC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4123,7 +4150,8 @@ class Codegen(QQmlJS.AST.Visitor):
       self._noteCreation(
           Codegen.VolatileMemoryLocations, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV48Compiler7Codegen23VolatileMemoryLocationsC1Ev'))
+              'ritual_ZN3QV48Compiler7Codegen23VolatileMemoryLocationsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Codegen.VolatileMemoryLocations) -> None:
@@ -4152,7 +4180,9 @@ class Codegen(QQmlJS.AST.Visitor):
           Codegen.VolatileMemoryLocations, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV48Compiler7Codegen23VolatileMemoryLocationsC1ERK'
-              'S2_', self._valueOf(other)))
+              'S2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4247,7 +4277,8 @@ class Codegen(QQmlJS.AST.Visitor):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Compiler7Codegen12isNameGlobalE14QAnyStringView',
-        name)
+        name,
+    )
 
   @staticmethod
   @overload(bool, str, WAIT['QV4.Value'])
@@ -4290,7 +4321,9 @@ class Codegen(QQmlJS.AST.Visitor):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Compiler7Codegen28generateNativeModuleUnitDataEbRK7Q'
-        'StringRKNS_5ValueE', debugMode, url, CuteMixin._valueOf(value))
+        'StringRKNS_5ValueE',
+        debugMode, url, CuteMixin._valueOf(value),
+    )
     return QV4.CompiledData.Unit._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5272,8 +5305,10 @@ class Codegen(QQmlJS.AST.Visitor):
     self._noteCreation(Codegen, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV48Compiler7CodegenC1EPNS0_15JSUnitGeneratorEbPNS0_23Co'
-        'degenWarningInterfaceEb', self._addressOf(jsUnitGenerator), strict,
-        self._addressOf(iface), storeSourceLocations))
+        'degenWarningInterfaceEb',
+        self._addressOf(jsUnitGenerator), strict, self._addressOf(iface),
+        storeSourceLocations,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

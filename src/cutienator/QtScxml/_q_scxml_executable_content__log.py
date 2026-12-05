@@ -89,8 +89,10 @@ class Log(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::Log::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent3Log4kindEv'))
+    return QScxmlExecutableContent.Instruction.InstructionType(
+        Rituals.callFrom(
+            'QtScxml', 'ritual_ZN23QScxmlExecutableContent3Log4kindEv',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,7 +227,8 @@ class Log(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::Log::Log()
     self._noteCreation(Log, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent3LogC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent3LogC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Log) -> None:
@@ -247,7 +250,8 @@ class Log(QScxmlExecutableContent.Instruction):
     #      &other)
     self._noteCreation(Log, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN23QScxmlExecutableContent3LogC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -99,7 +99,8 @@ class ClockManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ClockManager::ClockManager()
     self._noteCreation(ClockManager, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation12ClockManagerC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation12ClockManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

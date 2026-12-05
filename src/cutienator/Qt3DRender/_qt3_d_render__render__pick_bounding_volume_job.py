@@ -295,7 +295,8 @@ class PickBoundingVolumeJob(Qt3DRender.Render.AbstractPickingJob):
     #  Qt3DRender::Render::PickBoundingVolumeJob::PickBoundingVolumeJob()
     self._noteCreation(PickBoundingVolumeJob, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render21PickBoundingVolumeJobC1Ev'))
+        'ritual_ZN10Qt3DRender6Render21PickBoundingVolumeJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

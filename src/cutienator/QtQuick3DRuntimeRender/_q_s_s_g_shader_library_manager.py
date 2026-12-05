@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QHash, QSet
 from ..QtQuick3DUtils import QQsbCollection
 from . import QSSGShaderCache
 
@@ -51,8 +51,9 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   'loadPregeneratedShaderInfo', 'resolveIncludeFiles', 'getIncludeContents',
   'getShaderSource', 'getShaderMetaData'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QSSGShaderLibraryManager that
-  Python can read are attributes, 3 in all: 'm_vertShader', 'm_fragShader',
-  'm_preGeneratedShaderEntries'; see the section 'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'm_expandedFiles', 'm_metadata',
+  'm_vertShader', 'm_fragShader', 'm_preGeneratedShaderEntries'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,7 +110,8 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGShaderLibraryManager29getShaderCodeLibraryDirectory'
-        'Ev')
+        'Ev',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +131,8 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_expandedFiles = Field()
+  m_metadata = Field()
   m_vertShader = Field()
   m_fragShader = Field()
   m_preGeneratedShaderEntries = Field()
@@ -138,6 +142,38 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_expandedFiles.GET
+  def _getM_expandedFiles(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QSSGShaderLibraryManager::TPathDataMap
+    QSSGShaderLibraryManager::m_expandedFiles' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGShaderLibraryManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member TPathDataMap
+    #      QSSGShaderLibraryManager::m_expandedFiles
+    address = self.uglySide.call(
+        'ritual_get_24QSSGShaderLibraryManager15m_expandedFiles',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteInside(address, self)
+
+  @m_metadata.GET
+  def _getM_metadata(self) -> QHash[QByteArray, QSSGCustomShaderMetaData]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, QSSGCustomShaderMetaData>
+    QSSGShaderLibraryManager::m_metadata' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGShaderLibraryManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QByteArray, QSSGCustomShaderMetaData>
+    #      QSSGShaderLibraryManager::m_metadata
+    address = self.uglySide.call(
+        'ritual_get_24QSSGShaderLibraryManager10m_metadata',
+    )
+    from . import QSSGCustomShaderMetaData
+    return QHash[QByteArray, QSSGCustomShaderMetaData]._cuteInside(address, self)
 
   @m_vertShader.GET
   def _getM_vertShader(self) -> QByteArray:
@@ -211,6 +247,52 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_expandedFiles.SET
+  def _setM_expandedFiles(
+      self,
+      value: QHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderLibraryManager::TPathDataMap
+    QSSGShaderLibraryManager::m_expandedFiles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_expandedFiles', value, QHash[QByteArray, QByteArray])
+    #  writes the data member TPathDataMap
+    #      QSSGShaderLibraryManager::m_expandedFiles
+    self.uglySide.call(
+        'ritual_set_24QSSGShaderLibraryManager15m_expandedFiles',
+        self._valueOf(value),
+    )
+
+  @m_metadata.SET
+  def _setM_metadata(
+      self,
+      value: QHash[QByteArray, QSSGCustomShaderMetaData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, QSSGCustomShaderMetaData>
+    QSSGShaderLibraryManager::m_metadata'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGCustomShaderMetaData
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QSSGCustomShaderMetaData](value)
+    if not isinstance(value, QHash[QByteArray, QSSGCustomShaderMetaData]):
+      raise TypeException(
+          'm_metadata', value, QHash[QByteArray, QSSGCustomShaderMetaData])
+    #  writes the data member QHash<QByteArray, QSSGCustomShaderMetaData>
+    #      QSSGShaderLibraryManager::m_metadata
+    self.uglySide.call(
+        'ritual_set_24QSSGShaderLibraryManager10m_metadata',
+        self._valueOf(value),
+    )
 
   @m_vertShader.SET
   def _setM_vertShader(self, value: QByteArray) -> None:
@@ -339,7 +421,8 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderLibraryManager::QSSGShaderLibraryManager()
     self._noteCreation(QSSGShaderLibraryManager, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGShaderLibraryManagerC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGShaderLibraryManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

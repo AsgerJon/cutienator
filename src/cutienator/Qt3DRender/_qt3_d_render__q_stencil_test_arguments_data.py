@@ -276,8 +276,8 @@ class QStencilTestArgumentsData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QStencilTestArgumentsData::QStencilTestArgumentsData()
     self._noteCreation(QStencilTestArgumentsData, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender25QStencilTestArgumentsDataC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender25QStencilTestArgumentsDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStencilTestArgumentsData) -> None:
@@ -302,7 +302,8 @@ class QStencilTestArgumentsData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStencilTestArgumentsData, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender25QStencilTestArgumentsDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

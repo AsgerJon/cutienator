@@ -42,6 +42,18 @@
     ],
     "ritual_set_30QSSGShaderResourceMergeContext9viewCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext20m_nextFreeInLocation": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext20m_nextFreeInLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext21m_nextFreeOutLocation": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext21m_nextFreeOutLocation": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -13,6 +13,7 @@
     "ritual_ZN17QJSPrimitiveValue12AddOperators2opERK7QStringS3_": [
       "text", "text", "text"
     ],
-    "ritual_ZN17QJSPrimitiveValue12AddOperatorsC1Ev": ["address"]
+    "ritual_ZN17QJSPrimitiveValue12AddOperatorsC1Ev": ["address"],
+    "ritual_ZN17QJSPrimitiveValue12AddOperatorsD1Ev": ["nothing", "address"]
   }
 }

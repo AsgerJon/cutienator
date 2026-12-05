@@ -129,7 +129,8 @@ class QNonContiguousByteDevice(QObject):
     #      n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN24QNonContiguousByteDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -230,7 +230,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     #  DocumentModel::Node::Node(const XmlLocation &theLocation)
     self._noteCreation(Node, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel4NodeC1ERKNS_11XmlLocationE',
-        self._valueOf(theLocation)))
+        self._valueOf(theLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,7 +460,7 @@ class Node(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DocumentModel::Node *>': the list of DocumentModel::Node,
 #  which 'QList[Node]' gives. It is made here, so that there is one as soon
 #  as there can be a DocumentModel::Node.
-QList.createKind(
+QList.createSpecialization(
     Node, 'address',
     make='ritual_list_make_DocumentModel__Node_ptr',
     add='ritual_list_add_DocumentModel__Node_ptr',

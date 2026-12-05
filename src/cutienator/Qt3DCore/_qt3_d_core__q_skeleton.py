@@ -119,7 +119,8 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
     #  QString Qt3DCore::QSkeleton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QSkeleton2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,7 +253,8 @@ class QSkeleton(Qt3DCore.QAbstractSkeleton):
     #  Qt3DCore::QSkeleton::QSkeleton(Qt3DCore::QNode *parent)
     self._noteCreation(QSkeleton, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QSkeletonC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -211,7 +211,8 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgStyleProperty::QSvgStyleProperty()
     self._noteCreation(QSvgStyleProperty, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN17QSvgStylePropertyC1Ev'))
+        'QtSvg', 'ritual_ZN17QSvgStylePropertyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,7 +297,7 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSvgStyleProperty *>': the list of QSvgStyleProperty, which
 #  'QList[QSvgStyleProperty]' gives. It is made here, so that there is one as
 #  soon as there can be a QSvgStyleProperty.
-QList.createKind(
+QList.createSpecialization(
     QSvgStyleProperty, 'address',
     make='ritual_list_make_QSvgStyleProperty_ptr',
     add='ritual_list_add_QSvgStyleProperty_ptr',

@@ -448,7 +448,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
             lambda: Rituals.callFrom(
                 'QtGui',
                 'ritual_ZN20QFontDatabasePrivate15ApplicationFont10Properti'
-                'esC1Ev'))
+                'esC1Ev',
+            ))
 
       @overload(THIS)
       def __init__(
@@ -480,7 +481,9 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
             lambda: Rituals.callFrom(
                 'QtGui',
                 'ritual_ZN20QFontDatabasePrivate15ApplicationFont10Properti'
-                'esC1ERKS1_', self._valueOf(other)))
+                'esC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -507,7 +510,7 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     #  'QList[Properties]' gives. It is made here, so that there is one as
     #  soon as there can be a
     #  QFontDatabasePrivate::ApplicationFont::Properties.
-    QList.createKind(
+    QList.createSpecialization(
         Properties, 'value',
         make='ritual_list_make_QFontDatabasePrivate__ApplicationFont__Properties',
         add='ritual_list_add_QFontDatabasePrivate__ApplicationFont__Properties',
@@ -723,7 +726,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QFontDatabasePrivate.ApplicationFont, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN20QFontDatabasePrivate15ApplicationFontC1Ev'))
+              'ritual_ZN20QFontDatabasePrivate15ApplicationFontC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QFontDatabasePrivate.ApplicationFont) -> None:
@@ -749,7 +753,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
           QFontDatabasePrivate.ApplicationFont, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN20QFontDatabasePrivate15ApplicationFontC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,7 +780,7 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
   #  QFontDatabasePrivate::ApplicationFont, which 'QList[ApplicationFont]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QFontDatabasePrivate::ApplicationFont.
-  QList.createKind(
+  QList.createSpecialization(
       ApplicationFont, 'value',
       make='ritual_list_make_QFontDatabasePrivate__ApplicationFont',
       add='ritual_list_add_QFontDatabasePrivate__ApplicationFont',
@@ -804,7 +809,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QFontDatabasePrivate *QFontDatabasePrivate::instance()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QFontDatabasePrivate8instanceEv')
+        'QtGui', 'ritual_ZN20QFontDatabasePrivate8instanceEv',
+    )
     return QFontDatabasePrivate._cuteAt(address)
 
   @staticmethod
@@ -844,7 +850,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QFontDatabasePrivate13parseFontNameERK7QStringRS0_S3_',
-        name, foundry, family)
+        name, foundry, family,
+    )
     return Rituals.releaseText(foundry), Rituals.releaseText(family)
 
   @staticmethod
@@ -874,7 +881,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QFontDatabasePrivate22resolveFontFamilyAliasERK7QString',
-        family)
+        family,
+    )
 
   @staticmethod
   @overload(QFontDef, int)
@@ -914,7 +922,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     #      int script, bool preferScriptOverFamily)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN20QFontDatabasePrivate8findFontERK8QFontDefib',
-        CuteMixin._valueOf(request), script, preferScriptOverFamily)
+        CuteMixin._valueOf(request), script, preferScriptOverFamily,
+    )
     from . import QFontEngine
     return QFontEngine._cuteAt(address)
 
@@ -941,7 +950,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     #  void QFontDatabasePrivate::load(const QFontPrivate *d, int script)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN20QFontDatabasePrivate4loadEPK12QFontPrivatei',
-        CuteMixin._addressOf(d), script)
+        CuteMixin._addressOf(d), script,
+    )
 
   @staticmethod
   def ensureFontDatabase() -> Optional[QFontDatabasePrivate]:
@@ -961,7 +971,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QFontDatabasePrivate *QFontDatabasePrivate::ensureFontDatabase()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QFontDatabasePrivate18ensureFontDatabaseEv')
+        'QtGui', 'ritual_ZN20QFontDatabasePrivate18ensureFontDatabaseEv',
+    )
     return QFontDatabasePrivate._cuteAt(address)
 
   @staticmethod
@@ -1022,10 +1033,11 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QFontDatabasePrivate5matchEiRK8QFontDefRK7QStringS5_P10'
-        'QtFontDescRK5QListIiEPj', script, CuteMixin._valueOf(request),
-        family_name, foundry_name, desc,
+        'QtFontDescRK5QListIiEPj',
+        script, CuteMixin._valueOf(request), family_name, foundry_name, desc,
         CuteMixin._valueOf(blacklistedFamilies),
-        ctypes.addressof(resultingScore))
+        ctypes.addressof(resultingScore),
+    )
     return given, resultingScore.value
 
   @staticmethod
@@ -1116,10 +1128,11 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QFontDatabasePrivate11bestFoundryEijiPK12QtFontFamilyRK'
-        '7QStringN11QtFontStyle3KeyEicP10QtFontDescS5_', script, score,
-        styleStrategy, CuteMixin._addressOf(family), foundry_name,
-        CuteMixin._valueOf(styleKey), pixelSize, pitch.encode('latin-1'),
-        desc, styleName)
+        '7QStringN11QtFontStyle3KeyEicP10QtFontDescS5_',
+        script, score, styleStrategy, CuteMixin._addressOf(family),
+        foundry_name, CuteMixin._valueOf(styleKey), pixelSize,
+        pitch.encode('latin-1'), desc, styleName,
+    )
 
   @staticmethod
   @overload(
@@ -1197,10 +1210,11 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QFontDatabasePrivate16loadSingleEngineEiRK8QFontDefP12Q'
-        'tFontFamilyP13QtFontFoundryP11QtFontStyleP10QtFontSize', script,
-        CuteMixin._valueOf(request), CuteMixin._addressOf(family),
+        'tFontFamilyP13QtFontFoundryP11QtFontStyleP10QtFontSize',
+        script, CuteMixin._valueOf(request), CuteMixin._addressOf(family),
         CuteMixin._addressOf(foundry), CuteMixin._addressOf(style),
-        CuteMixin._addressOf(size))
+        CuteMixin._addressOf(size),
+    )
     from . import QFontEngine
     return QFontEngine._cuteAt(address)
 
@@ -1280,10 +1294,11 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN20QFontDatabasePrivate10loadEngineEiRK8QFontDefP12QtFontF'
-        'amilyP13QtFontFoundryP11QtFontStyleP10QtFontSize', script,
-        CuteMixin._valueOf(request), CuteMixin._addressOf(family),
+        'amilyP13QtFontFoundryP11QtFontStyleP10QtFontSize',
+        script, CuteMixin._valueOf(request), CuteMixin._addressOf(family),
         CuteMixin._addressOf(foundry), CuteMixin._addressOf(style),
-        CuteMixin._addressOf(size))
+        CuteMixin._addressOf(size),
+    )
     from . import QFontEngine
     return QFontEngine._cuteAt(address)
 
@@ -1457,7 +1472,8 @@ class QFontDatabasePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QFontDatabasePrivate::QFontDatabasePrivate()
     self._noteCreation(QFontDatabasePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QFontDatabasePrivateC1Ev'))
+        'QtGui', 'ritual_ZN20QFontDatabasePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

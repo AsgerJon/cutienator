@@ -126,8 +126,9 @@ class QTextTable(QTextFrame):
     """
     #  QString QTextTable::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QTextTable2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN10QTextTable2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,7 +400,8 @@ class QTextTable(QTextFrame):
     #  QTextTable::QTextTable(QTextDocument *doc)
     self._noteCreation(QTextTable, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QTextTableC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -337,7 +337,8 @@ class QQmlListModel(QAbstractListModel):
       """
       #  QQmlListModel::ElementSync::ElementSync()
       self._noteCreation(QQmlListModel.ElementSync, lambda: Rituals.callFrom(
-          'QtQmlModels', 'ritual_ZN13QQmlListModel11ElementSyncC1Ev'))
+          'QtQmlModels', 'ritual_ZN13QQmlListModel11ElementSyncC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlListModel.ElementSync) -> None:
@@ -360,7 +361,8 @@ class QQmlListModel(QAbstractListModel):
       #      QQmlListModel::ElementSync &other)
       self._noteCreation(QQmlListModel.ElementSync, lambda: Rituals.callFrom(
           'QtQmlModels', 'ritual_ZN13QQmlListModel11ElementSyncC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +428,8 @@ class QQmlListModel(QAbstractListModel):
     #  QString QQmlListModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN13QQmlListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(THIS)
@@ -457,7 +460,8 @@ class QQmlListModel(QAbstractListModel):
     #  QQmlListModel *QQmlListModel::createWithOwner(QQmlListModel *newOwner)
     address = Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN13QQmlListModel15createWithOwnerEPS_',
-        CuteMixin._addressOf(newOwner))
+        CuteMixin._addressOf(newOwner),
+    )
     return QQmlListModel._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1087,7 +1091,8 @@ class QQmlListModel(QAbstractListModel):
     #  QQmlListModel::QQmlListModel(QObject *parent)
     self._noteCreation(QQmlListModel, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN13QQmlListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(THIS, QQmlListModelWorkerAgent)
   @overload(THIS, NoneType)
@@ -1121,7 +1126,8 @@ class QQmlListModel(QAbstractListModel):
     self._noteCreation(QQmlListModel, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN13QQmlListModelC1EPS_P24QQmlListModelWorkerAgent',
-        self._addressOf(orig), self._addressOf(agent)))
+        self._addressOf(orig), self._addressOf(agent),
+    ))
 
   @overload(THIS, ListModel, WAIT['QV4.ExecutionEngine'])
   @overload(THIS, ListModel, NoneType)
@@ -1185,8 +1191,10 @@ class QQmlListModel(QAbstractListModel):
     self._noteCreation(QQmlListModel, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN13QQmlListModelC1EPKS_P9ListModelPN3QV415ExecutionEngineE'
-        'P7QObject', self._addressOf(owner), self._addressOf(data),
-        self._addressOf(engine), self._addressOf(parent, 'QObject')))
+        'P7QObject',
+        self._addressOf(owner), self._addressOf(data),
+        self._addressOf(engine), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1364,7 +1372,8 @@ class QQmlListModel(QAbstractListModel):
     #  bool QQmlListModel::sync(QQmlListModel *src, QQmlListModel *target)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN13QQmlListModel4syncEPS_S0_',
-        CuteMixin._addressOf(src), CuteMixin._addressOf(target))
+        CuteMixin._addressOf(src), CuteMixin._addressOf(target),
+    )
 
   def agent(self) -> Optional[QQmlListModelWorkerAgent]:
     """

@@ -68,3 +68,14 @@ void ritual_set_14QXmlAttributes9Attribute5value(
     const QString *value) {
   self->value = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QXmlAttributes::Attribute::~Attribute()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QXmlAttributes9AttributeD1Ev(
+    QXmlAttributes::Attribute *self) {
+  delete self;
+}

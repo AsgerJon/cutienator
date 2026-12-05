@@ -1070,7 +1070,8 @@ class QNormalDiffuseMapMaterialPrivate(Qt3DRender.QMaterialPrivate):
     self._noteCreation(
         QNormalDiffuseMapMaterialPrivate, lambda: Rituals.callFrom(
             'Qt3DExtras',
-            'ritual_ZN10Qt3DExtras32QNormalDiffuseMapMaterialPrivateC1Ev'))
+            'ritual_ZN10Qt3DExtras32QNormalDiffuseMapMaterialPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

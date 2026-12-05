@@ -131,7 +131,8 @@ class QSGContextPlugin(QObject, QSGContextFactoryInterface):
     #  QString QSGContextPlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGContextPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,7 +242,8 @@ class QSGContextPlugin(QObject, QSGContextFactoryInterface):
     #  QSGContextPlugin::QSGContextPlugin(QObject *parent)
     self._noteCreation(QSGContextPlugin, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGContextPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

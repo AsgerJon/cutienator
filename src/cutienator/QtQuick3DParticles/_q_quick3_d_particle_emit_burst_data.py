@@ -247,7 +247,8 @@ class QQuick3DParticleEmitBurstData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuick3DParticleEmitBurstData, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
-            'ritual_ZN29QQuick3DParticleEmitBurstDataC1Ev'))
+            'ritual_ZN29QQuick3DParticleEmitBurstDataC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DParticleEmitBurstData) -> None:
@@ -272,7 +273,8 @@ class QQuick3DParticleEmitBurstData(CuteMixin, metaclass=MetaCute):
         QQuick3DParticleEmitBurstData, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN29QQuick3DParticleEmitBurstDataC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,7 +301,7 @@ class QQuick3DParticleEmitBurstData(CuteMixin, metaclass=MetaCute):
 #  QQuick3DParticleEmitBurstData, which
 #  'QList[QQuick3DParticleEmitBurstData]' gives. It is made here, so that
 #  there is one as soon as there can be a QQuick3DParticleEmitBurstData.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DParticleEmitBurstData, 'value',
     make='ritual_list_make_QQuick3DParticleEmitBurstData',
     add='ritual_list_add_QQuick3DParticleEmitBurstData',

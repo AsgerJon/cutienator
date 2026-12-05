@@ -419,7 +419,8 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
     """
     #  QExtendedInformation::QExtendedInformation()
     self._noteCreation(QExtendedInformation, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QExtendedInformationC1Ev'))
+        'QtGui', 'ritual_ZN20QExtendedInformationC1Ev',
+    ))
 
   @overload(QFileInfo)
   def __init__(self, info: QFileInfo) -> None:
@@ -441,7 +442,8 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
     #  QExtendedInformation::QExtendedInformation(const QFileInfo &info)
     self._noteCreation(QExtendedInformation, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20QExtendedInformationC1ERK9QFileInfo',
-        self._valueOf(info)))
+        self._valueOf(info),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QExtendedInformation) -> None:
@@ -464,7 +466,8 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QExtendedInformation, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20QExtendedInformationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

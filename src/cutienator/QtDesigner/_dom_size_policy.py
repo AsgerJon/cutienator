@@ -598,7 +598,8 @@ class DomSizePolicy(CuteMixin, metaclass=MetaCute):
     """
     #  DomSizePolicy::DomSizePolicy()
     self._noteCreation(DomSizePolicy, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN13DomSizePolicyC1Ev'))
+        'QtDesigner', 'ritual_ZN13DomSizePolicyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

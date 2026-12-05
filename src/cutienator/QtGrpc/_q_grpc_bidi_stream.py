@@ -198,8 +198,8 @@ class QGrpcBidiStream(QGrpcOperation):
       #  QGrpcBidiStream::PrivateConstructor::PrivateConstructor()
       self._noteCreation(
           QGrpcBidiStream.PrivateConstructor, lambda: Rituals.callFrom(
-              'QtGrpc',
-              'ritual_ZN15QGrpcBidiStream18PrivateConstructorC1Ev'))
+              'QtGrpc', 'ritual_ZN15QGrpcBidiStream18PrivateConstructorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGrpcBidiStream.PrivateConstructor) -> None:
@@ -225,7 +225,8 @@ class QGrpcBidiStream(QGrpcOperation):
           QGrpcBidiStream.PrivateConstructor, lambda: Rituals.callFrom(
               'QtGrpc',
               'ritual_ZN15QGrpcBidiStream18PrivateConstructorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,7 +292,8 @@ class QGrpcBidiStream(QGrpcOperation):
     #  QString QGrpcBidiStream::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN15QGrpcBidiStream2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

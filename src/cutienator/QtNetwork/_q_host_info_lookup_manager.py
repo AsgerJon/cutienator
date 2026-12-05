@@ -296,7 +296,8 @@ class QHostInfoLookupManager(CuteMixin, metaclass=MetaCute):
     """
     #  QHostInfoLookupManager::QHostInfoLookupManager()
     self._noteCreation(QHostInfoLookupManager, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN22QHostInfoLookupManagerC1Ev'))
+        'QtNetwork', 'ritual_ZN22QHostInfoLookupManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

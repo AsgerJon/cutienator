@@ -211,7 +211,8 @@ class QQuickPathData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPathData::QQuickPathData()
     self._noteCreation(QQuickPathData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickPathDataC1Ev'))
+        'QtQuick', 'ritual_ZN14QQuickPathDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickPathData) -> None:
@@ -230,7 +231,8 @@ class QQuickPathData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPathData::QQuickPathData(const QQuickPathData &other)
     self._noteCreation(QQuickPathData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickPathDataC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN14QQuickPathDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

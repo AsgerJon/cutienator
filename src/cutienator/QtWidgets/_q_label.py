@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QHash
 from . import QFrame, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -149,8 +149,9 @@ class QLabel(QFrame):
     """
     #  QString QLabel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN6QLabel2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN6QLabel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -856,7 +857,8 @@ class QLabel(QFrame):
     self._noteCreation(QLabel, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN6QLabelC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value))
+        self._addressOf(parent), f.value,
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -894,7 +896,8 @@ class QLabel(QFrame):
     self._noteCreation(QLabel, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN6QLabelC1ERK7QStringP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        text, self._addressOf(parent), f.value))
+        text, self._addressOf(parent), f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1227,3 +1230,19 @@ class QLabel(QFrame):
         "QLabel::setResourceProvider(const QTextDocument::ResourceProvider "
         "&provider)': names 'QTextDocument::ResourceProvider', which has no "
         "cute class yet.")
+
+
+#  Qt's 'QHash<QLabel *, QString>', which 'QHash[QLabel, str]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
+    QLabel, str, 'text',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QLabel_ptr_QString',
+    put='ritual_map_put_QHash_QLabel_ptr_QString',
+    size='ritual_map_size_QHash_QLabel_ptr_QString',
+    key='ritual_map_key_QHash_QLabel_ptr_QString',
+    value='ritual_map_value_QHash_QLabel_ptr_QString',
+    has='ritual_map_has_QHash_QLabel_ptr_QString',
+    get='ritual_map_get_QHash_QLabel_ptr_QString',
+    drop='ritual_map_drop_QHash_QLabel_ptr_QString',
+)

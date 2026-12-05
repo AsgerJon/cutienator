@@ -127,7 +127,8 @@ class QQuickScreenCapture(QScreenCapture):
     #  QString QQuickScreenCapture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimediaQuick', 'ritual_ZN19QQuickScreenCapture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,7 +230,8 @@ class QQuickScreenCapture(QScreenCapture):
     #  QQuickScreenCapture::QQuickScreenCapture(QObject *parent)
     self._noteCreation(QQuickScreenCapture, lambda: Rituals.callFrom(
         'QtMultimediaQuick', 'ritual_ZN19QQuickScreenCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

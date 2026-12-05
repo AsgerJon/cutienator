@@ -83,3 +83,30 @@ extern "C" Q_DECL_EXPORT
 QGeoTiledMapTileContainerNode *ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev() {
   return new CuteQGeoTiledMapTileContainerNode();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/QtQuick>
+#include <QtQuick/qsgimagenode.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QGeoTileSpec, QSGImageNode *>
+//      QGeoTiledMapTileContainerNode::tiles
+extern "C" Q_DECL_EXPORT
+QHash<QGeoTileSpec, QSGImageNode *> *ritual_get_29QGeoTiledMapTileContainerNode5tiles(
+    QGeoTiledMapTileContainerNode *self) {
+  return &self->tiles;
+}
+
+//  writes the data member QHash<QGeoTileSpec, QSGImageNode *>
+//      QGeoTiledMapTileContainerNode::tiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGeoTiledMapTileContainerNode5tiles(
+    QGeoTiledMapTileContainerNode *self,
+    const QHash<QGeoTileSpec, QSGImageNode *> *value) {
+  self->tiles = *value;
+}

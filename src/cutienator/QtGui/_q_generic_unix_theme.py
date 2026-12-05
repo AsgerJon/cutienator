@@ -98,7 +98,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QStringList QGenericUnixTheme::xdgIconThemePaths()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme17xdgIconThemePathsEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme17xdgIconThemePathsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -128,7 +129,8 @@ class QGenericUnixTheme(QPlatformTheme):
     #      &name)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN17QGenericUnixTheme15createUnixThemeERK7QString',
-        name)
+        name,
+    )
     return QPlatformTheme._cuteAt(address)
 
   @staticmethod
@@ -146,7 +148,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QStringList QGenericUnixTheme::themeNames()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme10themeNamesEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme10themeNamesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -165,7 +168,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QStringList QGenericUnixTheme::iconFallbackPaths()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme17iconFallbackPathsEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme17iconFallbackPathsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -178,7 +182,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  bool QGenericUnixTheme::isDBusGlobalMenuAvailable()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme25isDBusGlobalMenuAvailableEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme25isDBusGlobalMenuAvailableEv',
+    )
 
   @staticmethod
   def mouseCursorTheme() -> str:
@@ -196,7 +201,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QString QGenericUnixTheme::mouseCursorTheme()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme16mouseCursorThemeEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme16mouseCursorThemeEv',
+    )
 
   @staticmethod
   def mouseCursorSize() -> QSize:
@@ -214,7 +220,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QSize QGenericUnixTheme::mouseCursorSize()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme15mouseCursorSizeEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme15mouseCursorSizeEv',
+    )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -234,7 +241,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QList<QSize> QGenericUnixTheme::availableXdgFileIconSizes()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme25availableXdgFileIconSizesEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme25availableXdgFileIconSizesEv',
+    )
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 
@@ -248,7 +256,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  bool QGenericUnixTheme::shouldUseDBusTray()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixTheme17shouldUseDBusTrayEv')
+        'QtGui', 'ritual_ZN17QGenericUnixTheme17shouldUseDBusTrayEv',
+    )
 
   @staticmethod
   @overload(QFileInfo)
@@ -275,7 +284,8 @@ class QGenericUnixTheme(QPlatformTheme):
     #  QIcon QGenericUnixTheme::xdgFileIcon(const QFileInfo &fileInfo)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN17QGenericUnixTheme11xdgFileIconERK9QFileInfo',
-        CuteMixin._valueOf(fileInfo))
+        CuteMixin._valueOf(fileInfo),
+    )
     from . import QIcon
     return QIcon._cuteOwning(address)
 
@@ -459,7 +469,8 @@ class QGenericUnixTheme(QPlatformTheme):
     self._noteCreation(QGenericUnixTheme, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QGenericUnixThemeC1EP24QGenericUnixThemePrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -472,7 +483,8 @@ class QGenericUnixTheme(QPlatformTheme):
     """
     #  QGenericUnixTheme::QGenericUnixTheme()
     self._noteCreation(QGenericUnixTheme, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QGenericUnixThemeC1Ev'))
+        'QtGui', 'ritual_ZN17QGenericUnixThemeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

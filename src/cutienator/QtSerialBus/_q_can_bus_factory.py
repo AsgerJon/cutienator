@@ -204,7 +204,8 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QCanBusFactory::QCanBusFactory()
     self._noteCreation(QCanBusFactory, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN14QCanBusFactoryC1Ev'))
+        'QtSerialBus', 'ritual_ZN14QCanBusFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

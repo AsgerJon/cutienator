@@ -462,3 +462,18 @@ QV4::ReturnedValue ritual_ZN3QV415RegExpPrototype4execEPNS_15ExecutionEngineEPKN
     const QV4::String *s) {
   return QV4::RegExpPrototype::exec(engine, o, s);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ReturnedValue QV4::RegExpPrototype::method_split(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV415RegExpPrototype12method_splitEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::RegExpPrototype::method_split(a0, thisObject, argv, argc);
+}

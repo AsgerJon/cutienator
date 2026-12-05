@@ -226,3 +226,26 @@ void ritual_set_20QLottieFreeFormShape11m_vertexMap(
     const QHash<int, QJsonObject> *value) {
   self->m_vertexMap = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<VertexInfo>
+//      QLottieFreeFormShape::m_vertexList
+extern "C" Q_DECL_EXPORT
+QList<QLottieFreeFormShape::VertexInfo> *ritual_get_20QLottieFreeFormShape12m_vertexList(
+    QLottieFreeFormShape *self) {
+  return &self->m_vertexList;
+}
+
+//  writes the data member QList<VertexInfo>
+//      QLottieFreeFormShape::m_vertexList
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLottieFreeFormShape12m_vertexList(
+    QLottieFreeFormShape *self,
+    const QList<QLottieFreeFormShape::VertexInfo> *value) {
+  self->m_vertexList = *value;
+}

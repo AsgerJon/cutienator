@@ -152,7 +152,8 @@ class QQuickPauseAnimationPrivate(QQuickAbstractAnimationPrivate):
     """
     #  QQuickPauseAnimationPrivate::QQuickPauseAnimationPrivate()
     self._noteCreation(QQuickPauseAnimationPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN27QQuickPauseAnimationPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN27QQuickPauseAnimationPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

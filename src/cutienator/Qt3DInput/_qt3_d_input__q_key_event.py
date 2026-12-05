@@ -119,7 +119,8 @@ class QKeyEvent(QObject):
     #  QString Qt3DInput::QKeyEvent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput9QKeyEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,8 +369,9 @@ class QKeyEvent(QObject):
     self._noteCreation(QKeyEvent, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput9QKeyEventC1EN6QEvent4TypeEi6QFlagsIN2Qt16Keybo'
-        'ardModifierEERK7QStringbt', type.value, key, modifiers.value, text,
-        autorep, count))
+        'ardModifierEERK7QStringbt',
+        type.value, key, modifiers.value, text, autorep, count,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

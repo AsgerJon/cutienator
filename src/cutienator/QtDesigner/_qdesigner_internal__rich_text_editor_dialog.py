@@ -169,7 +169,8 @@ class RichTextEditorDialog(QDialog):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20RichTextEditorDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,8 +516,9 @@ class RichTextEditorDialog(QDialog):
     self._noteCreation(RichTextEditorDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20RichTextEditorDialogC1EP28QDesigner'
-        'FormEditorInterfaceP7QWidget', self._addressOf(core),
-        self._addressOf(parent)))
+        'FormEditorInterfaceP7QWidget',
+        self._addressOf(core), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

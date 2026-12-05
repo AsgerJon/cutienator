@@ -20,7 +20,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QList, QObject, QSet
+from ..QtCore import QHash, QList, QObject, QSet
 from . import QtQuick3DXr
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1266,11 +1266,29 @@ class QQuick3DXrSpatialAnchor(QObject):
 #  QQuick3DXrSpatialAnchor, which 'QList[QQuick3DXrSpatialAnchor]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QQuick3DXrSpatialAnchor.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DXrSpatialAnchor, 'address',
     make='ritual_list_make_QQuick3DXrSpatialAnchor_ptr',
     add='ritual_list_add_QQuick3DXrSpatialAnchor_ptr',
     size='ritual_list_size_QQuick3DXrSpatialAnchor_ptr',
     at='ritual_list_at_QQuick3DXrSpatialAnchor_ptr',
     drop='ritual_list_drop_QQuick3DXrSpatialAnchor_ptr',
+)
+
+
+#  Qt's 'QHash<QUuid, QQuick3DXrSpatialAnchor *>', which 'QHash[QUuid,
+#  QQuick3DXrSpatialAnchor]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+from ..QtCore import QUuid
+QHash.createSpecialization(
+    QUuid, QQuick3DXrSpatialAnchor, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
+    put='ritual_map_put_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
+    size='ritual_map_size_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
+    key='ritual_map_key_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
+    value='ritual_map_value_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
+    has='ritual_map_has_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
+    get='ritual_map_get_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
+    drop='ritual_map_drop_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr',
 )

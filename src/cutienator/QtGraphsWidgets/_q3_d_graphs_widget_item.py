@@ -210,7 +210,8 @@ class Q3DGraphsWidgetItem(QObject):
     #  QString Q3DGraphsWidgetItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN19Q3DGraphsWidgetItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1974,8 +1975,9 @@ class Q3DGraphsWidgetItem(QObject):
     self._noteCreation(Q3DGraphsWidgetItem, lambda: Rituals.callFrom(
         'QtGraphsWidgets',
         'ritual_ZN19Q3DGraphsWidgetItemC1ER26Q3DGraphsWidgetItemPrivateP7QO'
-        'bjectRK7QString', self._addressOf(dd),
-        self._addressOf(parent, 'QObject'), graph))
+        'bjectRK7QString',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'), graph,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

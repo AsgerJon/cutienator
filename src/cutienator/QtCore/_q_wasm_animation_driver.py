@@ -131,7 +131,8 @@ class QWasmAnimationDriver(QAnimationDriver):
     #  QString QWasmAnimationDriver::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN20QWasmAnimationDriver2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,7 +331,8 @@ class QWasmAnimationDriver(QAnimationDriver):
     #      *unifiedTimer)
     self._noteCreation(QWasmAnimationDriver, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QWasmAnimationDriverC1EP13QUnifiedTimer',
-        self._addressOf(unifiedTimer)))
+        self._addressOf(unifiedTimer),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

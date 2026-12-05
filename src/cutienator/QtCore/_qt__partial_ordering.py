@@ -194,7 +194,9 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN2QteqENS_16partial_orderingEN9QtPrivate25CompareAgainstLi'
-        'teralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        'teralZeroE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload(THIS)
   def __eq__(self, rhs: partial_ordering) -> bool:
@@ -214,7 +216,8 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     #  bool operator==(partial_ordering lhs, partial_ordering rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN2QteqENS_16partial_orderingES0_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -246,7 +249,9 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN2QtneENS_16partial_orderingEN9QtPrivate25CompareAgainstLi'
-        'teralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        'teralZeroE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload(THIS)
   def __ne__(self, rhs: partial_ordering) -> bool:
@@ -266,7 +271,8 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(partial_ordering lhs, partial_ordering rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN2QtneENS_16partial_orderingES0_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -297,7 +303,9 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN2QtltENS_16partial_orderingEN9QtPrivate25CompareAgainstLi'
-        'teralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        'teralZeroE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -329,7 +337,9 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN2QtleENS_16partial_orderingEN9QtPrivate25CompareAgainstLi'
-        'teralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        'teralZeroE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -360,7 +370,9 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN2QtgtENS_16partial_orderingEN9QtPrivate25CompareAgainstLi'
-        'teralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        'teralZeroE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -392,7 +404,9 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN2QtgeENS_16partial_orderingEN9QtPrivate25CompareAgainstLi'
-        'teralZeroE', CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        'teralZeroE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -426,7 +440,8 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     #  Qt::partial_ordering::partial_ordering(QtPrivate::Ordering order)
     self._noteCreation(partial_ordering, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN2Qt16partial_orderingC1EN9QtPrivate8OrderingE',
-        order.value))
+        order.value,
+    ))
 
   @overload(QtPrivate.Uncomparable)
   def __init__(self, order: QtPrivate.Uncomparable) -> None:
@@ -448,7 +463,8 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     self._noteCreation(partial_ordering, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN2Qt16partial_orderingC1EN9QtPrivate12UncomparableE',
-        order.value))
+        order.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: partial_ordering) -> None:
@@ -471,7 +487,8 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(partial_ordering, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN2Qt16partial_orderingC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

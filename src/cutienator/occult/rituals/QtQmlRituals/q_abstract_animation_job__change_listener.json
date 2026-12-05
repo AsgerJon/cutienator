@@ -22,6 +22,9 @@
     ],
     "ritual_set_21QAbstractAnimationJob14ChangeListener5types": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN21QAbstractAnimationJob14ChangeListenerD1Ev": [
+      "nothing", "address"
     ]
   }
 }

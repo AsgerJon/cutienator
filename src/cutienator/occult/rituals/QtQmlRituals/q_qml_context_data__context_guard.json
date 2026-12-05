@@ -26,6 +26,7 @@
     ],
     "ritual_set_15QQmlContextData12ContextGuard10m_bindings": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN15QQmlContextData12ContextGuardD1Ev": ["nothing", "address"]
   }
 }

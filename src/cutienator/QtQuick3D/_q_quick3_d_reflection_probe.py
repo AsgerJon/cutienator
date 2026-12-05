@@ -206,7 +206,8 @@ class QQuick3DReflectionProbe(QQuick3DNode):
     #      n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN23QQuick3DReflectionProbe2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1099,7 +1100,8 @@ class QQuick3DReflectionProbe(QQuick3DNode):
     #  QQuick3DReflectionProbe::QQuick3DReflectionProbe(QQuick3DNode *parent)
     self._noteCreation(QQuick3DReflectionProbe, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN23QQuick3DReflectionProbeC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

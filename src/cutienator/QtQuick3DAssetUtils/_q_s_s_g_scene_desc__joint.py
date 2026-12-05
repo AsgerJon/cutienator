@@ -126,7 +126,8 @@ class Joint(QSSGSceneDesc.Node):
     """
     #  QSSGSceneDesc::Joint::Joint()
     self._noteCreation(Joint, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5JointC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5JointC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Joint) -> None:
@@ -146,7 +147,8 @@ class Joint(QSSGSceneDesc.Node):
     #  QSSGSceneDesc::Joint::Joint(const QSSGSceneDesc::Joint &other)
     self._noteCreation(Joint, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5JointC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

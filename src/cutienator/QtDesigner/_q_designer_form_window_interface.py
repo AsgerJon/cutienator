@@ -185,7 +185,8 @@ class QDesignerFormWindowInterface(QWidget):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN28QDesignerFormWindowInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -219,7 +220,8 @@ class QDesignerFormWindowInterface(QWidget):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN28QDesignerFormWindowInterface14findFormWindowEP7QWidget',
-        CuteMixin._addressOf(w))
+        CuteMixin._addressOf(w),
+    )
     return QDesignerFormWindowInterface._cuteAt(address)
 
   @staticmethod
@@ -253,7 +255,8 @@ class QDesignerFormWindowInterface(QWidget):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN28QDesignerFormWindowInterface14findFormWindowEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     return QDesignerFormWindowInterface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -4,6 +4,9 @@
     "QtGrpc/qgrpcstream.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QGrpcServerStream18PrivateConstructorC1Ev": ["address"]
+    "ritual_ZN17QGrpcServerStream18PrivateConstructorC1Ev": ["address"],
+    "ritual_ZN17QGrpcServerStream18PrivateConstructorD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

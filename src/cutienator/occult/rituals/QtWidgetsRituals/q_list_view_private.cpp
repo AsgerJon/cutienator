@@ -2682,3 +2682,30 @@ QList<QItemViewPaintPair> *ritual_own_ZNK16QListViewPrivate19draggablePaintPairs
 
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+
+//  reads the data member QSet<QPersistentModelIndex>
+//      QListViewPrivate::hiddenRows
+extern "C" Q_DECL_EXPORT
+QSet<QPersistentModelIndex> *ritual_get_16QListViewPrivate10hiddenRows(
+    QListViewPrivate *self) {
+  return &self->hiddenRows;
+}
+
+//  writes the data member QSet<QPersistentModelIndex>
+//      QListViewPrivate::hiddenRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QListViewPrivate10hiddenRows(
+    QListViewPrivate *self,
+    const QSet<QPersistentModelIndex> *value) {
+  self->hiddenRows = *value;
+}
+
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(listview)

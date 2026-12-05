@@ -131,7 +131,8 @@ class QBoundingVolume(Qt3DCore.QComponent):
     #      int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QBoundingVolume2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,7 +412,8 @@ class QBoundingVolume(Qt3DCore.QComponent):
     #  Qt3DCore::QBoundingVolume::QBoundingVolume(Qt3DCore::QNode *parent)
     self._noteCreation(QBoundingVolume, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QBoundingVolumeC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DCore.QBoundingVolumePrivate'])
   @overload(WAIT['Qt3DCore.QBoundingVolumePrivate'], Qt3DCore.QNode)
@@ -445,7 +447,9 @@ class QBoundingVolume(Qt3DCore.QComponent):
     self._noteCreation(QBoundingVolume, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QBoundingVolumeC1ERNS_22QBoundingVolumePrivate'
-        'EPNS_5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'EPNS_5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

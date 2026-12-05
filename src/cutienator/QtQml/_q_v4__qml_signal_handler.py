@@ -86,7 +86,8 @@ class QmlSignalHandler(QV4.Object):
     """
     #  const QV4::VTable *QV4::QmlSignalHandler::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV416QmlSignalHandler12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV416QmlSignalHandler12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -121,7 +122,9 @@ class QmlSignalHandler(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416QmlSignalHandler16defaultPrototypeEPNS_15ExecutionE'
-        'ngineE', CuteMixin._addressOf(e))
+        'ngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -146,7 +149,8 @@ class QmlSignalHandler(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416QmlSignalHandler14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -169,7 +173,8 @@ class QmlSignalHandler(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416QmlSignalHandler9initProtoEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(v4))
+        CuteMixin._addressOf(v4),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

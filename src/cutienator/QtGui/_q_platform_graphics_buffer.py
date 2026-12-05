@@ -160,7 +160,8 @@ class QPlatformGraphicsBuffer(QObject):
     #      n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN23QPlatformGraphicsBuffer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,7 +546,8 @@ class QPlatformGraphicsBuffer(QObject):
     self._noteCreation(QPlatformGraphicsBuffer, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN23QPlatformGraphicsBufferC1ERK5QSizeRK12QPixelFormat',
-        self._valueOf(size), self._valueOf(format)))
+        self._valueOf(size), self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

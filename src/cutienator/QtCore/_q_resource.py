@@ -103,7 +103,8 @@ class QResource(CuteMixin, metaclass=MetaCute):
     #      QString &resourceRoot)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QResource16registerResourceERK7QStringS2_',
-        rccFilename, resourceRoot)
+        rccFilename, resourceRoot,
+    )
 
   @staticmethod
   @overload(object)
@@ -134,7 +135,8 @@ class QResource(CuteMixin, metaclass=MetaCute):
     rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QResource16registerResourceEPKhRK7QString',
-        rccData[0], resourceRoot)
+        rccData[0], resourceRoot,
+    )
 
   @staticmethod
   @overload(str)
@@ -160,7 +162,8 @@ class QResource(CuteMixin, metaclass=MetaCute):
     #      QString &resourceRoot)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QResource18unregisterResourceERK7QStringS2_',
-        rccFilename, resourceRoot)
+        rccFilename, resourceRoot,
+    )
 
   @staticmethod
   @overload(object)
@@ -191,7 +194,8 @@ class QResource(CuteMixin, metaclass=MetaCute):
     rccData = CuteMixin._memoryOf(rccData, ctypes.c_ubyte, False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QResource18unregisterResourceEPKhRK7QString',
-        rccData[0], resourceRoot)
+        rccData[0], resourceRoot,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,8 +482,9 @@ class QResource(CuteMixin, metaclass=MetaCute):
       from . import QLocale
       locale = QLocale()
     self._noteCreation(QResource, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QResourceC1ERK7QStringRK7QLocale', file,
-        self._valueOf(locale)))
+        'QtCore', 'ritual_ZN9QResourceC1ERK7QStringRK7QLocale',
+        file, self._valueOf(locale),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -84,6 +84,12 @@
     ],
     "ritual_set_26QStatusNotifierItemAdaptor10m_trayIcon": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK26QStatusNotifierItemAdaptor19attentionIconPixmapEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK26QStatusNotifierItemAdaptor10iconPixmapEv": [
+      "address", "address"
     ]
   }
 }

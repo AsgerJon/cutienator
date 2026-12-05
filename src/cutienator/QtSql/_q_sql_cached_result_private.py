@@ -303,7 +303,8 @@ class QSqlCachedResultPrivate(QSqlResultPrivate):
     #      QSqlCachedResultPrivate &other)
     self._noteCreation(QSqlCachedResultPrivate, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN23QSqlCachedResultPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

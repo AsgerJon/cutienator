@@ -124,6 +124,28 @@
     ],
     "ritual_ZN15QNetworkRequest26doSetIntervalBetweenProbesENSt6chrono8durationIiSt5ratioILl1ELl1EEEE": [
       "nothing", "address", "long long"
+    ],
+    "ritual_map_make_QHash_QNetworkRequest__Attribute_QVariant": ["address"],
+    "ritual_map_put_QHash_QNetworkRequest__Attribute_QVariant": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QHash_QNetworkRequest__Attribute_QVariant": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QNetworkRequest__Attribute_QVariant": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QNetworkRequest__Attribute_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QNetworkRequest__Attribute_QVariant": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QHash_QNetworkRequest__Attribute_QVariant": [
+      "address", "address", "int"
+    ],
+    "ritual_map_drop_QHash_QNetworkRequest__Attribute_QVariant": [
+      "nothing", "address"
     ]
   }
 }

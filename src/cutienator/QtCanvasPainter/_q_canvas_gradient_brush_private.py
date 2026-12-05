@@ -227,7 +227,8 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
           lambda: Rituals.callFrom(
               'QtCanvasPainter',
               'ritual_ZN27QCanvasGradientBrushPrivate19QCanvasGradientDataC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -259,7 +260,9 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
           lambda: Rituals.callFrom(
               'QtCanvasPainter',
               'ritual_ZN27QCanvasGradientBrushPrivate19QCanvasGradientDataC'
-              '1ERKS0_', self._valueOf(other)))
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +319,8 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN27QCanvasGradientBrushPrivate3getERK15QCanvasGradient',
-        CuteMixin._valueOf(gradient))
+        CuteMixin._valueOf(gradient),
+    )
     return QCanvasGradientBrushPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,7 +636,9 @@ class QCanvasGradientBrushPrivate(QCanvasBrushPrivate):
     self._noteCreation(QCanvasGradientBrushPrivate, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN27QCanvasGradientBrushPrivateC1EN12QCanvasBrush9BrushType'
-        'E', type.value))
+        'E',
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

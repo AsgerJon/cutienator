@@ -378,7 +378,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZeqRK15QCanvasGradientS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -408,7 +409,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZneRK15QCanvasGradientS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -442,7 +444,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QCanvasGradient &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_Zls6QDebugRK15QCanvasGradient',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -471,7 +474,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QCanvasGradient &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK15QCanvasGradient',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -508,7 +512,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN15QCanvasGradientC1EN12QCanvasBrush9BrushTypeE',
-        type.value))
+        type.value,
+    ))
 
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -529,7 +534,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     #  QCanvasGradient::QCanvasGradient(const QCanvasBrush &brush)
     self._noteCreation(QCanvasGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN15QCanvasGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush)))
+        self._valueOf(brush),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasGradient) -> None:
@@ -550,7 +556,8 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
     #  QCanvasGradient::QCanvasGradient(const QCanvasGradient &a0)
     self._noteCreation(QCanvasGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN15QCanvasGradientC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

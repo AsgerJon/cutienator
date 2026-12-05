@@ -509,7 +509,8 @@ class QPieModelMapperPrivate(QObjectPrivate):
     """
     #  QPieModelMapperPrivate::QPieModelMapperPrivate()
     self._noteCreation(QPieModelMapperPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN22QPieModelMapperPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN22QPieModelMapperPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

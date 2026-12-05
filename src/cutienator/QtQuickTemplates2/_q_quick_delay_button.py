@@ -132,7 +132,8 @@ class QQuickDelayButton(QQuickAbstractButton):
     #  QString QQuickDelayButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickDelayButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +333,8 @@ class QQuickDelayButton(QQuickAbstractButton):
     #  QQuickDelayButton::QQuickDelayButton(QQuickItem *parent)
     self._noteCreation(QQuickDelayButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickDelayButtonC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

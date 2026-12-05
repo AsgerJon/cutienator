@@ -98,7 +98,8 @@ class SetObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV49SetObject16defaultPrototypeEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -120,7 +121,8 @@ class SetObject(QV4.Object):
     #  void QV4::SetObject::virtualDestroy(QV4::Heap::Base *b)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49SetObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

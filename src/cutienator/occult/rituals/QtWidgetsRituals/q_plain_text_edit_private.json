@@ -157,6 +157,15 @@
     ],
     "ritual_set_21QPlainTextEditPrivate20placeholderTextShown": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN21QPlainTextEditPrivate16adjustScrollbarsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QPlainTextEditPrivate16relayoutDocumentEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QPlainTextEditPrivate6appendERK7QStringN2Qt10TextFormatE": [
+      "nothing", "address", "text", "int"
     ]
   }
 }

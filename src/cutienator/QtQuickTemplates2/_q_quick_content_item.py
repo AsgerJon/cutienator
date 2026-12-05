@@ -119,7 +119,8 @@ class QQuickContentItem(QQuickItem):
     #  QString QQuickContentItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickContentItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,7 +200,8 @@ class QQuickContentItem(QQuickItem):
     #  QQuickContentItem::QQuickContentItem(QQuickItem *parent)
     self._noteCreation(QQuickContentItem, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickContentItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QObject, QQuickItem)
   @overload(QObject, NoneType)
@@ -234,7 +236,8 @@ class QQuickContentItem(QQuickItem):
     self._noteCreation(QQuickContentItem, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN17QQuickContentItemC1EPK7QObjectP10QQuickItem',
-        self._addressOf(scope, 'QObject'), self._addressOf(parent)))
+        self._addressOf(scope, 'QObject'), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

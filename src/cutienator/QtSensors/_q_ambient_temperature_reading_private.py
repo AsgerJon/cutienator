@@ -168,7 +168,8 @@ class QAmbientTemperatureReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QAmbientTemperatureReadingPrivate::QAmbientTemperatureReadingPrivate()
     self._noteCreation(
         QAmbientTemperatureReadingPrivate, lambda: Rituals.callFrom(
-            'QtSensors', 'ritual_ZN33QAmbientTemperatureReadingPrivateC1Ev'))
+            'QtSensors', 'ritual_ZN33QAmbientTemperatureReadingPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QAmbientTemperatureReadingPrivate) -> None:
@@ -195,7 +196,8 @@ class QAmbientTemperatureReadingPrivate(CuteMixin, metaclass=MetaCute):
         QAmbientTemperatureReadingPrivate, lambda: Rituals.callFrom(
             'QtSensors',
             'ritual_ZN33QAmbientTemperatureReadingPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

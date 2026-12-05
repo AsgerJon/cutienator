@@ -119,7 +119,8 @@ class CursorSelectionState(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::CursorSelectionState::CursorSelectionState()
     self._noteCreation(CursorSelectionState, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal20CursorSelectionStateC1Ev'))
+        'ritual_ZN18qdesigner_internal20CursorSelectionStateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

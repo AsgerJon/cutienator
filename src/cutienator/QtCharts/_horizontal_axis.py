@@ -215,7 +215,8 @@ class HorizontalAxis(CartesianChartAxis):
         'QtCharts',
         'ritual_ZN14HorizontalAxisC1EP13QAbstractAxisP13QGraphicsItemb',
         self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis))
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

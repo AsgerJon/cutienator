@@ -175,7 +175,8 @@ class QQmlRoleFilterPrivate(QQmlFilterBasePrivate):
     """
     #  QQmlRoleFilterPrivate::QQmlRoleFilterPrivate()
     self._noteCreation(QQmlRoleFilterPrivate, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN21QQmlRoleFilterPrivateC1Ev'))
+        'QtQmlModels', 'ritual_ZN21QQmlRoleFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

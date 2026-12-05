@@ -154,7 +154,8 @@ class QQmlSorterBase(QObject):
     #  QString QQmlSorterBase::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN14QQmlSorterBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,7 +417,8 @@ class QQmlSorterBase(QObject):
     self._noteCreation(QQmlSorterBase, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN14QQmlSorterBaseC1EP21QQmlSorterBasePrivateP7QObject',
-        self._addressOf(privObj), self._addressOf(parent, 'QObject')))
+        self._addressOf(privObj), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,7 +587,7 @@ class QQmlSorterBase(QObject):
 #  Qt's 'QList<QQmlSorterBase *>': the list of QQmlSorterBase, which
 #  'QList[QQmlSorterBase]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlSorterBase.
-QList.createKind(
+QList.createSpecialization(
     QQmlSorterBase, 'address',
     make='ritual_list_make_QQmlSorterBase_ptr',
     add='ritual_list_add_QQmlSorterBase_ptr',

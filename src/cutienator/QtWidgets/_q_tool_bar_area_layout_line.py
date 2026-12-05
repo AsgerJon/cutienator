@@ -292,7 +292,8 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
     """
     #  QToolBarAreaLayoutLine::QToolBarAreaLayoutLine()
     self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutLineC1Ev'))
+        'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutLineC1Ev',
+    ))
 
   @overload(Qt.Orientation)
   def __init__(self, orientation: Qt.Orientation) -> None:
@@ -315,7 +316,8 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN22QToolBarAreaLayoutLineC1EN2Qt11OrientationE',
-        orientation.value))
+        orientation.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QToolBarAreaLayoutLine) -> None:
@@ -338,7 +340,8 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
     #      QToolBarAreaLayoutLine &other)
     self._noteCreation(QToolBarAreaLayoutLine, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutLineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,7 +381,7 @@ class QToolBarAreaLayoutLine(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QToolBarAreaLayoutLine>': the list of QToolBarAreaLayoutLine,
 #  which 'QList[QToolBarAreaLayoutLine]' gives. It is made here, so that
 #  there is one as soon as there can be a QToolBarAreaLayoutLine.
-QList.createKind(
+QList.createSpecialization(
     QToolBarAreaLayoutLine, 'value',
     make='ritual_list_make_QToolBarAreaLayoutLine',
     add='ritual_list_add_QToolBarAreaLayoutLine',

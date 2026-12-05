@@ -142,3 +142,47 @@ void ritual_set_24QSSGRenderShaderMetadata11InputOutput4flat(
     bool value) {
   self->flat = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGRenderShaderMetadata::InputOutput>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderShaderMetadata::InputOutput> *ritual_list_make_QSSGRenderShaderMetadata__InputOutput() {
+  return new QList<QSSGRenderShaderMetadata::InputOutput>();
+}
+
+//  void QList<QSSGRenderShaderMetadata::InputOutput>::append(const
+//      QSSGRenderShaderMetadata::InputOutput &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGRenderShaderMetadata__InputOutput(
+    QList<QSSGRenderShaderMetadata::InputOutput> *self,
+    const QSSGRenderShaderMetadata::InputOutput *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGRenderShaderMetadata::InputOutput>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGRenderShaderMetadata__InputOutput(
+    const QList<QSSGRenderShaderMetadata::InputOutput> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderShaderMetadata::InputOutput
+//      &QList<QSSGRenderShaderMetadata::InputOutput>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderMetadata::InputOutput *ritual_list_at_QSSGRenderShaderMetadata__InputOutput(
+    const QList<QSSGRenderShaderMetadata::InputOutput> *self,
+    long long index) {
+  return new QSSGRenderShaderMetadata::InputOutput(self->at(index));
+}
+
+//  QList<QSSGRenderShaderMetadata::InputOutput>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGRenderShaderMetadata__InputOutput(
+    QList<QSSGRenderShaderMetadata::InputOutput> *self) {
+  delete self;
+}

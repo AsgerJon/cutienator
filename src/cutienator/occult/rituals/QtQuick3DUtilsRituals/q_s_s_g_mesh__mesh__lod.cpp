@@ -71,3 +71,45 @@ void ritual_set_8QSSGMesh4Mesh3Lod8distance(
     float value) {
   self->distance = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGMesh::Mesh::Lod>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::Mesh::Lod> *ritual_list_make_QSSGMesh__Mesh__Lod() {
+  return new QList<QSSGMesh::Mesh::Lod>();
+}
+
+//  void QList<QSSGMesh::Mesh::Lod>::append(const QSSGMesh::Mesh::Lod &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGMesh__Mesh__Lod(
+    QList<QSSGMesh::Mesh::Lod> *self,
+    const QSSGMesh::Mesh::Lod *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGMesh::Mesh::Lod>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGMesh__Mesh__Lod(
+    const QList<QSSGMesh::Mesh::Lod> *self) {
+  return self->size();
+}
+
+//  const QSSGMesh::Mesh::Lod &QList<QSSGMesh::Mesh::Lod>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::Lod *ritual_list_at_QSSGMesh__Mesh__Lod(
+    const QList<QSSGMesh::Mesh::Lod> *self,
+    long long index) {
+  return new QSSGMesh::Mesh::Lod(self->at(index));
+}
+
+//  QList<QSSGMesh::Mesh::Lod>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGMesh__Mesh__Lod(QList<QSSGMesh::Mesh::Lod> *self) {
+  delete self;
+}

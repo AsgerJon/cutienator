@@ -119,7 +119,8 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN18QQmlPluginImporter19truncateToDirectoryERK7QString',
-        qmldirFilePath)
+        qmldirFilePath,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,9 +321,10 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlPluginImporter, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN18QQmlPluginImporterC1ERK7QString13QTypeRevisionPK27QQmlT'
-        'ypeLoaderQmldirContentP14QQmlTypeLoaderP5QListI9QQmlErrorE', uri,
-        self._valueOf(version), self._addressOf(qmldir),
-        self._addressOf(typeLoader), errors))
+        'ypeLoaderQmldirContentP14QQmlTypeLoaderP5QListI9QQmlErrorE',
+        uri, self._valueOf(version), self._addressOf(qmldir),
+        self._addressOf(typeLoader), errors,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

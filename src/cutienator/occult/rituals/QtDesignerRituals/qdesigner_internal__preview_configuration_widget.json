@@ -32,6 +32,12 @@
     ],
     "ritual_ZN18qdesigner_internal26PreviewConfigurationWidget15slotSkinChangedEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN18qdesigner_internal26PreviewConfigurationWidget11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetD1Ev": [
+      "nothing", "address"
     ]
   }
 }

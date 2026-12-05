@@ -337,3 +337,43 @@ void ritual_set_24QNetworkDiskCachePrivate16currentCacheSize(
 
 #endif  // QT_CONFIG(networkdiskcache)
 #endif  // QT_CONFIG(networkdiskcache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qiodevice.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(networkdiskcache)
+#if QT_CONFIG(networkdiskcache)
+
+//  bool QNetworkDiskCachePrivate::removeFile(const QString &file)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN24QNetworkDiskCachePrivate10removeFileERK7QString(
+    QNetworkDiskCachePrivate *self,
+    const QString *file) {
+  return self->removeFile(*file);
+}
+
+//  reads the data member QHash<QIODevice *, QCacheItem *>
+//      QNetworkDiskCachePrivate::inserting
+extern "C" Q_DECL_EXPORT
+QHash<QIODevice *, QCacheItem *> *ritual_get_24QNetworkDiskCachePrivate9inserting(
+    QNetworkDiskCachePrivate *self) {
+  return &self->inserting;
+}
+
+//  writes the data member QHash<QIODevice *, QCacheItem *>
+//      QNetworkDiskCachePrivate::inserting
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNetworkDiskCachePrivate9inserting(
+    QNetworkDiskCachePrivate *self,
+    const QHash<QIODevice *, QCacheItem *> *value) {
+  self->inserting = *value;
+}
+
+#endif  // QT_CONFIG(networkdiskcache)
+#endif  // QT_CONFIG(networkdiskcache)

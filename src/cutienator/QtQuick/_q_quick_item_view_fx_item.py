@@ -624,8 +624,10 @@ class QQuickItemViewFxItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickItemViewFxItem, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickItemViewFxItemC1EP10QQuickItembP24QQuickItemChang'
-        'eListener', self._addressOf(item), ownItem,
-        self._addressOf(changeListener, 'QQuickItemChangeListener')))
+        'eListener',
+        self._addressOf(item), ownItem, self._addressOf(changeListener,
+        'QQuickItemChangeListener'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

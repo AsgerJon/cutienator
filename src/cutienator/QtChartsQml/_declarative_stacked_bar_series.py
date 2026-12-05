@@ -151,7 +151,8 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
     #      int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN27DeclarativeStackedBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -186,8 +187,9 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN27DeclarativeStackedBarSeries20appendSeriesChildrenEP16QQ'
-        'mlListPropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'mlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,7 +423,8 @@ class DeclarativeStackedBarSeries(QStackedBarSeries, QQmlParserStatus):
     self._noteCreation(DeclarativeStackedBarSeries, lambda: Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN27DeclarativeStackedBarSeriesC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

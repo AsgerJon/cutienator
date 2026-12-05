@@ -60,3 +60,78 @@ void ritual_set_18QPixmapStylePixmap7margins(
     const QMargins *value) {
   self->margins = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>:
+//      QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>()
+extern "C" Q_DECL_EXPORT
+QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *ritual_map_make_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap() {
+  return new QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>();
+}
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
+    QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self,
+    QPixmapStyle::ControlPixmap key,
+    const QPixmapStylePixmap *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
+    const QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self) {
+  return self->size();
+}
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QPixmapStyle::ControlPixmap ritual_map_key_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
+    const QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QPixmapStylePixmap *ritual_map_value_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
+    const QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self,
+    long long index) {
+  return new QPixmapStylePixmap(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>: contains(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
+    const QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self,
+    QPixmapStyle::ControlPixmap key) {
+  return self->contains(key);
+}
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QPixmapStylePixmap *ritual_map_get_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
+    const QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self,
+    QPixmapStyle::ControlPixmap key) {
+  return new QPixmapStylePixmap(self->value(key));
+}
+
+//  QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
+    QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self) {
+  delete self;
+}

@@ -232,3 +232,28 @@ void ritual_set_24QSGMaterialShaderPrivate17masterUniformData(
     const QByteArray *value) {
   self->masterUniformData = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QShader::Stage, QString>
+//      QSGMaterialShaderPrivate::shaderFileNames
+extern "C" Q_DECL_EXPORT
+QHash<QShader::Stage, QString> *ritual_get_24QSGMaterialShaderPrivate15shaderFileNames(
+    QSGMaterialShaderPrivate *self) {
+  return &self->shaderFileNames;
+}
+
+//  writes the data member QHash<QShader::Stage, QString>
+//      QSGMaterialShaderPrivate::shaderFileNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate15shaderFileNames(
+    QSGMaterialShaderPrivate *self,
+    const QHash<QShader::Stage, QString> *value) {
+  self->shaderFileNames = *value;
+}

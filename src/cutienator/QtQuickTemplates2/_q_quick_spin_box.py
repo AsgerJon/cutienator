@@ -153,7 +153,8 @@ class QQuickSpinBox(QQuickControl):
     #  QString QQuickSpinBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickSpinBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,7 +444,8 @@ class QQuickSpinBox(QQuickControl):
     #  QQuickSpinBox::QQuickSpinBox(QQuickItem *parent)
     self._noteCreation(QQuickSpinBox, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN13QQuickSpinBoxC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

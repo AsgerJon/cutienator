@@ -133,7 +133,8 @@ class QFrameGraphNodeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QFrameGraphNodeForeign::QFrameGraphNodeForeign()
     self._noteCreation(QFrameGraphNodeForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN22QFrameGraphNodeForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN22QFrameGraphNodeForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFrameGraphNodeForeign) -> None:
@@ -156,7 +157,8 @@ class QFrameGraphNodeForeign(CuteMixin, metaclass=MetaCute):
     #      QFrameGraphNodeForeign &other)
     self._noteCreation(QFrameGraphNodeForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN22QFrameGraphNodeForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

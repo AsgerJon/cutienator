@@ -720,3 +720,26 @@ void ritual_set_20QCoapProtocolPrivate15ackRandomFactor(
     double value) {
   self->ackRandomFactor = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member CoapExchangeMap QCoapProtocolPrivate::exchangeMap
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, CoapExchangeData> *ritual_get_20QCoapProtocolPrivate11exchangeMap(
+    QCoapProtocolPrivate *self) {
+  return &self->exchangeMap;
+}
+
+//  writes the data member CoapExchangeMap QCoapProtocolPrivate::exchangeMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCoapProtocolPrivate11exchangeMap(
+    QCoapProtocolPrivate *self,
+    const QMap<QByteArray, CoapExchangeData> *value) {
+  self->exchangeMap = *value;
+}

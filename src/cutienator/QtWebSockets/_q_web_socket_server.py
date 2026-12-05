@@ -174,7 +174,8 @@ class QWebSocketServer(QObject):
     #  QString QWebSocketServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebSockets', 'ritual_ZN16QWebSocketServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,7 +730,8 @@ class QWebSocketServer(QObject):
     self._noteCreation(QWebSocketServer, lambda: Rituals.callFrom(
         'QtWebSockets',
         'ritual_ZN16QWebSocketServerC1ERK7QStringNS_7SslModeEP7QObject',
-        serverName, secureMode.value, self._addressOf(parent, 'QObject')))
+        serverName, secureMode.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

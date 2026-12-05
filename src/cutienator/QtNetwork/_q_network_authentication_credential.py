@@ -232,7 +232,8 @@ class QNetworkAuthenticationCredential(CuteMixin, metaclass=MetaCute):
     #  QNetworkAuthenticationCredential::QNetworkAuthenticationCredential()
     self._noteCreation(
         QNetworkAuthenticationCredential, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN32QNetworkAuthenticationCredentialC1Ev'))
+            'QtNetwork', 'ritual_ZN32QNetworkAuthenticationCredentialC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkAuthenticationCredential) -> None:
@@ -259,7 +260,8 @@ class QNetworkAuthenticationCredential(CuteMixin, metaclass=MetaCute):
         QNetworkAuthenticationCredential, lambda: Rituals.callFrom(
             'QtNetwork',
             'ritual_ZN32QNetworkAuthenticationCredentialC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

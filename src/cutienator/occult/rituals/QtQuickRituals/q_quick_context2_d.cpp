@@ -2451,3 +2451,37 @@ QList<QString> *ritual_own_ZNK15QQuickContext2D12contextNamesEv(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qurl.h>
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  bool QQuickContext2D::isPointInPath(qreal x, qreal y) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK15QQuickContext2D13isPointInPathEdd(
+    const QQuickContext2D *self,
+    qreal x,
+    qreal y) {
+  return self->isPointInPath(x, y);
+}
+
+//  QQmlRefPointer<QQuickCanvasPixmap> QQuickContext2D::createPixmap(const
+//      QUrl &url, QSizeF sourceSize)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQuickCanvasPixmap> *ritual_ZN15QQuickContext2D12createPixmapERK4QUrl6QSizeF(
+    QQuickContext2D *self,
+    const QUrl *url,
+    const QSizeF *sourceSize) {
+  return new QQmlRefPointer<QQuickCanvasPixmap>(
+      self->createPixmap(
+          *url,
+          *sourceSize));
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

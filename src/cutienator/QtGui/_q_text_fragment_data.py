@@ -178,7 +178,8 @@ class QTextFragmentData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFragmentData::QTextFragmentData()
     self._noteCreation(QTextFragmentData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextFragmentDataC1Ev'))
+        'QtGui', 'ritual_ZN17QTextFragmentDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextFragmentData) -> None:
@@ -199,8 +200,8 @@ class QTextFragmentData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFragmentData::QTextFragmentData(const QTextFragmentData &other)
     self._noteCreation(QTextFragmentData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextFragmentDataC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QTextFragmentDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

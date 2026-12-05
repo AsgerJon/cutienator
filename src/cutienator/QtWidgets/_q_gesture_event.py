@@ -459,7 +459,8 @@ class QGestureEvent(QEvent):
     #  QGestureEvent::QGestureEvent(const QList<QGesture *> &gestures)
     self._noteCreation(QGestureEvent, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGestureEventC1ERK5QListIP8QGestureE',
-        self._valueOf(gestures)))
+        self._valueOf(gestures),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGestureEvent) -> None:
@@ -478,8 +479,8 @@ class QGestureEvent(QEvent):
     """
     #  QGestureEvent::QGestureEvent(const QGestureEvent &other)
     self._noteCreation(QGestureEvent, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QGestureEventC1ERKS_',
-        self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN13QGestureEventC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

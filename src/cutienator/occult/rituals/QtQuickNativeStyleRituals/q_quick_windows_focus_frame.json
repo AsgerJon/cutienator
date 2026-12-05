@@ -28,6 +28,12 @@
       "address",
       "address",
       "address"
+    ],
+    "ritual_ZN23QQuickWindowsFocusFrame11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN23QQuickWindowsFocusFrame11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

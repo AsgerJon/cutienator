@@ -130,7 +130,8 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
     return Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput23QAbstractPhysicalDevice2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,7 +417,8 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
     self._noteCreation(QAbstractPhysicalDevice, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput23QAbstractPhysicalDeviceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'])
   @overload(WAIT['Qt3DInput.QAbstractPhysicalDevicePrivate'], Qt3DCore.QNode)
@@ -451,8 +453,9 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
     self._noteCreation(QAbstractPhysicalDevice, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput23QAbstractPhysicalDeviceC1ERNS_30QAbstractPhys'
-        'icalDevicePrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'icalDevicePrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

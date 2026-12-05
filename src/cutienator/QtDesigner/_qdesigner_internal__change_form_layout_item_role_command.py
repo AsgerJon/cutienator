@@ -133,7 +133,8 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
         'QtDesigner',
         'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand18po'
         'ssibleOperationsEP28QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w))
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -177,7 +178,8 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
         'QtDesigner',
         'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand19ma'
         'nagedFormLayoutOfEP28QDesignerFormEditorInterfaceP7QWidget',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(w))
+        CuteMixin._addressOf(core), CuteMixin._addressOf(w),
+    )
     from ..QtWidgets import QFormLayout
     return QFormLayout._cuteAt(address)
 
@@ -210,7 +212,9 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
     return ChangeFormLayoutItemRoleCommand.Operation(Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand16re'
-        'verseOperationENS0_9OperationE', op.value))
+        'verseOperationENS0_9OperationE',
+        op.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,9 +320,10 @@ class ChangeFormLayoutItemRoleCommand(qdesigner_internal.QDesignerFormWindowComm
     self._noteCreation(
         ChangeFormLayoutItemRoleCommand, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommandC'
-            '1EP' '28QDesignerFormWindowInterface',
-            self._addressOf(formWindow)))
+            'ritual_ZN18qdesigner_internal31ChangeFormLayoutItemRoleCommand'
+            'C1EP28QDesignerFormWindowInterface',
+            self._addressOf(formWindow),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

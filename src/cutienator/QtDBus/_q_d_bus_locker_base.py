@@ -131,7 +131,9 @@ class QDBusLockerBase(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtDBus',
         'ritual_ZN15QDBusLockerBase18reportThreadActionEiiP22QDBusConnectio'
-        'nPrivate', a0, a1, CuteMixin._addressOf(a2))
+        'nPrivate',
+        a0, a1, CuteMixin._addressOf(a2),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,7 +199,8 @@ class QDBusLockerBase(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusLockerBase::QDBusLockerBase()
     self._noteCreation(QDBusLockerBase, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusLockerBaseC1Ev'))
+        'QtDBus', 'ritual_ZN15QDBusLockerBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusLockerBase) -> None:
@@ -217,7 +220,8 @@ class QDBusLockerBase(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusLockerBase::QDBusLockerBase(const QDBusLockerBase &other)
     self._noteCreation(QDBusLockerBase, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusLockerBaseC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN15QDBusLockerBaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

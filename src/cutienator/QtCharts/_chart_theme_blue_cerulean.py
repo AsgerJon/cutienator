@@ -129,7 +129,8 @@ class ChartThemeBlueCerulean(ChartTheme):
     """
     #  ChartThemeBlueCerulean::ChartThemeBlueCerulean()
     self._noteCreation(ChartThemeBlueCerulean, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN22ChartThemeBlueCeruleanC1Ev'))
+        'QtCharts', 'ritual_ZN22ChartThemeBlueCeruleanC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeBlueCerulean) -> None:
@@ -152,7 +153,8 @@ class ChartThemeBlueCerulean(ChartTheme):
     #      ChartThemeBlueCerulean &other)
     self._noteCreation(ChartThemeBlueCerulean, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN22ChartThemeBlueCeruleanC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

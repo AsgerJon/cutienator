@@ -130,3 +130,54 @@ void ritual_set_28QQuick3DParticleLineParticle8LineData6length(
     float value) {
   self->length = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QQuick3DParticleLineParticle::LineData::~LineData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QQuick3DParticleLineParticle8LineDataD1Ev(
+    QQuick3DParticleLineParticle::LineData *self) {
+  delete self;
+}
+
+//  QList<QQuick3DParticleLineParticle::LineData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleLineParticle::LineData> *ritual_list_make_QQuick3DParticleLineParticle__LineData() {
+  return new QList<QQuick3DParticleLineParticle::LineData>();
+}
+
+//  void QList<QQuick3DParticleLineParticle::LineData>::append(const
+//      QQuick3DParticleLineParticle::LineData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleLineParticle__LineData(
+    QList<QQuick3DParticleLineParticle::LineData> *self,
+    const QQuick3DParticleLineParticle::LineData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DParticleLineParticle::LineData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleLineParticle__LineData(
+    const QList<QQuick3DParticleLineParticle::LineData> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleLineParticle::LineData
+//      &QList<QQuick3DParticleLineParticle::LineData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleLineParticle::LineData *ritual_list_at_QQuick3DParticleLineParticle__LineData(
+    const QList<QQuick3DParticleLineParticle::LineData> *self,
+    long long index) {
+  return new QQuick3DParticleLineParticle::LineData(self->at(index));
+}
+
+//  QList<QQuick3DParticleLineParticle::LineData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleLineParticle__LineData(
+    QList<QQuick3DParticleLineParticle::LineData> *self) {
+  delete self;
+}

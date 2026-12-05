@@ -117,3 +117,29 @@ void ritual_set_14QShaderPrivate4desc(
     const QShaderDescription *value) {
   self->desc = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/rhi/qshader.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<QShaderKey, QShaderCode>
+//      QShaderPrivate::shaders
+extern "C" Q_DECL_EXPORT
+QMap<QShaderKey, QShaderCode> *ritual_get_14QShaderPrivate7shaders(
+    QShaderPrivate *self) {
+  return &self->shaders;
+}
+
+//  writes the data member QMap<QShaderKey, QShaderCode>
+//      QShaderPrivate::shaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShaderPrivate7shaders(
+    QShaderPrivate *self,
+    const QMap<QShaderKey, QShaderCode> *value) {
+  self->shaders = *value;
+}

@@ -450,7 +450,8 @@ class QModbusDevicePrivate(QObjectPrivate):
     """
     #  QModbusDevicePrivate::QModbusDevicePrivate()
     self._noteCreation(QModbusDevicePrivate, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN20QModbusDevicePrivateC1Ev'))
+        'QtSerialBus', 'ritual_ZN20QModbusDevicePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

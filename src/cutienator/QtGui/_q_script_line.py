@@ -557,7 +557,8 @@ class QScriptLine(CuteMixin, metaclass=MetaCute):
     """
     #  QScriptLine::QScriptLine()
     self._noteCreation(QScriptLine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QScriptLineC1Ev'))
+        'QtGui', 'ritual_ZN11QScriptLineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScriptLine) -> None:
@@ -576,7 +577,8 @@ class QScriptLine(CuteMixin, metaclass=MetaCute):
     """
     #  QScriptLine::QScriptLine(const QScriptLine &other)
     self._noteCreation(QScriptLine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QScriptLineC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QScriptLineC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -602,7 +604,7 @@ class QScriptLine(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QScriptLine>': the list of QScriptLine, which
 #  'QList[QScriptLine]' gives. It is made here, so that there is one as soon
 #  as there can be a QScriptLine. Qt has a name of its own for it.
-QScriptLineArray = QList.createKind(
+QScriptLineArray = QList.createSpecialization(
     QScriptLine, 'value',
     name='QScriptLineArray',
     make='ritual_list_make_QScriptLine',

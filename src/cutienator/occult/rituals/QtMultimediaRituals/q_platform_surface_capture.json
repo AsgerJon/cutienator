@@ -99,6 +99,12 @@
     ],
     "ritual_set_23QPlatformSurfaceCapture18m_ignoreDropShadow": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPlatformSurfaceCapture11m_frameRate": [
+      "address", "address"
+    ],
+    "ritual_set_23QPlatformSurfaceCapture11m_frameRate": [
+      "nothing", "address", "address"
     ]
   }
 }

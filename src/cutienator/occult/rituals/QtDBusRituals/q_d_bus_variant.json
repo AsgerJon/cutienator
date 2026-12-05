@@ -31,6 +31,24 @@
     "ritual_map_drop_QMap_QString_QDBusVariant": ["nothing", "address"],
     "ritual_ZN12QDBusVariantC1ERKS_": ["address", "address"],
     "ritual_get_12QDBusVariant9m_variant": ["address", "address"],
-    "ritual_set_12QDBusVariant9m_variant": ["nothing", "address", "address"]
+    "ritual_set_12QDBusVariant9m_variant": ["nothing", "address", "address"],
+    "ritual_map_make_QMap_quint16_QDBusVariant": ["address"],
+    "ritual_map_put_QMap_quint16_QDBusVariant": [
+      "nothing", "address", "unsigned short", "address"
+    ],
+    "ritual_map_size_QMap_quint16_QDBusVariant": ["long long", "address"],
+    "ritual_map_key_QMap_quint16_QDBusVariant": [
+      "unsigned short", "address", "long long"
+    ],
+    "ritual_map_value_QMap_quint16_QDBusVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_quint16_QDBusVariant": [
+      "bool", "address", "unsigned short"
+    ],
+    "ritual_map_get_QMap_quint16_QDBusVariant": [
+      "address", "address", "unsigned short"
+    ],
+    "ritual_map_drop_QMap_quint16_QDBusVariant": ["nothing", "address"]
   }
 }

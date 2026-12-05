@@ -228,7 +228,8 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     #      QQmltcObjectCreationHelper *base, qsizetype localOffset)
     self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN26QQmltcObjectCreationHelperC1EPKS_x',
-        self._addressOf(base), localOffset))
+        self._addressOf(base), localOffset,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmltcObjectCreationHelper) -> None:
@@ -251,7 +252,8 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     #      QQmltcObjectCreationHelper &other)
     self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN26QQmltcObjectCreationHelperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(object, int)
   def __init__(self, data: object, size: int) -> None:
@@ -281,7 +283,8 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     data = self._memoryOf(data, ctypes.c_void_p, True)
     self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN26QQmltcObjectCreationHelperC1EPP7QObjectx',
-        data[0], size))
+        data[0], size,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

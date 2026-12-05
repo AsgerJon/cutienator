@@ -144,7 +144,9 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterial2trEPKcS2_'
-        'i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -530,7 +532,9 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
         QNormalDiffuseSpecularMapMaterial, lambda: Rituals.callFrom(
             'Qt3DExtras',
             'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterialC1EPN8'
-            'Qt3DCore5QNodeE', self._addressOf(parent)))
+            'Qt3DCore5QNodeE',
+            self._addressOf(parent),
+        ))
 
   @overload(WAIT['Qt3DExtras.QNormalDiffuseSpecularMapMaterialPrivate'])
   @overload(
@@ -575,7 +579,8 @@ class QNormalDiffuseSpecularMapMaterial(Qt3DRender.QMaterial):
             'Qt3DExtras',
             'ritual_ZN10Qt3DExtras33QNormalDiffuseSpecularMapMaterialC1ERNS'
             '_40QNormalDiffuseSpecularMapMaterialPrivateEPN8Qt3DCore5QNodeE',
-            self._addressOf(dd), self._addressOf(parent)))
+            self._addressOf(dd), self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

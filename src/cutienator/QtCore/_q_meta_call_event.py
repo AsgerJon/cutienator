@@ -264,7 +264,8 @@ class QMetaCallEvent(QAbstractMetaCallEvent):
       """
       #  QMetaCallEvent::Data::Data()
       self._noteCreation(QMetaCallEvent.Data, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN14QMetaCallEvent4DataC1Ev'))
+          'QtCore', 'ritual_ZN14QMetaCallEvent4DataC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,9 +408,10 @@ class QMetaCallEvent(QAbstractMetaCallEvent):
     self._noteCreation(QMetaCallEvent, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QMetaCallEventC1EttPFvP7QObjectN11QMetaObject4CallEiPPv'
-        'EPKS0_iS5_P6QLatch', method_offset, method_relative, callFunction,
-        self._addressOf(sender, 'QObject'), signalId, args[0],
-        self._addressOf(latch)))
+        'EPKS0_iS5_P6QLatch',
+        method_offset, method_relative, callFunction, self._addressOf(sender,
+        'QObject'), signalId, args[0], self._addressOf(latch),
+    ))
 
   @overload(WAIT['QtPrivate.QSlotObjectBase'], QObject, int, object, QLatch)
   @overload(
@@ -473,7 +475,8 @@ class QMetaCallEvent(QAbstractMetaCallEvent):
         'ctiPPvP6QLatch',
         self._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
         self._addressOf(sender, 'QObject'), signalId, args[0],
-        self._addressOf(latch)))
+        self._addressOf(latch),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

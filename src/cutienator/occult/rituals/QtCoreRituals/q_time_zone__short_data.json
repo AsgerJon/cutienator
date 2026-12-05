@@ -18,6 +18,7 @@
     "ritual_get_9QTimeZone9ShortData6offset": ["long long", "address"],
     "ritual_set_9QTimeZone9ShortData6offset": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_ZN9QTimeZone9ShortDataD1Ev": ["nothing", "address"]
   }
 }

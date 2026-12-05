@@ -105,7 +105,8 @@ class QBufferPrivate(Qt3DCore.QNodePrivate):
     #  QBufferPrivate *Qt3DCore::QBufferPrivate::get(QBuffer *q)
     address = Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore14QBufferPrivate3getEPNS_7QBufferE',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QBufferPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +295,8 @@ class QBufferPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DCore::QBufferPrivate::QBufferPrivate()
     self._noteCreation(QBufferPrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore14QBufferPrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore14QBufferPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

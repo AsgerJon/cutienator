@@ -154,3 +154,33 @@ void ritual_set_22QGles2RenderTargetData18srgbUpdateAndBlend(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member std::optional<QRhiSwapChain::StereoTargetBuffer>
+//      QGles2RenderTargetData::stereoTarget
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_22QGles2RenderTargetData12stereoTarget(
+    QGles2RenderTargetData *self) {
+  static thread_local long long held;
+  return [](const std::optional<QRhiSwapChain::StereoTargetBuffer> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->stereoTarget);
+}
+
+//  writes the data member std::optional<QRhiSwapChain::StereoTargetBuffer>
+//      QGles2RenderTargetData::stereoTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData12stereoTarget(
+    QGles2RenderTargetData *self,
+    const long long *value) {
+  self->stereoTarget = value ? std::optional<QRhiSwapChain::StereoTargetBuffer>(static_cast<QRhiSwapChain::StereoTargetBuffer>(*value)) : std::optional<QRhiSwapChain::StereoTargetBuffer>();
+}
+
+#endif  // QT_CONFIG(opengl)

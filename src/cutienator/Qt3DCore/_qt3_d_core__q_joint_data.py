@@ -310,7 +310,8 @@ class QJointData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QJointData::QJointData()
     self._noteCreation(QJointData, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore10QJointDataC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QJointDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJointData) -> None:
@@ -331,7 +332,8 @@ class QJointData(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QJointData::QJointData(const Qt3DCore::QJointData &other)
     self._noteCreation(QJointData, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QJointDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

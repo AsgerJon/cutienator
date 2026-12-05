@@ -19,6 +19,9 @@
     ],
     "ritual_set_16QSGBatchRenderer8Renderer19PreparedRenderBatch3sms": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchD1Ev": [
+      "nothing", "address"
     ]
   }
 }

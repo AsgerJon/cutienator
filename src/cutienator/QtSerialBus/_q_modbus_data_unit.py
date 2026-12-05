@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 
 
 class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
@@ -419,7 +419,8 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     """
     #  QModbusDataUnit::QModbusDataUnit()
     self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1Ev'))
+        'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1Ev',
+    ))
 
   @overload(RegisterType)
   def __init__(self, type: RegisterType) -> None:
@@ -440,7 +441,8 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     #  QModbusDataUnit::QModbusDataUnit(RegisterType type)
     self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeE',
-        type.value))
+        type.value,
+    ))
 
   @overload(RegisterType, int, int)
   def __init__(
@@ -473,7 +475,8 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     #      newStartAddress, quint16 newValueCount)
     self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeEit',
-        type.value, newStartAddress, newValueCount))
+        type.value, newStartAddress, newValueCount,
+    ))
 
   @overload(RegisterType, int, QList['quint16'])
   def __init__(
@@ -509,7 +512,8 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN15QModbusDataUnitC1ENS_12RegisterTypeEiRK5QListItE',
-        type.value, newStartAddress, self._valueOf(newValues)))
+        type.value, newStartAddress, self._valueOf(newValues),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModbusDataUnit) -> None:
@@ -530,7 +534,8 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
     #  QModbusDataUnit::QModbusDataUnit(const QModbusDataUnit &other)
     self._noteCreation(QModbusDataUnit, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN15QModbusDataUnitC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,3 +556,22 @@ class QModbusDataUnit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QMap<QModbusDataUnit::RegisterType, QModbusDataUnit>', which
+#  'QMap[QModbusDataUnit.RegisterType, QModbusDataUnit]' gives. It is
+#  completed here, in the file of the class whose rituals it has. Qt has a
+#  name of its own for it.
+QModbusDataUnitMap = QMap.createSpecialization(
+    QModbusDataUnit.RegisterType, QModbusDataUnit, 'value',
+    keyCrossing='enum',
+    name='QModbusDataUnitMap',
+    make='ritual_map_make_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+    put='ritual_map_put_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+    size='ritual_map_size_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+    key='ritual_map_key_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+    value='ritual_map_value_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+    has='ritual_map_has_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+    get='ritual_map_get_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+    drop='ritual_map_drop_QMap_QModbusDataUnit__RegisterType_QModbusDataUnit',
+)

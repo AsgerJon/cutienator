@@ -101,7 +101,9 @@ class ProxyFunctionObject(QV4.ProxyObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV419ProxyFunctionObject20defaultInternalClassEPNS_10Eng'
-        'ineBaseE', CuteMixin._addressOf(e))
+        'ineBaseE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -151,8 +153,10 @@ class ProxyFunctionObject(QV4.ProxyObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV419ProxyFunctionObject11virtualCallEPKNS_14FunctionObj'
-        'ectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

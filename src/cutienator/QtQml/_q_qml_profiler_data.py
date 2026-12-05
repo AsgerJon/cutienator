@@ -262,7 +262,9 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
     self._noteCreation(QQmlProfilerData, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN16QQmlProfilerDataC1ExiN23QQmlProfilerDefinitions9RangeTy'
-        'peEy', time, messageType, detailType.value, locationId))
+        'peEy',
+        time, messageType, detailType.value, locationId,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlProfilerData) -> None:
@@ -282,7 +284,8 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
     """
     #  QQmlProfilerData::QQmlProfilerData(const QQmlProfilerData &other)
     self._noteCreation(QQmlProfilerData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlProfilerDataC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN16QQmlProfilerDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +311,7 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
 #  Qt's 'QList<QQmlProfilerData>': the list of QQmlProfilerData, which
 #  'QList[QQmlProfilerData]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlProfilerData.
-QList.createKind(
+QList.createSpecialization(
     QQmlProfilerData, 'value',
     make='ritual_list_make_QQmlProfilerData',
     add='ritual_list_add_QQmlProfilerData',

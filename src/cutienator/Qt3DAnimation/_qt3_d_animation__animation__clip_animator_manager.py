@@ -100,7 +100,8 @@ class ClipAnimatorManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ClipAnimatorManager::ClipAnimatorManager()
     self._noteCreation(ClipAnimatorManager, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation19ClipAnimatorManagerC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation19ClipAnimatorManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

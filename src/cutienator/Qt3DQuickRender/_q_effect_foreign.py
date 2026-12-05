@@ -132,7 +132,8 @@ class QEffectForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QEffectForeign::QEffectForeign()
     self._noteCreation(QEffectForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN14QEffectForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN14QEffectForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QEffectForeign) -> None:
@@ -152,7 +153,8 @@ class QEffectForeign(CuteMixin, metaclass=MetaCute):
     #  QEffectForeign::QEffectForeign(const QEffectForeign &other)
     self._noteCreation(QEffectForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN14QEffectForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

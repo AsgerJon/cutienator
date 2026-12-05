@@ -500,3 +500,20 @@ void ritual_set_19QQmlLocaleValueType6locale(
 
 #endif  // QT_CONFIG(qml_locale)
 #endif  // QT_CONFIG(qml_locale)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_locale)
+#if QT_CONFIG(qml_locale)
+
+//  QList<QQmlLocale::DayOfWeek> QQmlLocaleValueType::weekDays() const
+extern "C" Q_DECL_EXPORT
+QList<QQmlLocale::DayOfWeek> *ritual_ZNK19QQmlLocaleValueType8weekDaysEv(
+    const QQmlLocaleValueType *self) {
+  return new QList<QQmlLocale::DayOfWeek>(self->weekDays());
+}
+
+#endif  // QT_CONFIG(qml_locale)
+#endif  // QT_CONFIG(qml_locale)

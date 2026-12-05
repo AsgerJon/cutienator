@@ -444,7 +444,8 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
     #  QGraphicsPolygonItem::QGraphicsPolygonItem(QGraphicsItem *parent)
     self._noteCreation(QGraphicsPolygonItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QGraphicsPolygonItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(QPolygonF)
   @overload(QPolygonF, QGraphicsItem)
@@ -478,7 +479,8 @@ class QGraphicsPolygonItem(QAbstractGraphicsShapeItem):
     self._noteCreation(QGraphicsPolygonItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN20QGraphicsPolygonItemC1ERK9QPolygonFP13QGraphicsItem',
-        self._valueOf(polygon), self._addressOf(parent, 'QGraphicsItem')))
+        self._valueOf(polygon), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -383,7 +383,8 @@ class QQuickNativeIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickNativeIcon::QQuickNativeIcon()
     self._noteCreation(QQuickNativeIcon, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN16QQuickNativeIconC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN16QQuickNativeIconC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickNativeIcon) -> None:
@@ -404,7 +405,8 @@ class QQuickNativeIcon(CuteMixin, metaclass=MetaCute):
     #  QQuickNativeIcon::QQuickNativeIcon(const QQuickNativeIcon &other)
     self._noteCreation(QQuickNativeIcon, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN16QQuickNativeIconC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

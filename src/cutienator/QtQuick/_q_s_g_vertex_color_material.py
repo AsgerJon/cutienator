@@ -194,7 +194,8 @@ class QSGVertexColorMaterial(QSGMaterial):
     """
     #  QSGVertexColorMaterial::QSGVertexColorMaterial()
     self._noteCreation(QSGVertexColorMaterial, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QSGVertexColorMaterialC1Ev'))
+        'QtQuick', 'ritual_ZN22QSGVertexColorMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

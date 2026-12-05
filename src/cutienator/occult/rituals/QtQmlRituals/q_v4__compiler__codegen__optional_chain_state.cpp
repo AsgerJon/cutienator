@@ -46,3 +46,14 @@ void ritual_set_3QV48Compiler7Codegen18OptionalChainState20actuallyHasOptionals(
     bool value) {
   self->actuallyHasOptionals = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QV4::Compiler::Codegen::OptionalChainState::~OptionalChainState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV48Compiler7Codegen18OptionalChainStateD1Ev(
+    QV4::Compiler::Codegen::OptionalChainState *self) {
+  delete self;
+}

@@ -98,7 +98,8 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
     #  QString QHstsStore::absoluteFilePath(const QString &dirName)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QHstsStore16absoluteFilePathERK7QString',
-        dirName)
+        dirName,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,7 +198,8 @@ class QHstsStore(CuteMixin, metaclass=MetaCute):
     """
     #  QHstsStore::QHstsStore(const QString &dirName)
     self._noteCreation(QHstsStore, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN10QHstsStoreC1ERK7QString', dirName))
+        'QtNetwork', 'ritual_ZN10QHstsStoreC1ERK7QString', dirName,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

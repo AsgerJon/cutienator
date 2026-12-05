@@ -74,3 +74,47 @@ void ritual_set_24QSSGRenderShaderMetadata5Image10qualifiers(
     const QByteArray *value) {
   self->qualifiers = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGRenderShaderMetadata::Image>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderShaderMetadata::Image> *ritual_list_make_QSSGRenderShaderMetadata__Image() {
+  return new QList<QSSGRenderShaderMetadata::Image>();
+}
+
+//  void QList<QSSGRenderShaderMetadata::Image>::append(const
+//      QSSGRenderShaderMetadata::Image &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGRenderShaderMetadata__Image(
+    QList<QSSGRenderShaderMetadata::Image> *self,
+    const QSSGRenderShaderMetadata::Image *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGRenderShaderMetadata::Image>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGRenderShaderMetadata__Image(
+    const QList<QSSGRenderShaderMetadata::Image> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderShaderMetadata::Image
+//      &QList<QSSGRenderShaderMetadata::Image>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderMetadata::Image *ritual_list_at_QSSGRenderShaderMetadata__Image(
+    const QList<QSSGRenderShaderMetadata::Image> *self,
+    long long index) {
+  return new QSSGRenderShaderMetadata::Image(self->at(index));
+}
+
+//  QList<QSSGRenderShaderMetadata::Image>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGRenderShaderMetadata__Image(
+    QList<QSSGRenderShaderMetadata::Image> *self) {
+  delete self;
+}

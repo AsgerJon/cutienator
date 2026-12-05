@@ -52,3 +52,14 @@ void ritual_set_8QVariant16CborValueStandIn1t(
     int value) {
   self->t = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QVariant::CborValueStandIn::~CborValueStandIn()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8QVariant16CborValueStandInD1Ev(
+    QVariant::CborValueStandIn *self) {
+  delete self;
+}

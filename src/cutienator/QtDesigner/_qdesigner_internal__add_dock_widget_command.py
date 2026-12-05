@@ -137,7 +137,9 @@ class AddDockWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(AddDockWidgetCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20AddDockWidgetCommandC1EP28QDesigner'
-        'FormWindowInterface', self._addressOf(formWindow)))
+        'FormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

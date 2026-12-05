@@ -432,3 +432,21 @@ void ritual_set_13QMetaProperty5menum(
     const QMetaEnum *value) {
   self->menum = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member Data QMetaProperty::data
+extern "C" Q_DECL_EXPORT
+QMetaProperty::Data *ritual_get_13QMetaProperty4data(QMetaProperty *self) {
+  return &self->data;
+}
+
+//  writes the data member Data QMetaProperty::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMetaProperty4data(
+    QMetaProperty *self,
+    const QMetaProperty::Data *value) {
+  self->data = *value;
+}

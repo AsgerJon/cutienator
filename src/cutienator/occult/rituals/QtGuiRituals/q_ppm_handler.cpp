@@ -836,3 +836,19 @@ void ritual_set_11QPpmHandler7subType(
 }
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_PPM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_IMAGEFORMAT_PPM)
+
+#if !defined(QT_NO_IMAGEFORMAT_PPM)
+//  bool QPpmHandler::readHeader()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN11QPpmHandler10readHeaderEv(QPpmHandler *self) {
+  return self->readHeader();
+}
+#endif  // !defined(QT_NO_IMAGEFORMAT_PPM)
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_PPM)

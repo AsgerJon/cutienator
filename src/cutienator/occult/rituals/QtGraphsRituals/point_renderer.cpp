@@ -2066,3 +2066,42 @@ QList<PointRenderer::PointPaintData> *ritual_ZNK13PointRenderer13paintSnapshotEv
 #endif  // QT_CONFIG(graphs_2d_high_performance_backend)
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+//  int PointRenderer::qt_metacall(QMetaObject::Call a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN13PointRenderer11qt_metacallEN11QMetaObject4CallEiPPv(
+    PointRenderer *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  SeriesStyle PointRenderer::getSeriesStyle(PointGroup *group)
+extern "C" Q_DECL_EXPORT
+PointRenderer::SeriesStyle *ritual_ZN13PointRenderer14getSeriesStyleEPNS_10PointGroupE(
+    PointRenderer *self,
+    PointRenderer::PointGroup *group) {
+  return new PointRenderer::SeriesStyle(self->getSeriesStyle(group));
+}
+
+//  void PointRenderer::updatePointDelegate(QXYSeries *series, PointGroup
+//      *group, qsizetype pointIndex, qreal x, qreal y)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13PointRenderer19updatePointDelegateEP9QXYSeriesPNS_10PointGroupExdd(
+    PointRenderer *self,
+    QXYSeries *series,
+    PointRenderer::PointGroup *group,
+    qsizetype pointIndex,
+    qreal x,
+    qreal y) {
+  self->updatePointDelegate(series, group, pointIndex, x, y);
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))

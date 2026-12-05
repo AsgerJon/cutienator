@@ -50,7 +50,7 @@ CTYPES_NUMBERS = {
 #  Python has a class for: Qt's 'QList<int>' is 'QList[int]' and its
 #  'QList<qreal>' 'QList[float]'. Every other number is named by
 #  the number as Qt writes it, as "QList['quint32']"; see
-#  'ListExpert.getNumberKinds'.
+#  'ListExpert.getNumberSpecializations'.
 NUMBER_LISTS = {'int': 'QList[int]', 'qreal': 'QList[float]'}
 #  How a side of a map of numbers is named, as the list of the number
 #  is: Qt's 'int' and 'qreal' are Python's 'int' and 'float'; every

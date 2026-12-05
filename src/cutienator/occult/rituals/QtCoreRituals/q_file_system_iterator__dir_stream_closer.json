@@ -8,6 +8,9 @@
     "ritual_ZN19QFileSystemIterator15DirStreamCloserclEP11__dirstream": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN19QFileSystemIterator15DirStreamCloserC1Ev": ["address"]
+    "ritual_ZN19QFileSystemIterator15DirStreamCloserC1Ev": ["address"],
+    "ritual_ZN19QFileSystemIterator15DirStreamCloserD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

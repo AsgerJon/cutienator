@@ -64,6 +64,10 @@
     ],
     "ritual_ZN10QtTaskTree20QNetworkReplyWrapper5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapper11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10QtTaskTree20QNetworkReplyWrapperD1Ev": ["nothing", "address"]
   }
 }

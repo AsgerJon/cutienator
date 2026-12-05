@@ -523,7 +523,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  QChar QChar::fromLatin1(char c)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar10fromLatin1Ec', c.encode('latin-1'))
+        'QtCore', 'ritual_ZN5QChar10fromLatin1Ec', c.encode('latin-1'),
+    )
     return QChar._cuteOwning(address)
 
   @staticmethod
@@ -542,7 +543,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::requiresSurrogates(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar18requiresSurrogatesEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar18requiresSurrogatesEDi', ucs4,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -564,7 +566,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  char32_t QChar::surrogateToUcs4(char16_t high, char16_t low)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar15surrogateToUcs4EDsDs', high, low)
+        'QtCore', 'ritual_ZN5QChar15surrogateToUcs4EDsDs', high, low,
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -586,7 +589,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  char32_t QChar::surrogateToUcs4(QChar high, QChar low)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar15surrogateToUcs4ES_S_',
-        CuteMixin._valueOf(high), CuteMixin._valueOf(low))
+        CuteMixin._valueOf(high), CuteMixin._valueOf(low),
+    )
 
   @staticmethod
   @overload(int)
@@ -604,7 +608,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  char16_t QChar::highSurrogate(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar13highSurrogateEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar13highSurrogateEDi', ucs4,
+    )
 
   @staticmethod
   @overload(int)
@@ -622,7 +627,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  char16_t QChar::lowSurrogate(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar12lowSurrogateEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar12lowSurrogateEDi', ucs4,
+    )
 
   @staticmethod
   def currentUnicodeVersion() -> UnicodeVersion:
@@ -641,7 +647,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  UnicodeVersion QChar::currentUnicodeVersion()
     return QChar.UnicodeVersion(Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar21currentUnicodeVersionEv'))
+        'QtCore', 'ritual_ZN5QChar21currentUnicodeVersionEv',
+    ))
 
   @staticmethod
   @overload(int)
@@ -659,7 +666,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isSpace_helper(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar14isSpace_helperEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar14isSpace_helperEDi', ucs4,
+    )
 
   @staticmethod
   @overload(int)
@@ -677,7 +685,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isLetter_helper(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar15isLetter_helperEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar15isLetter_helperEDi', ucs4,
+    )
 
   @staticmethod
   @overload(int)
@@ -695,7 +704,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isNumber_helper(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar15isNumber_helperEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar15isNumber_helperEDi', ucs4,
+    )
 
   @staticmethod
   @overload(int)
@@ -713,7 +723,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isLetterOrNumber_helper(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar23isLetterOrNumber_helperEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar23isLetterOrNumber_helperEDi', ucs4,
+    )
 
   @staticmethod
   @overload(THIS, str)
@@ -736,7 +747,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  bool QChar::equal_helper(QChar lhs, const char *rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar12equal_helperES_PKc',
-        CuteMixin._valueOf(lhs), CuteMixin._bytesOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._bytesOf(rhs),
+    )
 
   @staticmethod
   @overload(THIS, str)
@@ -759,7 +771,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  int QChar::compare_helper(QChar lhs, const char *rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar14compare_helperES_PKc',
-        CuteMixin._valueOf(lhs), CuteMixin._bytesOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._bytesOf(rhs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -839,7 +852,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  Category QChar::category(char32_t ucs4)
     return QChar.Category(Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar8categoryEDi', ucs4))
+        'QtCore', 'ritual_ZN5QChar8categoryEDi', ucs4,
+    ))
 
   @overload()
   def direction(self) -> Direction:
@@ -883,7 +897,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  Direction QChar::direction(char32_t ucs4)
     return QChar.Direction(Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar9directionEDi', ucs4))
+        'QtCore', 'ritual_ZN5QChar9directionEDi', ucs4,
+    ))
 
   @overload()
   def joiningType(self) -> JoiningType:
@@ -929,7 +944,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  JoiningType QChar::joiningType(char32_t ucs4)
     return QChar.JoiningType(Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar11joiningTypeEDi', ucs4))
+        'QtCore', 'ritual_ZN5QChar11joiningTypeEDi', ucs4,
+    ))
 
   @overload()
   def combiningClass(self) -> int:
@@ -957,7 +973,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  unsigned char QChar::combiningClass(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar14combiningClassEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar14combiningClassEDi', ucs4,
+    )
 
   @overload()
   def mirroredChar(self) -> QChar:
@@ -992,7 +1009,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  char32_t QChar::mirroredChar(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar12mirroredCharEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar12mirroredCharEDi', ucs4,
+    )
 
   @overload()
   def hasMirrored(self) -> bool:
@@ -1020,7 +1038,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::hasMirrored(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar11hasMirroredEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar11hasMirroredEDi', ucs4,
+    )
 
   @overload()
   def decomposition(self) -> str:
@@ -1060,7 +1079,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  QString QChar::decomposition(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar13decompositionEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar13decompositionEDi', ucs4,
+    )
 
   @overload()
   def decompositionTag(self) -> Decomposition:
@@ -1106,7 +1126,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  Decomposition QChar::decompositionTag(char32_t ucs4)
     return QChar.Decomposition(Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar16decompositionTagEDi', ucs4))
+        'QtCore', 'ritual_ZN5QChar16decompositionTagEDi', ucs4,
+    ))
 
   @overload()
   def digitValue(self) -> int:
@@ -1236,7 +1257,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  char32_t QChar::toTitleCase(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar11toTitleCaseEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar11toTitleCaseEDi', ucs4,
+    )
 
   @overload()
   def toCaseFolded(self) -> QChar:
@@ -1271,7 +1293,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  char32_t QChar::toCaseFolded(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar12toCaseFoldedEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar12toCaseFoldedEDi', ucs4,
+    )
 
   @overload()
   def script(self) -> Script:
@@ -1313,7 +1336,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  Script QChar::script(char32_t ucs4)
     return QChar.Script(Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar6scriptEDi', ucs4))
+        'QtCore', 'ritual_ZN5QChar6scriptEDi', ucs4,
+    ))
 
   @overload()
   def unicodeVersion(self) -> UnicodeVersion:
@@ -1359,7 +1383,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  UnicodeVersion QChar::unicodeVersion(char32_t ucs4)
     return QChar.UnicodeVersion(Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar14unicodeVersionEDi', ucs4))
+        'QtCore', 'ritual_ZN5QChar14unicodeVersionEDi', ucs4,
+    ))
 
   def toLatin1(self) -> str:
     """
@@ -1610,7 +1635,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isLetterOrNumber(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar16isLetterOrNumberEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar16isLetterOrNumberEDi', ucs4,
+    )
 
   @overload()
   def isDigit(self) -> bool:
@@ -1719,7 +1745,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isTitleCase(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar11isTitleCaseEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar11isTitleCaseEDi', ucs4,
+    )
 
   @overload()
   def isNonCharacter(self) -> bool:
@@ -1747,7 +1774,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isNonCharacter(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar14isNonCharacterEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar14isNonCharacterEDi', ucs4,
+    )
 
   @overload()
   def isHighSurrogate(self) -> bool:
@@ -1775,7 +1803,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isHighSurrogate(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar15isHighSurrogateEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar15isHighSurrogateEDi', ucs4,
+    )
 
   @overload()
   def isLowSurrogate(self) -> bool:
@@ -1803,7 +1832,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isLowSurrogate(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar14isLowSurrogateEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar14isLowSurrogateEDi', ucs4,
+    )
 
   @overload()
   def isSurrogate(self) -> bool:
@@ -1831,7 +1861,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isSurrogate(char32_t ucs4)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QChar11isSurrogateEDi', ucs4)
+        'QtCore', 'ritual_ZN5QChar11isSurrogateEDi', ucs4,
+    )
 
   def cell(self) -> int:
     """
@@ -1932,8 +1963,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QChar &lhs, const QChar &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK5QCharS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK5QCharS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1959,8 +1991,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QChar &lhs, const QChar &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK5QCharS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK5QCharS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1986,8 +2019,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QChar &lhs, const QChar &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK5QCharS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK5QCharS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -2013,8 +2047,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QChar &lhs, const QChar &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK5QCharS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK5QCharS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -2040,8 +2075,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QChar &lhs, const QChar &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK5QCharS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK5QCharS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -2067,8 +2103,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QChar &lhs, const QChar &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK5QCharS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK5QCharS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -2093,7 +2130,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  QChar::QChar()
     self._noteCreation(QChar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QCharC1Ev'))
+        'QtCore', 'ritual_ZN5QCharC1Ev',
+    ))
 
   @overload(int, int)
   def __init__(self, c: int, r: int) -> None:
@@ -2114,7 +2152,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  QChar::QChar(uchar c, uchar r)
     self._noteCreation(QChar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QCharC1Ehh', c, r))
+        'QtCore', 'ritual_ZN5QCharC1Ehh', c, r,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QChar) -> None:
@@ -2132,7 +2171,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  QChar::QChar(const QChar &other)
     self._noteCreation(QChar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QCharC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN5QCharC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

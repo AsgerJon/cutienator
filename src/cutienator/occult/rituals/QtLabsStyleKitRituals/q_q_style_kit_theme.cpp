@@ -409,3 +409,18 @@ void ritual_set_15QQStyleKitTheme11m_completed(
     bool value) {
   self->m_completed = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qfont.h>
+
+//  QFont QQStyleKitTheme::fontForControlType(QQStyleKitExtendableControlType
+//      type) const
+extern "C" Q_DECL_EXPORT
+QFont *ritual_ZNK15QQStyleKitTheme18fontForControlTypeEj(
+    const QQStyleKitTheme *self,
+    QQStyleKitExtendableControlType type) {
+  return new QFont(self->fontForControlType(type));
+}

@@ -233,7 +233,8 @@ class QLerpClipBlendData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QLerpClipBlendData::QLerpClipBlendData()
     self._noteCreation(QLerpClipBlendData, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation18QLerpClipBlendDataC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation18QLerpClipBlendDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLerpClipBlendData) -> None:
@@ -258,7 +259,8 @@ class QLerpClipBlendData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLerpClipBlendData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QLerpClipBlendDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

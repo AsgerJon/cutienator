@@ -138,7 +138,8 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     return Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRef2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,7 +241,8 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP10QQmlEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject')))
+        self._addressOf(engine), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -265,7 +267,8 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlEngine, str)
   @overload(NoneType, str)
@@ -306,8 +309,9 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     self._noteCreation(QMultiObjectRegistryRef, lambda: Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN23QMultiObjectRegistryRefC1EP10QQmlEngineRK7QStringP7QObj'
-        'ect', self._addressOf(engine), key,
-        self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(engine), key, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

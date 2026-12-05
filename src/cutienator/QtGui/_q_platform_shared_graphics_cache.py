@@ -150,7 +150,8 @@ class QPlatformSharedGraphicsCache(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN28QPlatformSharedGraphicsCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,7 +342,8 @@ class QPlatformSharedGraphicsCache(QObject):
     self._noteCreation(
         QPlatformSharedGraphicsCache, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN28QPlatformSharedGraphicsCacheC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -176,7 +176,9 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN19QOpenGLDebugMessage24createApplicationMessageERK7QStrin'
-        'gjNS_8SeverityENS_4TypeE', text, id, severity.value, type.value)
+        'gjNS_8SeverityENS_4TypeE',
+        text, id, severity.value, type.value,
+    )
     return QOpenGLDebugMessage._cuteOwning(address)
 
   @staticmethod
@@ -227,7 +229,9 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN19QOpenGLDebugMessage23createThirdPartyMessageERK7QString'
-        'jNS_8SeverityENS_4TypeE', text, id, severity.value, type.value)
+        'jNS_8SeverityENS_4TypeE',
+        text, id, severity.value, type.value,
+    )
     return QOpenGLDebugMessage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +441,8 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLDebugMessage::QOpenGLDebugMessage()
     self._noteCreation(QOpenGLDebugMessage, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN19QOpenGLDebugMessageC1Ev'))
+        'QtOpenGL', 'ritual_ZN19QOpenGLDebugMessageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, debugMessage: QOpenGLDebugMessage) -> None:
@@ -460,7 +465,8 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
     #      &debugMessage)
     self._noteCreation(QOpenGLDebugMessage, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN19QOpenGLDebugMessageC1ERKS_',
-        self._valueOf(debugMessage)))
+        self._valueOf(debugMessage),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,7 +511,7 @@ class QOpenGLDebugMessage(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpenGLDebugMessage>': the list of QOpenGLDebugMessage, which
 #  'QList[QOpenGLDebugMessage]' gives. It is made here, so that there is one
 #  as soon as there can be a QOpenGLDebugMessage.
-QList.createKind(
+QList.createSpecialization(
     QOpenGLDebugMessage, 'value',
     make='ritual_list_make_QOpenGLDebugMessage',
     add='ritual_list_add_QOpenGLDebugMessage',

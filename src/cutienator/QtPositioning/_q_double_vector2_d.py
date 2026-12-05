@@ -104,7 +104,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #      QDoubleVector2D &v2)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN15QDoubleVector2D10dotProductERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,7 +528,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QDoubleVector2D &v1, const QDoubleVector2D &v2)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZeqRK15QDoubleVector2DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -556,7 +558,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QDoubleVector2D &v1, const QDoubleVector2D &v2)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZneRK15QDoubleVector2DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -593,7 +596,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #      QDoubleVector2D &v2)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZplRK15QDoubleVector2DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QDoubleVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -631,7 +635,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #      QDoubleVector2D &v2)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZmiRK15QDoubleVector2DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QDoubleVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -667,8 +672,9 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #  const QDoubleVector2D operator*(double factor, const QDoubleVector2D
     #      &vector)
     address = Rituals.callFrom(
-        'QtPositioning', 'ritual_ZmldRK15QDoubleVector2D', factor,
-        CuteMixin._valueOf(self))
+        'QtPositioning', 'ritual_ZmldRK15QDoubleVector2D',
+        factor, CuteMixin._valueOf(self),
+    )
     return QDoubleVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -705,7 +711,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #      factor)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZmlRK15QDoubleVector2Dd',
-        CuteMixin._valueOf(self), factor)
+        CuteMixin._valueOf(self), factor,
+    )
     return QDoubleVector2D._cuteOwning(address)
 
   @overload(THIS)
@@ -734,7 +741,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #      QDoubleVector2D &v2)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZmlRK15QDoubleVector2DS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QDoubleVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -763,7 +771,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #  const QDoubleVector2D operator-(const QDoubleVector2D &vector)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZngRK15QDoubleVector2D',
-        CuteMixin._valueOf(self))
+        CuteMixin._valueOf(self),
+    )
     return QDoubleVector2D._cuteOwning(address)
 
   @overload(float)
@@ -791,7 +800,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #      divisor)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZdvRK15QDoubleVector2Dd',
-        CuteMixin._valueOf(self), divisor)
+        CuteMixin._valueOf(self), divisor,
+    )
     return QDoubleVector2D._cuteOwning(address)
 
   @overload.fallback
@@ -818,7 +828,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleVector2D::QDoubleVector2D()
     self._noteCreation(QDoubleVector2D, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN15QDoubleVector2DC1Ev'))
+        'QtPositioning', 'ritual_ZN15QDoubleVector2DC1Ev',
+    ))
 
   @overload(float, float)
   def __init__(self, xpos: float, ypos: float) -> None:
@@ -840,7 +851,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleVector2D::QDoubleVector2D(double xpos, double ypos)
     self._noteCreation(QDoubleVector2D, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN15QDoubleVector2DC1Edd', xpos, ypos))
+        'QtPositioning', 'ritual_ZN15QDoubleVector2DC1Edd', xpos, ypos,
+    ))
 
   @overload(QPointF)
   def __init__(self, p: QPointF) -> None:
@@ -861,7 +873,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #  QDoubleVector2D::QDoubleVector2D(const QPointF &p)
     self._noteCreation(QDoubleVector2D, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN15QDoubleVector2DC1ERK7QPointF',
-        self._valueOf(p, 'QPointF')))
+        self._valueOf(p, 'QPointF'),
+    ))
 
   @overload(QDoubleVector3D)
   def __init__(self, vector: QDoubleVector3D) -> None:
@@ -882,7 +895,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #  QDoubleVector2D::QDoubleVector2D(const QDoubleVector3D &vector)
     self._noteCreation(QDoubleVector2D, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN15QDoubleVector2DC1ERK15QDoubleVector3D',
-        self._valueOf(vector)))
+        self._valueOf(vector),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDoubleVector2D) -> None:
@@ -903,7 +917,8 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     #  QDoubleVector2D::QDoubleVector2D(const QDoubleVector2D &other)
     self._noteCreation(QDoubleVector2D, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN15QDoubleVector2DC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -938,11 +953,24 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDoubleVector2D>': the list of QDoubleVector2D, which
 #  'QList[QDoubleVector2D]' gives. It is made here, so that there is one as
 #  soon as there can be a QDoubleVector2D.
-QList.createKind(
+QList.createSpecialization(
     QDoubleVector2D, 'value',
     make='ritual_list_make_QDoubleVector2D',
     add='ritual_list_add_QDoubleVector2D',
     size='ritual_list_size_QDoubleVector2D',
     at='ritual_list_at_QDoubleVector2D',
     drop='ritual_list_drop_QDoubleVector2D',
+)
+
+
+#  Qt's 'QList<QList<QDoubleVector2D>>': the list of QList<QDoubleVector2D>,
+#  which 'QList[QList[QDoubleVector2D]]' gives. It is made here, so that
+#  there is one as soon as there can be a QList<QDoubleVector2D>.
+QList.createSpecialization(
+    QList[QDoubleVector2D], 'list',
+    make='ritual_list_make_QList_QDoubleVector2D',
+    add='ritual_list_add_QList_QDoubleVector2D',
+    size='ritual_list_size_QList_QDoubleVector2D',
+    at='ritual_list_at_QList_QDoubleVector2D',
+    drop='ritual_list_drop_QList_QDoubleVector2D',
 )

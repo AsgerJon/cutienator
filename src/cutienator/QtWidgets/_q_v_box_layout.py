@@ -121,7 +121,8 @@ class QVBoxLayout(QBoxLayout):
     #  QString QVBoxLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QVBoxLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,7 +193,8 @@ class QVBoxLayout(QBoxLayout):
     """
     #  QVBoxLayout::QVBoxLayout()
     self._noteCreation(QVBoxLayout, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QVBoxLayoutC1Ev'))
+        'QtWidgets', 'ritual_ZN11QVBoxLayoutC1Ev',
+    ))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -213,7 +215,8 @@ class QVBoxLayout(QBoxLayout):
     #  QVBoxLayout::QVBoxLayout(QWidget *parent)
     self._noteCreation(QVBoxLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QVBoxLayoutC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

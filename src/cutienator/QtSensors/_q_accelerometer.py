@@ -134,7 +134,8 @@ class QAccelerometer(QSensor):
     #  QString QAccelerometer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN14QAccelerometer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,8 @@ class QAccelerometer(QSensor):
     #  QAccelerometer::QAccelerometer(QObject *parent)
     self._noteCreation(QAccelerometer, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN14QAccelerometerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

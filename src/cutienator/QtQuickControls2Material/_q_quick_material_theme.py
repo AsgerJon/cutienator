@@ -100,7 +100,8 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Material',
         'ritual_ZN19QQuickMaterialTheme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
 
   @staticmethod
   @overload(QQuickMaterialStyle)
@@ -125,7 +126,9 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Material',
         'ritual_ZN19QQuickMaterialTheme19registerSystemStyleEP19QQuickMater'
-        'ialStyle', CuteMixin._addressOf(style))
+        'ialStyle',
+        CuteMixin._addressOf(style),
+    )
 
   @staticmethod
   @overload(QQuickMaterialStyle)
@@ -150,7 +153,9 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Material',
         'ritual_ZN19QQuickMaterialTheme21unregisterSystemStyleEP19QQuickMat'
-        'erialStyle', CuteMixin._addressOf(style))
+        'erialStyle',
+        CuteMixin._addressOf(style),
+    )
 
   @staticmethod
   def updateTheme() -> None:
@@ -163,7 +168,8 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
     #  void QQuickMaterialTheme::updateTheme()
     Rituals.callFrom(
         'QtQuickControls2Material',
-        'ritual_ZN19QQuickMaterialTheme11updateThemeEv')
+        'ritual_ZN19QQuickMaterialTheme11updateThemeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +236,8 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickMaterialTheme::QQuickMaterialTheme()
     self._noteCreation(QQuickMaterialTheme, lambda: Rituals.callFrom(
-        'QtQuickControls2Material', 'ritual_ZN19QQuickMaterialThemeC1Ev'))
+        'QtQuickControls2Material', 'ritual_ZN19QQuickMaterialThemeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickMaterialTheme) -> None:
@@ -253,7 +260,8 @@ class QQuickMaterialTheme(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickMaterialTheme, lambda: Rituals.callFrom(
         'QtQuickControls2Material', 'ritual_ZN19QQuickMaterialThemeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -682,3 +682,71 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QtROIoDeviceBase_ptr(QSet<QtROIoDeviceBase *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QHash<QtROIoDeviceBase *, QUrl>: QHash<QtROIoDeviceBase *, QUrl>()
+extern "C" Q_DECL_EXPORT
+QHash<QtROIoDeviceBase *, QUrl> *ritual_map_make_QHash_QtROIoDeviceBase_ptr_QUrl() {
+  return new QHash<QtROIoDeviceBase *, QUrl>();
+}
+
+//  QHash<QtROIoDeviceBase *, QUrl>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QtROIoDeviceBase_ptr_QUrl(
+    QHash<QtROIoDeviceBase *, QUrl> *self,
+    QtROIoDeviceBase *key,
+    const QUrl *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QtROIoDeviceBase *, QUrl>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QtROIoDeviceBase_ptr_QUrl(
+    const QHash<QtROIoDeviceBase *, QUrl> *self) {
+  return self->size();
+}
+
+//  QHash<QtROIoDeviceBase *, QUrl>: the key at a place
+extern "C" Q_DECL_EXPORT
+QtROIoDeviceBase *ritual_map_key_QHash_QtROIoDeviceBase_ptr_QUrl(
+    const QHash<QtROIoDeviceBase *, QUrl> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QtROIoDeviceBase *, QUrl>: the value at a place
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_map_value_QHash_QtROIoDeviceBase_ptr_QUrl(
+    const QHash<QtROIoDeviceBase *, QUrl> *self,
+    long long index) {
+  return new QUrl(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QtROIoDeviceBase *, QUrl>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QtROIoDeviceBase_ptr_QUrl(
+    const QHash<QtROIoDeviceBase *, QUrl> *self,
+    QtROIoDeviceBase *key) {
+  return self->contains(key);
+}
+
+//  QHash<QtROIoDeviceBase *, QUrl>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_map_get_QHash_QtROIoDeviceBase_ptr_QUrl(
+    const QHash<QtROIoDeviceBase *, QUrl> *self,
+    QtROIoDeviceBase *key) {
+  return new QUrl(self->value(key));
+}
+
+//  QHash<QtROIoDeviceBase *, QUrl>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QtROIoDeviceBase_ptr_QUrl(
+    QHash<QtROIoDeviceBase *, QUrl> *self) {
+  delete self;
+}

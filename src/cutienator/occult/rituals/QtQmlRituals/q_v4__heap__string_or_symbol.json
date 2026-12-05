@@ -35,6 +35,9 @@
     "ritual_ZN3QV44Heap14StringOrSymbol7destroyEv": ["nothing", "address"],
     "ritual_ZNK3QV44Heap14StringOrSymbol15createHashValueEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap14StringOrSymbol4initE17QArrayDataPointerIDsE": [
+      "nothing", "address", "address"
     ]
   }
 }

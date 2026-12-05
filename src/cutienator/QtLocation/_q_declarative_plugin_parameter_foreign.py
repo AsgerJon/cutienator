@@ -140,7 +140,8 @@ class QDeclarativePluginParameterForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QDeclarativePluginParameterForeign, lambda: Rituals.callFrom(
             'QtLocation',
-            'ritual_ZN34QDeclarativePluginParameterForeignC1Ev'))
+            'ritual_ZN34QDeclarativePluginParameterForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QDeclarativePluginParameterForeign) -> None:
@@ -167,7 +168,8 @@ class QDeclarativePluginParameterForeign(CuteMixin, metaclass=MetaCute):
         QDeclarativePluginParameterForeign, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN34QDeclarativePluginParameterForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

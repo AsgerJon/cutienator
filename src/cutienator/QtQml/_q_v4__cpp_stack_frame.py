@@ -360,7 +360,8 @@ class CppStackFrame(QV4.CppStackFrameBase):
     """
     #  QV4::CppStackFrame::CppStackFrame()
     self._noteCreation(CppStackFrame, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV413CppStackFrameC1Ev'))
+        'QtQml', 'ritual_ZN3QV413CppStackFrameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppStackFrame) -> None:
@@ -381,7 +382,8 @@ class CppStackFrame(QV4.CppStackFrameBase):
     #  QV4::CppStackFrame::CppStackFrame(const QV4::CppStackFrame &other)
     self._noteCreation(CppStackFrame, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV413CppStackFrameC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

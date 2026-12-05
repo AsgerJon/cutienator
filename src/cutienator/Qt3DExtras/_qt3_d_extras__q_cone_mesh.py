@@ -122,7 +122,8 @@ class QConeMesh(Qt3DRender.QGeometryRenderer):
     #  QString Qt3DExtras::QConeMesh::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras9QConeMesh2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,7 +420,8 @@ class QConeMesh(Qt3DRender.QGeometryRenderer):
     #  Qt3DExtras::QConeMesh::QConeMesh(Qt3DCore::QNode *parent)
     self._noteCreation(QConeMesh, lambda: Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras9QConeMeshC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -184,7 +184,8 @@ class QStyleHintReturnVariant(QStyleHintReturn):
     """
     #  QStyleHintReturnVariant::QStyleHintReturnVariant()
     self._noteCreation(QStyleHintReturnVariant, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN23QStyleHintReturnVariantC1Ev'))
+        'QtWidgets', 'ritual_ZN23QStyleHintReturnVariantC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleHintReturnVariant) -> None:
@@ -207,7 +208,8 @@ class QStyleHintReturnVariant(QStyleHintReturn):
     #      QStyleHintReturnVariant &other)
     self._noteCreation(QStyleHintReturnVariant, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QStyleHintReturnVariantC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

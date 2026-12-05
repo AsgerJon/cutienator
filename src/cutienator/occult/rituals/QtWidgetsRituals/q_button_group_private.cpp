@@ -115,3 +115,34 @@ void ritual_set_19QButtonGroupPrivate9exclusive(
 
 #endif  // QT_CONFIG(buttongroup)
 #endif  // QT_CONFIG(buttongroup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(buttongroup)
+#if QT_CONFIG(buttongroup)
+
+//  reads the data member QHash<QAbstractButton *, int>
+//      QButtonGroupPrivate::mapping
+extern "C" Q_DECL_EXPORT
+QHash<QAbstractButton *, int> *ritual_get_19QButtonGroupPrivate7mapping(
+    QButtonGroupPrivate *self) {
+  return &self->mapping;
+}
+
+//  writes the data member QHash<QAbstractButton *, int>
+//      QButtonGroupPrivate::mapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QButtonGroupPrivate7mapping(
+    QButtonGroupPrivate *self,
+    const QHash<QAbstractButton *, int> *value) {
+  self->mapping = *value;
+}
+
+#endif  // QT_CONFIG(buttongroup)
+#endif  // QT_CONFIG(buttongroup)

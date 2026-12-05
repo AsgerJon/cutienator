@@ -148,7 +148,8 @@ class QQmlQVariantHashForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQVariantHashForeign::QQmlQVariantHashForeign()
     self._noteCreation(QQmlQVariantHashForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlQVariantHashForeignC1Ev'))
+        'QtQml', 'ritual_ZN23QQmlQVariantHashForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlQVariantHashForeign) -> None:
@@ -171,7 +172,8 @@ class QQmlQVariantHashForeign(CuteMixin, metaclass=MetaCute):
     #      QQmlQVariantHashForeign &other)
     self._noteCreation(QQmlQVariantHashForeign, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN23QQmlQVariantHashForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

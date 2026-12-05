@@ -111,7 +111,8 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     #      QColorVector &b, float t)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN10QColorCLUT11interpolateERK12QColorVectorS2_f',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b), t)
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b), t,
+    )
     from . import QColorVector
     return QColorVector._cuteOwning(address)
 
@@ -143,7 +144,8 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN10QColorCLUT13interpolateInER12QColorVectorRKS0_f',
-        CuteMixin._addressOf(a), CuteMixin._valueOf(b), t)
+        CuteMixin._addressOf(a), CuteMixin._valueOf(b), t,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,7 +356,8 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     """
     #  QColorCLUT::QColorCLUT()
     self._noteCreation(QColorCLUT, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QColorCLUTC1Ev'))
+        'QtGui', 'ritual_ZN10QColorCLUTC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColorCLUT) -> None:
@@ -373,7 +376,8 @@ class QColorCLUT(CuteMixin, metaclass=MetaCute):
     """
     #  QColorCLUT::QColorCLUT(const QColorCLUT &other)
     self._noteCreation(QColorCLUT, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QColorCLUTC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN10QColorCLUTC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

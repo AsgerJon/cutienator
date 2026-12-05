@@ -409,3 +409,52 @@ void ritual_list_drop_QQuickGraphsSurface__SurfaceModel_ptr(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  QQuickGraphsSurface::SurfaceModel::~SurfaceModel()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickGraphsSurface12SurfaceModelD1Ev(
+    QQuickGraphsSurface::SurfaceModel *self) {
+  delete self;
+}
+
+//  reads the data member QList<SurfaceVertex>
+//      QQuickGraphsSurface::SurfaceModel::vertices
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsSurface::SurfaceVertex> *ritual_get_19QQuickGraphsSurface12SurfaceModel8vertices(
+    QQuickGraphsSurface::SurfaceModel *self) {
+  return &self->vertices;
+}
+
+//  writes the data member QList<SurfaceVertex>
+//      QQuickGraphsSurface::SurfaceModel::vertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface12SurfaceModel8vertices(
+    QQuickGraphsSurface::SurfaceModel *self,
+    const QList<QQuickGraphsSurface::SurfaceVertex> *value) {
+  self->vertices = *value;
+}
+
+//  reads the data member SurfaceVertex
+//      QQuickGraphsSurface::SurfaceModel::selectedVertex
+extern "C" Q_DECL_EXPORT
+QQuickGraphsSurface::SurfaceVertex *ritual_get_19QQuickGraphsSurface12SurfaceModel14selectedVertex(
+    QQuickGraphsSurface::SurfaceModel *self) {
+  return &self->selectedVertex;
+}
+
+//  writes the data member SurfaceVertex
+//      QQuickGraphsSurface::SurfaceModel::selectedVertex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface12SurfaceModel14selectedVertex(
+    QQuickGraphsSurface::SurfaceModel *self,
+    const QQuickGraphsSurface::SurfaceVertex *value) {
+  self->selectedVertex = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

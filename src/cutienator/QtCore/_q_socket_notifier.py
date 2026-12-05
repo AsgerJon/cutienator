@@ -139,7 +139,8 @@ class QSocketNotifier(QObject):
     #  QString QSocketNotifier::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN15QSocketNotifier2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,7 +305,8 @@ class QSocketNotifier(QObject):
     #  QSocketNotifier::QSocketNotifier(Type a0, QObject *parent)
     self._noteCreation(QSocketNotifier, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QSocketNotifierC1ENS_4TypeEP7QObject',
-        type.value, self._addressOf(parent, 'QObject')))
+        type.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int, Type)
   @overload(int, Type, QObject)
@@ -338,8 +340,9 @@ class QSocketNotifier(QObject):
     #  QSocketNotifier::QSocketNotifier(qintptr socket, Type a1, QObject
     #      *parent)
     self._noteCreation(QSocketNotifier, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QSocketNotifierC1ExNS_4TypeEP7QObject', socket,
-        type.value, self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN15QSocketNotifierC1ExNS_4TypeEP7QObject',
+        socket, type.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,7 +435,7 @@ class QSocketNotifier(QObject):
 #  Qt's 'QList<QSocketNotifier *>': the list of QSocketNotifier, which
 #  'QList[QSocketNotifier]' gives. It is made here, so that there is one as
 #  soon as there can be a QSocketNotifier.
-QList.createKind(
+QList.createSpecialization(
     QSocketNotifier, 'address',
     make='ritual_list_make_QSocketNotifier_ptr',
     add='ritual_list_add_QSocketNotifier_ptr',

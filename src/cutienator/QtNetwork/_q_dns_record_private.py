@@ -176,7 +176,8 @@ class QDnsRecordPrivate(QSharedData):
     """
     #  QDnsRecordPrivate::QDnsRecordPrivate()
     self._noteCreation(QDnsRecordPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QDnsRecordPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN17QDnsRecordPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDnsRecordPrivate) -> None:
@@ -198,7 +199,8 @@ class QDnsRecordPrivate(QSharedData):
     #  QDnsRecordPrivate::QDnsRecordPrivate(const QDnsRecordPrivate &other)
     self._noteCreation(QDnsRecordPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QDnsRecordPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

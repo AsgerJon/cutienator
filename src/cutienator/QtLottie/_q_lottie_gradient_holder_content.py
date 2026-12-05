@@ -376,7 +376,8 @@ class QLottieGradientHolderContent(CuteMixin, metaclass=MetaCute):
     #  QLottieGradientHolderContent::QLottieGradientHolderContent()
     self._noteCreation(
         QLottieGradientHolderContent, lambda: Rituals.callFrom(
-            'QtLottie', 'ritual_ZN28QLottieGradientHolderContentC1Ev'))
+            'QtLottie', 'ritual_ZN28QLottieGradientHolderContentC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QLottieGradientHolderContent) -> None:
@@ -400,7 +401,8 @@ class QLottieGradientHolderContent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QLottieGradientHolderContent, lambda: Rituals.callFrom(
             'QtLottie', 'ritual_ZN28QLottieGradientHolderContentC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

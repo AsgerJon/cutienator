@@ -371,7 +371,8 @@ class QSerialPortInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSerialPortInfoPrivate::QSerialPortInfoPrivate()
     self._noteCreation(QSerialPortInfoPrivate, lambda: Rituals.callFrom(
-        'QtSerialPort', 'ritual_ZN22QSerialPortInfoPrivateC1Ev'))
+        'QtSerialPort', 'ritual_ZN22QSerialPortInfoPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSerialPortInfoPrivate) -> None:
@@ -394,7 +395,8 @@ class QSerialPortInfoPrivate(CuteMixin, metaclass=MetaCute):
     #      QSerialPortInfoPrivate &other)
     self._noteCreation(QSerialPortInfoPrivate, lambda: Rituals.callFrom(
         'QtSerialPort', 'ritual_ZN22QSerialPortInfoPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

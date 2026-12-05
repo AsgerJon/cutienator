@@ -101,7 +101,8 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QSystemSemaphoreWin328supportsEN13QNativeIpcKey4TypeE',
-        type.value)
+        type.value,
+    )
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -113,7 +114,8 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSystemSemaphoreWin32::runtimeSupportCheck()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QSystemSemaphoreWin3219runtimeSupportCheckEv')
+        'QtCore', 'ritual_ZN21QSystemSemaphoreWin3219runtimeSupportCheckEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,7 +196,8 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemSemaphoreWin32::QSystemSemaphoreWin32()
     self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QSystemSemaphoreWin32C1Ev'))
+        'QtCore', 'ritual_ZN21QSystemSemaphoreWin32C1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSystemSemaphoreWin32) -> None:
@@ -217,7 +220,8 @@ class QSystemSemaphoreWin32(CuteMixin, metaclass=MetaCute):
     #      QSystemSemaphoreWin32 &other)
     self._noteCreation(QSystemSemaphoreWin32, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QSystemSemaphoreWin32C1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

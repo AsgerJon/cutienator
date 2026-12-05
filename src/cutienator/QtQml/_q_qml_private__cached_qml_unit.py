@@ -221,7 +221,8 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::CachedQmlUnit::CachedQmlUnit()
     self._noteCreation(CachedQmlUnit, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlPrivate13CachedQmlUnitC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlPrivate13CachedQmlUnitC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CachedQmlUnit) -> None:
@@ -244,7 +245,8 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::CachedQmlUnit &other)
     self._noteCreation(CachedQmlUnit, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlPrivate13CachedQmlUnitC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

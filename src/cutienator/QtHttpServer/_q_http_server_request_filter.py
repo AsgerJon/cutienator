@@ -293,7 +293,8 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QHttpServerRequestFilter.IpInfo, lambda: Rituals.callFrom(
               'QtHttpServer',
-              'ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ev'))
+              'ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ev',
+          ))
 
     @overload(int)
     def __init__(self, thisPeriodEnd: int) -> None:
@@ -316,7 +317,8 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
           QHttpServerRequestFilter.IpInfo, lambda: Rituals.callFrom(
               'QtHttpServer',
               'ritual_ZN24QHttpServerRequestFilter6IpInfoC1Ex',
-              thisPeriodEnd))
+              thisPeriodEnd,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHttpServerRequestFilter.IpInfo) -> None:
@@ -342,7 +344,8 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
           QHttpServerRequestFilter.IpInfo, lambda: Rituals.callFrom(
               'QtHttpServer',
               'ritual_ZN24QHttpServerRequestFilter6IpInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,7 +649,8 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerRequestFilter::QHttpServerRequestFilter()
     self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.callFrom(
-        'QtHttpServer', 'ritual_ZN24QHttpServerRequestFilterC1Ev'))
+        'QtHttpServer', 'ritual_ZN24QHttpServerRequestFilterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerRequestFilter) -> None:
@@ -669,7 +673,8 @@ class QHttpServerRequestFilter(CuteMixin, metaclass=MetaCute):
     #      QHttpServerRequestFilter &other)
     self._noteCreation(QHttpServerRequestFilter, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN24QHttpServerRequestFilterC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

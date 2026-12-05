@@ -127,7 +127,8 @@ class QViewport(Qt3DRender.QFrameGraphNode):
     #  QString Qt3DRender::QViewport::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QViewport2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,7 +286,8 @@ class QViewport(Qt3DRender.QFrameGraphNode):
     #  Qt3DRender::QViewport::QViewport(Qt3DCore::QNode *parent)
     self._noteCreation(QViewport, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QViewportC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QViewportPrivate'])
   @overload(WAIT['Qt3DRender.QViewportPrivate'], Qt3DCore.QNode)
@@ -319,7 +321,9 @@ class QViewport(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QViewport, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender9QViewportC1ERNS_16QViewportPrivateEPN8Qt3DCo'
-        're5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        're5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

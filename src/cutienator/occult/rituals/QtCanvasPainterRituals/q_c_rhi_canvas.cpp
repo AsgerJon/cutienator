@@ -159,3 +159,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QCRhiCanvas5flags(QCRhiCanvas *self, int value) {
   self->flags = QFlags<QCanvasOffscreenCanvas::Flag>::fromInt(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QCRhiCanvas>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCRhiCanvas> *ritual_list_make_QCRhiCanvas() {
+  return new QList<QCRhiCanvas>();
+}
+
+//  void QList<QCRhiCanvas>::append(const QCRhiCanvas &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCRhiCanvas(
+    QList<QCRhiCanvas> *self,
+    const QCRhiCanvas *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QCRhiCanvas>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCRhiCanvas(const QList<QCRhiCanvas> *self) {
+  return self->size();
+}
+
+//  const QCRhiCanvas &QList<QCRhiCanvas>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QCRhiCanvas *ritual_list_at_QCRhiCanvas(
+    const QList<QCRhiCanvas> *self,
+    long long index) {
+  return new QCRhiCanvas(self->at(index));
+}
+
+//  QList<QCRhiCanvas>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCRhiCanvas(QList<QCRhiCanvas> *self) {
+  delete self;
+}

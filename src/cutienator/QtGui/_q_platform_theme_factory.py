@@ -91,7 +91,8 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     #      &platformPluginPath)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN21QPlatformThemeFactory4keysERK7QString',
-        platformPluginPath)
+        platformPluginPath,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -128,7 +129,8 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     #      const QString &platformPluginPath)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN21QPlatformThemeFactory6createERK7QStringS2_',
-        key, platformPluginPath)
+        key, platformPluginPath,
+    )
     from . import QPlatformTheme
     return QPlatformTheme._cuteAt(address)
 
@@ -197,7 +199,8 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformThemeFactory::QPlatformThemeFactory()
     self._noteCreation(QPlatformThemeFactory, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QPlatformThemeFactoryC1Ev'))
+        'QtGui', 'ritual_ZN21QPlatformThemeFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformThemeFactory) -> None:
@@ -220,7 +223,8 @@ class QPlatformThemeFactory(CuteMixin, metaclass=MetaCute):
     #      QPlatformThemeFactory &other)
     self._noteCreation(QPlatformThemeFactory, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QPlatformThemeFactoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

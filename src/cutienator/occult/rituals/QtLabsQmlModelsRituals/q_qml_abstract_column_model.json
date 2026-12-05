@@ -155,6 +155,12 @@
     ],
     "ritual_own_ZNK23QQmlAbstractColumnModel9roleNamesEv": [
       "address", "address"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel15mColumnMetadata": [
+      "address", "address"
+    ],
+    "ritual_set_23QQmlAbstractColumnModel15mColumnMetadata": [
+      "nothing", "address", "address"
     ]
   }
 }

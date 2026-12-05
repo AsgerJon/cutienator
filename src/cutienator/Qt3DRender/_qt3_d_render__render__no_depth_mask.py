@@ -157,7 +157,8 @@ class NoDepthMask(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::NoDepthMask::NoDepthMask()
     self._noteCreation(NoDepthMask, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11NoDepthMaskC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11NoDepthMaskC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: NoDepthMask) -> None:
@@ -181,7 +182,8 @@ class NoDepthMask(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::NoDepthMask &other)
     self._noteCreation(NoDepthMask, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render11NoDepthMaskC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

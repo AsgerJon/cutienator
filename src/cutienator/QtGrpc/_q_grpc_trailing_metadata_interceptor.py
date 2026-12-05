@@ -9,13 +9,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QByteArray
+  from . import QGrpcInterceptionContext
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QGrpcInterceptionContext = WAIT['QGrpcInterceptionContext']
 
 
 class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
@@ -26,8 +34,9 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGrpcTrailingMetadataInterceptor yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  Every function of Qt's QGrpcTrailingMetadataInterceptor that has a ritual
+  and that Python can call so far, 1 name in all: 'onTrailingMetadata'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -36,10 +45,6 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     'QGrpcTrailingMetadataInterceptor::~QGrpcTrailingMetadataInterceptor()':
     the destructor: Python never removes a C++
     QGrpcTrailingMetadataInterceptor.
-  - Qt's 'void QGrpcTrailingMetadataInterceptor::onTrailingMetadata(
-    QGrpcInterceptionContext &context, QMultiHash<QByteArray, QByteArray>
-    &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -52,9 +57,6 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcTrailingMetadataInterceptor.
-  - Each name of Qt's QGrpcTrailingMetadataInterceptor that has no cute
-    function yet, 'onTrailingMetadata', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,7 +130,8 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
     #  QGrpcTrailingMetadataInterceptor::QGrpcTrailingMetadataInterceptor()
     self._noteCreation(
         QGrpcTrailingMetadataInterceptor, lambda: Rituals.callFrom(
-            'QtGrpc', 'ritual_ZN32QGrpcTrailingMetadataInterceptorC1Ev'))
+            'QtGrpc', 'ritual_ZN32QGrpcTrailingMetadataInterceptorC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,18 +153,38 @@ class QGrpcTrailingMetadataInterceptor(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def onTrailingMetadata(*__, **_) -> Never:
+  @overload(QGrpcInterceptionContext, QMultiHash[QByteArray, QByteArray])
+  @abstract
+  def onTrailingMetadata(
+      self,
+      context: QGrpcInterceptionContext,
+      metadata: QMultiHash[QByteArray, QByteArray],
+  ) -> QMultiHash[QByteArray, QByteArray]:
     """
     Qt's 'void QGrpcTrailingMetadataInterceptor::onTrailingMetadata(
     QGrpcInterceptionContext &context, QMultiHash<QByteArray, QByteArray>
-    &metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has no
-    cute class yet.
+    &metadata)', an abstract method: a class built on
+    QGrpcTrailingMetadataInterceptor writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpctrailingmetadatainterceptor.html
+
+    Parameters
+    ----------
+
+    context : QGrpcInterceptionContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    metadata : QMultiHash[QByteArray, QByteArray]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      What 'metadata' are to hold, in that order.
     """
-    raise NotImplementedError(
-        "'QGrpcTrailingMetadataInterceptor.onTrailingMetadata' has no cute "
-        "function yet. Qt's 'void "
-        "QGrpcTrailingMetadataInterceptor::onTrailingMetadata(QGrpcIntercept"
-        "ionContext &context, QMultiHash<QByteArray, QByteArray> "
-        "&metadata)': names 'QMultiHash<QByteArray, QByteArray>', which has "
-        "no cute class yet.")

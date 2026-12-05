@@ -143,7 +143,8 @@ class QQuickRectangularShadow(QQuickItem):
     #      n)
     return Rituals.callFrom(
         'QtQuickEffects', 'ritual_ZN23QQuickRectangularShadow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -607,7 +608,8 @@ class QQuickRectangularShadow(QQuickItem):
     self._noteCreation(QQuickRectangularShadow, lambda: Rituals.callFrom(
         'QtQuickEffects',
         'ritual_ZN23QQuickRectangularShadowC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

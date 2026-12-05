@@ -140,7 +140,8 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender12QLayerFilter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,7 +293,8 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QLayerFilter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender12QLayerFilterC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QLayerFilterPrivate'])
   @overload(WAIT['Qt3DRender.QLayerFilterPrivate'], Qt3DCore.QNode)
@@ -326,7 +328,9 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QLayerFilter, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender12QLayerFilterC1ERNS_19QLayerFilterPrivateEPN'
-        '8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        '8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

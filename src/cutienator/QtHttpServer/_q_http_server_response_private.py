@@ -245,7 +245,8 @@ class QHttpServerResponsePrivate(CuteMixin, metaclass=MetaCute):
     #      QHttpServerResponsePrivate &other)
     self._noteCreation(QHttpServerResponsePrivate, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN26QHttpServerResponsePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

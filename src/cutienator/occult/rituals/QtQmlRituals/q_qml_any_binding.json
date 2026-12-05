@@ -76,6 +76,26 @@
     "ritual_ZeqRK14QQmlAnyBindingS1_": ["bool", "address", "address"],
     "ritual_ZneRK14QQmlAnyBindingS1_": ["bool", "address", "address"],
     "ritual_ZN14QQmlAnyBindingD1Ev": ["nothing", "address"],
-    "ritual_ZN14QQmlAnyBinding5clearEv": ["nothing", "address"]
+    "ritual_ZN14QQmlAnyBinding5clearEv": ["nothing", "address"],
+    "ritual_map_make_QHash_QByteArray_QQmlAnyBinding": ["address"],
+    "ritual_map_put_QHash_QByteArray_QQmlAnyBinding": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QByteArray_QQmlAnyBinding": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QByteArray_QQmlAnyBinding": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_QQmlAnyBinding": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QByteArray_QQmlAnyBinding": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QByteArray_QQmlAnyBinding": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QByteArray_QQmlAnyBinding": ["nothing", "address"]
   }
 }

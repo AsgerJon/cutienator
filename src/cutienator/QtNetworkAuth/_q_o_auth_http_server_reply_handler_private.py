@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -115,8 +116,8 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
     'readMethod', 'readUrl', 'readStatus', 'readHeader'. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
     QOAuthHttpServerReplyHandlerPrivate::QHttpRequest that Python can read
-    are attributes, 3 in all: 'port', 'fragment', 'url'; see the section
-    'NAMESPACE'.
+    are attributes, 4 in all: 'port', 'fragment', 'url', 'headers'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -216,6 +217,7 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
     port = Field()
     fragment = Field()
     url = Field()
+    headers = Field()
 
     #  Virtual Variables
 
@@ -271,6 +273,24 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
       )
       from ..QtCore import QUrl
       return QUrl._cuteInside(address, self)
+
+    @headers.GET
+    def _getHeaders(self) -> QMap[QByteArray, QByteArray]:
+      """
+      Reads Qt's data member 'QMap<QByteArray, QByteArray>
+      QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::headers' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QOAuthHttpServerReplyHandlerPrivate::QHttpRequest. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QMap<QByteArray, QByteArray>
+      #      QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::headers
+      address = self.uglySide.call(
+          'ritual_get_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest7h'
+          'eaders',
+      )
+      from ..QtCore import QByteArray
+      return QMap[QByteArray, QByteArray]._cuteInside(address, self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,6 +349,26 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
           self._valueOf(value),
       )
 
+    @headers.SET
+    def _setHeaders(self, value: QMap[QByteArray, QByteArray]) -> None:
+      """
+      Writes Qt's data member 'QMap<QByteArray, QByteArray>
+      QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::headers'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if isinstance(value, (list, tuple)):
+        value = QMap[QByteArray, QByteArray](value)
+      if not isinstance(value, QMap[QByteArray, QByteArray]):
+        raise TypeException('headers', value, QMap[QByteArray, QByteArray])
+      #  writes the data member QMap<QByteArray, QByteArray>
+      #      QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::headers
+      self.uglySide.call(
+          'ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest7h'
+          'eaders',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,7 +410,8 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtNetworkAuth',
               'ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -401,7 +442,9 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtNetworkAuth',
               'ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -866,7 +909,9 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
         QOAuthHttpServerReplyHandlerPrivate, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1EP28QOAuthHttp'
-            'ServerReplyHandler', self._addressOf(p)))
+            'ServerReplyHandler',
+            self._addressOf(p),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOAuthHttpServerReplyHandlerPrivate) -> None:
@@ -893,7 +938,8 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
         QOAuthHttpServerReplyHandlerPrivate, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

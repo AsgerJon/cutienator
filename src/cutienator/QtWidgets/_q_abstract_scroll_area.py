@@ -167,7 +167,8 @@ class QAbstractScrollArea(QFrame):
     #  QString QAbstractScrollArea::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QAbstractScrollArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -762,7 +763,8 @@ class QAbstractScrollArea(QFrame):
     #  QAbstractScrollArea::QAbstractScrollArea(QWidget *parent)
     self._noteCreation(QAbstractScrollArea, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QAbstractScrollAreaC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QAbstractScrollAreaPrivate)
   @overload(QAbstractScrollAreaPrivate, QWidget)
@@ -796,7 +798,9 @@ class QAbstractScrollArea(QFrame):
     self._noteCreation(QAbstractScrollArea, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QAbstractScrollAreaC1ER26QAbstractScrollAreaPrivateP7QW'
-        'idget', self._addressOf(dd), self._addressOf(parent)))
+        'idget',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

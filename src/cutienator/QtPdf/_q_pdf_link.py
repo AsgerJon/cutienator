@@ -276,7 +276,8 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfLink::QPdfLink()
     self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfLinkC1Ev'))
+        'QtPdf', 'ritual_ZN8QPdfLinkC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPdfLink) -> None:
@@ -295,7 +296,8 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfLink::QPdfLink(const QPdfLink &other)
     self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfLinkC1ERKS_', self._valueOf(other)))
+        'QtPdf', 'ritual_ZN8QPdfLinkC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(int, QPointF, float)
   def __init__(self, page: int, location: QPointF, zoom: float) -> None:
@@ -320,8 +322,9 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfLink::QPdfLink(int page, QPointF location, qreal zoom)
     self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfLinkC1Ei7QPointFd', page,
-        self._valueOf(location, 'QPointF'), zoom))
+        'QtPdf', 'ritual_ZN8QPdfLinkC1Ei7QPointFd',
+        page, self._valueOf(location, 'QPointF'), zoom,
+    ))
 
   @overload(int, QList[QRectF], str, str)
   def __init__(
@@ -358,8 +361,9 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     #  QPdfLink::QPdfLink(int page, QList<QRectF> rects, QString
     #      contextBefore, QString contextAfter)
     self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN8QPdfLinkC1Ei5QListI6QRectFE7QStringS3_', page,
-        self._valueOf(rects), contextBefore, contextAfter))
+        'QtPdf', 'ritual_ZN8QPdfLinkC1Ei5QListI6QRectFE7QStringS3_',
+        page, self._valueOf(rects), contextBefore, contextAfter,
+    ))
 
   @overload(QPdfLinkPrivate)
   @overload(NoneType)
@@ -380,7 +384,8 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
     #  QPdfLink::QPdfLink(QPdfLinkPrivate *d)
     self._noteCreation(QPdfLink, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN8QPdfLinkC1EP15QPdfLinkPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,7 +452,7 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPdfLink>': the list of QPdfLink, which 'QList[QPdfLink]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QPdfLink.
-QList.createKind(
+QList.createSpecialization(
     QPdfLink, 'value',
     make='ritual_list_make_QPdfLink',
     add='ritual_list_add_QPdfLink',

@@ -388,7 +388,8 @@ class IndexValuePair(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::IndexValuePair &other)
     self._noteCreation(IndexValuePair, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN9QtPrivate14IndexValuePairC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,7 +416,7 @@ class IndexValuePair(CuteMixin, metaclass=MetaCute):
 #  QtPrivate::IndexValuePair, which 'QList[IndexValuePair]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  QtPrivate::IndexValuePair.
-QList.createKind(
+QList.createSpecialization(
     IndexValuePair, 'value',
     make='ritual_list_make_QtPrivate__IndexValuePair',
     add='ritual_list_add_QtPrivate__IndexValuePair',

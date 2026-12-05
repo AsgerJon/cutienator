@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QHash
 
 
 class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
@@ -224,7 +225,8 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerHttp2Data::QHttpServerHttp2Data()
     self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.callFrom(
-        'QtHttpServer', 'ritual_ZN20QHttpServerHttp2DataC1Ev'))
+        'QtHttpServer', 'ritual_ZN20QHttpServerHttp2DataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerHttp2Data) -> None:
@@ -247,7 +249,8 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QHttpServerHttp2Data, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN20QHttpServerHttp2DataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,3 +271,19 @@ class QHttpServerHttp2Data(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<quint32, QHttpServerHttp2Data>', which 'QHash['quint32',
+#  QHttpServerHttp2Data]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
+    'quint32', QHttpServerHttp2Data, 'value',
+    make='ritual_map_make_QHash_quint32_QHttpServerHttp2Data',
+    put='ritual_map_put_QHash_quint32_QHttpServerHttp2Data',
+    size='ritual_map_size_QHash_quint32_QHttpServerHttp2Data',
+    key='ritual_map_key_QHash_quint32_QHttpServerHttp2Data',
+    value='ritual_map_value_QHash_quint32_QHttpServerHttp2Data',
+    has='ritual_map_has_QHash_quint32_QHttpServerHttp2Data',
+    get='ritual_map_get_QHash_quint32_QHttpServerHttp2Data',
+    drop='ritual_map_drop_QHash_quint32_QHttpServerHttp2Data',
+)

@@ -287,7 +287,8 @@ class QQuick3DTextureDataPrivate(QQuick3DObjectPrivate):
     """
     #  QQuick3DTextureDataPrivate::QQuick3DTextureDataPrivate()
     self._noteCreation(QQuick3DTextureDataPrivate, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN26QQuick3DTextureDataPrivateC1Ev'))
+        'QtQuick3D', 'ritual_ZN26QQuick3DTextureDataPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

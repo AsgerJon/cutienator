@@ -68,6 +68,12 @@
     "ritual_get_17QTextHtmlImporter11currentNode": ["address", "address"],
     "ritual_set_17QTextHtmlImporter11currentNode": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QTextHtmlImporter5lists": ["address", "address"],
+    "ritual_set_17QTextHtmlImporter5lists": ["nothing", "address", "address"],
+    "ritual_get_17QTextHtmlImporter6tables": ["address", "address"],
+    "ritual_set_17QTextHtmlImporter6tables": [
+      "nothing", "address", "address"
     ]
   }
 }

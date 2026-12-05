@@ -121,7 +121,8 @@ class QMorphTarget(QObject):
     #      int n)
     return Rituals.callFrom(
         'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation12QMorphTarget2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(WAIT['Qt3DCore.QGeometry'], QStringList)
@@ -163,8 +164,9 @@ class QMorphTarget(QObject):
     address = Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation12QMorphTarget12fromGeometryEPN8Qt3DCore9Q'
-        'GeometryERK5QListI7QStringE', CuteMixin._addressOf(geometry),
-        CuteMixin._valueOf(attributes))
+        'GeometryERK5QListI7QStringE',
+        CuteMixin._addressOf(geometry), CuteMixin._valueOf(attributes),
+    )
     return QMorphTarget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,7 +319,8 @@ class QMorphTarget(QObject):
     self._noteCreation(QMorphTarget, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation12QMorphTargetC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +447,7 @@ class QMorphTarget(QObject):
 #  Qt3DAnimation::QMorphTarget, which 'QList[QMorphTarget]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DAnimation::QMorphTarget.
-QList.createKind(
+QList.createSpecialization(
     QMorphTarget, 'address',
     make='ritual_list_make_Qt3DAnimation__QMorphTarget_ptr',
     add='ritual_list_add_Qt3DAnimation__QMorphTarget_ptr',

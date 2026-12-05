@@ -31,6 +31,9 @@
     "ritual_get_11QDirPrivate7filters": ["int", "address"],
     "ritual_set_11QDirPrivate7filters": ["nothing", "address", "int"],
     "ritual_get_11QDirPrivate8dirEntry": ["address", "address"],
-    "ritual_set_11QDirPrivate8dirEntry": ["nothing", "address", "address"]
+    "ritual_set_11QDirPrivate8dirEntry": ["nothing", "address", "address"],
+    "ritual_ZN11QDirPrivate12sortFileListE6QFlagsIN4QDir8SortFlagEERK5QListI9QFileInfoEPS4_I7QStringEPS6_": [
+      "nothing", "int", "address", "address", "address"
+    ]
   }
 }

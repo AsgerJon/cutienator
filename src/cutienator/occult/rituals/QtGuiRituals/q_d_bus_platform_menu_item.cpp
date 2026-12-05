@@ -1203,3 +1203,78 @@ void ritual_set_21QDBusPlatformMenuItem10m_shortcut(
 #endif  // QT_CONFIG(shortcut)
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: QHash<quintptr,
+//      QDBusPlatformMenuItem *>()
+extern "C" Q_DECL_EXPORT
+QHash<quintptr, QDBusPlatformMenuItem *> *ritual_map_make_QHash_quint64_QDBusPlatformMenuItem_ptr() {
+  return new QHash<quintptr, QDBusPlatformMenuItem *>();
+}
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint64_QDBusPlatformMenuItem_ptr(
+    QHash<quintptr, QDBusPlatformMenuItem *> *self,
+    quintptr key,
+    QDBusPlatformMenuItem *value) {
+  self->insert(key, value);
+}
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint64_QDBusPlatformMenuItem_ptr(
+    const QHash<quintptr, QDBusPlatformMenuItem *> *self) {
+  return self->size();
+}
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: the key at a place
+extern "C" Q_DECL_EXPORT
+quintptr ritual_map_key_QHash_quint64_QDBusPlatformMenuItem_ptr(
+    const QHash<quintptr, QDBusPlatformMenuItem *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QDBusPlatformMenuItem *ritual_map_value_QHash_quint64_QDBusPlatformMenuItem_ptr(
+    const QHash<quintptr, QDBusPlatformMenuItem *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint64_QDBusPlatformMenuItem_ptr(
+    const QHash<quintptr, QDBusPlatformMenuItem *> *self,
+    quintptr key) {
+  return self->contains(key);
+}
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QDBusPlatformMenuItem *ritual_map_get_QHash_quint64_QDBusPlatformMenuItem_ptr(
+    const QHash<quintptr, QDBusPlatformMenuItem *> *self,
+    quintptr key) {
+  return self->value(key);
+}
+
+//  QHash<quintptr, QDBusPlatformMenuItem *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint64_QDBusPlatformMenuItem_ptr(
+    QHash<quintptr, QDBusPlatformMenuItem *> *self) {
+  delete self;
+}
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

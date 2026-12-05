@@ -240,7 +240,8 @@ class QStyleOptionSpinBox(QStyleOptionComplex):
     """
     #  QStyleOptionSpinBox::QStyleOptionSpinBox()
     self._noteCreation(QStyleOptionSpinBox, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QStyleOptionSpinBoxC1Ev'))
+        'QtWidgets', 'ritual_ZN19QStyleOptionSpinBoxC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionSpinBox) -> None:
@@ -263,7 +264,8 @@ class QStyleOptionSpinBox(QStyleOptionComplex):
     #      &other)
     self._noteCreation(QStyleOptionSpinBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QStyleOptionSpinBoxC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -283,7 +285,8 @@ class QStyleOptionSpinBox(QStyleOptionComplex):
     """
     #  QStyleOptionSpinBox::QStyleOptionSpinBox(int version)
     self._noteCreation(QStyleOptionSpinBox, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QStyleOptionSpinBoxC1Ei', version))
+        'QtWidgets', 'ritual_ZN19QStyleOptionSpinBoxC1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

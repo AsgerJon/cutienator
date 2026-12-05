@@ -493,7 +493,8 @@ class QTextToSpeechPrivate(QObjectPrivate):
     self._noteCreation(QTextToSpeechPrivate, lambda: Rituals.callFrom(
         'QtTextToSpeech',
         'ritual_ZN20QTextToSpeechPrivateC1EP13QTextToSpeech',
-        self._addressOf(speech)))
+        self._addressOf(speech),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -287,3 +287,88 @@ void ritual_set_21QQuickStackTransition10transition(
 
 #endif  // QT_CONFIG(quick_viewtransitions)
 #endif  // QT_CONFIG(quick_viewtransitions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_viewtransitions)
+#if QT_CONFIG(quick_viewtransitions)
+
+//  QQuickStackTransition
+//      QQuickStackTransition::popEnter(QQuickStackView::Operation operation,
+//      QQuickStackElement *element, QQuickStackView *view)
+extern "C" Q_DECL_EXPORT
+QQuickStackTransition *ritual_ZN21QQuickStackTransition8popEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_(
+    QQuickStackView::Operation operation,
+    QQuickStackElement *element,
+    QQuickStackView *view) {
+  return new QQuickStackTransition(
+      QQuickStackTransition::popEnter(
+          operation,
+          element,
+          view));
+}
+
+//  QQuickStackTransition
+//      QQuickStackTransition::pushExit(QQuickStackView::Operation operation,
+//      QQuickStackElement *element, QQuickStackView *view)
+extern "C" Q_DECL_EXPORT
+QQuickStackTransition *ritual_ZN21QQuickStackTransition8pushExitEN15QQuickStackView9OperationEP18QQuickStackElementPS0_(
+    QQuickStackView::Operation operation,
+    QQuickStackElement *element,
+    QQuickStackView *view) {
+  return new QQuickStackTransition(
+      QQuickStackTransition::pushExit(
+          operation,
+          element,
+          view));
+}
+
+//  QQuickStackTransition
+//      QQuickStackTransition::pushEnter(QQuickStackView::Operation
+//      operation, QQuickStackElement *element, QQuickStackView *view)
+extern "C" Q_DECL_EXPORT
+QQuickStackTransition *ritual_ZN21QQuickStackTransition9pushEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_(
+    QQuickStackView::Operation operation,
+    QQuickStackElement *element,
+    QQuickStackView *view) {
+  return new QQuickStackTransition(
+      QQuickStackTransition::pushEnter(
+          operation,
+          element,
+          view));
+}
+
+//  QQuickStackTransition
+//      QQuickStackTransition::replaceExit(QQuickStackView::Operation
+//      operation, QQuickStackElement *element, QQuickStackView *view)
+extern "C" Q_DECL_EXPORT
+QQuickStackTransition *ritual_ZN21QQuickStackTransition11replaceExitEN15QQuickStackView9OperationEP18QQuickStackElementPS0_(
+    QQuickStackView::Operation operation,
+    QQuickStackElement *element,
+    QQuickStackView *view) {
+  return new QQuickStackTransition(
+      QQuickStackTransition::replaceExit(
+          operation,
+          element,
+          view));
+}
+
+//  QQuickStackTransition
+//      QQuickStackTransition::replaceEnter(QQuickStackView::Operation
+//      operation, QQuickStackElement *element, QQuickStackView *view)
+extern "C" Q_DECL_EXPORT
+QQuickStackTransition *ritual_ZN21QQuickStackTransition12replaceEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_(
+    QQuickStackView::Operation operation,
+    QQuickStackElement *element,
+    QQuickStackView *view) {
+  return new QQuickStackTransition(
+      QQuickStackTransition::replaceEnter(
+          operation,
+          element,
+          view));
+}
+
+#endif  // QT_CONFIG(quick_viewtransitions)
+#endif  // QT_CONFIG(quick_viewtransitions)

@@ -32,6 +32,21 @@
     "ritual_get_21QQuickStackTransition10transition": ["address", "address"],
     "ritual_set_21QQuickStackTransition10transition": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN21QQuickStackTransition8popEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_": [
+      "address", "int", "address", "address"
+    ],
+    "ritual_ZN21QQuickStackTransition8pushExitEN15QQuickStackView9OperationEP18QQuickStackElementPS0_": [
+      "address", "int", "address", "address"
+    ],
+    "ritual_ZN21QQuickStackTransition9pushEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_": [
+      "address", "int", "address", "address"
+    ],
+    "ritual_ZN21QQuickStackTransition11replaceExitEN15QQuickStackView9OperationEP18QQuickStackElementPS0_": [
+      "address", "int", "address", "address"
+    ],
+    "ritual_ZN21QQuickStackTransition12replaceEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_": [
+      "address", "int", "address", "address"
     ]
   }
 }

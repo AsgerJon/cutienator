@@ -309,7 +309,8 @@ class InputChord(Qt3DInput.Input.AbstractActionInput):
     """
     #  Qt3DInput::Input::InputChord::InputChord()
     self._noteCreation(InputChord, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input10InputChordC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input10InputChordC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

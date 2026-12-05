@@ -155,7 +155,9 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     return Rituals.callFrom(
         'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras6Extras5Quick26Quick3DLevelOfDetailLoader2trE'
-        'PKcS4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'PKcS4_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,7 +599,9 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     self._noteCreation(Quick3DLevelOfDetailLoader, lambda: Rituals.callFrom(
         'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras6Extras5Quick26Quick3DLevelOfDetailLoaderC1EP'
-        'N8Qt3DCore5QNodeE', self._addressOf(parent)))
+        'N8Qt3DCore5QNodeE',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

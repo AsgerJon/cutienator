@@ -559,7 +559,8 @@ class Joint(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Joint::Joint()
     self._noteCreation(Joint, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5JointC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5JointC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

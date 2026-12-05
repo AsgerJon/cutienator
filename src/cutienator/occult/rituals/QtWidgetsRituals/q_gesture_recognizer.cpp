@@ -169,3 +169,78 @@ void ritual_own_ZN18QGestureRecognizer5resetEP8QGesture(
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if !defined(QT_NO_GESTURES)
+
+//  QHash<QGesture *, QGestureRecognizer *>: QHash<QGesture *,
+//      QGestureRecognizer *>()
+extern "C" Q_DECL_EXPORT
+QHash<QGesture *, QGestureRecognizer *> *ritual_map_make_QHash_QGesture_ptr_QGestureRecognizer_ptr() {
+  return new QHash<QGesture *, QGestureRecognizer *>();
+}
+
+//  QHash<QGesture *, QGestureRecognizer *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QGesture_ptr_QGestureRecognizer_ptr(
+    QHash<QGesture *, QGestureRecognizer *> *self,
+    QGesture *key,
+    QGestureRecognizer *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QGesture *, QGestureRecognizer *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QGesture_ptr_QGestureRecognizer_ptr(
+    const QHash<QGesture *, QGestureRecognizer *> *self) {
+  return self->size();
+}
+
+//  QHash<QGesture *, QGestureRecognizer *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGesture *ritual_map_key_QHash_QGesture_ptr_QGestureRecognizer_ptr(
+    const QHash<QGesture *, QGestureRecognizer *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QGesture *, QGestureRecognizer *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QGestureRecognizer *ritual_map_value_QHash_QGesture_ptr_QGestureRecognizer_ptr(
+    const QHash<QGesture *, QGestureRecognizer *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QGesture *, QGestureRecognizer *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QGesture_ptr_QGestureRecognizer_ptr(
+    const QHash<QGesture *, QGestureRecognizer *> *self,
+    QGesture *key) {
+  return self->contains(key);
+}
+
+//  QHash<QGesture *, QGestureRecognizer *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QGestureRecognizer *ritual_map_get_QHash_QGesture_ptr_QGestureRecognizer_ptr(
+    const QHash<QGesture *, QGestureRecognizer *> *self,
+    QGesture *key) {
+  return self->value(key);
+}
+
+//  QHash<QGesture *, QGestureRecognizer *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QGesture_ptr_QGestureRecognizer_ptr(
+    QHash<QGesture *, QGestureRecognizer *> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

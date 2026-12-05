@@ -208,3 +208,105 @@ void ritual_set_19QSSGDebugDrawSystem5modes(
     QSSGDebugDrawSystem::ModeFlagT value) {
   self->modes = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<LineData>
+//      QSSGDebugDrawSystem::m_persistentLines
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::LineData> *ritual_get_19QSSGDebugDrawSystem17m_persistentLines(
+    QSSGDebugDrawSystem *self) {
+  return &self->m_persistentLines;
+}
+
+//  writes the data member QVector<LineData>
+//      QSSGDebugDrawSystem::m_persistentLines
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem17m_persistentLines(
+    QSSGDebugDrawSystem *self,
+    const QList<QSSGDebugDrawSystem::LineData> *value) {
+  self->m_persistentLines = *value;
+}
+
+//  reads the data member QVector<LineData> QSSGDebugDrawSystem::m_lines
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::LineData> *ritual_get_19QSSGDebugDrawSystem7m_lines(
+    QSSGDebugDrawSystem *self) {
+  return &self->m_lines;
+}
+
+//  writes the data member QVector<LineData> QSSGDebugDrawSystem::m_lines
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem7m_lines(
+    QSSGDebugDrawSystem *self,
+    const QList<QSSGDebugDrawSystem::LineData> *value) {
+  self->m_lines = *value;
+}
+
+//  reads the data member QVector<BoundsData>
+//      QSSGDebugDrawSystem::m_persistentBounds
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::BoundsData> *ritual_get_19QSSGDebugDrawSystem18m_persistentBounds(
+    QSSGDebugDrawSystem *self) {
+  return &self->m_persistentBounds;
+}
+
+//  writes the data member QVector<BoundsData>
+//      QSSGDebugDrawSystem::m_persistentBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem18m_persistentBounds(
+    QSSGDebugDrawSystem *self,
+    const QList<QSSGDebugDrawSystem::BoundsData> *value) {
+  self->m_persistentBounds = *value;
+}
+
+//  reads the data member QVector<BoundsData> QSSGDebugDrawSystem::m_bounds
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::BoundsData> *ritual_get_19QSSGDebugDrawSystem8m_bounds(
+    QSSGDebugDrawSystem *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QVector<BoundsData> QSSGDebugDrawSystem::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem8m_bounds(
+    QSSGDebugDrawSystem *self,
+    const QList<QSSGDebugDrawSystem::BoundsData> *value) {
+  self->m_bounds = *value;
+}
+
+//  reads the data member QVector<VertexData>
+//      QSSGDebugDrawSystem::m_persistentPoints
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::VertexData> *ritual_get_19QSSGDebugDrawSystem18m_persistentPoints(
+    QSSGDebugDrawSystem *self) {
+  return &self->m_persistentPoints;
+}
+
+//  writes the data member QVector<VertexData>
+//      QSSGDebugDrawSystem::m_persistentPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem18m_persistentPoints(
+    QSSGDebugDrawSystem *self,
+    const QList<QSSGDebugDrawSystem::VertexData> *value) {
+  self->m_persistentPoints = *value;
+}
+
+//  reads the data member QVector<VertexData> QSSGDebugDrawSystem::m_points
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::VertexData> *ritual_get_19QSSGDebugDrawSystem8m_points(
+    QSSGDebugDrawSystem *self) {
+  return &self->m_points;
+}
+
+//  writes the data member QVector<VertexData> QSSGDebugDrawSystem::m_points
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem8m_points(
+    QSSGDebugDrawSystem *self,
+    const QList<QSSGDebugDrawSystem::VertexData> *value) {
+  self->m_points = *value;
+}

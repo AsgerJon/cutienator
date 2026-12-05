@@ -380,7 +380,8 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
     #  DocumentModel::ScxmlDocument::ScxmlDocument(const QString &fileName)
     self._noteCreation(ScxmlDocument, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel13ScxmlDocumentC1ERK7QString',
-        fileName))
+        fileName,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ScxmlDocument) -> None:
@@ -403,7 +404,8 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
     #      DocumentModel::ScxmlDocument &other)
     self._noteCreation(ScxmlDocument, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel13ScxmlDocumentC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -617,7 +619,7 @@ class ScxmlDocument(CuteMixin, metaclass=MetaCute):
 #  DocumentModel::ScxmlDocument, which 'QList[ScxmlDocument]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  DocumentModel::ScxmlDocument.
-QList.createKind(
+QList.createSpecialization(
     ScxmlDocument, 'address',
     make='ritual_list_make_DocumentModel__ScxmlDocument_ptr',
     add='ritual_list_add_DocumentModel__ScxmlDocument_ptr',

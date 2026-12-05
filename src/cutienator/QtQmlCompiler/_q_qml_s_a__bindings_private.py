@@ -19,12 +19,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMultiHash
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from . import QQmlJSMetaPropertyBinding
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlJSMetaPropertyBinding = WAIT['QQmlJSMetaPropertyBinding']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,8 +52,8 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::BindingsPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's
+  Python can call so far, 2 names in all: 'q_func', 'createBindings'. It can
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
   QQmlSA::BindingsPrivate that Python can read are attributes, 1 in all:
   'q_ptr'; see the section 'NAMESPACE'.
 
@@ -72,10 +80,6 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     class: '__iter__' goes through the elements where the class has 'at' and
     'size'.
   - Qt's 'QQmlSA::Binding::Bindings
-    QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString,
-    QQmlJSMetaPropertyBinding> &a0)': names 'QMultiHash<QString,
-    QQmlJSMetaPropertyBinding>', which has no cute class yet.
-  - Qt's 'QQmlSA::Binding::Bindings
     QQmlSA::BindingsPrivate::createBindings(std::pair<QMultiHash<QString,
     QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
     QQmlJSMetaPropertyBinding>::const_iterator> a0)': takes a type Python has
@@ -94,13 +98,52 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlSA::BindingsPrivate back gives a copy the ritual
     made for Python, in a new cute QQmlSA::BindingsPrivate.
   - Each name of Qt's QQmlSA::BindingsPrivate that has no cute function yet,
-    'constBegin', 'constEnd', 'createBindings', holds a function that raises
+    'constBegin', 'constEnd', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QMultiHash[str, QQmlJSMetaPropertyBinding])
+  def createBindings(
+      a0: QMultiHash[str, QQmlJSMetaPropertyBinding],
+  ) -> QQmlSA.Binding.Bindings:
+    """
+    Calls Qt's 'QQmlSA::Binding::Bindings
+    QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString,
+    QQmlJSMetaPropertyBinding> &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-bindingsprivate.html#createBindings
+
+    Parameters
+    ----------
+
+    a0 : QMultiHash[str, QQmlJSMetaPropertyBinding]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    QQmlSA.Binding.Bindings
+      A new cute QQmlSA::Binding::Bindings around the copy Qt gave back.
+      Python owns it.
+    """
+    #  QQmlSA::Binding::Bindings
+    #      QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString,
+    #      QQmlJSMetaPropertyBinding> &a0)
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
+        'ritual_ZN6QQmlSA15BindingsPrivate14createBindingsERK10QMultiHashI7'
+        'QString25QQmlJSMetaPropertyBindingE',
+        CuteMixin._valueOf(a0),
+    )
+    return QQmlSA.Binding.Bindings._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,7 +253,8 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BindingsPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA15BindingsPrivateC1EPNS_7Binding8BindingsE',
-        self._addressOf(iface)))
+        self._addressOf(iface),
+    ))
 
   @overload(QQmlSA.Binding.Bindings, THIS)
   @overload(NoneType, THIS)
@@ -243,7 +287,8 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BindingsPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA15BindingsPrivateC1EPNS_7Binding8BindingsERKS0_',
-        self._addressOf(iface), self._valueOf(other)))
+        self._addressOf(iface), self._valueOf(other),
+    ))
 
   @overload(THIS)
   def __init__(self, other: BindingsPrivate) -> None:
@@ -266,7 +311,8 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(BindingsPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA15BindingsPrivateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,28 +387,3 @@ class BindingsPrivate(CuteMixin, metaclass=MetaCute):
         "C++, 'QMultiHash<QString, QQmlSA::Binding>::const_iterator', which "
         "has no cute class: '__iter__' goes through the elements where the "
         "class has 'at' and 'size'.")
-
-  @staticmethod
-  def createBindings(*__, **_) -> Never:
-    """
-    - Qt's 'QQmlSA::Binding::Bindings
-      QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString,
-      QQmlJSMetaPropertyBinding> &a0)': names 'QMultiHash<QString,
-      QQmlJSMetaPropertyBinding>', which has no cute class yet.
-    - Qt's 'QQmlSA::Binding::Bindings
-      QQmlSA::BindingsPrivate::createBindings(std::pair<QMultiHash<QString,
-      QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
-      QQmlJSMetaPropertyBinding>::const_iterator> a0)': takes a type Python
-      has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.BindingsPrivate.createBindings' has no cute function yet. "
-        "Qt's 'QQmlSA::Binding::Bindings "
-        "QQmlSA::BindingsPrivate::createBindings(const QMultiHash<QString, "
-        "QQmlJSMetaPropertyBinding> &a0)': names 'QMultiHash<QString, "
-        "QQmlJSMetaPropertyBinding>', which has no cute class yet. Qt's "
-        "'QQmlSA::Binding::Bindings "
-        "QQmlSA::BindingsPrivate::createBindings(std::pair<QMultiHash<QStrin"
-        "g, QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, "
-        "QQmlJSMetaPropertyBinding>::const_iterator> a0)': takes a type "
-        "Python has no way to hand over yet.")

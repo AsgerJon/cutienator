@@ -129,7 +129,8 @@ class QCapsuleShape(QAbstractCollisionShape):
     #  QString QCapsuleShape::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN13QCapsuleShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +324,8 @@ class QCapsuleShape(QAbstractCollisionShape):
     """
     #  QCapsuleShape::QCapsuleShape()
     self._noteCreation(QCapsuleShape, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN13QCapsuleShapeC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN13QCapsuleShapeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

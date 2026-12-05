@@ -673,3 +673,68 @@ void ritual_set_28QtBluezPeripheralApplication23m_applicationRegistered(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(bluez)
+
+//  reads the data member QMap<QLowEnergyHandle, QtBluezPeripheralService *>
+//      QtBluezPeripheralApplication::m_services
+extern "C" Q_DECL_EXPORT
+QMap<unsigned short, QtBluezPeripheralService *> *ritual_get_28QtBluezPeripheralApplication10m_services(
+    QtBluezPeripheralApplication *self) {
+  return &self->m_services;
+}
+
+//  writes the data member QMap<QLowEnergyHandle, QtBluezPeripheralService *>
+//      QtBluezPeripheralApplication::m_services
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QtBluezPeripheralApplication10m_services(
+    QtBluezPeripheralApplication *self,
+    const QMap<unsigned short, QtBluezPeripheralService *> *value) {
+  self->m_services = *value;
+}
+
+//  reads the data member QMap<QLowEnergyHandle,
+//      QtBluezPeripheralCharacteristic *>
+//      QtBluezPeripheralApplication::m_characteristics
+extern "C" Q_DECL_EXPORT
+QMap<unsigned short, QtBluezPeripheralCharacteristic *> *ritual_get_28QtBluezPeripheralApplication17m_characteristics(
+    QtBluezPeripheralApplication *self) {
+  return &self->m_characteristics;
+}
+
+//  writes the data member QMap<QLowEnergyHandle,
+//      QtBluezPeripheralCharacteristic *>
+//      QtBluezPeripheralApplication::m_characteristics
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QtBluezPeripheralApplication17m_characteristics(
+    QtBluezPeripheralApplication *self,
+    const QMap<unsigned short, QtBluezPeripheralCharacteristic *> *value) {
+  self->m_characteristics = *value;
+}
+
+//  reads the data member QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor
+//      *> QtBluezPeripheralApplication::m_descriptors
+extern "C" Q_DECL_EXPORT
+QMap<unsigned short, QtBluezPeripheralDescriptor *> *ritual_get_28QtBluezPeripheralApplication13m_descriptors(
+    QtBluezPeripheralApplication *self) {
+  return &self->m_descriptors;
+}
+
+//  writes the data member QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor
+//      *> QtBluezPeripheralApplication::m_descriptors
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QtBluezPeripheralApplication13m_descriptors(
+    QtBluezPeripheralApplication *self,
+    const QMap<unsigned short, QtBluezPeripheralDescriptor *> *value) {
+  self->m_descriptors = *value;
+}
+
+#endif  // QT_CONFIG(bluez)

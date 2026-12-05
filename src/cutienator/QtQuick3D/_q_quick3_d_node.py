@@ -173,7 +173,8 @@ class QQuick3DNode(QQuick3DObject):
     #  QString QQuick3DNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN12QQuick3DNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1055,7 +1056,8 @@ class QQuick3DNode(QQuick3DObject):
     #  QQuick3DNode::QQuick3DNode(QQuick3DNode *parent)
     self._noteCreation(QQuick3DNode, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN12QQuick3DNodeC1EPS_',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuick3DNodePrivate)
   @overload(QQuick3DNodePrivate, THIS)
@@ -1087,7 +1089,8 @@ class QQuick3DNode(QQuick3DObject):
     #      *parent)
     self._noteCreation(QQuick3DNode, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN12QQuick3DNodeC1ER19QQuick3DNodePrivatePS_',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1481,7 +1484,7 @@ class QQuick3DNode(QQuick3DObject):
 #  Qt's 'QList<QQuick3DNode *>': the list of QQuick3DNode, which
 #  'QList[QQuick3DNode]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuick3DNode.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DNode, 'address',
     make='ritual_list_make_QQuick3DNode_ptr',
     add='ritual_list_add_QQuick3DNode_ptr',
@@ -1494,7 +1497,7 @@ QList.createKind(
 #  Qt's 'QSet<QQuick3DNode *>': the set of QQuick3DNode, which
 #  'QSet[QQuick3DNode]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuick3DNode.
-QSet.createKind(
+QSet.createSpecialization(
     QQuick3DNode, 'address',
     make='ritual_qset_make_QQuick3DNode_ptr',
     add='ritual_qset_add_QQuick3DNode_ptr',

@@ -89,6 +89,9 @@
     ],
     "ritual_set_26QWebSocketHandshakeRequest12m_requestUrl": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN26QWebSocketHandshakeRequest13readHandshakeE14QByteArrayViewi": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

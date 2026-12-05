@@ -164,7 +164,8 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     #  QString QWaylandQuickItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN17QWaylandQuickItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -856,7 +857,8 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandQuickItem, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN17QWaylandQuickItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QWaylandQuickItemPrivate)
   @overload(QWaylandQuickItemPrivate, QQuickItem)
@@ -890,7 +892,9 @@ class QWaylandQuickItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandQuickItem, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN17QWaylandQuickItemC1ER24QWaylandQuickItemPrivateP10QQuic'
-        'kItem', self._addressOf(dd), self._addressOf(parent)))
+        'kItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -55,20 +55,17 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   can call so far, 7 names in all: 'isDirty', 'markDirty', 'clearDirty',
   'isReady', 'finalizeShaders', 'setDependencyIndex', 'resetCommands'. It can
   be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGRenderUserPass that Python can read are attributes, 12 in all: 'key',
-  'clearColor', 'renderTargetFlags', 'materialMode', 'overrideMaterial',
-  'shaderAugmentation', 'depthStencilClearValue', 'passMode', 'role',
-  'm_dirtyFlags', 'm_state', 'm_dependencyIndex'; see the section
-  'NAMESPACE'.
+  QSSGRenderUserPass that Python can read are attributes, 13 in all:
+  'commands', 'key', 'clearColor', 'renderTargetFlags', 'materialMode',
+  'overrideMaterial', 'shaderAugmentation', 'depthStencilClearValue',
+  'passMode', 'role', 'm_dirtyFlags', 'm_state', 'm_dependencyIndex'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderUserPass::~QSSGRenderUserPass()': the destructor: Python
     never removes a C++ QSSGRenderUserPass.
-  - Qt's 'reads the data member QVector<QSSGCommand *>
-    QSSGRenderUserPass::commands': a list of 'QSSGCommand', whose class has
-    no rituals of that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -159,6 +156,7 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  commands = Field()
   key = Field()
   clearColor = Field()
   renderTargetFlags = Field()
@@ -177,6 +175,20 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @commands.GET
+  def _getCommands(self) -> QList[QSSGCommand]:
+    """
+    Reads Qt's data member 'QVector<QSSGCommand *>
+    QSSGRenderUserPass::commands' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderUserPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGCommand *>
+    #      QSSGRenderUserPass::commands
+    address = self.uglySide.call('ritual_get_18QSSGRenderUserPass8commands')
+    from . import QSSGCommand
+    return QList[QSSGCommand]._cuteInside(address, self)
 
   @key.GET
   def _getKey(self) -> str:
@@ -353,6 +365,24 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @commands.SET
+  def _setCommands(self, value: QList[QSSGCommand]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGCommand *>
+    QSSGRenderUserPass::commands'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGCommand](value)
+    if not isinstance(value, QList[QSSGCommand]):
+      raise TypeException('commands', value, QList[QSSGCommand])
+    #  writes the data member QVector<QSSGCommand *>
+    #      QSSGRenderUserPass::commands
+    self.uglySide.call(
+        'ritual_set_18QSSGRenderUserPass8commands', self._valueOf(value),
+    )
 
   @key.SET
   def _setKey(self, value: str) -> None:
@@ -582,7 +612,8 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
     """
     #  QSSGRenderUserPass::QSSGRenderUserPass()
     self._noteCreation(QSSGRenderUserPass, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderUserPassC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderUserPassC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -679,7 +710,7 @@ class QSSGRenderUserPass(QSSGRenderGraphObject):
 #  Qt's 'QList<QSSGRenderUserPass *>': the list of QSSGRenderUserPass, which
 #  'QList[QSSGRenderUserPass]' gives. It is made here, so that there is one
 #  as soon as there can be a QSSGRenderUserPass.
-QList.createKind(
+QList.createSpecialization(
     QSSGRenderUserPass, 'address',
     make='ritual_list_make_QSSGRenderUserPass_ptr',
     add='ritual_list_add_QSSGRenderUserPass_ptr',

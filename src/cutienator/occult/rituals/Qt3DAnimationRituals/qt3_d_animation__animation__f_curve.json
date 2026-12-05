@@ -63,6 +63,15 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation6FCurve13m_rangeFinder": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEf": [
+      "float", "address", "float"
+    ],
+    "ritual_ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEfi": [
+      "float", "address", "float", "int"
+    ],
+    "ritual_ZNK13Qt3DAnimation9Animation6FCurve21evaluateAtTimeAsSlerpEfifff": [
+      "float", "address", "float", "int", "float", "float", "float"
     ]
   }
 }

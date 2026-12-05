@@ -127,7 +127,8 @@ class QQuickSwipeViewAttached(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN23QQuickSwipeViewAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +282,8 @@ class QQuickSwipeViewAttached(QObject):
     self._noteCreation(QQuickSwipeViewAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN23QQuickSwipeViewAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

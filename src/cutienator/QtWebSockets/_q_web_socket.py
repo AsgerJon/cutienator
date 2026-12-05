@@ -154,7 +154,8 @@ class QWebSocket(QObject):
     #  QString QWebSocket::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebSockets', 'ritual_ZN10QWebSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def maxIncomingMessageSize() -> int:
@@ -166,7 +167,8 @@ class QWebSocket(QObject):
     """
     #  quint64 QWebSocket::maxIncomingMessageSize()
     return Rituals.callFrom(
-        'QtWebSockets', 'ritual_ZN10QWebSocket22maxIncomingMessageSizeEv')
+        'QtWebSockets', 'ritual_ZN10QWebSocket22maxIncomingMessageSizeEv',
+    )
 
   @staticmethod
   def maxIncomingFrameSize() -> int:
@@ -178,7 +180,8 @@ class QWebSocket(QObject):
     """
     #  quint64 QWebSocket::maxIncomingFrameSize()
     return Rituals.callFrom(
-        'QtWebSockets', 'ritual_ZN10QWebSocket20maxIncomingFrameSizeEv')
+        'QtWebSockets', 'ritual_ZN10QWebSocket20maxIncomingFrameSizeEv',
+    )
 
   @staticmethod
   def maxOutgoingFrameSize() -> int:
@@ -190,7 +193,8 @@ class QWebSocket(QObject):
     """
     #  quint64 QWebSocket::maxOutgoingFrameSize()
     return Rituals.callFrom(
-        'QtWebSockets', 'ritual_ZN10QWebSocket20maxOutgoingFrameSizeEv')
+        'QtWebSockets', 'ritual_ZN10QWebSocket20maxOutgoingFrameSizeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -903,8 +907,9 @@ class QWebSocket(QObject):
     self._noteCreation(QWebSocket, lambda: Rituals.callFrom(
         'QtWebSockets',
         'ritual_ZN10QWebSocketC1ERK7QStringN18QWebSocketProtocol7VersionEP7'
-        'QObject', origin, version.value,
-        self._addressOf(parent, 'QObject')))
+        'QObject',
+        origin, version.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QTcpSocket, QWebSocketProtocol.Version)
   @overload(NoneType, QWebSocketProtocol.Version)
@@ -944,8 +949,10 @@ class QWebSocket(QObject):
     self._noteCreation(QWebSocket, lambda: Rituals.callFrom(
         'QtWebSockets',
         'ritual_ZN10QWebSocketC1EP10QTcpSocketN18QWebSocketProtocol7Version'
-        'EP7QObject', self._addressOf(pTcpSocket), version.value,
-        self._addressOf(parent, 'QObject')))
+        'EP7QObject',
+        self._addressOf(pTcpSocket), version.value, self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

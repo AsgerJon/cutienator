@@ -353,3 +353,24 @@ void ritual_set_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsInitialized
     bool value) {
   self->m_prefilteredTailMipsInitialized = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member PrefilterResourceCache
+//      QSSGRenderSkyMaterialManager::m_cache
+extern "C" Q_DECL_EXPORT
+QSSGRenderSkyMaterialManager::PrefilterResourceCache *ritual_get_28QSSGRenderSkyMaterialManager7m_cache(
+    QSSGRenderSkyMaterialManager *self) {
+  return &self->m_cache;
+}
+
+//  writes the data member PrefilterResourceCache
+//      QSSGRenderSkyMaterialManager::m_cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderSkyMaterialManager7m_cache(
+    QSSGRenderSkyMaterialManager *self,
+    const QSSGRenderSkyMaterialManager::PrefilterResourceCache *value) {
+  self->m_cache = *value;
+}

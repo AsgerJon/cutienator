@@ -21,6 +21,12 @@
     "ritual_get_17QSSGBufferManager8MeshData7options": ["address", "address"],
     "ritual_set_17QSSGBufferManager8MeshData7options": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGBufferManager8MeshData11usageCounts": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGBufferManager8MeshData11usageCounts": [
+      "nothing", "address", "address"
     ]
   }
 }

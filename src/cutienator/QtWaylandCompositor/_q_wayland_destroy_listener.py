@@ -121,7 +121,8 @@ class QWaylandDestroyListener(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN23QWaylandDestroyListener2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,7 +219,8 @@ class QWaylandDestroyListener(QObject):
     self._noteCreation(QWaylandDestroyListener, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN23QWaylandDestroyListenerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

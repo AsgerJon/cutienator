@@ -116,7 +116,8 @@ class QIconEnginePlugin(QObject):
     #  QString QIconEnginePlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN17QIconEnginePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +222,8 @@ class QIconEnginePlugin(QObject):
     #  QIconEnginePlugin::QIconEnginePlugin(QObject *parent)
     self._noteCreation(QIconEnginePlugin, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QIconEnginePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

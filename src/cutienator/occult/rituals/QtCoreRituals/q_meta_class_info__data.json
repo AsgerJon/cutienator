@@ -8,6 +8,7 @@
     "ritual_ZNK14QMetaClassInfo4Data5valueEv": ["unsigned int", "address"],
     "ritual_ZN14QMetaClassInfo4DataC1Ev": ["address"],
     "ritual_get_14QMetaClassInfo4Data1d": ["address", "address"],
-    "ritual_set_14QMetaClassInfo4Data1d": ["nothing", "address", "address"]
+    "ritual_set_14QMetaClassInfo4Data1d": ["nothing", "address", "address"],
+    "ritual_ZN14QMetaClassInfo4DataD1Ev": ["nothing", "address"]
   }
 }

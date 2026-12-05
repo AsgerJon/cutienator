@@ -425,7 +425,8 @@ class QMqttLastWillProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttLastWillProperties::QMqttLastWillProperties()
     self._noteCreation(QMqttLastWillProperties, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN23QMqttLastWillPropertiesC1Ev'))
+        'QtMqtt', 'ritual_ZN23QMqttLastWillPropertiesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QMqttLastWillProperties) -> None:
@@ -448,7 +449,8 @@ class QMqttLastWillProperties(CuteMixin, metaclass=MetaCute):
     #      QMqttLastWillProperties &a0)
     self._noteCreation(QMqttLastWillProperties, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN23QMqttLastWillPropertiesC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

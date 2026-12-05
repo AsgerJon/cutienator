@@ -271,7 +271,8 @@ class QSGTransformNode(QSGNode):
     """
     #  QSGTransformNode::QSGTransformNode()
     self._noteCreation(QSGTransformNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGTransformNodeC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGTransformNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

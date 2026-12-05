@@ -231,7 +231,8 @@ class QChildWindowEvent(QEvent):
     """
     #  QChildWindowEvent::QChildWindowEvent(const QChildWindowEvent &a0)
     self._noteCreation(QChildWindowEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QChildWindowEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN17QChildWindowEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QEvent.Type, QWindow)
   @overload(QEvent.Type, NoneType)
@@ -260,7 +261,8 @@ class QChildWindowEvent(QEvent):
     #  QChildWindowEvent::QChildWindowEvent(Type type, QWindow *childWindow)
     self._noteCreation(QChildWindowEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QChildWindowEventC1EN6QEvent4TypeEP7QWindow',
-        type.value, self._addressOf(childWindow)))
+        type.value, self._addressOf(childWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

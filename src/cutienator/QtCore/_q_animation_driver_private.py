@@ -169,7 +169,8 @@ class QAnimationDriverPrivate(QObjectPrivate):
     """
     #  QAnimationDriverPrivate::QAnimationDriverPrivate()
     self._noteCreation(QAnimationDriverPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QAnimationDriverPrivateC1Ev'))
+        'QtCore', 'ritual_ZN23QAnimationDriverPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

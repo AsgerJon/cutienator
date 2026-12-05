@@ -127,7 +127,8 @@ class QmlIRProximitySensor(QmlSensor):
     #  QString QmlIRProximitySensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN20QmlIRProximitySensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +294,8 @@ class QmlIRProximitySensor(QmlSensor):
     #  QmlIRProximitySensor::QmlIRProximitySensor(QObject *parent)
     self._noteCreation(QmlIRProximitySensor, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN20QmlIRProximitySensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -307,8 +307,9 @@ class CompatPropertySafePoint(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CompatPropertySafePoint, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate23CompatPropertySafePointC1EP14QBindingStatusP2'
-        '0QUntypedPropertyData', self._addressOf(status),
-        self._addressOf(property)))
+        '0QUntypedPropertyData',
+        self._addressOf(status), self._addressOf(property),
+    ))
 
   @overload(THIS)
   def __init__(self, other: CompatPropertySafePoint) -> None:
@@ -332,7 +333,8 @@ class CompatPropertySafePoint(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::CompatPropertySafePoint &other)
     self._noteCreation(CompatPropertySafePoint, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate23CompatPropertySafePointC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

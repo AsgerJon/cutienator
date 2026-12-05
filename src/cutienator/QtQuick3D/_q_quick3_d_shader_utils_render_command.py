@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -130,7 +131,8 @@ class QQuick3DShaderUtilsRenderCommand(QQuick3DObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN32QQuick3DShaderUtilsRenderCommand2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +283,8 @@ class QQuick3DShaderUtilsRenderCommand(QQuick3DObject):
     #  QQuick3DShaderUtilsRenderCommand::QQuick3DShaderUtilsRenderCommand()
     self._noteCreation(
         QQuick3DShaderUtilsRenderCommand, lambda: Rituals.callFrom(
-            'QtQuick3D', 'ritual_ZN32QQuick3DShaderUtilsRenderCommandC1Ev'))
+            'QtQuick3D', 'ritual_ZN32QQuick3DShaderUtilsRenderCommandC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,3 +341,17 @@ class QQuick3DShaderUtilsRenderCommand(QQuick3DObject):
     self.uglySide.call(
         'ritual_ZN32QQuick3DShaderUtilsRenderCommand7changedEv',
     )
+
+
+#  Qt's 'QList<QQuick3DShaderUtilsRenderCommand *>': the list of
+#  QQuick3DShaderUtilsRenderCommand, which
+#  'QList[QQuick3DShaderUtilsRenderCommand]' gives. It is made here, so that
+#  there is one as soon as there can be a QQuick3DShaderUtilsRenderCommand.
+QList.createSpecialization(
+    QQuick3DShaderUtilsRenderCommand, 'address',
+    make='ritual_list_make_QQuick3DShaderUtilsRenderCommand_ptr',
+    add='ritual_list_add_QQuick3DShaderUtilsRenderCommand_ptr',
+    size='ritual_list_size_QQuick3DShaderUtilsRenderCommand_ptr',
+    at='ritual_list_at_QQuick3DShaderUtilsRenderCommand_ptr',
+    drop='ritual_list_drop_QQuick3DShaderUtilsRenderCommand_ptr',
+)

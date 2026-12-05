@@ -582,3 +582,24 @@ QSGDistanceFieldGlyphCache *ritual_ZN26QSGDistanceFieldGlyphCacheC1ERK8QRawFonti
     int renderTypeQuality) {
   return new CuteQSGDistanceFieldGlyphCache(*font, renderTypeQuality);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<glyph_t>
+//      QSGDistanceFieldGlyphCache::m_populatingGlyphs
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_26QSGDistanceFieldGlyphCache18m_populatingGlyphs(
+    QSGDistanceFieldGlyphCache *self) {
+  return &self->m_populatingGlyphs;
+}
+
+//  writes the data member QSet<glyph_t>
+//      QSGDistanceFieldGlyphCache::m_populatingGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache18m_populatingGlyphs(
+    QSGDistanceFieldGlyphCache *self,
+    const QSet<unsigned int> *value) {
+  self->m_populatingGlyphs = *value;
+}

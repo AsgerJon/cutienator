@@ -348,7 +348,8 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
     #  QTextHtmlExporter::QTextHtmlExporter(const QTextDocument *_doc)
     self._noteCreation(QTextHtmlExporter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QTextHtmlExporterC1EPK13QTextDocument',
-        self._addressOf(_doc)))
+        self._addressOf(_doc),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextHtmlExporter) -> None:
@@ -369,8 +370,8 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextHtmlExporter::QTextHtmlExporter(const QTextHtmlExporter &other)
     self._noteCreation(QTextHtmlExporter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextHtmlExporterC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QTextHtmlExporterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

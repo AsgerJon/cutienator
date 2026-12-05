@@ -160,7 +160,8 @@ class QAccessibleQuickPopupItem(QAccessibleQuickItem):
     self._noteCreation(QAccessibleQuickPopupItem, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QAccessibleQuickPopupItemC1EP15QQuickPopupItem',
-        self._addressOf(popupItem)))
+        self._addressOf(popupItem),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

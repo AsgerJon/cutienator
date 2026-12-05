@@ -126,7 +126,8 @@ class QQuick3DSkeleton(QQuick3DNode):
     #  QString QQuick3DSkeleton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN16QQuick3DSkeleton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,7 +215,8 @@ class QQuick3DSkeleton(QQuick3DNode):
     #  QQuick3DSkeleton::QQuick3DSkeleton(QQuick3DNode *parent)
     self._noteCreation(QQuick3DSkeleton, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN16QQuick3DSkeletonC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

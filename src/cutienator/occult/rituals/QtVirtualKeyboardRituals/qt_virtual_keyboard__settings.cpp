@@ -926,3 +926,26 @@ void ritual_ZN17QtVirtualKeyboard8Settings16setActiveLocalesERK5QListI7QStringE(
     const QList<QString> *activeLocales) {
   self->setActiveLocales(*activeLocales);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *QtVirtualKeyboard::Settings::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN17QtVirtualKeyboard8Settings11qt_metacastEPKc(
+    QtVirtualKeyboard::Settings *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QtVirtualKeyboard::Settings::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN17QtVirtualKeyboard8Settings11qt_metacallEN11QMetaObject4CallEiPPv(
+    QtVirtualKeyboard::Settings *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}

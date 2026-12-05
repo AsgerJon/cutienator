@@ -161,7 +161,8 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
       self._noteCreation(
           QHttpServerPrivate.AfterRequestHandler, lambda: Rituals.callFrom(
               'QtHttpServer',
-              'ritual_ZN18QHttpServerPrivate19AfterRequestHandlerC1Ev'))
+              'ritual_ZN18QHttpServerPrivate19AfterRequestHandlerC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,7 +262,8 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
       self._noteCreation(
           QHttpServerPrivate.MissingHandler, lambda: Rituals.callFrom(
               'QtHttpServer',
-              'ritual_ZN18QHttpServerPrivate14MissingHandlerC1Ev'))
+              'ritual_ZN18QHttpServerPrivate14MissingHandlerC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +357,8 @@ class QHttpServerPrivate(QAbstractHttpServerPrivate):
     #  QHttpServerPrivate::QHttpServerPrivate(QHttpServer *p)
     self._noteCreation(QHttpServerPrivate, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN18QHttpServerPrivateC1EP11QHttpServer',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

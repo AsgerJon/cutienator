@@ -132,7 +132,8 @@ class QQuickSwitchDelegate(QQuickItemDelegate):
     #  QString QQuickSwitchDelegate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN20QQuickSwitchDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +279,8 @@ class QQuickSwitchDelegate(QQuickItemDelegate):
     self._noteCreation(QQuickSwitchDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN20QQuickSwitchDelegateC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

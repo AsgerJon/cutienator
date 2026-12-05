@@ -149,7 +149,8 @@ class QFontVariableAxisForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QFontVariableAxisForeign::QFontVariableAxisForeign()
     self._noteCreation(QFontVariableAxisForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QFontVariableAxisForeignC1Ev'))
+        'QtQuick', 'ritual_ZN24QFontVariableAxisForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFontVariableAxisForeign) -> None:
@@ -172,7 +173,8 @@ class QFontVariableAxisForeign(CuteMixin, metaclass=MetaCute):
     #      QFontVariableAxisForeign &other)
     self._noteCreation(QFontVariableAxisForeign, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QFontVariableAxisForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

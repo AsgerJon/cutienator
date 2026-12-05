@@ -311,7 +311,8 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
       #  QQmlPropertyBindingBase::TargetData::TargetData()
       self._noteCreation(
           QQmlPropertyBindingBase.TargetData, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1Ev'))
+              'QtQml', 'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlPropertyBindingBase.TargetData) -> None:
@@ -337,7 +338,8 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
           QQmlPropertyBindingBase.TargetData, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN23QQmlPropertyBindingBase10TargetDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +375,8 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
     """
     #  size_t QQmlPropertyBindingBase::kindOffset()
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlPropertyBindingBase10kindOffsetEv')
+        'QtQml', 'ritual_ZN23QQmlPropertyBindingBase10kindOffsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,9 +600,11 @@ class QQmlPropertyBindingBase(QPropertyBindingPrivate):
         'QtQml',
         'ritual_ZN23QQmlPropertyBindingBaseC1EP7QObject17QQmlPropertyIndex9'
         'QMetaTypePKN9QtPrivate21BindingFunctionVTableENS_11BindingKindENS_'
-        '16HasBoundFunctionE', self._addressOf(target, 'QObject'),
-        self._valueOf(targetIndex), self._valueOf(targetMetaType),
-        self._addressOf(vtable), bindingKind.value, hasBoundFunction.value))
+        '16HasBoundFunctionE',
+        self._addressOf(target, 'QObject'), self._valueOf(targetIndex),
+        self._valueOf(targetMetaType), self._addressOf(vtable),
+        bindingKind.value, hasBoundFunction.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

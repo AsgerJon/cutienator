@@ -454,8 +454,9 @@ class QMetaSequence(QMetaContainer):
     """
     #  bool operator==(const QMetaSequence &lhs, const QMetaSequence &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK13QMetaSequenceS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK13QMetaSequenceS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -483,8 +484,9 @@ class QMetaSequence(QMetaContainer):
     """
     #  bool operator!=(const QMetaSequence &lhs, const QMetaSequence &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK13QMetaSequenceS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK13QMetaSequenceS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -509,7 +511,8 @@ class QMetaSequence(QMetaContainer):
     """
     #  QMetaSequence::QMetaSequence()
     self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QMetaSequenceC1Ev'))
+        'QtCore', 'ritual_ZN13QMetaSequenceC1Ev',
+    ))
 
   @overload(WAIT['QtMetaContainerPrivate.QMetaSequenceInterface'])
   @overload(NoneType)
@@ -536,7 +539,9 @@ class QMetaSequence(QMetaContainer):
     self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QMetaSequenceC1EPKN22QtMetaContainerPrivate22QMetaSeque'
-        'nceInterfaceE', self._addressOf(d)))
+        'nceInterfaceE',
+        self._addressOf(d),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMetaSequence) -> None:
@@ -555,7 +560,8 @@ class QMetaSequence(QMetaContainer):
     """
     #  QMetaSequence::QMetaSequence(const QMetaSequence &other)
     self._noteCreation(QMetaSequence, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QMetaSequenceC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QMetaSequenceC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

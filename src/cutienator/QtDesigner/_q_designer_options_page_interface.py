@@ -171,7 +171,8 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
     #  QDesignerOptionsPageInterface::QDesignerOptionsPageInterface()
     self._noteCreation(
         QDesignerOptionsPageInterface, lambda: Rituals.callFrom(
-            'QtDesigner', 'ritual_ZN29QDesignerOptionsPageInterfaceC1Ev'))
+            'QtDesigner', 'ritual_ZN29QDesignerOptionsPageInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,7 +252,7 @@ class QDesignerOptionsPageInterface(CuteMixin, metaclass=MetaCute):
 #  QDesignerOptionsPageInterface, which
 #  'QList[QDesignerOptionsPageInterface]' gives. It is made here, so that
 #  there is one as soon as there can be a QDesignerOptionsPageInterface.
-QList.createKind(
+QList.createSpecialization(
     QDesignerOptionsPageInterface, 'address',
     make='ritual_list_make_QDesignerOptionsPageInterface_ptr',
     add='ritual_list_add_QDesignerOptionsPageInterface_ptr',

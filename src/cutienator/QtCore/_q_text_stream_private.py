@@ -304,7 +304,8 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
       #  QTextStreamPrivate::PaddingResult::PaddingResult()
       self._noteCreation(
           QTextStreamPrivate.PaddingResult, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN18QTextStreamPrivate13PaddingResultC1Ev'))
+              'QtCore', 'ritual_ZN18QTextStreamPrivate13PaddingResultC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QTextStreamPrivate.PaddingResult) -> None:
@@ -330,7 +331,8 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
           QTextStreamPrivate.PaddingResult, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN18QTextStreamPrivate13PaddingResultC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,7 +669,8 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QTextStreamPrivate::Params::Params()
       self._noteCreation(QTextStreamPrivate.Params, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN18QTextStreamPrivate6ParamsC1Ev'))
+          'QtCore', 'ritual_ZN18QTextStreamPrivate6ParamsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextStreamPrivate.Params) -> None:
@@ -690,7 +693,8 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QTextStreamPrivate.Params, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN18QTextStreamPrivate6ParamsC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1342,7 +1346,8 @@ class QTextStreamPrivate(CuteMixin, metaclass=MetaCute):
     #  QTextStreamPrivate::QTextStreamPrivate(QTextStream *q_ptr)
     self._noteCreation(QTextStreamPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QTextStreamPrivateC1EP11QTextStream',
-        self._addressOf(q_ptr)))
+        self._addressOf(q_ptr),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

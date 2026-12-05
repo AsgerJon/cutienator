@@ -12,3 +12,14 @@ extern "C" Q_DECL_EXPORT
 QQueuedMetaCallEvent::ArgValueStorage *ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev() {
   return new QQueuedMetaCallEvent::ArgValueStorage();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQueuedMetaCallEvent::ArgValueStorage::~ArgValueStorage()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageD1Ev(
+    QQueuedMetaCallEvent::ArgValueStorage *self) {
+  delete self;
+}

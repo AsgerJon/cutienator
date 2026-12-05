@@ -261,7 +261,8 @@ class QInputMethodQueryEvent(QEvent):
       #  QInputMethodQueryEvent::QueryPair::QueryPair()
       self._noteCreation(
           QInputMethodQueryEvent.QueryPair, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN22QInputMethodQueryEvent9QueryPairC1Ev'))
+              'QtGui', 'ritual_ZN22QInputMethodQueryEvent9QueryPairC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QInputMethodQueryEvent.QueryPair) -> None:
@@ -286,7 +287,8 @@ class QInputMethodQueryEvent(QEvent):
       self._noteCreation(
           QInputMethodQueryEvent.QueryPair, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN22QInputMethodQueryEvent9QueryPairC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,7 +314,7 @@ class QInputMethodQueryEvent(QEvent):
   #  QInputMethodQueryEvent::QueryPair, which 'QList[QueryPair]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QInputMethodQueryEvent::QueryPair.
-  QList.createKind(
+  QList.createSpecialization(
       QueryPair, 'value',
       make='ritual_list_make_QInputMethodQueryEvent__QueryPair',
       add='ritual_list_add_QInputMethodQueryEvent__QueryPair',
@@ -567,7 +569,8 @@ class QInputMethodQueryEvent(QEvent):
     #      QInputMethodQueryEvent &a0)
     self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QInputMethodQueryEventC1ERKS_',
-        self._valueOf(queries)))
+        self._valueOf(queries),
+    ))
 
   @overload(Qt.InputMethodQueries)
   def __init__(self, queries: Qt.InputMethodQueries) -> None:
@@ -590,7 +593,9 @@ class QInputMethodQueryEvent(QEvent):
     self._noteCreation(QInputMethodQueryEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QInputMethodQueryEventC1E6QFlagsIN2Qt16InputMethodQuery'
-        'EE', queries.value))
+        'EE',
+        queries.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

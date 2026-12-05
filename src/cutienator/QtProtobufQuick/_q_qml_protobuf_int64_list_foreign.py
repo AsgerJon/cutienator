@@ -163,8 +163,8 @@ class QQmlProtobufInt64ListForeign(CuteMixin, metaclass=MetaCute):
     #  QQmlProtobufInt64ListForeign::QQmlProtobufInt64ListForeign()
     self._noteCreation(
         QQmlProtobufInt64ListForeign, lambda: Rituals.callFrom(
-            'QtProtobufQuick',
-            'ritual_ZN28QQmlProtobufInt64ListForeignC1Ev'))
+            'QtProtobufQuick', 'ritual_ZN28QQmlProtobufInt64ListForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlProtobufInt64ListForeign) -> None:
@@ -189,7 +189,8 @@ class QQmlProtobufInt64ListForeign(CuteMixin, metaclass=MetaCute):
         QQmlProtobufInt64ListForeign, lambda: Rituals.callFrom(
             'QtProtobufQuick',
             'ritual_ZN28QQmlProtobufInt64ListForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

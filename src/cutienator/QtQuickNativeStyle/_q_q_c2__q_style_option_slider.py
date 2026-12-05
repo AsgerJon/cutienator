@@ -524,7 +524,8 @@ class QStyleOptionSlider(QQC2.QStyleOptionComplex):
     """
     #  QQC2::QStyleOptionSlider::QStyleOptionSlider()
     self._noteCreation(QStyleOptionSlider, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionSliderC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionSliderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionSlider) -> None:
@@ -547,7 +548,8 @@ class QStyleOptionSlider(QQC2.QStyleOptionComplex):
     #      &other)
     self._noteCreation(QStyleOptionSlider, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionSliderC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -568,7 +570,8 @@ class QStyleOptionSlider(QQC2.QStyleOptionComplex):
     #  QQC2::QStyleOptionSlider::QStyleOptionSlider(int version)
     self._noteCreation(QStyleOptionSlider, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionSliderC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

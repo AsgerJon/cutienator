@@ -173,7 +173,8 @@ class TextPropertyEditor(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18TextPropertyEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -213,8 +214,9 @@ class TextPropertyEditor(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18TextPropertyEditor20stringToEditorS'
-        'tringERK7QStringNS_26TextPropertyValidationModeE', s,
-        validationMode.value)
+        'tringERK7QStringNS_26TextPropertyValidationModeE',
+        s, validationMode.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -254,8 +256,9 @@ class TextPropertyEditor(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18TextPropertyEditor20editorStringToS'
-        'tringERK7QStringNS_26TextPropertyValidationModeE', s,
-        validationMode.value)
+        'tringERK7QStringNS_26TextPropertyValidationModeE',
+        s, validationMode.value,
+    )
 
   @staticmethod
   @overload(qdesigner_internal.TextPropertyValidationMode)
@@ -280,7 +283,9 @@ class TextPropertyEditor(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18TextPropertyEditor9multiLineENS_26T'
-        'extPropertyValidationModeE', validationMode.value)
+        'extPropertyValidationModeE',
+        validationMode.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -818,7 +823,8 @@ class TextPropertyEditor(QWidget):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18TextPropertyEditorC1EP7QWidgetNS0_1'
         '3EmbeddingModeENS_26TextPropertyValidationModeE',
-        self._addressOf(parent), embeddingMode.value, validationMode.value))
+        self._addressOf(parent), embeddingMode.value, validationMode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

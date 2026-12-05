@@ -201,7 +201,8 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusVariant::QDBusVariant()
     self._noteCreation(QDBusVariant, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN12QDBusVariantC1Ev'))
+        'QtDBus', 'ritual_ZN12QDBusVariantC1Ev',
+    ))
 
   @overload(QVariant)
   def __init__(self, variant: QVariant) -> None:
@@ -221,7 +222,8 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     #  QDBusVariant::QDBusVariant(const QVariant &variant)
     self._noteCreation(QDBusVariant, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN12QDBusVariantC1ERK8QVariant',
-        self._valueOf(variant)))
+        self._valueOf(variant),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusVariant) -> None:
@@ -240,7 +242,8 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusVariant::QDBusVariant(const QDBusVariant &other)
     self._noteCreation(QDBusVariant, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN12QDBusVariantC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN12QDBusVariantC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,10 +285,27 @@ class QDBusVariant(CuteMixin, metaclass=MetaCute):
     )
 
 
-#  Qt's 'QMap<QString, QDBusVariant>': the QMap from text to QDBusVariant,
-#  which 'QMap[str, QDBusVariant]' gives. It is completed here, in the file
-#  of the class of its values. Qt has a name of its own for it.
-ServiceDataList = QMap.createKind(
+#  Qt's 'QMap<unsigned short, QDBusVariant>', which 'QMap['quint16',
+#  QDBusVariant]' gives. It is completed here, in the file of the class whose
+#  rituals it has. Qt has a name of its own for it.
+ManufacturerDataList = QMap.createSpecialization(
+    'quint16', QDBusVariant, 'value',
+    name='ManufacturerDataList',
+    make='ritual_map_make_QMap_quint16_QDBusVariant',
+    put='ritual_map_put_QMap_quint16_QDBusVariant',
+    size='ritual_map_size_QMap_quint16_QDBusVariant',
+    key='ritual_map_key_QMap_quint16_QDBusVariant',
+    value='ritual_map_value_QMap_quint16_QDBusVariant',
+    has='ritual_map_has_QMap_quint16_QDBusVariant',
+    get='ritual_map_get_QMap_quint16_QDBusVariant',
+    drop='ritual_map_drop_QMap_quint16_QDBusVariant',
+)
+
+
+#  Qt's 'QMap<QString, QDBusVariant>', which 'QMap[str, QDBusVariant]' gives.
+#  It is completed here, in the file of the class whose rituals it has. Qt
+#  has a name of its own for it.
+ServiceDataList = QMap.createSpecialization(
     str, QDBusVariant, 'value',
     name='ServiceDataList',
     make='ritual_map_make_QMap_QString_QDBusVariant',

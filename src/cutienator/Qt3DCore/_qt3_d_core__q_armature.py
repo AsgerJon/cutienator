@@ -118,7 +118,8 @@ class QArmature(Qt3DCore.QComponent):
     #  QString Qt3DCore::QArmature::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QArmature2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,7 +256,8 @@ class QArmature(Qt3DCore.QComponent):
     #  Qt3DCore::QArmature::QArmature(Qt3DCore::QNode *parent)
     self._noteCreation(QArmature, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QArmatureC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DCore.QArmaturePrivate'])
   @overload(WAIT['Qt3DCore.QArmaturePrivate'], Qt3DCore.QNode)
@@ -288,7 +290,8 @@ class QArmature(Qt3DCore.QComponent):
     self._noteCreation(QArmature, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore9QArmatureC1ERNS_16QArmaturePrivateEPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

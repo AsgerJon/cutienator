@@ -48,6 +48,10 @@
     ],
     "ritual_ZN10Qt3DRender16QTextureWrapMode8zChangedENS0_8WrapModeE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapMode11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender16QTextureWrapModeD1Ev": ["nothing", "address"]
   }
 }

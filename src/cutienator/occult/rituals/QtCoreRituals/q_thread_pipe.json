@@ -13,6 +13,7 @@
     "ritual_ZN11QThreadPipeC1ERKS_": ["address", "address"],
     "ritual_get_11QThreadPipe7wakeUps": ["address", "address"],
     "ritual_set_11QThreadPipe7wakeUps": ["nothing", "address", "address"],
-    "ritual_ZN11QThreadPipe4initEv": ["bool", "address"]
+    "ritual_ZN11QThreadPipe4initEv": ["bool", "address"],
+    "ritual_ZN11QThreadPipe5checkERK6pollfd": ["int", "address", "address"]
   }
 }

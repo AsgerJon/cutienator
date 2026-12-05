@@ -95,7 +95,8 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
     #      const ExportEntry &rhs)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Compiler11ExportEntry8lessThanERKS1_S3_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,7 +300,8 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::ExportEntry::ExportEntry()
     self._noteCreation(ExportEntry, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48Compiler11ExportEntryC1Ev'))
+        'QtQml', 'ritual_ZN3QV48Compiler11ExportEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ExportEntry) -> None:
@@ -322,7 +324,8 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
     #      QV4::Compiler::ExportEntry &other)
     self._noteCreation(ExportEntry, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Compiler11ExportEntryC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +352,7 @@ class ExportEntry(CuteMixin, metaclass=MetaCute):
 #  QV4::Compiler::ExportEntry, which 'QList[ExportEntry]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  QV4::Compiler::ExportEntry.
-QList.createKind(
+QList.createSpecialization(
     ExportEntry, 'value',
     make='ritual_list_make_QV4__Compiler__ExportEntry',
     add='ritual_list_add_QV4__Compiler__ExportEntry',

@@ -224,7 +224,8 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
       self._noteCreation(
           QQuickStylePlugin.ObserverDeleter, lambda: Rituals.callFrom(
               'QtQuickControls2',
-              'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev'))
+              'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickStylePlugin.ObserverDeleter) -> None:
@@ -250,7 +251,8 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
           QQuickStylePlugin.ObserverDeleter, lambda: Rituals.callFrom(
               'QtQuickControls2',
               'ritual_ZN17QQuickStylePlugin15ObserverDeleterC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +318,8 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
     #  QString QQuickStylePlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2', 'ritual_ZN17QQuickStylePlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,7 +445,8 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
     #  QQuickStylePlugin::QQuickStylePlugin(QObject *parent)
     self._noteCreation(QQuickStylePlugin, lambda: Rituals.callFrom(
         'QtQuickControls2', 'ritual_ZN17QQuickStylePluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

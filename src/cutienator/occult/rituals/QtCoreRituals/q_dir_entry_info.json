@@ -16,6 +16,10 @@
     "ritual_ZN13QDirEntryInfo8fileNameEv": ["text", "address"],
     "ritual_ZN13QDirEntryInfo8filePathEv": ["text", "address"],
     "ritual_ZN13QDirEntryInfoD1Ev": ["nothing", "address"],
-    "ritual_ZN13QDirEntryInfoC1ERKS_": ["address", "address"]
+    "ritual_ZN13QDirEntryInfoC1ERKS_": ["address", "address"],
+    "ritual_ZN13QDirEntryInfo8baseNameEv": ["text", "address"],
+    "ritual_ZN13QDirEntryInfo16completeBaseNameEv": ["text", "address"],
+    "ritual_ZN13QDirEntryInfo6suffixEv": ["text", "address"],
+    "ritual_ZN13QDirEntryInfo14completeSuffixEv": ["text", "address"]
   }
 }

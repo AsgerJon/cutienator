@@ -228,7 +228,8 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
     """
     #  QBrushData::QBrushData()
     self._noteCreation(QBrushData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QBrushDataC1Ev'))
+        'QtGui', 'ritual_ZN10QBrushDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QBrushData) -> None:
@@ -247,7 +248,8 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
     """
     #  QBrushData::QBrushData(const QBrushData &a0)
     self._noteCreation(QBrushData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QBrushDataC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN10QBrushDataC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -141,8 +141,9 @@ class QLibrary(QObject):
     """
     #  QString QLibrary::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibrary2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN8QLibrary2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -160,7 +161,8 @@ class QLibrary(QObject):
     """
     #  bool QLibrary::isLibrary(const QString &fileName)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibrary9isLibraryERK7QString', fileName)
+        'QtCore', 'ritual_ZN8QLibrary9isLibraryERK7QString', fileName,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,7 +386,8 @@ class QLibrary(QObject):
     #  QLibrary::QLibrary(QObject *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QLibraryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -412,8 +415,9 @@ class QLibrary(QObject):
     """
     #  QLibrary::QLibrary(const QString &fileName, QObject *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringP7QObject', fileName,
-        self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringP7QObject',
+        fileName, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, int)
   @overload(str, int, QObject)
@@ -447,8 +451,9 @@ class QLibrary(QObject):
     #  QLibrary::QLibrary(const QString &fileName, int verNum, QObject
     #      *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringiP7QObject', fileName,
-        verNum, self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringiP7QObject',
+        fileName, verNum, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, str)
   @overload(str, str, QObject)
@@ -482,8 +487,9 @@ class QLibrary(QObject):
     #  QLibrary::QLibrary(const QString &fileName, const QString &version,
     #      QObject *parent)
     self._noteCreation(QLibrary, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringS2_P7QObject', fileName,
-        version, self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN8QLibraryC1ERK7QStringS2_P7QObject',
+        fileName, version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,8 +566,9 @@ class QLibrary(QObject):
     #  QFunctionPointer QLibrary::resolve(const QString &fileName, const char
     #      *symbol)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibrary7resolveERK7QStringPKc', fileName,
-        CuteMixin._bytesOf(symbol))
+        'QtCore', 'ritual_ZN8QLibrary7resolveERK7QStringPKc',
+        fileName, CuteMixin._bytesOf(symbol),
+    )
 
   @staticmethod
   @overload(str, int, str)
@@ -599,8 +606,9 @@ class QLibrary(QObject):
     #  QFunctionPointer QLibrary::resolve(const QString &fileName, int
     #      verNum, const char *symbol)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibrary7resolveERK7QStringiPKc', fileName,
-        verNum, CuteMixin._bytesOf(symbol))
+        'QtCore', 'ritual_ZN8QLibrary7resolveERK7QStringiPKc',
+        fileName, verNum, CuteMixin._bytesOf(symbol),
+    )
 
   @staticmethod
   @overload(str, str, str)
@@ -638,8 +646,9 @@ class QLibrary(QObject):
     #  QFunctionPointer QLibrary::resolve(const QString &fileName, const
     #      QString &version, const char *symbol)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QLibrary7resolveERK7QStringS2_PKc', fileName,
-        version, CuteMixin._bytesOf(symbol))
+        'QtCore', 'ritual_ZN8QLibrary7resolveERK7QStringS2_PKc',
+        fileName, version, CuteMixin._bytesOf(symbol),
+    )
 
   def load(self) -> bool:
     """

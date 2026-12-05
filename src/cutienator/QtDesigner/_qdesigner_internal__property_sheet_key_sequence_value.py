@@ -338,7 +338,9 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_29PropertySheetKeySequenceVal'
-        'ueES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        'ueES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -371,7 +373,9 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_29PropertySheetKeySequenceVal'
-        'ueES2_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        'ueES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -436,9 +440,10 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     self._noteCreation(
         PropertySheetKeySequenceValue, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1E'
-            'RK1' '2QKeySequencebRK7QStringS6_', self._valueOf(value),
-            translatable, disambiguation, comment))
+            'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1'
+            'ERK12QKeySequencebRK7QStringS6_',
+            self._valueOf(value), translatable, disambiguation, comment,
+        ))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetKeySequenceValue) -> None:
@@ -466,8 +471,10 @@ class PropertySheetKeySequenceValue(qdesigner_internal.PropertySheetTranslatable
     self._noteCreation(
         PropertySheetKeySequenceValue, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1E'
-            'RKS' '0_', self._valueOf(other)))
+            'ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1'
+            'ERKS0_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -185,7 +185,8 @@ class SequentialConstIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SequentialConstIterator, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN22QtMetaContainerPrivate23SequentialConstIteratorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -263,7 +263,8 @@ class ListElement(CuteMixin, metaclass=MetaCute):
     """
     #  ListElement::ListElement(int existingUid)
     self._noteCreation(ListElement, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN11ListElementC1Ei', existingUid))
+        'QtQmlModels', 'ritual_ZN11ListElementC1Ei', existingUid,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ListElement) -> None:
@@ -282,8 +283,8 @@ class ListElement(CuteMixin, metaclass=MetaCute):
     """
     #  ListElement::ListElement(const ListElement &other)
     self._noteCreation(ListElement, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN11ListElementC1ERKS_',
-        self._valueOf(other)))
+        'QtQmlModels', 'ritual_ZN11ListElementC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

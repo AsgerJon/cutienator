@@ -150,7 +150,8 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     #      (*)() registerFunction)
     self._noteCreation(QQmlModuleRegistration, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlModuleRegistrationC1EPKcPFvvE',
-        self._bytesOf(uri), registerFunction))
+        self._bytesOf(uri), registerFunction,
+    ))
 
   @overload(str, int, int)
   @overload(str, int, NoneType)
@@ -188,7 +189,8 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
     #      majorVersion, void (*)() registerFunction)
     self._noteCreation(QQmlModuleRegistration, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlModuleRegistrationC1EPKciPFvvE',
-        self._bytesOf(uri), majorVersion, registerFunction))
+        self._bytesOf(uri), majorVersion, registerFunction,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

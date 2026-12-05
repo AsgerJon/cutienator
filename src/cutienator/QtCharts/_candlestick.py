@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtWidgets import QGraphicsObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -154,7 +155,8 @@ class Candlestick(QGraphicsObject):
     #  QString Candlestick::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN11Candlestick2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1003,8 +1005,10 @@ class Candlestick(QGraphicsObject):
     self._noteCreation(Candlestick, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN11CandlestickC1EP15QCandlestickSetP14AbstractDomainP15QGr'
-        'aphicsObject', self._addressOf(set), self._addressOf(domain),
-        self._addressOf(parent)))
+        'aphicsObject',
+        self._addressOf(set), self._addressOf(domain),
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1356,3 +1360,21 @@ class Candlestick(QGraphicsObject):
         'ritual_ZN11Candlestick14updateGeometryEP14AbstractDomain',
         self._addressOf(domain),
     )
+
+
+#  Qt's 'QHash<QCandlestickSet *, Candlestick *>', which
+#  'QHash[QCandlestickSet, Candlestick]' gives. It is completed here, in the
+#  file of the class whose rituals it has.
+from . import QCandlestickSet
+QHash.createSpecialization(
+    QCandlestickSet, Candlestick, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+    put='ritual_map_put_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+    size='ritual_map_size_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+    key='ritual_map_key_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+    value='ritual_map_value_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+    has='ritual_map_has_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+    get='ritual_map_get_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+    drop='ritual_map_drop_QHash_QCandlestickSet_ptr_Candlestick_ptr',
+)

@@ -136,7 +136,8 @@ class QTimelineAnimationNode(QBlendTreeNode):
     return Rituals.callFrom(
         'QtQuickTimelineBlendTrees',
         'ritual_ZN22QTimelineAnimationNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,7 +520,8 @@ class QTimelineAnimationNode(QBlendTreeNode):
     self._noteCreation(QTimelineAnimationNode, lambda: Rituals.callFrom(
         'QtQuickTimelineBlendTrees',
         'ritual_ZN22QTimelineAnimationNodeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

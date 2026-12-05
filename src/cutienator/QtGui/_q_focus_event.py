@@ -230,7 +230,8 @@ class QFocusEvent(QEvent):
     """
     #  QFocusEvent::QFocusEvent(const QFocusEvent &a0)
     self._noteCreation(QFocusEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QFocusEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN11QFocusEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QEvent.Type)
   @overload(QEvent.Type, Qt.FocusReason)
@@ -258,7 +259,8 @@ class QFocusEvent(QEvent):
     #  QFocusEvent::QFocusEvent(Type type, Qt::FocusReason reason)
     self._noteCreation(QFocusEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QFocusEventC1EN6QEvent4TypeEN2Qt11FocusReasonE',
-        type.value, reason.value))
+        type.value, reason.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

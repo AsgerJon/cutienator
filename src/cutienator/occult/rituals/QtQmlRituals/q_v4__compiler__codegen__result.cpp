@@ -142,3 +142,14 @@ void ritual_set_3QV48Compiler7Codegen6Result26_trueBlockFollowsCondition(
     bool value) {
   self->_trueBlockFollowsCondition = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QV4::Compiler::Codegen::Result::~Result()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV48Compiler7Codegen6ResultD1Ev(
+    QV4::Compiler::Codegen::Result *self) {
+  delete self;
+}

@@ -126,7 +126,8 @@ class ComponentCompleteDisabler(CuteMixin, metaclass=MetaCute):
     """
     #  ComponentCompleteDisabler::ComponentCompleteDisabler()
     self._noteCreation(ComponentCompleteDisabler, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN25ComponentCompleteDisablerC1Ev'))
+        'QtQuick', 'ritual_ZN25ComponentCompleteDisablerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ComponentCompleteDisabler) -> None:
@@ -149,7 +150,8 @@ class ComponentCompleteDisabler(CuteMixin, metaclass=MetaCute):
     #      ComponentCompleteDisabler &other)
     self._noteCreation(ComponentCompleteDisabler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN25ComponentCompleteDisablerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

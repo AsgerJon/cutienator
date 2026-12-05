@@ -141,8 +141,9 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
     #  QString QQuickFontDialogImpl::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
-        'ritual_ZN20QQuickFontDialogImpl2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN20QQuickFontDialogImpl2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -176,7 +177,8 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN20QQuickFontDialogImpl21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickFontDialogImplAttached
     return QQuickFontDialogImplAttached._cuteAt(address)
 
@@ -313,7 +315,8 @@ class QQuickFontDialogImpl(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickFontDialogImpl, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN20QQuickFontDialogImplC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

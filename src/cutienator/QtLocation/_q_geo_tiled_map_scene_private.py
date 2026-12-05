@@ -759,7 +759,8 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     """
     #  QGeoTiledMapScenePrivate::QGeoTiledMapScenePrivate()
     self._noteCreation(QGeoTiledMapScenePrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN24QGeoTiledMapScenePrivateC1Ev'))
+        'QtLocation', 'ritual_ZN24QGeoTiledMapScenePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

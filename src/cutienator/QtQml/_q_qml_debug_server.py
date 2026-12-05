@@ -125,7 +125,8 @@ class QQmlDebugServer(QQmlDebugConnector):
     #  QString QQmlDebugServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlDebugServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +232,8 @@ class QQmlDebugServer(QQmlDebugConnector):
     """
     #  QQmlDebugServer::QQmlDebugServer()
     self._noteCreation(QQmlDebugServer, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlDebugServerC1Ev'))
+        'QtQml', 'ritual_ZN15QQmlDebugServerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -106,7 +106,8 @@ class QSGTexturePrivate(QObjectPrivate):
     #  QSGTexturePrivate *QSGTexturePrivate::get(QSGTexture *t)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QSGTexturePrivate3getEP10QSGTexture',
-        CuteMixin._addressOf(t))
+        CuteMixin._addressOf(t),
+    )
     return QSGTexturePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,7 +371,8 @@ class QSGTexturePrivate(QObjectPrivate):
     #  QSGTexturePrivate::QSGTexturePrivate(QSGTexture *t)
     self._noteCreation(QSGTexturePrivate, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QSGTexturePrivateC1EP10QSGTexture',
-        self._addressOf(t)))
+        self._addressOf(t),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

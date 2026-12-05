@@ -130,7 +130,8 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard16PlainInputMethod2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +282,8 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
     self._noteCreation(PlainInputMethod, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard16PlainInputMethodC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,14 +332,11 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
     #  QList<QVirtualKeyboardInputEngine::InputMode>
     #      QtVirtualKeyboard::PlainInputMethod::inputModes(const QString
     #      &locale)
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZN17QtVirtualKeyboard16PlainInputMethod10inputModesERK7QStr'
-        'ing')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN17QtVirtualKeyboard16PlainInputMethod10inputModesER'
-          'K7QString')
-    address = self.uglySide.call(ritual, locale)
+        'ing',
+        locale,
+    )
     return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)

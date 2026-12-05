@@ -148,7 +148,8 @@ class QStyleAnimation(QAbstractAnimation):
     #  QString QStyleAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QStyleAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,7 +520,8 @@ class QStyleAnimation(QAbstractAnimation):
     #  QStyleAnimation::QStyleAnimation(QObject *target)
     self._noteCreation(QStyleAnimation, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QStyleAnimationC1EP7QObject',
-        self._addressOf(target, 'QObject')))
+        self._addressOf(target, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

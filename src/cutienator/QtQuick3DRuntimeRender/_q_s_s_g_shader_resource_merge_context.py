@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QSSGShaderGeneratorStage, QSSGShaderGeneratorStageFlags
 from . import QSSGRenderShaderMetadata
 
@@ -54,8 +55,9 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   'registerOutput', 'registerSampler', 'registerImage',
   'registerUniformMember'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSSGShaderResourceMergeContext that
-  Python can read are attributes, 3 in all: 'm_nextFreeResourceBinding',
-  'm_nextFreeImageBinding', 'viewCount'; see the section 'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'm_nextFreeResourceBinding',
+  'm_nextFreeImageBinding', 'm_nextFreeInLocation', 'm_nextFreeOutLocation',
+  'viewCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -357,7 +359,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
           QSSGShaderResourceMergeContext.BlockMember,
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1Ev'))
+              'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -388,7 +391,9 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -600,7 +605,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGShaderResourceMergeContext.Image, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1Ev'))
+              'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGShaderResourceMergeContext.Image) -> None:
@@ -626,7 +632,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
           QSSGShaderResourceMergeContext.Image, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext5ImageC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -996,7 +1003,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1Ev'))
+              'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1025,7 +1033,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
           QSSGShaderResourceMergeContext.InOutVar, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1342,7 +1351,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1Ev'))
+              'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1371,7 +1381,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
           QSSGShaderResourceMergeContext.Sampler, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN30QSSGShaderResourceMergeContext7SamplerC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1422,6 +1433,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   m_nextFreeResourceBinding = Field()
   m_nextFreeImageBinding = Field()
+  m_nextFreeInLocation = Field()
+  m_nextFreeOutLocation = Field()
   viewCount = Field()
 
   #  Virtual Variables
@@ -1455,6 +1468,38 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
         'ritual_get_30QSSGShaderResourceMergeContext22m_nextFreeImageBindin'
         'g',
     )
+
+  @m_nextFreeInLocation.GET
+  def _getM_nextFreeInLocation(self) -> QHash[int, int]:
+    """
+    Reads Qt's data member 'QHash<int, int>
+    QSSGShaderResourceMergeContext::m_nextFreeInLocation' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGShaderResourceMergeContext. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QHash<int, int>
+    #      QSSGShaderResourceMergeContext::m_nextFreeInLocation
+    address = self.uglySide.call(
+        'ritual_get_30QSSGShaderResourceMergeContext20m_nextFreeInLocation',
+    )
+    return QHash[int, int]._cuteInside(address, self)
+
+  @m_nextFreeOutLocation.GET
+  def _getM_nextFreeOutLocation(self) -> QHash[int, int]:
+    """
+    Reads Qt's data member 'QHash<int, int>
+    QSSGShaderResourceMergeContext::m_nextFreeOutLocation' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGShaderResourceMergeContext. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QHash<int, int>
+    #      QSSGShaderResourceMergeContext::m_nextFreeOutLocation
+    address = self.uglySide.call(
+        'ritual_get_30QSSGShaderResourceMergeContext21m_nextFreeOutLocation',
+    )
+    return QHash[int, int]._cuteInside(address, self)
 
   @viewCount.GET
   def _getViewCount(self) -> int:
@@ -1502,6 +1547,42 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
         'ritual_set_30QSSGShaderResourceMergeContext22m_nextFreeImageBindin'
         'g',
         value,
+    )
+
+  @m_nextFreeInLocation.SET
+  def _setM_nextFreeInLocation(self, value: QHash[int, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, int>
+    QSSGShaderResourceMergeContext::m_nextFreeInLocation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, int](value)
+    if not isinstance(value, QHash[int, int]):
+      raise TypeException('m_nextFreeInLocation', value, QHash[int, int])
+    #  writes the data member QHash<int, int>
+    #      QSSGShaderResourceMergeContext::m_nextFreeInLocation
+    self.uglySide.call(
+        'ritual_set_30QSSGShaderResourceMergeContext20m_nextFreeInLocation',
+        self._valueOf(value),
+    )
+
+  @m_nextFreeOutLocation.SET
+  def _setM_nextFreeOutLocation(self, value: QHash[int, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, int>
+    QSSGShaderResourceMergeContext::m_nextFreeOutLocation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, int](value)
+    if not isinstance(value, QHash[int, int]):
+      raise TypeException('m_nextFreeOutLocation', value, QHash[int, int])
+    #  writes the data member QHash<int, int>
+    #      QSSGShaderResourceMergeContext::m_nextFreeOutLocation
+    self.uglySide.call(
+        'ritual_set_30QSSGShaderResourceMergeContext21m_nextFreeOutLocation',
+        self._valueOf(value),
     )
 
   @viewCount.SET
@@ -1565,7 +1646,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
         QSSGShaderResourceMergeContext, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN30QSSGShaderResourceMergeContextC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

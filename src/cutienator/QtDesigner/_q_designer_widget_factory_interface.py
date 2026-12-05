@@ -130,7 +130,8 @@ class QDesignerWidgetFactoryInterface(QObject):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN31QDesignerWidgetFactoryInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,7 +440,8 @@ class QDesignerWidgetFactoryInterface(QObject):
         QDesignerWidgetFactoryInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN31QDesignerWidgetFactoryInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

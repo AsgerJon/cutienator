@@ -136,7 +136,8 @@ class QWaylandIdleInhibitManagerV1QuickExtension(QWaylandIdleInhibitManagerV1):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN42QWaylandIdleInhibitManagerV1QuickExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +258,8 @@ class QWaylandIdleInhibitManagerV1QuickExtension(QWaylandIdleInhibitManagerV1):
     self._noteCreation(
         QWaylandIdleInhibitManagerV1QuickExtension, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN42QWaylandIdleInhibitManagerV1QuickExtensionC1Ev'))
+            'ritual_ZN42QWaylandIdleInhibitManagerV1QuickExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

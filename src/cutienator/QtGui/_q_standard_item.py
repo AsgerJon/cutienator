@@ -1280,7 +1280,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItem::QStandardItem()
     self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QStandardItemC1Ev'))
+        'QtGui', 'ritual_ZN13QStandardItemC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, text: str) -> None:
@@ -1298,7 +1299,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItem::QStandardItem(const QString &text)
     self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QStandardItemC1ERK7QString', text))
+        'QtGui', 'ritual_ZN13QStandardItemC1ERK7QString', text,
+    ))
 
   @overload(QIcon, str)
   def __init__(self, icon: QIcon, text: str) -> None:
@@ -1320,7 +1322,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     #  QStandardItem::QStandardItem(const QIcon &icon, const QString &text)
     self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QStandardItemC1ERK5QIconRK7QString',
-        self._valueOf(icon), text))
+        self._valueOf(icon), text,
+    ))
 
   @overload(int)
   @overload(int, int)
@@ -1342,7 +1345,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItem::QStandardItem(int rows, int columns)
     self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QStandardItemC1Eii', rows, columns))
+        'QtGui', 'ritual_ZN13QStandardItemC1Eii', rows, columns,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStandardItem) -> None:
@@ -1361,7 +1365,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItem::QStandardItem(const QStandardItem &other)
     self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QStandardItemC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN13QStandardItemC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QStandardItemPrivate)
   def __init__(self, dd: QStandardItemPrivate) -> None:
@@ -1382,7 +1387,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     #  QStandardItem::QStandardItem(QStandardItemPrivate &dd)
     self._noteCreation(QStandardItem, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QStandardItemC1ER20QStandardItemPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1914,7 +1920,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QStandardItem *>': the list of QStandardItem, which
 #  'QList[QStandardItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QStandardItem.
-QList.createKind(
+QList.createSpecialization(
     QStandardItem, 'address',
     make='ritual_list_make_QStandardItem_ptr',
     add='ritual_list_add_QStandardItem_ptr',

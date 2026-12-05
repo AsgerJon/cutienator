@@ -166,7 +166,8 @@ class QQuickAnimatedSprite(QQuickItem):
     #  QString QQuickAnimatedSprite::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickAnimatedSprite2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -735,7 +736,8 @@ class QQuickAnimatedSprite(QQuickItem):
     #  QQuickAnimatedSprite::QQuickAnimatedSprite(QQuickItem *parent)
     self._noteCreation(QQuickAnimatedSprite, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickAnimatedSpriteC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

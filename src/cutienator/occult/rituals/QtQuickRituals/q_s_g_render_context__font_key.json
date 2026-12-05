@@ -33,6 +33,7 @@
     "ritual_get_16QSGRenderContext7FontKey9styleName": ["text", "address"],
     "ritual_set_16QSGRenderContext7FontKey9styleName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_ZN16QSGRenderContext7FontKeyD1Ev": ["nothing", "address"]
   }
 }

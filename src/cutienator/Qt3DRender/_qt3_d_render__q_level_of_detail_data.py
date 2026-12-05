@@ -305,7 +305,8 @@ class QLevelOfDetailData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QLevelOfDetailData::QLevelOfDetailData()
     self._noteCreation(QLevelOfDetailData, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QLevelOfDetailDataC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QLevelOfDetailDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLevelOfDetailData) -> None:
@@ -329,7 +330,8 @@ class QLevelOfDetailData(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QLevelOfDetailData &other)
     self._noteCreation(QLevelOfDetailData, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QLevelOfDetailDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

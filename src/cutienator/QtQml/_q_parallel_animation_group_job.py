@@ -244,7 +244,8 @@ class QParallelAnimationGroupJob(QAnimationGroupJob):
     """
     #  QParallelAnimationGroupJob::QParallelAnimationGroupJob()
     self._noteCreation(QParallelAnimationGroupJob, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN26QParallelAnimationGroupJobC1Ev'))
+        'QtQml', 'ritual_ZN26QParallelAnimationGroupJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSet
+from ..QtCore import QHash, QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -318,7 +318,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGDistanceFieldGlyphCache.GlyphData, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataC1Ev'))
+              'ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGDistanceFieldGlyphCache.GlyphData) -> None:
@@ -344,7 +345,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           QSGDistanceFieldGlyphCache.GlyphData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,7 +553,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGDistanceFieldGlyphCache.GlyphPosition, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN26QSGDistanceFieldGlyphCache13GlyphPositionC1Ev'))
+              'ritual_ZN26QSGDistanceFieldGlyphCache13GlyphPositionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -580,7 +583,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           QSGDistanceFieldGlyphCache.GlyphPosition, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN26QSGDistanceFieldGlyphCache13GlyphPositionC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,7 +610,7 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  QSGDistanceFieldGlyphCache::GlyphPosition, which 'QList[GlyphPosition]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QSGDistanceFieldGlyphCache::GlyphPosition.
-  QList.createKind(
+  QList.createSpecialization(
       GlyphPosition, 'value',
       make='ritual_list_make_QSGDistanceFieldGlyphCache__GlyphPosition',
       add='ritual_list_add_QSGDistanceFieldGlyphCache__GlyphPosition',
@@ -857,8 +861,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QSGDistanceFieldGlyphCache::Metrics::Metrics()
       self._noteCreation(
           QSGDistanceFieldGlyphCache.Metrics, lambda: Rituals.callFrom(
-              'QtQuick',
-              'ritual_ZN26QSGDistanceFieldGlyphCache7MetricsC1Ev'))
+              'QtQuick', 'ritual_ZN26QSGDistanceFieldGlyphCache7MetricsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGDistanceFieldGlyphCache.Metrics) -> None:
@@ -884,7 +888,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           QSGDistanceFieldGlyphCache.Metrics, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN26QSGDistanceFieldGlyphCache7MetricsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1214,7 +1219,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGDistanceFieldGlyphCache.TexCoord, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN26QSGDistanceFieldGlyphCache8TexCoordC1Ev'))
+              'ritual_ZN26QSGDistanceFieldGlyphCache8TexCoordC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGDistanceFieldGlyphCache.TexCoord) -> None:
@@ -1240,7 +1246,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           QSGDistanceFieldGlyphCache.TexCoord, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN26QSGDistanceFieldGlyphCache8TexCoordC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1478,8 +1485,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       #  QSGDistanceFieldGlyphCache::Texture::Texture()
       self._noteCreation(
           QSGDistanceFieldGlyphCache.Texture, lambda: Rituals.callFrom(
-              'QtQuick',
-              'ritual_ZN26QSGDistanceFieldGlyphCache7TextureC1Ev'))
+              'QtQuick', 'ritual_ZN26QSGDistanceFieldGlyphCache7TextureC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGDistanceFieldGlyphCache.Texture) -> None:
@@ -1505,7 +1512,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           QSGDistanceFieldGlyphCache.Texture, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN26QSGDistanceFieldGlyphCache7TextureC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1531,7 +1539,7 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  QSGDistanceFieldGlyphCache::Texture, which 'QList[Texture]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QSGDistanceFieldGlyphCache::Texture.
-  QList.createKind(
+  QList.createSpecialization(
       Texture, 'value',
       make='ritual_list_make_QSGDistanceFieldGlyphCache__Texture',
       add='ritual_list_add_QSGDistanceFieldGlyphCache__Texture',
@@ -2051,7 +2059,8 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #      &font, int renderTypeQuality)
     self._noteCreation(QSGDistanceFieldGlyphCache, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QSGDistanceFieldGlyphCacheC1ERK8QRawFonti',
-        self._valueOf(font), renderTypeQuality))
+        self._valueOf(font), renderTypeQuality,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2543,7 +2552,7 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
 #  QSGDistanceFieldGlyphCache, which 'QList[QSGDistanceFieldGlyphCache]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSGDistanceFieldGlyphCache.
-QList.createKind(
+QList.createSpecialization(
     QSGDistanceFieldGlyphCache, 'address',
     make='ritual_list_make_QSGDistanceFieldGlyphCache_ptr',
     add='ritual_list_add_QSGDistanceFieldGlyphCache_ptr',

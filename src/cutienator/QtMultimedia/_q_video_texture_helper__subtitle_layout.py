@@ -215,8 +215,8 @@ class SubtitleLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoTextureHelper::SubtitleLayout::SubtitleLayout()
     self._noteCreation(SubtitleLayout, lambda: Rituals.callFrom(
-        'QtMultimedia',
-        'ritual_ZN19QVideoTextureHelper14SubtitleLayoutC1Ev'))
+        'QtMultimedia', 'ritual_ZN19QVideoTextureHelper14SubtitleLayoutC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,6 +132,9 @@
     ],
     "ritual_list_drop_QQuickShapeGenericRenderer__ShapePathData": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

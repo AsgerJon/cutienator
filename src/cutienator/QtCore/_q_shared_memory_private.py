@@ -290,7 +290,8 @@ class QSharedMemoryPrivate(QObjectPrivate):
       #  QSharedMemoryPrivate::Backend::Backend()
       self._noteCreation(
           QSharedMemoryPrivate.Backend, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN20QSharedMemoryPrivate7BackendC1Ev'))
+              'QtCore', 'ritual_ZN20QSharedMemoryPrivate7BackendC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,7 +575,8 @@ class QSharedMemoryPrivate(QObjectPrivate):
     #  QSharedMemoryPrivate::QSharedMemoryPrivate(QNativeIpcKey::Type type)
     self._noteCreation(QSharedMemoryPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QSharedMemoryPrivateC1EN13QNativeIpcKey4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -389,7 +389,8 @@ class QCameraPrivate(Qt3DCore.QEntityPrivate):
     """
     #  Qt3DRender::QCameraPrivate::QCameraPrivate()
     self._noteCreation(QCameraPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender14QCameraPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QCameraPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

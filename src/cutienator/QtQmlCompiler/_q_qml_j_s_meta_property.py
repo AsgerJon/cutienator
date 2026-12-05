@@ -1438,7 +1438,8 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     #      &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZeqRK18QQmlJSMetaPropertyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1468,7 +1469,8 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     #      &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZneRK18QQmlJSMetaPropertyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1495,7 +1497,8 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaProperty::QQmlJSMetaProperty()
     self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN18QQmlJSMetaPropertyC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSMetaPropertyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaProperty) -> None:
@@ -1518,7 +1521,8 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlJSMetaProperty, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN18QQmlJSMetaPropertyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1593,10 +1597,10 @@ class QQmlJSMetaProperty(CuteMixin, metaclass=MetaCute):
         "to take yet.")
 
 
-#  Qt's 'QHash<QString, QQmlJSMetaProperty>': the QHash from text to
-#  QQmlJSMetaProperty, which 'QHash[str, QQmlJSMetaProperty]' gives. It is
-#  completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QQmlJSMetaProperty>', which 'QHash[str,
+#  QQmlJSMetaProperty]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QHash.createSpecialization(
     str, QQmlJSMetaProperty, 'value',
     make='ritual_map_make_QHash_QString_QQmlJSMetaProperty',
     put='ritual_map_put_QHash_QString_QQmlJSMetaProperty',

@@ -234,3 +234,46 @@ void ritual_set_27QBluetoothDeviceInfoPrivate10deviceUuid(
     const QBluetoothUuid *value) {
   self->deviceUuid = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMultiHash<quint16, QByteArray>
+//      QBluetoothDeviceInfoPrivate::manufacturerData
+extern "C" Q_DECL_EXPORT
+QMultiHash<unsigned short, QByteArray> *ritual_get_27QBluetoothDeviceInfoPrivate16manufacturerData(
+    QBluetoothDeviceInfoPrivate *self) {
+  return &self->manufacturerData;
+}
+
+//  writes the data member QMultiHash<quint16, QByteArray>
+//      QBluetoothDeviceInfoPrivate::manufacturerData
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothDeviceInfoPrivate16manufacturerData(
+    QBluetoothDeviceInfoPrivate *self,
+    const QMultiHash<unsigned short, QByteArray> *value) {
+  self->manufacturerData = *value;
+}
+
+//  reads the data member QMultiHash<QBluetoothUuid, QByteArray>
+//      QBluetoothDeviceInfoPrivate::serviceData
+extern "C" Q_DECL_EXPORT
+QMultiHash<QBluetoothUuid, QByteArray> *ritual_get_27QBluetoothDeviceInfoPrivate11serviceData(
+    QBluetoothDeviceInfoPrivate *self) {
+  return &self->serviceData;
+}
+
+//  writes the data member QMultiHash<QBluetoothUuid, QByteArray>
+//      QBluetoothDeviceInfoPrivate::serviceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothDeviceInfoPrivate11serviceData(
+    QBluetoothDeviceInfoPrivate *self,
+    const QMultiHash<QBluetoothUuid, QByteArray> *value) {
+  self->serviceData = *value;
+}

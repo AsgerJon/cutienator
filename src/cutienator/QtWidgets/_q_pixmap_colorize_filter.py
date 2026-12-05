@@ -135,7 +135,8 @@ class QPixmapColorizeFilter(QPixmapFilter):
     #  QString QPixmapColorizeFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QPixmapColorizeFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +296,8 @@ class QPixmapColorizeFilter(QPixmapFilter):
     #  QPixmapColorizeFilter::QPixmapColorizeFilter(QObject *parent)
     self._noteCreation(QPixmapColorizeFilter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QPixmapColorizeFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

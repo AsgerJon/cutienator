@@ -267,8 +267,8 @@ class QPlatformPlaceholderScreen(QPlatformScreen):
     #  QPlatformPlaceholderScreen::QPlatformPlaceholderScreen(bool
     #      virtualSibling)
     self._noteCreation(QPlatformPlaceholderScreen, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QPlatformPlaceholderScreenC1Eb',
-        virtualSibling))
+        'QtGui', 'ritual_ZN26QPlatformPlaceholderScreenC1Eb', virtualSibling,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

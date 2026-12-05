@@ -1878,6 +1878,67 @@
     "ritual_ZN16QQuickGraphsItem19gridLineTypeChangedEv": [
       "nothing", "address"
     ],
-    "ritual_own_ZNK16QQuickGraphsItem4axesEv": ["address", "address"]
+    "ritual_own_ZNK16QQuickGraphsItem4axesEv": ["address", "address"],
+    "ritual_ZN16QQuickGraphsItem11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem14customItemListEv": ["address", "address"],
+    "ritual_ZN16QQuickGraphsItem12getMultiAxisExP15QAbstract3DAxis": [
+      "address", "address", "long long", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem15createMultiAxisEx": [
+      "address", "address", "long long"
+    ],
+    "ritual_ZN16QQuickGraphsItem13setAxisHelperEN15QAbstract3DAxis15AxisOrientationEPS0_PS2_": [
+      "nothing", "address", "int", "address", "address"
+    ],
+    "ritual_ZN16QQuickGraphsItem22calculateLabelRotationEf": [
+      "address", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsItem12m_multiAxesX": ["address", "address"],
+    "ritual_set_16QQuickGraphsItem12m_multiAxesX": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem12m_multiAxesY": ["address", "address"],
+    "ritual_set_16QQuickGraphsItem12m_multiAxesY": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem12m_multiAxesZ": ["address", "address"],
+    "ritual_set_16QQuickGraphsItem12m_multiAxesZ": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsItem17m_graphWindowList": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsItem17m_graphWindowList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "address"
+    ],
+    "ritual_map_put_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QQuickGraphsItem__QQmlListProperty_QCustom3DItem": [
+      "nothing", "address"
+    ]
   }
 }

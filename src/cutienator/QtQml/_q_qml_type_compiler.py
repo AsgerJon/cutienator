@@ -165,7 +165,8 @@ class QQmlTypeCompiler(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN16QQmlTypeCompiler2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

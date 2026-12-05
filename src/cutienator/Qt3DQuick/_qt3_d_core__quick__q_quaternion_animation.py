@@ -153,7 +153,8 @@ class QQuaternionAnimation(QQuickPropertyAnimation):
     return Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick20QQuaternionAnimation2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,7 +592,8 @@ class QQuaternionAnimation(QQuickPropertyAnimation):
     self._noteCreation(QQuaternionAnimation, lambda: Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick20QQuaternionAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

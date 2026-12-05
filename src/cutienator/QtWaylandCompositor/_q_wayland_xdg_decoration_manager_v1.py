@@ -117,7 +117,8 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN30QWaylandXdgDecorationManagerV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -138,7 +139,8 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     #  const struct wl_interface *QWaylandXdgDecorationManagerV1::interface()
     return Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN30QWaylandXdgDecorationManagerV19interfaceEv')
+        'ritual_ZN30QWaylandXdgDecorationManagerV19interfaceEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +283,8 @@ class QWaylandXdgDecorationManagerV1(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWaylandXdgDecorationManagerV1, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN30QWaylandXdgDecorationManagerV1C1Ev'))
+            'ritual_ZN30QWaylandXdgDecorationManagerV1C1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

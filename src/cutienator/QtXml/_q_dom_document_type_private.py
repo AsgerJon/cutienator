@@ -353,7 +353,9 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
     self._noteCreation(QDomDocumentTypePrivate, lambda: Rituals.callFrom(
         'QtXml',
         'ritual_ZN23QDomDocumentTypePrivateC1EP19QDomDocumentPrivateP15QDom'
-        'NodePrivate', self._addressOf(a0), self._addressOf(parent)))
+        'NodePrivate',
+        self._addressOf(a0), self._addressOf(parent),
+    ))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -384,7 +386,8 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
     #      QDomDocumentTypePrivate *n, bool deep)
     self._noteCreation(QDomDocumentTypePrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN23QDomDocumentTypePrivateC1EPS_b',
-        self._addressOf(n), deep))
+        self._addressOf(n), deep,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDomDocumentTypePrivate) -> None:
@@ -407,7 +410,8 @@ class QDomDocumentTypePrivate(QDomNodePrivate):
     #      QDomDocumentTypePrivate &other)
     self._noteCreation(QDomDocumentTypePrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN23QDomDocumentTypePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

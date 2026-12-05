@@ -1155,3 +1155,41 @@ void ritual_set_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadius(
     float value) {
   self->m_maxTriangleRadius = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QVector<TriangleParticleData>
+//      QQuick3DParticleModelBlendParticle::m_triangleParticleData
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleModelBlendParticle::TriangleParticleData> *ritual_get_34QQuick3DParticleModelBlendParticle22m_triangleParticleData(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->m_triangleParticleData;
+}
+
+//  writes the data member QVector<TriangleParticleData>
+//      QQuick3DParticleModelBlendParticle::m_triangleParticleData
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle22m_triangleParticleData(
+    QQuick3DParticleModelBlendParticle *self,
+    const QList<QQuick3DParticleModelBlendParticle::TriangleParticleData> *value) {
+  self->m_triangleParticleData = *value;
+}
+
+//  reads the data member PerEmitterData
+//      QQuick3DParticleModelBlendParticle::n_noPerEmitterData
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleModelBlendParticle::PerEmitterData *ritual_get_34QQuick3DParticleModelBlendParticle18n_noPerEmitterData(
+    QQuick3DParticleModelBlendParticle *self) {
+  return &self->n_noPerEmitterData;
+}
+
+//  writes the data member PerEmitterData
+//      QQuick3DParticleModelBlendParticle::n_noPerEmitterData
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QQuick3DParticleModelBlendParticle18n_noPerEmitterData(
+    QQuick3DParticleModelBlendParticle *self,
+    const QQuick3DParticleModelBlendParticle::PerEmitterData *value) {
+  self->n_noPerEmitterData = *value;
+}

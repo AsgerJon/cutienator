@@ -569,8 +569,9 @@ class QOpenGLTextureGlyphCache(QImageTextureGlyphCache):
     self._noteCreation(QOpenGLTextureGlyphCache, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN24QOpenGLTextureGlyphCacheC1EN11QFontEngine11GlyphFormatE'
-        'RK10QTransformRK6QColor', glyphFormat.value, self._valueOf(matrix),
-        self._valueOf(color)))
+        'RK10QTransformRK6QColor',
+        glyphFormat.value, self._valueOf(matrix), self._valueOf(color),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

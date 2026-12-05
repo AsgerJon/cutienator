@@ -183,7 +183,9 @@ class QWebEngineClientCertificateStore(CuteMixin, metaclass=MetaCute):
         QWebEngineClientCertificateStore, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN32QWebEngineClientCertificateStoreC1EPN15QtWebEngineC'
-            'ore26ClientCertificateStoreDataE', storeData))
+            'ore26ClientCertificateStoreDataE',
+            storeData,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

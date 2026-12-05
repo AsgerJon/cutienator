@@ -128,7 +128,8 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
         'ritual_ZN26QGraphicsSceneIndexPrivate20itemCollidesWithPathEPK13QG'
         'raphicsItemRK12QPainterPathN2Qt17ItemSelectionModeE',
         CuteMixin._addressOf(item, 'QGraphicsItem'),
-        CuteMixin._valueOf(path), mode.value)
+        CuteMixin._valueOf(path), mode.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,7 +239,8 @@ class QGraphicsSceneIndexPrivate(QObjectPrivate):
     self._noteCreation(QGraphicsSceneIndexPrivate, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN26QGraphicsSceneIndexPrivateC1EP14QGraphicsScene',
-        self._addressOf(scene)))
+        self._addressOf(scene),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -120,7 +120,8 @@ class QDBusAbstractAdaptor(QObject):
     #  QString QDBusAbstractAdaptor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDBus', 'ritual_ZN20QDBusAbstractAdaptor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +237,8 @@ class QDBusAbstractAdaptor(QObject):
     #  QDBusAbstractAdaptor::QDBusAbstractAdaptor(QObject *parent)
     self._noteCreation(QDBusAbstractAdaptor, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN20QDBusAbstractAdaptorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -56,9 +56,9 @@ class CandlestickAnimation(QObject):
   'addCandlestick', 'candlestickAnimation', 'candlestickChangeAnimation',
   'setAnimationStart', 'stopAll', 'removeCandlestickAnimation'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  CandlestickAnimation that Python can read are attributes, 3 in all:
-  'm_item', 'm_animationDuration', 'm_animationCurve'; see the section
-  'NAMESPACE'.
+  CandlestickAnimation that Python can read are attributes, 4 in all:
+  'm_animations', 'm_item', 'm_animationDuration', 'm_animationCurve'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,7 +135,8 @@ class CandlestickAnimation(QObject):
     #  QString CandlestickAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20CandlestickAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +161,7 @@ class CandlestickAnimation(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_animations = Field()
   m_item = Field()
   m_animationDuration = Field()
   m_animationCurve = Field()
@@ -169,6 +171,26 @@ class CandlestickAnimation(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animations.GET
+  def _getM_animations(
+      self,
+  ) -> QHash[Candlestick, CandlestickBodyWicksAnimation]:
+    """
+    Reads Qt's data member 'QHash<Candlestick *,
+    CandlestickBodyWicksAnimation *> CandlestickAnimation::m_animations' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CandlestickAnimation. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHash<Candlestick *,
+    #      CandlestickBodyWicksAnimation *>
+    #      CandlestickAnimation::m_animations
+    address = self.uglySide.call(
+        'ritual_get_20CandlestickAnimation12m_animations',
+    )
+    from . import CandlestickBodyWicksAnimation
+    return QHash[Candlestick, CandlestickBodyWicksAnimation]._cuteInside(address, self)
 
   @m_item.GET
   def _getM_item(self) -> Optional[CandlestickChartItem]:
@@ -232,6 +254,30 @@ class CandlestickAnimation(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animations.SET
+  def _setM_animations(
+      self,
+      value: QHash[Candlestick, CandlestickBodyWicksAnimation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<Candlestick *,
+    CandlestickBodyWicksAnimation *> CandlestickAnimation::m_animations'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import CandlestickBodyWicksAnimation
+    if isinstance(value, (list, tuple)):
+      value = QHash[Candlestick, CandlestickBodyWicksAnimation](value)
+    if not isinstance(value, QHash[Candlestick, CandlestickBodyWicksAnimation]):
+      raise TypeException(
+          'm_animations', value, QHash[Candlestick, CandlestickBodyWicksAnimation])
+    #  writes the data member QHash<Candlestick *,
+    #      CandlestickBodyWicksAnimation *>
+    #      CandlestickAnimation::m_animations
+    self.uglySide.call(
+        'ritual_set_20CandlestickAnimation12m_animations',
+        self._valueOf(value),
+    )
 
   @m_item.SET
   def _setM_item(self, value: CandlestickChartItem) -> None:
@@ -349,7 +395,9 @@ class CandlestickAnimation(QObject):
     self._noteCreation(CandlestickAnimation, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN20CandlestickAnimationC1EP20CandlestickChartItemiR12QEasi'
-        'ngCurve', self._addressOf(item), duration, self._addressOf(curve)))
+        'ngCurve',
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

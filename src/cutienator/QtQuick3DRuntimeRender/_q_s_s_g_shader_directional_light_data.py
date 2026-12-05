@@ -394,7 +394,8 @@ class QSSGShaderDirectionalLightData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGShaderDirectionalLightData, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN30QSSGShaderDirectionalLightDataC1Ev'))
+            'ritual_ZN30QSSGShaderDirectionalLightDataC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderDirectionalLightData) -> None:
@@ -420,7 +421,8 @@ class QSSGShaderDirectionalLightData(CuteMixin, metaclass=MetaCute):
         QSSGShaderDirectionalLightData, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN30QSSGShaderDirectionalLightDataC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

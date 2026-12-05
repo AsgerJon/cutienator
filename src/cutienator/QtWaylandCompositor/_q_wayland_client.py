@@ -158,7 +158,8 @@ class QWaylandClient(QObject):
     #  QString QWaylandClient::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN14QWaylandClient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QWaylandCompositor, int)
@@ -199,7 +200,9 @@ class QWaylandClient(QObject):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandClient12fromWlClientEP18QWaylandCompositorP9wl_'
-        'client', CuteMixin._addressOf(compositor), wlClient)
+        'client',
+        CuteMixin._addressOf(compositor), wlClient,
+    )
     return QWaylandClient._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,7 +398,8 @@ class QWaylandClient(QObject):
     self._noteCreation(QWaylandClient, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandClientC1EP18QWaylandCompositorP9wl_client',
-        self._addressOf(compositor), client))
+        self._addressOf(compositor), client,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,7 +467,7 @@ class QWaylandClient(QObject):
 #  Qt's 'QList<QWaylandClient *>': the list of QWaylandClient, which
 #  'QList[QWaylandClient]' gives. It is made here, so that there is one as
 #  soon as there can be a QWaylandClient.
-QList.createKind(
+QList.createSpecialization(
     QWaylandClient, 'address',
     make='ritual_list_make_QWaylandClient_ptr',
     add='ritual_list_add_QWaylandClient_ptr',

@@ -137,7 +137,8 @@ class Quick3DPhysicalDevice(QObject):
     return Rituals.callFrom(
         'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick21Quick3DPhysicalDevice2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,7 +257,8 @@ class Quick3DPhysicalDevice(QObject):
     self._noteCreation(Quick3DPhysicalDevice, lambda: Rituals.callFrom(
         'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput5Input5Quick21Quick3DPhysicalDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

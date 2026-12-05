@@ -243,7 +243,8 @@ class QCanvasConicalGradient(QCanvasGradient):
     """
     #  QCanvasConicalGradient::QCanvasConicalGradient()
     self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1Ev',
+    ))
 
   @overload(float, float, float)
   def __init__(
@@ -276,7 +277,8 @@ class QCanvasConicalGradient(QCanvasGradient):
     #      centerY, qreal startAngle)
     self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1Eddd',
-        centerX, centerY, startAngle))
+        centerX, centerY, startAngle,
+    ))
 
   @overload(QPointF, float)
   def __init__(self, center: QPointF, startAngle: float) -> None:
@@ -302,7 +304,8 @@ class QCanvasConicalGradient(QCanvasGradient):
     #      startAngle)
     self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1E7QPointFd',
-        self._valueOf(center, 'QPointF'), startAngle))
+        self._valueOf(center, 'QPointF'), startAngle,
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasConicalGradient) -> None:
@@ -325,7 +328,8 @@ class QCanvasConicalGradient(QCanvasGradient):
     #      QCanvasConicalGradient &a0)
     self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN22QCanvasConicalGradientC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -349,7 +353,8 @@ class QCanvasConicalGradient(QCanvasGradient):
     self._noteCreation(QCanvasConicalGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN22QCanvasConicalGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush)))
+        self._valueOf(brush),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

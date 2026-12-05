@@ -73,6 +73,9 @@
     "ritual_get_15QDoubleVector3D2yp": ["double", "address"],
     "ritual_set_15QDoubleVector3D2yp": ["nothing", "address", "double"],
     "ritual_get_15QDoubleVector3D2zp": ["double", "address"],
-    "ritual_set_15QDoubleVector3D2zp": ["nothing", "address", "double"]
+    "ritual_set_15QDoubleVector3D2zp": ["nothing", "address", "double"],
+    "ritual_ZNK15QDoubleVector3D15distanceToPlaneERKS_S1_": [
+      "double", "address", "address", "address"
+    ]
   }
 }

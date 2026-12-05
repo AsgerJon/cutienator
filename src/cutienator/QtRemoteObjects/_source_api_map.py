@@ -892,7 +892,8 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     """
     #  SourceApiMap::SourceApiMap()
     self._noteCreation(SourceApiMap, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN12SourceApiMapC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN12SourceApiMapC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,7 +919,7 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<SourceApiMap *>': the list of SourceApiMap, which
 #  'QList[SourceApiMap]' gives. It is made here, so that there is one as soon
 #  as there can be a SourceApiMap.
-QList.createKind(
+QList.createSpecialization(
     SourceApiMap, 'address',
     make='ritual_list_make_SourceApiMap_ptr',
     add='ritual_list_add_SourceApiMap_ptr',

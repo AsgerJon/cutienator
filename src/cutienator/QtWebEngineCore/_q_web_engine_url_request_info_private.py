@@ -20,12 +20,21 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QWebEngineUrlRequestInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from ..QtCore import QByteArray, QUrl
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QUrl = WAIT['QUrl']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,12 +56,12 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebEngineUrlRequestInfoPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWebEngineUrlRequestInfoPrivate that Python can read are attributes, 12 in
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebEngineUrlRequestInfoPrivate that Python can read are attributes, 13 in
   all: 'resourceType', 'navigationType', 'shouldBlockRequest',
   'shouldRedirectRequest', 'url', 'firstPartyUrl', 'initiator', 'method',
-  'changed', 'resourceRequestBody', 'isDownload', 'q_ptr'; see the section
-  'NAMESPACE'.
+  'changed', 'extraHeaders', 'resourceRequestBody', 'isDownload', 'q_ptr';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,13 +70,6 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
     *QWebEngineUrlRequestInfoPrivate::q_func() const': takes in Python what
     'QWebEngineUrlRequestInfo *QWebEngineUrlRequestInfoPrivate::q_func()'
     takes.
-  - Qt's 'QWebEngineUrlRequestInfoPrivate::QWebEngineUrlRequestInfoPrivate(
-    QWebEngineUrlRequestInfo::ResourceType resource,
-    QWebEngineUrlRequestInfo::NavigationType navigation, const QUrl &u, const
-    QUrl &fpu, const QUrl &i, const QByteArray &m,
-    QtWebEngineCore::ResourceRequestBody *const rb, const QHash<QByteArray,
-    QByteArray> &h, bool isDownload)': names 'QHash<QByteArray, QByteArray>',
-    which has no cute class yet.
   - Qt's
     'QWebEngineUrlRequestInfoPrivate::~QWebEngineUrlRequestInfoPrivate()':
     the destructor: Python removes its C++ QWebEngineUrlRequestInfoPrivate by
@@ -123,6 +125,7 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
   initiator = Field()
   method = Field()
   changed = Field()
+  extraHeaders = Field()
   resourceRequestBody = Field()
   isDownload = Field()
   q_ptr = Field()
@@ -252,6 +255,23 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_31QWebEngineUrlRequestInfoPrivate7changed',
     )
+
+  @extraHeaders.GET
+  def _getExtraHeaders(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, QByteArray>
+    QWebEngineUrlRequestInfoPrivate::extraHeaders' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWebEngineUrlRequestInfoPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QByteArray, QByteArray>
+    #      QWebEngineUrlRequestInfoPrivate::extraHeaders
+    address = self.uglySide.call(
+        'ritual_get_31QWebEngineUrlRequestInfoPrivate12extraHeaders',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteInside(address, self)
 
   @resourceRequestBody.GET
   def _getResourceRequestBody(self) -> Optional[int]:
@@ -427,6 +447,26 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_set_31QWebEngineUrlRequestInfoPrivate7changed', value,
     )
 
+  @extraHeaders.SET
+  def _setExtraHeaders(self, value: QHash[QByteArray, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, QByteArray>
+    QWebEngineUrlRequestInfoPrivate::extraHeaders'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'extraHeaders', value, QHash[QByteArray, QByteArray])
+    #  writes the data member QHash<QByteArray, QByteArray>
+    #      QWebEngineUrlRequestInfoPrivate::extraHeaders
+    self.uglySide.call(
+        'ritual_set_31QWebEngineUrlRequestInfoPrivate12extraHeaders',
+        self._valueOf(value),
+    )
+
   @isDownload.SET
   def _setIsDownload(self, value: bool) -> None:
     """
@@ -506,7 +546,123 @@ class QWebEngineUrlRequestInfoPrivate(CuteMixin, metaclass=MetaCute):
         QWebEngineUrlRequestInfoPrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN31QWebEngineUrlRequestInfoPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
+
+  @overload(
+      QWebEngineUrlRequestInfo.ResourceType,
+      QWebEngineUrlRequestInfo.NavigationType, QUrl, QUrl, QUrl, QByteArray,
+  )
+  @overload(
+      QWebEngineUrlRequestInfo.ResourceType,
+      QWebEngineUrlRequestInfo.NavigationType, QUrl, QUrl, QUrl, QByteArray,
+      int,
+  )
+  @overload(
+      QWebEngineUrlRequestInfo.ResourceType,
+      QWebEngineUrlRequestInfo.NavigationType, QUrl, QUrl, QUrl, QByteArray,
+      NoneType,
+  )
+  @overload(
+      QWebEngineUrlRequestInfo.ResourceType,
+      QWebEngineUrlRequestInfo.NavigationType, QUrl, QUrl, QUrl, QByteArray,
+      int, QHash[QByteArray, QByteArray],
+  )
+  @overload(
+      QWebEngineUrlRequestInfo.ResourceType,
+      QWebEngineUrlRequestInfo.NavigationType, QUrl, QUrl, QUrl, QByteArray,
+      NoneType, QHash[QByteArray, QByteArray],
+  )
+  @overload(
+      QWebEngineUrlRequestInfo.ResourceType,
+      QWebEngineUrlRequestInfo.NavigationType, QUrl, QUrl, QUrl, QByteArray,
+      int, QHash[QByteArray, QByteArray], bool,
+  )
+  @overload(
+      QWebEngineUrlRequestInfo.ResourceType,
+      QWebEngineUrlRequestInfo.NavigationType, QUrl, QUrl, QUrl, QByteArray,
+      NoneType, QHash[QByteArray, QByteArray], bool,
+  )
+  def __init__(
+      self,
+      resource: QWebEngineUrlRequestInfo.ResourceType,
+      navigation: QWebEngineUrlRequestInfo.NavigationType,
+      u: QUrl,
+      fpu: QUrl,
+      i: QUrl,
+      m: QByteArray,
+      rb: Optional[int] = None,
+      h: Optional[QHash[QByteArray, QByteArray]] = None,
+      isDownload: bool = False,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineUrlRequestInfoPrivate::QWebEngineUrlRequestInfoPrivate(
+    QWebEngineUrlRequestInfo::ResourceType resource,
+    QWebEngineUrlRequestInfo::NavigationType navigation, const QUrl &u, const
+    QUrl &fpu, const QUrl &i, const QByteArray &m,
+    QtWebEngineCore::ResourceRequestBody *const rb, const QHash<QByteArray,
+    QByteArray> &h, bool isDownload)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineurlrequestinfoprivate.html
+
+    Parameters
+    ----------
+
+    resource : QWebEngineUrlRequestInfo.ResourceType
+      Passed on as its number.
+
+    navigation : QWebEngineUrlRequestInfo.NavigationType
+      Passed on as its number.
+
+    u : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    fpu : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    i : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    m : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    rb : Optional[int]
+      The address of a 'QtWebEngineCore::ResourceRequestBody', which no cute
+      class stands for, as a number: an int, passed on as it is. None is
+      passed on as no address. May be left out, as in Qt: it is then None.
+
+    h : Optional[QHash[QByteArray, QByteArray]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new
+      'QHash[QByteArray, QByteArray]()' is then passed on.
+
+    isDownload : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  QWebEngineUrlRequestInfoPrivate::QWebEngineUrlRequestInfoPrivate(
+    #      QWebEngineUrlRequestInfo::ResourceType resource,
+    #      QWebEngineUrlRequestInfo::NavigationType navigation, const QUrl
+    #      &u, const QUrl &fpu, const QUrl &i, const QByteArray &m,
+    #      QtWebEngineCore::ResourceRequestBody *const rb, const
+    #      QHash<QByteArray, QByteArray> &h, bool isDownload)
+    if h is None:
+      from ..QtCore import QByteArray
+      h = QHash[QByteArray, QByteArray]()
+    self._noteCreation(
+        QWebEngineUrlRequestInfoPrivate, lambda: Rituals.callFrom(
+            'QtWebEngineCore',
+            'ritual_ZN31QWebEngineUrlRequestInfoPrivateC1EN24QWebEngineUrlR'
+            'equestInfo12ResourceTypeENS0_14NavigationTypeERK4QUrlS5_S5_RK1'
+            '0QByteArrayPN15QtWebEngineCore19ResourceRequestBodyERK5QHashIS'
+            '6_S6_Eb',
+            resource.value, navigation.value, self._valueOf(u),
+            self._valueOf(fpu), self._valueOf(i), self._valueOf(m), rb,
+            self._valueOf(h), isDownload,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

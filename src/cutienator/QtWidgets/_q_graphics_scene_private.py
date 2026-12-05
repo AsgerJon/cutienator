@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMap, QObjectPrivate, QSet
+from ..QtCore import Qt, QHash, QList, QMap, QMultiMap, QObjectPrivate, QSet
 from . import QGraphicsScene
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -90,7 +90,7 @@ class QGraphicsScenePrivate(QObjectPrivate):
   'enableTouchEventsOnViews', 'gestureTargetsAtHotSpots',
   'updateInputMethodSensitivityInViews'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QGraphicsScenePrivate that
-  Python can read are attributes, 64 in all: 'changedSignalIndex',
+  Python can read are attributes, 67 in all: 'changedSignalIndex',
   'processDirtyItemsIndex', 'polishItemsIndex', 'indexMethod', 'index',
   'lastItemCount', 'sceneRect', 'hasSceneRect',
   'dirtyGrowingItemsBoundingRect', 'updateAll', 'calledEmitUpdated',
@@ -102,14 +102,15 @@ class QGraphicsScenePrivate(QObjectPrivate):
   'allItemsIgnoreTouchEvents', 'focusOnTouch', 'padding',
   'minimumRenderSize', 'growingItemsBoundingRect', 'selectionArea',
   'selectionChanging', 'selectedItems', 'unpolishedItems', 'topLevelItems',
-  'scenePosItems', 'backgroundBrush', 'foregroundBrush', 'rectAdjust',
-  'focusItem', 'lastFocusItem', 'passiveFocusItem', 'tabFocusFirst',
-  'activePanel', 'lastActivePanel', 'activationRefCount',
-  'childExplicitActivation', 'popupWidgets', 'lastMouseGrabberItem',
-  'mouseGrabberItems', 'keyboardGrabberItems', 'dragDropItem', 'enterWidget',
-  'lastDropAction', 'cachedItemsUnderMouse', 'hoverItems',
-  'lastSceneMousePos', 'views', 'style', 'font', 'palette', 'styleOptionTmp',
-  'sceneCurrentTouchPoints', 'itemForTouchPointId', 'cachedTargetItems',
+  'movingItemsInitialPositions', 'scenePosItems', 'backgroundBrush',
+  'foregroundBrush', 'rectAdjust', 'focusItem', 'lastFocusItem',
+  'passiveFocusItem', 'tabFocusFirst', 'activePanel', 'lastActivePanel',
+  'activationRefCount', 'childExplicitActivation', 'popupWidgets',
+  'lastMouseGrabberItem', 'mouseGrabberItems', 'keyboardGrabberItems',
+  'dragDropItem', 'enterWidget', 'lastDropAction', 'cachedItemsUnderMouse',
+  'hoverItems', 'lastSceneMousePos', 'views', 'sceneEventFilters', 'style',
+  'font', 'palette', 'styleOptionTmp', 'sceneCurrentTouchPoints',
+  'itemForTouchPointId', 'cachedTargetItems', 'gestureTargets',
   'modalPanels'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -303,7 +304,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
       self._noteCreation(
           QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.callFrom(
               'QtWidgets',
-              'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1Ev'))
+              'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsScenePrivate.UpdatedRectsCmp) -> None:
@@ -329,7 +331,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
           QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,7 +386,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN21QGraphicsScenePrivate3getEP14QGraphicsScene',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QGraphicsScenePrivate._cuteAt(address)
 
   @staticmethod
@@ -421,7 +425,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
         'ritual_ZN21QGraphicsScenePrivate24updateTouchPointsForItemEP13QGra'
         'phicsItemP11QTouchEvent',
         CuteMixin._addressOf(item, 'QGraphicsItem'),
-        CuteMixin._addressOf(touchEvent))
+        CuteMixin._addressOf(touchEvent),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,6 +484,7 @@ class QGraphicsScenePrivate(QObjectPrivate):
   selectedItems = Field()
   unpolishedItems = Field()
   topLevelItems = Field()
+  movingItemsInitialPositions = Field()
   scenePosItems = Field()
   backgroundBrush = Field()
   foregroundBrush = Field()
@@ -502,6 +508,7 @@ class QGraphicsScenePrivate(QObjectPrivate):
   hoverItems = Field()
   lastSceneMousePos = Field()
   views = Field()
+  sceneEventFilters = Field()
   style = Field()
   font = Field()
   palette = Field()
@@ -509,6 +516,7 @@ class QGraphicsScenePrivate(QObjectPrivate):
   sceneCurrentTouchPoints = Field()
   itemForTouchPointId = Field()
   cachedTargetItems = Field()
+  gestureTargets = Field()
   modalPanels = Field()
 
   #  Virtual Variables
@@ -907,6 +915,22 @@ class QGraphicsScenePrivate(QObjectPrivate):
     from . import QGraphicsItem
     return QList[QGraphicsItem]._cuteInside(address, self)
 
+  @movingItemsInitialPositions.GET
+  def _getMovingItemsInitialPositions(self) -> QHash[QGraphicsItem, QPointF]:
+    """
+    Reads Qt's data member 'QHash<QGraphicsItem *, QPointF>
+    QGraphicsScenePrivate::movingItemsInitialPositions' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGraphicsItem *, QPointF>
+    #      QGraphicsScenePrivate::movingItemsInitialPositions
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate27movingItemsInitialPositions',
+    )
+    from ..QtCore import QPointF
+    return QHash[QGraphicsItem, QPointF]._cuteInside(address, self)
+
   @scenePosItems.GET
   def _getScenePosItems(self) -> QSet[QGraphicsItem]:
     """
@@ -1231,6 +1255,22 @@ class QGraphicsScenePrivate(QObjectPrivate):
     from . import QGraphicsView
     return QList[QGraphicsView]._cuteInside(address, self)
 
+  @sceneEventFilters.GET
+  def _getSceneEventFilters(self) -> QMultiMap[QGraphicsItem, QGraphicsItem]:
+    """
+    Reads Qt's data member 'QMultiMap<QGraphicsItem *, QGraphicsItem *>
+    QGraphicsScenePrivate::sceneEventFilters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiMap<QGraphicsItem *, QGraphicsItem *>
+    #      QGraphicsScenePrivate::sceneEventFilters
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate17sceneEventFilters',
+    )
+    from . import QGraphicsItem
+    return QMultiMap[QGraphicsItem, QGraphicsItem]._cuteInside(address, self)
+
   @style.GET
   def _getStyle(self) -> Optional[QStyle]:
     """
@@ -1332,6 +1372,22 @@ class QGraphicsScenePrivate(QObjectPrivate):
     )
     from . import QGraphicsObject
     return QList[QGraphicsObject]._cuteInside(address, self)
+
+  @gestureTargets.GET
+  def _getGestureTargets(self) -> QHash[QGesture, QGraphicsObject]:
+    """
+    Reads Qt's data member 'QHash<QGesture *, QGraphicsObject *>
+    QGraphicsScenePrivate::gestureTargets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGesture *, QGraphicsObject *>
+    #      QGraphicsScenePrivate::gestureTargets
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate14gestureTargets',
+    )
+    from . import QGraphicsObject
+    return QHash[QGesture, QGraphicsObject]._cuteInside(address, self)
 
   @modalPanels.GET
   def _getModalPanels(self) -> QList[QGraphicsItem]:
@@ -1925,6 +1981,29 @@ class QGraphicsScenePrivate(QObjectPrivate):
         self._valueOf(value),
     )
 
+  @movingItemsInitialPositions.SET
+  def _setMovingItemsInitialPositions(
+      self,
+      value: QHash[QGraphicsItem, QPointF],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGraphicsItem *, QPointF>
+    QGraphicsScenePrivate::movingItemsInitialPositions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGraphicsItem, QPointF](value)
+    if not isinstance(value, QHash[QGraphicsItem, QPointF]):
+      raise TypeException(
+          'movingItemsInitialPositions', value, QHash[QGraphicsItem, QPointF])
+    #  writes the data member QHash<QGraphicsItem *, QPointF>
+    #      QGraphicsScenePrivate::movingItemsInitialPositions
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate27movingItemsInitialPositions',
+        self._valueOf(value),
+    )
+
   @scenePosItems.SET
   def _setScenePosItems(self, value: QSet[QGraphicsItem]) -> None:
     """
@@ -2316,6 +2395,29 @@ class QGraphicsScenePrivate(QObjectPrivate):
         'ritual_set_21QGraphicsScenePrivate5views', self._valueOf(value),
     )
 
+  @sceneEventFilters.SET
+  def _setSceneEventFilters(
+      self,
+      value: QMultiMap[QGraphicsItem, QGraphicsItem],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiMap<QGraphicsItem *, QGraphicsItem *>
+    QGraphicsScenePrivate::sceneEventFilters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QMultiMap[QGraphicsItem, QGraphicsItem](value)
+    if not isinstance(value, QMultiMap[QGraphicsItem, QGraphicsItem]):
+      raise TypeException(
+          'sceneEventFilters', value, QMultiMap[QGraphicsItem, QGraphicsItem])
+    #  writes the data member QMultiMap<QGraphicsItem *, QGraphicsItem *>
+    #      QGraphicsScenePrivate::sceneEventFilters
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate17sceneEventFilters',
+        self._valueOf(value),
+    )
+
   @style.SET
   def _setStyle(self, value: QStyle) -> None:
     """
@@ -2434,6 +2536,29 @@ class QGraphicsScenePrivate(QObjectPrivate):
     #      QGraphicsScenePrivate::cachedTargetItems
     self.uglySide.call(
         'ritual_set_21QGraphicsScenePrivate17cachedTargetItems',
+        self._valueOf(value),
+    )
+
+  @gestureTargets.SET
+  def _setGestureTargets(
+      self,
+      value: QHash[QGesture, QGraphicsObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGesture *, QGraphicsObject *>
+    QGraphicsScenePrivate::gestureTargets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsObject
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGesture, QGraphicsObject](value)
+    if not isinstance(value, QHash[QGesture, QGraphicsObject]):
+      raise TypeException(
+          'gestureTargets', value, QHash[QGesture, QGraphicsObject])
+    #  writes the data member QHash<QGesture *, QGraphicsObject *>
+    #      QGraphicsScenePrivate::gestureTargets
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate14gestureTargets',
         self._valueOf(value),
     )
 
@@ -2556,7 +2681,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
     """
     #  QGraphicsScenePrivate::QGraphicsScenePrivate()
     self._noteCreation(QGraphicsScenePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN21QGraphicsScenePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN21QGraphicsScenePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

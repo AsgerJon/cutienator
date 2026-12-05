@@ -153,7 +153,8 @@ class OrderDialog(QDialog):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11OrderDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QWidget)
@@ -194,8 +195,9 @@ class OrderDialog(QDialog):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11OrderDialog16pagesOfContainerEPK28Q'
-        'DesignerFormEditorInterfaceP7QWidget', CuteMixin._addressOf(core),
-        CuteMixin._addressOf(container))
+        'DesignerFormEditorInterfaceP7QWidget',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(container),
+    )
     return QList[QWidget]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -463,7 +465,8 @@ class OrderDialog(QDialog):
     self._noteCreation(OrderDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal11OrderDialogC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

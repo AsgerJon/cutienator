@@ -265,6 +265,33 @@
     "ritual_ZN20QQuickAnchorsPrivateC1EP10QQuickItem": ["address", "address"],
     "ritual_own_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZNK20QQuickAnchorsPrivate19calculateDependencyEP10QQuickItem": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN20QQuickAnchorsPrivate6updateEv": ["nothing", "address"],
+    "ritual_ZN20QQuickAnchorsPrivate16updateOnCompleteEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN20QQuickAnchorsPrivate8updateMeEv": ["nothing", "address"],
+    "ritual_ZNK20QQuickAnchorsPrivate17checkHAnchorValidE16QQuickAnchorLine": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK20QQuickAnchorsPrivate17checkVAnchorValidE16QQuickAnchorLine": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK20QQuickAnchorsPrivate11calcStretchEP10QQuickItemN13QQuickAnchors6AnchorES1_S3_ddS3_Rd": [
+      "bool", "address", "address", "unsigned int", "address", "unsigned int", "double", "double", "unsigned int", "address"
+    ],
+    "ritual_ZN20QQuickAnchorsPrivate23updateHorizontalAnchorsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN20QQuickAnchorsPrivate21updateVerticalAnchorsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN20QQuickAnchorsPrivate11fillChangedEv": ["nothing", "address"],
+    "ritual_ZN20QQuickAnchorsPrivate15centerInChangedEv": [
+      "nothing", "address"
     ]
   }
 }

@@ -84,7 +84,8 @@ class QBig5hkscsCodec(QTextCodec):
     """
     #  QByteArray QBig5hkscsCodec::_name()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec5_nameEv')
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec5_nameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -103,7 +104,8 @@ class QBig5hkscsCodec(QTextCodec):
     """
     #  QList<QByteArray> QBig5hkscsCodec::_aliases()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec8_aliasesEv')
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec8_aliasesEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -116,7 +118,8 @@ class QBig5hkscsCodec(QTextCodec):
     """
     #  int QBig5hkscsCodec::_mibEnum()
     return Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec8_mibEnumEv')
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodec8_mibEnumEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,7 +312,8 @@ class QBig5hkscsCodec(QTextCodec):
     """
     #  QBig5hkscsCodec::QBig5hkscsCodec()
     self._noteCreation(QBig5hkscsCodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN15QBig5hkscsCodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,7 +116,9 @@ class QBoundingVolumePrivate(Qt3DCore.QComponentPrivate):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore22QBoundingVolumePrivate3getEPNS_15QBoundingVolu'
-        'meE', CuteMixin._addressOf(q))
+        'meE',
+        CuteMixin._addressOf(q),
+    )
     return QBoundingVolumePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,7 +591,8 @@ class QBoundingVolumePrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DCore::QBoundingVolumePrivate::QBoundingVolumePrivate()
     self._noteCreation(QBoundingVolumePrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore22QBoundingVolumePrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore22QBoundingVolumePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

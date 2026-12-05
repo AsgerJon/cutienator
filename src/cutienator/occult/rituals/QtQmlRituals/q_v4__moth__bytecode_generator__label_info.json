@@ -11,6 +11,9 @@
     ],
     "ritual_set_3QV44Moth17BytecodeGenerator9LabelInfo10labelIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN3QV44Moth17BytecodeGenerator9LabelInfoD1Ev": [
+      "nothing", "address"
     ]
   }
 }

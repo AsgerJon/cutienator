@@ -434,3 +434,139 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QMqttSubscription() {
   return &QMqttSubscription::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<quint16, QMqttSubscription *>: QHash<quint16, QMqttSubscription
+//      *>()
+extern "C" Q_DECL_EXPORT
+QHash<quint16, QMqttSubscription *> *ritual_map_make_QHash_quint16_QMqttSubscription_ptr() {
+  return new QHash<quint16, QMqttSubscription *>();
+}
+
+//  QHash<quint16, QMqttSubscription *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint16_QMqttSubscription_ptr(
+    QHash<quint16, QMqttSubscription *> *self,
+    quint16 key,
+    QMqttSubscription *value) {
+  self->insert(key, value);
+}
+
+//  QHash<quint16, QMqttSubscription *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint16_QMqttSubscription_ptr(
+    const QHash<quint16, QMqttSubscription *> *self) {
+  return self->size();
+}
+
+//  QHash<quint16, QMqttSubscription *>: the key at a place
+extern "C" Q_DECL_EXPORT
+quint16 ritual_map_key_QHash_quint16_QMqttSubscription_ptr(
+    const QHash<quint16, QMqttSubscription *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<quint16, QMqttSubscription *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QMqttSubscription *ritual_map_value_QHash_quint16_QMqttSubscription_ptr(
+    const QHash<quint16, QMqttSubscription *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<quint16, QMqttSubscription *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint16_QMqttSubscription_ptr(
+    const QHash<quint16, QMqttSubscription *> *self,
+    quint16 key) {
+  return self->contains(key);
+}
+
+//  QHash<quint16, QMqttSubscription *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QMqttSubscription *ritual_map_get_QHash_quint16_QMqttSubscription_ptr(
+    const QHash<quint16, QMqttSubscription *> *self,
+    quint16 key) {
+  return self->value(key);
+}
+
+//  QHash<quint16, QMqttSubscription *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint16_QMqttSubscription_ptr(
+    QHash<quint16, QMqttSubscription *> *self) {
+  delete self;
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>:
+//      QMultiHash<QMqttTopicFilter, QMqttSubscription *>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QMqttTopicFilter, QMqttSubscription *> *ritual_map_make_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr() {
+  return new QMultiHash<QMqttTopicFilter, QMqttSubscription *>();
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr(
+    QMultiHash<QMqttTopicFilter, QMqttSubscription *> *self,
+    const QMqttTopicFilter *key,
+    QMqttSubscription *value) {
+  self->insert(*key, value);
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr(
+    const QMultiHash<QMqttTopicFilter, QMqttSubscription *> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QMqttTopicFilter *ritual_map_key_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr(
+    const QMultiHash<QMqttTopicFilter, QMqttSubscription *> *self,
+    long long index) {
+  return new QMqttTopicFilter(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QMqttSubscription *ritual_map_value_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr(
+    const QMultiHash<QMqttTopicFilter, QMqttSubscription *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr(
+    const QMultiHash<QMqttTopicFilter, QMqttSubscription *> *self,
+    const QMqttTopicFilter *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QMqttSubscription *ritual_map_get_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr(
+    const QMultiHash<QMqttTopicFilter, QMqttSubscription *> *self,
+    const QMqttTopicFilter *key) {
+  return self->value(*key);
+}
+
+//  QMultiHash<QMqttTopicFilter, QMqttSubscription *>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr(
+    QMultiHash<QMqttTopicFilter, QMqttSubscription *> *self) {
+  delete self;
+}

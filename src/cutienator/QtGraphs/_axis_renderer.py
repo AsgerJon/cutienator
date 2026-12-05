@@ -955,7 +955,8 @@ class AxisRenderer(QQuickItem):
       #  AxisRenderer::AxisProperties::AxisProperties()
       self._noteCreation(
           AxisRenderer.AxisProperties, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN12AxisRenderer14AxisPropertiesC1Ev'))
+              'QtGraphs', 'ritual_ZN12AxisRenderer14AxisPropertiesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: AxisRenderer.AxisProperties) -> None:
@@ -980,7 +981,8 @@ class AxisRenderer(QQuickItem):
       self._noteCreation(
           AxisRenderer.AxisProperties, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN12AxisRenderer14AxisPropertiesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1006,7 +1008,7 @@ class AxisRenderer(QQuickItem):
   #  AxisRenderer::AxisProperties, which 'QList[AxisProperties]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  AxisRenderer::AxisProperties.
-  QList.createKind(
+  QList.createSpecialization(
       AxisProperties, 'value',
       make='ritual_list_make_AxisRenderer__AxisProperties',
       add='ritual_list_add_AxisRenderer__AxisProperties',
@@ -1248,7 +1250,8 @@ class AxisRenderer(QQuickItem):
       """
       #  AxisRenderer::DragState::DragState()
       self._noteCreation(AxisRenderer.DragState, lambda: Rituals.callFrom(
-          'QtGraphs', 'ritual_ZN12AxisRenderer9DragStateC1Ev'))
+          'QtGraphs', 'ritual_ZN12AxisRenderer9DragStateC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: AxisRenderer.DragState) -> None:
@@ -1271,7 +1274,8 @@ class AxisRenderer(QQuickItem):
       #      &other)
       self._noteCreation(AxisRenderer.DragState, lambda: Rituals.callFrom(
           'QtGraphs', 'ritual_ZN12AxisRenderer9DragStateC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

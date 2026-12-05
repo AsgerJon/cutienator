@@ -129,7 +129,8 @@ class QDesignerMemberSheetFactory(QExtensionFactory):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN27QDesignerMemberSheetFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,8 @@ class QDesignerMemberSheetFactory(QExtensionFactory):
     self._noteCreation(QDesignerMemberSheetFactory, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN27QDesignerMemberSheetFactoryC1EP17QExtensionManager',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

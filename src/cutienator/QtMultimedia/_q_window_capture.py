@@ -146,7 +146,8 @@ class QWindowCapture(QObject):
     #  QString QWindowCapture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN14QWindowCapture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def capturableWindows() -> QList[QCapturableWindow]:
@@ -165,7 +166,8 @@ class QWindowCapture(QObject):
     """
     #  QList<QCapturableWindow> QWindowCapture::capturableWindows()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN14QWindowCapture17capturableWindowsEv')
+        'QtMultimedia', 'ritual_ZN14QWindowCapture17capturableWindowsEv',
+    )
     from . import QCapturableWindow
     return QList[QCapturableWindow]._cuteOwning(address)
 
@@ -469,7 +471,8 @@ class QWindowCapture(QObject):
     #  QWindowCapture::QWindowCapture(QObject *parent)
     self._noteCreation(QWindowCapture, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN14QWindowCaptureC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

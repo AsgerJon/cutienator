@@ -251,7 +251,8 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QPdfViewPrivate.DocumentLayout, lambda: Rituals.callFrom(
               'QtPdfWidgets',
-              'ritual_ZN15QPdfViewPrivate14DocumentLayoutC1Ev'))
+              'ritual_ZN15QPdfViewPrivate14DocumentLayoutC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QPdfViewPrivate.DocumentLayout) -> None:
@@ -277,7 +278,8 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
           QPdfViewPrivate.DocumentLayout, lambda: Rituals.callFrom(
               'QtPdfWidgets',
               'ritual_ZN15QPdfViewPrivate14DocumentLayoutC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -920,7 +922,8 @@ class QPdfViewPrivate(CuteMixin, metaclass=MetaCute):
     #  QPdfViewPrivate::QPdfViewPrivate(QPdfView *q)
     self._noteCreation(QPdfViewPrivate, lambda: Rituals.callFrom(
         'QtPdfWidgets', 'ritual_ZN15QPdfViewPrivateC1EP8QPdfView',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

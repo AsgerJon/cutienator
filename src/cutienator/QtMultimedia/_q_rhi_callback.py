@@ -128,7 +128,8 @@ class QRhiCallback(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiCallback::QRhiCallback()
     self._noteCreation(QRhiCallback, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN12QRhiCallbackC1Ev'))
+        'QtMultimedia', 'ritual_ZN12QRhiCallbackC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

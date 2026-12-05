@@ -137,7 +137,8 @@ class QQuickMenuBarItem(QQuickAbstractButton):
     #  QString QQuickMenuBarItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickMenuBarItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +352,8 @@ class QQuickMenuBarItem(QQuickAbstractButton):
     #  QQuickMenuBarItem::QQuickMenuBarItem(QQuickItem *parent)
     self._noteCreation(QQuickMenuBarItem, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickMenuBarItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -63,6 +63,30 @@
     ],
     "ritual_set_29CandlestickBodyWicksAnimation17m_changeAnimation": [
       "nothing", "address", "bool"
+    ],
+    "ritual_map_make_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "address"
+    ],
+    "ritual_map_put_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr": [
+      "nothing", "address"
     ]
   }
 }

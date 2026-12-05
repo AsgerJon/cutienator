@@ -130,7 +130,8 @@ class QQmlGrpcClientStreamSender(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN26QQmlGrpcClientStreamSender2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +231,9 @@ class QQmlGrpcClientStreamSender(QObject):
     self._noteCreation(QQmlGrpcClientStreamSender, lambda: Rituals.callFrom(
         'QtGrpcQuick',
         'ritual_ZN26QQmlGrpcClientStreamSenderC1EP17QGrpcClientStreamP7QObj'
-        'ect', self._addressOf(stream), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(stream), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

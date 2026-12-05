@@ -334,7 +334,8 @@ class QPRand(CuteMixin, metaclass=MetaCute):
     """
     #  QPRand::QPRand()
     self._noteCreation(QPRand, lambda: Rituals.callFrom(
-        'QtQuick3DParticles', 'ritual_ZN6QPRandC1Ev'))
+        'QtQuick3DParticles', 'ritual_ZN6QPRandC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPRand) -> None:
@@ -354,7 +355,8 @@ class QPRand(CuteMixin, metaclass=MetaCute):
     #  QPRand::QPRand(const QPRand &other)
     self._noteCreation(QPRand, lambda: Rituals.callFrom(
         'QtQuick3DParticles', 'ritual_ZN6QPRandC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

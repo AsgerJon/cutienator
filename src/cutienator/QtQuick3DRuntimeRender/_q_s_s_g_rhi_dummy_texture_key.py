@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtGui import QRhiTexture
 
 
@@ -243,7 +244,8 @@ class QSSGRhiDummyTextureKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiDummyTextureKey::QSSGRhiDummyTextureKey()
     self._noteCreation(QSSGRhiDummyTextureKey, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDummyTextureKeyC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDummyTextureKeyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiDummyTextureKey) -> None:
@@ -266,7 +268,8 @@ class QSSGRhiDummyTextureKey(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiDummyTextureKey &other)
     self._noteCreation(QSSGRhiDummyTextureKey, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGRhiDummyTextureKeyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,3 +290,21 @@ class QSSGRhiDummyTextureKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QSSGRhiDummyTextureKey, QRhiTexture *>', which
+#  'QHash[QSSGRhiDummyTextureKey, QRhiTexture]' gives. It is completed here,
+#  in the file of the class whose rituals it has.
+from ..QtGui import QRhiTexture
+QHash.createSpecialization(
+    QSSGRhiDummyTextureKey, QRhiTexture, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+    put='ritual_map_put_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+    size='ritual_map_size_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+    key='ritual_map_key_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+    value='ritual_map_value_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+    has='ritual_map_has_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+    get='ritual_map_get_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+    drop='ritual_map_drop_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr',
+)

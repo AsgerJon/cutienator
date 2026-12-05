@@ -174,7 +174,8 @@ class QSSGRhiSortData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiSortData::QSSGRhiSortData()
     self._noteCreation(QSSGRhiSortData, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRhiSortDataC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRhiSortDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiSortData) -> None:
@@ -195,7 +196,8 @@ class QSSGRhiSortData(CuteMixin, metaclass=MetaCute):
     #  QSSGRhiSortData::QSSGRhiSortData(const QSSGRhiSortData &other)
     self._noteCreation(QSSGRhiSortData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRhiSortDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +223,7 @@ class QSSGRhiSortData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSSGRhiSortData>': the list of QSSGRhiSortData, which
 #  'QList[QSSGRhiSortData]' gives. It is made here, so that there is one as
 #  soon as there can be a QSSGRhiSortData.
-QList.createKind(
+QList.createSpecialization(
     QSSGRhiSortData, 'value',
     make='ritual_list_make_QSSGRhiSortData',
     add='ritual_list_add_QSSGRhiSortData',

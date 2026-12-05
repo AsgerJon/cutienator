@@ -38,6 +38,10 @@
     ],
     "ritual_own_ZNK17QExtensionFactory15createExtensionEP7QObjectRK7QStringS1_": [
       "address", "address", "address", "text", "address"
+    ],
+    "ritual_get_17QExtensionFactory10m_extended": ["address", "address"],
+    "ritual_set_17QExtensionFactory10m_extended": [
+      "nothing", "address", "address"
     ]
   }
 }

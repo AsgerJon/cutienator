@@ -67,3 +67,20 @@ void ritual_set_21QAbstractAnimationJob14ChangeListener5types(
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+
+//  QAbstractAnimationJob::ChangeListener::~ChangeListener()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QAbstractAnimationJob14ChangeListenerD1Ev(
+    QAbstractAnimationJob::ChangeListener *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

@@ -764,3 +764,29 @@ void ritual_set_27QSGAbstractSoftwareRenderer13m_nodeUpdater(
     QSGSoftwareRenderableNodeUpdater *value) {
   self->m_nodeUpdater = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qsgnode.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QSGNode *, QSGSoftwareRenderableNode *>
+//      QSGAbstractSoftwareRenderer::m_nodes
+extern "C" Q_DECL_EXPORT
+QHash<QSGNode *, QSGSoftwareRenderableNode *> *ritual_get_27QSGAbstractSoftwareRenderer7m_nodes(
+    QSGAbstractSoftwareRenderer *self) {
+  return &self->m_nodes;
+}
+
+//  writes the data member QHash<QSGNode *, QSGSoftwareRenderableNode *>
+//      QSGAbstractSoftwareRenderer::m_nodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGAbstractSoftwareRenderer7m_nodes(
+    QSGAbstractSoftwareRenderer *self,
+    const QHash<QSGNode *, QSGSoftwareRenderableNode *> *value) {
+  self->m_nodes = *value;
+}

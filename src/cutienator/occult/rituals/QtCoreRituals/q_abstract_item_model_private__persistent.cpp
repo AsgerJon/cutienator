@@ -101,3 +101,35 @@ QAbstractItemModelPrivate::Persistent *ritual_ZN25QAbstractItemModelPrivate10Per
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  reads the data member QMultiHash<QtPrivate::QModelIndexWrapper,
+//      QPersistentModelIndexData *>
+//      QAbstractItemModelPrivate::Persistent::indexes
+extern "C" Q_DECL_EXPORT
+QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *ritual_get_25QAbstractItemModelPrivate10Persistent7indexes(
+    QAbstractItemModelPrivate::Persistent *self) {
+  return &self->indexes;
+}
+
+//  writes the data member QMultiHash<QtPrivate::QModelIndexWrapper,
+//      QPersistentModelIndexData *>
+//      QAbstractItemModelPrivate::Persistent::indexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractItemModelPrivate10Persistent7indexes(
+    QAbstractItemModelPrivate::Persistent *self,
+    const QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *> *value) {
+  self->indexes = *value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

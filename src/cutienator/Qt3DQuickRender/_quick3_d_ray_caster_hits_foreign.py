@@ -162,7 +162,8 @@ class Quick3DRayCasterHitsForeign(CuteMixin, metaclass=MetaCute):
     """
     #  Quick3DRayCasterHitsForeign::Quick3DRayCasterHitsForeign()
     self._noteCreation(Quick3DRayCasterHitsForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN27Quick3DRayCasterHitsForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN27Quick3DRayCasterHitsForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Quick3DRayCasterHitsForeign) -> None:
@@ -185,7 +186,8 @@ class Quick3DRayCasterHitsForeign(CuteMixin, metaclass=MetaCute):
     #      Quick3DRayCasterHitsForeign &other)
     self._noteCreation(Quick3DRayCasterHitsForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN27Quick3DRayCasterHitsForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

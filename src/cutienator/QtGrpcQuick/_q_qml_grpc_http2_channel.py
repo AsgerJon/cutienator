@@ -137,7 +137,8 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
     #  QString QQmlGrpcHttp2Channel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN20QQmlGrpcHttp2Channel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,7 +311,8 @@ class QQmlGrpcHttp2Channel(QQmlAbstractGrpcChannel):
     #  QQmlGrpcHttp2Channel::QQmlGrpcHttp2Channel(QObject *parent)
     self._noteCreation(QQmlGrpcHttp2Channel, lambda: Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN20QQmlGrpcHttp2ChannelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

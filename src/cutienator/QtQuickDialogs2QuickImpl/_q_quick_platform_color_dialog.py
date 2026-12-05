@@ -137,7 +137,8 @@ class QQuickPlatformColorDialog(QPlatformColorDialogHelper):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN25QQuickPlatformColorDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,7 +342,8 @@ class QQuickPlatformColorDialog(QPlatformColorDialogHelper):
     self._noteCreation(QQuickPlatformColorDialog, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN25QQuickPlatformColorDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

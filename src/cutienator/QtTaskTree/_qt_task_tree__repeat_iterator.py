@@ -132,7 +132,8 @@ class RepeatIterator(QtTaskTree.Iterator):
     """
     #  QtTaskTree::RepeatIterator::RepeatIterator(qsizetype count)
     self._noteCreation(RepeatIterator, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree14RepeatIteratorC1Ex', count))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree14RepeatIteratorC1Ex', count,
+    ))
 
   @overload(THIS)
   def __init__(self, other: RepeatIterator) -> None:
@@ -155,7 +156,8 @@ class RepeatIterator(QtTaskTree.Iterator):
     #      QtTaskTree::RepeatIterator &other)
     self._noteCreation(RepeatIterator, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree14RepeatIteratorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

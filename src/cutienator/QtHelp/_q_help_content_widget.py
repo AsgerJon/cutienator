@@ -126,7 +126,8 @@ class QHelpContentWidget(QTreeView):
     #  QString QHelpContentWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN18QHelpContentWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,7 +235,8 @@ class QHelpContentWidget(QTreeView):
     """
     #  QHelpContentWidget::QHelpContentWidget()
     self._noteCreation(QHelpContentWidget, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN18QHelpContentWidgetC1Ev'))
+        'QtHelp', 'ritual_ZN18QHelpContentWidgetC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

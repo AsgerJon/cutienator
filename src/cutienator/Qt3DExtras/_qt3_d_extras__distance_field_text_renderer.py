@@ -272,7 +272,7 @@ class DistanceFieldTextRenderer(Qt3DCore.QEntity):
 #  Qt3DExtras::DistanceFieldTextRenderer, which
 #  'QList[DistanceFieldTextRenderer]' gives. It is made here, so that there
 #  is one as soon as there can be a Qt3DExtras::DistanceFieldTextRenderer.
-QList.createKind(
+QList.createSpecialization(
     DistanceFieldTextRenderer, 'address',
     make='ritual_list_make_Qt3DExtras__DistanceFieldTextRenderer_ptr',
     add='ritual_list_add_Qt3DExtras__DistanceFieldTextRenderer_ptr',

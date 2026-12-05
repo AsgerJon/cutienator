@@ -95,7 +95,8 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QUrlHelper19urlToLocalFileOrQrcERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,7 +162,8 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QUrlHelper::QUrlHelper()
     self._noteCreation(QUrlHelper, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore10QUrlHelperC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QUrlHelperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUrlHelper) -> None:
@@ -182,7 +184,8 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QUrlHelper::QUrlHelper(const Qt3DCore::QUrlHelper &other)
     self._noteCreation(QUrlHelper, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QUrlHelperC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

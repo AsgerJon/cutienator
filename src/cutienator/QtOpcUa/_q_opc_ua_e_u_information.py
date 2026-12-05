@@ -324,7 +324,8 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEUInformation::QOpcUaEUInformation()
     self._noteCreation(QOpcUaEUInformation, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaEUInformationC1Ev'))
+        'QtOpcUa', 'ritual_ZN19QOpcUaEUInformationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaEUInformation) -> None:
@@ -347,7 +348,8 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QOpcUaEUInformation, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaEUInformationC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   @overload(str, int, QOpcUaLocalizedText, QOpcUaLocalizedText)
   def __init__(
@@ -389,8 +391,10 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaEUInformation, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN19QOpcUaEUInformationC1ERK7QStringiRK19QOpcUaLocalizedTex'
-        'tS5_', namespaceUri, unitId, self._valueOf(displayName),
-        self._valueOf(description)))
+        'tS5_',
+        namespaceUri, unitId, self._valueOf(displayName),
+        self._valueOf(description),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

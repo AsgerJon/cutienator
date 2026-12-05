@@ -130,8 +130,8 @@ class QSequentialTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::QSequentialTaskTreeRunner::QSequentialTaskTreeRunner()
     self._noteCreation(QSequentialTaskTreeRunner, lambda: Rituals.callFrom(
-        'QtTaskTree',
-        'ritual_ZN10QtTaskTree25QSequentialTaskTreeRunnerC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree25QSequentialTaskTreeRunnerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

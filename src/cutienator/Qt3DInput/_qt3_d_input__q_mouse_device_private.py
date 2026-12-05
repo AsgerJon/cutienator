@@ -185,7 +185,8 @@ class QMouseDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
     """
     #  Qt3DInput::QMouseDevicePrivate::QMouseDevicePrivate()
     self._noteCreation(QMouseDevicePrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput19QMouseDevicePrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput19QMouseDevicePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

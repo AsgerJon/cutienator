@@ -509,7 +509,8 @@ class QTriangulatingStroker(CuteMixin, metaclass=MetaCute):
     """
     #  QTriangulatingStroker::QTriangulatingStroker()
     self._noteCreation(QTriangulatingStroker, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QTriangulatingStrokerC1Ev'))
+        'QtGui', 'ritual_ZN21QTriangulatingStrokerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

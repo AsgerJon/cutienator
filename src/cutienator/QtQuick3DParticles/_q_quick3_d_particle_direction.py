@@ -147,7 +147,8 @@ class QQuick3DParticleDirection(QObject):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +295,8 @@ class QQuick3DParticleDirection(QObject):
     self._noteCreation(QQuick3DParticleDirection, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

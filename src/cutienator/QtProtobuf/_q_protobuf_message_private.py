@@ -133,8 +133,10 @@ class QProtobufMessagePrivate(QSharedData):
     Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN23QProtobufMessagePrivate17storeUnknownEntryEP16QProtobuf'
-        'Message14QByteArrayViewi', CuteMixin._addressOf(message),
-        CuteMixin._valueOf(entry), fieldNumber)
+        'Message14QByteArrayViewi',
+        CuteMixin._addressOf(message), CuteMixin._valueOf(entry),
+        fieldNumber,
+    )
 
   @staticmethod
   @overload(QProtobufMessage)
@@ -167,7 +169,8 @@ class QProtobufMessagePrivate(QSharedData):
     address = Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN23QProtobufMessagePrivate3getEP16QProtobufMessage',
-        CuteMixin._addressOf(message))
+        CuteMixin._addressOf(message),
+    )
     return QProtobufMessagePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,7 +411,8 @@ class QProtobufMessagePrivate(QSharedData):
     """
     #  QProtobufMessagePrivate::QProtobufMessagePrivate()
     self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.callFrom(
-        'QtProtobuf', 'ritual_ZN23QProtobufMessagePrivateC1Ev'))
+        'QtProtobuf', 'ritual_ZN23QProtobufMessagePrivateC1Ev',
+    ))
 
   @overload(QMetaObject, WAIT['QtProtobufPrivate.QProtobufPropertyOrdering'])
   @overload(QMetaObject, NoneType)
@@ -447,7 +451,8 @@ class QProtobufMessagePrivate(QSharedData):
         'ritual_ZN23QProtobufMessagePrivateC1EPK11QMetaObjectPKN17QtProtobu'
         'fPrivate25QProtobufPropertyOrderingE',
         self._addressOf(metaObject, 'QMetaObject'),
-        self._addressOf(ordering)))
+        self._addressOf(ordering),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProtobufMessagePrivate) -> None:
@@ -470,7 +475,8 @@ class QProtobufMessagePrivate(QSharedData):
     #      QProtobufMessagePrivate &other)
     self._noteCreation(QProtobufMessagePrivate, lambda: Rituals.callFrom(
         'QtProtobuf', 'ritual_ZN23QProtobufMessagePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

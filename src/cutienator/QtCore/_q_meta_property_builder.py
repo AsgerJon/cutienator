@@ -834,7 +834,8 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaPropertyBuilder::QMetaPropertyBuilder()
     self._noteCreation(QMetaPropertyBuilder, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QMetaPropertyBuilderC1Ev'))
+        'QtCore', 'ritual_ZN20QMetaPropertyBuilderC1Ev',
+    ))
 
   @overload(QMetaObjectBuilder, int)
   @overload(NoneType, int)
@@ -862,7 +863,8 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaPropertyBuilder, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QMetaPropertyBuilderC1EPK18QMetaObjectBuilderi',
-        self._addressOf(mobj), index))
+        self._addressOf(mobj), index,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMetaPropertyBuilder) -> None:
@@ -885,7 +887,8 @@ class QMetaPropertyBuilder(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QMetaPropertyBuilder, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QMetaPropertyBuilderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

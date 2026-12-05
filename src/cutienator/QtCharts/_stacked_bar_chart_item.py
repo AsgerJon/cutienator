@@ -128,7 +128,8 @@ class StackedBarChartItem(AbstractBarChartItem):
     #  QString StackedBarChartItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN19StackedBarChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,8 +229,9 @@ class StackedBarChartItem(AbstractBarChartItem):
     self._noteCreation(StackedBarChartItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN19StackedBarChartItemC1EP18QAbstractBarSeriesP13QGraphics'
-        'Item', self._addressOf(series),
-        self._addressOf(item, 'QGraphicsItem')))
+        'Item',
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

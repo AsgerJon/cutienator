@@ -168,3 +168,47 @@ void ritual_set_13QSSGRenderRay18IntersectionResult15sceneFaceNormal(
     const QVector3D *value) {
   self->sceneFaceNormal = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGRenderRay::IntersectionResult>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderRay::IntersectionResult> *ritual_list_make_QSSGRenderRay__IntersectionResult() {
+  return new QList<QSSGRenderRay::IntersectionResult>();
+}
+
+//  void QList<QSSGRenderRay::IntersectionResult>::append(const
+//      QSSGRenderRay::IntersectionResult &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGRenderRay__IntersectionResult(
+    QList<QSSGRenderRay::IntersectionResult> *self,
+    const QSSGRenderRay::IntersectionResult *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGRenderRay::IntersectionResult>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGRenderRay__IntersectionResult(
+    const QList<QSSGRenderRay::IntersectionResult> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderRay::IntersectionResult
+//      &QList<QSSGRenderRay::IntersectionResult>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGRenderRay::IntersectionResult *ritual_list_at_QSSGRenderRay__IntersectionResult(
+    const QList<QSSGRenderRay::IntersectionResult> *self,
+    long long index) {
+  return new QSSGRenderRay::IntersectionResult(self->at(index));
+}
+
+//  QList<QSSGRenderRay::IntersectionResult>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGRenderRay__IntersectionResult(
+    QList<QSSGRenderRay::IntersectionResult> *self) {
+  delete self;
+}

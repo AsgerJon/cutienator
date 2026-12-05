@@ -470,7 +470,8 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
     #  QSGDefaultContext::QSGDefaultContext(QObject *parent)
     self._noteCreation(QSGDefaultContext, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QSGDefaultContextC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

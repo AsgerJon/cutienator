@@ -43,6 +43,13 @@
     ],
     "ritual_set_24QNetworkDiskCachePrivate16currentCacheSize": [
       "nothing", "address", "long long"
+    ],
+    "ritual_ZN24QNetworkDiskCachePrivate10removeFileERK7QString": [
+      "bool", "address", "text"
+    ],
+    "ritual_get_24QNetworkDiskCachePrivate9inserting": ["address", "address"],
+    "ritual_set_24QNetworkDiskCachePrivate9inserting": [
+      "nothing", "address", "address"
     ]
   }
 }

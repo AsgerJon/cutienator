@@ -223,6 +223,32 @@
     "ritual_get_13QDesignerMenu18m_lastSubMenuIndex": ["int", "address"],
     "ritual_set_13QDesignerMenu18m_lastSubMenuIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_13QDesignerMenu10m_subMenus": ["address", "address"],
+    "ritual_set_13QDesignerMenu10m_subMenus": [
+      "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_QAction_ptr_QDesignerMenu_ptr": ["address"],
+    "ritual_map_put_QHash_QAction_ptr_QDesignerMenu_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QAction_ptr_QDesignerMenu_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QAction_ptr_QDesignerMenu_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QAction_ptr_QDesignerMenu_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QAction_ptr_QDesignerMenu_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QAction_ptr_QDesignerMenu_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QAction_ptr_QDesignerMenu_ptr": [
+      "nothing", "address"
     ]
   }
 }

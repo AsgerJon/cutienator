@@ -139,7 +139,8 @@ class QVertexBlendAnimationForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QVertexBlendAnimationForeign, lambda: Rituals.callFrom(
             'Qt3DQuickAnimation',
-            'ritual_ZN28QVertexBlendAnimationForeignC1Ev'))
+            'ritual_ZN28QVertexBlendAnimationForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QVertexBlendAnimationForeign) -> None:
@@ -164,7 +165,8 @@ class QVertexBlendAnimationForeign(CuteMixin, metaclass=MetaCute):
         QVertexBlendAnimationForeign, lambda: Rituals.callFrom(
             'Qt3DQuickAnimation',
             'ritual_ZN28QVertexBlendAnimationForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

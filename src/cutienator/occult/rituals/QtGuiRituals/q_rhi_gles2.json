@@ -468,6 +468,48 @@
     ],
     "ritual_own_ZNK9QRhiGles221supportedShadingRatesEi": [
       "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles210beginFrameEP13QRhiSwapChain6QFlagsIN4QRhi14BeginFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles219beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles218setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE": [
+      "nothing", "address", "address", "address", "int", "address"
+    ],
+    "ritual_ZN9QRhiGles214setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE": [
+      "nothing", "address", "address", "int", "int", "address", "address", "unsigned int", "int"
+    ],
+    "ritual_ZN9QRhiGles219bindCombinedSamplerEP19QGles2CommandBufferP13QGles2TextureP13QGles2SamplerPvjiPiPb": [
+      "nothing", "address", "address", "address", "address", "address", "unsigned int", "int", "address", "address"
+    ],
+    "ritual_ZNK9QRhiGles219commonGlslEsVersionEPK15QRhiShaderStagei": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_ZN9QRhiGles212shaderSourceERK15QRhiShaderStageP14QShaderVersionSt8optionalIS3_E": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles213compileShaderEjRK15QRhiShaderStageP14QShaderVersionSt8optionalIS3_E": [
+      "bool", "address", "unsigned int", "address", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles223registerUniformIfActiveERKN18QShaderDescription13BlockVariableERK10QByteArrayiijP17QDuplicateTrackerIiLm32EEP15QVarLengthArrayI24QGles2UniformDescriptionLx8EE": [
+      "nothing", "address", "address", "address", "int", "int", "unsigned int", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles214gatherUniformsEjRKN18QShaderDescription12UniformBlockEP17QDuplicateTrackerIiLm32EEP15QVarLengthArrayI24QGles2UniformDescriptionLx8EE": [
+      "nothing", "address", "unsigned int", "address", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles214gatherSamplersEjRKN18QShaderDescription13InOutVariableEP15QVarLengthArrayI24QGles2SamplerDescriptionLx4EE": [
+      "nothing", "address", "unsigned int", "address", "address"
+    ],
+    "ritual_ZN9QRhiGles223gatherGeneratedSamplersEjRKN7QShader37SeparateToCombinedImageSamplerMappingEP15QVarLengthArrayI24QGles2SamplerDescriptionLx4EE": [
+      "nothing", "address", "unsigned int", "address", "address"
+    ],
+    "ritual_get_9QRhiGles226supportedCompressedFormats": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles226supportedCompressedFormats": [
+      "nothing", "address", "address"
     ]
   }
 }

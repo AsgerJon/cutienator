@@ -286,7 +286,8 @@ class QOpenGLCustomShaderStage(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLCustomShaderStage::QOpenGLCustomShaderStage()
     self._noteCreation(QOpenGLCustomShaderStage, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN24QOpenGLCustomShaderStageC1Ev'))
+        'QtOpenGL', 'ritual_ZN24QOpenGLCustomShaderStageC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

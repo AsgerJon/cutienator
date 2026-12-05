@@ -129,6 +129,10 @@
     ],
     "ritual_set_18QQuickPinchHandler16m_startTargetPos": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickPinchHandler13m_startAngles": ["address", "address"],
+    "ritual_set_18QQuickPinchHandler13m_startAngles": [
+      "nothing", "address", "address"
     ]
   }
 }

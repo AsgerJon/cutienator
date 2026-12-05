@@ -289,7 +289,8 @@ class QModbusRtuSerialServerPrivate(QModbusServerPrivate):
     #  QModbusRtuSerialServerPrivate::QModbusRtuSerialServerPrivate()
     self._noteCreation(
         QModbusRtuSerialServerPrivate, lambda: Rituals.callFrom(
-            'QtSerialBus', 'ritual_ZN29QModbusRtuSerialServerPrivateC1Ev'))
+            'QtSerialBus', 'ritual_ZN29QModbusRtuSerialServerPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

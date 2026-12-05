@@ -366,8 +366,9 @@ class WhileStatement(QQmlJS.AST.Statement):
     self._noteCreation(WhileStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST14WhileStatementC1EPNS0_14ExpressionNodeEPNS0_'
-        '9StatementE', self._addressOf(pool), self._addressOf(e),
-        self._addressOf(stmt)))
+        '9StatementE',
+        self._addressOf(pool), self._addressOf(e), self._addressOf(stmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

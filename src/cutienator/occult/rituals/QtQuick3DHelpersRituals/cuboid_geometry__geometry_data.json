@@ -29,6 +29,7 @@
     ],
     "ritual_set_14CuboidGeometry12GeometryData9boundsMax": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN14CuboidGeometry12GeometryDataD1Ev": ["nothing", "address"]
   }
 }

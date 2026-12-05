@@ -163,7 +163,8 @@ class QException(CuteMixin, metaclass=MetaCute):
     """
     #  QException::QException()
     self._noteCreation(QException, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QExceptionC1Ev'))
+        'QtCore', 'ritual_ZN10QExceptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QException) -> None:
@@ -182,7 +183,8 @@ class QException(CuteMixin, metaclass=MetaCute):
     """
     #  QException::QException(const QException &a0)
     self._noteCreation(QException, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QExceptionC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN10QExceptionC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

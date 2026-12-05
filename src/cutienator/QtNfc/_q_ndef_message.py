@@ -96,7 +96,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
     #  QNdefMessage QNdefMessage::fromByteArray(const QByteArray &message)
     address = Rituals.callFrom(
         'QtNfc', 'ritual_ZN12QNdefMessage13fromByteArrayERK10QByteArray',
-        CuteMixin._valueOf(message))
+        CuteMixin._valueOf(message),
+    )
     return QNdefMessage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,7 +207,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefMessage::QNdefMessage()
     self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN12QNdefMessageC1Ev'))
+        'QtNfc', 'ritual_ZN12QNdefMessageC1Ev',
+    ))
 
   @overload(QNdefRecord)
   def __init__(self, record: QNdefRecord) -> None:
@@ -226,7 +228,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
     #  QNdefMessage::QNdefMessage(const QNdefRecord &record)
     self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN12QNdefMessageC1ERK11QNdefRecord',
-        self._valueOf(record)))
+        self._valueOf(record),
+    ))
 
   @overload(THIS)
   def __init__(self, message: QNdefMessage) -> None:
@@ -245,7 +248,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefMessage::QNdefMessage(const QNdefMessage &message)
     self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN12QNdefMessageC1ERKS_', self._valueOf(message)))
+        'QtNfc', 'ritual_ZN12QNdefMessageC1ERKS_', self._valueOf(message),
+    ))
 
   @overload(QList[QNdefRecord])
   def __init__(self, records: QList[QNdefRecord]) -> None:
@@ -266,7 +270,8 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
     #  QNdefMessage::QNdefMessage(const QList<QNdefRecord> &records)
     self._noteCreation(QNdefMessage, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN12QNdefMessageC1ERK5QListI11QNdefRecordE',
-        self._valueOf(records)))
+        self._valueOf(records),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,7 +297,7 @@ class QNdefMessage(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QNdefMessage>': the list of QNdefMessage, which
 #  'QList[QNdefMessage]' gives. It is made here, so that there is one as soon
 #  as there can be a QNdefMessage.
-QList.createKind(
+QList.createSpecialization(
     QNdefMessage, 'value',
     make='ritual_list_make_QNdefMessage',
     add='ritual_list_add_QNdefMessage',

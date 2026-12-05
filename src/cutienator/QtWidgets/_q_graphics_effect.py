@@ -159,7 +159,8 @@ class QGraphicsEffect(QObject):
     #  QString QGraphicsEffect::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,7 +469,8 @@ class QGraphicsEffect(QObject):
     #  QGraphicsEffect::QGraphicsEffect(QObject *parent)
     self._noteCreation(QGraphicsEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGraphicsEffectPrivate)
   @overload(QGraphicsEffectPrivate, QObject)
@@ -502,7 +504,8 @@ class QGraphicsEffect(QObject):
     self._noteCreation(QGraphicsEffect, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QGraphicsEffectC1ER22QGraphicsEffectPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

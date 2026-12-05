@@ -271,7 +271,9 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
       self._noteCreation(
           QQuickScrollBarPrivate.VisualArea, lambda: Rituals.callFrom(
               'QtQuickTemplates2',
-              'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1Edd', pos, sz))
+              'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1Edd',
+              pos, sz,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickScrollBarPrivate.VisualArea) -> None:
@@ -297,7 +299,8 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
           QQuickScrollBarPrivate.VisualArea, lambda: Rituals.callFrom(
               'QtQuickTemplates2',
               'ritual_ZN22QQuickScrollBarPrivate10VisualAreaC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,7 +357,8 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickScrollBarPrivate3getEP15QQuickScrollBar',
-        CuteMixin._addressOf(bar))
+        CuteMixin._addressOf(bar),
+    )
     return QQuickScrollBarPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -912,7 +916,8 @@ class QQuickScrollBarPrivate(QQuickControlPrivate):
     """
     #  QQuickScrollBarPrivate::QQuickScrollBarPrivate()
     self._noteCreation(QQuickScrollBarPrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN22QQuickScrollBarPrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN22QQuickScrollBarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

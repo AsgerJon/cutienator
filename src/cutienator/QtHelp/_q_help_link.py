@@ -169,7 +169,8 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpLink::QHelpLink()
     self._noteCreation(QHelpLink, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN9QHelpLinkC1Ev'))
+        'QtHelp', 'ritual_ZN9QHelpLinkC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHelpLink) -> None:
@@ -188,7 +189,8 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpLink::QHelpLink(const QHelpLink &other)
     self._noteCreation(QHelpLink, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN9QHelpLinkC1ERKS_', self._valueOf(other)))
+        'QtHelp', 'ritual_ZN9QHelpLinkC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,7 +216,7 @@ class QHelpLink(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QHelpLink>': the list of QHelpLink, which 'QList[QHelpLink]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QHelpLink.
-QList.createKind(
+QList.createSpecialization(
     QHelpLink, 'value',
     make='ritual_list_make_QHelpLink',
     add='ritual_list_add_QHelpLink',

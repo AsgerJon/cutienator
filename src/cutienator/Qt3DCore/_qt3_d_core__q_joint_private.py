@@ -344,7 +344,8 @@ class QJointPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DCore::QJointPrivate::QJointPrivate()
     self._noteCreation(QJointPrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore13QJointPrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QJointPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

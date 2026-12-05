@@ -195,7 +195,8 @@ class QDnsMailExchangeRecordPrivate(QDnsRecordPrivate):
     #  QDnsMailExchangeRecordPrivate::QDnsMailExchangeRecordPrivate()
     self._noteCreation(
         QDnsMailExchangeRecordPrivate, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN29QDnsMailExchangeRecordPrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN29QDnsMailExchangeRecordPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QDnsMailExchangeRecordPrivate) -> None:
@@ -219,7 +220,8 @@ class QDnsMailExchangeRecordPrivate(QDnsRecordPrivate):
     self._noteCreation(
         QDnsMailExchangeRecordPrivate, lambda: Rituals.callFrom(
             'QtNetwork', 'ritual_ZN29QDnsMailExchangeRecordPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

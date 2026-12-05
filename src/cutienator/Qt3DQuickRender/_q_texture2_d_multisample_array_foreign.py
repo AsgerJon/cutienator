@@ -141,7 +141,8 @@ class QTexture2DMultisampleArrayForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QTexture2DMultisampleArrayForeign, lambda: Rituals.callFrom(
             'Qt3DQuickRender',
-            'ritual_ZN33QTexture2DMultisampleArrayForeignC1Ev'))
+            'ritual_ZN33QTexture2DMultisampleArrayForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QTexture2DMultisampleArrayForeign) -> None:
@@ -168,7 +169,8 @@ class QTexture2DMultisampleArrayForeign(CuteMixin, metaclass=MetaCute):
         QTexture2DMultisampleArrayForeign, lambda: Rituals.callFrom(
             'Qt3DQuickRender',
             'ritual_ZN33QTexture2DMultisampleArrayForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

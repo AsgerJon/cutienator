@@ -145,7 +145,8 @@ class QThemeIconInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QThemeIconInfo::QThemeIconInfo()
     self._noteCreation(QThemeIconInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QThemeIconInfoC1Ev'))
+        'QtGui', 'ritual_ZN14QThemeIconInfoC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

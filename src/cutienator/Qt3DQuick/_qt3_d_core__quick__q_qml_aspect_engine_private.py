@@ -163,8 +163,8 @@ class QQmlAspectEnginePrivate(QObjectPrivate):
     """
     #  Qt3DCore::Quick::QQmlAspectEnginePrivate::QQmlAspectEnginePrivate()
     self._noteCreation(QQmlAspectEnginePrivate, lambda: Rituals.callFrom(
-        'Qt3DQuick',
-        'ritual_ZN8Qt3DCore5Quick23QQmlAspectEnginePrivateC1Ev'))
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick23QQmlAspectEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

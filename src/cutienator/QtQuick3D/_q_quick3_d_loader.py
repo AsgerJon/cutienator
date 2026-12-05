@@ -159,7 +159,8 @@ class QQuick3DLoader(QQuick3DNode):
     #  QString QQuick3DLoader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN14QQuick3DLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQmlV4Function)
@@ -189,7 +190,8 @@ class QQuick3DLoader(QQuick3DNode):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN14QQuick3DLoader16resolveSourceUrlEP14QQmlV4Function',
-        CuteMixin._addressOf(args))
+        CuteMixin._addressOf(args),
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -784,7 +786,8 @@ class QQuick3DLoader(QQuick3DNode):
     #  QQuick3DLoader::QQuick3DLoader(QQuick3DNode *parent)
     self._noteCreation(QQuick3DLoader, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN14QQuick3DLoaderC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

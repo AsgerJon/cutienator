@@ -132,7 +132,8 @@ class QSphereMeshForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSphereMeshForeign::QSphereMeshForeign()
     self._noteCreation(QSphereMeshForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickExtras', 'ritual_ZN18QSphereMeshForeignC1Ev'))
+        'Qt3DQuickExtras', 'ritual_ZN18QSphereMeshForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSphereMeshForeign) -> None:
@@ -155,7 +156,8 @@ class QSphereMeshForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSphereMeshForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras', 'ritual_ZN18QSphereMeshForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -300,7 +300,8 @@ class BlockSizeManager(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BlockSizeManager, lambda: Rituals.callFrom(
         'QtConcurrent',
         'ritual_ZN12QtConcurrent16BlockSizeManagerC1EP11QThreadPooli',
-        self._addressOf(pool), iterationCount))
+        self._addressOf(pool), iterationCount,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

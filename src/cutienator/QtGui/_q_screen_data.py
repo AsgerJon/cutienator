@@ -304,7 +304,8 @@ class QScreenData(CuteMixin, metaclass=MetaCute):
     """
     #  QScreenData::QScreenData()
     self._noteCreation(QScreenData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QScreenDataC1Ev'))
+        'QtGui', 'ritual_ZN11QScreenDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScreenData) -> None:
@@ -324,7 +325,8 @@ class QScreenData(CuteMixin, metaclass=MetaCute):
     #  QScreenData::QScreenData(const QScreenData &other)
     self._noteCreation(QScreenData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QScreenDataC1ERKS_',
-        self._valueOf(other, 'QScreenData')))
+        self._valueOf(other, 'QScreenData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

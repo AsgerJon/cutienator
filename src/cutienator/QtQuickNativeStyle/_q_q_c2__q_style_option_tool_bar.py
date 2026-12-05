@@ -359,7 +359,8 @@ class QStyleOptionToolBar(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionToolBar::QStyleOptionToolBar()
     self._noteCreation(QStyleOptionToolBar, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC219QStyleOptionToolBarC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC219QStyleOptionToolBarC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionToolBar) -> None:
@@ -382,7 +383,8 @@ class QStyleOptionToolBar(QQC2.QStyleOption):
     #      QStyleOptionToolBar &other)
     self._noteCreation(QStyleOptionToolBar, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC219QStyleOptionToolBarC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -403,7 +405,8 @@ class QStyleOptionToolBar(QQC2.QStyleOption):
     #  QQC2::QStyleOptionToolBar::QStyleOptionToolBar(int version)
     self._noteCreation(QStyleOptionToolBar, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC219QStyleOptionToolBarC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

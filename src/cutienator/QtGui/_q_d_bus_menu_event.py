@@ -220,7 +220,8 @@ class QDBusMenuEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMenuEvent::QDBusMenuEvent()
     self._noteCreation(QDBusMenuEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QDBusMenuEventC1Ev'))
+        'QtGui', 'ritual_ZN14QDBusMenuEventC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusMenuEvent) -> None:
@@ -239,7 +240,8 @@ class QDBusMenuEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMenuEvent::QDBusMenuEvent(const QDBusMenuEvent &other)
     self._noteCreation(QDBusMenuEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QDBusMenuEventC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN14QDBusMenuEventC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +267,7 @@ class QDBusMenuEvent(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDBusMenuEvent>': the list of QDBusMenuEvent, which
 #  'QList[QDBusMenuEvent]' gives. It is made here, so that there is one as
 #  soon as there can be a QDBusMenuEvent. Qt has a name of its own for it.
-QDBusMenuEventList = QList.createKind(
+QDBusMenuEventList = QList.createSpecialization(
     QDBusMenuEvent, 'value',
     name='QDBusMenuEventList',
     make='ritual_list_make_QDBusMenuEvent',

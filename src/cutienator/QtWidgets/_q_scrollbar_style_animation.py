@@ -140,7 +140,8 @@ class QScrollbarStyleAnimation(QNumberStyleAnimation):
     #      n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN24QScrollbarStyleAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,7 +331,8 @@ class QScrollbarStyleAnimation(QNumberStyleAnimation):
     self._noteCreation(QScrollbarStyleAnimation, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN24QScrollbarStyleAnimationC1ENS_4ModeEP7QObject',
-        mode.value, self._addressOf(target, 'QObject')))
+        mode.value, self._addressOf(target, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

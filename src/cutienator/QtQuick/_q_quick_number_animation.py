@@ -132,7 +132,8 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
     #  QString QQuickNumberAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickNumberAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,7 +276,8 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
     #  QQuickNumberAnimation::QQuickNumberAnimation(QObject *parent)
     self._noteCreation(QQuickNumberAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickNumberAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQuickPropertyAnimationPrivate, QObject)
   @overload(QQuickPropertyAnimationPrivate, NoneType)
@@ -309,8 +311,9 @@ class QQuickNumberAnimation(QQuickPropertyAnimation):
     self._noteCreation(QQuickNumberAnimation, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickNumberAnimationC1ER30QQuickPropertyAnimationPriva'
-        'teP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'teP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

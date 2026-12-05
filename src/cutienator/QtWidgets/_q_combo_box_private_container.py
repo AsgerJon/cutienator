@@ -150,7 +150,8 @@ class QComboBoxPrivateContainer(QFrame):
     #      int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN25QComboBoxPrivateContainer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,7 +586,9 @@ class QComboBoxPrivateContainer(QFrame):
     self._noteCreation(QComboBoxPrivateContainer, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN25QComboBoxPrivateContainerC1EP17QAbstractItemViewP9QComb'
-        'oBox', self._addressOf(itemView), self._addressOf(parent)))
+        'oBox',
+        self._addressOf(itemView), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

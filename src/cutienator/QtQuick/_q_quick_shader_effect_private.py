@@ -21,7 +21,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QMetaObject
+from ..QtCore import QHash, QMetaObject
 from . import QQuickItem, QQuickItemPrivate, QQuickShaderEffect
 from . import QSGShaderEffectNode
 
@@ -67,11 +67,11 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
   'clearMappers', 'findMappedShaderVariableId', 'sourceIsUnique'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QQuickShaderEffectPrivate that Python
-  can read are attributes, 14 in all: 'inDestructor', 'm_itemMetaObject',
+  can read are attributes, 15 in all: 'inDestructor', 'm_itemMetaObject',
   'm_meshResolution', 'm_mesh', 'm_meshConnection', 'm_cullMode',
   'm_blending', 'm_supportsAtlasTextures', 'm_mgr', 'm_fragShader',
-  'm_fragNeedsUpdate', 'm_vertShader', 'm_vertNeedsUpdate', 'm_dirty'; see
-  the section 'NAMESPACE'.
+  'm_fragNeedsUpdate', 'm_vertShader', 'm_vertNeedsUpdate', 'm_dirty',
+  'm_destroyedConnections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,6 +164,7 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
   m_vertShader = Field()
   m_vertNeedsUpdate = Field()
   m_dirty = Field()
+  m_destroyedConnections = Field()
 
   #  Virtual Variables
 
@@ -352,6 +353,24 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
     return QSGShaderEffectNode.DirtyShaderFlags(self.uglySide.call(
         'ritual_get_25QQuickShaderEffectPrivate7m_dirty',
     ))
+
+  @m_destroyedConnections.GET
+  def _getM_destroyedConnections(
+      self,
+  ) -> QHash[QQuickItem, QMetaObject.Connection]:
+    """
+    Reads Qt's data member 'QHash<QQuickItem *, QMetaObject::Connection>
+    QQuickShaderEffectPrivate::m_destroyedConnections' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickShaderEffectPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QQuickItem *, QMetaObject::Connection>
+    #      QQuickShaderEffectPrivate::m_destroyedConnections
+    address = self.uglySide.call(
+        'ritual_get_25QQuickShaderEffectPrivate22m_destroyedConnections',
+    )
+    return QHash[QQuickItem, QMetaObject.Connection]._cuteInside(address, self)
 
   def fragmentShader(self) -> QUrl:
     """
@@ -794,6 +813,28 @@ class QQuickShaderEffectPrivate(QQuickItemPrivate):
     #      QQuickShaderEffectPrivate::m_dirty
     self.uglySide.call(
         'ritual_set_25QQuickShaderEffectPrivate7m_dirty', value.value,
+    )
+
+  @m_destroyedConnections.SET
+  def _setM_destroyedConnections(
+      self,
+      value: QHash[QQuickItem, QMetaObject.Connection],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickItem *, QMetaObject::Connection>
+    QQuickShaderEffectPrivate::m_destroyedConnections'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQuickItem, QMetaObject.Connection](value)
+    if not isinstance(value, QHash[QQuickItem, QMetaObject.Connection]):
+      raise TypeException(
+          'm_destroyedConnections', value, QHash[QQuickItem, QMetaObject.Connection])
+    #  writes the data member QHash<QQuickItem *, QMetaObject::Connection>
+    #      QQuickShaderEffectPrivate::m_destroyedConnections
+    self.uglySide.call(
+        'ritual_set_25QQuickShaderEffectPrivate22m_destroyedConnections',
+        self._valueOf(value),
     )
 
   @overload(bool)

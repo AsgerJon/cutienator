@@ -125,7 +125,9 @@ class SequencePrototype(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype16defaultPrototypeEPNS_15Execution'
-        'EngineE', CuteMixin._addressOf(e))
+        'EngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -175,8 +177,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype14method_valueOfEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -224,8 +228,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype12method_shiftEPKNS_14FunctionObje'
-        'ctEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ctEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -274,8 +280,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype14method_unshiftEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -323,8 +331,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype11method_pushEPKNS_14FunctionObjec'
-        'tEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'tEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -372,8 +382,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype10method_popEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -421,8 +433,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype16method_getLengthEPKNS_14Function'
-        'ObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(a2), a3)
+        'ObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(a2), a3,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -471,8 +485,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype16method_setLengthEPKNS_14Function'
-        'ObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -550,9 +566,11 @@ class SequencePrototype(QV4.Object):
         'QtQml',
         'ritual_ZN3QV417SequencePrototype11newSequenceEPNS_15ExecutionEngin'
         'eE9QMetaType13QMetaSequencePKvPNS_4Heap6ObjectEi6QFlagsINS7_15Refe'
-        'renceObject4FlagEE', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(type), CuteMixin._valueOf(metaSequence), data[0],
-        CuteMixin._addressOf(object), propertyIndex, flags.value)
+        'renceObject4FlagEE',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(type),
+        CuteMixin._valueOf(metaSequence), data[0],
+        CuteMixin._addressOf(object), propertyIndex, flags.value,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QVariant)
@@ -585,8 +603,9 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype11fromVariantEPNS_15ExecutionEngin'
-        'eERK8QVariant', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(vd))
+        'eERK8QVariant',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(vd),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QMetaType, QMetaSequence, object)
@@ -633,8 +652,10 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype8fromDataEPNS_15ExecutionEngineE9Q'
-        'MetaType13QMetaSequencePKv', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(type), CuteMixin._valueOf(metaSequence), data[0])
+        'MetaType13QMetaSequencePKv',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(type),
+        CuteMixin._valueOf(metaSequence), data[0],
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Sequence'])
@@ -665,7 +686,9 @@ class SequencePrototype(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype19metaTypeForSequenceEPKNS_8Sequen'
-        'ceE', CuteMixin._addressOf(object))
+        'ceE',
+        CuteMixin._addressOf(object),
+    )
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
 
@@ -697,7 +720,8 @@ class SequencePrototype(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype9toVariantEPKNS_8SequenceE',
-        CuteMixin._addressOf(object))
+        CuteMixin._addressOf(object),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -733,7 +757,8 @@ class SequencePrototype(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype9toVariantERKNS_5ValueE9QMetaType',
-        CuteMixin._valueOf(array), CuteMixin._valueOf(targetType))
+        CuteMixin._valueOf(array), CuteMixin._valueOf(targetType),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -774,8 +799,9 @@ class SequencePrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype15rawContainerPtrEPKNS_8SequenceE9'
-        'QMetaType', CuteMixin._addressOf(sequence),
-        CuteMixin._valueOf(typeHint))
+        'QMetaType',
+        CuteMixin._addressOf(sequence), CuteMixin._valueOf(typeHint),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Sequence'], object, QMetaType)
@@ -824,8 +850,10 @@ class SequencePrototype(QV4.Object):
     return SequencePrototype.RawCopyResult(Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype15setRawContainerEPNS_8SequenceEPK'
-        'v9QMetaType', CuteMixin._addressOf(sequence), container[0],
-        CuteMixin._valueOf(typeHint)))
+        'v9QMetaType',
+        CuteMixin._addressOf(sequence), container[0],
+        CuteMixin._valueOf(typeHint),
+    ))
 
   @staticmethod
   @overload(WAIT['QV4.Sequence'], object, QMetaType)
@@ -874,8 +902,10 @@ class SequencePrototype(QV4.Object):
     return SequencePrototype.RawCopyResult(Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417SequencePrototype15getRawContainerEPKNS_8SequenceEP'
-        'v9QMetaType', CuteMixin._addressOf(sequence), container[0],
-        CuteMixin._valueOf(typeHint)))
+        'v9QMetaType',
+        CuteMixin._addressOf(sequence), container[0],
+        CuteMixin._valueOf(typeHint),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

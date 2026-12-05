@@ -146,7 +146,8 @@ class QPlatformAudioDecoder(QObject):
     #  QString QPlatformAudioDecoder::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN21QPlatformAudioDecoder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -681,7 +682,8 @@ class QPlatformAudioDecoder(QObject):
     self._noteCreation(QPlatformAudioDecoder, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN21QPlatformAudioDecoderC1EP13QAudioDecoder',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

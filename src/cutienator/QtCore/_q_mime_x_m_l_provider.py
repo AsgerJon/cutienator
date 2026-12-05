@@ -71,9 +71,9 @@ class QMimeXMLProvider(QMimeProviderBase):
   - Qt's 'QMimeTypePrivate::LocaleHash QMimeXMLProvider::localeComments(const
     QString &name)': gives a type Python has no way to take yet.
   - Qt's 'reads the data member NameMimeTypeMap
-    QMimeXMLProvider::m_nameMimeTypeMap': a map to 'QMimeTypeXMLData', whose
-    class has no rituals of that map, so its cute class makes no kind of map
-    of it.
+    QMimeXMLProvider::m_nameMimeTypeMap': a map of 'QHash<QString,
+    QMimeTypeXMLData>', whose class has no rituals of that map, so its cute
+    class makes no kind of map of it.
 
   What has no ritual
   ------------------

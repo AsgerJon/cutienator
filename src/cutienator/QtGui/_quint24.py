@@ -128,7 +128,8 @@ class quint24(CuteMixin, metaclass=MetaCute):
     """
     #  quint24::quint24()
     self._noteCreation(quint24, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7quint24C1Ev'))
+        'QtGui', 'ritual_ZN7quint24C1Ev',
+    ))
 
   @overload(int)
   def __init__(self, value: int) -> None:
@@ -146,7 +147,8 @@ class quint24(CuteMixin, metaclass=MetaCute):
     """
     #  quint24::quint24(uint value)
     self._noteCreation(quint24, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7quint24C1Ej', value))
+        'QtGui', 'ritual_ZN7quint24C1Ej', value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: quint24) -> None:
@@ -165,7 +167,8 @@ class quint24(CuteMixin, metaclass=MetaCute):
     """
     #  quint24::quint24(const quint24 &other)
     self._noteCreation(quint24, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7quint24C1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN7quint24C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

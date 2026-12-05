@@ -148,7 +148,8 @@ class QDeclarativeMapLineProperties(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN29QDeclarativeMapLineProperties2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,7 +370,8 @@ class QDeclarativeMapLineProperties(QObject):
         QDeclarativeMapLineProperties, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN29QDeclarativeMapLinePropertiesC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -436,7 +436,8 @@ class RenderSurfaceSelector(Qt3DRender.Render.FrameGraphNode):
     #  Qt3DRender::Render::RenderSurfaceSelector::RenderSurfaceSelector()
     self._noteCreation(RenderSurfaceSelector, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render21RenderSurfaceSelectorC1Ev'))
+        'ritual_ZN10Qt3DRender6Render21RenderSurfaceSelectorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

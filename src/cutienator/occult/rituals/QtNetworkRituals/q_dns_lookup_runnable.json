@@ -42,6 +42,12 @@
     "ritual_get_18QDnsLookupRunnable8protocol": ["unsigned char", "address"],
     "ritual_set_18QDnsLookupRunnable8protocol": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QDnsLookupRunnable16sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_18QDnsLookupRunnable16sslConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -191,7 +191,8 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const DocumentEdit &lhs, const DocumentEdit &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_12DocumentEditES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -221,7 +222,8 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const DocumentEdit &lhs, const DocumentEdit &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_12DocumentEditES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -269,7 +271,9 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DocumentEdit, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA12DocumentEditC1ERK7QStringRKNS_14SourceLocationES'
-        '3_', filename, self._valueOf(location), replacement))
+        '3_',
+        filename, self._valueOf(location), replacement,
+    ))
 
   @overload(THIS)
   def __init__(self, other: DocumentEdit) -> None:
@@ -290,7 +294,8 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::DocumentEdit::DocumentEdit(const DocumentEdit &a0)
     self._noteCreation(DocumentEdit, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA12DocumentEditC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,7 +338,7 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlSA::DocumentEdit>': the list of QQmlSA::DocumentEdit,
 #  which 'QList[DocumentEdit]' gives. It is made here, so that there is one
 #  as soon as there can be a QQmlSA::DocumentEdit.
-QList.createKind(
+QList.createSpecialization(
     DocumentEdit, 'value',
     make='ritual_list_make_QQmlSA__DocumentEdit',
     add='ritual_list_add_QQmlSA__DocumentEdit',

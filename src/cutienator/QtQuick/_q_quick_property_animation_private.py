@@ -126,8 +126,9 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN30QQuickPropertyAnimationPrivate14convertVariantER8QVaria'
-        'nt9QMetaType', CuteMixin._addressOf(variant),
-        CuteMixin._valueOf(type))
+        'nt9QMetaType',
+        CuteMixin._addressOf(variant), CuteMixin._valueOf(type),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -646,7 +647,8 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
     #  QQuickPropertyAnimationPrivate::QQuickPropertyAnimationPrivate()
     self._noteCreation(
         QQuickPropertyAnimationPrivate, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN30QQuickPropertyAnimationPrivateC1Ev'))
+            'QtQuick', 'ritual_ZN30QQuickPropertyAnimationPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

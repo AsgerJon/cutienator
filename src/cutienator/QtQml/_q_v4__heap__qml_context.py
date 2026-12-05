@@ -101,7 +101,9 @@ class QmlContext(QV4.Heap.ExecutionContext, QV4.Heap.QmlContextData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap10QmlContext11markObjectsEPNS0_4BaseEPNS_9MarkSt'
-        'ackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'ackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

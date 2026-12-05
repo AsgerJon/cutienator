@@ -401,3 +401,21 @@ quint32 ritual_get_19QSSGRenderModelData21m_threadPoolThreshold(
     QSSGRenderModelData *self) {
   return self->m_threadPoolThreshold;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_LINUX)
+//  void QSSGRenderModelData::updateModelData(QSSGModelsView &models,
+//      QSSGRenderer *renderer, const QSSGRenderCameraDataList
+//      &renderCameraData)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QSSGRenderModelData15updateModelDataER12QSSGDataViewIP15QSSGRenderModelEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE(
+    QSSGRenderModelData *self,
+    QSSGModelsView *models,
+    QSSGRenderer *renderer,
+    const QSSGRenderCameraDataList *renderCameraData) {
+  self->updateModelData(*models, renderer, *renderCameraData);
+}
+#endif  // defined(Q_OS_LINUX)

@@ -1063,7 +1063,9 @@ class QHttpNetworkRequest(QHttpNetworkHeader):
     self._noteCreation(QHttpNetworkRequest, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN19QHttpNetworkRequestC1ERK4QUrlNS_9OperationENS_8Priority'
-        'E', self._valueOf(url), operation.value, priority.value))
+        'E',
+        self._valueOf(url), operation.value, priority.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpNetworkRequest) -> None:
@@ -1086,7 +1088,8 @@ class QHttpNetworkRequest(QHttpNetworkHeader):
     #      &other)
     self._noteCreation(QHttpNetworkRequest, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN19QHttpNetworkRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

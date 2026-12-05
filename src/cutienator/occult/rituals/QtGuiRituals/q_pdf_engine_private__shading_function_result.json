@@ -17,6 +17,9 @@
     ],
     "ritual_set_17QPdfEnginePrivate21ShadingFunctionResult10colorModel": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultD1Ev": [
+      "nothing", "address"
     ]
   }
 }

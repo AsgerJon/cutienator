@@ -515,7 +515,7 @@ class QMetalSwapChain(QRhiSwapChain):
 #  Qt's 'QSet<QMetalSwapChain *>': the set of QMetalSwapChain, which
 #  'QSet[QMetalSwapChain]' gives. It is made here, so that there is one as
 #  soon as there can be a QMetalSwapChain.
-QSet.createKind(
+QSet.createSpecialization(
     QMetalSwapChain, 'address',
     make='ritual_qset_make_QMetalSwapChain_ptr',
     add='ritual_qset_add_QMetalSwapChain_ptr',

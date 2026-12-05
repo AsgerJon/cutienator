@@ -265,7 +265,8 @@ class QTextureFileHandler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextureFileHandler, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QTextureFileHandlerC1EP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(logName)))
+        self._addressOf(device), self._valueOf(logName),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

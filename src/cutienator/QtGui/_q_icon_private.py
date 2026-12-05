@@ -131,7 +131,8 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
     #  QIconPrivate *QIconPrivate::get(QIcon *icon)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QIconPrivate3getEP5QIcon',
-        CuteMixin._addressOf(icon))
+        CuteMixin._addressOf(icon),
+    )
     return QIconPrivate._cuteAt(address)
 
   @staticmethod
@@ -168,7 +169,8 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN12QIconPrivate22pixmapDevicePixelRatioEdRK5QSizeS2_',
         displayDevicePixelRatio, CuteMixin._valueOf(requestedSize),
-        CuteMixin._valueOf(actualSize))
+        CuteMixin._valueOf(actualSize),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +357,8 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
     #  QIconPrivate::QIconPrivate(QIconEngine *e)
     self._noteCreation(QIconPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QIconPrivateC1EP11QIconEngine',
-        self._addressOf(e)))
+        self._addressOf(e),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIconPrivate) -> None:
@@ -374,7 +377,8 @@ class QIconPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QIconPrivate::QIconPrivate(const QIconPrivate &other)
     self._noteCreation(QIconPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QIconPrivateC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QIconPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

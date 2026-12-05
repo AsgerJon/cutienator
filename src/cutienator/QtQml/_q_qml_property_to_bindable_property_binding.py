@@ -239,7 +239,8 @@ class QQmlPropertyToBindablePropertyBinding(QQmlPropertyBindingBase):
             'ritual_ZN37QQmlPropertyToBindablePropertyBindingC1EP10QQmlEngi'
             'neRK12QQmlPropertyS4_PKN9QtPrivate21BindingFunctionVTableE',
             self._addressOf(engine), self._valueOf(source),
-            self._valueOf(target), self._addressOf(vtable)))
+            self._valueOf(target), self._addressOf(vtable),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

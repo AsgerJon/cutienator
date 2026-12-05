@@ -246,7 +246,8 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgAnimatedStyle::QSvgAnimatedStyle()
     self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN17QSvgAnimatedStyleC1Ev'))
+        'QtSvg', 'ritual_ZN17QSvgAnimatedStyleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgAnimatedStyle) -> None:
@@ -267,8 +268,8 @@ class QSvgAnimatedStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgAnimatedStyle::QSvgAnimatedStyle(const QSvgAnimatedStyle &other)
     self._noteCreation(QSvgAnimatedStyle, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN17QSvgAnimatedStyleC1ERKS_',
-        self._valueOf(other)))
+        'QtSvg', 'ritual_ZN17QSvgAnimatedStyleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

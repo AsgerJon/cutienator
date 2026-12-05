@@ -331,7 +331,8 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QGeoCameraData &lhs, const QGeoCameraData &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK14QGeoCameraDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -360,7 +361,8 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QGeoCameraData &lhs, const QGeoCameraData &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK14QGeoCameraDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -385,7 +387,8 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCameraData::QGeoCameraData()
     self._noteCreation(QGeoCameraData, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN14QGeoCameraDataC1Ev'))
+        'QtLocation', 'ritual_ZN14QGeoCameraDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoCameraData) -> None:
@@ -405,7 +408,8 @@ class QGeoCameraData(CuteMixin, metaclass=MetaCute):
     #  QGeoCameraData::QGeoCameraData(const QGeoCameraData &other)
     self._noteCreation(QGeoCameraData, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN14QGeoCameraDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -44,3 +44,41 @@ QSSGPerFrameAllocator *ritual_ZN21QSSGPerFrameAllocatorC1ERKS_(
     const QSSGPerFrameAllocator *other) {
   return new QSSGPerFrameAllocator(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member FastAllocator
+//      QSSGPerFrameAllocator::m_fastAllocator
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator::FastAllocator *ritual_get_21QSSGPerFrameAllocator15m_fastAllocator(
+    QSSGPerFrameAllocator *self) {
+  return &self->m_fastAllocator;
+}
+
+//  writes the data member FastAllocator
+//      QSSGPerFrameAllocator::m_fastAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGPerFrameAllocator15m_fastAllocator(
+    QSSGPerFrameAllocator *self,
+    const QSSGPerFrameAllocator::FastAllocator *value) {
+  self->m_fastAllocator = *value;
+}
+
+//  reads the data member LargeAllocator
+//      QSSGPerFrameAllocator::m_largeAllocator
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator::LargeAllocator *ritual_get_21QSSGPerFrameAllocator16m_largeAllocator(
+    QSSGPerFrameAllocator *self) {
+  return &self->m_largeAllocator;
+}
+
+//  writes the data member LargeAllocator
+//      QSSGPerFrameAllocator::m_largeAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGPerFrameAllocator16m_largeAllocator(
+    QSSGPerFrameAllocator *self,
+    const QSSGPerFrameAllocator::LargeAllocator *value) {
+  self->m_largeAllocator = *value;
+}

@@ -126,6 +126,9 @@
     ],
     "ritual_set_27QFutureInterfaceBasePrivate16continuationType": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_ZN27QFutureInterfaceBasePrivate10cancelImplEN20QFutureInterfaceBase10CancelModeE6QFlagsINS_12CancelOptionEE": [
+      "nothing", "address", "int", "int"
     ]
   }
 }

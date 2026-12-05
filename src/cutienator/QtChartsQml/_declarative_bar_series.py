@@ -146,7 +146,8 @@ class DeclarativeBarSeries(QBarSeries, QQmlParserStatus):
     #  QString DeclarativeBarSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN20DeclarativeBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -182,8 +183,9 @@ class DeclarativeBarSeries(QBarSeries, QQmlParserStatus):
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN20DeclarativeBarSeries20appendSeriesChildrenEP16QQmlListP'
-        'ropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'ropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +402,8 @@ class DeclarativeBarSeries(QBarSeries, QQmlParserStatus):
     #  DeclarativeBarSeries::DeclarativeBarSeries(QQuickItem *parent)
     self._noteCreation(DeclarativeBarSeries, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN20DeclarativeBarSeriesC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

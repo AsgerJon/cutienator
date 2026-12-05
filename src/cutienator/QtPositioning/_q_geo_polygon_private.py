@@ -56,8 +56,8 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   'polygonContains', 'holePath', 'addHole', 'removeHole',
   'ensureClipperPathUpdated'. It can be made from Python, in 3 ways; see
   '__init__'. The data members of Qt's QGeoPolygonPrivate that Python can
-  read are attributes, 2 in all: 'm_clipperWrapper', 'm_leftBoundWrapped';
-  see the section 'NAMESPACE'.
+  read are attributes, 3 in all: 'm_holesList', 'm_clipperWrapper',
+  'm_leftBoundWrapped'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +111,7 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_holesList = Field()
   m_clipperWrapper = Field()
   m_leftBoundWrapped = Field()
 
@@ -119,6 +120,22 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_holesList.GET
+  def _getM_holesList(self) -> QList[QList[QGeoCoordinate]]:
+    """
+    Reads Qt's data member 'QList<QList<QGeoCoordinate>>
+    QGeoPolygonPrivate::m_holesList' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoPolygonPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QList<QGeoCoordinate>>
+    #      QGeoPolygonPrivate::m_holesList
+    address = self.uglySide.call(
+        'ritual_get_18QGeoPolygonPrivate11m_holesList',
+    )
+    from . import QGeoCoordinate
+    return QList[QList[QGeoCoordinate]]._cuteInside(address, self)
 
   @m_clipperWrapper.GET
   def _getM_clipperWrapper(self) -> QClipperUtils:
@@ -284,6 +301,24 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_holesList.SET
+  def _setM_holesList(self, value: QList[QList[QGeoCoordinate]]) -> None:
+    """
+    Writes Qt's data member 'QList<QList<QGeoCoordinate>>
+    QGeoPolygonPrivate::m_holesList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoCoordinate
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QGeoCoordinate]](value)
+    if not isinstance(value, QList[QList[QGeoCoordinate]]):
+      raise TypeException('m_holesList', value, QList[QList[QGeoCoordinate]])
+    #  writes the data member QList<QList<QGeoCoordinate>>
+    #      QGeoPolygonPrivate::m_holesList
+    self.uglySide.call(
+        'ritual_set_18QGeoPolygonPrivate11m_holesList', self._valueOf(value),
+    )
+
   @m_clipperWrapper.SET
   def _setM_clipperWrapper(self, value: QClipperUtils) -> None:
     """
@@ -381,7 +416,8 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
     """
     #  QGeoPolygonPrivate::QGeoPolygonPrivate()
     self._noteCreation(QGeoPolygonPrivate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN18QGeoPolygonPrivateC1Ev'))
+        'QtPositioning', 'ritual_ZN18QGeoPolygonPrivateC1Ev',
+    ))
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, path: QList[QGeoCoordinate]) -> None:
@@ -406,7 +442,8 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
     self._noteCreation(QGeoPolygonPrivate, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN18QGeoPolygonPrivateC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(path)))
+        self._valueOf(path),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoPolygonPrivate) -> None:
@@ -429,7 +466,8 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
     #      &other)
     self._noteCreation(QGeoPolygonPrivate, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN18QGeoPolygonPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

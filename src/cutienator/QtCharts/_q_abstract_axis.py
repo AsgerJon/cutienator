@@ -171,7 +171,8 @@ class QAbstractAxis(QObject):
     #  QString QAbstractAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QAbstractAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1283,7 +1284,8 @@ class QAbstractAxis(QObject):
     self._noteCreation(QAbstractAxis, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN13QAbstractAxisC1ER20QAbstractAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1918,7 +1920,7 @@ class QAbstractAxis(QObject):
 #  Qt's 'QList<QAbstractAxis *>': the list of QAbstractAxis, which
 #  'QList[QAbstractAxis]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstractAxis.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAxis, 'address',
     make='ritual_list_make_QAbstractAxis_ptr',
     add='ritual_list_add_QAbstractAxis_ptr',

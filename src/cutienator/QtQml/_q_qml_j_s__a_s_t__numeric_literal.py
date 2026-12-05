@@ -236,7 +236,8 @@ class NumericLiteral(QQmlJS.AST.LeftHandSideExpression):
     #  QQmlJS::AST::NumericLiteral::NumericLiteral(double v)
     self._noteCreation(NumericLiteral, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST14NumericLiteralC1Ed',
-        self._addressOf(pool), v))
+        self._addressOf(pool), v,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

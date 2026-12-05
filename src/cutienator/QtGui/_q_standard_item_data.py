@@ -224,7 +224,8 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItemData::QStandardItemData()
     self._noteCreation(QStandardItemData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QStandardItemDataC1Ev'))
+        'QtGui', 'ritual_ZN17QStandardItemDataC1Ev',
+    ))
 
   @overload(int, QVariant)
   def __init__(self, r: int, v: QVariant) -> None:
@@ -247,8 +248,9 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItemData::QStandardItemData(int r, const QVariant &v)
     self._noteCreation(QStandardItemData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QStandardItemDataC1EiRK8QVariant', r,
-        self._valueOf(v)))
+        'QtGui', 'ritual_ZN17QStandardItemDataC1EiRK8QVariant',
+        r, self._valueOf(v),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStandardItemData) -> None:
@@ -269,8 +271,8 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
     """
     #  QStandardItemData::QStandardItemData(const QStandardItemData &other)
     self._noteCreation(QStandardItemData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QStandardItemDataC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QStandardItemDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,7 +298,7 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QStandardItemData>': the list of QStandardItemData, which
 #  'QList[QStandardItemData]' gives. It is made here, so that there is one as
 #  soon as there can be a QStandardItemData.
-QList.createKind(
+QList.createSpecialization(
     QStandardItemData, 'value',
     make='ritual_list_make_QStandardItemData',
     add='ritual_list_add_QStandardItemData',

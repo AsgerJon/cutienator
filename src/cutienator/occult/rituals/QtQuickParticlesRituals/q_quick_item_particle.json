@@ -137,6 +137,14 @@
     ],
     "ritual_set_18QQuickItemParticle30m_parentEnabledStateConnection": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle12m_deletables": ["address", "address"],
+    "ritual_set_18QQuickItemParticle12m_deletables": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle8m_stasis": ["address", "address"],
+    "ritual_set_18QQuickItemParticle8m_stasis": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -182,7 +182,8 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QThreadStorageData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QThreadStorageDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -204,7 +205,8 @@ class QThreadStorageData(CuteMixin, metaclass=MetaCute):
     """
     #  QThreadStorageData::QThreadStorageData(void (*)(void *) func)
     self._noteCreation(QThreadStorageData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QThreadStorageDataC1EPFvPvE', func))
+        'QtCore', 'ritual_ZN18QThreadStorageDataC1EPFvPvE', func,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

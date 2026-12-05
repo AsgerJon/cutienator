@@ -256,3 +256,30 @@ void ritual_ZN10Qt3DRender6Render10CameraLens26computeSceneBoundingVolumeEN8Qt3D
     const Qt3DCore::QNodeId *requestId) {
   self->computeSceneBoundingVolume(*entityId, *cameraId, *requestId);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::Render::CameraLens::~CameraLens()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render10CameraLensD1Ev(
+    Qt3DRender::Render::CameraLens *self) {
+  delete self;
+}
+
+//  bool Qt3DRender::Render::CameraLens::viewMatrixForCamera(EntityManager
+//      *manager, Qt3DCore::QNodeId cameraId, Matrix4x4 &viewMatrix,
+//      Matrix4x4 &projectionMatrix)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render10CameraLens19viewMatrixForCameraEPNS0_13EntityManagerEN8Qt3DCore7QNodeIdER10QMatrix4x4S7_(
+    Qt3DRender::Render::EntityManager *manager,
+    const Qt3DCore::QNodeId *cameraId,
+    Matrix4x4 *viewMatrix,
+    Matrix4x4 *projectionMatrix) {
+  return Qt3DRender::Render::CameraLens::viewMatrixForCamera(
+      manager,
+      *cameraId,
+      *viewMatrix,
+      *projectionMatrix);
+}

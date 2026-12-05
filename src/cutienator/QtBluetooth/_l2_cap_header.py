@@ -170,7 +170,8 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
     """
     #  L2CapHeader::L2CapHeader()
     self._noteCreation(L2CapHeader, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN11L2CapHeaderC1Ev'))
+        'QtBluetooth', 'ritual_ZN11L2CapHeaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: L2CapHeader) -> None:
@@ -189,8 +190,8 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
     """
     #  L2CapHeader::L2CapHeader(const L2CapHeader &other)
     self._noteCreation(L2CapHeader, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN11L2CapHeaderC1ERKS_',
-        self._valueOf(other)))
+        'QtBluetooth', 'ritual_ZN11L2CapHeaderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

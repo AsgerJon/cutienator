@@ -167,7 +167,8 @@ class QQuickLayoutAttached(QObject):
     #  QString QQuickLayoutAttached::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN20QQuickLayoutAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2253,7 +2254,8 @@ class QQuickLayoutAttached(QObject):
     #  QQuickLayoutAttached::QQuickLayoutAttached(QObject *object)
     self._noteCreation(QQuickLayoutAttached, lambda: Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN20QQuickLayoutAttachedC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

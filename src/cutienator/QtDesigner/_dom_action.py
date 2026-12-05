@@ -459,7 +459,8 @@ class DomAction(CuteMixin, metaclass=MetaCute):
     """
     #  DomAction::DomAction()
     self._noteCreation(DomAction, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN9DomActionC1Ev'))
+        'QtDesigner', 'ritual_ZN9DomActionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,7 +551,7 @@ class DomAction(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomAction *>': the list of DomAction, which 'QList[DomAction]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  DomAction.
-QList.createKind(
+QList.createSpecialization(
     DomAction, 'address',
     make='ritual_list_make_DomAction_ptr',
     add='ritual_list_add_DomAction_ptr',

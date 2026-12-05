@@ -75,3 +75,117 @@ void ritual_ZN3QV413MemoryManager19CollectorStatisticsD1Ev(
     QV4::MemoryManager::CollectorStatistics *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QV4::MemoryManager::CollectorStatistics::step(MemoryManager *mm)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV413MemoryManager19CollectorStatistics4stepEPS0_(
+    QV4::MemoryManager::CollectorStatistics *self,
+    QV4::MemoryManager *mm) {
+  self->step(mm);
+}
+
+//  reads the data member qint64
+//      QV4::MemoryManager::CollectorStatistics::gcTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_3QV413MemoryManager19CollectorStatistics6gcTime(
+    QV4::MemoryManager::CollectorStatistics *self) {
+  return self->gcTime;
+}
+
+//  writes the data member qint64
+//      QV4::MemoryManager::CollectorStatistics::gcTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager19CollectorStatistics6gcTime(
+    QV4::MemoryManager::CollectorStatistics *self,
+    qint64 value) {
+  self->gcTime = value;
+}
+
+//  reads the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::oldUnmanagedSize
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager19CollectorStatistics16oldUnmanagedSize(
+    QV4::MemoryManager::CollectorStatistics *self) {
+  return self->oldUnmanagedSize;
+}
+
+//  writes the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::oldUnmanagedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager19CollectorStatistics16oldUnmanagedSize(
+    QV4::MemoryManager::CollectorStatistics *self,
+    size_t value) {
+  self->oldUnmanagedSize = value;
+}
+
+//  reads the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::regularItemsBefore
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager19CollectorStatistics18regularItemsBefore(
+    QV4::MemoryManager::CollectorStatistics *self) {
+  return self->regularItemsBefore;
+}
+
+//  writes the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::regularItemsBefore
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager19CollectorStatistics18regularItemsBefore(
+    QV4::MemoryManager::CollectorStatistics *self,
+    size_t value) {
+  self->regularItemsBefore = value;
+}
+
+//  reads the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::largeItemsBefore
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager19CollectorStatistics16largeItemsBefore(
+    QV4::MemoryManager::CollectorStatistics *self) {
+  return self->largeItemsBefore;
+}
+
+//  writes the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::largeItemsBefore
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager19CollectorStatistics16largeItemsBefore(
+    QV4::MemoryManager::CollectorStatistics *self,
+    size_t value) {
+  self->largeItemsBefore = value;
+}
+
+//  reads the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::oldChunks
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager19CollectorStatistics9oldChunks(
+    QV4::MemoryManager::CollectorStatistics *self) {
+  return self->oldChunks;
+}
+
+//  writes the data member size_t
+//      QV4::MemoryManager::CollectorStatistics::oldChunks
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager19CollectorStatistics9oldChunks(
+    QV4::MemoryManager::CollectorStatistics *self,
+    size_t value) {
+  self->oldChunks = value;
+}
+
+//  reads the data member bool
+//      QV4::MemoryManager::CollectorStatistics::triggeredByUnmanagedHeap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV413MemoryManager19CollectorStatistics24triggeredByUnmanagedHeap(
+    QV4::MemoryManager::CollectorStatistics *self) {
+  return self->triggeredByUnmanagedHeap;
+}
+
+//  writes the data member bool
+//      QV4::MemoryManager::CollectorStatistics::triggeredByUnmanagedHeap
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager19CollectorStatistics24triggeredByUnmanagedHeap(
+    QV4::MemoryManager::CollectorStatistics *self,
+    bool value) {
+  self->triggeredByUnmanagedHeap = value;
+}

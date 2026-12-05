@@ -109,8 +109,9 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
     Rituals.callFrom(
         'QtWebChannel',
         'ritual_ZN33QWebChannelPropertyChangeNotifier6notifyEP17QPropertyOb'
-        'serverP20QUntypedPropertyData', CuteMixin._addressOf(self),
-        CuteMixin._addressOf(a1))
+        'serverP20QUntypedPropertyData',
+        CuteMixin._addressOf(self), CuteMixin._addressOf(a1),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,8 +287,10 @@ class QWebChannelPropertyChangeNotifier(QPropertyObserver):
         QWebChannelPropertyChangeNotifier, lambda: Rituals.callFrom(
             'QtWebChannel',
             'ritual_ZN33QWebChannelPropertyChangeNotifierC1EP20QMetaObjectP'
-            'ublisherPK7QObjecti', self._addressOf(publisher),
-            self._addressOf(object, 'QObject'), propertyIndex))
+            'ublisherPK7QObjecti',
+            self._addressOf(publisher), self._addressOf(object, 'QObject'),
+            propertyIndex,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

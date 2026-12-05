@@ -638,3 +638,26 @@ void ritual_set_27QFutureInterfaceBasePrivate16continuationType(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  void
+//      QFutureInterfaceBasePrivate::cancelImpl(QFutureInterfaceBase::CancelM
+//      ode mode, CancelOptions options)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QFutureInterfaceBasePrivate10cancelImplEN20QFutureInterfaceBase10CancelModeE6QFlagsINS_12CancelOptionEE(
+    QFutureInterfaceBasePrivate *self,
+    QFutureInterfaceBase::CancelMode mode,
+    int options) {
+  self->cancelImpl(
+      mode,
+      QFlags<QFutureInterfaceBasePrivate::CancelOption>::fromInt(options));
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

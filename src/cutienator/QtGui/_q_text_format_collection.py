@@ -693,7 +693,8 @@ class QTextFormatCollection(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFormatCollection::QTextFormatCollection()
     self._noteCreation(QTextFormatCollection, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QTextFormatCollectionC1Ev'))
+        'QtGui', 'ritual_ZN21QTextFormatCollectionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

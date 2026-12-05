@@ -146,7 +146,8 @@ class Object(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN5QmlIR6Object2trEPKcS2_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -825,7 +826,8 @@ class Object(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Object::Object()
     self._noteCreation(Object, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR6ObjectC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR6ObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Object) -> None:
@@ -844,7 +846,8 @@ class Object(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Object::Object(const QmlIR::Object &other)
     self._noteCreation(Object, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR6ObjectC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR6ObjectC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1522,7 +1525,7 @@ class Object(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QmlIR::Object *>': the list of QmlIR::Object, which
 #  'QList[Object]' gives. It is made here, so that there is one as soon as
 #  there can be a QmlIR::Object.
-QList.createKind(
+QList.createSpecialization(
     Object, 'address',
     make='ritual_list_make_QmlIR__Object_ptr',
     add='ritual_list_add_QmlIR__Object_ptr',

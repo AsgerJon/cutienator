@@ -577,3 +577,23 @@ void ritual_set_24QQuickWorkerScriptEngine1d(
     QQuickWorkerScriptEnginePrivate *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickWorkerScriptEngine::~QQuickWorkerScriptEngine()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QQuickWorkerScriptEngineD1Ev(
+    QQuickWorkerScriptEngine *self) {
+  delete self;
+}
+
+//  int QQuickWorkerScriptEngine::registerWorkerScript(QQuickWorkerScript
+//      *a0)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN24QQuickWorkerScriptEngine20registerWorkerScriptEP18QQuickWorkerScript(
+    QQuickWorkerScriptEngine *self,
+    QQuickWorkerScript *a0) {
+  return self->registerWorkerScript(a0);
+}

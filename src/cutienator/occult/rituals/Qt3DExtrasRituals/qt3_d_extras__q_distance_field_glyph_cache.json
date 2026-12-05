@@ -29,6 +29,15 @@
     ],
     "ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache21doubleGlyphResolutionERK8QRawFont": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache11derefGlyphsERK9QGlyphRun": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache10derefGlyphERK8QRawFontj": [
+      "nothing", "address", "address", "unsigned int"
     ]
   }
 }

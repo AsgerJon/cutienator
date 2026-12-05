@@ -128,7 +128,8 @@ class QDesignerActionEditorInterface(QWidget):
     #      *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN30QDesignerActionEditorInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,8 +311,10 @@ class QDesignerActionEditorInterface(QWidget):
     self._noteCreation(
         QDesignerActionEditorInterface, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN30QDesignerActionEditorInterfaceC1EP7QWidget6QFlagsIN2'
-            'Qt1' '0WindowTypeEE', self._addressOf(parent), flags.value))
+            'ritual_ZN30QDesignerActionEditorInterfaceC1EP7QWidget6QFlagsIN'
+            '2Qt10WindowTypeEE',
+            self._addressOf(parent), flags.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

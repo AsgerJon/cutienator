@@ -333,7 +333,8 @@ class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QTextCopyHelper::QTextCopyHelper(const QTextCopyHelper &other)
     self._noteCreation(QTextCopyHelper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QTextCopyHelperC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN15QTextCopyHelperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

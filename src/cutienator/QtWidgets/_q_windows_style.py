@@ -143,7 +143,8 @@ class QWindowsStyle(QCommonStyle):
     #  QString QWindowsStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QWindowsStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,7 +553,8 @@ class QWindowsStyle(QCommonStyle):
     """
     #  QWindowsStyle::QWindowsStyle()
     self._noteCreation(QWindowsStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QWindowsStyleC1Ev'))
+        'QtWidgets', 'ritual_ZN13QWindowsStyleC1Ev',
+    ))
 
   @overload(QWindowsStylePrivate)
   def __init__(self, dd: QWindowsStylePrivate) -> None:
@@ -573,7 +575,8 @@ class QWindowsStyle(QCommonStyle):
     #  QWindowsStyle::QWindowsStyle(QWindowsStylePrivate &dd)
     self._noteCreation(QWindowsStyle, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QWindowsStyleC1ER20QWindowsStylePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -192,7 +192,8 @@ class Handler(Qt3DCore.QBackendNode):
     """
     #  Qt3DLogic::Logic::Handler::Handler()
     self._noteCreation(Handler, lambda: Rituals.callFrom(
-        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic7HandlerC1Ev'))
+        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic7HandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

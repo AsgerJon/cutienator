@@ -462,7 +462,8 @@ class QRhiCommandBuffer(QRhiResource):
     #  QRhiCommandBuffer::QRhiCommandBuffer(QRhiImplementation *rhi)
     self._noteCreation(QRhiCommandBuffer, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QRhiCommandBufferC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

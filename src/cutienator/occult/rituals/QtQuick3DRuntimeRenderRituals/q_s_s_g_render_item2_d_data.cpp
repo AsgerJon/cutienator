@@ -272,3 +272,19 @@ void ritual_set_20QSSGRenderItem2DData9m_version(
     quint32 value) {
   self->m_version = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSSGRenderItem2DData::updateItem2DData(QSSGItem2DsView &items,
+//      QSSGRenderer *renderer, const QSSGRenderCameraDataList
+//      &renderCameraData)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QSSGRenderItem2DData16updateItem2DDataER12QSSGDataViewIP16QSSGRenderItem2DEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE(
+    QSSGRenderItem2DData *self,
+    QSSGItem2DsView *items,
+    QSSGRenderer *renderer,
+    const QSSGRenderCameraDataList *renderCameraData) {
+  self->updateItem2DData(*items, renderer, *renderCameraData);
+}

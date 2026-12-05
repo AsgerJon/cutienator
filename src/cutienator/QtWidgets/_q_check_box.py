@@ -129,8 +129,9 @@ class QCheckBox(QAbstractButton):
     """
     #  QString QCheckBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QCheckBox2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QCheckBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +352,8 @@ class QCheckBox(QAbstractButton):
     #  QCheckBox::QCheckBox(QWidget *parent)
     self._noteCreation(QCheckBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QCheckBoxC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -375,8 +377,9 @@ class QCheckBox(QAbstractButton):
     """
     #  QCheckBox::QCheckBox(const QString &text, QWidget *parent)
     self._noteCreation(QCheckBox, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QCheckBoxC1ERK7QStringP7QWidget', text,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN9QCheckBoxC1ERK7QStringP7QWidget',
+        text, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

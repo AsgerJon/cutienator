@@ -152,7 +152,8 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
     #  QString QSpiAccessibleBridge::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN20QSpiAccessibleBridge2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QSpiAccessibleBridge]:
@@ -170,7 +171,8 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
     """
     #  QSpiAccessibleBridge *QSpiAccessibleBridge::instance()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QSpiAccessibleBridge8instanceEv')
+        'QtGui', 'ritual_ZN20QSpiAccessibleBridge8instanceEv',
+    )
     return QSpiAccessibleBridge._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,7 +346,8 @@ class QSpiAccessibleBridge(QObject, QPlatformAccessibility):
     """
     #  QSpiAccessibleBridge::QSpiAccessibleBridge()
     self._noteCreation(QSpiAccessibleBridge, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QSpiAccessibleBridgeC1Ev'))
+        'QtGui', 'ritual_ZN20QSpiAccessibleBridgeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

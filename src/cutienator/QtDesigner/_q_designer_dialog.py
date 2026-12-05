@@ -130,7 +130,8 @@ class QDesignerDialog(QDialog):
     #  QString QDesignerDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN15QDesignerDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +279,9 @@ class QDesignerDialog(QDialog):
     self._noteCreation(QDesignerDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN15QDesignerDialogC1EP28QDesignerFormWindowInterfaceP7QWid'
-        'get', self._addressOf(fw), self._addressOf(parent)))
+        'get',
+        self._addressOf(fw), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -281,3 +281,20 @@ void ritual_set_29QQmlXmlListModelQueryRunnable5m_job(
     const QQmlXmlListModelQueryJob *value) {
   self->m_job = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlXmlListModelQueryRunnable::readSubTree(const QString &prefix,
+//      QXmlStreamReader &reader, QFlatMap<int, QString> &results,
+//      QList<std::pair<void *, QString>> *errors)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQmlXmlListModelQueryRunnable11readSubTreeERK7QStringR16QXmlStreamReaderR8QFlatMapIiS0_St4lessIiE5QListIiES8_IS0_EEPS8_ISt4pairIPvS0_EE(
+    QQmlXmlListModelQueryRunnable *self,
+    const QString *prefix,
+    QXmlStreamReader *reader,
+    QFlatMap<int, QString> *results,
+    QList<std::pair<void *, QString>> *errors) {
+  self->readSubTree(*prefix, *reader, *results, errors);
+}

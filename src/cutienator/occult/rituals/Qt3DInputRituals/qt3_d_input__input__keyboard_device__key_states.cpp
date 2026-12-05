@@ -12,3 +12,14 @@ extern "C" Q_DECL_EXPORT
 Qt3DInput::Input::KeyboardDevice::KeyStates *ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStatesC1Ev() {
   return new Qt3DInput::Input::KeyboardDevice::KeyStates();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DInput::Input::KeyboardDevice::KeyStates::~KeyStates()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStatesD1Ev(
+    Qt3DInput::Input::KeyboardDevice::KeyStates *self) {
+  delete self;
+}

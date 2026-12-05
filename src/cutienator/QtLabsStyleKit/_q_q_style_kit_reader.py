@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 from . import QQSK, QQStyleKitControlProperties
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,30 +60,29 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   -----------
 
   Every function of Qt's QQStyleKitReader that has a ritual and that Python
-  can call so far, 62 names in all: 'metaObject', 'tr', 'controlType',
-  'setControlType', 'typeAsControlType', 'hovered', 'setHovered', 'enabled',
-  'setEnabled', 'focused', 'setFocused', 'checked', 'setChecked', 'pressed',
-  'setPressed', 'palette', 'setPalette', 'effectivePalette', 'vertical',
-  'setVertical', 'highlighted', 'setHighlighted', 'explicitStyle',
-  'setExplicitStyle', 'font', 'global_', 'readStyleProperty',
-  'writeStyleProperty', 'clearLocalStorage', 'controlState',
-  'setControlTypeAndState', 'target', 'setTarget', 'setCompleted',
-  'transitionsEnabled', 'setTransitionsEnabled', 'resetReadersForStyle',
-  'controlTypeChanged', 'customTypeChanged', 'propertiesChanged',
-  'enabledChanged', 'focusedChanged', 'checkedChanged', 'hoveredChanged',
-  'pressedChanged', 'paletteChanged', 'verticalChanged',
+  can call so far, 61 names in all: 'metaObject', 'tr', 'controlType',
+  'setControlType', 'hovered', 'setHovered', 'enabled', 'setEnabled',
+  'focused', 'setFocused', 'checked', 'setChecked', 'pressed', 'setPressed',
+  'palette', 'setPalette', 'effectivePalette', 'vertical', 'setVertical',
+  'highlighted', 'setHighlighted', 'explicitStyle', 'setExplicitStyle',
+  'font', 'global_', 'readStyleProperty', 'writeStyleProperty',
+  'clearLocalStorage', 'controlState', 'setControlTypeAndState', 'target',
+  'setTarget', 'setCompleted', 'transitionsEnabled', 'setTransitionsEnabled',
+  'resetReadersForStyle', 'controlTypeChanged', 'customTypeChanged',
+  'propertiesChanged', 'enabledChanged', 'focusedChanged', 'checkedChanged',
+  'hoveredChanged', 'pressedChanged', 'paletteChanged', 'verticalChanged',
   'highlightedChanged', 'fontChanged', 'onPaletteChanged', 'classBegin',
   'componentComplete', 'updateControl', 'populateLocalStorage',
   'dontEmitChangedSignals', 'stateGroup', 'createControlChangesComponent',
   'createDelegateChangesComponent', 'instantiatePropertyChanges',
   'maybeTrackDelegates', 'rebuildEffectivePalette', 'rebuildEffectiveFont'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQStyleKitReader that Python can read are attributes, 13 in all:
+  Qt's QQStyleKitReader that Python can read are attributes, 14 in all:
   'm_type', 'm_dontEmitChangedSignals', 'm_effectiveVariationsDirty',
   'm_transitionsEnabled', 'm_completed', 'm_effectivePalette', 'm_font',
-  'm_fontDirty', 'm_lastTextFontOverridesSignature', 'm_alternateState',
-  'm_state', 'm_stateGroup', 'm_trackedDelegates'; see the section
-  'NAMESPACE'.
+  'm_fontDirty', 'm_lastTextFontOverridesSignature', 'm_storage',
+  'm_alternateState', 'm_state', 'm_stateGroup', 'm_trackedDelegates'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,7 +97,7 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   What has no ritual
   ------------------
 
-  4 of the 70 functions Qt declares: 2 not a gap; 2 forbidden.
+  4 of the 69 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -228,7 +227,8 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     #  QString QQStyleKitReader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN16QQStyleKitReader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQStyleKitStyle)
@@ -253,7 +253,9 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     Rituals.callFrom(
         'QtLabsStyleKit',
         'ritual_ZN16QQStyleKitReader20resetReadersForStyleEPK15QQStyleKitSt'
-        'yle', CuteMixin._addressOf(style))
+        'yle',
+        CuteMixin._addressOf(style),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,6 +303,7 @@ class QQStyleKitReader(QQStyleKitControlProperties):
   m_font = Field()
   m_fontDirty = Field()
   m_lastTextFontOverridesSignature = Field()
+  m_storage = Field()
   m_alternateState = Field()
   m_state = Field()
   m_stateGroup = Field()
@@ -409,6 +412,20 @@ class QQStyleKitReader(QQStyleKitControlProperties):
         'ritual_get_16QQStyleKitReader32m_lastTextFontOverridesSignature',
     )
 
+  @m_storage.GET
+  def _getM_storage(self) -> QHash['quint32', QVariant]:
+    """
+    Reads Qt's data member 'QQStyleKitPropertyStorage
+    QQStyleKitReader::m_storage' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQStyleKitReader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQStyleKitPropertyStorage
+    #      QQStyleKitReader::m_storage
+    address = self.uglySide.call('ritual_get_16QQStyleKitReader9m_storage')
+    from ..QtCore import QVariant
+    return QHash['quint32', QVariant]._cuteInside(address, self)
+
   @m_alternateState.GET
   def _getM_alternateState(self) -> AlternateState:
     """
@@ -486,26 +503,6 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     """
     #  QQStyleKitExtendableControlType QQStyleKitReader::controlType() const
     return self.uglySide.call('ritual_ZNK16QQStyleKitReader11controlTypeEv')
-
-  def typeAsControlType(self) -> ControlType:
-    """
-    Calls Qt's 'ControlType QQStyleKitReader::typeAsControlType() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qqstylekitreader.html#typeAsControlType
-
-    Returns
-    -------
-
-    ControlType
-      The member standing for the number Qt gave back. For a number Qt gives
-      no name it is the member without a name that 'ControlType(number)'
-      gives.
-    """
-    #  ControlType QQStyleKitReader::typeAsControlType() const
-    return QQStyleKitReader.ControlType(self.uglySide.call(
-        'ritual_ZNK16QQStyleKitReader17typeAsControlTypeEv',
-    ))
 
   def hovered(self) -> bool:
     """
@@ -935,6 +932,24 @@ class QQStyleKitReader(QQStyleKitControlProperties):
         value,
     )
 
+  @m_storage.SET
+  def _setM_storage(self, value: QHash['quint32', QVariant]) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitPropertyStorage
+    QQStyleKitReader::m_storage'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QVariant](value)
+    if not isinstance(value, QHash['quint32', QVariant]):
+      raise TypeException('m_storage', value, QHash['quint32', QVariant])
+    #  writes the data member QQStyleKitPropertyStorage
+    #      QQStyleKitReader::m_storage
+    self.uglySide.call(
+        'ritual_set_16QQStyleKitReader9m_storage', self._valueOf(value),
+    )
+
   @m_alternateState.SET
   def _setM_alternateState(self, value: AlternateState) -> None:
     """
@@ -1303,7 +1318,8 @@ class QQStyleKitReader(QQStyleKitControlProperties):
     #  QQStyleKitReader::QQStyleKitReader(QObject *parent)
     self._noteCreation(QQStyleKitReader, lambda: Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN16QQStyleKitReaderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

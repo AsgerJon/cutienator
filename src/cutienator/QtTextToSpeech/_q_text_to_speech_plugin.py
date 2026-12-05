@@ -99,7 +99,7 @@ class QTextToSpeechPlugin(CuteMixin, metaclass=MetaCute):
            'tring8QVariantEP7QObjectPS1_',
            ('address', 'address', 'QtTextToSpeech:QTextToSpeechEngine'),
            (
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
                ('address', 'address', 'QtCore:QObject'),
                ('address', 'address', 'QtCore:QString'),
            )),
@@ -222,7 +222,8 @@ class QTextToSpeechPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  QTextToSpeechPlugin::QTextToSpeechPlugin()
     self._noteCreation(QTextToSpeechPlugin, lambda: Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZN19QTextToSpeechPluginC1Ev'))
+        'QtTextToSpeech', 'ritual_ZN19QTextToSpeechPluginC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextToSpeechPlugin) -> None:
@@ -245,7 +246,8 @@ class QTextToSpeechPlugin(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTextToSpeechPlugin, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN19QTextToSpeechPluginC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

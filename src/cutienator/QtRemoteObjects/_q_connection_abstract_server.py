@@ -126,7 +126,8 @@ class QConnectionAbstractServer(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN25QConnectionAbstractServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +308,8 @@ class QConnectionAbstractServer(QObject):
     self._noteCreation(QConnectionAbstractServer, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN25QConnectionAbstractServerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

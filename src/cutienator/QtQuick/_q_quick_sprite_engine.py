@@ -144,7 +144,8 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
     #  QString QQuickSpriteEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickSpriteEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -631,7 +632,8 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
     #  QQuickSpriteEngine::QQuickSpriteEngine(QObject *parent)
     self._noteCreation(QQuickSpriteEngine, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickSpriteEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QList[QQuickSprite])
   @overload(QList[QQuickSprite], QObject)
@@ -666,7 +668,8 @@ class QQuickSpriteEngine(QQuickStochasticEngine):
     self._noteCreation(QQuickSpriteEngine, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickSpriteEngineC1ERK5QListIP12QQuickSpriteEP7QObject',
-        self._valueOf(sprites), self._addressOf(parent, 'QObject')))
+        self._valueOf(sprites), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

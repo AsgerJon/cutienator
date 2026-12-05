@@ -18,7 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -340,7 +340,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QVariant QQmlProperty::read(const QObject *a0, const QString &a1)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QString',
-        CuteMixin._addressOf(object, 'QObject'), name)
+        CuteMixin._addressOf(object, 'QObject'), name,
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -386,7 +387,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP11QQmlContext',
         CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._addressOf(a2))
+        CuteMixin._addressOf(a2),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -430,7 +432,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN12QQmlProperty4readEPK7QObjectRK7QStringP10QQmlEngine',
         CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._addressOf(a2))
+        CuteMixin._addressOf(a2),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -483,7 +486,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariant',
         CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._valueOf(value))
+        CuteMixin._valueOf(value),
+    )
 
   @staticmethod
   @overload(QObject, str, QVariant, QQmlContext)
@@ -525,8 +529,10 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP11QQm'
-        'lContext', CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._valueOf(value), CuteMixin._addressOf(a3))
+        'lContext',
+        CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._valueOf(value), CuteMixin._addressOf(a3),
+    )
 
   @staticmethod
   @overload(QObject, str, QVariant, QQmlEngine)
@@ -566,8 +572,10 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlProperty5writeEP7QObjectRK7QStringRK8QVariantP10QQm'
-        'lEngine', CuteMixin._addressOf(object, 'QObject'), name,
-        CuteMixin._valueOf(value), CuteMixin._addressOf(a3))
+        'lEngine',
+        CuteMixin._addressOf(object, 'QObject'), name,
+        CuteMixin._valueOf(value), CuteMixin._addressOf(a3),
+    )
 
   def reset(self) -> bool:
     """
@@ -837,7 +845,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProperty::QQmlProperty()
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlPropertyC1Ev'))
+        'QtQml', 'ritual_ZN12QQmlPropertyC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -858,7 +867,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObject',
-        self._addressOf(a0, 'QObject')))
+        self._addressOf(a0, 'QObject'),
+    ))
 
   @overload(QObject, QQmlContext)
   @overload(QObject, NoneType)
@@ -889,7 +899,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlContext *a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP11QQmlContext',
-        self._addressOf(obj, 'QObject'), self._addressOf(a1)))
+        self._addressOf(obj, 'QObject'), self._addressOf(a1),
+    ))
 
   @overload(QObject, QQmlEngine)
   @overload(NoneType, QQmlEngine)
@@ -918,7 +929,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0, QQmlEngine *a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectP10QQmlEngine',
-        self._addressOf(obj, 'QObject'), self._addressOf(a1)))
+        self._addressOf(obj, 'QObject'), self._addressOf(a1),
+    ))
 
   @overload(QObject, str)
   @overload(NoneType, str)
@@ -942,7 +954,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     #  QQmlProperty::QQmlProperty(QObject *a0, const QString &a1)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QString',
-        self._addressOf(obj, 'QObject'), a1))
+        self._addressOf(obj, 'QObject'), a1,
+    ))
 
   @overload(QObject, str, QQmlContext)
   @overload(QObject, str, NoneType)
@@ -979,7 +992,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP11QQmlContext',
-        self._addressOf(obj, 'QObject'), name, self._addressOf(a2)))
+        self._addressOf(obj, 'QObject'), name, self._addressOf(a2),
+    ))
 
   @overload(QObject, str, QQmlEngine)
   @overload(NoneType, str, QQmlEngine)
@@ -1014,7 +1028,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlPropertyC1EP7QObjectRK7QStringP10QQmlEngine',
-        self._addressOf(obj, 'QObject'), name, self._addressOf(a2)))
+        self._addressOf(obj, 'QObject'), name, self._addressOf(a2),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QQmlProperty) -> None:
@@ -1033,7 +1048,8 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProperty::QQmlProperty(const QQmlProperty &a0)
     self._noteCreation(QQmlProperty, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlPropertyC1ERKS_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN12QQmlPropertyC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1078,7 +1094,7 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlProperty>': the list of QQmlProperty, which
 #  'QList[QQmlProperty]' gives. It is made here, so that there is one as soon
 #  as there can be a QQmlProperty. Qt has a name of its own for it.
-QQmlProperties = QList.createKind(
+QQmlProperties = QList.createSpecialization(
     QQmlProperty, 'value',
     name='QQmlProperties',
     make='ritual_list_make_QQmlProperty',
@@ -1086,4 +1102,22 @@ QQmlProperties = QList.createKind(
     size='ritual_list_size_QQmlProperty',
     at='ritual_list_at_QQmlProperty',
     drop='ritual_list_drop_QQmlProperty',
+)
+
+
+#  Qt's 'QHash<QQmlProperty, QVariant>', which 'QHash[QQmlProperty,
+#  QVariant]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from ..QtCore import QVariant
+QHash.createSpecialization(
+    QQmlProperty, QVariant, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QQmlProperty_QVariant',
+    put='ritual_map_put_QHash_QQmlProperty_QVariant',
+    size='ritual_map_size_QHash_QQmlProperty_QVariant',
+    key='ritual_map_key_QHash_QQmlProperty_QVariant',
+    value='ritual_map_value_QHash_QQmlProperty_QVariant',
+    has='ritual_map_has_QHash_QQmlProperty_QVariant',
+    get='ritual_map_get_QHash_QQmlProperty_QVariant',
+    drop='ritual_map_drop_QHash_QQmlProperty_QVariant',
 )

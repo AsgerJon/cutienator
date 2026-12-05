@@ -411,7 +411,9 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoC1ERK5Q'
-              'Rect', self._valueOf(preallocRect)))
+              'Rect',
+              self._valueOf(preallocRect),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -441,7 +443,9 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,7 +471,7 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   #  QSGRhiDistanceFieldGlyphCache::TextureInfo, which 'QList[TextureInfo]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QSGRhiDistanceFieldGlyphCache::TextureInfo.
-  QList.createKind(
+  QList.createSpecialization(
       TextureInfo, 'value',
       make='ritual_list_make_QSGRhiDistanceFieldGlyphCache__TextureInfo',
       add='ritual_list_add_QSGRhiDistanceFieldGlyphCache__TextureInfo',
@@ -982,9 +986,10 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
     self._noteCreation(
         QSGRhiDistanceFieldGlyphCache, lambda: Rituals.callFrom(
             'QtQuick',
-            'ritual_ZN29QSGRhiDistanceFieldGlyphCacheC1EP23QSGDefaultRenderC'
-            'ont' 'extRK8QRawFonti', self._addressOf(rc),
-            self._valueOf(font), renderTypeQuality))
+            'ritual_ZN29QSGRhiDistanceFieldGlyphCacheC1EP23QSGDefaultRender'
+            'ContextRK8QRawFonti',
+            self._addressOf(rc), self._valueOf(font), renderTypeQuality,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

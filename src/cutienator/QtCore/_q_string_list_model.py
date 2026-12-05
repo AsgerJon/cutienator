@@ -125,7 +125,8 @@ class QStringListModel(QAbstractListModel):
     #  QString QStringListModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN16QStringListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -529,7 +530,8 @@ class QStringListModel(QAbstractListModel):
     #  QStringListModel::QStringListModel(QObject *parent)
     self._noteCreation(QStringListModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QStringListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QStringList)
   @overload(QStringList, QObject)
@@ -564,7 +566,8 @@ class QStringListModel(QAbstractListModel):
     self._noteCreation(QStringListModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QStringListModelC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(strings), self._addressOf(parent, 'QObject')))
+        self._valueOf(strings), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

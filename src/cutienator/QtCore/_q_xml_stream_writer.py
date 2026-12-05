@@ -326,7 +326,8 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamWriter::QXmlStreamWriter()
     self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QXmlStreamWriterC1Ev'))
+        'QtCore', 'ritual_ZN16QXmlStreamWriterC1Ev',
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -349,7 +350,8 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamWriter::QXmlStreamWriter(QIODevice *device)
     self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP9QIODevice',
-        self._addressOf(device)))
+        self._addressOf(device),
+    ))
 
   @overload(QByteArray)
   def __init__(self, array: Optional[QByteArray]) -> None:
@@ -371,7 +373,8 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamWriter::QXmlStreamWriter(QByteArray *array)
     self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP10QByteArray',
-        self._addressOf(array)))
+        self._addressOf(array),
+    ))
 
   @overload(QString)
   def __init__(self, string: Optional[QString]) -> None:
@@ -393,7 +396,8 @@ class QXmlStreamWriter(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamWriter::QXmlStreamWriter(QString *string)
     self._noteCreation(QXmlStreamWriter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QXmlStreamWriterC1EP7QString',
-        self._addressOf(string)))
+        self._addressOf(string),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

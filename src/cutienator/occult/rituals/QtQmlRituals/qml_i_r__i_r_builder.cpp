@@ -4546,3 +4546,24 @@ void ritual_set_5QmlIR9IRBuilder21insideInlineComponent(
     bool value) {
   self->insideInlineComponent = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QString>
+//      QmlIR::IRBuilder::inlineComponentsNames
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_5QmlIR9IRBuilder21inlineComponentsNames(
+    QmlIR::IRBuilder *self) {
+  return &self->inlineComponentsNames;
+}
+
+//  writes the data member QSet<QString>
+//      QmlIR::IRBuilder::inlineComponentsNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder21inlineComponentsNames(
+    QmlIR::IRBuilder *self,
+    const QSet<QString> *value) {
+  self->inlineComponentsNames = *value;
+}

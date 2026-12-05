@@ -489,7 +489,8 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
           ProceduralSkyTextureData.LinearColor, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
               'ritual_ZN24ProceduralSkyTextureData11LinearColorC1ERK6QColor',
-              self._valueOf(color)))
+              self._valueOf(color),
+          ))
 
     @overload()
     def __init__(self) -> None:
@@ -505,7 +506,8 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           ProceduralSkyTextureData.LinearColor, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
-              'ritual_ZN24ProceduralSkyTextureData11LinearColorC1Ev'))
+              'ritual_ZN24ProceduralSkyTextureData11LinearColorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: ProceduralSkyTextureData.LinearColor) -> None:
@@ -531,7 +533,8 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
           ProceduralSkyTextureData.LinearColor, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
               'ritual_ZN24ProceduralSkyTextureData11LinearColorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,7 +601,8 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     #      n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN24ProceduralSkyTextureData2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1748,7 +1752,8 @@ class ProceduralSkyTextureData(CuteMixin, metaclass=MetaCute):
     """
     #  ProceduralSkyTextureData::ProceduralSkyTextureData()
     self._noteCreation(ProceduralSkyTextureData, lambda: Rituals.callFrom(
-        'QtQuick3DHelpers', 'ritual_ZN24ProceduralSkyTextureDataC1Ev'))
+        'QtQuick3DHelpers', 'ritual_ZN24ProceduralSkyTextureDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

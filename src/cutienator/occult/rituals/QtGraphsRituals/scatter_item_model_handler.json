@@ -167,6 +167,12 @@
     ],
     "ritual_set_23ScatterItemModelHandler18m_haveScalePattern": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN23ScatterItemModelHandler21modelPosToScatterItemEiiR16QScatterDataItem": [
+      "nothing", "address", "int", "int", "address"
+    ],
+    "ritual_ZN23ScatterItemModelHandler16modelDataToScaleEii": [
+      "address", "address", "int", "int"
     ]
   }
 }

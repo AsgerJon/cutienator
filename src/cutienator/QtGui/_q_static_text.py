@@ -395,7 +395,8 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticText::QStaticText()
     self._noteCreation(QStaticText, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QStaticTextC1Ev'))
+        'QtGui', 'ritual_ZN11QStaticTextC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, text: str) -> None:
@@ -413,7 +414,8 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticText::QStaticText(const QString &text)
     self._noteCreation(QStaticText, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QStaticTextC1ERK7QString', text))
+        'QtGui', 'ritual_ZN11QStaticTextC1ERK7QString', text,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStaticText) -> None:
@@ -432,7 +434,8 @@ class QStaticText(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticText::QStaticText(const QStaticText &other)
     self._noteCreation(QStaticText, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QStaticTextC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QStaticTextC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1692,3 +1692,30 @@ void ritual_set_29QSGSoftwareThreadedRenderLoop13lockedForSync(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(thread)
+
+//  reads the data member QList<WindowData>
+//      QSGSoftwareThreadedRenderLoop::m_windows
+extern "C" Q_DECL_EXPORT
+QList<QSGSoftwareThreadedRenderLoop::WindowData> *ritual_get_29QSGSoftwareThreadedRenderLoop9m_windows(
+    QSGSoftwareThreadedRenderLoop *self) {
+  return &self->m_windows;
+}
+
+//  writes the data member QList<WindowData>
+//      QSGSoftwareThreadedRenderLoop::m_windows
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGSoftwareThreadedRenderLoop9m_windows(
+    QSGSoftwareThreadedRenderLoop *self,
+    const QList<QSGSoftwareThreadedRenderLoop::WindowData> *value) {
+  self->m_windows = *value;
+}
+
+#endif  // QT_CONFIG(thread)

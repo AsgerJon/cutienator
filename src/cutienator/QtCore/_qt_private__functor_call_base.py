@@ -133,7 +133,8 @@ class FunctorCallBase(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::FunctorCallBase::FunctorCallBase()
     self._noteCreation(FunctorCallBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate15FunctorCallBaseC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate15FunctorCallBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: FunctorCallBase) -> None:
@@ -156,7 +157,8 @@ class FunctorCallBase(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::FunctorCallBase &other)
     self._noteCreation(FunctorCallBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate15FunctorCallBaseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

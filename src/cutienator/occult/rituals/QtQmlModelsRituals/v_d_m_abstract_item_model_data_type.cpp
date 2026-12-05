@@ -396,3 +396,32 @@ void ritual_set_28VDMAbstractItemModelDataType12signalOffset(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QHash<QByteArray, int>
+//      VDMAbstractItemModelDataType::roleNames
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, int> *ritual_get_28VDMAbstractItemModelDataType9roleNames(
+    VDMAbstractItemModelDataType *self) {
+  return &self->roleNames;
+}
+
+//  writes the data member QHash<QByteArray, int>
+//      VDMAbstractItemModelDataType::roleNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_28VDMAbstractItemModelDataType9roleNames(
+    VDMAbstractItemModelDataType *self,
+    const QHash<QByteArray, int> *value) {
+  self->roleNames = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

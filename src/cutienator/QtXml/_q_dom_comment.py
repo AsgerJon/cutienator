@@ -162,7 +162,8 @@ class QDomComment(QDomCharacterData):
     """
     #  QDomComment::QDomComment()
     self._noteCreation(QDomComment, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN11QDomCommentC1Ev'))
+        'QtXml', 'ritual_ZN11QDomCommentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, comment: QDomComment) -> None:
@@ -181,7 +182,8 @@ class QDomComment(QDomCharacterData):
     """
     #  QDomComment::QDomComment(const QDomComment &comment)
     self._noteCreation(QDomComment, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN11QDomCommentC1ERKS_', self._valueOf(comment)))
+        'QtXml', 'ritual_ZN11QDomCommentC1ERKS_', self._valueOf(comment),
+    ))
 
   @overload(QDomCommentPrivate)
   @overload(NoneType)
@@ -203,7 +205,8 @@ class QDomComment(QDomCharacterData):
     #  QDomComment::QDomComment(QDomCommentPrivate *a0)
     self._noteCreation(QDomComment, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN11QDomCommentC1EP18QDomCommentPrivate',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,7 +135,8 @@ class Light(QSSGSceneDesc.Node):
     self._noteCreation(Light, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc5LightC1EN21QSSGRenderGraphObject4TypeE',
-        rt.value))
+        rt.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: Light) -> None:
@@ -155,7 +156,8 @@ class Light(QSSGSceneDesc.Node):
     #  QSSGSceneDesc::Light::Light(const QSSGSceneDesc::Light &other)
     self._noteCreation(Light, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5LightC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

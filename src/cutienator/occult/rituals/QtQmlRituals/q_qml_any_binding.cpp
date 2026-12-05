@@ -320,3 +320,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QQmlAnyBinding5clearEv(QQmlAnyBinding *self) {
   self->clear();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QByteArray, QQmlAnyBinding>: QHash<QByteArray, QQmlAnyBinding>()
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QQmlAnyBinding> *ritual_map_make_QHash_QByteArray_QQmlAnyBinding() {
+  return new QHash<QByteArray, QQmlAnyBinding>();
+}
+
+//  QHash<QByteArray, QQmlAnyBinding>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QByteArray_QQmlAnyBinding(
+    QHash<QByteArray, QQmlAnyBinding> *self,
+    const QByteArray *key,
+    const QQmlAnyBinding *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QByteArray, QQmlAnyBinding>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QByteArray_QQmlAnyBinding(
+    const QHash<QByteArray, QQmlAnyBinding> *self) {
+  return self->size();
+}
+
+//  QHash<QByteArray, QQmlAnyBinding>: the key at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_key_QHash_QByteArray_QQmlAnyBinding(
+    const QHash<QByteArray, QQmlAnyBinding> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QByteArray, QQmlAnyBinding>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQmlAnyBinding *ritual_map_value_QHash_QByteArray_QQmlAnyBinding(
+    const QHash<QByteArray, QQmlAnyBinding> *self,
+    long long index) {
+  return new QQmlAnyBinding(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QByteArray, QQmlAnyBinding>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QByteArray_QQmlAnyBinding(
+    const QHash<QByteArray, QQmlAnyBinding> *self,
+    const QByteArray *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QByteArray, QQmlAnyBinding>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQmlAnyBinding *ritual_map_get_QHash_QByteArray_QQmlAnyBinding(
+    const QHash<QByteArray, QQmlAnyBinding> *self,
+    const QByteArray *key) {
+  return new QQmlAnyBinding(self->value(*key));
+}
+
+//  QHash<QByteArray, QQmlAnyBinding>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QByteArray_QQmlAnyBinding(
+    QHash<QByteArray, QQmlAnyBinding> *self) {
+  delete self;
+}

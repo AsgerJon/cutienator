@@ -298,3 +298,15 @@ void ritual_set_15QPicturePrivate8pen_list(
     const QList<QPen> *value) {
   self->pen_list = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_PICTURE)
+//  void QPicturePrivate::resetFormat()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QPicturePrivate11resetFormatEv(QPicturePrivate *self) {
+  self->resetFormat();
+}
+#endif  // !defined(QT_NO_PICTURE)

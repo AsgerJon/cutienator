@@ -266,7 +266,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QPermission &a1)
     address = Rituals.callFrom(
         'QtCore', 'ritual_Zls6QDebugRK11QPermission',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -293,7 +294,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QPermission::QPermission()
     self._noteCreation(QPermission, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QPermissionC1Ev'))
+        'QtCore', 'ritual_ZN11QPermissionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPermission) -> None:
@@ -312,7 +314,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QPermission::QPermission(const QPermission &other)
     self._noteCreation(QPermission, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QPermissionC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN11QPermissionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

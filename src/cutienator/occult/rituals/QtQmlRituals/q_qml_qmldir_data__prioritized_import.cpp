@@ -27,3 +27,14 @@ void ritual_set_14QQmlQmldirData17PrioritizedImport8priority(
     int value) {
   self->priority = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlQmldirData::PrioritizedImport::~PrioritizedImport()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQmlQmldirData17PrioritizedImportD1Ev(
+    QQmlQmldirData::PrioritizedImport *self) {
+  delete self;
+}

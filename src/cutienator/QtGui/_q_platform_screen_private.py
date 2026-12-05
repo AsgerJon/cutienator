@@ -122,7 +122,8 @@ class QPlatformScreenPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformScreenPrivate::QPlatformScreenPrivate()
     self._noteCreation(QPlatformScreenPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QPlatformScreenPrivateC1Ev'))
+        'QtGui', 'ritual_ZN22QPlatformScreenPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformScreenPrivate) -> None:
@@ -145,7 +146,8 @@ class QPlatformScreenPrivate(CuteMixin, metaclass=MetaCute):
     #      QPlatformScreenPrivate &other)
     self._noteCreation(QPlatformScreenPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QPlatformScreenPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

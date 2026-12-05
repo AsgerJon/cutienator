@@ -500,3 +500,29 @@ void ritual_set_30QQuickSmoothedAnimationPrivate4anim(
     QSmoothedAnimation *value) {
   self->anim = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QQmlProperty, QSmoothedAnimation *>
+//      QQuickSmoothedAnimationPrivate::activeAnimations
+extern "C" Q_DECL_EXPORT
+QHash<QQmlProperty, QSmoothedAnimation *> *ritual_get_30QQuickSmoothedAnimationPrivate16activeAnimations(
+    QQuickSmoothedAnimationPrivate *self) {
+  return &self->activeAnimations;
+}
+
+//  writes the data member QHash<QQmlProperty, QSmoothedAnimation *>
+//      QQuickSmoothedAnimationPrivate::activeAnimations
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickSmoothedAnimationPrivate16activeAnimations(
+    QQuickSmoothedAnimationPrivate *self,
+    const QHash<QQmlProperty, QSmoothedAnimation *> *value) {
+  self->activeAnimations = *value;
+}

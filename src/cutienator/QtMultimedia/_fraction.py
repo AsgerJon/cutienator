@@ -169,7 +169,8 @@ class Fraction(CuteMixin, metaclass=MetaCute):
     """
     #  Fraction::Fraction()
     self._noteCreation(Fraction, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN8FractionC1Ev'))
+        'QtMultimedia', 'ritual_ZN8FractionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Fraction) -> None:
@@ -188,7 +189,8 @@ class Fraction(CuteMixin, metaclass=MetaCute):
     """
     #  Fraction::Fraction(const Fraction &other)
     self._noteCreation(Fraction, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN8FractionC1ERKS_', self._valueOf(other)))
+        'QtMultimedia', 'ritual_ZN8FractionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

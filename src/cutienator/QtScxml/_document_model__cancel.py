@@ -179,7 +179,8 @@ class Cancel(DocumentModel.Instruction):
     #  DocumentModel::Cancel::Cancel(const XmlLocation &xmlLocation)
     self._noteCreation(Cancel, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel6CancelC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

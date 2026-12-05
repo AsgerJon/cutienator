@@ -125,7 +125,8 @@ class QStackedWidget(QFrame):
     #  QString QStackedWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QStackedWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +333,8 @@ class QStackedWidget(QFrame):
     #  QStackedWidget::QStackedWidget(QWidget *parent)
     self._noteCreation(QStackedWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QStackedWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

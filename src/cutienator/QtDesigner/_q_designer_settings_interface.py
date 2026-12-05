@@ -241,7 +241,8 @@ class QDesignerSettingsInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerSettingsInterface::QDesignerSettingsInterface()
     self._noteCreation(QDesignerSettingsInterface, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN26QDesignerSettingsInterfaceC1Ev'))
+        'QtDesigner', 'ritual_ZN26QDesignerSettingsInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

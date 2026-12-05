@@ -324,7 +324,8 @@ class QToolBarPrivate(QWidgetPrivate):
       """
       #  QToolBarPrivate::DragState::DragState()
       self._noteCreation(QToolBarPrivate.DragState, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN15QToolBarPrivate9DragStateC1Ev'))
+          'QtWidgets', 'ritual_ZN15QToolBarPrivate9DragStateC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QToolBarPrivate.DragState) -> None:
@@ -347,7 +348,8 @@ class QToolBarPrivate(QWidgetPrivate):
       #      QToolBarPrivate::DragState &other)
       self._noteCreation(QToolBarPrivate.DragState, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN15QToolBarPrivate9DragStateC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -740,7 +742,8 @@ class QToolBarPrivate(QWidgetPrivate):
     """
     #  QToolBarPrivate::QToolBarPrivate()
     self._noteCreation(QToolBarPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QToolBarPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN15QToolBarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

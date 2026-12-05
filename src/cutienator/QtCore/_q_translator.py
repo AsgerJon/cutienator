@@ -123,8 +123,9 @@ class QTranslator(QObject):
     """
     #  QString QTranslator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QTranslator2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN11QTranslator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,7 +334,8 @@ class QTranslator(QObject):
     #  QTranslator::QTranslator(QObject *parent)
     self._noteCreation(QTranslator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QTranslatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,7 +503,7 @@ class QTranslator(QObject):
 #  Qt's 'QList<QTranslator *>': the list of QTranslator, which
 #  'QList[QTranslator]' gives. It is made here, so that there is one as soon
 #  as there can be a QTranslator. Qt has a name of its own for it.
-QTranslatorList = QList.createKind(
+QTranslatorList = QList.createSpecialization(
     QTranslator, 'address',
     name='QTranslatorList',
     make='ritual_list_make_QTranslator_ptr',

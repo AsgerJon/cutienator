@@ -264,7 +264,9 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN18QRangeModelDetailseqERKNS_17ConnectionStorage10Connec'
-          'tionES3_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          'tionES3_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -293,8 +295,9 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           ConnectionStorage.Connection, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN18QRangeModelDetails17ConnectionStorage10ConnectionC'
-              '1Ev'))
+              'ritual_ZN18QRangeModelDetails17ConnectionStorage10Connection'
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: ConnectionStorage.Connection) -> None:
@@ -320,8 +323,10 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           ConnectionStorage.Connection, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN18QRangeModelDetails17ConnectionStorage10ConnectionC'
-              '1ER' 'KS1_', self._valueOf(other)))
+              'ritual_ZN18QRangeModelDetails17ConnectionStorage10Connection'
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,7 +352,7 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   #  of QRangeModelDetails::ConnectionStorage::Connection, which
   #  'QSet[Connection]' gives. It is made here, so that there is one as soon
   #  as there can be a QRangeModelDetails::ConnectionStorage::Connection.
-  QSet.createKind(
+  QSet.createSpecialization(
       Connection, 'value',
       make='ritual_qset_make_QRangeModelDetails__ConnectionStorage__Connection',
       add='ritual_qset_add_QRangeModelDetails__ConnectionStorage__Connection',
@@ -503,7 +508,8 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     """
     #  QRangeModelDetails::ConnectionStorage::ConnectionStorage()
     self._noteCreation(ConnectionStorage, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QRangeModelDetails17ConnectionStorageC1Ev'))
+        'QtCore', 'ritual_ZN18QRangeModelDetails17ConnectionStorageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ConnectionStorage) -> None:
@@ -527,7 +533,8 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     #      QRangeModelDetails::ConnectionStorage &other)
     self._noteCreation(ConnectionStorage, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QRangeModelDetails17ConnectionStorageC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

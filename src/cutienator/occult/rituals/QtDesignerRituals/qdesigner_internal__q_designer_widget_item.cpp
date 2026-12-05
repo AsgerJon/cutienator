@@ -282,3 +282,26 @@ void ritual_ZNK18qdesigner_internal19QDesignerWidgetItem6expandEP5QSize(
     QSize *s) {
   self->expand(s);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int
+//      qdesigner_internal::QDesignerWidgetItem::qt_metacall(QMetaObject::Cal
+//      l a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN18qdesigner_internal19QDesignerWidgetItem11qt_metacallEN11QMetaObject4CallEiPPv(
+    qdesigner_internal::QDesignerWidgetItem *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  bool qdesigner_internal::QDesignerWidgetItem::subjectToStretch() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK18qdesigner_internal19QDesignerWidgetItem16subjectToStretchEv(
+    const qdesigner_internal::QDesignerWidgetItem *self) {
+  return self->subjectToStretch();
+}

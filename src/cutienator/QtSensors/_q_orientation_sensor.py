@@ -117,7 +117,8 @@ class QOrientationSensor(QSensor):
     #  QString QOrientationSensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN18QOrientationSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,7 +221,8 @@ class QOrientationSensor(QSensor):
     #  QOrientationSensor::QOrientationSensor(QObject *parent)
     self._noteCreation(QOrientationSensor, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN18QOrientationSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

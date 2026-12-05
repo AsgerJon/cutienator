@@ -428,3 +428,24 @@ void ritual_set_24QQuickShapeCurveRunnable8orphaned(
     bool value) {
   self->orphaned = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QQuickShapeCurveRenderer::PathData
+//      QQuickShapeCurveRunnable::pathData
+extern "C" Q_DECL_EXPORT
+QQuickShapeCurveRenderer::PathData *ritual_get_24QQuickShapeCurveRunnable8pathData(
+    QQuickShapeCurveRunnable *self) {
+  return &self->pathData;
+}
+
+//  writes the data member QQuickShapeCurveRenderer::PathData
+//      QQuickShapeCurveRunnable::pathData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRunnable8pathData(
+    QQuickShapeCurveRunnable *self,
+    const QQuickShapeCurveRenderer::PathData *value) {
+  self->pathData = *value;
+}

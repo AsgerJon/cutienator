@@ -24,6 +24,12 @@
     ],
     "ritual_set_30QQuickSmoothedAnimationPrivate4anim": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickSmoothedAnimationPrivate16activeAnimations": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickSmoothedAnimationPrivate16activeAnimations": [
+      "nothing", "address", "address"
     ]
   }
 }

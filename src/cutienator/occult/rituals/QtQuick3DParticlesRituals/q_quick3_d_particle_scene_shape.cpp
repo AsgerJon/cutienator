@@ -744,3 +744,22 @@ void ritual_set_26QQuick3DParticleSceneShape13m_cachedIndex(
     int value) {
   self->m_cachedIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member ShapeData QQuick3DParticleSceneShape::m_sceneData
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSceneShape::ShapeData *ritual_get_26QQuick3DParticleSceneShape11m_sceneData(
+    QQuick3DParticleSceneShape *self) {
+  return &self->m_sceneData;
+}
+
+//  writes the data member ShapeData QQuick3DParticleSceneShape::m_sceneData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape11m_sceneData(
+    QQuick3DParticleSceneShape *self,
+    const QQuick3DParticleSceneShape::ShapeData *value) {
+  self->m_sceneData = *value;
+}

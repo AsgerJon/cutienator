@@ -186,7 +186,8 @@ class QMovableTabWidget(QWidget):
     #  QMovableTabWidget::QMovableTabWidget(QWidget *parent)
     self._noteCreation(QMovableTabWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QMovableTabWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

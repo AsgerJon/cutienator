@@ -138,6 +138,9 @@
     ],
     "ritual_set_31QNmeaSatelliteInfoSourcePrivate26m_simulationUpdateInterval": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN31QNmeaSatelliteInfoSourcePrivate15processNmeaDataER24QNmeaSatelliteInfoUpdate": [
+      "nothing", "address", "address"
     ]
   }
 }

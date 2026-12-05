@@ -248,7 +248,8 @@ class QSSGRenderableObjectHandle(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderableObjectHandle::QSSGRenderableObjectHandle()
     self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN26QSSGRenderableObjectHandleC1Ev'))
+        'ritual_ZN26QSSGRenderableObjectHandleC1Ev',
+    ))
 
   @overload(QSSGRenderableObject, float, QSSGRenderFlag)
   @overload(NoneType, float, QSSGRenderFlag)
@@ -286,7 +287,9 @@ class QSSGRenderableObjectHandle(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGRenderableObjectHandleC1EP20QSSGRenderableObjectf14'
-        'QSSGRenderFlag', self._addressOf(o), camDistSq, self._valueOf(tag)))
+        'QSSGRenderFlag',
+        self._addressOf(o), camDistSq, self._valueOf(tag),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderableObjectHandle) -> None:
@@ -310,7 +313,8 @@ class QSSGRenderableObjectHandle(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderableObjectHandle, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGRenderableObjectHandleC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,7 +341,7 @@ class QSSGRenderableObjectHandle(CuteMixin, metaclass=MetaCute):
 #  QSSGRenderableObjectHandle, which 'QList[QSSGRenderableObjectHandle]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSSGRenderableObjectHandle. Qt has a name of its own for it.
-QSSGRenderableObjectList = QList.createKind(
+QSSGRenderableObjectList = QList.createSpecialization(
     QSSGRenderableObjectHandle, 'value',
     name='QSSGRenderableObjectList',
     make='ritual_list_make_QSSGRenderableObjectHandle',

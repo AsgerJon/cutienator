@@ -19,10 +19,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QScxmlStateMachine
@@ -49,11 +49,12 @@ class QScxmlStateMachineInfo(QObject):
   -----------
 
   Every function of Qt's QScxmlStateMachineInfo that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr',
-  'stateMachine', 'stateName', 'stateParent', 'stateType',
-  'initialTransition', 'transitionType', 'transitionSource',
-  'transitionEvents', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 19 names in all: 'metaObject', 'tr',
+  'stateMachine', 'allStates', 'allTransitions', 'stateName', 'stateParent',
+  'stateType', 'stateChildren', 'initialTransition', 'transitionType',
+  'transitionSource', 'transitionTargets', 'transitionEvents',
+  'configuration', 'statesEntered', 'statesExited', 'transitionsTriggered',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,27 +63,6 @@ class QScxmlStateMachineInfo(QObject):
     Qt's own inner workings.
   - Qt's 'int QScxmlStateMachineInfo::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<StateId> QScxmlStateMachineInfo::allStates() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'QList<TransitionId> QScxmlStateMachineInfo::allTransitions()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<StateId> QScxmlStateMachineInfo::stateChildren(StateId
-    stateId) const': gives a type Python has no way to take yet.
-  - Qt's 'QList<StateId>
-    QScxmlStateMachineInfo::transitionTargets(TransitionId transitionId)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<StateId> QScxmlStateMachineInfo::configuration() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QScxmlStateMachineInfo::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-  - Qt's 'void QScxmlStateMachineInfo::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-  - Qt's 'void QScxmlStateMachineInfo::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
-    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
-    yet.
   - Qt's 'const QScxmlStateMachineInfoPrivate
     *QScxmlStateMachineInfo::d_func() const': takes in Python what
     'QScxmlStateMachineInfoPrivate *QScxmlStateMachineInfo::d_func()' takes.
@@ -106,11 +86,6 @@ class QScxmlStateMachineInfo(QObject):
   - Qt tells when it has removed the C++ QScxmlStateMachineInfo. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QScxmlStateMachineInfo that has no cute function yet,
-    'allStates', 'allTransitions', 'configuration', 'stateChildren',
-    'statesEntered', 'statesExited', 'transitionTargets',
-    'transitionsTriggered', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QScxmlStateMachineInfo, each a class in here
@@ -185,7 +160,8 @@ class QScxmlStateMachineInfo(QObject):
     #      n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN22QScxmlStateMachineInfo2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +235,45 @@ class QScxmlStateMachineInfo(QObject):
     )
     from . import QScxmlStateMachine
     return QScxmlStateMachine._cuteAt(address)
+
+  def allStates(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<StateId> QScxmlStateMachineInfo::allStates() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#allStates
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<StateId> QScxmlStateMachineInfo::allStates() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QScxmlStateMachineInfo9allStatesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
+  def allTransitions(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<TransitionId> QScxmlStateMachineInfo::allTransitions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#allTransitions
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TransitionId> QScxmlStateMachineInfo::allTransitions() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QScxmlStateMachineInfo14allTransitionsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def stateName(self, stateId: int) -> str:
@@ -334,6 +349,34 @@ class QScxmlStateMachineInfo(QObject):
     ))
 
   @overload(int)
+  def stateChildren(self, stateId: int) -> QList[int]:
+    """
+    Calls Qt's 'QList<StateId> QScxmlStateMachineInfo::stateChildren(StateId
+    stateId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#stateChildren
+
+    Parameters
+    ----------
+
+    stateId : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<StateId> QScxmlStateMachineInfo::stateChildren(StateId stateId)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK22QScxmlStateMachineInfo13stateChildrenEi', stateId,
+    )
+    return QList[int]._cuteOwning(address)
+
+  @overload(int)
   def initialTransition(self, stateId: int) -> int:
     """
     Calls Qt's 'TransitionId
@@ -406,6 +449,36 @@ class QScxmlStateMachineInfo(QObject):
     )
 
   @overload(int)
+  def transitionTargets(self, transitionId: int) -> QList[int]:
+    """
+    Calls Qt's 'QList<StateId>
+    QScxmlStateMachineInfo::transitionTargets(TransitionId transitionId)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#transitionTargets
+
+    Parameters
+    ----------
+
+    transitionId : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<StateId> QScxmlStateMachineInfo::transitionTargets(TransitionId
+    #      transitionId) const
+    address = self.uglySide.call(
+        'ritual_ZNK22QScxmlStateMachineInfo17transitionTargetsEi',
+        transitionId,
+    )
+    return QList[int]._cuteOwning(address)
+
+  @overload(int)
   def transitionEvents(self, transitionId: int) -> QStringList:
     """
     Calls Qt's 'QList<QString>
@@ -434,6 +507,26 @@ class QScxmlStateMachineInfo(QObject):
         transitionId,
     )
     return QStringList._cuteOwning(address)
+
+  def configuration(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<StateId> QScxmlStateMachineInfo::configuration()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#configuration
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<StateId> QScxmlStateMachineInfo::configuration() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QScxmlStateMachineInfo13configurationEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,7 +567,8 @@ class QScxmlStateMachineInfo(QObject):
     self._noteCreation(QScxmlStateMachineInfo, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN22QScxmlStateMachineInfoC1EP18QScxmlStateMachine',
-        self._addressOf(stateMachine)))
+        self._addressOf(stateMachine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,6 +590,79 @@ class QScxmlStateMachineInfo(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[int])
+  def statesEntered(self, states: QList[int]) -> None:
+    """
+    Calls Qt's 'void QScxmlStateMachineInfo::statesEntered(const
+    QList<QScxmlStateMachineInfo::StateId> &states)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#statesEntered
+
+    Parameters
+    ----------
+
+    states : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QScxmlStateMachineInfo::statesEntered(const
+    #      QList<QScxmlStateMachineInfo::StateId> &states)
+    self.uglySide.call(
+        'ritual_ZN22QScxmlStateMachineInfo13statesEnteredERK5QListIiE',
+        self._valueOf(states),
+    )
+
+  @overload(QList[int])
+  def statesExited(self, states: QList[int]) -> None:
+    """
+    Calls Qt's 'void QScxmlStateMachineInfo::statesExited(const
+    QList<QScxmlStateMachineInfo::StateId> &states)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#statesExited
+
+    Parameters
+    ----------
+
+    states : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QScxmlStateMachineInfo::statesExited(const
+    #      QList<QScxmlStateMachineInfo::StateId> &states)
+    self.uglySide.call(
+        'ritual_ZN22QScxmlStateMachineInfo12statesExitedERK5QListIiE',
+        self._valueOf(states),
+    )
+
+  @overload(QList[int])
+  def transitionsTriggered(self, transitions: QList[int]) -> None:
+    """
+    Calls Qt's 'void QScxmlStateMachineInfo::transitionsTriggered(const
+    QList<QScxmlStateMachineInfo::TransitionId> &transitions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlstatemachineinfo.html#transitionsTriggered
+
+    Parameters
+    ----------
+
+    transitions : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QScxmlStateMachineInfo::transitionsTriggered(const
+    #      QList<QScxmlStateMachineInfo::TransitionId> &transitions)
+    self.uglySide.call(
+        'ritual_ZN22QScxmlStateMachineInfo20transitionsTriggeredERK5QListIi'
+        'E',
+        self._valueOf(transitions),
+    )
+
   def d_func(self) -> Optional[int]:
     """
     Calls Qt's 'QScxmlStateMachineInfoPrivate
@@ -512,103 +679,3 @@ class QScxmlStateMachineInfo(QObject):
     """
     #  QScxmlStateMachineInfoPrivate *QScxmlStateMachineInfo::d_func()
     return self.uglySide.call('ritual_ZN22QScxmlStateMachineInfo6d_funcEv')
-
-  @staticmethod
-  def allStates(*__, **_) -> Never:
-    """
-    Qt's 'QList<StateId> QScxmlStateMachineInfo::allStates() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.allStates' has no cute function yet. Qt's "
-        "'QList<StateId> QScxmlStateMachineInfo::allStates() const': gives "
-        "a type Python has no way to take yet.")
-
-  @staticmethod
-  def allTransitions(*__, **_) -> Never:
-    """
-    Qt's 'QList<TransitionId> QScxmlStateMachineInfo::allTransitions()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.allTransitions' has no cute function yet. "
-        "Qt's 'QList<TransitionId> QScxmlStateMachineInfo::allTransitions() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def configuration(*__, **_) -> Never:
-    """
-    Qt's 'QList<StateId> QScxmlStateMachineInfo::configuration() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.configuration' has no cute function yet. "
-        "Qt's 'QList<StateId> QScxmlStateMachineInfo::configuration() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def stateChildren(*__, **_) -> Never:
-    """
-    Qt's 'QList<StateId> QScxmlStateMachineInfo::stateChildren(StateId
-    stateId) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.stateChildren' has no cute function yet. "
-        "Qt's 'QList<StateId> QScxmlStateMachineInfo::stateChildren(StateId "
-        "stateId) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def statesEntered(*__, **_) -> Never:
-    """
-    Qt's 'void QScxmlStateMachineInfo::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.statesEntered' has no cute function yet. "
-        "Qt's 'void QScxmlStateMachineInfo::statesEntered(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
-        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def statesExited(*__, **_) -> Never:
-    """
-    Qt's 'void QScxmlStateMachineInfo::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.statesExited' has no cute function yet. "
-        "Qt's 'void QScxmlStateMachineInfo::statesExited(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
-        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def transitionTargets(*__, **_) -> Never:
-    """
-    Qt's 'QList<StateId>
-    QScxmlStateMachineInfo::transitionTargets(TransitionId transitionId)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.transitionTargets' has no cute function "
-        "yet. Qt's 'QList<StateId> "
-        "QScxmlStateMachineInfo::transitionTargets(TransitionId "
-        "transitionId) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def transitionsTriggered(*__, **_) -> Never:
-    """
-    Qt's 'void QScxmlStateMachineInfo::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
-    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlStateMachineInfo.transitionsTriggered' has no cute function "
-        "yet. Qt's 'void QScxmlStateMachineInfo::transitionsTriggered(const "
-        "QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names "
-        "'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute "
-        "class yet.")

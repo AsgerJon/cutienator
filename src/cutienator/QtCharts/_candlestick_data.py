@@ -406,7 +406,8 @@ class CandlestickData(CuteMixin, metaclass=MetaCute):
     """
     #  CandlestickData::CandlestickData()
     self._noteCreation(CandlestickData, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN15CandlestickDataC1Ev'))
+        'QtCharts', 'ritual_ZN15CandlestickDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CandlestickData) -> None:
@@ -427,7 +428,8 @@ class CandlestickData(CuteMixin, metaclass=MetaCute):
     #  CandlestickData::CandlestickData(const CandlestickData &other)
     self._noteCreation(CandlestickData, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN15CandlestickDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

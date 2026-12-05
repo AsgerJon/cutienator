@@ -370,7 +370,9 @@ class LoadHelper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(LoadHelper, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN10LoadHelperC1EP14QQmlTypeLoader14QAnyStringViewS2_NS0_4M'
-        'odeE', self._addressOf(loader), uri, typeName, mode.value))
+        'odeE',
+        self._addressOf(loader), uri, typeName, mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

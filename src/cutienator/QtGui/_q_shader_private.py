@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMap
 from . import QShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,8 +56,8 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QShaderPrivate that has a ritual and that Python can
   call so far, 3 names in all: 'get', 'readCount', 'qtQsbVersion'. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QShaderPrivate that Python can read are attributes, 4 in all: 'ref',
-  'qsbVersion', 'stage', 'desc'; see the section 'NAMESPACE'.
+  QShaderPrivate that Python can read are attributes, 5 in all: 'ref',
+  'qsbVersion', 'stage', 'desc', 'shaders'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,7 +129,8 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     #  QShaderPrivate *QShaderPrivate::get(QShader *s)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN14QShaderPrivate3getEP7QShader',
-        CuteMixin._addressOf(s))
+        CuteMixin._addressOf(s),
+    )
     return QShaderPrivate._cuteAt(address)
 
   @staticmethod
@@ -158,7 +160,8 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     count = ctypes.c_int()
     given = Rituals.callFrom(
         'QtGui', 'ritual_ZN14QShaderPrivate9readCountEP11QDataStreamPi',
-        CuteMixin._addressOf(stream), ctypes.addressof(count))
+        CuteMixin._addressOf(stream), ctypes.addressof(count),
+    )
     return given, count.value
 
   @staticmethod
@@ -182,7 +185,9 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN14QShaderPrivate12qtQsbVersionEN7QShader23SerializedForma'
-        'tVersionE', qtVersion.value)
+        'tVersionE',
+        qtVersion.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,6 +216,7 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
   qsbVersion = Field()
   stage = Field()
   desc = Field()
+  shaders = Field()
 
   #  Virtual Variables
 
@@ -260,6 +266,20 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_14QShaderPrivate4desc')
     from . import QShaderDescription
     return QShaderDescription._cuteInside(address, self)
+
+  @shaders.GET
+  def _getShaders(self) -> QMap[QShaderKey, QShaderCode]:
+    """
+    Reads Qt's data member 'QMap<QShaderKey, QShaderCode>
+    QShaderPrivate::shaders' in place: what it gives stands for the member
+    itself, and a change made through it changes this QShaderPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QShaderKey, QShaderCode>
+    #      QShaderPrivate::shaders
+    address = self.uglySide.call('ritual_get_14QShaderPrivate7shaders')
+    from . import QShaderCode
+    return QMap[QShaderKey, QShaderCode]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,6 +335,24 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_set_14QShaderPrivate4desc', self._valueOf(value),
     )
 
+  @shaders.SET
+  def _setShaders(self, value: QMap[QShaderKey, QShaderCode]) -> None:
+    """
+    Writes Qt's data member 'QMap<QShaderKey, QShaderCode>
+    QShaderPrivate::shaders'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QShaderCode
+    if isinstance(value, (list, tuple)):
+      value = QMap[QShaderKey, QShaderCode](value)
+    if not isinstance(value, QMap[QShaderKey, QShaderCode]):
+      raise TypeException('shaders', value, QMap[QShaderKey, QShaderCode])
+    #  writes the data member QMap<QShaderKey, QShaderCode>
+    #      QShaderPrivate::shaders
+    self.uglySide.call(
+        'ritual_set_14QShaderPrivate7shaders', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +387,8 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderPrivate::QShaderPrivate()
     self._noteCreation(QShaderPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QShaderPrivateC1Ev'))
+        'QtGui', 'ritual_ZN14QShaderPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderPrivate) -> None:
@@ -368,7 +407,8 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderPrivate::QShaderPrivate(const QShaderPrivate &other)
     self._noteCreation(QShaderPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QShaderPrivateC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN14QShaderPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

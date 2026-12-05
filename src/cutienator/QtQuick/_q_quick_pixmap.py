@@ -167,7 +167,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickPixmap2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   def purgeCache() -> None:
@@ -220,9 +221,10 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN12QQuickPixmap8isCachedERK4QUrlRK5QRectRK5QSizeiRK26QQuic'
-        'kImageProviderOptions', CuteMixin._valueOf(url),
-        CuteMixin._valueOf(requestRegion), CuteMixin._valueOf(requestSize),
-        frame, CuteMixin._valueOf(options))
+        'kImageProviderOptions',
+        CuteMixin._valueOf(url), CuteMixin._valueOf(requestRegion),
+        CuteMixin._valueOf(requestSize), frame, CuteMixin._valueOf(options),
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -242,7 +244,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     #  bool QQuickPixmap::isScalableImageFormat(const QUrl &url)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickPixmap21isScalableImageFormatERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,7 +601,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickPixmap::QQuickPixmap()
     self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN12QQuickPixmapC1Ev'))
+        'QtQuick', 'ritual_ZN12QQuickPixmapC1Ev',
+    ))
 
   @overload(QQmlEngine, QUrl)
   @overload(NoneType, QUrl)
@@ -622,7 +626,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     #  QQuickPixmap::QQuickPixmap(QQmlEngine *a0, const QUrl &a1)
     self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrl',
-        self._addressOf(a0), self._valueOf(a1)))
+        self._addressOf(a0), self._valueOf(a1),
+    ))
 
   @overload(QQmlEngine, QUrl, Options)
   @overload(NoneType, QUrl, Options)
@@ -656,7 +661,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrl6QFlagsINS_6OptionEE',
-        self._addressOf(engine), self._valueOf(url), options.value))
+        self._addressOf(engine), self._valueOf(url), options.value,
+    ))
 
   @overload(QQmlEngine, QUrl, QRect, QSize)
   @overload(NoneType, QUrl, QRect, QSize)
@@ -696,7 +702,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN12QQuickPixmapC1EP10QQmlEngineRK4QUrlRK5QRectRK5QSize',
         self._addressOf(engine), self._valueOf(url), self._valueOf(region),
-        self._valueOf(size)))
+        self._valueOf(size),
+    ))
 
   @overload(QUrl, QImage)
   def __init__(self, a0: QUrl, image: QImage) -> None:
@@ -719,7 +726,8 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
     #  QQuickPixmap::QQuickPixmap(const QUrl &a0, const QImage &image)
     self._noteCreation(QQuickPixmap, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickPixmapC1ERK4QUrlRK6QImage',
-        self._valueOf(a0), self._valueOf(image)))
+        self._valueOf(a0), self._valueOf(image),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1239,7 +1247,7 @@ class QQuickPixmap(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickPixmap *>': the list of QQuickPixmap, which
 #  'QList[QQuickPixmap]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuickPixmap.
-QList.createKind(
+QList.createSpecialization(
     QQuickPixmap, 'address',
     make='ritual_list_make_QQuickPixmap_ptr',
     add='ritual_list_add_QQuickPixmap_ptr',
@@ -1249,10 +1257,9 @@ QList.createKind(
 )
 
 
-#  Qt's 'QMap<int, QQuickPixmap *>': the QMap from a number to QQuickPixmap,
-#  which 'QMap[int, QQuickPixmap]' gives. It is completed here, in the file
-#  of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<int, QQuickPixmap *>', which 'QMap[int, QQuickPixmap]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QQuickPixmap, 'address',
     make='ritual_map_make_QMap_int_QQuickPixmap_ptr',
     put='ritual_map_put_QMap_int_QQuickPixmap_ptr',

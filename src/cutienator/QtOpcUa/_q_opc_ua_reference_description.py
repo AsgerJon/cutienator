@@ -446,7 +446,8 @@ class QOpcUaReferenceDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaReferenceDescription::QOpcUaReferenceDescription()
     self._noteCreation(QOpcUaReferenceDescription, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN26QOpcUaReferenceDescriptionC1Ev'))
+        'QtOpcUa', 'ritual_ZN26QOpcUaReferenceDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaReferenceDescription) -> None:
@@ -469,7 +470,8 @@ class QOpcUaReferenceDescription(CuteMixin, metaclass=MetaCute):
     #      QOpcUaReferenceDescription &other)
     self._noteCreation(QOpcUaReferenceDescription, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN26QOpcUaReferenceDescriptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,7 +498,7 @@ class QOpcUaReferenceDescription(CuteMixin, metaclass=MetaCute):
 #  QOpcUaReferenceDescription, which 'QList[QOpcUaReferenceDescription]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QOpcUaReferenceDescription.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaReferenceDescription, 'value',
     make='ritual_list_make_QOpcUaReferenceDescription',
     add='ritual_list_add_QOpcUaReferenceDescription',

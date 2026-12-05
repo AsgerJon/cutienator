@@ -226,7 +226,8 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGLightmapper.BakingControl, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN15QSSGLightmapper13BakingControlC1Ev'))
+              'ritual_ZN15QSSGLightmapper13BakingControlC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGLightmapper.BakingControl) -> None:
@@ -252,7 +253,8 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
           QSSGLightmapper.BakingControl, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN15QSSGLightmapper13BakingControlC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,7 +335,8 @@ class QSSGLightmapper(CuteMixin, metaclass=MetaCute):
     #  QSSGLightmapper::QSSGLightmapper(const QSSGLightmapper &other)
     self._noteCreation(QSSGLightmapper, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGLightmapperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1601,3 +1601,36 @@ void ritual_set_16QTextEditPrivate25cursorToRestoreAfterHover(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+
+#if QT_CONFIG(scrollbar)
+#if QT_CONFIG(scrollarea)
+//  void QTextEditPrivate::init(const QString &html)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QTextEditPrivate4initERK7QString(
+    QTextEditPrivate *self,
+    const QString *html) {
+  self->init(*html);
+}
+#endif  // QT_CONFIG(scrollarea)
+#endif  // QT_CONFIG(scrollbar)
+
+#if QT_CONFIG(scrollbar)
+#if QT_CONFIG(scrollarea)
+//  void QTextEditPrivate::adjustScrollbars()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QTextEditPrivate16adjustScrollbarsEv(
+    QTextEditPrivate *self) {
+  self->adjustScrollbars();
+}
+#endif  // QT_CONFIG(scrollarea)
+#endif  // QT_CONFIG(scrollbar)
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

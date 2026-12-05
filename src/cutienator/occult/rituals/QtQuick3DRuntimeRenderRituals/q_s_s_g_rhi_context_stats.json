@@ -72,6 +72,12 @@
     "ritual_get_19QSSGRhiContextStats8layerKey": ["address", "address"],
     "ritual_set_19QSSGRhiContextStats8layerKey": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats18dynamicDataSources": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats18dynamicDataSources": [
+      "nothing", "address", "address"
     ]
   }
 }

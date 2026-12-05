@@ -262,7 +262,8 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
     """
     #  Http2::FrameWriter::FrameWriter()
     self._noteCreation(FrameWriter, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5Http211FrameWriterC1Ev'))
+        'QtNetwork', 'ritual_ZN5Http211FrameWriterC1Ev',
+    ))
 
   @overload(Http2.FrameType, Http2.FrameFlags, int)
   def __init__(
@@ -295,7 +296,9 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FrameWriter, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN5Http211FrameWriterC1ENS_9FrameTypeE6QFlagsINS_9FrameFlag'
-        'EEj', type.value, flags.value, streamID))
+        'EEj',
+        type.value, flags.value, streamID,
+    ))
 
   @overload(THIS)
   def __init__(self, other: FrameWriter) -> None:
@@ -315,7 +318,8 @@ class FrameWriter(CuteMixin, metaclass=MetaCute):
     #  Http2::FrameWriter::FrameWriter(const Http2::FrameWriter &other)
     self._noteCreation(FrameWriter, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN5Http211FrameWriterC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

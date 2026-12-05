@@ -632,7 +632,8 @@ class QSSGUserShaderAugmentation(CuteMixin, metaclass=MetaCute):
     #  QSSGUserShaderAugmentation::QSSGUserShaderAugmentation()
     self._noteCreation(QSSGUserShaderAugmentation, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN26QSSGUserShaderAugmentationC1Ev'))
+        'ritual_ZN26QSSGUserShaderAugmentationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGUserShaderAugmentation) -> None:
@@ -656,7 +657,8 @@ class QSSGUserShaderAugmentation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGUserShaderAugmentation, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGUserShaderAugmentationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

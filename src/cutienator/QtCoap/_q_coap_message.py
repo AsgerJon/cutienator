@@ -461,7 +461,8 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapMessage::QCoapMessage()
     self._noteCreation(QCoapMessage, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN12QCoapMessageC1Ev'))
+        'QtCoap', 'ritual_ZN12QCoapMessageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCoapMessage) -> None:
@@ -480,7 +481,8 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QCoapMessage::QCoapMessage(const QCoapMessage &other)
     self._noteCreation(QCoapMessage, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN12QCoapMessageC1ERKS_', self._valueOf(other)))
+        'QtCoap', 'ritual_ZN12QCoapMessageC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QCoapMessagePrivate)
   def __init__(self, dd: QCoapMessagePrivate) -> None:
@@ -501,7 +503,8 @@ class QCoapMessage(CuteMixin, metaclass=MetaCute):
     #  QCoapMessage::QCoapMessage(QCoapMessagePrivate &dd)
     self._noteCreation(QCoapMessage, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN12QCoapMessageC1ER19QCoapMessagePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

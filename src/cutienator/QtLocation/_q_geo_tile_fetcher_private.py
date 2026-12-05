@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate
+from ..QtCore import QHash, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,8 +45,8 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
   Every function of Qt's QGeoTileFetcherPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QGeoTileFetcherPrivate that Python can read are attributes, 3 in all:
-  'queue_', 'engine_', 'enabled_'; see the section 'NAMESPACE'.
+  QGeoTileFetcherPrivate that Python can read are attributes, 4 in all:
+  'queue_', 'invmap_', 'engine_', 'enabled_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +96,7 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   queue_ = Field()
+  invmap_ = Field()
   engine_ = Field()
   enabled_ = Field()
 
@@ -120,6 +121,22 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
     )
     from . import QGeoTileSpec
     return QList[QGeoTileSpec]._cuteInside(address, self)
+
+  @invmap_.GET
+  def _getInvmap_(self) -> QHash[QGeoTileSpec, QGeoTiledMapReply]:
+    """
+    Reads Qt's data member 'QHash<QGeoTileSpec, QGeoTiledMapReply *>
+    QGeoTileFetcherPrivate::invmap_' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoTileFetcherPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGeoTileSpec, QGeoTiledMapReply *>
+    #      QGeoTileFetcherPrivate::invmap_
+    address = self.uglySide.call(
+        'ritual_get_22QGeoTileFetcherPrivate7invmap_',
+    )
+    from . import QGeoTiledMapReply
+    return QHash[QGeoTileSpec, QGeoTiledMapReply]._cuteInside(address, self)
 
   @engine_.GET
   def _getEngine_(self) -> Optional[QGeoMappingManagerEngine]:
@@ -163,6 +180,28 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
     #      QGeoTileFetcherPrivate::queue_
     self.uglySide.call(
         'ritual_set_22QGeoTileFetcherPrivate6queue_', self._valueOf(value),
+    )
+
+  @invmap_.SET
+  def _setInvmap_(
+      self,
+      value: QHash[QGeoTileSpec, QGeoTiledMapReply],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGeoTileSpec, QGeoTiledMapReply *>
+    QGeoTileFetcherPrivate::invmap_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoTiledMapReply
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGeoTileSpec, QGeoTiledMapReply](value)
+    if not isinstance(value, QHash[QGeoTileSpec, QGeoTiledMapReply]):
+      raise TypeException(
+          'invmap_', value, QHash[QGeoTileSpec, QGeoTiledMapReply])
+    #  writes the data member QHash<QGeoTileSpec, QGeoTiledMapReply *>
+    #      QGeoTileFetcherPrivate::invmap_
+    self.uglySide.call(
+        'ritual_set_22QGeoTileFetcherPrivate7invmap_', self._valueOf(value),
     )
 
   @engine_.SET
@@ -218,7 +257,8 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
     """
     #  QGeoTileFetcherPrivate::QGeoTileFetcherPrivate()
     self._noteCreation(QGeoTileFetcherPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN22QGeoTileFetcherPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN22QGeoTileFetcherPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

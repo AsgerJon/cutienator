@@ -208,7 +208,8 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QSslCertificateExtension::QSslCertificateExtension()
     self._noteCreation(QSslCertificateExtension, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN24QSslCertificateExtensionC1Ev'))
+        'QtNetwork', 'ritual_ZN24QSslCertificateExtensionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslCertificateExtension) -> None:
@@ -231,7 +232,8 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
     #      QSslCertificateExtension &other)
     self._noteCreation(QSslCertificateExtension, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN24QSslCertificateExtensionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +281,7 @@ class QSslCertificateExtension(CuteMixin, metaclass=MetaCute):
 #  QSslCertificateExtension, which 'QList[QSslCertificateExtension]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QSslCertificateExtension.
-QList.createKind(
+QList.createSpecialization(
     QSslCertificateExtension, 'value',
     make='ritual_list_make_QSslCertificateExtension',
     add='ritual_list_add_QSslCertificateExtension',

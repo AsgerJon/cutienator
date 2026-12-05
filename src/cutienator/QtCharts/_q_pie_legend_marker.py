@@ -128,7 +128,8 @@ class QPieLegendMarker(QLegendMarker):
     #  QString QPieLegendMarker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16QPieLegendMarker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,8 +261,10 @@ class QPieLegendMarker(QLegendMarker):
     self._noteCreation(QPieLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16QPieLegendMarkerC1EP10QPieSeriesP9QPieSliceP7QLegendP7Q'
-        'Object', self._addressOf(series), self._addressOf(slice),
-        self._addressOf(legend), self._addressOf(parent, 'QObject')))
+        'Object',
+        self._addressOf(series), self._addressOf(slice),
+        self._addressOf(legend), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QPieLegendMarkerPrivate)
   @overload(QPieLegendMarkerPrivate, QObject)
@@ -295,7 +298,8 @@ class QPieLegendMarker(QLegendMarker):
     self._noteCreation(QPieLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16QPieLegendMarkerC1ER23QPieLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -297,7 +297,8 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlScriptString::QQmlScriptString()
     self._noteCreation(QQmlScriptString, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlScriptStringC1Ev'))
+        'QtQml', 'ritual_ZN16QQmlScriptStringC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlScriptString) -> None:
@@ -317,7 +318,8 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlScriptString::QQmlScriptString(const QQmlScriptString &a0)
     self._noteCreation(QQmlScriptString, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlScriptStringC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN16QQmlScriptStringC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str, QQmlContext, QObject)
   @overload(str, QQmlContext, NoneType)
@@ -356,7 +358,8 @@ class QQmlScriptString(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlScriptString, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN16QQmlScriptStringC1ERK7QStringP11QQmlContextP7QObject',
-        script, self._addressOf(context), self._addressOf(scope, 'QObject')))
+        script, self._addressOf(context), self._addressOf(scope, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

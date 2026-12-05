@@ -305,7 +305,8 @@ class QSvgTspan(QSvgNode):
     #  QSvgTspan::QSvgTspan(QSvgNode *parent, bool isProperTspan)
     self._noteCreation(QSvgTspan, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN9QSvgTspanC1EP8QSvgNodeb',
-        self._addressOf(parent), isProperTspan))
+        self._addressOf(parent), isProperTspan,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,7 +380,7 @@ class QSvgTspan(QSvgNode):
 #  Qt's 'QList<QSvgTspan *>': the list of QSvgTspan, which 'QList[QSvgTspan]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSvgTspan.
-QList.createKind(
+QList.createSpecialization(
     QSvgTspan, 'address',
     make='ritual_list_make_QSvgTspan_ptr',
     add='ritual_list_add_QSvgTspan_ptr',

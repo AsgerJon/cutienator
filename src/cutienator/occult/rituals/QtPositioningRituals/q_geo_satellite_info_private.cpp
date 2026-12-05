@@ -147,3 +147,28 @@ void ritual_set_24QGeoSatelliteInfoPrivate6system(
     QGeoSatelliteInfo::SatelliteSystem value) {
   self->system = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QGeoSatelliteInfo::Attribute, qreal>
+//      QGeoSatelliteInfoPrivate::doubleAttribs
+extern "C" Q_DECL_EXPORT
+QHash<QGeoSatelliteInfo::Attribute, double> *ritual_get_24QGeoSatelliteInfoPrivate13doubleAttribs(
+    QGeoSatelliteInfoPrivate *self) {
+  return &self->doubleAttribs;
+}
+
+//  writes the data member QHash<QGeoSatelliteInfo::Attribute, qreal>
+//      QGeoSatelliteInfoPrivate::doubleAttribs
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoSatelliteInfoPrivate13doubleAttribs(
+    QGeoSatelliteInfoPrivate *self,
+    const QHash<QGeoSatelliteInfo::Attribute, double> *value) {
+  self->doubleAttribs = *value;
+}

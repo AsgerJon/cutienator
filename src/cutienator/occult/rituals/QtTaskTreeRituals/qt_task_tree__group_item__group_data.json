@@ -22,6 +22,13 @@
     ],
     "ritual_set_10QtTaskTree9GroupItem9GroupData10m_iterator": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10QtTaskTree9GroupItem9GroupDataD1Ev": ["nothing", "address"],
+    "ritual_get_10QtTaskTree9GroupItem9GroupData14m_groupHandler": [
+      "address", "address"
+    ],
+    "ritual_set_10QtTaskTree9GroupItem9GroupData14m_groupHandler": [
+      "nothing", "address", "address"
     ]
   }
 }

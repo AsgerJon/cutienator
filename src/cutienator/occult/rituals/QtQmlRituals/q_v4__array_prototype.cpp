@@ -1510,3 +1510,18 @@ QV4::ReturnedValue ritual_ZN3QV414ArrayPrototype18method_get_speciesEPKNS_14Func
     int argc) {
   return QV4::ArrayPrototype::method_get_species(a0, thisObject, argv, argc);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ReturnedValue QV4::ArrayPrototype::method_sort(const FunctionObject *a0,
+//      const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV414ArrayPrototype11method_sortEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::ArrayPrototype::method_sort(a0, thisObject, argv, argc);
+}

@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMultiHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -41,6 +43,9 @@ class QQuick3DXrActionMapper(QObject):
   Every function of Qt's QQuick3DXrActionMapper that has a ritual and that
   Python can call so far, 1 name in all: 'metaObject'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuick3DXrActionMapper that Python can read are
+  attributes, 2 in all: 'm_actions', 'm_customActions'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -191,7 +196,8 @@ class QQuick3DXrActionMapper(QObject):
       self._noteCreation(
           QQuick3DXrActionMapper.HapticData, lambda: Rituals.callFrom(
               'QtQuick3DXr',
-              'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev'))
+              'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DXrActionMapper.HapticData) -> None:
@@ -217,7 +223,8 @@ class QQuick3DXrActionMapper(QObject):
           QQuick3DXrActionMapper.HapticData, lambda: Rituals.callFrom(
               'QtQuick3DXr',
               'ritual_ZN22QQuick3DXrActionMapper10HapticDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,12 +263,51 @@ class QQuick3DXrActionMapper(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrActionMapper, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_actions = Field()
+  m_customActions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actions.GET
+  def _getM_actions(self) -> QMultiHash['quint32', QQuick3DXrInputAction]:
+    """
+    Reads Qt's data member 'QMultiHash<quint32, QQuick3DXrInputAction *>
+    QQuick3DXrActionMapper::m_actions' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DXrActionMapper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<quint32, QQuick3DXrInputAction *>
+    #      QQuick3DXrActionMapper::m_actions
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DXrActionMapper9m_actions',
+    )
+    from . import QQuick3DXrInputAction
+    return QMultiHash['quint32', QQuick3DXrInputAction]._cuteInside(address, self)
+
+  @m_customActions.GET
+  def _getM_customActions(self) -> QMultiHash[str, QQuick3DXrInputAction]:
+    """
+    Reads Qt's data member 'QMultiHash<QString, QQuick3DXrInputAction *>
+    QQuick3DXrActionMapper::m_customActions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DXrActionMapper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QString, QQuick3DXrInputAction *>
+    #      QQuick3DXrActionMapper::m_customActions
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DXrActionMapper15m_customActions',
+    )
+    from . import QQuick3DXrInputAction
+    return QMultiHash[str, QQuick3DXrInputAction]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -288,6 +334,52 @@ class QQuick3DXrActionMapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actions.SET
+  def _setM_actions(
+      self,
+      value: QMultiHash['quint32', QQuick3DXrInputAction],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<quint32, QQuick3DXrInputAction *>
+    QQuick3DXrActionMapper::m_actions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DXrInputAction
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash['quint32', QQuick3DXrInputAction](value)
+    if not isinstance(value, QMultiHash['quint32', QQuick3DXrInputAction]):
+      raise TypeException(
+          'm_actions', value, QMultiHash['quint32', QQuick3DXrInputAction])
+    #  writes the data member QMultiHash<quint32, QQuick3DXrInputAction *>
+    #      QQuick3DXrActionMapper::m_actions
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrActionMapper9m_actions',
+        self._valueOf(value),
+    )
+
+  @m_customActions.SET
+  def _setM_customActions(
+      self,
+      value: QMultiHash[str, QQuick3DXrInputAction],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QString, QQuick3DXrInputAction *>
+    QQuick3DXrActionMapper::m_customActions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrInputAction
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[str, QQuick3DXrInputAction](value)
+    if not isinstance(value, QMultiHash[str, QQuick3DXrInputAction]):
+      raise TypeException(
+          'm_customActions', value, QMultiHash[str, QQuick3DXrInputAction])
+    #  writes the data member QMultiHash<QString, QQuick3DXrInputAction *>
+    #      QQuick3DXrActionMapper::m_customActions
+    self.uglySide.call(
+        'ritual_set_22QQuick3DXrActionMapper15m_customActions',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

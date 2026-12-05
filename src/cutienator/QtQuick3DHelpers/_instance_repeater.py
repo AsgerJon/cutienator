@@ -126,7 +126,8 @@ class InstanceRepeater(CuteMixin, metaclass=MetaCute):
     #  QString InstanceRepeater::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN16InstanceRepeater2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +283,8 @@ class InstanceRepeater(CuteMixin, metaclass=MetaCute):
     #  InstanceRepeater::InstanceRepeater(QQuick3DNode *parent)
     self._noteCreation(InstanceRepeater, lambda: Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN16InstanceRepeaterC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

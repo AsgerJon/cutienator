@@ -138,7 +138,8 @@ class ThreadEngineBarrier(CuteMixin, metaclass=MetaCute):
     """
     #  QtConcurrent::ThreadEngineBarrier::ThreadEngineBarrier()
     self._noteCreation(ThreadEngineBarrier, lambda: Rituals.callFrom(
-        'QtConcurrent', 'ritual_ZN12QtConcurrent19ThreadEngineBarrierC1Ev'))
+        'QtConcurrent', 'ritual_ZN12QtConcurrent19ThreadEngineBarrierC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

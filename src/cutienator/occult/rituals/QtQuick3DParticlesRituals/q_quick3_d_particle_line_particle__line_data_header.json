@@ -31,6 +31,24 @@
     ],
     "ritual_set_28QQuick3DParticleLineParticle14LineDataHeader6length": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_list_make_QQuick3DParticleLineParticle__LineDataHeader": [
+      "address"
+    ],
+    "ritual_list_add_QQuick3DParticleLineParticle__LineDataHeader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DParticleLineParticle__LineDataHeader": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DParticleLineParticle__LineDataHeader": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleLineParticle__LineDataHeader": [
+      "nothing", "address"
     ]
   }
 }

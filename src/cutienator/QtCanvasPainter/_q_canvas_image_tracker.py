@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -55,8 +55,8 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
   'insert', 'dataAmount', 'size', 'removeTemporaryResources',
   'removeTextureId', 'markTextureIdUsed', 'clear'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QCanvasImageTracker that Python can read are attributes, 5 in all:
-  'm_painterPrivate', 'm_cleanupTextures', 'm_usedTextureIDs',
+  QCanvasImageTracker that Python can read are attributes, 6 in all:
+  'm_painterPrivate', 'm_data', 'm_cleanupTextures', 'm_usedTextureIDs',
   'm_dataAmount', 'm_doingResourcesRemoval'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -116,6 +116,7 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_painterPrivate = Field()
+  m_data = Field()
   m_cleanupTextures = Field()
   m_usedTextureIDs = Field()
   m_dataAmount = Field()
@@ -140,6 +141,20 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
     )
     from . import QCanvasPainterPrivate
     return QCanvasPainterPrivate._cuteAt(address)
+
+  @m_data.GET
+  def _getM_data(self) -> QHash['qint64', QCanvasImage]:
+    """
+    Reads Qt's data member 'QHash<qint64, QCanvasImage>
+    QCanvasImageTracker::m_data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCanvasImageTracker. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<qint64, QCanvasImage>
+    #      QCanvasImageTracker::m_data
+    address = self.uglySide.call('ritual_get_19QCanvasImageTracker6m_data')
+    from . import QCanvasImage
+    return QHash['qint64', QCanvasImage]._cuteInside(address, self)
 
   @m_cleanupTextures.GET
   def _getM_cleanupTextures(self) -> QList[QCanvasImage]:
@@ -298,6 +313,24 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @m_data.SET
+  def _setM_data(self, value: QHash['qint64', QCanvasImage]) -> None:
+    """
+    Writes Qt's data member 'QHash<qint64, QCanvasImage>
+    QCanvasImageTracker::m_data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCanvasImage
+    if isinstance(value, (list, tuple)):
+      value = QHash['qint64', QCanvasImage](value)
+    if not isinstance(value, QHash['qint64', QCanvasImage]):
+      raise TypeException('m_data', value, QHash['qint64', QCanvasImage])
+    #  writes the data member QHash<qint64, QCanvasImage>
+    #      QCanvasImageTracker::m_data
+    self.uglySide.call(
+        'ritual_set_19QCanvasImageTracker6m_data', self._valueOf(value),
+    )
+
   @m_cleanupTextures.SET
   def _setM_cleanupTextures(self, value: QList[QCanvasImage]) -> None:
     """
@@ -399,7 +432,8 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImageTracker::QCanvasImageTracker()
     self._noteCreation(QCanvasImageTracker, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN19QCanvasImageTrackerC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN19QCanvasImageTrackerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCanvasImageTracker) -> None:
@@ -422,7 +456,8 @@ class QCanvasImageTracker(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QCanvasImageTracker, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN19QCanvasImageTrackerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

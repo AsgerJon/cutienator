@@ -141,7 +141,8 @@ class QQmlLocalStorage(QObject):
     #  QString QQmlLocalStorage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlLocalStorage', 'ritual_ZN16QQmlLocalStorage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +233,8 @@ class QQmlLocalStorage(QObject):
     #  QQmlLocalStorage::QQmlLocalStorage(QObject *parent)
     self._noteCreation(QQmlLocalStorage, lambda: Rituals.callFrom(
         'QtQmlLocalStorage', 'ritual_ZN16QQmlLocalStorageC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

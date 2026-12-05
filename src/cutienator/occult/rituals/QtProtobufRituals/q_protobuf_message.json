@@ -47,6 +47,12 @@
     "ritual_ZNK16QProtobufMessage6d_funcEv": ["address", "address"],
     "ritual_ZNK16QProtobufMessage19unknownFieldNumbersEv": [
       "address", "address"
+    ],
+    "ritual_ZN16QProtobufMessage15constructByNameERK7QString": [
+      "address", "text"
+    ],
+    "ritual_drop_QProtobufMessage__QProtobufMessagePointer": [
+      "nothing", "address"
     ]
   }
 }

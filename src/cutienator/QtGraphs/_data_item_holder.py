@@ -234,7 +234,8 @@ class DataItemHolder(CuteMixin, metaclass=MetaCute):
     """
     #  DataItemHolder::DataItemHolder()
     self._noteCreation(DataItemHolder, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN14DataItemHolderC1Ev'))
+        'QtGraphs', 'ritual_ZN14DataItemHolderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DataItemHolder) -> None:
@@ -253,8 +254,8 @@ class DataItemHolder(CuteMixin, metaclass=MetaCute):
     """
     #  DataItemHolder::DataItemHolder(const DataItemHolder &other)
     self._noteCreation(DataItemHolder, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN14DataItemHolderC1ERKS_',
-        self._valueOf(other)))
+        'QtGraphs', 'ritual_ZN14DataItemHolderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,7 +281,7 @@ class DataItemHolder(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DataItemHolder>': the list of DataItemHolder, which
 #  'QList[DataItemHolder]' gives. It is made here, so that there is one as
 #  soon as there can be a DataItemHolder.
-QList.createKind(
+QList.createSpecialization(
     DataItemHolder, 'value',
     make='ritual_list_make_DataItemHolder',
     add='ritual_list_add_DataItemHolder',

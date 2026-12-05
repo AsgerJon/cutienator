@@ -295,7 +295,8 @@ class QRenderTargetOutputPrivate(Qt3DCore.QNodePrivate):
     #  Qt3DRender::QRenderTargetOutputPrivate::QRenderTargetOutputPrivate()
     self._noteCreation(QRenderTargetOutputPrivate, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender26QRenderTargetOutputPrivateC1Ev'))
+        'ritual_ZN10Qt3DRender26QRenderTargetOutputPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

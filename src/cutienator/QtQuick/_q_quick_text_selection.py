@@ -180,7 +180,8 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
     #  QString QQuickTextSelection::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickTextSelection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -699,7 +700,8 @@ class QQuickTextSelection(QObject, QQmlParserStatus):
     #  QQuickTextSelection::QQuickTextSelection(QObject *parent)
     self._noteCreation(QQuickTextSelection, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickTextSelectionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

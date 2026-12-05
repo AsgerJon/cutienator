@@ -133,7 +133,8 @@ class QGraphTransition(QObject, QQmlParserStatus):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QGraphTransition5clearEP16QQmlListPropertyI7QObjectE',
-        a0)
+        a0,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

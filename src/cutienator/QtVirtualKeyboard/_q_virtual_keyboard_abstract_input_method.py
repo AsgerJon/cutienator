@@ -167,7 +167,8 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN35QVirtualKeyboardAbstractInputMethod2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,8 +313,8 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
                ('int', 'number', ''),
                ('int', 'enum',
                 'QtVirtualKeyboard:QVirtualKeyboardInputEngine.PatternRecognitionMode'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'traceEnd': (
@@ -587,8 +588,9 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
         QVirtualKeyboardAbstractInputMethod, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
             'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1ER42QVirtualKe'
-            'yboardAbstractInputMethodPrivateP7QObject', self._addressOf(dd),
-            self._addressOf(parent, 'QObject')))
+            'yboardAbstractInputMethodPrivateP7QObject',
+            self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        ))
 
   @overload()
   @overload(QObject)
@@ -615,7 +617,8 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
         QVirtualKeyboardAbstractInputMethod, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
             'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

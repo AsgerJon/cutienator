@@ -2929,7 +2929,9 @@ class QSSGRenderDefaultMaterial(QSSGRenderGraphObject):
     self._noteCreation(QSSGRenderDefaultMaterial, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGRenderDefaultMaterialC1EN21QSSGRenderGraphObject4Ty'
-        'peE', type.value))
+        'peE',
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

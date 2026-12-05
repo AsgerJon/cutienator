@@ -13,6 +13,7 @@
     ],
     "ritual_get_18QBinaryJsonPrivate9ConstData5alloc": [
       "unsigned int", "address"
-    ]
+    ],
+    "ritual_ZNK18QBinaryJsonPrivate9ConstData7isValidEv": ["bool", "address"]
   }
 }

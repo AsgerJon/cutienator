@@ -33,6 +33,10 @@
       "nothing", "address", "int"
     ],
     "ritual_get_13QSpiMatchRule6invert": ["bool", "address"],
-    "ritual_set_13QSpiMatchRule6invert": ["nothing", "address", "bool"]
+    "ritual_set_13QSpiMatchRule6invert": ["nothing", "address", "bool"],
+    "ritual_get_13QSpiMatchRule10attributes": ["address", "address"],
+    "ritual_set_13QSpiMatchRule10attributes": [
+      "nothing", "address", "address"
+    ]
   }
 }

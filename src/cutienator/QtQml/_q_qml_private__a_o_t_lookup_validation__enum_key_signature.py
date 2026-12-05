@@ -209,7 +209,8 @@ class EnumKeySignature(CuteMixin, metaclass=MetaCute):
     #  QQmlPrivate::AOTLookupValidation::EnumKeySignature::EnumKeySignature()
     self._noteCreation(EnumKeySignature, lambda: Rituals.callFrom(
         'QtQml',
-        'ritual_ZN11QQmlPrivate19AOTLookupValidation16EnumKeySignatureC1Ev'))
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation16EnumKeySignatureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: EnumKeySignature) -> None:
@@ -236,7 +237,9 @@ class EnumKeySignature(CuteMixin, metaclass=MetaCute):
     self._noteCreation(EnumKeySignature, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidation16EnumKeySignatureC1ERK'
-        'S1_', self._valueOf(other)))
+        'S1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

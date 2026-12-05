@@ -125,8 +125,10 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QUtf3216convertToUnicodeEP5QChar14QByteArrayViewPN20QStr'
-        'ingConverterBase5StateE14DataEndianness', CuteMixin._addressOf(out),
-        CuteMixin._valueOf(in_), state, endian.value)
+        'ingConverterBase5StateE14DataEndianness',
+        CuteMixin._addressOf(out), CuteMixin._valueOf(in_), state,
+        endian.value,
+    )
     from . import QChar
     return QChar._cuteAt(address)
 
@@ -173,8 +175,9 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QUtf3216convertToUnicodeE14QByteArrayViewPN20QStringConv'
-        'erterBase5StateE14DataEndianness', CuteMixin._valueOf(in_), state,
-        endian.value)
+        'erterBase5StateE14DataEndianness',
+        CuteMixin._valueOf(in_), state, endian.value,
+    )
 
   @staticmethod
   @overload(str, int)
@@ -218,7 +221,9 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QUtf3218convertFromUnicodeE11QStringViewPN20QStringConve'
-        'rterBase5StateE14DataEndianness', in_, state, endian.value)
+        'rterBase5StateE14DataEndianness',
+        in_, state, endian.value,
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -271,8 +276,9 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QUtf3218convertFromUnicodeEPc11QStringViewPN20QStringCon'
-        'verterBase5StateE14DataEndianness', out[0], in_, state,
-        endian.value)
+        'verterBase5StateE14DataEndianness',
+        out[0], in_, state, endian.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,7 +341,8 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
     """
     #  QUtf32::QUtf32()
     self._noteCreation(QUtf32, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QUtf32C1Ev'))
+        'QtCore', 'ritual_ZN6QUtf32C1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUtf32) -> None:
@@ -354,7 +361,8 @@ class QUtf32(CuteMixin, metaclass=MetaCute):
     """
     #  QUtf32::QUtf32(const QUtf32 &other)
     self._noteCreation(QUtf32, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QUtf32C1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN6QUtf32C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

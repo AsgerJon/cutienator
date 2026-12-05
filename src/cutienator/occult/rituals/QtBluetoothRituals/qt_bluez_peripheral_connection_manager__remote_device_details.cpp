@@ -71,3 +71,19 @@ void ritual_set_34QtBluezPeripheralConnectionManager19RemoteDeviceDetails3mtu(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(bluez)
+
+//  QtBluezPeripheralConnectionManager::RemoteDeviceDetails::~RemoteDeviceDet
+//      ails()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceDetailsD1Ev(
+    QtBluezPeripheralConnectionManager::RemoteDeviceDetails *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(bluez)

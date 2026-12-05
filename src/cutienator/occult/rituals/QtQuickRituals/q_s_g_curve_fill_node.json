@@ -132,6 +132,12 @@
     ],
     "ritual_set_16QSGCurveFillNode24m_useStandardDerivatives": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGCurveFillNode18m_uncookedVertexes": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGCurveFillNode18m_uncookedVertexes": [
+      "nothing", "address", "address"
     ]
   }
 }

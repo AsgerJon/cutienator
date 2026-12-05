@@ -38,6 +38,8 @@
     ],
     "ritual_own_ZN18QQuickDayOfWeekRow13paddingChangeERK9QMarginsFS2_": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZNK18QQuickDayOfWeekRow6sourceEv": ["address", "address"],
+    "ritual_ZNK18QQuickDayOfWeekRow8delegateEv": ["address", "address"]
   }
 }

@@ -77,3 +77,18 @@ void ritual_set_17QTextHtmlImporter14RowColSpanInfo7colSpan(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  QTextHtmlImporter::RowColSpanInfo::~RowColSpanInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QTextHtmlImporter14RowColSpanInfoD1Ev(
+    QTextHtmlImporter::RowColSpanInfo *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

@@ -656,7 +656,8 @@ class UiPropertyAttributes(QQmlJS.AST.Node):
     #  QQmlJS::AST::UiPropertyAttributes::UiPropertyAttributes()
     self._noteCreation(UiPropertyAttributes, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST20UiPropertyAttributesC1Ev',
-        self._addressOf(pool)))
+        self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

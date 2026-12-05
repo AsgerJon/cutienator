@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 from . import QtQuick3DXr
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,10 +62,10 @@ class QQuick3DXrAnchorManager(QObject):
   'setupSpatialAnchor', 'anchorAdded', 'anchorRemoved', 'anchorUpdated',
   'sceneCaptureCompleted'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQuick3DXrAnchorManager that Python can read are attributes, 5 in all:
-  'm_planeDetectionProvider', 'm_anchors', 'm_requestedAnchorType',
-  'm_isInitialized', 'm_isPlaneDetectionSupported'; see the section
-  'NAMESPACE'.
+  QQuick3DXrAnchorManager that Python can read are attributes, 6 in all:
+  'm_planeDetectionProvider', 'm_anchors', 'm_anchorsByUuid',
+  'm_requestedAnchorType', 'm_isInitialized', 'm_isPlaneDetectionSupported';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,7 +164,8 @@ class QQuick3DXrAnchorManager(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQuick3DXr', 'ritual_ZN23QQuick3DXrAnchorManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QQuick3DXrAnchorManager]:
@@ -184,7 +185,8 @@ class QQuick3DXrAnchorManager(QObject):
     """
     #  QQuick3DXrAnchorManager *QQuick3DXrAnchorManager::instance()
     address = Rituals.callFrom(
-        'QtQuick3DXr', 'ritual_ZN23QQuick3DXrAnchorManager8instanceEv')
+        'QtQuick3DXr', 'ritual_ZN23QQuick3DXrAnchorManager8instanceEv',
+    )
     return QQuick3DXrAnchorManager._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +215,7 @@ class QQuick3DXrAnchorManager(QObject):
   #  changed has no function writing it, and writing it is refused.
   m_planeDetectionProvider = Field()
   m_anchors = Field()
+  m_anchorsByUuid = Field()
   m_requestedAnchorType = Field()
   m_isInitialized = Field()
   m_isPlaneDetectionSupported = Field()
@@ -250,6 +253,22 @@ class QQuick3DXrAnchorManager(QObject):
     )
     from . import QQuick3DXrSpatialAnchor
     return QList[QQuick3DXrSpatialAnchor]._cuteInside(address, self)
+
+  @m_anchorsByUuid.GET
+  def _getM_anchorsByUuid(self) -> QHash[QUuid, QQuick3DXrSpatialAnchor]:
+    """
+    Reads Qt's data member 'QHash<QUuid, QQuick3DXrSpatialAnchor *>
+    QQuick3DXrAnchorManager::m_anchorsByUuid' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DXrAnchorManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QUuid, QQuick3DXrSpatialAnchor *>
+    #      QQuick3DXrAnchorManager::m_anchorsByUuid
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrAnchorManager15m_anchorsByUuid',
+    )
+    from . import QQuick3DXrSpatialAnchor
+    return QHash[QUuid, QQuick3DXrSpatialAnchor]._cuteInside(address, self)
 
   @m_requestedAnchorType.GET
   def _getM_requestedAnchorType(self) -> AnchorType:
@@ -383,6 +402,29 @@ class QQuick3DXrAnchorManager(QObject):
     #      QQuick3DXrAnchorManager::m_anchors
     self.uglySide.call(
         'ritual_set_23QQuick3DXrAnchorManager9m_anchors',
+        self._valueOf(value),
+    )
+
+  @m_anchorsByUuid.SET
+  def _setM_anchorsByUuid(
+      self,
+      value: QHash[QUuid, QQuick3DXrSpatialAnchor],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QUuid, QQuick3DXrSpatialAnchor *>
+    QQuick3DXrAnchorManager::m_anchorsByUuid'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrSpatialAnchor
+    if isinstance(value, (list, tuple)):
+      value = QHash[QUuid, QQuick3DXrSpatialAnchor](value)
+    if not isinstance(value, QHash[QUuid, QQuick3DXrSpatialAnchor]):
+      raise TypeException(
+          'm_anchorsByUuid', value, QHash[QUuid, QQuick3DXrSpatialAnchor])
+    #  writes the data member QHash<QUuid, QQuick3DXrSpatialAnchor *>
+    #      QQuick3DXrAnchorManager::m_anchorsByUuid
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrAnchorManager15m_anchorsByUuid',
         self._valueOf(value),
     )
 

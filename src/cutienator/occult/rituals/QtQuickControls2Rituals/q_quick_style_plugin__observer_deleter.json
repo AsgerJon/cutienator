@@ -8,6 +8,9 @@
     "ritual_ZN17QQuickStylePlugin15ObserverDeleterclEP25QQuickThemeChangeObserver": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev": ["address"]
+    "ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev": ["address"],
+    "ritual_ZN17QQuickStylePlugin15ObserverDeleterD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

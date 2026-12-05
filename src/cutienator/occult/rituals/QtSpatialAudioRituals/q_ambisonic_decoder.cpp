@@ -346,3 +346,28 @@ void ritual_set_17QAmbisonicDecoder13reverbFactors(
     const float *value) {
   self->reverbFactors = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QAmbisonicDecoder::processBuffer(QSpan<const float *> input,
+//      QSpan<float> output)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QAmbisonicDecoder13processBufferE5QSpanIPKfLm18446744073709551615EES0_IfLm18446744073709551615EE(
+    QAmbisonicDecoder *self,
+    const QSpan<const float *> *input,
+    const QSpan<float> *output) {
+  self->processBuffer(*input, *output);
+}
+
+//  void QAmbisonicDecoder::processBufferWithReverb(QSpan<const float *>
+//      input, QSpan<const float *, 2> reverb, QSpan<float> output)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QAmbisonicDecoder23processBufferWithReverbE5QSpanIPKfLm18446744073709551615EES0_IS2_Lm2EES0_IfLm18446744073709551615EE(
+    QAmbisonicDecoder *self,
+    const QSpan<const float *> *input,
+    const QSpan<const float *, 2> *reverb,
+    const QSpan<float> *output) {
+  self->processBufferWithReverb(*input, *reverb, *output);
+}

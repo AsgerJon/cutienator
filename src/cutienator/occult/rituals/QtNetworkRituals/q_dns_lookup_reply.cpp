@@ -267,3 +267,38 @@ void ritual_set_15QDnsLookupReply11textRecords(
 
 #endif  // QT_CONFIG(dnslookup)
 #endif  // QT_CONFIG(dnslookup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtNetwork/qsslconfiguration.h>
+
+#if QT_CONFIG(dnslookup)
+#if QT_CONFIG(dnslookup)
+
+#if QT_CONFIG(ssl)
+//  reads the data member std::optional<QSslConfiguration>
+//      QDnsLookupReply::sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_15QDnsLookupReply16sslConfiguration(
+    QDnsLookupReply *self) {
+  return [](std::optional<QSslConfiguration> given) -> QSslConfiguration * {
+    return given ? new QSslConfiguration(std::move(*given)) : nullptr;
+  }(self->sslConfiguration);
+}
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
+//  writes the data member std::optional<QSslConfiguration>
+//      QDnsLookupReply::sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDnsLookupReply16sslConfiguration(
+    QDnsLookupReply *self,
+    const QSslConfiguration *value) {
+  self->sslConfiguration = value ? std::optional<QSslConfiguration>(*value) : std::optional<QSslConfiguration>();
+}
+#endif  // QT_CONFIG(ssl)
+
+#endif  // QT_CONFIG(dnslookup)
+#endif  // QT_CONFIG(dnslookup)

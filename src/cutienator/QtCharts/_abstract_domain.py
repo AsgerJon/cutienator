@@ -174,7 +174,8 @@ class AbstractDomain(QObject):
     #  QString AbstractDomain::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14AbstractDomain2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(float, float, int)
@@ -219,7 +220,8 @@ class AbstractDomain(QObject):
     Rituals.callFrom(
         'QtCharts', 'ritual_ZN14AbstractDomain16looseNiceNumbersERdS0_Ri',
         ctypes.addressof(min), ctypes.addressof(max),
-        ctypes.addressof(ticksCount))
+        ctypes.addressof(ticksCount),
+    )
     return min.value, max.value, ticksCount.value
 
   @staticmethod
@@ -241,7 +243,8 @@ class AbstractDomain(QObject):
     """
     #  qreal AbstractDomain::niceNumber(qreal x, bool ceiling)
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14AbstractDomain10niceNumberEdb', x, ceiling)
+        'QtCharts', 'ritual_ZN14AbstractDomain10niceNumberEdb', x, ceiling,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1075,7 +1078,8 @@ class AbstractDomain(QObject):
     #  AbstractDomain::AbstractDomain(QObject *object)
     self._noteCreation(AbstractDomain, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14AbstractDomainC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

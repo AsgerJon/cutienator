@@ -265,7 +265,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
       #  QSGRhiSupport::RhiCreateResult::RhiCreateResult()
       self._noteCreation(
           QSGRhiSupport.RhiCreateResult, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN13QSGRhiSupport15RhiCreateResultC1Ev'))
+              'QtQuick', 'ritual_ZN13QSGRhiSupport15RhiCreateResultC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGRhiSupport.RhiCreateResult) -> None:
@@ -290,7 +291,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGRhiSupport.RhiCreateResult, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN13QSGRhiSupport15RhiCreateResultC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,7 +335,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRhiSupport *QSGRhiSupport::instance_internal()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGRhiSupport17instance_internalEv')
+        'QtQuick', 'ritual_ZN13QSGRhiSupport17instance_internalEv',
+    )
     return QSGRhiSupport._cuteAt(address)
 
   @staticmethod
@@ -352,7 +355,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRhiSupport *QSGRhiSupport::instance()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGRhiSupport8instanceEv')
+        'QtQuick', 'ritual_ZN13QSGRhiSupport8instanceEv',
+    )
     return QSGRhiSupport._cuteAt(address)
 
   @staticmethod
@@ -379,7 +383,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     #  int QSGRhiSupport::chooseSampleCount(int samples, QRhi *rhi)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QSGRhiSupport17chooseSampleCountEiP4QRhi',
-        samples, CuteMixin._addressOf(rhi))
+        samples, CuteMixin._addressOf(rhi),
+    )
 
   @staticmethod
   @overload(QWindow, QRhi)
@@ -413,7 +418,9 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN13QSGRhiSupport33chooseSampleCountForWindowWithRhiEP7QWin'
-        'dowP4QRhi', CuteMixin._addressOf(window), CuteMixin._addressOf(rhi))
+        'dowP4QRhi',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(rhi),
+    )
 
   @staticmethod
   @overload(QRhi, QRhiCommandBuffer)
@@ -466,8 +473,10 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN13QSGRhiSupport26grabAndBlockInCurrentFrameEP4QRhiP17QRhi'
-        'CommandBufferP11QRhiTexture', CuteMixin._addressOf(rhi),
-        CuteMixin._addressOf(cb), CuteMixin._addressOf(src))
+        'CommandBufferP11QRhiTexture',
+        CuteMixin._addressOf(rhi), CuteMixin._addressOf(cb),
+        CuteMixin._addressOf(src),
+    )
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
 
@@ -480,7 +489,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     """
     #  void QSGRhiSupport::checkEnvQSgInfo()
     Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGRhiSupport15checkEnvQSgInfoEv')
+        'QtQuick', 'ritual_ZN13QSGRhiSupport15checkEnvQSgInfoEv',
+    )
 
   @staticmethod
   @overload(int, int)
@@ -521,7 +531,9 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     return QRhiTexture.Format(Rituals.callFrom(
         'QtQuick',
         'ritual_ZN13QSGRhiSupport24toRhiTextureFormatFromGLEjP6QFlagsIN11QR'
-        'hiTexture4FlagEE', format, flags))
+        'hiTexture4FlagEE',
+        format, flags,
+    ))
 
   @staticmethod
   @overload(int, int)
@@ -562,7 +574,9 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     return QRhiTexture.Format(Rituals.callFrom(
         'QtQuick',
         'ritual_ZN13QSGRhiSupport28toRhiTextureFormatFromVulkanEjP6QFlagsIN'
-        '11QRhiTexture4FlagEE', format, flags))
+        '11QRhiTexture4FlagEE',
+        format, flags,
+    ))
 
   @staticmethod
   @overload(int, int)
@@ -603,7 +617,9 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     return QRhiTexture.Format(Rituals.callFrom(
         'QtQuick',
         'ritual_ZN13QSGRhiSupport27toRhiTextureFormatFromMetalEjP6QFlagsIN1'
-        '1QRhiTexture4FlagEE', format, flags))
+        '1QRhiTexture4FlagEE',
+        format, flags,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -851,7 +867,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRhiSupport::QSGRhiSupport()
     self._noteCreation(QSGRhiSupport, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGRhiSupportC1Ev'))
+        'QtQuick', 'ritual_ZN13QSGRhiSupportC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGRhiSupport) -> None:
@@ -870,7 +887,8 @@ class QSGRhiSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRhiSupport::QSGRhiSupport(const QSGRhiSupport &other)
     self._noteCreation(QSGRhiSupport, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGRhiSupportC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN13QSGRhiSupportC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

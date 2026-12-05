@@ -22,9 +22,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtGui import QColor, QRhiRenderPassDescriptor
   from ..QtGui import QRhiResourceUpdateBatch, QRhiShaderResourceBindings
@@ -62,48 +63,20 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGDebugDrawSystem that has a ritual and that
-  Python can call so far, 10 names in all: 'hasContent', 'drawLine',
+  Python can call so far, 12 names in all: 'hasContent', 'drawLine',
   'drawBounds', 'drawPoint', 'prepareGeometry', 'recordRenderDebugObjects',
-  'setEnabled', 'isEnabled', 'levelOfDetailColor', 'debugNormals'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGDebugDrawSystem that Python can read are attributes, 3 in all:
-  'm_indexSize', 'm_pointsSize', 'modes'; see the section 'NAMESPACE'.
+  'setEnabled', 'isEnabled', 'generateLine', 'generateBox',
+  'levelOfDetailColor', 'debugNormals'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QSSGDebugDrawSystem that Python
+  can read are attributes, 9 in all: 'm_indexSize', 'm_pointsSize',
+  'm_persistentLines', 'm_lines', 'm_persistentBounds', 'm_bounds',
+  'm_persistentPoints', 'm_points', 'modes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGDebugDrawSystem::~QSSGDebugDrawSystem()': the destructor:
     Python never removes a C++ QSSGDebugDrawSystem.
-  - Qt's 'void QSSGDebugDrawSystem::generateLine(const LineData &line,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
-    'QVector<QSSGDebugDrawSystem::VertexData>', which has no cute class yet.
-  - Qt's 'void QSSGDebugDrawSystem::generateBox(const BoundsData &bounds,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
-    'QVector<QSSGDebugDrawSystem::VertexData>', which has no cute class yet.
-  - Qt's 'reads the data member QVector<LineData>
-    QSSGDebugDrawSystem::m_persistentLines': a list of
-    'QSSGDebugDrawSystem::LineData', whose class has no rituals of that list,
-    so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<LineData>
-    QSSGDebugDrawSystem::m_lines': a list of 'QSSGDebugDrawSystem::LineData',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
-  - Qt's 'reads the data member QVector<BoundsData>
-    QSSGDebugDrawSystem::m_persistentBounds': a list of
-    'QSSGDebugDrawSystem::BoundsData', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<BoundsData>
-    QSSGDebugDrawSystem::m_bounds': a list of
-    'QSSGDebugDrawSystem::BoundsData', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<VertexData>
-    QSSGDebugDrawSystem::m_persistentPoints': a list of
-    'QSSGDebugDrawSystem::VertexData', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<VertexData>
-    QSSGDebugDrawSystem::m_points': a list of
-    'QSSGDebugDrawSystem::VertexData', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -121,9 +94,6 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGDebugDrawSystem.
-  - Each name of Qt's QSSGDebugDrawSystem that has no cute function yet,
-    'generateBox', 'generateLine', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGDebugDrawSystem, each a class in here as
@@ -328,7 +298,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGDebugDrawSystem.BoundsData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGDebugDrawSystem10BoundsDataC1Ev'))
+              'ritual_ZN19QSSGDebugDrawSystem10BoundsDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGDebugDrawSystem.BoundsData) -> None:
@@ -354,7 +325,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
           QSSGDebugDrawSystem.BoundsData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGDebugDrawSystem10BoundsDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,6 +347,19 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGDebugDrawSystem::BoundsData>': the list of
+  #  QSSGDebugDrawSystem::BoundsData, which 'QList[BoundsData]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QSSGDebugDrawSystem::BoundsData.
+  QList.createSpecialization(
+      BoundsData, 'value',
+      make='ritual_list_make_QSSGDebugDrawSystem__BoundsData',
+      add='ritual_list_add_QSSGDebugDrawSystem__BoundsData',
+      size='ritual_list_size_QSSGDebugDrawSystem__BoundsData',
+      at='ritual_list_at_QSSGDebugDrawSystem__BoundsData',
+      drop='ritual_list_drop_QSSGDebugDrawSystem__BoundsData',
+  )
 
   class LineData(CuteMixin, metaclass=MetaCute):
     """
@@ -593,7 +578,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGDebugDrawSystem.LineData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGDebugDrawSystem8LineDataC1Ev'))
+              'ritual_ZN19QSSGDebugDrawSystem8LineDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGDebugDrawSystem.LineData) -> None:
@@ -619,7 +605,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
           QSSGDebugDrawSystem.LineData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGDebugDrawSystem8LineDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,6 +627,19 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGDebugDrawSystem::LineData>': the list of
+  #  QSSGDebugDrawSystem::LineData, which 'QList[LineData]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QSSGDebugDrawSystem::LineData.
+  QList.createSpecialization(
+      LineData, 'value',
+      make='ritual_list_make_QSSGDebugDrawSystem__LineData',
+      add='ritual_list_add_QSSGDebugDrawSystem__LineData',
+      size='ritual_list_size_QSSGDebugDrawSystem__LineData',
+      at='ritual_list_at_QSSGDebugDrawSystem__LineData',
+      drop='ritual_list_drop_QSSGDebugDrawSystem__LineData',
+  )
 
   class VertexData(CuteMixin, metaclass=MetaCute):
     """
@@ -828,7 +828,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGDebugDrawSystem.VertexData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGDebugDrawSystem10VertexDataC1Ev'))
+              'ritual_ZN19QSSGDebugDrawSystem10VertexDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGDebugDrawSystem.VertexData) -> None:
@@ -854,7 +855,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
           QSSGDebugDrawSystem.VertexData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGDebugDrawSystem10VertexDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -875,6 +877,19 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGDebugDrawSystem::VertexData>': the list of
+  #  QSSGDebugDrawSystem::VertexData, which 'QList[VertexData]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QSSGDebugDrawSystem::VertexData.
+  QList.createSpecialization(
+      VertexData, 'value',
+      make='ritual_list_make_QSSGDebugDrawSystem__VertexData',
+      add='ritual_list_add_QSSGDebugDrawSystem__VertexData',
+      size='ritual_list_size_QSSGDebugDrawSystem__VertexData',
+      at='ritual_list_at_QSSGDebugDrawSystem__VertexData',
+      drop='ritual_list_drop_QSSGDebugDrawSystem__VertexData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -904,7 +919,9 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     #  QColor QSSGDebugDrawSystem::levelOfDetailColor(quint32 lod)
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN19QSSGDebugDrawSystem18levelOfDetailColorEj', lod)
+        'ritual_ZN19QSSGDebugDrawSystem18levelOfDetailColorEj',
+        lod,
+    )
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -928,6 +945,12 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   m_indexSize = Field()
   m_pointsSize = Field()
+  m_persistentLines = Field()
+  m_lines = Field()
+  m_persistentBounds = Field()
+  m_bounds = Field()
+  m_persistentPoints = Field()
+  m_points = Field()
   modes = Field()
 
   #  Virtual Variables
@@ -955,6 +978,89 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_19QSSGDebugDrawSystem12m_pointsSize',
     )
+
+  @m_persistentLines.GET
+  def _getM_persistentLines(self) -> QList[LineData]:
+    """
+    Reads Qt's data member 'QVector<QSSGDebugDrawSystem::LineData>
+    QSSGDebugDrawSystem::m_persistentLines' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGDebugDrawSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<LineData>
+    #      QSSGDebugDrawSystem::m_persistentLines
+    address = self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem17m_persistentLines',
+    )
+    return QList[QSSGDebugDrawSystem.LineData]._cuteInside(address, self)
+
+  @m_lines.GET
+  def _getM_lines(self) -> QList[LineData]:
+    """
+    Reads Qt's data member 'QVector<QSSGDebugDrawSystem::LineData>
+    QSSGDebugDrawSystem::m_lines' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGDebugDrawSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<LineData> QSSGDebugDrawSystem::m_lines
+    address = self.uglySide.call('ritual_get_19QSSGDebugDrawSystem7m_lines')
+    return QList[QSSGDebugDrawSystem.LineData]._cuteInside(address, self)
+
+  @m_persistentBounds.GET
+  def _getM_persistentBounds(self) -> QList[BoundsData]:
+    """
+    Reads Qt's data member 'QVector<QSSGDebugDrawSystem::BoundsData>
+    QSSGDebugDrawSystem::m_persistentBounds' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGDebugDrawSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<BoundsData>
+    #      QSSGDebugDrawSystem::m_persistentBounds
+    address = self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem18m_persistentBounds',
+    )
+    return QList[QSSGDebugDrawSystem.BoundsData]._cuteInside(address, self)
+
+  @m_bounds.GET
+  def _getM_bounds(self) -> QList[BoundsData]:
+    """
+    Reads Qt's data member 'QVector<QSSGDebugDrawSystem::BoundsData>
+    QSSGDebugDrawSystem::m_bounds' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGDebugDrawSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<BoundsData>
+    #      QSSGDebugDrawSystem::m_bounds
+    address = self.uglySide.call('ritual_get_19QSSGDebugDrawSystem8m_bounds')
+    return QList[QSSGDebugDrawSystem.BoundsData]._cuteInside(address, self)
+
+  @m_persistentPoints.GET
+  def _getM_persistentPoints(self) -> QList[VertexData]:
+    """
+    Reads Qt's data member 'QVector<QSSGDebugDrawSystem::VertexData>
+    QSSGDebugDrawSystem::m_persistentPoints' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGDebugDrawSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<VertexData>
+    #      QSSGDebugDrawSystem::m_persistentPoints
+    address = self.uglySide.call(
+        'ritual_get_19QSSGDebugDrawSystem18m_persistentPoints',
+    )
+    return QList[QSSGDebugDrawSystem.VertexData]._cuteInside(address, self)
+
+  @m_points.GET
+  def _getM_points(self) -> QList[VertexData]:
+    """
+    Reads Qt's data member 'QVector<QSSGDebugDrawSystem::VertexData>
+    QSSGDebugDrawSystem::m_points' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGDebugDrawSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<VertexData>
+    #      QSSGDebugDrawSystem::m_points
+    address = self.uglySide.call('ritual_get_19QSSGDebugDrawSystem8m_points')
+    return QList[QSSGDebugDrawSystem.VertexData]._cuteInside(address, self)
 
   @modes.GET
   def _getModes(self) -> int:
@@ -1035,6 +1141,116 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
         'ritual_set_19QSSGDebugDrawSystem12m_pointsSize', value,
     )
 
+  @m_persistentLines.SET
+  def _setM_persistentLines(self, value: QList[LineData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGDebugDrawSystem::LineData>
+    QSSGDebugDrawSystem::m_persistentLines'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGDebugDrawSystem.LineData](value)
+    if not isinstance(value, QList[QSSGDebugDrawSystem.LineData]):
+      raise TypeException(
+          'm_persistentLines', value, QList[QSSGDebugDrawSystem.LineData])
+    #  writes the data member QVector<LineData>
+    #      QSSGDebugDrawSystem::m_persistentLines
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem17m_persistentLines',
+        self._valueOf(value),
+    )
+
+  @m_lines.SET
+  def _setM_lines(self, value: QList[LineData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGDebugDrawSystem::LineData>
+    QSSGDebugDrawSystem::m_lines'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGDebugDrawSystem.LineData](value)
+    if not isinstance(value, QList[QSSGDebugDrawSystem.LineData]):
+      raise TypeException(
+          'm_lines', value, QList[QSSGDebugDrawSystem.LineData])
+    #  writes the data member QVector<LineData> QSSGDebugDrawSystem::m_lines
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem7m_lines', self._valueOf(value),
+    )
+
+  @m_persistentBounds.SET
+  def _setM_persistentBounds(self, value: QList[BoundsData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGDebugDrawSystem::BoundsData>
+    QSSGDebugDrawSystem::m_persistentBounds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGDebugDrawSystem.BoundsData](value)
+    if not isinstance(value, QList[QSSGDebugDrawSystem.BoundsData]):
+      raise TypeException(
+          'm_persistentBounds', value, QList[QSSGDebugDrawSystem.BoundsData])
+    #  writes the data member QVector<BoundsData>
+    #      QSSGDebugDrawSystem::m_persistentBounds
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem18m_persistentBounds',
+        self._valueOf(value),
+    )
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QList[BoundsData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGDebugDrawSystem::BoundsData>
+    QSSGDebugDrawSystem::m_bounds'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGDebugDrawSystem.BoundsData](value)
+    if not isinstance(value, QList[QSSGDebugDrawSystem.BoundsData]):
+      raise TypeException(
+          'm_bounds', value, QList[QSSGDebugDrawSystem.BoundsData])
+    #  writes the data member QVector<BoundsData>
+    #      QSSGDebugDrawSystem::m_bounds
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem8m_bounds', self._valueOf(value),
+    )
+
+  @m_persistentPoints.SET
+  def _setM_persistentPoints(self, value: QList[VertexData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGDebugDrawSystem::VertexData>
+    QSSGDebugDrawSystem::m_persistentPoints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGDebugDrawSystem.VertexData](value)
+    if not isinstance(value, QList[QSSGDebugDrawSystem.VertexData]):
+      raise TypeException(
+          'm_persistentPoints', value, QList[QSSGDebugDrawSystem.VertexData])
+    #  writes the data member QVector<VertexData>
+    #      QSSGDebugDrawSystem::m_persistentPoints
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem18m_persistentPoints',
+        self._valueOf(value),
+    )
+
+  @m_points.SET
+  def _setM_points(self, value: QList[VertexData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGDebugDrawSystem::VertexData>
+    QSSGDebugDrawSystem::m_points'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGDebugDrawSystem.VertexData](value)
+    if not isinstance(value, QList[QSSGDebugDrawSystem.VertexData]):
+      raise TypeException(
+          'm_points', value, QList[QSSGDebugDrawSystem.VertexData])
+    #  writes the data member QVector<VertexData>
+    #      QSSGDebugDrawSystem::m_points
+    self.uglySide.call(
+        'ritual_set_19QSSGDebugDrawSystem8m_points', self._valueOf(value),
+    )
+
   @modes.SET
   def _setModes(self, value: int) -> None:
     """
@@ -1088,7 +1304,8 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGDebugDrawSystem::QSSGDebugDrawSystem()
     self._noteCreation(QSSGDebugDrawSystem, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGDebugDrawSystemC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGDebugDrawSystemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1345,6 +1562,97 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(rpDesc),
     )
 
+  @overload(LineData, QList[VertexData], QList['quint32'])
+  def generateLine(
+      self,
+      line: LineData,
+      vertexArray: QList[VertexData],
+      indexArray: QList['quint32'],
+  ) -> Tuple[QList[VertexData], QList['quint32']]:
+    """
+    Calls Qt's 'void QSSGDebugDrawSystem::generateLine(const LineData &line,
+    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgdebugdrawsystem.html#generateLine
+
+    Parameters
+    ----------
+
+    line : LineData
+      Passed on as a value: Qt reads the C++ QSSGDebugDrawSystem::LineData,
+      which stays Python's own.
+
+    vertexArray : QList[VertexData]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    indexArray : QList['quint32']
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QList[VertexData], QList['quint32']]
+      What Qt left in 'vertexArray' and 'indexArray', in that order.
+    """
+    #  void QSSGDebugDrawSystem::generateLine(const LineData &line,
+    #      QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)
+    self.uglySide.call(
+        'ritual_ZN19QSSGDebugDrawSystem12generateLineERKNS_8LineDataER5QLis'
+        'tINS_10VertexDataEERS3_IjE',
+        self._valueOf(line), self._valueOf(vertexArray),
+        self._valueOf(indexArray),
+    )
+    return vertexArray, indexArray
+
+  @overload(BoundsData, QList[VertexData], QList['quint32'])
+  def generateBox(
+      self,
+      bounds: BoundsData,
+      vertexArray: QList[VertexData],
+      indexArray: QList['quint32'],
+  ) -> Tuple[QList[VertexData], QList['quint32']]:
+    """
+    Calls Qt's 'void QSSGDebugDrawSystem::generateBox(const BoundsData
+    &bounds, QVector<VertexData> &vertexArray, QVector<quint32>
+    &indexArray)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgdebugdrawsystem.html#generateBox
+
+    Parameters
+    ----------
+
+    bounds : BoundsData
+      Passed on as a value: Qt reads the C++ QSSGDebugDrawSystem::BoundsData,
+      which stays Python's own.
+
+    vertexArray : QList[VertexData]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    indexArray : QList['quint32']
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QList[VertexData], QList['quint32']]
+      What Qt left in 'vertexArray' and 'indexArray', in that order.
+    """
+    #  void QSSGDebugDrawSystem::generateBox(const BoundsData &bounds,
+    #      QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)
+    self.uglySide.call(
+        'ritual_ZN19QSSGDebugDrawSystem11generateBoxERKNS_10BoundsDataER5QL'
+        'istINS_10VertexDataEERS3_IjE',
+        self._valueOf(bounds), self._valueOf(vertexArray),
+        self._valueOf(indexArray),
+    )
+    return vertexArray, indexArray
+
   @overload(
       QSSGBufferManager, QSSGModelContext, QSSGRenderSubset, int, float,
   )
@@ -1396,31 +1704,3 @@ class QSSGDebugDrawSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(bufferManager), self._addressOf(theModelContext),
         self._valueOf(theSubset), subsetLevelOfDetail, lineLength,
     )
-
-  @staticmethod
-  def generateBox(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGDebugDrawSystem::generateBox(const BoundsData &bounds,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
-    'QVector<QSSGDebugDrawSystem::VertexData>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGDebugDrawSystem.generateBox' has no cute function yet. Qt's "
-        "'void QSSGDebugDrawSystem::generateBox(const BoundsData &bounds, "
-        "QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': "
-        "names 'QVector<QSSGDebugDrawSystem::VertexData>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def generateLine(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGDebugDrawSystem::generateLine(const LineData &line,
-    QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': names
-    'QVector<QSSGDebugDrawSystem::VertexData>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGDebugDrawSystem.generateLine' has no cute function yet. Qt's "
-        "'void QSSGDebugDrawSystem::generateLine(const LineData &line, "
-        "QVector<VertexData> &vertexArray, QVector<quint32> &indexArray)': "
-        "names 'QVector<QSSGDebugDrawSystem::VertexData>', which has no "
-        "cute class yet.")

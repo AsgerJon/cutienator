@@ -317,3 +317,44 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_Qt3DCore_QDownloadHelperService() {
   return &Qt3DCore::QDownloadHelperService::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *Qt3DCore::QDownloadHelperService::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN8Qt3DCore22QDownloadHelperService11qt_metacastEPKc(
+    Qt3DCore::QDownloadHelperService *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int Qt3DCore::QDownloadHelperService::qt_metacall(QMetaObject::Call a0,
+//      int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN8Qt3DCore22QDownloadHelperService11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DCore::QDownloadHelperService *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  void Qt3DCore::QDownloadHelperService::submitRequest(const
+//      QDownloadRequestPtr &request)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore22QDownloadHelperService13submitRequestERK14QSharedPointerINS_16QDownloadRequestEE(
+    Qt3DCore::QDownloadHelperService *self,
+    const Qt3DCore::QDownloadRequestPtr *request) {
+  self->submitRequest(*request);
+}
+
+//  void Qt3DCore::QDownloadHelperService::cancelRequest(const
+//      QDownloadRequestPtr &request)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8Qt3DCore22QDownloadHelperService13cancelRequestERK14QSharedPointerINS_16QDownloadRequestEE(
+    Qt3DCore::QDownloadHelperService *self,
+    const Qt3DCore::QDownloadRequestPtr *request) {
+  self->cancelRequest(*request);
+}

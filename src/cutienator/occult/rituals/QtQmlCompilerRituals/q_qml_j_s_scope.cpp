@@ -1457,3 +1457,506 @@ void ritual_set_11QQmlJSScope26m_lineNumberInResolvedFile(
     quint32 value) {
   self->m_lineNumberInResolvedFile = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljscontextualtypes_p.h>
+#include <QtQmlCompiler/qqmlsa.h>
+
+//  QQmlJSScope::Ptr QQmlJSScope::create()
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::Ptr *ritual_ZN11QQmlJSScope6createEv() {
+  return new QQmlJSScope::Ptr(QQmlJSScope::create());
+}
+
+//  const QQmlJSScope::Ptr &QQmlJSScope::resetForReparse(const
+//      QQmlJSScope::Ptr &scope)
+extern "C" Q_DECL_EXPORT
+const QQmlJSScope::Ptr *ritual_ZN11QQmlJSScope15resetForReparseERK22QDeferredSharedPointerIS_E(
+    const QQmlJSScope::Ptr *scope) {
+  return &(QQmlJSScope::resetForReparse(*scope));
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::findCurrentQMLScope(const
+//      QQmlJSScope::ConstPtr &scope)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZN11QQmlJSScope19findCurrentQMLScopeERK22QDeferredSharedPointerIKS_E(
+    const QQmlJSScope::ConstPtr *scope) {
+  return new QQmlJSScope::ConstPtr(QQmlJSScope::findCurrentQMLScope(*scope));
+}
+
+//  QQmlJSScope::Ptr QQmlJSScope::parentScope()
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::Ptr *ritual_ZN11QQmlJSScope11parentScopeEv(QQmlJSScope *self) {
+  return new QQmlJSScope::Ptr(self->parentScope());
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::parentScope() const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZNK11QQmlJSScope11parentScopeEv(
+    const QQmlJSScope *self) {
+  return new QQmlJSScope::ConstPtr(self->parentScope());
+}
+
+//  void QQmlJSScope::reparent(const QQmlJSScope::Ptr &parentScope, const
+//      QQmlJSScope::Ptr &childScope)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlJSScope8reparentERK22QDeferredSharedPointerIS_ES3_(
+    const QQmlJSScope::Ptr *parentScope,
+    const QQmlJSScope::Ptr *childScope) {
+  QQmlJSScope::reparent(*parentScope, *childScope);
+}
+
+//  QHash<QString, JavaScriptIdentifier> QQmlJSScope::ownJSIdentifiers()
+//      const
+extern "C" Q_DECL_EXPORT
+QHash<QString, QQmlJSScope::JavaScriptIdentifier> *ritual_ZNK11QQmlJSScope16ownJSIdentifiersEv(
+    const QQmlJSScope *self) {
+  return new QHash<QString, QQmlJSScope::JavaScriptIdentifier>(
+      self->ownJSIdentifiers());
+}
+
+//  QMultiHash<QString, QQmlJSMetaMethod> QQmlJSScope::ownMethods() const
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQmlJSMetaMethod> *ritual_ZNK11QQmlJSScope10ownMethodsEv(
+    const QQmlJSScope *self) {
+  return new QMultiHash<QString, QQmlJSMetaMethod>(self->ownMethods());
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::baseType() const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZNK11QQmlJSScope8baseTypeEv(
+    const QQmlJSScope *self) {
+  return new QQmlJSScope::ConstPtr(self->baseType());
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>
+//      QQmlJSScope::ownPropertyBindings() const
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQmlJSMetaPropertyBinding> *ritual_ZNK11QQmlJSScope19ownPropertyBindingsEv(
+    const QQmlJSScope *self) {
+  return new QMultiHash<QString, QQmlJSMetaPropertyBinding>(
+      self->ownPropertyBindings());
+}
+
+//  std::pair<QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator,
+//      QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator>
+//      QQmlJSScope::ownPropertyBindings(const QString &name) const
+extern "C" Q_DECL_EXPORT
+std::pair<QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator> *ritual_ZNK11QQmlJSScope19ownPropertyBindingsERK7QString(
+    const QQmlJSScope *self,
+    const QString *name) {
+  return new std::pair<QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator>(
+      self->ownPropertyBindings(
+          *name));
+}
+
+//  AnnotatedScope QQmlJSScope::ownerOfProperty(const QQmlJSScope::ConstPtr
+//      &self_, const QString &name)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::AnnotatedScope *ritual_ZN11QQmlJSScope15ownerOfPropertyERK22QDeferredSharedPointerIKS_ERK7QString(
+    const QQmlJSScope::ConstPtr *self_,
+    const QString *name) {
+  return new QQmlJSScope::AnnotatedScope(
+      QQmlJSScope::ownerOfProperty(
+          *self_,
+          *name));
+}
+
+//  AnnotatedScope QQmlJSScope::ownerOfMethod(const QQmlJSScope::ConstPtr
+//      &self_, const QString &name)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::AnnotatedScope *ritual_ZN11QQmlJSScope13ownerOfMethodERK22QDeferredSharedPointerIKS_ERK7QString(
+    const QQmlJSScope::ConstPtr *self_,
+    const QString *name) {
+  return new QQmlJSScope::AnnotatedScope(
+      QQmlJSScope::ownerOfMethod(
+          *self_,
+          *name));
+}
+
+//  AnnotatedScope QQmlJSScope::ownerOfEnum(const QQmlJSScope::ConstPtr
+//      &self_, const QString &name)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::AnnotatedScope *ritual_ZN11QQmlJSScope11ownerOfEnumERK22QDeferredSharedPointerIKS_ERK7QString(
+    const QQmlJSScope::ConstPtr *self_,
+    const QString *name) {
+  return new QQmlJSScope::AnnotatedScope(
+      QQmlJSScope::ownerOfEnum(
+          *self_,
+          *name));
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::ownAttachedType() const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZNK11QQmlJSScope15ownAttachedTypeEv(
+    const QQmlJSScope *self) {
+  return new QQmlJSScope::ConstPtr(self->ownAttachedType());
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::attachedType() const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZNK11QQmlJSScope12attachedTypeEv(
+    const QQmlJSScope *self) {
+  return new QQmlJSScope::ConstPtr(self->attachedType());
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::elementType() const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZNK11QQmlJSScope11elementTypeEv(
+    const QQmlJSScope *self) {
+  return new QQmlJSScope::ConstPtr(self->elementType());
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::listType() const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZNK11QQmlJSScope8listTypeEv(
+    const QQmlJSScope *self) {
+  return new QQmlJSScope::ConstPtr(self->listType());
+}
+
+//  QQmlJSScope::Ptr QQmlJSScope::listType()
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::Ptr *ritual_ZN11QQmlJSScope8listTypeEv(QQmlJSScope *self) {
+  return new QQmlJSScope::Ptr(self->listType());
+}
+
+//  std::optional<JavaScriptIdentifier> QQmlJSScope::jsIdentifier(const
+//      QString &id) const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::JavaScriptIdentifier *ritual_ZNK11QQmlJSScope12jsIdentifierERK7QString(
+    const QQmlJSScope *self,
+    const QString *id) {
+  return [](std::optional<QQmlJSScope::JavaScriptIdentifier> given) -> QQmlJSScope::JavaScriptIdentifier * {
+    return given ? new QQmlJSScope::JavaScriptIdentifier(std::move(*given)) : nullptr;
+  }(
+      self->jsIdentifier(
+          *id));
+}
+
+//  std::optional<JavaScriptIdentifier> QQmlJSScope::ownJSIdentifier(const
+//      QString &id) const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::JavaScriptIdentifier *ritual_ZNK11QQmlJSScope15ownJSIdentifierERK7QString(
+    const QQmlJSScope *self,
+    const QString *id) {
+  return [](std::optional<QQmlJSScope::JavaScriptIdentifier> given) -> QQmlJSScope::JavaScriptIdentifier * {
+    return given ? new QQmlJSScope::JavaScriptIdentifier(std::move(*given)) : nullptr;
+  }(
+      self->ownJSIdentifier(
+          *id));
+}
+
+//  QQmlJS::ChildScopesIterator QQmlJSScope::childScopesBegin() const
+extern "C" Q_DECL_EXPORT
+QQmlJS::ChildScopesIterator *ritual_ZNK11QQmlJSScope16childScopesBeginEv(
+    const QQmlJSScope *self) {
+  return new QQmlJS::ChildScopesIterator(self->childScopesBegin());
+}
+
+//  QQmlJS::ChildScopesIterator QQmlJSScope::childScopesEnd() const
+extern "C" Q_DECL_EXPORT
+QQmlJS::ChildScopesIterator *ritual_ZNK11QQmlJSScope14childScopesEndEv(
+    const QQmlJSScope *self) {
+  return new QQmlJS::ChildScopesIterator(self->childScopesEnd());
+}
+
+//  std::optional<QString> QQmlJSScope::inlineComponentName() const
+extern "C" Q_DECL_EXPORT
+std::optional<QString> *ritual_ZNK11QQmlJSScope19inlineComponentNameEv(
+    const QQmlJSScope *self) {
+  return new std::optional<QString>(self->inlineComponentName());
+}
+
+//  InlineComponentOrDocumentRootName
+//      QQmlJSScope::enclosingInlineComponentName() const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::InlineComponentOrDocumentRootName *ritual_ZNK11QQmlJSScope28enclosingInlineComponentNameEv(
+    const QQmlJSScope *self) {
+  return new QQmlJSScope::InlineComponentOrDocumentRootName(
+      self->enclosingInlineComponentName());
+}
+
+//  QList<QQmlJSScope::Ptr> QQmlJSScope::childScopes()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSScope::Ptr> *ritual_ZN11QQmlJSScope11childScopesEv(
+    QQmlJSScope *self) {
+  return new QList<QQmlJSScope::Ptr>(self->childScopes());
+}
+
+//  QList<QQmlJSScope::ConstPtr> QQmlJSScope::childScopes() const
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSScope::ConstPtr> *ritual_ZNK11QQmlJSScope11childScopesEv(
+    const QQmlJSScope *self) {
+  return new QList<QQmlJSScope::ConstPtr>(self->childScopes());
+}
+
+//  QTypeRevision QQmlJSScope::resolveTypes(const Ptr &self_, const
+//      QQmlJS::ContextualTypes &contextualTypes, QSet<QString> *usedTypes)
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_ZN11QQmlJSScope12resolveTypesERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE(
+    const QQmlJSScope::Ptr *self_,
+    const QQmlJS::ContextualTypes *contextualTypes,
+    QSet<QString> *usedTypes) {
+  return new QTypeRevision(
+      QQmlJSScope::resolveTypes(
+          *self_,
+          *contextualTypes,
+          usedTypes));
+}
+
+//  void QQmlJSScope::resolveNonEnumTypes(const QQmlJSScope::Ptr &self_,
+//      const QQmlJS::ContextualTypes &contextualTypes, QSet<QString>
+//      *usedTypes)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlJSScope19resolveNonEnumTypesERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE(
+    const QQmlJSScope::Ptr *self_,
+    const QQmlJS::ContextualTypes *contextualTypes,
+    QSet<QString> *usedTypes) {
+  QQmlJSScope::resolveNonEnumTypes(*self_, *contextualTypes, usedTypes);
+}
+
+//  void QQmlJSScope::resolveEnums(const QQmlJSScope::Ptr &self_, const
+//      QQmlJS::ContextualTypes &contextualTypes, QSet<QString> *usedTypes)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlJSScope12resolveEnumsERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE(
+    const QQmlJSScope::Ptr *self_,
+    const QQmlJS::ContextualTypes *contextualTypes,
+    QSet<QString> *usedTypes) {
+  QQmlJSScope::resolveEnums(*self_, *contextualTypes, usedTypes);
+}
+
+//  void QQmlJSScope::resolveList(const QQmlJSScope::Ptr &self_, const
+//      QQmlJSScope::ConstPtr &arrayType)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlJSScope11resolveListERK22QDeferredSharedPointerIS_ERKS0_IKS_E(
+    const QQmlJSScope::Ptr *self_,
+    const QQmlJSScope::ConstPtr *arrayType) {
+  QQmlJSScope::resolveList(*self_, *arrayType);
+}
+
+//  void QQmlJSScope::resolveGroup(const QQmlJSScope::Ptr &self_, const
+//      QQmlJSScope::ConstPtr &baseType, const QQmlJS::ContextualTypes
+//      &contextualTypes, QSet<QString> *usedTypes)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlJSScope12resolveGroupERK22QDeferredSharedPointerIS_ERKS0_IKS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE(
+    const QQmlJSScope::Ptr *self_,
+    const QQmlJSScope::ConstPtr *baseType,
+    const QQmlJS::ContextualTypes *contextualTypes,
+    QSet<QString> *usedTypes) {
+  QQmlJSScope::resolveGroup(*self_, *baseType, *contextualTypes, usedTypes);
+}
+
+//  QQmlJSScope::ConstPtr QQmlJSScope::nonCompositeBaseType(const
+//      QQmlJSScope::ConstPtr &type)
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::ConstPtr *ritual_ZN11QQmlJSScope20nonCompositeBaseTypeERK22QDeferredSharedPointerIKS_E(
+    const QQmlJSScope::ConstPtr *type) {
+  return new QQmlJSScope::ConstPtr(QQmlJSScope::nonCompositeBaseType(*type));
+}
+
+//  bool QQmlJSScope::isSameType(const QQmlJSScope::ConstPtr &otherScope)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK11QQmlJSScope10isSameTypeERK22QDeferredSharedPointerIKS_E(
+    const QQmlJSScope *self,
+    const QQmlJSScope::ConstPtr *otherScope) {
+  return self->isSameType(*otherScope);
+}
+
+//  bool QQmlJSScope::inherits(const QQmlJSScope::ConstPtr &base) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK11QQmlJSScope8inheritsERK22QDeferredSharedPointerIKS_E(
+    const QQmlJSScope *self,
+    const QQmlJSScope::ConstPtr *base) {
+  return self->inherits(*base);
+}
+
+//  bool QQmlJSScope::canAssign(const QQmlJSScope::ConstPtr &derived) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK11QQmlJSScope9canAssignERK22QDeferredSharedPointerIKS_E(
+    const QQmlJSScope *self,
+    const QQmlJSScope::ConstPtr *derived) {
+  return self->canAssign(*derived);
+}
+
+//  QQmlSA::Element QQmlJSScope::createQQmlSAElement(const ConstPtr &a0)
+extern "C" Q_DECL_EXPORT
+QQmlSA::Element *ritual_ZN11QQmlJSScope19createQQmlSAElementERK22QDeferredSharedPointerIKS_E(
+    const QQmlJSScope::ConstPtr *a0) {
+  return new QQmlSA::Element(QQmlJSScope::createQQmlSAElement(*a0));
+}
+
+//  QQmlSA::Element QQmlJSScope::createQQmlSAElement(ConstPtr &&a0)
+extern "C" Q_DECL_EXPORT
+QQmlSA::Element *ritual_ZN11QQmlJSScope19createQQmlSAElementEO22QDeferredSharedPointerIKS_E(
+    QQmlJSScope::ConstPtr *a0) {
+  return new QQmlSA::Element(
+      QQmlJSScope::createQQmlSAElement(
+          std::move(*a0)));
+}
+
+//  const QQmlJSScope::ConstPtr &QQmlJSScope::scope(const QQmlSA::Element
+//      &a0)
+extern "C" Q_DECL_EXPORT
+const QQmlJSScope::ConstPtr *ritual_ZN11QQmlJSScope5scopeERKN6QQmlSA7ElementE(
+    const QQmlSA::Element *a0) {
+  return &(QQmlJSScope::scope(*a0));
+}
+
+//  QTypeRevision QQmlJSScope::resolveType(const QQmlJSScope::Ptr &self_,
+//      const QQmlJS::ContextualTypes &contextualTypes, QSet<QString>
+//      *usedTypes)
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_ZN11QQmlJSScope11resolveTypeERK22QDeferredSharedPointerIS_ERKN6QQmlJS15ContextualTypesEP4QSetI7QStringE(
+    const QQmlJSScope::Ptr *self_,
+    const QQmlJS::ContextualTypes *contextualTypes,
+    QSet<QString> *usedTypes) {
+  return new QTypeRevision(
+      QQmlJSScope::resolveType(
+          *self_,
+          *contextualTypes,
+          usedTypes));
+}
+
+//  void QQmlJSScope::updateChildScope(const QQmlJSScope::Ptr &childScope,
+//      const QQmlJSScope::Ptr &self_, const QQmlJS::ContextualTypes
+//      &contextualTypes, QSet<QString> *usedTypes)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlJSScope16updateChildScopeERK22QDeferredSharedPointerIS_ES3_RKN6QQmlJS15ContextualTypesEP4QSetI7QStringE(
+    const QQmlJSScope::Ptr *childScope,
+    const QQmlJSScope::Ptr *self_,
+    const QQmlJS::ContextualTypes *contextualTypes,
+    QSet<QString> *usedTypes) {
+  QQmlJSScope::updateChildScope(
+      *childScope,
+      *self_,
+      *contextualTypes,
+      usedTypes);
+}
+
+//  QQmlJSScope::~QQmlJSScope()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QQmlJSScopeD1Ev(QQmlJSScope *self) {
+  delete self;
+}
+
+//  reads the data member QMultiHash<QString, QQmlJSMetaMethod>
+//      QQmlJSScope::m_methods
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQmlJSMetaMethod> *ritual_get_11QQmlJSScope9m_methods(
+    QQmlJSScope *self) {
+  return &self->m_methods;
+}
+
+//  writes the data member QMultiHash<QString, QQmlJSMetaMethod>
+//      QQmlJSScope::m_methods
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope9m_methods(
+    QQmlJSScope *self,
+    const QMultiHash<QString, QQmlJSMetaMethod> *value) {
+  self->m_methods = *value;
+}
+
+//  reads the data member QMultiHash<QString, QQmlJSMetaPropertyBinding>
+//      QQmlJSScope::m_propertyBindings
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQmlJSMetaPropertyBinding> *ritual_get_11QQmlJSScope18m_propertyBindings(
+    QQmlJSScope *self) {
+  return &self->m_propertyBindings;
+}
+
+//  writes the data member QMultiHash<QString, QQmlJSMetaPropertyBinding>
+//      QQmlJSScope::m_propertyBindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope18m_propertyBindings(
+    QQmlJSScope *self,
+    const QMultiHash<QString, QQmlJSMetaPropertyBinding> *value) {
+  self->m_propertyBindings = *value;
+}
+
+//  reads the data member QList<QmlIRCompatibilityBindingData>
+//      QQmlJSScope::m_propertyBindingsArray
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSScope::QmlIRCompatibilityBindingData> *ritual_get_11QQmlJSScope23m_propertyBindingsArray(
+    QQmlJSScope *self) {
+  return &self->m_propertyBindingsArray;
+}
+
+//  writes the data member QList<QmlIRCompatibilityBindingData>
+//      QQmlJSScope::m_propertyBindingsArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlJSScope23m_propertyBindingsArray(
+    QQmlJSScope *self,
+    const QList<QQmlJSScope::QmlIRCompatibilityBindingData> *value) {
+  self->m_propertyBindingsArray = *value;
+}
+
+//  a QQmlJSScope::Ptr a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJSScope_Ptr(QQmlJSScope::Ptr *self) {
+  delete self;
+}
+
+//  a QQmlJSScope::ConstPtr a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJSScope_ConstPtr(
+    QQmlJSScope::ConstPtr *self) {
+  delete self;
+}
+
+//  a QHash<QString, QQmlJSScope::JavaScriptIdentifier> a ritual of
+//      QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QHash_QString_QQmlJSScope_JavaScriptIdentifier(
+    QHash<QString, QQmlJSScope::JavaScriptIdentifier> *self) {
+  delete self;
+}
+
+//  a std::pair<QMultiHash<QString,
+//      QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
+//      QQmlJSMetaPropertyBinding>::const_iterator> a ritual of QQmlJSScope
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__std_pair_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator_QMultiHash_QString_QQmlJSMetaPropertyBinding_const_iterator(
+    std::pair<QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, QQmlJSMetaPropertyBinding>::const_iterator> *self) {
+  delete self;
+}
+
+//  a QQmlJS::ChildScopesIterator a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJS_ChildScopesIterator(
+    QQmlJS::ChildScopesIterator *self) {
+  delete self;
+}
+
+//  a std::optional<QString> a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__std_optional_QString(
+    std::optional<QString> *self) {
+  delete self;
+}
+
+//  a QQmlJSScope::InlineComponentOrDocumentRootName a ritual of QQmlJSScope
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QQmlJSScope_InlineComponentOrDocumentRootName(
+    QQmlJSScope::InlineComponentOrDocumentRootName *self) {
+  delete self;
+}
+
+//  a QList<QQmlJSScope::Ptr> a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QList_QQmlJSScope_Ptr(
+    QList<QQmlJSScope::Ptr> *self) {
+  delete self;
+}
+
+//  a QList<QQmlJSScope::ConstPtr> a ritual of QQmlJSScope gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlJSScope__QList_QQmlJSScope_ConstPtr(
+    QList<QQmlJSScope::ConstPtr> *self) {
+  delete self;
+}

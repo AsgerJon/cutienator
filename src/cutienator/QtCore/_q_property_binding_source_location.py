@@ -248,7 +248,8 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
     #  QPropertyBindingSourceLocation::QPropertyBindingSourceLocation()
     self._noteCreation(
         QPropertyBindingSourceLocation, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN30QPropertyBindingSourceLocationC1Ev'))
+            'QtCore', 'ritual_ZN30QPropertyBindingSourceLocationC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QPropertyBindingSourceLocation) -> None:
@@ -273,7 +274,8 @@ class QPropertyBindingSourceLocation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QPropertyBindingSourceLocation, lambda: Rituals.callFrom(
             'QtCore', 'ritual_ZN30QPropertyBindingSourceLocationC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

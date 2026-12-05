@@ -170,7 +170,8 @@ class QChannelMapperPrivate(Qt3DCore.QNodePrivate):
     #  Qt3DAnimation::QChannelMapperPrivate::QChannelMapperPrivate()
     self._noteCreation(QChannelMapperPrivate, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation21QChannelMapperPrivateC1Ev'))
+        'ritual_ZN13Qt3DAnimation21QChannelMapperPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

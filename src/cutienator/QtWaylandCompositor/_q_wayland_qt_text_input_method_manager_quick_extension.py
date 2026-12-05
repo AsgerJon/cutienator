@@ -139,7 +139,9 @@ class QWaylandQtTextInputMethodManagerQuickExtension(QWaylandQtTextInputMethodMa
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN46QWaylandQtTextInputMethodManagerQuickExtension2trEPKcS1'
-        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        '_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,7 +266,8 @@ class QWaylandQtTextInputMethodManagerQuickExtension(QWaylandQtTextInputMethodMa
         QWaylandQtTextInputMethodManagerQuickExtension,
         lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN46QWaylandQtTextInputMethodManagerQuickExtensionC1Ev'))
+            'ritual_ZN46QWaylandQtTextInputMethodManagerQuickExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

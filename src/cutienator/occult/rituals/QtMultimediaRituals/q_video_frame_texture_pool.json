@@ -35,6 +35,12 @@
     ],
     "ritual_set_22QVideoFrameTexturePool15m_texturesDirty": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_22QVideoFrameTexturePool13m_currentSlot": [
+      "address", "address"
+    ],
+    "ritual_set_22QVideoFrameTexturePool13m_currentSlot": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -50,6 +50,9 @@
     ],
     "ritual_drop_ProceduralSkyTextureData_LinearColor__ProceduralSkyTextureData_LinearColor": [
       "nothing", "address"
+    ],
+    "ritual_ZN24ProceduralSkyTextureData11LinearColorD1Ev": [
+      "nothing", "address"
     ]
   }
 }

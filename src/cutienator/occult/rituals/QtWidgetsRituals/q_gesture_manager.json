@@ -39,6 +39,36 @@
     "ritual_get_15QGestureManager21m_lastCustomGestureId": ["int", "address"],
     "ritual_set_15QGestureManager21m_lastCustomGestureId": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_15QGestureManager16m_activeGestures": ["address", "address"],
+    "ritual_set_15QGestureManager16m_activeGestures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGestureManager15m_maybeGestures": ["address", "address"],
+    "ritual_set_15QGestureManager15m_maybeGestures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGestureManager21m_gestureToRecognizer": [
+      "address", "address"
+    ],
+    "ritual_set_15QGestureManager21m_gestureToRecognizer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGestureManager15m_gestureOwners": ["address", "address"],
+    "ritual_set_15QGestureManager15m_gestureOwners": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGestureManager20m_deletedRecognizers": [
+      "address", "address"
+    ],
+    "ritual_set_15QGestureManager20m_deletedRecognizers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGestureManager18m_gesturesToDelete": [
+      "address", "address"
+    ],
+    "ritual_set_15QGestureManager18m_gesturesToDelete": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -259,7 +259,8 @@ class QLottieTextLayer(QLottieLayer):
       """
       #  QLottieTextLayer::CharInfo::CharInfo()
       self._noteCreation(QLottieTextLayer.CharInfo, lambda: Rituals.callFrom(
-          'QtLottie', 'ritual_ZN16QLottieTextLayer8CharInfoC1Ev'))
+          'QtLottie', 'ritual_ZN16QLottieTextLayer8CharInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QLottieTextLayer.CharInfo) -> None:
@@ -282,7 +283,8 @@ class QLottieTextLayer(QLottieLayer):
       #      QLottieTextLayer::CharInfo &other)
       self._noteCreation(QLottieTextLayer.CharInfo, lambda: Rituals.callFrom(
           'QtLottie', 'ritual_ZN16QLottieTextLayer8CharInfoC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,7 +593,8 @@ class QLottieTextLayer(QLottieLayer):
       #  QLottieTextLayer::TextDocument::TextDocument()
       self._noteCreation(
           QLottieTextLayer.TextDocument, lambda: Rituals.callFrom(
-              'QtLottie', 'ritual_ZN16QLottieTextLayer12TextDocumentC1Ev'))
+              'QtLottie', 'ritual_ZN16QLottieTextLayer12TextDocumentC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QLottieTextLayer.TextDocument) -> None:
@@ -617,7 +620,8 @@ class QLottieTextLayer(QLottieLayer):
           QLottieTextLayer.TextDocument, lambda: Rituals.callFrom(
               'QtLottie',
               'ritual_ZN16QLottieTextLayer12TextDocumentC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -827,7 +831,8 @@ class QLottieTextLayer(QLottieLayer):
     """
     #  QLottieTextLayer::QLottieTextLayer()
     self._noteCreation(QLottieTextLayer, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN16QLottieTextLayerC1Ev'))
+        'QtLottie', 'ritual_ZN16QLottieTextLayerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieTextLayer) -> None:
@@ -848,7 +853,8 @@ class QLottieTextLayer(QLottieLayer):
     #  QLottieTextLayer::QLottieTextLayer(const QLottieTextLayer &other)
     self._noteCreation(QLottieTextLayer, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN16QLottieTextLayerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

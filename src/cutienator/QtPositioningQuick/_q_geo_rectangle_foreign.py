@@ -133,7 +133,8 @@ class QGeoRectangleForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoRectangleForeign::QGeoRectangleForeign()
     self._noteCreation(QGeoRectangleForeign, lambda: Rituals.callFrom(
-        'QtPositioningQuick', 'ritual_ZN20QGeoRectangleForeignC1Ev'))
+        'QtPositioningQuick', 'ritual_ZN20QGeoRectangleForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoRectangleForeign) -> None:
@@ -156,7 +157,8 @@ class QGeoRectangleForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QGeoRectangleForeign, lambda: Rituals.callFrom(
         'QtPositioningQuick', 'ritual_ZN20QGeoRectangleForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

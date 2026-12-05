@@ -18,7 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QHash, QList, QMap, QStringList, QtPrivate
+from . import QHash, QList, QMap, QMultiMap, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -418,7 +418,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       """
       #  QVariant::CborValueStandIn::CborValueStandIn()
       self._noteCreation(QVariant.CborValueStandIn, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QVariant16CborValueStandInC1Ev'))
+          'QtCore', 'ritual_ZN8QVariant16CborValueStandInC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVariant.CborValueStandIn) -> None:
@@ -441,7 +442,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #      QVariant::CborValueStandIn &other)
       self._noteCreation(QVariant.CborValueStandIn, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN8QVariant16CborValueStandInC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,7 +541,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QVariant7Private19canUseInternalSpaceEPKN9QtPrivate18Q'
-          'MetaTypeInterfaceE', CuteMixin._addressOf(type))
+          'MetaTypeInterfaceE',
+          CuteMixin._addressOf(type),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,7 +728,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       """
       #  QVariant::Private::Private()
       self._noteCreation(QVariant.Private, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QVariant7PrivateC1Ev'))
+          'QtCore', 'ritual_ZN8QVariant7PrivateC1Ev',
+      ))
 
     @overload(WAIT['QtPrivate.QMetaTypeInterface'])
     @overload(NoneType)
@@ -751,7 +756,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QVariant.Private, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QVariant7PrivateC1EPKN9QtPrivate18QMetaTypeInterfaceE',
-          self._addressOf(iface)))
+          self._addressOf(iface),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVariant.Private) -> None:
@@ -771,7 +777,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #  QVariant::Private::Private(const QVariant::Private &other)
       self._noteCreation(QVariant.Private, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN8QVariant7PrivateC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -890,7 +897,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #      align)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZN8QVariant13PrivateShared13computeOffsetEPS0_m',
-          CuteMixin._addressOf(ps), align)
+          CuteMixin._addressOf(ps), align,
+      )
 
     @staticmethod
     @overload(int, int)
@@ -917,7 +925,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QVariant13PrivateShared21computeAllocationSizeEmm',
-          size, align)
+          size, align,
+      )
 
     @staticmethod
     @overload(int, int)
@@ -948,8 +957,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #  PrivateShared *QVariant::PrivateShared::create(size_t size, size_t
       #      align)
       address = Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QVariant13PrivateShared6createEmm', size,
-          align)
+          'QtCore', 'ritual_ZN8QVariant13PrivateShared6createEmm',
+          size, align,
+      )
       return QVariant.PrivateShared._cuteAt(address)
 
     @staticmethod
@@ -971,7 +981,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #  void QVariant::PrivateShared::free(PrivateShared *p)
       Rituals.callFrom(
           'QtCore', 'ritual_ZN8QVariant13PrivateShared4freeEPS0_',
-          CuteMixin._addressOf(p))
+          CuteMixin._addressOf(p),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1108,7 +1119,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       """
       #  QVariant::PrivateShared::PrivateShared()
       self._noteCreation(QVariant.PrivateShared, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QVariant13PrivateSharedC1Ev'))
+          'QtCore', 'ritual_ZN8QVariant13PrivateSharedC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVariant.PrivateShared) -> None:
@@ -1131,7 +1143,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QVariant.PrivateShared, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN8QVariant13PrivateSharedC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1179,7 +1192,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  const char *QVariant::typeToName(int typeId)
     chars = Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariant10typeToNameEi', typeId)
+        'QtCore', 'ritual_ZN8QVariant10typeToNameEi', typeId,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1207,7 +1221,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  Type QVariant::nameToType(const char *name)
     return QVariant.Type(Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariant10nameToTypeEPKc',
-        CuteMixin._bytesOf(name)))
+        CuteMixin._bytesOf(name),
+    ))
 
   @staticmethod
   @overload(QMetaType)
@@ -1243,7 +1258,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     copy = CuteMixin._memoryOf(copy, None, False)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariant12fromMetaTypeE9QMetaTypePKv',
-        CuteMixin._valueOf(type), copy[0])
+        CuteMixin._valueOf(type), copy[0],
+    )
     return QVariant._cuteOwning(address)
 
   @staticmethod
@@ -1277,7 +1293,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariant7compareERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
     from . import QPartialOrdering
     return QPartialOrdering._cuteOwning(address)
 
@@ -1314,7 +1331,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     data = CuteMixin._memoryOf(data, None, True)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariant13moveConstructE9QMetaTypePv',
-        CuteMixin._valueOf(type), data[0])
+        CuteMixin._valueOf(type), data[0],
+    )
     return QVariant._cuteOwning(address)
 
   @staticmethod
@@ -1349,7 +1367,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     data = CuteMixin._memoryOf(data, None, False)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariant13copyConstructE9QMetaTypePKv',
-        CuteMixin._valueOf(type), data[0])
+        CuteMixin._valueOf(type), data[0],
+    )
     return QVariant._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2342,8 +2361,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QVariant &lhs, const QVariant &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK8QVariantS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK8QVariantS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2370,8 +2390,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QVariant &lhs, const QVariant &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK8QVariantS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK8QVariantS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2396,7 +2417,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant()
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1Ev'))
+        'QtCore', 'ritual_ZN8QVariantC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVariant) -> None:
@@ -2415,7 +2437,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(const QVariant &other)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN8QVariantC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -2433,7 +2456,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(int i)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1Ei', i))
+        'QtCore', 'ritual_ZN8QVariantC1Ei', i,
+    ))
 
   @overload(bool)
   def __init__(self, b: bool) -> None:
@@ -2451,7 +2475,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(bool b)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1Eb', b))
+        'QtCore', 'ritual_ZN8QVariantC1Eb', b,
+    ))
 
   @overload(float)
   def __init__(self, d: float) -> None:
@@ -2469,7 +2494,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(double d)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1Ed', d))
+        'QtCore', 'ritual_ZN8QVariantC1Ed', d,
+    ))
 
   @overload(QChar)
   def __init__(self, qchar: QChar) -> None:
@@ -2487,7 +2513,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QChar qchar)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E5QChar', self._valueOf(qchar)))
+        'QtCore', 'ritual_ZN8QVariantC1E5QChar', self._valueOf(qchar),
+    ))
 
   @overload(QDate)
   def __init__(self, date: QDate) -> None:
@@ -2505,7 +2532,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QDate date)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E5QDate', self._valueOf(date)))
+        'QtCore', 'ritual_ZN8QVariantC1E5QDate', self._valueOf(date),
+    ))
 
   @overload(QTime)
   def __init__(self, time: QTime) -> None:
@@ -2523,7 +2551,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QTime time)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E5QTime', self._valueOf(time)))
+        'QtCore', 'ritual_ZN8QVariantC1E5QTime', self._valueOf(time),
+    ))
 
   @overload(QBitArray)
   def __init__(self, bitarray: QBitArray) -> None:
@@ -2543,7 +2572,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QBitArray &bitarray)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK9QBitArray',
-        self._valueOf(bitarray)))
+        self._valueOf(bitarray),
+    ))
 
   @overload(QByteArray)
   def __init__(self, bytearray: QByteArray) -> None:
@@ -2563,7 +2593,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QByteArray &bytearray)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK10QByteArray',
-        self._valueOf(bytearray)))
+        self._valueOf(bytearray),
+    ))
 
   @overload(QDateTime)
   def __init__(self, datetime: QDateTime) -> None:
@@ -2583,7 +2614,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QDateTime &datetime)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK9QDateTime',
-        self._valueOf(datetime)))
+        self._valueOf(datetime),
+    ))
 
   @overload(QHash[str, WAIT['QVariant']])
   def __init__(self, hash: QHash[str, QVariant]) -> None:
@@ -2604,7 +2636,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QHash<QString, QVariant> &hash)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK5QHashI7QStringS_E',
-        self._valueOf(hash)))
+        self._valueOf(hash),
+    ))
 
   @overload(QJsonArray)
   def __init__(self, jsonArray: QJsonArray) -> None:
@@ -2624,7 +2657,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QJsonArray &jsonArray)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK10QJsonArray',
-        self._valueOf(jsonArray)))
+        self._valueOf(jsonArray),
+    ))
 
   @overload(QJsonObject)
   def __init__(self, jsonObject: QJsonObject) -> None:
@@ -2644,7 +2678,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QJsonObject &jsonObject)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK11QJsonObject',
-        self._valueOf(jsonObject)))
+        self._valueOf(jsonObject),
+    ))
 
   @overload(QList[WAIT['QVariant']])
   def __init__(self, list: QList[QVariant]) -> None:
@@ -2664,7 +2699,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(const QList<QVariant> &list)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1ERK5QListIS_E', self._valueOf(list)))
+        'QtCore', 'ritual_ZN8QVariantC1ERK5QListIS_E', self._valueOf(list),
+    ))
 
   @overload(QLocale)
   def __init__(self, locale: QLocale) -> None:
@@ -2683,7 +2719,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(const QLocale &locale)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1ERK7QLocale', self._valueOf(locale)))
+        'QtCore', 'ritual_ZN8QVariantC1ERK7QLocale', self._valueOf(locale),
+    ))
 
   @overload(QMap[str, WAIT['QVariant']])
   def __init__(self, map: QMap[str, QVariant]) -> None:
@@ -2704,7 +2741,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QMap<QString, QVariant> &map)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK4QMapI7QStringS_E',
-        self._valueOf(map)))
+        self._valueOf(map),
+    ))
 
   @overload(QRegularExpression)
   def __init__(self, re: QRegularExpression) -> None:
@@ -2724,7 +2762,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QRegularExpression &re)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK18QRegularExpression',
-        self._valueOf(re)))
+        self._valueOf(re),
+    ))
 
   @overload(str)
   def __init__(self, string: str) -> None:
@@ -2742,7 +2781,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(const QString &string)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1ERK7QString', string))
+        'QtCore', 'ritual_ZN8QVariantC1ERK7QString', string,
+    ))
 
   @overload(QStringList)
   def __init__(self, stringlist: QStringList) -> None:
@@ -2763,7 +2803,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QStringList &stringlist)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK5QListI7QStringE',
-        self._valueOf(stringlist)))
+        self._valueOf(stringlist),
+    ))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -2781,7 +2822,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(const QUrl &url)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1ERK4QUrl', self._valueOf(url)))
+        'QtCore', 'ritual_ZN8QVariantC1ERK4QUrl', self._valueOf(url),
+    ))
 
   @overload(QJsonValue)
   def __init__(self, jsonValue: QJsonValue) -> None:
@@ -2801,7 +2843,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QJsonValue &jsonValue)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK10QJsonValue',
-        self._valueOf(jsonValue)))
+        self._valueOf(jsonValue),
+    ))
 
   @overload(QModelIndex)
   def __init__(self, modelIndex: QModelIndex) -> None:
@@ -2821,7 +2864,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QModelIndex &modelIndex)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK11QModelIndex',
-        self._valueOf(modelIndex)))
+        self._valueOf(modelIndex),
+    ))
 
   @overload(QUuid)
   def __init__(self, uuid: QUuid) -> None:
@@ -2839,7 +2883,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QUuid uuid)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E5QUuid', self._valueOf(uuid)))
+        'QtCore', 'ritual_ZN8QVariantC1E5QUuid', self._valueOf(uuid),
+    ))
 
   @overload(QSize)
   def __init__(self, size: QSize) -> None:
@@ -2857,7 +2902,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QSize size)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E5QSize', self._valueOf(size)))
+        'QtCore', 'ritual_ZN8QVariantC1E5QSize', self._valueOf(size),
+    ))
 
   @overload(QSizeF)
   def __init__(self, size: QSizeF) -> None:
@@ -2876,7 +2922,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QSizeF size)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E6QSizeF', self._valueOf(size)))
+        'QtCore', 'ritual_ZN8QVariantC1E6QSizeF', self._valueOf(size),
+    ))
 
   @overload(QPoint)
   def __init__(self, pt: QPoint) -> None:
@@ -2895,7 +2942,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QPoint pt)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E6QPoint', self._valueOf(pt)))
+        'QtCore', 'ritual_ZN8QVariantC1E6QPoint', self._valueOf(pt),
+    ))
 
   @overload(QPointF)
   def __init__(self, pt: QPointF) -> None:
@@ -2915,7 +2963,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(QPointF pt)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E7QPointF',
-        self._valueOf(pt, 'QPointF')))
+        self._valueOf(pt, 'QPointF'),
+    ))
 
   @overload(QLine)
   def __init__(self, line: QLine) -> None:
@@ -2933,7 +2982,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QLine line)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E5QLine', self._valueOf(line)))
+        'QtCore', 'ritual_ZN8QVariantC1E5QLine', self._valueOf(line),
+    ))
 
   @overload(QLineF)
   def __init__(self, line: QLineF) -> None:
@@ -2952,7 +3002,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QLineF line)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E6QLineF', self._valueOf(line)))
+        'QtCore', 'ritual_ZN8QVariantC1E6QLineF', self._valueOf(line),
+    ))
 
   @overload(QRect)
   def __init__(self, rect: QRect) -> None:
@@ -2970,7 +3021,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QRect rect)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E5QRect', self._valueOf(rect)))
+        'QtCore', 'ritual_ZN8QVariantC1E5QRect', self._valueOf(rect),
+    ))
 
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
@@ -2989,7 +3041,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(QRectF rect)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E6QRectF', self._valueOf(rect)))
+        'QtCore', 'ritual_ZN8QVariantC1E6QRectF', self._valueOf(rect),
+    ))
 
   @overload(QEasingCurve)
   def __init__(self, easing: QEasingCurve) -> None:
@@ -3009,7 +3062,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QEasingCurve &easing)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK12QEasingCurve',
-        self._valueOf(easing)))
+        self._valueOf(easing),
+    ))
 
   @overload(QJsonDocument)
   def __init__(self, jsonDocument: QJsonDocument) -> None:
@@ -3029,7 +3083,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QJsonDocument &jsonDocument)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK13QJsonDocument',
-        self._valueOf(jsonDocument)))
+        self._valueOf(jsonDocument),
+    ))
 
   @overload(QPersistentModelIndex)
   def __init__(self, modelIndex: QPersistentModelIndex) -> None:
@@ -3049,7 +3104,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(const QPersistentModelIndex &modelIndex)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1ERK21QPersistentModelIndex',
-        self._valueOf(modelIndex)))
+        self._valueOf(modelIndex),
+    ))
 
   @overload(NoneType)
   def __init__(self, str: Optional[str]) -> None:
@@ -3067,7 +3123,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(const char *str)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1EPKc', self._bytesOf(str)))
+        'QtCore', 'ritual_ZN8QVariantC1EPKc', self._bytesOf(str),
+    ))
 
   @overload(QLatin1String)
   def __init__(self, string: QLatin1String) -> None:
@@ -3087,7 +3144,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(QLatin1StringView string)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QVariantC1E13QLatin1String',
-        self._valueOf(string)))
+        self._valueOf(string),
+    ))
 
   @overload(Type)
   def __init__(self, type: Type) -> None:
@@ -3105,7 +3163,8 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QVariant::QVariant(Type type)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1ENS_4TypeE', type.value))
+        'QtCore', 'ritual_ZN8QVariantC1ENS_4TypeE', type.value,
+    ))
 
   @overload(QMetaType)
   @overload(QMetaType, object)
@@ -3133,8 +3192,9 @@ class QVariant(CuteMixin, metaclass=MetaCute):
     #  QVariant::QVariant(QMetaType type, const void *copy)
     copy = self._memoryOf(copy, None, False)
     self._noteCreation(QVariant, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QVariantC1E9QMetaTypePKv', self._valueOf(type),
-        copy[0]))
+        'QtCore', 'ritual_ZN8QVariantC1E9QMetaTypePKv',
+        self._valueOf(type), copy[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3518,7 +3578,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QVariant>': the list of QVariant, which 'QList[QVariant]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QVariant. Qt has a name of its own for it.
-QVariantList = QList.createKind(
+QVariantList = QList.createSpecialization(
     QVariant, 'value',
     name='QVariantList',
     make='ritual_list_make_QVariant',
@@ -3529,10 +3589,22 @@ QVariantList = QList.createKind(
 )
 
 
-#  Qt's 'QHash<int, QVariant>': the QHash from a number to QVariant, which
-#  'QHash[int, QVariant]' gives. It is completed here, in the file of the
-#  class of its values.
-QHash.createKind(
+#  Qt's 'QList<QList<QVariant>>': the list of QList<QVariant>, which
+#  'QList[QList[QVariant]]' gives. It is made here, so that there is one as
+#  soon as there can be a QList<QVariant>.
+QList.createSpecialization(
+    QList[QVariant], 'list',
+    make='ritual_list_make_QList_QVariant',
+    add='ritual_list_add_QList_QVariant',
+    size='ritual_list_size_QList_QVariant',
+    at='ritual_list_at_QList_QVariant',
+    drop='ritual_list_drop_QList_QVariant',
+)
+
+
+#  Qt's 'QHash<int, QVariant>', which 'QHash[int, QVariant]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     int, QVariant, 'value',
     make='ritual_map_make_QHash_int_QVariant',
     put='ritual_map_put_QHash_int_QVariant',
@@ -3545,10 +3617,10 @@ QHash.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QVariant>': the QHash from text to QVariant, which
-#  'QHash[str, QVariant]' gives. It is completed here, in the file of the
-#  class of its values. Qt has a name of its own for it.
-QVariantHash = QHash.createKind(
+#  Qt's 'QHash<QString, QVariant>', which 'QHash[str, QVariant]' gives. It is
+#  completed here, in the file of the class whose rituals it has. Qt has a
+#  name of its own for it.
+QVariantHash = QHash.createSpecialization(
     str, QVariant, 'value',
     name='QVariantHash',
     make='ritual_map_make_QHash_QString_QVariant',
@@ -3562,10 +3634,10 @@ QVariantHash = QHash.createKind(
 )
 
 
-#  Qt's 'QMap<QString, QVariant>': the QMap from text to QVariant, which
-#  'QMap[str, QVariant]' gives. It is completed here, in the file of the
-#  class of its values. Qt has a name of its own for it.
-QVariantMap = QMap.createKind(
+#  Qt's 'QMap<QString, QVariant>', which 'QMap[str, QVariant]' gives. It is
+#  completed here, in the file of the class whose rituals it has. Qt has a
+#  name of its own for it.
+QVariantMap = QMap.createSpecialization(
     str, QVariant, 'value',
     name='QVariantMap',
     make='ritual_map_make_QMap_QString_QVariant',
@@ -3579,10 +3651,43 @@ QVariantMap = QMap.createKind(
 )
 
 
-#  Qt's 'QMap<int, QVariant>': the QMap from a number to QVariant, which
-#  'QMap[int, QVariant]' gives. It is completed here, in the file of the
-#  class of its values.
-QMap.createKind(
+#  Qt's 'QMultiMap<QString, QVariant>', which 'QMultiMap[str, QVariant]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QMultiMap.createSpecialization(
+    str, QVariant, 'value',
+    make='ritual_map_make_QMultiMap_QString_QVariant',
+    put='ritual_map_put_QMultiMap_QString_QVariant',
+    size='ritual_map_size_QMultiMap_QString_QVariant',
+    key='ritual_map_key_QMultiMap_QString_QVariant',
+    value='ritual_map_value_QMultiMap_QString_QVariant',
+    has='ritual_map_has_QMultiMap_QString_QVariant',
+    get='ritual_map_get_QMultiMap_QString_QVariant',
+    drop='ritual_map_drop_QMultiMap_QString_QVariant',
+)
+
+
+#  Qt's 'QHash<QByteArray, QVariant>', which 'QHash[QByteArray, QVariant]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+from . import QByteArray
+QHash.createSpecialization(
+    QByteArray, QVariant, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QByteArray_QVariant',
+    put='ritual_map_put_QHash_QByteArray_QVariant',
+    size='ritual_map_size_QHash_QByteArray_QVariant',
+    key='ritual_map_key_QHash_QByteArray_QVariant',
+    value='ritual_map_value_QHash_QByteArray_QVariant',
+    has='ritual_map_has_QHash_QByteArray_QVariant',
+    get='ritual_map_get_QHash_QByteArray_QVariant',
+    drop='ritual_map_drop_QHash_QByteArray_QVariant',
+)
+
+
+#  Qt's 'QMap<int, QVariant>', which 'QMap[int, QVariant]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QVariant, 'value',
     make='ritual_map_make_QMap_int_QVariant',
     put='ritual_map_put_QMap_int_QVariant',
@@ -3592,4 +3697,71 @@ QMap.createKind(
     has='ritual_map_has_QMap_int_QVariant',
     get='ritual_map_get_QMap_int_QVariant',
     drop='ritual_map_drop_QMap_int_QVariant',
+)
+
+
+#  Qt's 'QMap<QByteArray, QVariant>', which 'QMap[QByteArray, QVariant]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+from . import QByteArray
+QMap.createSpecialization(
+    QByteArray, QVariant, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QMap_QByteArray_QVariant',
+    put='ritual_map_put_QMap_QByteArray_QVariant',
+    size='ritual_map_size_QMap_QByteArray_QVariant',
+    key='ritual_map_key_QMap_QByteArray_QVariant',
+    value='ritual_map_value_QMap_QByteArray_QVariant',
+    has='ritual_map_has_QMap_QByteArray_QVariant',
+    get='ritual_map_get_QMap_QByteArray_QVariant',
+    drop='ritual_map_drop_QMap_QByteArray_QVariant',
+)
+
+
+#  Qt's 'QMap<quint16, QVariant>', which 'QMap['quint16', QVariant]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
+    'quint16', QVariant, 'value',
+    make='ritual_map_make_QMap_quint16_QVariant',
+    put='ritual_map_put_QMap_quint16_QVariant',
+    size='ritual_map_size_QMap_quint16_QVariant',
+    key='ritual_map_key_QMap_quint16_QVariant',
+    value='ritual_map_value_QMap_quint16_QVariant',
+    has='ritual_map_has_QMap_quint16_QVariant',
+    get='ritual_map_get_QMap_quint16_QVariant',
+    drop='ritual_map_drop_QMap_quint16_QVariant',
+)
+
+
+#  Qt's 'QMap<QUrl, QVariant>', which 'QMap[QUrl, QVariant]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from . import QUrl
+QMap.createSpecialization(
+    QUrl, QVariant, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QMap_QUrl_QVariant',
+    put='ritual_map_put_QMap_QUrl_QVariant',
+    size='ritual_map_size_QMap_QUrl_QVariant',
+    key='ritual_map_key_QMap_QUrl_QVariant',
+    value='ritual_map_value_QMap_QUrl_QVariant',
+    has='ritual_map_has_QMap_QUrl_QVariant',
+    get='ritual_map_get_QMap_QUrl_QVariant',
+    drop='ritual_map_drop_QMap_QUrl_QVariant',
+)
+
+
+#  Qt's 'QHash<unsigned int, QVariant>', which 'QHash['quint32', QVariant]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has. Qt has a name of its own for it.
+QQStyleKitPropertyStorage = QHash.createSpecialization(
+    'quint32', QVariant, 'value',
+    name='QQStyleKitPropertyStorage',
+    make='ritual_map_make_QHash_quint32_QVariant',
+    put='ritual_map_put_QHash_quint32_QVariant',
+    size='ritual_map_size_QHash_quint32_QVariant',
+    key='ritual_map_key_QHash_quint32_QVariant',
+    value='ritual_map_value_QHash_quint32_QVariant',
+    has='ritual_map_has_QHash_quint32_QVariant',
+    get='ritual_map_get_QHash_quint32_QVariant',
+    drop='ritual_map_drop_QHash_quint32_QVariant',
 )

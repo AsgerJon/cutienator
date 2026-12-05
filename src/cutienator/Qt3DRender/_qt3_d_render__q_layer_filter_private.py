@@ -196,7 +196,8 @@ class QLayerFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QLayerFilterPrivate::QLayerFilterPrivate()
     self._noteCreation(QLayerFilterPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender19QLayerFilterPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QLayerFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

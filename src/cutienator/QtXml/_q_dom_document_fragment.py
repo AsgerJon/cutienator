@@ -168,7 +168,8 @@ class QDomDocumentFragment(QDomNode):
     """
     #  QDomDocumentFragment::QDomDocumentFragment()
     self._noteCreation(QDomDocumentFragment, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN20QDomDocumentFragmentC1Ev'))
+        'QtXml', 'ritual_ZN20QDomDocumentFragmentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, documentFragment: QDomDocumentFragment) -> None:
@@ -191,7 +192,8 @@ class QDomDocumentFragment(QDomNode):
     #      &documentFragment)
     self._noteCreation(QDomDocumentFragment, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN20QDomDocumentFragmentC1ERKS_',
-        self._valueOf(documentFragment)))
+        self._valueOf(documentFragment),
+    ))
 
   @overload(QDomDocumentFragmentPrivate)
   @overload(NoneType)
@@ -216,7 +218,8 @@ class QDomDocumentFragment(QDomNode):
     self._noteCreation(QDomDocumentFragment, lambda: Rituals.callFrom(
         'QtXml',
         'ritual_ZN20QDomDocumentFragmentC1EP27QDomDocumentFragmentPrivate',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

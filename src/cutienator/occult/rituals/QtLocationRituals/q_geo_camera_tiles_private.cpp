@@ -338,3 +338,24 @@ void ritual_set_22QGeoCameraTilesPrivate15m_viewExpansion(
     double value) {
   self->m_viewExpansion = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h>
+
+//  reads the data member QSet<QGeoTileSpec> QGeoCameraTilesPrivate::m_tiles
+extern "C" Q_DECL_EXPORT
+QSet<QGeoTileSpec> *ritual_get_22QGeoCameraTilesPrivate7m_tiles(
+    QGeoCameraTilesPrivate *self) {
+  return &self->m_tiles;
+}
+
+//  writes the data member QSet<QGeoTileSpec> QGeoCameraTilesPrivate::m_tiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate7m_tiles(
+    QGeoCameraTilesPrivate *self,
+    const QSet<QGeoTileSpec> *value) {
+  self->m_tiles = *value;
+}

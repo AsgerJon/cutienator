@@ -2245,3 +2245,46 @@ void ritual_set_21QSGThreadedRenderLoop10m_inPolish(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h>
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(thread)
+
+//  reads the data member QSet<QSGRenderContext *>
+//      QSGThreadedRenderLoop::pendingRenderContexts
+extern "C" Q_DECL_EXPORT
+QSet<QSGRenderContext *> *ritual_get_21QSGThreadedRenderLoop21pendingRenderContexts(
+    QSGThreadedRenderLoop *self) {
+  return &self->pendingRenderContexts;
+}
+
+//  writes the data member QSet<QSGRenderContext *>
+//      QSGThreadedRenderLoop::pendingRenderContexts
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGThreadedRenderLoop21pendingRenderContexts(
+    QSGThreadedRenderLoop *self,
+    const QSet<QSGRenderContext *> *value) {
+  self->pendingRenderContexts = *value;
+}
+
+//  reads the data member QList<Window> QSGThreadedRenderLoop::m_windows
+extern "C" Q_DECL_EXPORT
+QList<QSGThreadedRenderLoop::Window> *ritual_get_21QSGThreadedRenderLoop9m_windows(
+    QSGThreadedRenderLoop *self) {
+  return &self->m_windows;
+}
+
+//  writes the data member QList<Window> QSGThreadedRenderLoop::m_windows
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGThreadedRenderLoop9m_windows(
+    QSGThreadedRenderLoop *self,
+    const QList<QSGThreadedRenderLoop::Window> *value) {
+  self->m_windows = *value;
+}
+
+#endif  // QT_CONFIG(thread)

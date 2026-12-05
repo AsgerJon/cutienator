@@ -1640,3 +1640,35 @@ void ritual_set_18QListWidgetPrivate14sortingEnabled(
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+//  reads the data member std::optional<Qt::DropActions>
+//      QListWidgetPrivate::supportedDragActions
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_18QListWidgetPrivate20supportedDragActions(
+    QListWidgetPrivate *self) {
+  static thread_local long long held;
+  return [](const std::optional<Qt::DropActions> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(given->toInt());
+    return &held;
+  }(self->supportedDragActions);
+}
+
+//  writes the data member std::optional<Qt::DropActions>
+//      QListWidgetPrivate::supportedDragActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QListWidgetPrivate20supportedDragActions(
+    QListWidgetPrivate *self,
+    const long long *value) {
+  self->supportedDragActions = value ? std::optional<Qt::DropActions>(QFlags<Qt::DropAction>::fromInt(static_cast<QFlags<Qt::DropAction>::Int>(*value))) : std::optional<Qt::DropActions>();
+}
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

@@ -127,7 +127,8 @@ class QInternalMimeData(QMimeData):
     #  QString QInternalMimeData::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN17QInternalMimeData2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -147,7 +148,8 @@ class QInternalMimeData(QMimeData):
     #  bool QInternalMimeData::canReadData(const QString &mimeType)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN17QInternalMimeData11canReadDataERK7QString',
-        mimeType)
+        mimeType,
+    )
 
   @staticmethod
   @overload(QMimeData)
@@ -176,7 +178,8 @@ class QInternalMimeData(QMimeData):
     #  QStringList QInternalMimeData::formatsHelper(const QMimeData *data)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN17QInternalMimeData13formatsHelperEPK9QMimeData',
-        CuteMixin._addressOf(data))
+        CuteMixin._addressOf(data),
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -205,7 +208,9 @@ class QInternalMimeData(QMimeData):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QInternalMimeData15hasFormatHelperERK7QStringPK9QMimeDa'
-        'ta', mimeType, CuteMixin._addressOf(data))
+        'ta',
+        mimeType, CuteMixin._addressOf(data),
+    )
 
   @staticmethod
   @overload(str, QMimeData)
@@ -242,7 +247,9 @@ class QInternalMimeData(QMimeData):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QInternalMimeData16renderDataHelperERK7QStringPK9QMimeD'
-        'ata', mimeType, CuteMixin._addressOf(data))
+        'ata',
+        mimeType, CuteMixin._addressOf(data),
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -486,7 +493,8 @@ class QInternalMimeData(QMimeData):
     """
     #  QInternalMimeData::QInternalMimeData()
     self._noteCreation(QInternalMimeData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QInternalMimeDataC1Ev'))
+        'QtGui', 'ritual_ZN17QInternalMimeDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

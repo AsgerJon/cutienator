@@ -13,6 +13,9 @@
     ],
     "ritual_set_28QQuickUntypedDeferredPointer13DeferredState5value": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateD1Ev": [
+      "nothing", "address"
     ]
   }
 }

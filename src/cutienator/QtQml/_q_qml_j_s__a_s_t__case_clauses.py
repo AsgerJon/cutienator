@@ -241,7 +241,8 @@ class CaseClauses(QQmlJS.AST.Node):
     #  QQmlJS::AST::CaseClauses::CaseClauses(CaseClause *c)
     self._noteCreation(CaseClauses, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST11CaseClausesC1EPNS0_10CaseClauseE',
-        self._addressOf(pool), self._addressOf(c)))
+        self._addressOf(pool), self._addressOf(c),
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.CaseClause'])
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, NoneType)
@@ -287,8 +288,8 @@ class CaseClauses(QQmlJS.AST.Node):
     self._noteCreation(CaseClauses, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST11CaseClausesC1EPS1_PNS0_10CaseClauseE',
-        self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(c)))
+        self._addressOf(pool), self._addressOf(previous), self._addressOf(c),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

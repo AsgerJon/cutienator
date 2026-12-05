@@ -168,7 +168,8 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::ContextualType::ContextualType()
     self._noteCreation(ContextualType, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlJS14ContextualTypeC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS14ContextualTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ContextualType) -> None:
@@ -191,7 +192,8 @@ class ContextualType(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(ContextualType, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJS14ContextualTypeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

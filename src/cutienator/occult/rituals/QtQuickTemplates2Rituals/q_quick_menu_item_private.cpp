@@ -1040,3 +1040,19 @@ void ritual_set_21QQuickMenuItemPrivate19implicitTextPadding(
 }
 
 #endif  // QT_CONFIG(qml_object_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_object_model)
+
+//  void QQuickMenuItemPrivate::executeArrow(bool complete)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QQuickMenuItemPrivate12executeArrowEb(
+    QQuickMenuItemPrivate *self,
+    bool complete) {
+  self->executeArrow(complete);
+}
+
+#endif  // QT_CONFIG(qml_object_model)

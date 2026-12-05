@@ -33,6 +33,7 @@
     ],
     "ritual_set_16QStringConverter9Interface12fromUtf16Len": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN16QStringConverter9InterfaceD1Ev": ["nothing", "address"]
   }
 }

@@ -137,7 +137,8 @@ class QLightSensorPrivate(QSensorPrivate):
     """
     #  QLightSensorPrivate::QLightSensorPrivate()
     self._noteCreation(QLightSensorPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN19QLightSensorPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN19QLightSensorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

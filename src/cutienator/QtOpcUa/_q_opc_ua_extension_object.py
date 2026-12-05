@@ -370,7 +370,8 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaExtensionObject::QOpcUaExtensionObject()
     self._noteCreation(QOpcUaExtensionObject, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN21QOpcUaExtensionObjectC1Ev'))
+        'QtOpcUa', 'ritual_ZN21QOpcUaExtensionObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaExtensionObject) -> None:
@@ -393,7 +394,8 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
     #      QOpcUaExtensionObject &a0)
     self._noteCreation(QOpcUaExtensionObject, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN21QOpcUaExtensionObjectC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   @overload(str)
   @overload(str, Encoding)
@@ -424,8 +426,9 @@ class QOpcUaExtensionObject(CuteMixin, metaclass=MetaCute):
     #      Encoding encoding)
     self._noteCreation(QOpcUaExtensionObject, lambda: Rituals.callFrom(
         'QtOpcUa',
-        'ritual_ZN21QOpcUaExtensionObjectC1ERK7QStringNS_8EncodingE', typeId,
-        encoding.value))
+        'ritual_ZN21QOpcUaExtensionObjectC1ERK7QStringNS_8EncodingE',
+        typeId, encoding.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

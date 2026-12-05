@@ -136,7 +136,8 @@ class QTransform(Qt3DCore.QComponent):
     #  QString Qt3DCore::QTransform::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QTransform2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QVector3D, float)
@@ -169,7 +170,8 @@ class QTransform(Qt3DCore.QComponent):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransform16fromAxisAndAngleERK9QVector3Df',
-        CuteMixin._valueOf(axis), angle)
+        CuteMixin._valueOf(axis), angle,
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -213,7 +215,8 @@ class QTransform(Qt3DCore.QComponent):
     #      float z, float angle)
     address = Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QTransform16fromAxisAndAngleEffff',
-        x, y, z, angle)
+        x, y, z, angle,
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -260,8 +263,9 @@ class QTransform(Qt3DCore.QComponent):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransform17fromAxesAndAnglesERK9QVector3DfS3_'
-        'f', CuteMixin._valueOf(axis1), angle1, CuteMixin._valueOf(axis2),
-        angle2)
+        'f',
+        CuteMixin._valueOf(axis1), angle1, CuteMixin._valueOf(axis2), angle2,
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -319,8 +323,10 @@ class QTransform(Qt3DCore.QComponent):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransform17fromAxesAndAnglesERK9QVector3DfS3_'
-        'fS3_f', CuteMixin._valueOf(axis1), angle1,
-        CuteMixin._valueOf(axis2), angle2, CuteMixin._valueOf(axis3), angle3)
+        'fS3_f',
+        CuteMixin._valueOf(axis1), angle1, CuteMixin._valueOf(axis2), angle2,
+        CuteMixin._valueOf(axis3), angle3,
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -364,7 +370,8 @@ class QTransform(Qt3DCore.QComponent):
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransform8fromAxesERK9QVector3DS3_S3_',
         CuteMixin._valueOf(xAxis), CuteMixin._valueOf(yAxis),
-        CuteMixin._valueOf(zAxis))
+        CuteMixin._valueOf(zAxis),
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -396,7 +403,8 @@ class QTransform(Qt3DCore.QComponent):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransform15fromEulerAnglesERK9QVector3D',
-        CuteMixin._valueOf(eulerAngles))
+        CuteMixin._valueOf(eulerAngles),
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -432,7 +440,8 @@ class QTransform(Qt3DCore.QComponent):
     #      yaw, float roll)
     address = Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QTransform15fromEulerAnglesEfff',
-        pitch, yaw, roll)
+        pitch, yaw, roll,
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -475,7 +484,8 @@ class QTransform(Qt3DCore.QComponent):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransform12rotateAroundERK9QVector3DfS3_',
-        CuteMixin._valueOf(point), angle, CuteMixin._valueOf(axis))
+        CuteMixin._valueOf(point), angle, CuteMixin._valueOf(axis),
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -520,7 +530,8 @@ class QTransform(Qt3DCore.QComponent):
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransform14rotateFromAxesERK9QVector3DS3_S3_',
         CuteMixin._valueOf(xAxis), CuteMixin._valueOf(yAxis),
-        CuteMixin._valueOf(zAxis))
+        CuteMixin._valueOf(zAxis),
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -904,7 +915,8 @@ class QTransform(Qt3DCore.QComponent):
     #  Qt3DCore::QTransform::QTransform(QNode *parent)
     self._noteCreation(QTransform, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QTransformC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DCore.QTransformPrivate'])
   @overload(WAIT['Qt3DCore.QTransformPrivate'], Qt3DCore.QNode)
@@ -937,7 +949,9 @@ class QTransform(Qt3DCore.QComponent):
     self._noteCreation(QTransform, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QTransformC1ERNS_17QTransformPrivateEPNS_5QNod'
-        'eE', self._addressOf(dd), self._addressOf(parent)))
+        'eE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1160,7 +1174,7 @@ class QTransform(Qt3DCore.QComponent):
 #  Qt's 'QList<Qt3DCore::QTransform *>': the list of Qt3DCore::QTransform,
 #  which 'QList[QTransform]' gives. It is made here, so that there is one as
 #  soon as there can be a Qt3DCore::QTransform.
-QList.createKind(
+QList.createSpecialization(
     QTransform, 'address',
     make='ritual_list_make_Qt3DCore__QTransform_ptr',
     add='ritual_list_add_Qt3DCore__QTransform_ptr',

@@ -139,7 +139,8 @@ class QAreaLegendMarkerPrivate(QLegendMarkerPrivate):
     #      n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN24QAreaLegendMarkerPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,8 +315,9 @@ class QAreaLegendMarkerPrivate(QLegendMarkerPrivate):
     self._noteCreation(QAreaLegendMarkerPrivate, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN24QAreaLegendMarkerPrivateC1EP17QAreaLegendMarkerP11QArea'
-        'SeriesP7QLegend', self._addressOf(q), self._addressOf(series),
-        self._addressOf(legend)))
+        'SeriesP7QLegend',
+        self._addressOf(q), self._addressOf(series), self._addressOf(legend),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

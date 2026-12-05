@@ -114,7 +114,8 @@ class QCoapInternalMessage(QObject):
     #  bool QCoapInternalMessage::isUrlValid(const QUrl &url)
     return Rituals.callFrom(
         'QtCoap', 'ritual_ZN20QCoapInternalMessage10isUrlValidERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

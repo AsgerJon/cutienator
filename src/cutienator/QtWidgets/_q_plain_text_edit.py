@@ -198,7 +198,8 @@ class QPlainTextEdit(QAbstractScrollArea):
     #  QString QPlainTextEdit::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QPlainTextEdit2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1350,7 +1351,8 @@ class QPlainTextEdit(QAbstractScrollArea):
     #  QPlainTextEdit::QPlainTextEdit(QWidget *parent)
     self._noteCreation(QPlainTextEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QPlainTextEditC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -1374,8 +1376,9 @@ class QPlainTextEdit(QAbstractScrollArea):
     """
     #  QPlainTextEdit::QPlainTextEdit(const QString &text, QWidget *parent)
     self._noteCreation(QPlainTextEdit, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN14QPlainTextEditC1ERK7QStringP7QWidget', text,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN14QPlainTextEditC1ERK7QStringP7QWidget',
+        text, self._addressOf(parent),
+    ))
 
   @overload(QPlainTextEditPrivate, QWidget)
   @overload(QPlainTextEditPrivate, NoneType)
@@ -1407,7 +1410,8 @@ class QPlainTextEdit(QAbstractScrollArea):
     self._noteCreation(QPlainTextEdit, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QPlainTextEditC1ER21QPlainTextEditPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

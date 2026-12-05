@@ -354,7 +354,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlImports.CompositeSingletonReference, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN11QQmlImports27CompositeSingletonReferenceC1Ev'))
+              'ritual_ZN11QQmlImports27CompositeSingletonReferenceC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -384,7 +385,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
           QQmlImports.CompositeSingletonReference, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN11QQmlImports27CompositeSingletonReferenceC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,7 +413,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   #  'QList[CompositeSingletonReference]' gives. It is made here, so that
   #  there is one as soon as there can be a
   #  QQmlImports::CompositeSingletonReference.
-  QList.createKind(
+  QList.createSpecialization(
       CompositeSingletonReference, 'value',
       make='ritual_list_make_QQmlImports__CompositeSingletonReference',
       add='ritual_list_add_QQmlImports__CompositeSingletonReference',
@@ -654,7 +656,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
       #  QQmlImports::ScriptReference::ScriptReference()
       self._noteCreation(
           QQmlImports.ScriptReference, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN11QQmlImports15ScriptReferenceC1Ev'))
+              'QtQml', 'ritual_ZN11QQmlImports15ScriptReferenceC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlImports.ScriptReference) -> None:
@@ -679,7 +682,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlImports.ScriptReference, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN11QQmlImports15ScriptReferenceC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -705,7 +709,7 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
   #  QQmlImports::ScriptReference, which 'QList[ScriptReference]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QQmlImports::ScriptReference.
-  QList.createKind(
+  QList.createSpecialization(
       ScriptReference, 'value',
       make='ritual_list_make_QQmlImports__ScriptReference',
       add='ritual_list_add_QQmlImports__ScriptReference',
@@ -764,7 +768,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlImports2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   @overload(str, QStringList, QTypeRevision)
@@ -806,8 +811,9 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlImports19completeQmldirPathsERK7QStringRK5QListIS0_'
-        'E13QTypeRevision', uri, CuteMixin._valueOf(basePaths),
-        CuteMixin._valueOf(version))
+        'E13QTypeRevision',
+        uri, CuteMixin._valueOf(basePaths), CuteMixin._valueOf(version),
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -843,7 +849,9 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlImports13versionStringE13QTypeRevisionNS_13ImportVe'
-        'rsionE', CuteMixin._valueOf(version), importVersion.value)
+        'rsionE',
+        CuteMixin._valueOf(version), importVersion.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -861,7 +869,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlImports::isLocal(const QString &url)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlImports7isLocalERK7QString', url)
+        'QtQml', 'ritual_ZN11QQmlImports7isLocalERK7QString', url,
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -880,7 +889,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     #  bool QQmlImports::isLocal(const QUrl &url)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlImports7isLocalERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(str)
@@ -908,7 +918,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlImports26urlFromLocalFileOrQrcOrUrlERK7QString',
-        file)
+        file,
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -929,7 +940,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlImports::setDesignerSupportRequired(bool b)
     Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlImports26setDesignerSupportRequiredEb', b)
+        'QtQml', 'ritual_ZN11QQmlImports26setDesignerSupportRequiredEb', b,
+    )
 
   @staticmethod
   @overload()
@@ -961,7 +973,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
       version = QTypeRevision()
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlImports12validVersionE13QTypeRevision',
-        CuteMixin._valueOf(version))
+        CuteMixin._valueOf(version),
+    )
     from ..QtCore import QTypeRevision
     return QTypeRevision._cuteOwning(address)
 
@@ -996,7 +1009,9 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlImports19moduleNotFoundErrorERK7QString13QTypeRevis'
-        'ion', uri, CuteMixin._valueOf(version))
+        'ion',
+        uri, CuteMixin._valueOf(version),
+    )
     from . import QQmlError
     return QQmlError._cuteOwning(address)
 
@@ -1038,8 +1053,9 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlImports21redirectQmldirContentEP14QQmlTypeLoaderP27'
-        'QQmlTypeLoaderQmldirContent', CuteMixin._addressOf(typeLoader),
-        CuteMixin._addressOf(qmldir))
+        'QQmlTypeLoaderQmldirContent',
+        CuteMixin._addressOf(typeLoader), CuteMixin._addressOf(qmldir),
+    )
 
   @staticmethod
   @overload(QQmlImportNamespace, QQmlImportInstance)
@@ -1072,8 +1088,9 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlImports12insertImportEP19QQmlImportNamespaceP18QQml'
-        'ImportInstance', CuteMixin._addressOf(nameSpace),
-        CuteMixin._addressOf(import_))
+        'ImportInstance',
+        CuteMixin._addressOf(nameSpace), CuteMixin._addressOf(import_),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1648,7 +1665,8 @@ class QQmlImports(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlImports::QQmlImports()
     self._noteCreation(QQmlImports, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlImportsC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlImportsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

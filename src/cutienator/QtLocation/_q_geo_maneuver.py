@@ -461,7 +461,8 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QGeoManeuver &lhs, const QGeoManeuver &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK12QGeoManeuverS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -490,7 +491,8 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QGeoManeuver &lhs, const QGeoManeuver &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK12QGeoManeuverS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -515,7 +517,8 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoManeuver::QGeoManeuver()
     self._noteCreation(QGeoManeuver, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN12QGeoManeuverC1Ev'))
+        'QtLocation', 'ritual_ZN12QGeoManeuverC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoManeuver) -> None:
@@ -534,8 +537,8 @@ class QGeoManeuver(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoManeuver::QGeoManeuver(const QGeoManeuver &other)
     self._noteCreation(QGeoManeuver, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN12QGeoManeuverC1ERKS_',
-        self._valueOf(other)))
+        'QtLocation', 'ritual_ZN12QGeoManeuverC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

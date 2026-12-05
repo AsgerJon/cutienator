@@ -836,7 +836,8 @@ class Scene3DRenderer(QObject):
       self._noteCreation(
           Scene3DRenderer.QuickRenderer, lambda: Rituals.callFrom(
               'Qt3DQuickScene3D',
-              'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRendererC1Ev'))
+              'ritual_ZN10Qt3DRender15Scene3DRenderer13QuickRendererC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

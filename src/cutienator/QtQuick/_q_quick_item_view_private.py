@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QHash, QList
 from ..QtQml import QAnimationJobChangeListener, QQmlIncubator
 from . import QQuickFlickablePrivate, QQuickItemView
 from . import QQuickItemViewTransitionChangeListener
@@ -105,21 +105,21 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   'updateSections', 'itemGeometryChanged'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
   members of Qt's QQuickItemViewPrivate that Python can read are attributes,
-  50 in all: 'itemCount', 'buffer', 'bufferMode', 'displayMarginBeginning',
+  51 in all: 'itemCount', 'buffer', 'bufferMode', 'displayMarginBeginning',
   'displayMarginEnd', 'layoutDirection', 'verticalLayoutDirection',
   'visibleItems', 'firstVisibleItemPosition', 'visibleIndex', 'currentIndex',
-  'currentItem', 'trackedItem', 'requestedIndex', 'currentChanges',
-  'bufferedChanges', 'highlightComponent', 'highlightRange',
-  'highlightRangeStart', 'highlightRangeEnd', 'highlightMoveDuration',
-  'headerComponent', 'header', 'footerComponent', 'footer', 'reusableFlag',
-  'transitioner', 'releasePendingTransition', 'minExtent', 'maxExtent',
-  'ownModel', 'wrap', 'keyNavigationEnabled', 'explicitKeyNavigationEnabled',
-  'inLayout', 'inViewportMoved', 'forceLayout', 'currentIndexCleared',
-  'haveHighlightRange', 'autoHighlight', 'highlightRangeStartValid',
-  'highlightRangeEndValid', 'fillCacheBuffer', 'inRequest',
-  'runDelayedRemoveTransition', 'delegateValidated', 'isClearing',
-  'explicitDelegate', 'explicitDelegateModelAccess', 'inRefill'; see the
-  section 'NAMESPACE'.
+  'currentItem', 'trackedItem', 'unrequestedItems', 'requestedIndex',
+  'currentChanges', 'bufferedChanges', 'highlightComponent',
+  'highlightRange', 'highlightRangeStart', 'highlightRangeEnd',
+  'highlightMoveDuration', 'headerComponent', 'header', 'footerComponent',
+  'footer', 'reusableFlag', 'transitioner', 'releasePendingTransition',
+  'minExtent', 'maxExtent', 'ownModel', 'wrap', 'keyNavigationEnabled',
+  'explicitKeyNavigationEnabled', 'inLayout', 'inViewportMoved',
+  'forceLayout', 'currentIndexCleared', 'haveHighlightRange',
+  'autoHighlight', 'highlightRangeStartValid', 'highlightRangeEndValid',
+  'fillCacheBuffer', 'inRequest', 'runDelayedRemoveTransition',
+  'delegateValidated', 'isClearing', 'explicitDelegate',
+  'explicitDelegateModelAccess', 'inRefill'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -488,7 +488,8 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
       self._noteCreation(
           QQuickItemViewPrivate.ChangeResult, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1Ev'))
+              'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickItemViewPrivate.ChangeResult) -> None:
@@ -514,7 +515,8 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
           QQuickItemViewPrivate.ChangeResult, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN21QQuickItemViewPrivate12ChangeResultC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -754,8 +756,9 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
           QQuickItemViewPrivate.MovedItem, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN21QQuickItemViewPrivate9MovedItemC1EP10FxViewItemN1'
-              '3QQmlChangeSet7MoveKeyE', self._addressOf(i),
-              self._valueOf(k)))
+              '3QQmlChangeSet7MoveKeyE',
+              self._addressOf(i), self._valueOf(k),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickItemViewPrivate.MovedItem) -> None:
@@ -781,7 +784,8 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
           QQuickItemViewPrivate.MovedItem, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN21QQuickItemViewPrivate9MovedItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -834,7 +838,8 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     #  QQuickItemViewPrivate *QQuickItemViewPrivate::get(QQuickItemView *o)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickItemViewPrivate3getEP14QQuickItemView',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
     return QQuickItemViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1190,6 +1195,7 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
   currentIndex = Field()
   currentItem = Field()
   trackedItem = Field()
+  unrequestedItems = Field()
   requestedIndex = Field()
   currentChanges = Field()
   bufferedChanges = Field()
@@ -1379,6 +1385,22 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     )
     from . import FxViewItem
     return FxViewItem._cuteAt(address)
+
+  @unrequestedItems.GET
+  def _getUnrequestedItems(self) -> QHash[QQuickItem, int]:
+    """
+    Reads Qt's data member 'QHash<QQuickItem *, int>
+    QQuickItemViewPrivate::unrequestedItems' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QQuickItem *, int>
+    #      QQuickItemViewPrivate::unrequestedItems
+    address = self.uglySide.call(
+        'ritual_get_21QQuickItemViewPrivate16unrequestedItems',
+    )
+    from . import QQuickItem
+    return QHash[QQuickItem, int]._cuteInside(address, self)
 
   @requestedIndex.GET
   def _getRequestedIndex(self) -> int:
@@ -2574,6 +2596,25 @@ class QQuickItemViewPrivate(QQuickFlickablePrivate, QQuickItemViewTransitionChan
     self.uglySide.call(
         'ritual_set_21QQuickItemViewPrivate11trackedItem',
         self._addressOf(value),
+    )
+
+  @unrequestedItems.SET
+  def _setUnrequestedItems(self, value: QHash[QQuickItem, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickItem *, int>
+    QQuickItemViewPrivate::unrequestedItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQuickItem, int](value)
+    if not isinstance(value, QHash[QQuickItem, int]):
+      raise TypeException('unrequestedItems', value, QHash[QQuickItem, int])
+    #  writes the data member QHash<QQuickItem *, int>
+    #      QQuickItemViewPrivate::unrequestedItems
+    self.uglySide.call(
+        'ritual_set_21QQuickItemViewPrivate16unrequestedItems',
+        self._valueOf(value),
     )
 
   @requestedIndex.SET

@@ -529,7 +529,8 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleTableInterface::QAccessibleTableInterface()
     self._noteCreation(QAccessibleTableInterface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QAccessibleTableInterfaceC1Ev'))
+        'QtGui', 'ritual_ZN25QAccessibleTableInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

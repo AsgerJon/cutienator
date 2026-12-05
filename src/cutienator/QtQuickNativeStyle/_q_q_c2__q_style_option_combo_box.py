@@ -336,7 +336,8 @@ class QStyleOptionComboBox(QQC2.QStyleOptionComplex):
     """
     #  QQC2::QStyleOptionComboBox::QStyleOptionComboBox()
     self._noteCreation(QStyleOptionComboBox, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionComboBoxC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionComboBoxC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionComboBox) -> None:
@@ -359,7 +360,8 @@ class QStyleOptionComboBox(QQC2.QStyleOptionComplex):
     #      QStyleOptionComboBox &other)
     self._noteCreation(QStyleOptionComboBox, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionComboBoxC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -380,7 +382,8 @@ class QStyleOptionComboBox(QQC2.QStyleOptionComplex):
     #  QQC2::QStyleOptionComboBox::QStyleOptionComboBox(int version)
     self._noteCreation(QStyleOptionComboBox, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleOptionComboBoxC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

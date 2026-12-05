@@ -224,7 +224,8 @@ class QXmlDefaultHandler(QXmlContentHandler, QXmlErrorHandler, QXmlDTDHandler, Q
     """
     #  QXmlDefaultHandler::QXmlDefaultHandler()
     self._noteCreation(QXmlDefaultHandler, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN18QXmlDefaultHandlerC1Ev'))
+        'QtCore5Compat', 'ritual_ZN18QXmlDefaultHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

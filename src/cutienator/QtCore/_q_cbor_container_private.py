@@ -157,8 +157,10 @@ class QCborContainerPrivate(QSharedData):
     given = Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QCborContainerPrivate15addByteDataImplER10QByteArrayRxP'
-        'Kcx', CuteMixin._addressOf(target), ctypes.addressof(targetUsed),
-        block, len(block))
+        'Kcx',
+        CuteMixin._addressOf(target), ctypes.addressof(targetUsed), block,
+        len(block),
+    )
     return given, targetUsed.value
 
   @staticmethod
@@ -181,7 +183,8 @@ class QCborContainerPrivate(QSharedData):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QCborContainerPrivate10resetValueER10QCborValue',
-        CuteMixin._addressOf(v))
+        CuteMixin._addressOf(v),
+    )
 
   @staticmethod
   @overload(QCborValue.Type, int)
@@ -230,8 +233,9 @@ class QCborContainerPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QCborContainerPrivate9makeValueEN10QCborValue4TypeExPS_'
-        'NS_20ContainerDispositionE', type.value, n, CuteMixin._addressOf(d),
-        disp.value)
+        'NS_20ContainerDispositionE',
+        type.value, n, CuteMixin._addressOf(d), disp.value,
+    )
     return QCborValue._cuteOwning(address)
 
   @staticmethod
@@ -263,7 +267,8 @@ class QCborContainerPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QCborContainerPrivate16elementFromValueERK10QCborValue',
-        CuteMixin._valueOf(value))
+        CuteMixin._valueOf(value),
+    )
     return QtCbor.Element._cuteOwning(address)
 
   @staticmethod
@@ -292,7 +297,9 @@ class QCborContainerPrivate(QSharedData):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QCborContainerPrivate11compareUtf8EPKN6QtCbor8ByteDataE'
-        '11QStringView', CuteMixin._addressOf(b), s)
+        '11QStringView',
+        CuteMixin._addressOf(b), s,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -614,7 +621,8 @@ class QCborContainerPrivate(QSharedData):
     """
     #  QCborContainerPrivate::QCborContainerPrivate()
     self._noteCreation(QCborContainerPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QCborContainerPrivateC1Ev'))
+        'QtCore', 'ritual_ZN21QCborContainerPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCborContainerPrivate) -> None:
@@ -637,7 +645,8 @@ class QCborContainerPrivate(QSharedData):
     #      QCborContainerPrivate &a0)
     self._noteCreation(QCborContainerPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QCborContainerPrivateC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

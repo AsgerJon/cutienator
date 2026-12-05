@@ -125,7 +125,8 @@ class QMultiSampleAntiAliasing(Qt3DRender.QRenderState):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender24QMultiSampleAntiAliasing2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,7 +216,9 @@ class QMultiSampleAntiAliasing(Qt3DRender.QRenderState):
     self._noteCreation(QMultiSampleAntiAliasing, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender24QMultiSampleAntiAliasingC1EPN8Qt3DCore5QNod'
-        'eE', self._addressOf(parent)))
+        'eE',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

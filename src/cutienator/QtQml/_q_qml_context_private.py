@@ -120,7 +120,8 @@ class QQmlContextPrivate(QObjectPrivate):
     #  QQmlContextPrivate *QQmlContextPrivate::get(QQmlContext *context)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlContextPrivate3getEP11QQmlContext',
-        CuteMixin._addressOf(context))
+        CuteMixin._addressOf(context),
+    )
     return QQmlContextPrivate._cuteAt(address)
 
   @staticmethod
@@ -149,7 +150,8 @@ class QQmlContextPrivate(QObjectPrivate):
     #  QQmlContext *QQmlContextPrivate::get(QQmlContextPrivate *context)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlContextPrivate3getEPS_',
-        CuteMixin._addressOf(context))
+        CuteMixin._addressOf(context),
+    )
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
 
@@ -177,7 +179,9 @@ class QQmlContextPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN18QQmlContextPrivate13context_countEP16QQmlListPropertyI7'
-        'QObjectE', prop)
+        'QObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -213,7 +217,9 @@ class QQmlContextPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN18QQmlContextPrivate10context_atEP16QQmlListPropertyI7QOb'
-        'jectEx', prop, index)
+        'jectEx',
+        prop, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -466,7 +472,8 @@ class QQmlContextPrivate(QObjectPrivate):
     #  QQmlContextPrivate::QQmlContextPrivate(QQmlContextData *data)
     self._noteCreation(QQmlContextPrivate, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlContextPrivateC1EP15QQmlContextData',
-        self._addressOf(data)))
+        self._addressOf(data),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

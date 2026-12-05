@@ -133,7 +133,8 @@ class QVideoWindow(QWindow):
     #  QString QVideoWindow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QVideoWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +296,8 @@ class QVideoWindow(QWindow):
     #  QVideoWindow::QVideoWindow(QScreen *screen)
     self._noteCreation(QVideoWindow, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QVideoWindowC1EP7QScreen',
-        self._addressOf(screen)))
+        self._addressOf(screen),
+    ))
 
   @overload(QWindow)
   def __init__(self, parent: Optional[QWindow]) -> None:
@@ -315,7 +317,8 @@ class QVideoWindow(QWindow):
     #  QVideoWindow::QVideoWindow(QWindow *parent)
     self._noteCreation(QVideoWindow, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QVideoWindowC1EP7QWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

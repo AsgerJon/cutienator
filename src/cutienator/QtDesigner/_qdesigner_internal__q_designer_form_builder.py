@@ -165,9 +165,11 @@ class QDesignerFormBuilder(QFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QStringS6_RKNS_13DeviceProfile'
-        'EPS4_', CuteMixin._addressOf(fw), styleName, appStyleSheet,
+        'EPS4_',
+        CuteMixin._addressOf(fw), styleName, appStyleSheet,
         CuteMixin._valueOf(deviceProfile),
-        CuteMixin._addressOf(errorMessage))
+        CuteMixin._addressOf(errorMessage),
+    )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -212,7 +214,8 @@ class QDesignerFormBuilder(QFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QString',
-        CuteMixin._addressOf(fw), styleName)
+        CuteMixin._addressOf(fw), styleName,
+    )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -268,7 +271,8 @@ class QDesignerFormBuilder(QFormBuilder):
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QStringS6_PS4_',
         CuteMixin._addressOf(fw), styleName, appStyleSheet,
-        CuteMixin._addressOf(errorMessage))
+        CuteMixin._addressOf(errorMessage),
+    )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -316,7 +320,8 @@ class QDesignerFormBuilder(QFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder13createPreview'
         'EPK28QDesignerFormWindowInterfaceRK7QStringS6_',
-        CuteMixin._addressOf(fw), styleName, appStyleSheet)
+        CuteMixin._addressOf(fw), styleName, appStyleSheet,
+    )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -369,7 +374,8 @@ class QDesignerFormBuilder(QFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder19createPreview'
         'PixmapEPK28QDesignerFormWindowInterfaceRK7QStringS6_',
-        CuteMixin._addressOf(fw), styleName, appStyleSheet)
+        CuteMixin._addressOf(fw), styleName, appStyleSheet,
+    )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -777,8 +783,9 @@ class QDesignerFormBuilder(QFormBuilder):
     self._noteCreation(QDesignerFormBuilder, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilderC1EP28QDesigner'
-        'FormEditorInterfaceRKNS_13DeviceProfileE', self._addressOf(core),
-        self._valueOf(deviceProfile)))
+        'FormEditorInterfaceRKNS_13DeviceProfileE',
+        self._addressOf(core), self._valueOf(deviceProfile),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1359,15 +1366,10 @@ class QDesignerFormBuilder(QFormBuilder):
     """
     #  void qdesigner_internal::QDesignerFormBuilder::applyProperties(QObject
     #      *o, const QList<DomProperty *> &properties)
-    ritual = (
-        'ritual_ZN18qdesigner_internal20QDesignerFormBuilder15applyProperti'
-        'esEP7QObjectRK5QListIP11DomPropertyE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN18qdesigner_internal20QDesignerFormBuilder15applyPr'
-          'opertiesEP7QObjectRK5QListIP11DomPropertyE')
     self.uglySide.call(
-        ritual, self._addressOf(o, 'QObject'), self._valueOf(properties),
+        'ritual_ZN18qdesigner_internal20QDesignerFormBuilder15applyProperti'
+        'esEP7QObjectRK5QListIP11DomPropertyE',
+        self._addressOf(o, 'QObject'), self._valueOf(properties),
     )
 
   @overload(DomWidget, QWidget, QWidget)

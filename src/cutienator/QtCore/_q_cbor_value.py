@@ -216,7 +216,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  QCborValue QCborValue::fromVariant(const QVariant &variant)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValue11fromVariantERK8QVariant',
-        CuteMixin._valueOf(variant))
+        CuteMixin._valueOf(variant),
+    )
     return QCborValue._cuteOwning(address)
 
   @staticmethod
@@ -243,7 +244,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  QCborValue QCborValue::fromJsonValue(const QJsonValue &v)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValue13fromJsonValueERK10QJsonValue',
-        CuteMixin._valueOf(v))
+        CuteMixin._valueOf(v),
+    )
     return QCborValue._cuteOwning(address)
 
   @staticmethod
@@ -270,7 +272,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  QCborValue QCborValue::fromCbor(QCborStreamReader &reader)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValue8fromCborER17QCborStreamReader',
-        CuteMixin._addressOf(reader))
+        CuteMixin._addressOf(reader),
+    )
     return QCborValue._cuteOwning(address)
 
   @staticmethod
@@ -309,7 +312,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QCborValue8fromCborERK10QByteArrayP16QCborParserError',
-        CuteMixin._valueOf(ba), CuteMixin._addressOf(error))
+        CuteMixin._valueOf(ba), CuteMixin._addressOf(error),
+    )
     return QCborValue._cuteOwning(address)
 
   @staticmethod
@@ -347,7 +351,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #      QCborParserError *error)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValue8fromCborEPKcxP16QCborParserError',
-        data, len(data), CuteMixin._addressOf(error))
+        data, len(data), CuteMixin._addressOf(error),
+    )
     return QCborValue._cuteOwning(address)
 
   @staticmethod
@@ -393,7 +398,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     data = CuteMixin._memoryOf(data, ctypes.c_ubyte, False)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValue8fromCborEPKhxP16QCborParserError',
-        data[0], len, CuteMixin._addressOf(error))
+        data[0], len, CuteMixin._addressOf(error),
+    )
     return QCborValue._cuteOwning(address)
 
   @staticmethod
@@ -420,7 +426,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  Type QCborValue::type_helper(QCborSimpleType st)
     return QCborValue.Type(Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValue11type_helperE15QCborSimpleType',
-        st.value))
+        st.value,
+    ))
 
   @staticmethod
   @overload(Type)
@@ -438,7 +445,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool QCborValue::isTag_helper(Type tt)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValue12isTag_helperENS_4TypeE', tt.value)
+        'QtCore', 'ritual_ZN10QCborValue12isTag_helperENS_4TypeE', tt.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1491,8 +1499,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCborValue &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK10QCborValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK10QCborValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1520,8 +1529,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCborValue &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK10QCborValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK10QCborValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1549,8 +1559,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QCborValue &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK10QCborValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK10QCborValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1578,8 +1589,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QCborValue &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK10QCborValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK10QCborValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -1607,8 +1619,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QCborValue &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK10QCborValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK10QCborValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -1636,8 +1649,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QCborValue &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK10QCborValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK10QCborValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1662,7 +1676,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue()
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1Ev'))
+        'QtCore', 'ritual_ZN10QCborValueC1Ev',
+    ))
 
   @overload(Type)
   def __init__(self, t_: Type) -> None:
@@ -1680,7 +1695,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(Type t_)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ENS_4TypeE', t_.value))
+        'QtCore', 'ritual_ZN10QCborValueC1ENS_4TypeE', t_.value,
+    ))
 
   @overload(bool)
   def __init__(self, b_: bool) -> None:
@@ -1698,7 +1714,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(bool b_)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1Eb', b_))
+        'QtCore', 'ritual_ZN10QCborValueC1Eb', b_,
+    ))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -1716,7 +1733,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(int i)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1Ei', i))
+        'QtCore', 'ritual_ZN10QCborValueC1Ei', i,
+    ))
 
   @overload(float)
   def __init__(self, v: float) -> None:
@@ -1734,7 +1752,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(double v)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1Ed', v))
+        'QtCore', 'ritual_ZN10QCborValueC1Ed', v,
+    ))
 
   @overload(QCborSimpleType)
   def __init__(self, st: QCborSimpleType) -> None:
@@ -1752,7 +1771,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(QCborSimpleType st)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1E15QCborSimpleType', st.value))
+        'QtCore', 'ritual_ZN10QCborValueC1E15QCborSimpleType', st.value,
+    ))
 
   @overload(QByteArray)
   def __init__(self, ba: QByteArray) -> None:
@@ -1772,7 +1792,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  QCborValue::QCborValue(const QByteArray &ba)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValueC1ERK10QByteArray',
-        self._valueOf(ba)))
+        self._valueOf(ba),
+    ))
 
   @overload(str)
   def __init__(self, s: str) -> None:
@@ -1790,7 +1811,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const QString &s)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ERK7QString', s))
+        'QtCore', 'ritual_ZN10QCborValueC1ERK7QString', s,
+    ))
 
   @overload(QLatin1String)
   def __init__(self, s: QLatin1String) -> None:
@@ -1810,7 +1832,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  QCborValue::QCborValue(QLatin1StringView s)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValueC1E13QLatin1String',
-        self._valueOf(s)))
+        self._valueOf(s),
+    ))
 
   @overload(NoneType)
   def __init__(self, s: Optional[str]) -> None:
@@ -1828,7 +1851,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const char *s)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1EPKc', self._bytesOf(s)))
+        'QtCore', 'ritual_ZN10QCborValueC1EPKc', self._bytesOf(s),
+    ))
 
   @overload(QCborArray)
   def __init__(self, a: QCborArray) -> None:
@@ -1847,8 +1871,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const QCborArray &a)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ERK10QCborArray',
-        self._valueOf(a)))
+        'QtCore', 'ritual_ZN10QCborValueC1ERK10QCborArray', self._valueOf(a),
+    ))
 
   @overload(QCborMap)
   def __init__(self, m: QCborMap) -> None:
@@ -1867,7 +1891,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const QCborMap &m)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ERK8QCborMap', self._valueOf(m)))
+        'QtCore', 'ritual_ZN10QCborValueC1ERK8QCborMap', self._valueOf(m),
+    ))
 
   @overload(QCborKnownTags)
   @overload(QCborKnownTags, THIS)
@@ -1896,8 +1921,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     if tv is None:
       tv = QCborValue()
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1E14QCborKnownTagsRKS_', t_.value,
-        self._valueOf(tv)))
+        'QtCore', 'ritual_ZN10QCborValueC1E14QCborKnownTagsRKS_',
+        t_.value, self._valueOf(tv),
+    ))
 
   @overload(QDateTime)
   def __init__(self, dt: QDateTime) -> None:
@@ -1916,7 +1942,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const QDateTime &dt)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ERK9QDateTime', self._valueOf(dt)))
+        'QtCore', 'ritual_ZN10QCborValueC1ERK9QDateTime', self._valueOf(dt),
+    ))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -1934,7 +1961,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const QUrl &url)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ERK4QUrl', self._valueOf(url)))
+        'QtCore', 'ritual_ZN10QCborValueC1ERK4QUrl', self._valueOf(url),
+    ))
 
   @overload(QRegularExpression)
   def __init__(self, rx: QRegularExpression) -> None:
@@ -1954,7 +1982,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  QCborValue::QCborValue(const QRegularExpression &rx)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QCborValueC1ERK18QRegularExpression',
-        self._valueOf(rx)))
+        self._valueOf(rx),
+    ))
 
   @overload(QUuid)
   def __init__(self, uuid: QUuid) -> None:
@@ -1972,7 +2001,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const QUuid &uuid)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ERK5QUuid', self._valueOf(uuid)))
+        'QtCore', 'ritual_ZN10QCborValueC1ERK5QUuid', self._valueOf(uuid),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCborValue) -> None:
@@ -1991,7 +2021,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValue::QCborValue(const QCborValue &other)
     self._noteCreation(QCborValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QCborValueC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN10QCborValueC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2056,7 +2087,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCborValue>': the list of QCborValue, which
 #  'QList[QCborValue]' gives. It is made here, so that there is one as soon
 #  as there can be a QCborValue.
-QList.createKind(
+QList.createSpecialization(
     QCborValue, 'value',
     make='ritual_list_make_QCborValue',
     add='ritual_list_add_QCborValue',

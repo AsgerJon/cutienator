@@ -12,6 +12,7 @@
     "ritual_get_17QByteArrayMatcher4Data1l": ["long long", "address"],
     "ritual_set_17QByteArrayMatcher4Data1l": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_ZN17QByteArrayMatcher4DataD1Ev": ["nothing", "address"]
   }
 }

@@ -242,7 +242,8 @@ class QTsciiCodec(QTextCodec):
     """
     #  QTsciiCodec::QTsciiCodec()
     self._noteCreation(QTsciiCodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QTsciiCodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN11QTsciiCodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

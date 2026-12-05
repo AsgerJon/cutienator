@@ -325,3 +325,28 @@ void ritual_set_19QMimeBinaryProvider20m_mimetypeListLoaded(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  reads the data member QSet<QString> QMimeBinaryProvider::m_mimetypeNames
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_19QMimeBinaryProvider15m_mimetypeNames(
+    QMimeBinaryProvider *self) {
+  return &self->m_mimetypeNames;
+}
+
+//  writes the data member QSet<QString> QMimeBinaryProvider::m_mimetypeNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMimeBinaryProvider15m_mimetypeNames(
+    QMimeBinaryProvider *self,
+    const QSet<QString> *value) {
+  self->m_mimetypeNames = *value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

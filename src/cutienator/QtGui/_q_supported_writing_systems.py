@@ -220,7 +220,8 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     #      QSupportedWritingSystems &a1)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK24QSupportedWritingSystemsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -251,7 +252,8 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     #      QSupportedWritingSystems &a1)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK24QSupportedWritingSystemsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -287,7 +289,8 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QSupportedWritingSystems &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_Zls6QDebugRK24QSupportedWritingSystems',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -316,7 +319,8 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     """
     #  QSupportedWritingSystems::QSupportedWritingSystems()
     self._noteCreation(QSupportedWritingSystems, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QSupportedWritingSystemsC1Ev'))
+        'QtGui', 'ritual_ZN24QSupportedWritingSystemsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSupportedWritingSystems) -> None:
@@ -339,7 +343,8 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
     #      QSupportedWritingSystems &other)
     self._noteCreation(QSupportedWritingSystems, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QSupportedWritingSystemsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

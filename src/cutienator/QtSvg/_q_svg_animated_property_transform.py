@@ -248,7 +248,8 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
           lambda: Rituals.callFrom(
               'QtSvg',
               'ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponent'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -280,7 +281,9 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
           lambda: Rituals.callFrom(
               'QtSvg',
               'ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponent'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +310,7 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
   #  'QList[TransformComponent]' gives. It is made here, so that there is one
   #  as soon as there can be a
   #  QSvgAnimatedPropertyTransform::TransformComponent.
-  QList.createKind(
+  QList.createSpecialization(
       TransformComponent, 'value',
       make='ritual_list_make_QSvgAnimatedPropertyTransform__TransformComponent',
       add='ritual_list_add_QSvgAnimatedPropertyTransform__TransformComponent',
@@ -516,7 +519,8 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     self._noteCreation(
         QSvgAnimatedPropertyTransform, lambda: Rituals.callFrom(
             'QtSvg', 'ritual_ZN29QSvgAnimatedPropertyTransformC1ERK7QString',
-            name))
+            name,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

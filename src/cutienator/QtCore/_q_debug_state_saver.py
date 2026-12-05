@@ -117,7 +117,8 @@ class QDebugStateSaver(CuteMixin, metaclass=MetaCute):
     #  QDebugStateSaver::QDebugStateSaver(QDebug &dbg)
     self._noteCreation(QDebugStateSaver, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QDebugStateSaverC1ER6QDebug',
-        self._addressOf(dbg)))
+        self._addressOf(dbg),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

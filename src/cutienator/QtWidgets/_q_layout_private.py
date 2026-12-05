@@ -123,7 +123,8 @@ class QLayoutPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QLayoutPrivate16createWidgetItemEPK7QLayoutP7QWidget',
-        CuteMixin._addressOf(layout), CuteMixin._addressOf(widget))
+        CuteMixin._addressOf(layout), CuteMixin._addressOf(widget),
+    )
     from . import QWidgetItem
     return QWidgetItem._cuteAt(address)
 
@@ -183,8 +184,9 @@ class QLayoutPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QLayoutPrivate16createSpacerItemEPK7QLayoutiiN11QSizePo'
-        'licy6PolicyES4_', CuteMixin._addressOf(layout), w, h, hPolicy.value,
-        vPolicy.value)
+        'licy6PolicyES4_',
+        CuteMixin._addressOf(layout), w, h, hPolicy.value, vPolicy.value,
+    )
     from . import QSpacerItem
     return QSpacerItem._cuteAt(address)
 
@@ -596,7 +598,8 @@ class QLayoutPrivate(QObjectPrivate):
     """
     #  QLayoutPrivate::QLayoutPrivate()
     self._noteCreation(QLayoutPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN14QLayoutPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN14QLayoutPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

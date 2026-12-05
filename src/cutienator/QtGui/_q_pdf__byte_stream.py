@@ -95,7 +95,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     """
     #  int QPdf::ByteStream::maxMemorySize()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QPdf10ByteStream13maxMemorySizeEv')
+        'QtGui', 'ritual_ZN4QPdf10ByteStream13maxMemorySizeEv',
+    )
 
   @staticmethod
   def chunkSize() -> int:
@@ -106,7 +107,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     """
     #  int QPdf::ByteStream::chunkSize()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QPdf10ByteStream9chunkSizeEv')
+        'QtGui', 'ritual_ZN4QPdf10ByteStream9chunkSizeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,7 +500,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     """
     #  QPdf::ByteStream::ByteStream(bool fileBacking)
     self._noteCreation(ByteStream, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QPdf10ByteStreamC1Eb', fileBacking))
+        'QtGui', 'ritual_ZN4QPdf10ByteStreamC1Eb', fileBacking,
+    ))
 
   @overload(QByteArray)
   @overload(NoneType)
@@ -528,7 +531,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     #  QPdf::ByteStream::ByteStream(QByteArray *ba, bool fileBacking)
     self._noteCreation(ByteStream, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QPdf10ByteStreamC1EP10QByteArrayb',
-        self._addressOf(ba), fileBacking))
+        self._addressOf(ba), fileBacking,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ByteStream) -> None:
@@ -547,7 +551,8 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     """
     #  QPdf::ByteStream::ByteStream(const QPdf::ByteStream &other)
     self._noteCreation(ByteStream, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QPdf10ByteStreamC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QPdf10ByteStreamC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -368,7 +368,8 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlImportNamespace::QQmlImportNamespace()
     self._noteCreation(QQmlImportNamespace, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN19QQmlImportNamespaceC1Ev'))
+        'QtQml', 'ritual_ZN19QQmlImportNamespaceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlImportNamespace) -> None:
@@ -391,7 +392,8 @@ class QQmlImportNamespace(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlImportNamespace, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlImportNamespaceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

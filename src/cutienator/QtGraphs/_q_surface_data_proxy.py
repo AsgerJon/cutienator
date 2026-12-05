@@ -18,7 +18,7 @@ from ..QtCore import QList, QObject
 from . import QAbstractDataProxy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
   from . import QSurface3DSeries, QSurfaceDataItem, QSurfaceDataProxyPrivate
@@ -48,12 +48,12 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QSurfaceDataProxy that has a ritual and that Python
-  can call so far, 22 names in all: 'metaObject', 'tr', 'd_func', 'series',
-  'rowCount', 'columnCount', 'itemAt', 'resetArray', 'setRow', 'setItem',
-  'addRow', 'insertRow', 'removeRows', 'arrayReset', 'rowsAdded',
-  'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
-  'rowCountChanged', 'columnCountChanged', 'seriesChanged'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  can call so far, 25 names in all: 'metaObject', 'tr', 'd_func', 'series',
+  'rowCount', 'columnCount', 'itemAt', 'resetArray', 'setRow', 'setRows',
+  'setItem', 'addRow', 'addRows', 'insertRow', 'insertRows', 'removeRows',
+  'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted',
+  'itemChanged', 'rowCountChanged', 'columnCountChanged', 'seriesChanged'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,16 +69,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     own inner workings.
   - Qt's 'QSurfaceDataProxy::~QSurfaceDataProxy()': the destructor: Python
     never removes a C++ QSurfaceDataProxy.
-  - Qt's 'void QSurfaceDataProxy::resetArray(QSurfaceDataArray newArray)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSurfaceDataProxy::setRows(qsizetype rowIndex,
-    QSurfaceDataArray rows)': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'qsizetype QSurfaceDataProxy::addRows(QSurfaceDataArray rows)':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'void QSurfaceDataProxy::insertRows(qsizetype rowIndex,
-    QSurfaceDataArray rows)': takes a type Python has no way to hand over
-    yet.
 
   What has no ritual
   ------------------
@@ -99,9 +89,6 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   - Qt tells when it has removed the C++ QSurfaceDataProxy. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSurfaceDataProxy that has no cute function yet,
-    'addRows', 'insertRows', 'setRows', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSurfaceDataProxy, each a class in here as in
@@ -160,7 +147,8 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  QString QSurfaceDataProxy::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN17QSurfaceDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,6 +333,37 @@ class QSurfaceDataProxy(QAbstractDataProxy):
         rowIndex, self._valueOf(row),
     )
 
+  @overload(int, QList[QList[QSurfaceDataItem]])
+  def setRows(
+      self,
+      rowIndex: int,
+      rows: QList[QList[QSurfaceDataItem]],
+  ) -> None:
+    """
+    Calls Qt's 'void QSurfaceDataProxy::setRows(qsizetype rowIndex,
+    QSurfaceDataArray rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#setRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : QList[QList[QSurfaceDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSurfaceDataProxy::setRows(qsizetype rowIndex, QSurfaceDataArray
+    #      rows)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy7setRowsEx5QListIS0_I16QSurfaceDataIte'
+        'mEE',
+        rowIndex, self._valueOf(rows),
+    )
+
   @overload(int, int, QSurfaceDataItem)
   def setItem(
       self,
@@ -438,7 +457,8 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  QSurfaceDataProxy::QSurfaceDataProxy(QObject *parent)
     self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN17QSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QSurfaceDataProxyPrivate)
   @overload(QSurfaceDataProxyPrivate, QObject)
@@ -472,7 +492,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN17QSurfaceDataProxyC1ER24QSurfaceDataProxyPrivateP7QObjec'
-        't', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -512,6 +534,7 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     from . import QSurfaceDataProxyPrivate
     return QSurfaceDataProxyPrivate._cuteAt(address)
 
+  @overload()
   def resetArray(self) -> None:
     """
     Calls Qt's 'void QSurfaceDataProxy::resetArray()'.
@@ -520,6 +543,29 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     """
     #  void QSurfaceDataProxy::resetArray()
     self.uglySide.call('ritual_ZN17QSurfaceDataProxy10resetArrayEv')
+
+  @overload(QList[QList[QSurfaceDataItem]])
+  def resetArray(self, newArray: QList[QList[QSurfaceDataItem]]) -> None:
+    """
+    Calls Qt's 'void QSurfaceDataProxy::resetArray(QSurfaceDataArray
+    newArray)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#resetArray
+
+    Parameters
+    ----------
+
+    newArray : QList[QList[QSurfaceDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSurfaceDataProxy::resetArray(QSurfaceDataArray newArray)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy10resetArrayE5QListIS0_I16QSurfaceData'
+        'ItemEE',
+        self._valueOf(newArray),
+    )
 
   @overload(QList[QSurfaceDataItem])
   def addRow(self, row: QList[QSurfaceDataItem]) -> int:
@@ -540,6 +586,29 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     return self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy6addRowE5QListI16QSurfaceDataItemE',
         self._valueOf(row),
+    )
+
+  @overload(QList[QList[QSurfaceDataItem]])
+  def addRows(self, rows: QList[QList[QSurfaceDataItem]]) -> int:
+    """
+    Calls Qt's 'qsizetype QSurfaceDataProxy::addRows(QSurfaceDataArray
+    rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#addRows
+
+    Parameters
+    ----------
+
+    rows : QList[QList[QSurfaceDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  qsizetype QSurfaceDataProxy::addRows(QSurfaceDataArray rows)
+    return self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy7addRowsE5QListIS0_I16QSurfaceDataItem'
+        'EE',
+        self._valueOf(rows),
     )
 
   @overload(int, QList[QSurfaceDataItem])
@@ -566,6 +635,37 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     self.uglySide.call(
         'ritual_ZN17QSurfaceDataProxy9insertRowEx5QListI16QSurfaceDataItemE',
         rowIndex, self._valueOf(row),
+    )
+
+  @overload(int, QList[QList[QSurfaceDataItem]])
+  def insertRows(
+      self,
+      rowIndex: int,
+      rows: QList[QList[QSurfaceDataItem]],
+  ) -> None:
+    """
+    Calls Qt's 'void QSurfaceDataProxy::insertRows(qsizetype rowIndex,
+    QSurfaceDataArray rows)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsurfacedataproxy.html#insertRows
+
+    Parameters
+    ----------
+
+    rowIndex : int
+      Passed on as it is.
+
+    rows : QList[QList[QSurfaceDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSurfaceDataProxy::insertRows(qsizetype rowIndex,
+    #      QSurfaceDataArray rows)
+    self.uglySide.call(
+        'ritual_ZN17QSurfaceDataProxy10insertRowsEx5QListIS0_I16QSurfaceDat'
+        'aItemEE',
+        rowIndex, self._valueOf(rows),
     )
 
   @overload(int, int)
@@ -777,39 +877,3 @@ class QSurfaceDataProxy(QAbstractDataProxy):
         'ritual_ZN17QSurfaceDataProxy13seriesChangedEP16QSurface3DSeries',
         self._addressOf(series),
     )
-
-  @staticmethod
-  def addRows(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QSurfaceDataProxy::addRows(QSurfaceDataArray rows)':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.addRows' has no cute function yet. Qt's "
-        "'qsizetype QSurfaceDataProxy::addRows(QSurfaceDataArray rows)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def insertRows(*__, **_) -> Never:
-    """
-    Qt's 'void QSurfaceDataProxy::insertRows(qsizetype rowIndex,
-    QSurfaceDataArray rows)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.insertRows' has no cute function yet. Qt's "
-        "'void QSurfaceDataProxy::insertRows(qsizetype rowIndex, "
-        "QSurfaceDataArray rows)': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def setRows(*__, **_) -> Never:
-    """
-    Qt's 'void QSurfaceDataProxy::setRows(qsizetype rowIndex,
-    QSurfaceDataArray rows)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSurfaceDataProxy.setRows' has no cute function yet. Qt's 'void "
-        "QSurfaceDataProxy::setRows(qsizetype rowIndex, QSurfaceDataArray "
-        "rows)': takes a type Python has no way to hand over yet.")

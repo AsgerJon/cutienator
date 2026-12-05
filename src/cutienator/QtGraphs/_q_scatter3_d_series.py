@@ -153,7 +153,8 @@ class QScatter3DSeries(QAbstract3DSeries):
     #  QString QScatter3DSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QScatter3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def invalidSelectionIndex() -> int:
@@ -165,7 +166,8 @@ class QScatter3DSeries(QAbstract3DSeries):
     """
     #  qsizetype QScatter3DSeries::invalidSelectionIndex()
     return Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN16QScatter3DSeries21invalidSelectionIndexEv')
+        'QtGraphs', 'ritual_ZN16QScatter3DSeries21invalidSelectionIndexEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,7 +569,8 @@ class QScatter3DSeries(QAbstract3DSeries):
     self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QScatter3DSeriesC1EP17QScatterDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -591,7 +594,8 @@ class QScatter3DSeries(QAbstract3DSeries):
     #  QScatter3DSeries::QScatter3DSeries(QObject *parent)
     self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QScatter3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QScatter3DSeriesPrivate)
   @overload(QScatter3DSeriesPrivate, QObject)
@@ -625,7 +629,8 @@ class QScatter3DSeries(QAbstract3DSeries):
     self._noteCreation(QScatter3DSeries, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QScatter3DSeriesC1ER23QScatter3DSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -889,7 +894,7 @@ class QScatter3DSeries(QAbstract3DSeries):
 #  Qt's 'QList<QScatter3DSeries *>': the list of QScatter3DSeries, which
 #  'QList[QScatter3DSeries]' gives. It is made here, so that there is one as
 #  soon as there can be a QScatter3DSeries.
-QList.createKind(
+QList.createSpecialization(
     QScatter3DSeries, 'address',
     make='ritual_list_make_QScatter3DSeries_ptr',
     add='ritual_list_add_QScatter3DSeries_ptr',

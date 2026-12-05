@@ -153,7 +153,8 @@ class CppQHashPointConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  CppQHashPointConfiguration::CppQHashPointConfiguration()
     self._noteCreation(CppQHashPointConfiguration, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN26CppQHashPointConfigurationC1Ev'))
+        'QtChartsQml', 'ritual_ZN26CppQHashPointConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQHashPointConfiguration) -> None:
@@ -176,7 +177,8 @@ class CppQHashPointConfiguration(CuteMixin, metaclass=MetaCute):
     #      CppQHashPointConfiguration &other)
     self._noteCreation(CppQHashPointConfiguration, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN26CppQHashPointConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

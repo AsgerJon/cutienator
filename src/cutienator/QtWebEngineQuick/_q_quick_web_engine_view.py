@@ -20,6 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QtPrivate
 from ..QtQuick import QQuickItem
 from ..QtWebEngineCore import QWebEngineDownloadRequest
 
@@ -169,7 +170,7 @@ class QQuickWebEngineView(QQuickItem):
   What has no ritual
   ------------------
 
-  2 of the 132 functions Qt declares: 2 not a gap.
+  2 of the 133 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -550,7 +551,8 @@ class QQuickWebEngineView(QQuickItem):
     #  QString QQuickWebEngineView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN19QQuickWebEngineView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1287,7 +1289,8 @@ class QQuickWebEngineView(QQuickItem):
     #  QQuickWebEngineView::QQuickWebEngineView(QQuickItem *parent)
     self._noteCreation(QQuickWebEngineView, lambda: Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN19QQuickWebEngineViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1523,6 +1526,39 @@ class QQuickWebEngineView(QQuickItem):
     )
     from . import QQuickWebEngineFrame
     return QQuickWebEngineFrame._cuteOwning(address)
+
+  @overload(str, WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(str, NoneType)
+  def runJavaScript(
+      self,
+      script: str,
+      resultCallback: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickWebEngineView::runJavaScript(const QString
+    &script, QtPrivate::QSlotObjectBase *resultCallback)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebengineview.html#runJavaScript
+
+    Parameters
+    ----------
+
+    script : str
+      Passed on as it is: a QString is made of it for the call.
+
+    resultCallback : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQuickWebEngineView::runJavaScript(const QString &script,
+    #      QtPrivate::QSlotObjectBase *resultCallback)
+    self.uglySide.call(
+        'ritual_ZN19QQuickWebEngineView13runJavaScriptERK7QStringPN9QtPriva'
+        'te15QSlotObjectBaseE',
+        script, self._addressOf(resultCallback,
+        'QtPrivate::QSlotObjectBase'),
+    )
 
   @overload(str, QJSValue)
   def runJavaScript(self, script: str, a1: QJSValue) -> None:

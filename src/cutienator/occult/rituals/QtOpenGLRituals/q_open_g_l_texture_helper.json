@@ -577,6 +577,75 @@
     "ritual_get_20QOpenGLTextureHelper11TextureView": ["address", "address"],
     "ritual_set_20QOpenGLTextureHelper11TextureView": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper21qt_TextureParameterivEjjjjPKi": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper20qt_TextureParameterfEjjjjf": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "unsigned int", "float"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper21qt_TextureParameterfvEjjjjPKf": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper24qt_GenerateTextureMipmapEjjj": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper19qt_TextureStorage3DEjjjijiii": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper19qt_TextureStorage2DEjjjijii": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper19qt_TextureStorage1DEjjjiji": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper30qt_TextureStorage3DMultisampleEjjjijiiih": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int", "unsigned char"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper30qt_TextureStorage2DMultisampleEjjjijiih": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "unsigned char"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper17qt_TextureImage3DEjjjijiiiijjPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int", "int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper17qt_TextureImage2DEjjjijiiijjPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper17qt_TextureImage1DEjjjijiijjPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper20qt_TextureSubImage3DEjjjiiiiiiijjPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "int", "int", "int", "int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper20qt_TextureSubImage2DEjjjiiiiijjPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "int", "int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper20qt_TextureSubImage1DEjjjiiijjPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "unsigned int", "unsigned int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper28qt_TextureImage3DMultisampleEjjjiiiiih": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "int", "int", "unsigned char"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper28qt_TextureImage2DMultisampleEjjjiiiih": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "int", "unsigned char"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage1DEjjjiiijiPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "unsigned int", "int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage2DEjjjiiiiijiPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "int", "int", "unsigned int", "int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage3DEjjjiiiiiiijiPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "int", "int", "int", "int", "int", "int", "unsigned int", "int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper27qt_CompressedTextureImage1DEjjjijiiiPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper27qt_CompressedTextureImage2DEjjjijiiiiPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int", "int", "address"
+    ],
+    "ritual_ZN20QOpenGLTextureHelper27qt_CompressedTextureImage3DEjjjijiiiiiPKv": [
+      "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int", "int", "int", "address"
     ]
   }
 }

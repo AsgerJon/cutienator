@@ -99,3 +99,22 @@ QList<QString> *ritual_get_6QQmlJS16AotStatsReporter21m_onlyBytecodeModules(
     QQmlJS::AotStatsReporter *self) {
   return new QList<QString>(self->m_onlyBytecodeModules);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member Counters QQmlJS::AotStatsReporter::m_totalCounters
+extern "C" Q_DECL_EXPORT
+QQmlJS::AotStatsReporter::Counters *ritual_get_6QQmlJS16AotStatsReporter15m_totalCounters(
+    QQmlJS::AotStatsReporter *self) {
+  return &self->m_totalCounters;
+}
+
+//  writes the data member Counters QQmlJS::AotStatsReporter::m_totalCounters
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS16AotStatsReporter15m_totalCounters(
+    QQmlJS::AotStatsReporter *self,
+    const QQmlJS::AotStatsReporter::Counters *value) {
+  self->m_totalCounters = *value;
+}

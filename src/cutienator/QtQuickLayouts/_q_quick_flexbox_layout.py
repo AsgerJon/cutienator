@@ -222,7 +222,8 @@ class QQuickFlexboxLayout(QQuickLayout):
     #  QString QQuickFlexboxLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN19QQuickFlexboxLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -256,7 +257,8 @@ class QQuickFlexboxLayout(QQuickLayout):
     address = Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN19QQuickFlexboxLayout21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickFlexboxLayoutAttached
     return QQuickFlexboxLayoutAttached._cuteAt(address)
 
@@ -795,7 +797,8 @@ class QQuickFlexboxLayout(QQuickLayout):
     #  QQuickFlexboxLayout::QQuickFlexboxLayout(QQuickItem *parent)
     self._noteCreation(QQuickFlexboxLayout, lambda: Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN19QQuickFlexboxLayoutC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

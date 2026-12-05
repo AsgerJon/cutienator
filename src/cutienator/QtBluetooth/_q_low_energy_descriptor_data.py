@@ -104,7 +104,8 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
     #      &a, const QLowEnergyDescriptorData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN24QLowEnergyDescriptorData6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +401,8 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyDescriptorData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK24QLowEnergyDescriptorDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -431,7 +433,8 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyDescriptorData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK24QLowEnergyDescriptorDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -458,7 +461,8 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
     """
     #  QLowEnergyDescriptorData::QLowEnergyDescriptorData()
     self._noteCreation(QLowEnergyDescriptorData, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN24QLowEnergyDescriptorDataC1Ev'))
+        'QtBluetooth', 'ritual_ZN24QLowEnergyDescriptorDataC1Ev',
+    ))
 
   @overload(QBluetoothUuid, QByteArray)
   def __init__(self, uuid: QBluetoothUuid, value: QByteArray) -> None:
@@ -486,7 +490,9 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLowEnergyDescriptorData, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN24QLowEnergyDescriptorDataC1ERK14QBluetoothUuidRK10QByteA'
-        'rray', self._valueOf(uuid), self._valueOf(value)))
+        'rray',
+        self._valueOf(uuid), self._valueOf(value),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyDescriptorData) -> None:
@@ -509,7 +515,8 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyDescriptorData &other)
     self._noteCreation(QLowEnergyDescriptorData, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN24QLowEnergyDescriptorDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,7 +564,7 @@ class QLowEnergyDescriptorData(CuteMixin, metaclass=MetaCute):
 #  QLowEnergyDescriptorData, which 'QList[QLowEnergyDescriptorData]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QLowEnergyDescriptorData.
-QList.createKind(
+QList.createSpecialization(
     QLowEnergyDescriptorData, 'value',
     make='ritual_list_make_QLowEnergyDescriptorData',
     add='ritual_list_add_QLowEnergyDescriptorData',

@@ -674,7 +674,8 @@ class GraphicsState(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::GraphicsState::GraphicsState()
     self._noteCreation(GraphicsState, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGBatchRenderer13GraphicsStateC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer13GraphicsStateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GraphicsState) -> None:
@@ -698,7 +699,8 @@ class GraphicsState(CuteMixin, metaclass=MetaCute):
     #      QSGBatchRenderer::GraphicsState &other)
     self._noteCreation(GraphicsState, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGBatchRenderer13GraphicsStateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

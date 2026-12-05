@@ -5682,3 +5682,128 @@ bool ritual_own_ZN19QQmlJSImportVisitor22safeInsertJSIdentifierER22QDeferredShar
       *name,
       *identifier);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QSet<QQmlJS::SourceLocation>
+//      QQmlJSImportVisitor::m_importLocations
+extern "C" Q_DECL_EXPORT
+QSet<QQmlJS::SourceLocation> *ritual_get_19QQmlJSImportVisitor17m_importLocations(
+    QQmlJSImportVisitor *self) {
+  return &self->m_importLocations;
+}
+
+//  writes the data member QSet<QQmlJS::SourceLocation>
+//      QQmlJSImportVisitor::m_importLocations
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor17m_importLocations(
+    QQmlJSImportVisitor *self,
+    const QSet<QQmlJS::SourceLocation> *value) {
+  self->m_importLocations = *value;
+}
+
+//  reads the data member QSet<QString> QQmlJSImportVisitor::m_usedTypes
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_19QQmlJSImportVisitor11m_usedTypes(
+    QQmlJSImportVisitor *self) {
+  return &self->m_usedTypes;
+}
+
+//  writes the data member QSet<QString> QQmlJSImportVisitor::m_usedTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor11m_usedTypes(
+    QQmlJSImportVisitor *self,
+    const QSet<QString> *value) {
+  self->m_usedTypes = *value;
+}
+
+//  reads the data member QList<PendingPropertyType>
+//      QQmlJSImportVisitor::m_pendingPropertyTypes
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::PendingPropertyType> *ritual_get_19QQmlJSImportVisitor22m_pendingPropertyTypes(
+    QQmlJSImportVisitor *self) {
+  return &self->m_pendingPropertyTypes;
+}
+
+//  writes the data member QList<PendingPropertyType>
+//      QQmlJSImportVisitor::m_pendingPropertyTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor22m_pendingPropertyTypes(
+    QQmlJSImportVisitor *self,
+    const QList<QQmlJSImportVisitor::PendingPropertyType> *value) {
+  self->m_pendingPropertyTypes = *value;
+}
+
+//  reads the data member QList<PendingMethodTypeAnnotations>
+//      QQmlJSImportVisitor::m_pendingMethodTypeAnnotations
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations> *ritual_get_19QQmlJSImportVisitor30m_pendingMethodTypeAnnotations(
+    QQmlJSImportVisitor *self) {
+  return &self->m_pendingMethodTypeAnnotations;
+}
+
+//  writes the data member QList<PendingMethodTypeAnnotations>
+//      QQmlJSImportVisitor::m_pendingMethodTypeAnnotations
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor30m_pendingMethodTypeAnnotations(
+    QQmlJSImportVisitor *self,
+    const QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations> *value) {
+  self->m_pendingMethodTypeAnnotations = *value;
+}
+
+//  reads the data member QList<PendingPropertyObjectBinding>
+//      QQmlJSImportVisitor::m_pendingPropertyObjectBindings
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *ritual_get_19QQmlJSImportVisitor31m_pendingPropertyObjectBindings(
+    QQmlJSImportVisitor *self) {
+  return &self->m_pendingPropertyObjectBindings;
+}
+
+//  writes the data member QList<PendingPropertyObjectBinding>
+//      QQmlJSImportVisitor::m_pendingPropertyObjectBindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor31m_pendingPropertyObjectBindings(
+    QQmlJSImportVisitor *self,
+    const QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *value) {
+  self->m_pendingPropertyObjectBindings = *value;
+}
+
+//  reads the data member QList<RequiredProperty>
+//      QQmlJSImportVisitor::m_requiredProperties
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::RequiredProperty> *ritual_get_19QQmlJSImportVisitor20m_requiredProperties(
+    QQmlJSImportVisitor *self) {
+  return &self->m_requiredProperties;
+}
+
+//  writes the data member QList<RequiredProperty>
+//      QQmlJSImportVisitor::m_requiredProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor20m_requiredProperties(
+    QQmlJSImportVisitor *self,
+    const QList<QQmlJSImportVisitor::RequiredProperty> *value) {
+  self->m_requiredProperties = *value;
+}
+
+//  reads the data member QHash<QQmlJS::SourceLocation,
+//      QQmlJSMetaSignalHandler> QQmlJSImportVisitor::m_signalHandlers
+extern "C" Q_DECL_EXPORT
+QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *ritual_get_19QQmlJSImportVisitor16m_signalHandlers(
+    QQmlJSImportVisitor *self) {
+  return &self->m_signalHandlers;
+}
+
+//  writes the data member QHash<QQmlJS::SourceLocation,
+//      QQmlJSMetaSignalHandler> QQmlJSImportVisitor::m_signalHandlers
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSImportVisitor16m_signalHandlers(
+    QQmlJSImportVisitor *self,
+    const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *value) {
+  self->m_signalHandlers = *value;
+}

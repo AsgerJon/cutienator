@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -55,8 +56,9 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
   'contains', 'containsNS', 'clearMap', 'isReadOnly', 'setReadOnly',
   'isAppendToParent', 'setAppendToParent', 'clone'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QDomNamedNodeMapPrivate that Python can read are attributes, 4 in all:
-  'ref', 'parent', 'readonly', 'appendToParent'; see the section 'NAMESPACE'.
+  QDomNamedNodeMapPrivate that Python can read are attributes, 5 in all:
+  'ref', 'map', 'parent', 'readonly', 'appendToParent'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,6 +115,7 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   ref = Field()
+  map = Field()
   parent = Field()
   readonly = Field()
   appendToParent = Field()
@@ -135,6 +138,20 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_23QDomNamedNodeMapPrivate3ref')
     from ..QtCore import QAtomicInt
     return QAtomicInt._cuteInside(address, self)
+
+  @map.GET
+  def _getMap(self) -> QMultiHash[str, QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QMultiHash<QString, QDomNodePrivate *>
+    QDomNamedNodeMapPrivate::map' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDomNamedNodeMapPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QString, QDomNodePrivate *>
+    #      QDomNamedNodeMapPrivate::map
+    address = self.uglySide.call('ritual_get_23QDomNamedNodeMapPrivate3map')
+    from . import QDomNodePrivate
+    return QMultiHash[str, QDomNodePrivate]._cuteInside(address, self)
 
   @parent.GET
   def _getParent(self) -> Optional[QDomNodePrivate]:
@@ -339,6 +356,24 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_set_23QDomNamedNodeMapPrivate3ref', self._valueOf(value),
     )
 
+  @map.SET
+  def _setMap(self, value: QMultiHash[str, QDomNodePrivate]) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QString, QDomNodePrivate *>
+    QDomNamedNodeMapPrivate::map'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDomNodePrivate
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[str, QDomNodePrivate](value)
+    if not isinstance(value, QMultiHash[str, QDomNodePrivate]):
+      raise TypeException('map', value, QMultiHash[str, QDomNodePrivate])
+    #  writes the data member QMultiHash<QString, QDomNodePrivate *>
+    #      QDomNamedNodeMapPrivate::map
+    self.uglySide.call(
+        'ritual_set_23QDomNamedNodeMapPrivate3map', self._valueOf(value),
+    )
+
   @parent.SET
   def _setParent(self, value: QDomNodePrivate) -> None:
     """
@@ -539,7 +574,8 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
     #  QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(QDomNodePrivate *a0)
     self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN23QDomNamedNodeMapPrivateC1EP15QDomNodePrivate',
-        self._addressOf(pimpl)))
+        self._addressOf(pimpl),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDomNamedNodeMapPrivate) -> None:
@@ -562,7 +598,8 @@ class QDomNamedNodeMapPrivate(CuteMixin, metaclass=MetaCute):
     #      QDomNamedNodeMapPrivate &other)
     self._noteCreation(QDomNamedNodeMapPrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN23QDomNamedNodeMapPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

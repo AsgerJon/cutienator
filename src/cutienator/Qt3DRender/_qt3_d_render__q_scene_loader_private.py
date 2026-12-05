@@ -270,7 +270,8 @@ class QSceneLoaderPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DRender::QSceneLoaderPrivate::QSceneLoaderPrivate()
     self._noteCreation(QSceneLoaderPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneLoaderPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneLoaderPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

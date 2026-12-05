@@ -133,7 +133,8 @@ class QDesignerMemberSheet(QObject, QDesignerMemberSheetExtension):
     #  QString QDesignerMemberSheet::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN20QDesignerMemberSheet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -159,7 +160,8 @@ class QDesignerMemberSheet(QObject, QDesignerMemberSheetExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN20QDesignerMemberSheet17signalMatchesSlotERK7QStringS2_',
-        signal, slot)
+        signal, slot,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -607,8 +609,9 @@ class QDesignerMemberSheet(QObject, QDesignerMemberSheetExtension):
     #      *parent)
     self._noteCreation(QDesignerMemberSheet, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN20QDesignerMemberSheetC1EP7QObjectS1_',
-        self._addressOf(object, 'QObject'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(object, 'QObject'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

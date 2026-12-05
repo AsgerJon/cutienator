@@ -159,7 +159,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     """
     #  QString QApplicationPrivate::desktopStyleKey()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QApplicationPrivate15desktopStyleKeyEv')
+        'QtWidgets', 'ritual_ZN19QApplicationPrivate15desktopStyleKeyEv',
+    )
 
   @staticmethod
   @overload(QWidget, QWidget, QPointF)
@@ -198,8 +199,10 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate18dispatchEnterLeaveEP7QWidgetS1_RK7'
-        'QPointF', CuteMixin._addressOf(enter), CuteMixin._addressOf(leave),
-        CuteMixin._valueOf(globalPosF, 'QPointF'))
+        'QPointF',
+        CuteMixin._addressOf(enter), CuteMixin._addressOf(leave),
+        CuteMixin._valueOf(globalPosF, 'QPointF'),
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -222,7 +225,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate16isBlockedByModalEP7QWidget',
-        CuteMixin._addressOf(widget))
+        CuteMixin._addressOf(widget),
+    )
 
   @staticmethod
   def modalState() -> bool:
@@ -234,7 +238,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     """
     #  bool QApplicationPrivate::modalState()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QApplicationPrivate10modalStateEv')
+        'QtWidgets', 'ritual_ZN19QApplicationPrivate10modalStateEv',
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -272,7 +277,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate14tryModalHelperEP7QWidgetPS1_',
-        CuteMixin._addressOf(widget), rettop[0])
+        CuteMixin._addressOf(widget), rettop[0],
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -295,7 +301,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate15setActiveWindowEP7QWidget',
-        CuteMixin._addressOf(act))
+        CuteMixin._addressOf(act),
+    )
 
   @staticmethod
   def inPopupMode() -> bool:
@@ -307,7 +314,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     """
     #  bool QApplicationPrivate::inPopupMode()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QApplicationPrivate11inPopupModeEv')
+        'QtWidgets', 'ritual_ZN19QApplicationPrivate11inPopupModeEv',
+    )
 
   @staticmethod
   @overload(QWidget, Qt.FocusReason)
@@ -338,7 +346,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate14setFocusWidgetEP7QWidgetN2Qt11Focu'
-        'sReasonE', CuteMixin._addressOf(focus), reason.value)
+        'sReasonE',
+        CuteMixin._addressOf(focus), reason.value,
+    )
 
   @staticmethod
   @overload(QWidget, bool)
@@ -378,8 +388,10 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate25focusNextPrevChild_helperEP7QWidge'
-        'tbPb', CuteMixin._addressOf(toplevel), next,
-        ctypes.addressof(wrappingOccurred))
+        'tbPb',
+        CuteMixin._addressOf(toplevel), next,
+        ctypes.addressof(wrappingOccurred),
+    )
     from . import QWidget
     given = QWidget._cuteAt(address)
     return given, wrappingOccurred.value
@@ -397,7 +409,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate33initializeWidgetPalettesFromThemeE'
-        'v')
+        'v',
+    )
 
   @staticmethod
   def initializeWidgetFontHash() -> None:
@@ -410,7 +423,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     #  void QApplicationPrivate::initializeWidgetFontHash()
     Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN19QApplicationPrivate24initializeWidgetFontHashEv')
+        'ritual_ZN19QApplicationPrivate24initializeWidgetFontHashEv',
+    )
 
   @staticmethod
   @overload(QFont)
@@ -431,7 +445,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate13setSystemFontERK5QFont',
-        CuteMixin._valueOf(font))
+        CuteMixin._valueOf(font),
+    )
 
   @staticmethod
   def instance() -> Optional[QApplicationPrivate]:
@@ -449,7 +464,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     """
     #  QApplicationPrivate *QApplicationPrivate::instance()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QApplicationPrivate8instanceEv')
+        'QtWidgets', 'ritual_ZN19QApplicationPrivate8instanceEv',
+    )
     return QApplicationPrivate._cuteAt(address)
 
   @staticmethod
@@ -578,10 +594,11 @@ class QApplicationPrivate(QGuiApplicationPrivate):
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate17pickMouseReceiverEP7QWidgetRK7QPoi'
         'ntFPS2_N6QEvent4TypeE6QFlagsIN2Qt11MouseButtonEES1_S1_',
-        CuteMixin._addressOf(candidate),
-        CuteMixin._valueOf(windowPos, 'QPointF'),
-        CuteMixin._addressOf(pos, 'QPointF'), type.value, buttons.value,
-        CuteMixin._addressOf(buttonDown), CuteMixin._addressOf(alienWidget))
+        CuteMixin._addressOf(candidate), CuteMixin._valueOf(windowPos,
+        'QPointF'), CuteMixin._addressOf(pos, 'QPointF'), type.value,
+        buttons.value, CuteMixin._addressOf(buttonDown),
+        CuteMixin._addressOf(alienWidget),
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -614,7 +631,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate15windowForWidgetEPK7QWidget',
-        CuteMixin._addressOf(widget))
+        CuteMixin._addressOf(widget),
+    )
     from ..QtGui import QWindow
     return QWindow._cuteAt(address)
 
@@ -650,8 +668,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate26updateTouchPointsForWidgetEP7QWidg'
-        'etP11QTouchEvent', CuteMixin._addressOf(widget),
-        CuteMixin._addressOf(touchEvent))
+        'etP11QTouchEvent',
+        CuteMixin._addressOf(widget), CuteMixin._addressOf(touchEvent),
+    )
 
   @staticmethod
   @overload(QWidget, QTouchEvent)
@@ -685,8 +704,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate22translateRawTouchEventEP7QWidgetPK'
-        '11QTouchEvent', CuteMixin._addressOf(widget),
-        CuteMixin._addressOf(touchEvent))
+        '11QTouchEvent',
+        CuteMixin._addressOf(widget), CuteMixin._addressOf(touchEvent),
+    )
 
   @staticmethod
   @overload(QPointingDevice, int)
@@ -717,7 +737,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate20translateTouchCancelEPK15QPointing'
-        'Devicem', CuteMixin._addressOf(device), timestamp)
+        'Devicem',
+        CuteMixin._addressOf(device), timestamp,
+    )
 
   @staticmethod
   @overload(int)
@@ -743,7 +765,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate24tryCloseAllWidgetWindowsEP5QListIP'
-        '7QWindowE', processedWindows)
+        '7QWindowE',
+        processedWindows,
+    )
 
   @staticmethod
   @overload(QWidget, QEvent, QPoint)
@@ -783,8 +807,10 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate31giveFocusAccordingToFocusPolicyEP7'
-        'QWidgetP6QEvent6QPoint', CuteMixin._addressOf(w),
-        CuteMixin._addressOf(event), CuteMixin._valueOf(localPos))
+        'QWidgetP6QEvent6QPoint',
+        CuteMixin._addressOf(w), CuteMixin._addressOf(event),
+        CuteMixin._valueOf(localPos),
+    )
 
   @staticmethod
   @overload(QWidget, Qt.FocusPolicy)
@@ -812,7 +838,9 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QApplicationPrivate14shouldSetFocusEP7QWidgetN2Qt11Focu'
-        'sPolicyE', CuteMixin._addressOf(w), policy.value)
+        'sPolicyE',
+        CuteMixin._addressOf(w), policy.value,
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -833,7 +861,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     #  bool QApplicationPrivate::isAlien(QWidget *a0)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QApplicationPrivate7isAlienEP7QWidget',
-        CuteMixin._addressOf(widget))
+        CuteMixin._addressOf(widget),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1214,7 +1243,8 @@ class QApplicationPrivate(QGuiApplicationPrivate):
     #  QApplicationPrivate::QApplicationPrivate(int &argc, char **argv)
     self._noteCreation(QApplicationPrivate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QApplicationPrivateC1ERiPPc',
-        *self._startTextsOf(argv)))
+        *self._startTextsOf(argv),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

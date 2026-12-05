@@ -117,7 +117,8 @@ class QXdgNotificationInterface(CuteMixin, metaclass=MetaCute):
     #  const char *QXdgNotificationInterface::staticInterfaceName()
     chars = Rituals.callFrom(
         'QtGui',
-        'ritual_ZN25QXdgNotificationInterface19staticInterfaceNameEv')
+        'ritual_ZN25QXdgNotificationInterface19staticInterfaceNameEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

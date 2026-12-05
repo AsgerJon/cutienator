@@ -97,7 +97,8 @@ class ActionInputManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::ActionInputManager::ActionInputManager()
     self._noteCreation(ActionInputManager, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input18ActionInputManagerC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input18ActionInputManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

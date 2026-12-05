@@ -758,3 +758,32 @@ void ritual_set_12QDBusMenuBar12m_objectPath(
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  reads the data member QHash<quintptr, QDBusPlatformMenuItem *>
+//      QDBusMenuBar::m_menuItems
+extern "C" Q_DECL_EXPORT
+QHash<unsigned long long, QDBusPlatformMenuItem *> *ritual_get_12QDBusMenuBar11m_menuItems(
+    QDBusMenuBar *self) {
+  return &self->m_menuItems;
+}
+
+//  writes the data member QHash<quintptr, QDBusPlatformMenuItem *>
+//      QDBusMenuBar::m_menuItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusMenuBar11m_menuItems(
+    QDBusMenuBar *self,
+    const QHash<unsigned long long, QDBusPlatformMenuItem *> *value) {
+  self->m_menuItems = *value;
+}
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

@@ -38,3 +38,14 @@ void ritual_set_15QObjectRegistry11TargetGuard7m_owner(
     QObjectRegistry *value) {
   self->m_owner = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QObjectRegistry::TargetGuard::~TargetGuard()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QObjectRegistry11TargetGuardD1Ev(
+    QObjectRegistry::TargetGuard *self) {
+  delete self;
+}

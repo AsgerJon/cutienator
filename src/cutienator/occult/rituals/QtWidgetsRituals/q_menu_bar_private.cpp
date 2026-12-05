@@ -2094,3 +2094,35 @@ void ritual_set_15QMenuBarPrivate15platformMenuBar(
 
 #endif  // QT_CONFIG(menubar)
 #endif  // QT_CONFIG(menubar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(menubar)
+#if QT_CONFIG(menubar)
+
+//  void QMenuBarPrivate::init()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QMenuBarPrivate4initEv(QMenuBarPrivate *self) {
+  self->init();
+}
+
+#if defined(Q_OS_LINUX)
+//  void QMenuBarPrivate::updateGeometries()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QMenuBarPrivate16updateGeometriesEv(QMenuBarPrivate *self) {
+  self->updateGeometries();
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  QRect QMenuBarPrivate::menuRect(bool a0) const
+extern "C" Q_DECL_EXPORT
+QRect *ritual_ZNK15QMenuBarPrivate8menuRectEb(
+    const QMenuBarPrivate *self,
+    bool a0) {
+  return new QRect(self->menuRect(a0));
+}
+
+#endif  // QT_CONFIG(menubar)
+#endif  // QT_CONFIG(menubar)

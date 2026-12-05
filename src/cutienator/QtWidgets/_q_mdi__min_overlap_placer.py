@@ -106,7 +106,9 @@ class MinOverlapPlacer(QMdi.Placer):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer18accumulatedOverlapERK5QRectRK5QL'
-        'istIS1_E', CuteMixin._valueOf(source), CuteMixin._valueOf(rects))
+        'istIS1_E',
+        CuteMixin._valueOf(source), CuteMixin._valueOf(rects),
+    )
 
   @staticmethod
   @overload(QList[QRect], QList[QRect])
@@ -142,7 +144,9 @@ class MinOverlapPlacer(QMdi.Placer):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer18findMinOverlapRectERK5QListI5QRe'
-        'ctES5_', CuteMixin._valueOf(source), CuteMixin._valueOf(rects))
+        'ctES5_',
+        CuteMixin._valueOf(source), CuteMixin._valueOf(rects),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -186,8 +190,10 @@ class MinOverlapPlacer(QMdi.Placer):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer22getCandidatePlacementsERK5QSizeR'
-        'K5QListI5QRectERKS5_', CuteMixin._valueOf(size),
-        CuteMixin._valueOf(rects), CuteMixin._valueOf(domain))
+        'K5QListI5QRectERKS5_',
+        CuteMixin._valueOf(size), CuteMixin._valueOf(rects),
+        CuteMixin._valueOf(domain),
+    )
     from ..QtCore import QRect
     return QList[QRect]._cuteOwning(address)
 
@@ -232,8 +238,10 @@ class MinOverlapPlacer(QMdi.Placer):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer17findBestPlacementERK5QRectRK5QLi'
-        'stIS1_ERS5_', CuteMixin._valueOf(domain), CuteMixin._valueOf(rects),
-        CuteMixin._valueOf(source))
+        'stIS1_ERS5_',
+        CuteMixin._valueOf(domain), CuteMixin._valueOf(rects),
+        CuteMixin._valueOf(source),
+    )
     from ..QtCore import QPoint
     given = QPoint._cuteOwning(address)
     return given, source
@@ -273,7 +281,9 @@ class MinOverlapPlacer(QMdi.Placer):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer15findNonInsidersERK5QRectR5QListI'
-        'S1_E', CuteMixin._valueOf(domain), CuteMixin._valueOf(source))
+        'S1_E',
+        CuteMixin._valueOf(domain), CuteMixin._valueOf(source),
+    )
     from ..QtCore import QRect
     given = QList[QRect]._cuteOwning(address)
     return given, source
@@ -313,7 +323,9 @@ class MinOverlapPlacer(QMdi.Placer):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN4QMdi16MinOverlapPlacer18findMaxOverlappersERK5QRectRK5QL'
-        'istIS1_E', CuteMixin._valueOf(domain), CuteMixin._valueOf(source))
+        'istIS1_E',
+        CuteMixin._valueOf(domain), CuteMixin._valueOf(source),
+    )
     from ..QtCore import QRect
     return QList[QRect]._cuteOwning(address)
 
@@ -372,15 +384,9 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QPoint QMdi::MinOverlapPlacer::place(const QSize &size, const
     #      QList<QRect> &rects, const QRect &domain) const
-    ritual = (
-        'ritual_ZNK4QMdi16MinOverlapPlacer5placeERK5QSizeRK5QListI5QRectERK'
-        'S5_')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK4QMdi16MinOverlapPlacer5placeERK5QSizeRK5QListI5QR'
-          'ectERKS5_')
     address = self.uglySide.call(
-        ritual,
+        'ritual_ZNK4QMdi16MinOverlapPlacer5placeERK5QSizeRK5QListI5QRectERK'
+        'S5_',
         self._valueOf(size), self._valueOf(rects), self._valueOf(domain),
     )
     from ..QtCore import QPoint
@@ -426,7 +432,8 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QMdi::MinOverlapPlacer::MinOverlapPlacer()
     self._noteCreation(MinOverlapPlacer, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN4QMdi16MinOverlapPlacerC1Ev'))
+        'QtWidgets', 'ritual_ZN4QMdi16MinOverlapPlacerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MinOverlapPlacer) -> None:
@@ -449,7 +456,8 @@ class MinOverlapPlacer(QMdi.Placer):
     #      &other)
     self._noteCreation(MinOverlapPlacer, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

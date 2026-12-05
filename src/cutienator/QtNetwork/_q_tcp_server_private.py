@@ -493,7 +493,8 @@ class QTcpServerPrivate(QObjectPrivate, QAbstractSocketEngineReceiver):
     """
     #  QTcpServerPrivate::QTcpServerPrivate()
     self._noteCreation(QTcpServerPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QTcpServerPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN17QTcpServerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

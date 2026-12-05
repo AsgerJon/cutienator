@@ -179,3 +179,24 @@ QList<qint32> *ritual_ZNK16QProtobufMessage19unknownFieldNumbersEv(
     const QProtobufMessage *self) {
   return new QList<qint32>(self->unknownFieldNumbers());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QProtobufMessagePointer QProtobufMessage::constructByName(const QString
+//      &messageType)
+extern "C" Q_DECL_EXPORT
+QProtobufMessagePointer *ritual_ZN16QProtobufMessage15constructByNameERK7QString(
+    const QString *messageType) {
+  return new QProtobufMessagePointer(
+      QProtobufMessage::constructByName(
+          *messageType));
+}
+
+//  a QProtobufMessagePointer a ritual of QProtobufMessage gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QProtobufMessage__QProtobufMessagePointer(
+    QProtobufMessagePointer *self) {
+  delete self;
+}

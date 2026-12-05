@@ -387,7 +387,8 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderCameraFieldOfView, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGRenderCameraFieldOfViewC1ENS_11OrientationE',
-        orientation.value))
+        orientation.value,
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QSSGRenderCameraFieldOfView) -> None:
@@ -410,7 +411,9 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderCameraFieldOfView &a0)
     self._noteCreation(QSSGRenderCameraFieldOfView, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN27QSSGRenderCameraFieldOfViewC1ERKS_', self._valueOf(a0)))
+        'ritual_ZN27QSSGRenderCameraFieldOfViewC1ERKS_',
+        self._valueOf(a0),
+    ))
 
   @overload(float, FovValue, Orientation)
   def __init__(
@@ -445,7 +448,9 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderCameraFieldOfView, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGRenderCameraFieldOfViewC1EfNS_8FovValueENS_11Orient'
-        'ationE', fov, value.value, angleOfView.value))
+        'ationE',
+        fov, value.value, angleOfView.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

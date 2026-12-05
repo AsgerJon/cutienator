@@ -10,14 +10,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import abstract, overload
+from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from . import QQuickWindow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QSize
   from . import QSGTexture
@@ -42,8 +42,8 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QNativeInterface::QSGOpenGLTexture that has a ritual
   and that Python can call so far, 3 names in all: 'nativeTexture',
-  'fromNative', 'fromNativeExternalOES'. It can be made from Python, in 1
-  way; see '__init__'.
+  'fromNative', 'fromNativeExternalOES'. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +55,9 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 9 functions Qt declares: 4 forbidden.
+  5 of the 9 functions Qt declares: 4 forbidden; 1 the class is abstract, so
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -68,6 +70,9 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNativeInterface::QSGOpenGLTexture.
+  - Each name of Qt's QNativeInterface::QSGOpenGLTexture that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QNativeInterface::QSGOpenGLTexture, each a
@@ -185,7 +190,8 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
       #  QNativeInterface::QSGOpenGLTexture::TypeInfo::TypeInfo()
       self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.callFrom(
           'QtQuick',
-          'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1Ev'))
+          'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSGOpenGLTexture.TypeInfo) -> None:
@@ -211,7 +217,8 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QSGOpenGLTexture.TypeInfo, lambda: Rituals.callFrom(
           'QtQuick',
           'ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,9 +295,10 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN16QNativeInterface16QSGOpenGLTexture10fromNativeEjP12QQui'
-        'ckWindowRK5QSize6QFlagsINS1_19CreateTextureOptionEE', textureId,
-        CuteMixin._addressOf(window), CuteMixin._valueOf(size),
-        options.value)
+        'ckWindowRK5QSize6QFlagsINS1_19CreateTextureOptionEE',
+        textureId, CuteMixin._addressOf(window), CuteMixin._valueOf(size),
+        options.value,
+    )
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
@@ -348,7 +356,8 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QNativeInterface16QSGOpenGLTexture21fromNativeExternalO'
         'ESEjP12QQuickWindowRK5QSize6QFlagsINS1_19CreateTextureOptionEE',
         textureId, CuteMixin._addressOf(window), CuteMixin._valueOf(size),
-        options.value)
+        options.value,
+    )
     from . import QSGTexture
     return QSGTexture._cuteAt(address)
 
@@ -360,20 +369,14 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNativeInterface::QSGOpenGLTexture'
 
-  #  A C++ QNativeInterface::QSGOpenGLTexture Python makes is of a Cute++
-  #  class, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
-  __take_ritual__ = 'ritual_take_QNativeInterface_QSGOpenGLTexture'
-
   #  The functions Qt calls itself that QNativeInterface::QSGOpenGLTexture is
-  #  the first to declare. A class of a program built on it can write one
-  #  anew, and Qt then calls that. For each name: the key C++ knows the
-  #  function by, what it gives, and what it takes.
-  __virtual_functions__ = {
+  #  the first to declare and that cannot be handed to Python yet, each as Qt
+  #  declares it. A class of a program that writes one of them anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
       'nativeTexture': (
-          ('_ZNK16QNativeInterface16QSGOpenGLTexture13nativeTextureEv',
-           ('unsigned int', 'number', ''),
-           ()),
+          'GLuint QNativeInterface::QSGOpenGLTexture::nativeTexture() const',
       ),
   }
 
@@ -389,17 +392,18 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @abstract
   def nativeTexture(self) -> int:
     """
-    Qt's 'GLuint QNativeInterface::QSGOpenGLTexture::nativeTexture() const',
-    an abstract method: a class built on QSGOpenGLTexture writes it, and Qt
-    calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Calls Qt's 'GLuint QNativeInterface::QSGOpenGLTexture::nativeTexture()
+    const'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture.html
     """
+    #  GLuint QNativeInterface::QSGOpenGLTexture::nativeTexture() const
+    return self.uglySide.call(
+        'ritual_ZNK16QNativeInterface16QSGOpenGLTexture13nativeTextureEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,19 +421,19 @@ class QSGOpenGLTexture(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QNativeInterface::QSGOpenGLTexture::QSGOpenGLTexture()', which is called
-    at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qnativeinterface-qsgopengltexture.html
+    Qt's 'QNativeInterface::QSGOpenGLTexture::QSGOpenGLTexture()': the class
+    is abstract, so C++ cannot make one, and the Cute++ class does not fill
+    in every function it leaves open.
     """
-    #  QNativeInterface::QSGOpenGLTexture::QSGOpenGLTexture()
-    self._noteCreation(QSGOpenGLTexture, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QNativeInterface16QSGOpenGLTextureC1Ev'))
+    raise NotImplementedError(
+        "'QNativeInterface.QSGOpenGLTexture.__init__' has no cute function "
+        "yet. Qt's "
+        "'QNativeInterface::QSGOpenGLTexture::QSGOpenGLTexture()': the "
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

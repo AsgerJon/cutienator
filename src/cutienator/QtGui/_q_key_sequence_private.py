@@ -121,8 +121,9 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QKeySequencePrivate12encodeStringE15QKeyCombinationN12Q'
-        'KeySequence14SequenceFormatE', CuteMixin._valueOf(keyCombination),
-        format.value)
+        'KeySequence14SequenceFormatE',
+        CuteMixin._valueOf(keyCombination), format.value,
+    )
 
   @staticmethod
   @overload(Qt.Key, QKeySequence.SequenceFormat)
@@ -153,7 +154,9 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QKeySequencePrivate7keyNameEN2Qt3KeyEN12QKeySequence14S'
-        'equenceFormatE', key.value, format.value)
+        'equenceFormatE',
+        key.value, format.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,7 +256,8 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QKeySequencePrivate::QKeySequencePrivate()
     self._noteCreation(QKeySequencePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QKeySequencePrivateC1Ev'))
+        'QtGui', 'ritual_ZN19QKeySequencePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, copy: QKeySequencePrivate) -> None:
@@ -276,7 +280,8 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
     #      &copy)
     self._noteCreation(QKeySequencePrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QKeySequencePrivateC1ERKS_',
-        self._valueOf(copy)))
+        self._valueOf(copy),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -51,9 +51,8 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
   What exists
   -----------
 
-  Every function of Qt's QtGraphicsAnchorLayout::AnchorVertexPair that has a
-  ritual and that Python can call so far, 1 name in all: 'toString'. It can
-  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  No function of Qt's QtGraphicsAnchorLayout::AnchorVertexPair yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QtGraphicsAnchorLayout::AnchorVertexPair that Python can read are
   attributes, 5 in all: 'm_first', 'm_second', 'm_removedAnchor',
   'm_firstAnchors', 'm_secondAnchors'; see the section 'NAMESPACE'.
@@ -92,11 +91,6 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtGraphicsAnchorLayout::AnchorVertexPair'
-
-  #  A C++ QtGraphicsAnchorLayout::AnchorVertexPair Python makes is of a
-  #  Cute++ class, in which Python can take functions over. This ritual hands
-  #  one over; see 'CuteMixin._takeOver'.
-  __take_ritual__ = 'ritual_take_QtGraphicsAnchorLayout_AnchorVertexPair'
 
   #  Qt's '~QtGraphicsAnchorLayout::AnchorVertexPair()'. Naming it makes this
   #  a value class: Python owns every C++
@@ -203,29 +197,6 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
         'hors',
     )
     return QList[QtGraphicsAnchorLayout.AnchorData]._cuteInside(address, self)
-
-  def toString(self) -> str:
-    """
-    Calls Qt's 'QString QtGraphicsAnchorLayout::AnchorVertexPair::toString()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtgraphicsanchorlayout-anchorvertexpair.html
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QtGraphicsAnchorLayout::AnchorVertexPair::toString() const
-    ritual = (
-        'ritual_ZNK22QtGraphicsAnchorLayout16AnchorVertexPair8toStringEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK22QtGraphicsAnchorLayout16AnchorVertexPair8toStrin'
-          'gEv')
-    return self.uglySide.call(ritual)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,8 +383,9 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
     self._noteCreation(AnchorVertexPair, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1EPNS_12Anchor'
-        'VertexES2_PNS_10AnchorDataE', self._addressOf(v1),
-        self._addressOf(v2), self._addressOf(data)))
+        'VertexES2_PNS_10AnchorDataE',
+        self._addressOf(v1), self._addressOf(v2), self._addressOf(data),
+    ))
 
   @overload(THIS)
   def __init__(self, other: AnchorVertexPair) -> None:
@@ -438,7 +410,8 @@ class AnchorVertexPair(QtGraphicsAnchorLayout.AnchorVertex):
     self._noteCreation(AnchorVertexPair, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

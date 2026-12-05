@@ -235,3 +235,13 @@ void ritual_set_3QV410JsonParser9lastError(
     QJsonParseError::ParseError value) {
   self->lastError = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QV4::JsonParser::eatSpace()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN3QV410JsonParser8eatSpaceEv(QV4::JsonParser *self) {
+  return self->eatSpace();
+}

@@ -161,7 +161,8 @@ class QPickEvent(QObject):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender10QPickEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,7 +422,8 @@ class QPickEvent(QObject):
     """
     #  Qt3DRender::QPickEvent::QPickEvent()
     self._noteCreation(QPickEvent, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender10QPickEventC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10QPickEventC1Ev',
+    ))
 
   @overload(QPointF, QVector3D, QVector3D, float)
   def __init__(
@@ -464,7 +466,8 @@ class QPickEvent(QObject):
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QPickEventC1ERK7QPointFRK9QVector3DS6_f',
         self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
-        self._valueOf(localIntersection), distance))
+        self._valueOf(localIntersection), distance,
+    ))
 
   @overload(QPointF, QVector3D, QVector3D, float, Buttons, int, int)
   def __init__(
@@ -519,9 +522,11 @@ class QPickEvent(QObject):
     self._noteCreation(QPickEvent, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QPickEventC1ERK7QPointFRK9QVector3DS6_fNS0_'
-        '7ButtonsEii', self._valueOf(position, 'QPointF'),
-        self._valueOf(worldIntersection), self._valueOf(localIntersection),
-        distance, button.value, buttons, modifiers))
+        '7ButtonsEii',
+        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(localIntersection), distance, button.value, buttons,
+        modifiers,
+    ))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -555,8 +560,9 @@ class QPickEvent(QObject):
     self._noteCreation(QPickEvent, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QPickEventC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

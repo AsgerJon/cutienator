@@ -142,7 +142,8 @@ class min_element_fn(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::ranges::impl::min_element_fn::min_element_fn()
     self._noteCreation(min_element_fn, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN19QtMultimediaPrivate6ranges4impl14min_element_fnC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl14min_element_fnC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: min_element_fn) -> None:
@@ -168,7 +169,8 @@ class min_element_fn(CuteMixin, metaclass=MetaCute):
     self._noteCreation(min_element_fn, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate6ranges4impl14min_element_fnC1ERKS2_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

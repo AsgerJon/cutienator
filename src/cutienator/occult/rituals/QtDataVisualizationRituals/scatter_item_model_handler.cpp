@@ -1522,3 +1522,18 @@ void ritual_own_ZN23ScatterItemModelHandler17handleDataChangedERK11QModelIndexS2
       *bottomRight,
       *roles);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void ScatterItemModelHandler::modelPosToScatterItem(int modelRow, int
+//      modelColumn, QScatterDataItem &item)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23ScatterItemModelHandler21modelPosToScatterItemEiiR16QScatterDataItem(
+    ScatterItemModelHandler *self,
+    int modelRow,
+    int modelColumn,
+    QScatterDataItem *item) {
+  self->modelPosToScatterItem(modelRow, modelColumn, *item);
+}

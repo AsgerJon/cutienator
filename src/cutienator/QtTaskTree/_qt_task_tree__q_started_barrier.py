@@ -123,7 +123,8 @@ class QStartedBarrier(QtTaskTree.QBarrier):
     #      int n)
     return Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree15QStartedBarrier2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,7 +201,8 @@ class QStartedBarrier(QtTaskTree.QBarrier):
     """
     #  QtTaskTree::QStartedBarrier::QStartedBarrier()
     self._noteCreation(QStartedBarrier, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree15QStartedBarrierC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree15QStartedBarrierC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -223,7 +225,8 @@ class QStartedBarrier(QtTaskTree.QBarrier):
     #  QtTaskTree::QStartedBarrier::QStartedBarrier(QObject *parent)
     self._noteCreation(QStartedBarrier, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree15QStartedBarrierC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int)
   @overload(int, QObject)
@@ -251,7 +254,8 @@ class QStartedBarrier(QtTaskTree.QBarrier):
     #      *parent)
     self._noteCreation(QStartedBarrier, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree15QStartedBarrierC1ExP7QObject',
-        limit, self._addressOf(parent, 'QObject')))
+        limit, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

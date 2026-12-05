@@ -29,3 +29,73 @@ CoapExchangeData *ritual_ZN16CoapExchangeDataC1ERKS_(
     const CoapExchangeData *other) {
   return new CoapExchangeData(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMap<QByteArray, CoapExchangeData>: QMap<QByteArray, CoapExchangeData>()
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, CoapExchangeData> *ritual_map_make_QMap_QByteArray_CoapExchangeData() {
+  return new QMap<QByteArray, CoapExchangeData>();
+}
+
+//  QMap<QByteArray, CoapExchangeData>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QByteArray_CoapExchangeData(
+    QMap<QByteArray, CoapExchangeData> *self,
+    const QByteArray *key,
+    const CoapExchangeData *value) {
+  self->insert(*key, *value);
+}
+
+//  QMap<QByteArray, CoapExchangeData>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QByteArray_CoapExchangeData(
+    const QMap<QByteArray, CoapExchangeData> *self) {
+  return self->size();
+}
+
+//  QMap<QByteArray, CoapExchangeData>: the key at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_key_QMap_QByteArray_CoapExchangeData(
+    const QMap<QByteArray, CoapExchangeData> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QByteArray, CoapExchangeData>: the value at a place
+extern "C" Q_DECL_EXPORT
+CoapExchangeData *ritual_map_value_QMap_QByteArray_CoapExchangeData(
+    const QMap<QByteArray, CoapExchangeData> *self,
+    long long index) {
+  return new CoapExchangeData(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QByteArray, CoapExchangeData>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QByteArray_CoapExchangeData(
+    const QMap<QByteArray, CoapExchangeData> *self,
+    const QByteArray *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QByteArray, CoapExchangeData>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+CoapExchangeData *ritual_map_get_QMap_QByteArray_CoapExchangeData(
+    const QMap<QByteArray, CoapExchangeData> *self,
+    const QByteArray *key) {
+  return new CoapExchangeData(self->value(*key));
+}
+
+//  QMap<QByteArray, CoapExchangeData>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QByteArray_CoapExchangeData(
+    QMap<QByteArray, CoapExchangeData> *self) {
+  delete self;
+}

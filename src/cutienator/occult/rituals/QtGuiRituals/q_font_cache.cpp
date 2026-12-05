@@ -418,3 +418,44 @@ extern "C" Q_DECL_EXPORT
 int ritual_get_10QFontCache4m_id(QFontCache *self) {
   return self->m_id;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member EngineDataCache QFontCache::engineDataCache
+extern "C" Q_DECL_EXPORT
+QMap<QFontDef, QFontEngineData *> *ritual_get_10QFontCache15engineDataCache(
+    QFontCache *self) {
+  return &self->engineDataCache;
+}
+
+//  writes the data member EngineDataCache QFontCache::engineDataCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache15engineDataCache(
+    QFontCache *self,
+    const QMap<QFontDef, QFontEngineData *> *value) {
+  self->engineDataCache = *value;
+}
+
+//  reads the data member QHash<QFontEngine *, int>
+//      QFontCache::engineCacheCount
+extern "C" Q_DECL_EXPORT
+QHash<QFontEngine *, int> *ritual_get_10QFontCache16engineCacheCount(
+    QFontCache *self) {
+  return &self->engineCacheCount;
+}
+
+//  writes the data member QHash<QFontEngine *, int>
+//      QFontCache::engineCacheCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QFontCache16engineCacheCount(
+    QFontCache *self,
+    const QHash<QFontEngine *, int> *value) {
+  self->engineCacheCount = *value;
+}

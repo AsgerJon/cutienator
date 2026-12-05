@@ -461,3 +461,35 @@ void ritual_set_17QHstsHeaderParser15subDomainsFound(
     bool value) {
   self->subDomainsFound = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QHstsHeaderParser::parse(const QHttpHeaders &headers)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QHstsHeaderParser5parseERK12QHttpHeaders(
+    QHstsHeaderParser *self,
+    const QHttpHeaders *headers) {
+  return self->parse(*headers);
+}
+
+//  bool QHstsHeaderParser::parseSTSHeader()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QHstsHeaderParser14parseSTSHeaderEv(
+    QHstsHeaderParser *self) {
+  return self->parseSTSHeader();
+}
+
+//  bool QHstsHeaderParser::parseDirective()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QHstsHeaderParser14parseDirectiveEv(
+    QHstsHeaderParser *self) {
+  return self->parseDirective();
+}
+
+//  bool QHstsHeaderParser::nextToken()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QHstsHeaderParser9nextTokenEv(QHstsHeaderParser *self) {
+  return self->nextToken();
+}

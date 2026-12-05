@@ -118,7 +118,8 @@ class QTriangleMeshShape(QMeshShape):
     #  QString QTriangleMeshShape::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN18QTriangleMeshShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +222,8 @@ class QTriangleMeshShape(QMeshShape):
     """
     #  QTriangleMeshShape::QTriangleMeshShape()
     self._noteCreation(QTriangleMeshShape, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN18QTriangleMeshShapeC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN18QTriangleMeshShapeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

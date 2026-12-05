@@ -9,6 +9,7 @@
     "ritual_get_12QWaveDecoder5chunk4size": ["unsigned int", "address"],
     "ritual_set_12QWaveDecoder5chunk4size": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN12QWaveDecoder5chunkD1Ev": ["nothing", "address"]
   }
 }

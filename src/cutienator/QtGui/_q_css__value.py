@@ -216,7 +216,8 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Value::Value()
     self._noteCreation(Value, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss5ValueC1Ev'))
+        'QtGui', 'ritual_ZN4QCss5ValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Value) -> None:
@@ -235,7 +236,8 @@ class Value(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Value::Value(const QCss::Value &other)
     self._noteCreation(Value, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss5ValueC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss5ValueC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,7 +263,7 @@ class Value(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::Value>': the list of QCss::Value, which 'QList[Value]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QCss::Value.
-QList.createKind(
+QList.createSpecialization(
     Value, 'value',
     make='ritual_list_make_QCss__Value',
     add='ritual_list_add_QCss__Value',

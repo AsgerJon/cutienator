@@ -154,7 +154,8 @@ class QAbstract3DAxis(QObject):
     #  QString QAbstract3DAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15QAbstract3DAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,7 +555,8 @@ class QAbstract3DAxis(QObject):
     self._noteCreation(QAbstract3DAxis, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN15QAbstract3DAxisC1EP22QAbstract3DAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -761,7 +763,7 @@ class QAbstract3DAxis(QObject):
 #  Qt's 'QList<QAbstract3DAxis *>': the list of QAbstract3DAxis, which
 #  'QList[QAbstract3DAxis]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstract3DAxis.
-QList.createKind(
+QList.createSpecialization(
     QAbstract3DAxis, 'address',
     make='ritual_list_make_QAbstract3DAxis_ptr',
     add='ritual_list_add_QAbstract3DAxis_ptr',

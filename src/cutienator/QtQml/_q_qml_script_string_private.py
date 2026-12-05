@@ -117,7 +117,8 @@ class QQmlScriptStringPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN23QQmlScriptStringPrivate3getERK16QQmlScriptString',
-        CuteMixin._valueOf(script))
+        CuteMixin._valueOf(script),
+    )
     return QQmlScriptStringPrivate._cuteAt(address)
 
   @staticmethod
@@ -163,8 +164,10 @@ class QQmlScriptStringPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN23QQmlScriptStringPrivate6createERK7QStringP11QQmlContext'
-        'P7QObject', script, CuteMixin._addressOf(context),
-        CuteMixin._addressOf(scope, 'QObject'))
+        'P7QObject',
+        script, CuteMixin._addressOf(context), CuteMixin._addressOf(scope,
+        'QObject'),
+    )
     from . import QQmlScriptString
     return QQmlScriptString._cuteOwning(address)
 
@@ -458,7 +461,8 @@ class QQmlScriptStringPrivate(QSharedData):
     """
     #  QQmlScriptStringPrivate::QQmlScriptStringPrivate()
     self._noteCreation(QQmlScriptStringPrivate, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlScriptStringPrivateC1Ev'))
+        'QtQml', 'ritual_ZN23QQmlScriptStringPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlScriptStringPrivate) -> None:
@@ -481,7 +485,8 @@ class QQmlScriptStringPrivate(QSharedData):
     #      QQmlScriptStringPrivate &other)
     self._noteCreation(QQmlScriptStringPrivate, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN23QQmlScriptStringPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

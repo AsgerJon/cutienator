@@ -177,7 +177,8 @@ class QMetaMethodInvoker(QMetaMethod):
         'ritual_ZN18QMetaMethodInvoker10invokeImplE11QMetaMethodPvN2Qt14Con'
         'nectionTypeExPKPKvPKPKcPKPKN9QtPrivate18QMetaTypeInterfaceE',
         CuteMixin._valueOf(self_), target[0], connectionType.value,
-        paramCount, parameters[0], typeNames[0], metaTypes[0]))
+        paramCount, parameters[0], typeNames[0], metaTypes[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,7 +254,8 @@ class QMetaMethodInvoker(QMetaMethod):
     #      &other)
     self._noteCreation(QMetaMethodInvoker, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QMetaMethodInvokerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

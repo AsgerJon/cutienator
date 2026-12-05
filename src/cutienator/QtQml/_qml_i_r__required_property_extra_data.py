@@ -180,7 +180,8 @@ class RequiredPropertyExtraData(QV4.CompiledData.RequiredPropertyExtraData):
     """
     #  QmlIR::RequiredPropertyExtraData::RequiredPropertyExtraData()
     self._noteCreation(RequiredPropertyExtraData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR25RequiredPropertyExtraDataC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR25RequiredPropertyExtraDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RequiredPropertyExtraData) -> None:
@@ -204,7 +205,8 @@ class RequiredPropertyExtraData(QV4.CompiledData.RequiredPropertyExtraData):
     #      QmlIR::RequiredPropertyExtraData &other)
     self._noteCreation(RequiredPropertyExtraData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN5QmlIR25RequiredPropertyExtraDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,7 +123,8 @@ class For(CuteMixin, metaclass=MetaCute):
     #  Group operator>>(const For &forItem, const Do &doItem)
     address = Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTreersERKNS_3ForERKNS_2DoE',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(doItem))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(doItem),
+    )
     return QtTaskTree.Group._cuteOwning(address)
 
   @overload.fallback
@@ -157,7 +158,8 @@ class For(CuteMixin, metaclass=MetaCute):
     #  QtTaskTree::For::For(const Iterator &loop)
     self._noteCreation(For, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree3ForC1ERKNS_8IteratorE',
-        self._valueOf(loop)))
+        self._valueOf(loop),
+    ))
 
   @overload(int)
   def __init__(self, count: int) -> None:
@@ -175,7 +177,8 @@ class For(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::For::For(qsizetype count)
     self._noteCreation(For, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree3ForC1Ex', count))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree3ForC1Ex', count,
+    ))
 
   @overload(THIS)
   def __init__(self, other: For) -> None:
@@ -195,7 +198,8 @@ class For(CuteMixin, metaclass=MetaCute):
     #  QtTaskTree::For::For(const For &other)
     self._noteCreation(For, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree3ForC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

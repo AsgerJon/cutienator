@@ -7,6 +7,7 @@
     "ritual_ZNK12QVLABaseBase12free_deleterclEPv": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QVLABaseBase12free_deleterC1Ev": ["address"]
+    "ritual_ZN12QVLABaseBase12free_deleterC1Ev": ["address"],
+    "ritual_ZN12QVLABaseBase12free_deleterD1Ev": ["nothing", "address"]
   }
 }

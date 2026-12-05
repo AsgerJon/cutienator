@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QList, QMap, QObject, QSet
+from ..QtCore import QHash, QList, QMap, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,9 +52,10 @@ class QRemoteObjectSourceIo(QObject):
   'serverAddress', 'handleConnection', 'onServerDisconnect', 'onServerRead',
   'serverRemoved'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  QRemoteObjectSourceIo that Python can read are attributes, 6 in all:
-  'm_connections', 'm_sourceObjects', 'm_sourceRoots', 'm_rxName',
-  'm_rxArgs', 'm_address'; see the section 'NAMESPACE'.
+  QRemoteObjectSourceIo that Python can read are attributes, 9 in all:
+  'm_readSize', 'm_connections', 'm_objectToSourceMap', 'm_sourceObjects',
+  'm_sourceRoots', 'm_registryMapping', 'm_rxName', 'm_rxArgs', 'm_address';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,9 +132,12 @@ class QRemoteObjectSourceIo(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_readSize = Field()
   m_connections = Field()
+  m_objectToSourceMap = Field()
   m_sourceObjects = Field()
   m_sourceRoots = Field()
+  m_registryMapping = Field()
   m_rxName = Field()
   m_rxArgs = Field()
   m_address = Field()
@@ -143,6 +147,22 @@ class QRemoteObjectSourceIo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_readSize.GET
+  def _getM_readSize(self) -> QHash[QIODevice, 'quint32']:
+    """
+    Reads Qt's data member 'QHash<QIODevice *, quint32>
+    QRemoteObjectSourceIo::m_readSize' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QRemoteObjectSourceIo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QIODevice *, quint32>
+    #      QRemoteObjectSourceIo::m_readSize
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo10m_readSize',
+    )
+    from ..QtCore import QIODevice
+    return QHash[QIODevice, 'quint32']._cuteInside(address, self)
 
   @m_connections.GET
   def _getM_connections(self) -> QSet[QtROIoDeviceBase]:
@@ -159,6 +179,24 @@ class QRemoteObjectSourceIo(QObject):
     )
     from . import QtROIoDeviceBase
     return QSet[QtROIoDeviceBase]._cuteInside(address, self)
+
+  @m_objectToSourceMap.GET
+  def _getM_objectToSourceMap(
+      self,
+  ) -> QHash[QObject, QRemoteObjectRootSource]:
+    """
+    Reads Qt's data member 'QHash<QObject *, QRemoteObjectRootSource *>
+    QRemoteObjectSourceIo::m_objectToSourceMap' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectSourceIo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QObject *, QRemoteObjectRootSource *>
+    #      QRemoteObjectSourceIo::m_objectToSourceMap
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo19m_objectToSourceMap',
+    )
+    from . import QRemoteObjectRootSource
+    return QHash[QObject, QRemoteObjectRootSource]._cuteInside(address, self)
 
   @m_sourceObjects.GET
   def _getM_sourceObjects(self) -> QMap[str, QRemoteObjectSourceBase]:
@@ -191,6 +229,22 @@ class QRemoteObjectSourceIo(QObject):
     )
     from . import QRemoteObjectRootSource
     return QMap[str, QRemoteObjectRootSource]._cuteInside(address, self)
+
+  @m_registryMapping.GET
+  def _getM_registryMapping(self) -> QHash[QtROIoDeviceBase, QUrl]:
+    """
+    Reads Qt's data member 'QHash<QtROIoDeviceBase *, QUrl>
+    QRemoteObjectSourceIo::m_registryMapping' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QRemoteObjectSourceIo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QtROIoDeviceBase *, QUrl>
+    #      QRemoteObjectSourceIo::m_registryMapping
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo17m_registryMapping',
+    )
+    from ..QtCore import QUrl
+    return QHash[QtROIoDeviceBase, QUrl]._cuteInside(address, self)
 
   @m_rxName.GET
   def _getM_rxName(self) -> str:
@@ -276,6 +330,25 @@ class QRemoteObjectSourceIo(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_readSize.SET
+  def _setM_readSize(self, value: QHash[QIODevice, 'quint32']) -> None:
+    """
+    Writes Qt's data member 'QHash<QIODevice *, quint32>
+    QRemoteObjectSourceIo::m_readSize'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if isinstance(value, (list, tuple)):
+      value = QHash[QIODevice, 'quint32'](value)
+    if not isinstance(value, QHash[QIODevice, 'quint32']):
+      raise TypeException('m_readSize', value, QHash[QIODevice, 'quint32'])
+    #  writes the data member QHash<QIODevice *, quint32>
+    #      QRemoteObjectSourceIo::m_readSize
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo10m_readSize',
+        self._valueOf(value),
+    )
+
   @m_connections.SET
   def _setM_connections(self, value: QSet[QtROIoDeviceBase]) -> None:
     """
@@ -292,6 +365,29 @@ class QRemoteObjectSourceIo(QObject):
     #      QRemoteObjectSourceIo::m_connections
     self.uglySide.call(
         'ritual_set_21QRemoteObjectSourceIo13m_connections',
+        self._valueOf(value),
+    )
+
+  @m_objectToSourceMap.SET
+  def _setM_objectToSourceMap(
+      self,
+      value: QHash[QObject, QRemoteObjectRootSource],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QObject *, QRemoteObjectRootSource *>
+    QRemoteObjectSourceIo::m_objectToSourceMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectRootSource
+    if isinstance(value, (list, tuple)):
+      value = QHash[QObject, QRemoteObjectRootSource](value)
+    if not isinstance(value, QHash[QObject, QRemoteObjectRootSource]):
+      raise TypeException(
+          'm_objectToSourceMap', value, QHash[QObject, QRemoteObjectRootSource])
+    #  writes the data member QHash<QObject *, QRemoteObjectRootSource *>
+    #      QRemoteObjectSourceIo::m_objectToSourceMap
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo19m_objectToSourceMap',
         self._valueOf(value),
     )
 
@@ -338,6 +434,29 @@ class QRemoteObjectSourceIo(QObject):
     #      QRemoteObjectSourceIo::m_sourceRoots
     self.uglySide.call(
         'ritual_set_21QRemoteObjectSourceIo13m_sourceRoots',
+        self._valueOf(value),
+    )
+
+  @m_registryMapping.SET
+  def _setM_registryMapping(
+      self,
+      value: QHash[QtROIoDeviceBase, QUrl],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QtROIoDeviceBase *, QUrl>
+    QRemoteObjectSourceIo::m_registryMapping'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QHash[QtROIoDeviceBase, QUrl](value)
+    if not isinstance(value, QHash[QtROIoDeviceBase, QUrl]):
+      raise TypeException(
+          'm_registryMapping', value, QHash[QtROIoDeviceBase, QUrl])
+    #  writes the data member QHash<QtROIoDeviceBase *, QUrl>
+    #      QRemoteObjectSourceIo::m_registryMapping
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo17m_registryMapping',
         self._valueOf(value),
     )
 

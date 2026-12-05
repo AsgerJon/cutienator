@@ -355,7 +355,8 @@ class QQuick3DInstancingPrivate(QQuick3DObjectPrivate):
     """
     #  QQuick3DInstancingPrivate::QQuick3DInstancingPrivate()
     self._noteCreation(QQuick3DInstancingPrivate, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN25QQuick3DInstancingPrivateC1Ev'))
+        'QtQuick3D', 'ritual_ZN25QQuick3DInstancingPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

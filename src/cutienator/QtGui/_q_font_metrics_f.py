@@ -802,7 +802,8 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     """
     #  QFontMetricsF::QFontMetricsF(const QFont &font)
     self._noteCreation(QFontMetricsF, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontMetricsFC1ERK5QFont', self._valueOf(font)))
+        'QtGui', 'ritual_ZN13QFontMetricsFC1ERK5QFont', self._valueOf(font),
+    ))
 
   @overload(QFont, QPaintDevice)
   @overload(QFont, NoneType)
@@ -827,7 +828,8 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     #      *pd)
     self._noteCreation(QFontMetricsF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontMetricsFC1ERK5QFontPK12QPaintDevice',
-        self._valueOf(font), self._addressOf(pd, 'QPaintDevice')))
+        self._valueOf(font), self._addressOf(pd, 'QPaintDevice'),
+    ))
 
   @overload(QFontMetrics)
   def __init__(self, a0: QFontMetrics) -> None:
@@ -847,7 +849,8 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     #  QFontMetricsF::QFontMetricsF(const QFontMetrics &a0)
     self._noteCreation(QFontMetricsF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontMetricsFC1ERK12QFontMetrics',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QFontMetricsF) -> None:
@@ -866,7 +869,8 @@ class QFontMetricsF(CuteMixin, metaclass=MetaCute):
     """
     #  QFontMetricsF::QFontMetricsF(const QFontMetricsF &a0)
     self._noteCreation(QFontMetricsF, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontMetricsFC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN13QFontMetricsFC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

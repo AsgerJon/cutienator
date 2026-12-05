@@ -153,7 +153,8 @@ class Instruction(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::Instruction::Instruction()
     self._noteCreation(Instruction, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent11InstructionC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent11InstructionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Instruction) -> None:
@@ -177,7 +178,8 @@ class Instruction(CuteMixin, metaclass=MetaCute):
     #      QScxmlExecutableContent::Instruction &other)
     self._noteCreation(Instruction, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN23QScxmlExecutableContent11InstructionC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

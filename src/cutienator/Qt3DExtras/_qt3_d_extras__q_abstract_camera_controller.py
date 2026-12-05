@@ -542,7 +542,8 @@ class QAbstractCameraController(Qt3DCore.QEntity):
           QAbstractCameraController.InputState, lambda: Rituals.callFrom(
               'Qt3DExtras',
               'ritual_ZN10Qt3DExtras25QAbstractCameraController10InputState'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAbstractCameraController.InputState) -> None:
@@ -569,7 +570,9 @@ class QAbstractCameraController(Qt3DCore.QEntity):
           QAbstractCameraController.InputState, lambda: Rituals.callFrom(
               'Qt3DExtras',
               'ritual_ZN10Qt3DExtras25QAbstractCameraController10InputState'
-              'C1ERKS1_', self._valueOf(other)))
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -638,7 +641,8 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras25QAbstractCameraController2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -996,7 +1000,9 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     self._noteCreation(QAbstractCameraController, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras25QAbstractCameraControllerC1EPN8Qt3DCore5QNo'
-        'deE', self._addressOf(parent)))
+        'deE',
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DExtras.QAbstractCameraControllerPrivate'])
   @overload(
@@ -1033,8 +1039,9 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     self._noteCreation(QAbstractCameraController, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras25QAbstractCameraControllerC1ERNS_32QAbstract'
-        'CameraControllerPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'CameraControllerPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

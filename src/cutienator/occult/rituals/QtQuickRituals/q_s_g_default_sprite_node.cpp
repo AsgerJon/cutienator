@@ -552,3 +552,20 @@ void ritual_set_20QSGDefaultSpriteNode6m_size(
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+
+//  void QSGDefaultSpriteNode::updateGeometry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QSGDefaultSpriteNode14updateGeometryEv(
+    QSGDefaultSpriteNode *self) {
+  self->updateGeometry();
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

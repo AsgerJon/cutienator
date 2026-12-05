@@ -308,7 +308,8 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QHstsPolicy &lhs, const QHstsPolicy &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZeqRK11QHstsPolicyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -337,7 +338,8 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QHstsPolicy &lhs, const QHstsPolicy &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZneRK11QHstsPolicyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -362,7 +364,8 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QHstsPolicy::QHstsPolicy()
     self._noteCreation(QHstsPolicy, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN11QHstsPolicyC1Ev'))
+        'QtNetwork', 'ritual_ZN11QHstsPolicyC1Ev',
+    ))
 
   @overload(QDateTime, PolicyFlags, str)
   @overload(QDateTime, PolicyFlags, str, QUrl.ParsingMode)
@@ -402,8 +405,9 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHstsPolicy, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN11QHstsPolicyC1ERK9QDateTime6QFlagsINS_10PolicyFlagEERK7Q'
-        'StringN4QUrl11ParsingModeE', self._valueOf(expiry), flags.value,
-        host, mode.value))
+        'StringN4QUrl11ParsingModeE',
+        self._valueOf(expiry), flags.value, host, mode.value,
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QHstsPolicy) -> None:
@@ -422,7 +426,8 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QHstsPolicy::QHstsPolicy(const QHstsPolicy &rhs)
     self._noteCreation(QHstsPolicy, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN11QHstsPolicyC1ERKS_', self._valueOf(rhs)))
+        'QtNetwork', 'ritual_ZN11QHstsPolicyC1ERKS_', self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,7 +472,7 @@ class QHstsPolicy(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QHstsPolicy>': the list of QHstsPolicy, which
 #  'QList[QHstsPolicy]' gives. It is made here, so that there is one as soon
 #  as there can be a QHstsPolicy.
-QList.createKind(
+QList.createSpecialization(
     QHstsPolicy, 'value',
     make='ritual_list_make_QHstsPolicy',
     add='ritual_list_add_QHstsPolicy',

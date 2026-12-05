@@ -86,6 +86,9 @@
     ],
     "ritual_set_20QQuickOverlayPrivate19closeCascadeStopped": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN20QQuickOverlayPrivate13handleReleaseEP10QQuickItemP6QEventP11QQuickPopup": [
+      "bool", "address", "address", "address", "address"
     ]
   }
 }

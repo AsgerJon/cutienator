@@ -355,7 +355,8 @@ class QTextEdit(QAbstractScrollArea):
       """
       #  QTextEdit::ExtraSelection::ExtraSelection()
       self._noteCreation(QTextEdit.ExtraSelection, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN9QTextEdit14ExtraSelectionC1Ev'))
+          'QtWidgets', 'ritual_ZN9QTextEdit14ExtraSelectionC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextEdit.ExtraSelection) -> None:
@@ -378,7 +379,8 @@ class QTextEdit(QAbstractScrollArea):
       #      QTextEdit::ExtraSelection &other)
       self._noteCreation(QTextEdit.ExtraSelection, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN9QTextEdit14ExtraSelectionC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +406,7 @@ class QTextEdit(QAbstractScrollArea):
   #  QTextEdit::ExtraSelection, which 'QList[ExtraSelection]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QTextEdit::ExtraSelection.
-  QList.createKind(
+  QList.createSpecialization(
       ExtraSelection, 'value',
       make='ritual_list_make_QTextEdit__ExtraSelection',
       add='ritual_list_add_QTextEdit__ExtraSelection',
@@ -455,8 +457,9 @@ class QTextEdit(QAbstractScrollArea):
     """
     #  QString QTextEdit::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QTextEdit2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QTextEdit2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1800,7 +1803,8 @@ class QTextEdit(QAbstractScrollArea):
     #  QTextEdit::QTextEdit(QWidget *parent)
     self._noteCreation(QTextEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QTextEditC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -1824,8 +1828,9 @@ class QTextEdit(QAbstractScrollArea):
     """
     #  QTextEdit::QTextEdit(const QString &text, QWidget *parent)
     self._noteCreation(QTextEdit, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QTextEditC1ERK7QStringP7QWidget', text,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN9QTextEditC1ERK7QStringP7QWidget',
+        text, self._addressOf(parent),
+    ))
 
   @overload(QTextEditPrivate, QWidget)
   @overload(QTextEditPrivate, NoneType)
@@ -1854,7 +1859,8 @@ class QTextEdit(QAbstractScrollArea):
     #  QTextEdit::QTextEdit(QTextEditPrivate &dd, QWidget *parent)
     self._noteCreation(QTextEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QTextEditC1ER16QTextEditPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

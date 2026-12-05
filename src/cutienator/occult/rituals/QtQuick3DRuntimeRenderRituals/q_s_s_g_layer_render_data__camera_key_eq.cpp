@@ -22,3 +22,14 @@ extern "C" Q_DECL_EXPORT
 QSSGLayerRenderData::CameraKeyEq *ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1Ev() {
   return new QSSGLayerRenderData::CameraKeyEq();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSSGLayerRenderData::CameraKeyEq::~CameraKeyEq()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QSSGLayerRenderData11CameraKeyEqD1Ev(
+    QSSGLayerRenderData::CameraKeyEq *self) {
+  delete self;
+}

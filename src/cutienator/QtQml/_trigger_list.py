@@ -159,7 +159,8 @@ class TriggerList(QPropertyChangeTrigger):
     #  TriggerList::TriggerList(QQmlJavaScriptExpression *expression)
     self._noteCreation(TriggerList, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11TriggerListC1EP24QQmlJavaScriptExpression',
-        self._addressOf(expression, 'QQmlJavaScriptExpression')))
+        self._addressOf(expression, 'QQmlJavaScriptExpression'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

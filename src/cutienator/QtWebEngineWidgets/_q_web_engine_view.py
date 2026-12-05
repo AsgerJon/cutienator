@@ -172,7 +172,8 @@ class QWebEngineView(QWidget):
     #  QString QWebEngineView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineWidgets', 'ritual_ZN14QWebEngineView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QWebEnginePage)
@@ -202,7 +203,8 @@ class QWebEngineView(QWidget):
     address = Rituals.callFrom(
         'QtWebEngineWidgets',
         'ritual_ZN14QWebEngineView7forPageEPK14QWebEnginePage',
-        CuteMixin._addressOf(page))
+        CuteMixin._addressOf(page),
+    )
     return QWebEngineView._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,7 +663,8 @@ class QWebEngineView(QWidget):
     #  QWebEngineView::QWebEngineView(QWidget *parent)
     self._noteCreation(QWebEngineView, lambda: Rituals.callFrom(
         'QtWebEngineWidgets', 'ritual_ZN14QWebEngineViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QWebEngineProfile)
   @overload(QWebEngineProfile, QWidget)
@@ -696,7 +699,8 @@ class QWebEngineView(QWidget):
     self._noteCreation(QWebEngineView, lambda: Rituals.callFrom(
         'QtWebEngineWidgets',
         'ritual_ZN14QWebEngineViewC1EP17QWebEngineProfileP7QWidget',
-        self._addressOf(profile), self._addressOf(parent)))
+        self._addressOf(profile), self._addressOf(parent),
+    ))
 
   @overload(QWebEnginePage)
   @overload(QWebEnginePage, QWidget)
@@ -728,7 +732,8 @@ class QWebEngineView(QWidget):
     self._noteCreation(QWebEngineView, lambda: Rituals.callFrom(
         'QtWebEngineWidgets',
         'ritual_ZN14QWebEngineViewC1EP14QWebEnginePageP7QWidget',
-        self._addressOf(page), self._addressOf(parent)))
+        self._addressOf(page), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

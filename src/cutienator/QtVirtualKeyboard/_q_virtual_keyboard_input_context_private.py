@@ -214,7 +214,8 @@ class QVirtualKeyboardInputContextPrivate(QObject):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN35QVirtualKeyboardInputContextPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1616,7 +1617,9 @@ class QVirtualKeyboardInputContextPrivate(QObject):
         QVirtualKeyboardInputContextPrivate, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
             'ritual_ZN35QVirtualKeyboardInputContextPrivateC1EP28QVirtualKe'
-            'yboardInputContext', self._addressOf(q_ptr)))
+            'yboardInputContext',
+            self._addressOf(q_ptr),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -293,7 +293,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       """
       #  QTextHtmlImporter::List::List()
       self._noteCreation(QTextHtmlImporter.List, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN17QTextHtmlImporter4ListC1Ev'))
+          'QtGui', 'ritual_ZN17QTextHtmlImporter4ListC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.List) -> None:
@@ -313,7 +314,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       #  QTextHtmlImporter::List::List(const QTextHtmlImporter::List &other)
       self._noteCreation(QTextHtmlImporter.List, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN17QTextHtmlImporter4ListC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +340,7 @@ class QTextHtmlImporter(QTextHtmlParser):
   #  Qt's 'QList<QTextHtmlImporter::List>': the list of
   #  QTextHtmlImporter::List, which 'QList[List]' gives. It is made here, so
   #  that there is one as soon as there can be a QTextHtmlImporter::List.
-  QList.createKind(
+  QList.createSpecialization(
       List, 'value',
       make='ritual_list_make_QTextHtmlImporter__List',
       add='ritual_list_add_QTextHtmlImporter__List',
@@ -565,7 +567,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       #  QTextHtmlImporter::RowColSpanInfo::RowColSpanInfo()
       self._noteCreation(
           QTextHtmlImporter.RowColSpanInfo, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN17QTextHtmlImporter14RowColSpanInfoC1Ev'))
+              'QtGui', 'ritual_ZN17QTextHtmlImporter14RowColSpanInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.RowColSpanInfo) -> None:
@@ -591,7 +594,8 @@ class QTextHtmlImporter(QTextHtmlParser):
           QTextHtmlImporter.RowColSpanInfo, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN17QTextHtmlImporter14RowColSpanInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -847,7 +851,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       """
       #  QTextHtmlImporter::Table::Table()
       self._noteCreation(QTextHtmlImporter.Table, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN17QTextHtmlImporter5TableC1Ev'))
+          'QtGui', 'ritual_ZN17QTextHtmlImporter5TableC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.Table) -> None:
@@ -869,7 +874,8 @@ class QTextHtmlImporter(QTextHtmlParser):
       #      &other)
       self._noteCreation(QTextHtmlImporter.Table, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN17QTextHtmlImporter5TableC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -894,7 +900,7 @@ class QTextHtmlImporter(QTextHtmlParser):
   #  Qt's 'QList<QTextHtmlImporter::Table>': the list of
   #  QTextHtmlImporter::Table, which 'QList[Table]' gives. It is made here,
   #  so that there is one as soon as there can be a QTextHtmlImporter::Table.
-  QList.createKind(
+  QList.createSpecialization(
       Table, 'value',
       make='ritual_list_make_QTextHtmlImporter__Table',
       add='ritual_list_add_QTextHtmlImporter__Table',
@@ -1170,7 +1176,9 @@ class QTextHtmlImporter(QTextHtmlParser):
           QTextHtmlImporter.TableCellIterator, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN17QTextHtmlImporter17TableCellIteratorC1EP10QTextTa'
-              'ble', self._addressOf(t)))
+              'ble',
+              self._addressOf(t),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QTextHtmlImporter.TableCellIterator) -> None:
@@ -1196,7 +1204,8 @@ class QTextHtmlImporter(QTextHtmlParser):
           QTextHtmlImporter.TableCellIterator, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN17QTextHtmlImporter17TableCellIteratorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1685,8 +1694,8 @@ class QTextHtmlImporter(QTextHtmlParser):
     """
     #  QTextHtmlImporter::QTextHtmlImporter(const QTextHtmlImporter &other)
     self._noteCreation(QTextHtmlImporter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextHtmlImporterC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QTextHtmlImporterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

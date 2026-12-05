@@ -176,7 +176,8 @@ class QWaylandSurface(QWaylandObject):
     #  QString QWaylandSurface::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN15QWaylandSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -206,7 +207,9 @@ class QWaylandSurface(QWaylandObject):
     #      *resource)
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN15QWaylandSurface12fromResourceEP11wl_resource', resource)
+        'ritual_ZN15QWaylandSurface12fromResourceEP11wl_resource',
+        resource,
+    )
     return QWaylandSurface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -703,7 +706,8 @@ class QWaylandSurface(QWaylandObject):
     """
     #  QWaylandSurface::QWaylandSurface()
     self._noteCreation(QWaylandSurface, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN15QWaylandSurfaceC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN15QWaylandSurfaceC1Ev',
+    ))
 
   @overload(QWaylandCompositor, QWaylandClient, int, int)
   @overload(QWaylandCompositor, NoneType, int, int)
@@ -747,8 +751,9 @@ class QWaylandSurface(QWaylandObject):
     self._noteCreation(QWaylandSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN15QWaylandSurfaceC1EP18QWaylandCompositorP14QWaylandClien'
-        'tji', self._addressOf(compositor), self._addressOf(client), id,
-        version))
+        'tji',
+        self._addressOf(compositor), self._addressOf(client), id, version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1212,7 +1217,7 @@ class QWaylandSurface(QWaylandObject):
 #  Qt's 'QList<QWaylandSurface *>': the list of QWaylandSurface, which
 #  'QList[QWaylandSurface]' gives. It is made here, so that there is one as
 #  soon as there can be a QWaylandSurface.
-QList.createKind(
+QList.createSpecialization(
     QWaylandSurface, 'address',
     make='ritual_list_make_QWaylandSurface_ptr',
     add='ritual_list_add_QWaylandSurface_ptr',

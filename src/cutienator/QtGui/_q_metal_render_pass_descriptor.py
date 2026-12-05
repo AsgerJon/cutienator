@@ -43,19 +43,13 @@ class QMetalRenderPassDescriptor(QRhiRenderPassDescriptor):
   -----------
 
   Every function of Qt's QMetalRenderPassDescriptor that has a ritual and
-  that Python can call so far, 3 names in all: 'destroy', 'isCompatible',
-  'newCompatibleRenderPassDescriptor'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QMetalRenderPassDescriptor that Python can read are
-  attributes, 5 in all: 'colorAttachmentCount', 'hasDepthStencil',
+  that Python can call so far, 4 names in all: 'destroy', 'isCompatible',
+  'newCompatibleRenderPassDescriptor', 'serializedFormat'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's QMetalRenderPassDescriptor that Python can
+  read are attributes, 5 in all: 'colorAttachmentCount', 'hasDepthStencil',
   'dsFormat', 'hasShadingRateMap', 'serializedFormatData'; see the section
   'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QVector<quint32> QMetalRenderPassDescriptor::serializedFormat()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -228,6 +222,26 @@ class QMetalRenderPassDescriptor(QRhiRenderPassDescriptor):
         'criptorEv',
     )
     return QRhiRenderPassDescriptor._cuteAt(address)
+
+  def serializedFormat(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QVector<quint32>
+    QMetalRenderPassDescriptor::serializedFormat() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetalrenderpassdescriptor.html#serializedFormat
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<quint32> QMetalRenderPassDescriptor::serializedFormat() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QMetalRenderPassDescriptor16serializedFormatEv',
+    )
+    return QList['quint32']._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

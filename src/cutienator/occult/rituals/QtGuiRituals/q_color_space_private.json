@@ -106,6 +106,13 @@
     "ritual_get_18QColorSpacePrivate10iccProfile": ["address", "address"],
     "ritual_set_18QColorSpacePrivate10iccProfile": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK18QColorSpacePrivate6equalsEPKS_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN18QColorSpacePrivate14setToXyzMatrixEv": ["nothing", "address"],
+    "ritual_ZNK18QColorSpacePrivate26transformationToColorSpaceEPKS_": [
+      "address", "address", "address"
     ]
   }
 }

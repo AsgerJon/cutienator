@@ -231,7 +231,8 @@ class hci_conn_info(CuteMixin, metaclass=MetaCute):
     """
     #  hci_conn_info::hci_conn_info()
     self._noteCreation(hci_conn_info, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN13hci_conn_infoC1Ev'))
+        'QtBluetooth', 'ritual_ZN13hci_conn_infoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: hci_conn_info) -> None:
@@ -251,7 +252,8 @@ class hci_conn_info(CuteMixin, metaclass=MetaCute):
     #  hci_conn_info::hci_conn_info(const hci_conn_info &other)
     self._noteCreation(hci_conn_info, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN13hci_conn_infoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

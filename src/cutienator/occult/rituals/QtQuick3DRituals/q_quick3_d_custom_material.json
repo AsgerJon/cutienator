@@ -205,6 +205,12 @@
     "ritual_get_22QQuick3DCustomMaterial11m_lineWidth": ["float", "address"],
     "ritual_set_22QQuick3DCustomMaterial11m_lineWidth": [
       "nothing", "address", "float"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial20m_dynamicTextureMaps": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial20m_dynamicTextureMaps": [
+      "nothing", "address", "address"
     ]
   }
 }

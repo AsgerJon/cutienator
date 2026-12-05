@@ -827,7 +827,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
       self._noteCreation(
           QQuickShapeCurveRenderer.PathData, lambda: Rituals.callFrom(
               'QtQuickShapes',
-              'ritual_ZN24QQuickShapeCurveRenderer8PathDataC1Ev'))
+              'ritual_ZN24QQuickShapeCurveRenderer8PathDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickShapeCurveRenderer.PathData) -> None:
@@ -853,7 +854,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
           QQuickShapeCurveRenderer.PathData, lambda: Rituals.callFrom(
               'QtQuickShapes',
               'ritual_ZN24QQuickShapeCurveRenderer8PathDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -879,7 +881,7 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   #  QQuickShapeCurveRenderer::PathData, which 'QList[PathData]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQuickShapeCurveRenderer::PathData.
-  QList.createKind(
+  QList.createSpecialization(
       PathData, 'value',
       make='ritual_list_make_QQuickShapeCurveRenderer__PathData',
       add='ritual_list_add_QQuickShapeCurveRenderer__PathData',
@@ -903,7 +905,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     #  int QQuickShapeCurveRenderer::debugVisualization()
     return Rituals.callFrom(
         'QtQuickShapes',
-        'ritual_ZN24QQuickShapeCurveRenderer18debugVisualizationEv')
+        'ritual_ZN24QQuickShapeCurveRenderer18debugVisualizationEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -925,7 +928,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     Rituals.callFrom(
         'QtQuickShapes',
         'ritual_ZN24QQuickShapeCurveRenderer21setDebugVisualizationEi',
-        options)
+        options,
+    )
 
   @staticmethod
   @overload(PathData)
@@ -949,7 +953,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     Rituals.callFrom(
         'QtQuickShapes',
         'ritual_ZN24QQuickShapeCurveRenderer11processPathEPNS_8PathDataE',
-        CuteMixin._addressOf(pathData))
+        CuteMixin._addressOf(pathData),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1720,7 +1725,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     self._noteCreation(QQuickShapeCurveRenderer, lambda: Rituals.callFrom(
         'QtQuickShapes',
         'ritual_ZN24QQuickShapeCurveRendererC1EP10QQuickItem',
-        self._addressOf(item)))
+        self._addressOf(item),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickShapeCurveRenderer) -> None:
@@ -1743,7 +1749,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     #      QQuickShapeCurveRenderer &other)
     self._noteCreation(QQuickShapeCurveRenderer, lambda: Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN24QQuickShapeCurveRendererC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

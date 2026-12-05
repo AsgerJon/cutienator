@@ -892,8 +892,9 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QPlace &lhs, const QPlace &rhs)
     return Rituals.callFrom(
-        'QtLocation', 'ritual_ZeqRK6QPlaceS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtLocation', 'ritual_ZeqRK6QPlaceS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -920,8 +921,9 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QPlace &lhs, const QPlace &rhs)
     return Rituals.callFrom(
-        'QtLocation', 'ritual_ZneRK6QPlaceS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtLocation', 'ritual_ZneRK6QPlaceS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -946,7 +948,8 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     """
     #  QPlace::QPlace()
     self._noteCreation(QPlace, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN6QPlaceC1Ev'))
+        'QtLocation', 'ritual_ZN6QPlaceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlace) -> None:
@@ -965,7 +968,8 @@ class QPlace(CuteMixin, metaclass=MetaCute):
     """
     #  QPlace::QPlace(const QPlace &other)
     self._noteCreation(QPlace, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN6QPlaceC1ERKS_', self._valueOf(other)))
+        'QtLocation', 'ritual_ZN6QPlaceC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1108,7 +1112,7 @@ class QPlace(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QPlace>': the list of QPlace, which 'QList[QPlace]' gives. It
 #  is made here, so that there is one as soon as there can be a QPlace.
-QList.createKind(
+QList.createSpecialization(
     QPlace, 'value',
     make='ritual_list_make_QPlace',
     add='ritual_list_add_QPlace',

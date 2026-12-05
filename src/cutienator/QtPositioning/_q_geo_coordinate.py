@@ -139,7 +139,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     #      QGeoCoordinate &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QGeoCoordinate6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   @staticmethod
   @overload(QDebug, THIS)
@@ -172,7 +173,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QGeoCoordinate14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(coord))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(coord),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -211,7 +213,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QGeoCoordinate13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(coordinate))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(coordinate),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -250,7 +253,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QGeoCoordinate12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(stream), CuteMixin._addressOf(coordinate))
+        CuteMixin._addressOf(stream), CuteMixin._addressOf(coordinate),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -545,7 +549,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QGeoCoordinate &lhs, const QGeoCoordinate &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZeqRK14QGeoCoordinateS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -574,7 +579,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QGeoCoordinate &lhs, const QGeoCoordinate &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZneRK14QGeoCoordinateS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -608,7 +614,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug dbg, const QGeoCoordinate &coord)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_Zls6QDebugRK14QGeoCoordinate',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -638,7 +645,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     #      &coordinate)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZlsR11QDataStreamRK14QGeoCoordinate',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -665,7 +673,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCoordinate::QGeoCoordinate()
     self._noteCreation(QGeoCoordinate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QGeoCoordinateC1Ev'))
+        'QtPositioning', 'ritual_ZN14QGeoCoordinateC1Ev',
+    ))
 
   @overload(float, float)
   def __init__(self, latitude: float, longitude: float) -> None:
@@ -686,8 +695,9 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCoordinate::QGeoCoordinate(double latitude, double longitude)
     self._noteCreation(QGeoCoordinate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QGeoCoordinateC1Edd', latitude,
-        longitude))
+        'QtPositioning', 'ritual_ZN14QGeoCoordinateC1Edd',
+        latitude, longitude,
+    ))
 
   @overload(float, float, float)
   def __init__(
@@ -718,8 +728,9 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     #  QGeoCoordinate::QGeoCoordinate(double latitude, double longitude,
     #      double altitude)
     self._noteCreation(QGeoCoordinate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QGeoCoordinateC1Eddd', latitude,
-        longitude, altitude))
+        'QtPositioning', 'ritual_ZN14QGeoCoordinateC1Eddd',
+        latitude, longitude, altitude,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoCoordinate) -> None:
@@ -739,7 +750,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     #  QGeoCoordinate::QGeoCoordinate(const QGeoCoordinate &other)
     self._noteCreation(QGeoCoordinate, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QGeoCoordinateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QGeoCoordinatePrivate)
   def __init__(self, dd: QGeoCoordinatePrivate) -> None:
@@ -761,7 +773,8 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGeoCoordinate, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QGeoCoordinateC1ER21QGeoCoordinatePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -806,11 +819,24 @@ class QGeoCoordinate(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGeoCoordinate>': the list of QGeoCoordinate, which
 #  'QList[QGeoCoordinate]' gives. It is made here, so that there is one as
 #  soon as there can be a QGeoCoordinate.
-QList.createKind(
+QList.createSpecialization(
     QGeoCoordinate, 'value',
     make='ritual_list_make_QGeoCoordinate',
     add='ritual_list_add_QGeoCoordinate',
     size='ritual_list_size_QGeoCoordinate',
     at='ritual_list_at_QGeoCoordinate',
     drop='ritual_list_drop_QGeoCoordinate',
+)
+
+
+#  Qt's 'QList<QList<QGeoCoordinate>>': the list of QList<QGeoCoordinate>,
+#  which 'QList[QList[QGeoCoordinate]]' gives. It is made here, so that there
+#  is one as soon as there can be a QList<QGeoCoordinate>.
+QList.createSpecialization(
+    QList[QGeoCoordinate], 'list',
+    make='ritual_list_make_QList_QGeoCoordinate',
+    add='ritual_list_add_QList_QGeoCoordinate',
+    size='ritual_list_size_QList_QGeoCoordinate',
+    at='ritual_list_at_QList_QGeoCoordinate',
+    drop='ritual_list_drop_QList_QGeoCoordinate',
 )

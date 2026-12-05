@@ -206,8 +206,9 @@ class QWebSocketPrivate(QObjectPrivate):
         'ritual_ZN17QWebSocketPrivate11upgradeFromEP10QTcpSocketRK26QWebSoc'
         'ketHandshakeRequestRK27QWebSocketHandshakeResponseP7QObject',
         CuteMixin._addressOf(tcpSocket), CuteMixin._addressOf(request),
-        CuteMixin._addressOf(response),
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(response), CuteMixin._addressOf(parent,
+        'QObject'),
+    )
     from . import QWebSocket
     return QWebSocket._cuteAt(address)
 

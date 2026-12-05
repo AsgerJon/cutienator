@@ -141,3 +141,45 @@ void ritual_set_8QSSGMesh15AssetMeshSubset4lods(
     const QList<QSSGMesh::Mesh::Lod> *value) {
   self->lods = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSSGMesh::AssetMeshSubset>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::AssetMeshSubset> *ritual_list_make_QSSGMesh__AssetMeshSubset() {
+  return new QList<QSSGMesh::AssetMeshSubset>();
+}
+
+//  void QList<QSSGMesh::AssetMeshSubset>::append(const
+//      QSSGMesh::AssetMeshSubset &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGMesh__AssetMeshSubset(
+    QList<QSSGMesh::AssetMeshSubset> *self,
+    const QSSGMesh::AssetMeshSubset *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGMesh::AssetMeshSubset>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGMesh__AssetMeshSubset(
+    const QList<QSSGMesh::AssetMeshSubset> *self) {
+  return self->size();
+}
+
+//  const QSSGMesh::AssetMeshSubset
+//      &QList<QSSGMesh::AssetMeshSubset>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGMesh::AssetMeshSubset *ritual_list_at_QSSGMesh__AssetMeshSubset(
+    const QList<QSSGMesh::AssetMeshSubset> *self,
+    long long index) {
+  return new QSSGMesh::AssetMeshSubset(self->at(index));
+}
+
+//  QList<QSSGMesh::AssetMeshSubset>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGMesh__AssetMeshSubset(
+    QList<QSSGMesh::AssetMeshSubset> *self) {
+  delete self;
+}

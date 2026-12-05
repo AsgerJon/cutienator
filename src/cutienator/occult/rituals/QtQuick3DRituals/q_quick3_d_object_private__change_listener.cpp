@@ -83,3 +83,47 @@ void ritual_set_21QQuick3DObjectPrivate14ChangeListener5types(
     int value) {
   self->types = QFlags<QQuick3DObjectPrivate::ChangeType>::fromInt(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DObjectPrivate::ChangeListener>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DObjectPrivate::ChangeListener> *ritual_list_make_QQuick3DObjectPrivate__ChangeListener() {
+  return new QList<QQuick3DObjectPrivate::ChangeListener>();
+}
+
+//  void QList<QQuick3DObjectPrivate::ChangeListener>::append(const
+//      QQuick3DObjectPrivate::ChangeListener &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DObjectPrivate__ChangeListener(
+    QList<QQuick3DObjectPrivate::ChangeListener> *self,
+    const QQuick3DObjectPrivate::ChangeListener *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DObjectPrivate::ChangeListener>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DObjectPrivate__ChangeListener(
+    const QList<QQuick3DObjectPrivate::ChangeListener> *self) {
+  return self->size();
+}
+
+//  const QQuick3DObjectPrivate::ChangeListener
+//      &QList<QQuick3DObjectPrivate::ChangeListener>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectPrivate::ChangeListener *ritual_list_at_QQuick3DObjectPrivate__ChangeListener(
+    const QList<QQuick3DObjectPrivate::ChangeListener> *self,
+    long long index) {
+  return new QQuick3DObjectPrivate::ChangeListener(self->at(index));
+}
+
+//  QList<QQuick3DObjectPrivate::ChangeListener>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DObjectPrivate__ChangeListener(
+    QList<QQuick3DObjectPrivate::ChangeListener> *self) {
+  delete self;
+}

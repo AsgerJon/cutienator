@@ -55,12 +55,12 @@ class QHelpCollectionHandler(QObject):
   -----------
 
   Every function of Qt's QHelpCollectionHandler that has a ritual and that
-  Python can call so far, 29 names in all: 'metaObject', 'collectionFile',
+  Python can call so far, 30 names in all: 'metaObject', 'collectionFile',
   'customFilters', 'filterAttributes', 'filters', 'availableComponents',
-  'availableVersions', 'namespaceToVersion', 'filterData', 'setFilterData',
-  'removeFilter', 'registeredDocumentation', 'customValue',
-  'registerComponent', 'registerVersion', 'setReadOnly', 'buildQUrl',
-  'error', 'namespaceVersion', 'createTables', 'closeDB',
+  'availableVersions', 'namespaceToComponent', 'namespaceToVersion',
+  'filterData', 'setFilterData', 'removeFilter', 'registeredDocumentation',
+  'customValue', 'registerComponent', 'registerVersion', 'setReadOnly',
+  'buildQUrl', 'error', 'namespaceVersion', 'createTables', 'closeDB',
   'recreateIndexAndNamespaceFilterTables', 'registerIndexTable',
   'unregisterIndexTable', 'absoluteDocPath', 'isTimeStampCorrect',
   'hasTimeStampInfo', 'scheduleVacuum', 'execVacuum'. None can be made from
@@ -78,9 +78,6 @@ class QHelpCollectionHandler(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpCollectionHandler::~QHelpCollectionHandler()': the destructor:
     Python never removes a C++ QHelpCollectionHandler.
-  - Qt's 'QMap<QString, QString>
-    QHelpCollectionHandler::namespaceToComponent() const': gives a type
-    Python has no way to take yet.
   - Qt's 'FileInfoList QHelpCollectionHandler::registeredDocumentations()
     const': gives a list of 'QHelpCollectionHandler::FileInfo', whose class
     has no rituals of that list, so its cute class makes no kind of list of
@@ -111,8 +108,8 @@ class QHelpCollectionHandler(QObject):
     'createVersionFilter', 'documentsForField', 'documentsForIdentifier',
     'documentsForKeyword', 'fileData', 'fileExists', 'files',
     'filterAttributeSets', 'findFile', 'indicesForFilter', 'isDBOpened',
-    'linksForField', 'namespaceForFile', 'namespaceToComponent',
-    'namespacesForFilter', 'openCollectionFile', 'registerDocumentation',
+    'linksForField', 'namespaceForFile', 'namespacesForFilter',
+    'openCollectionFile', 'registerDocumentation',
     'registerFileAttributeSets', 'registerFilterAttributes',
     'registerIndexAndNamespaceFilterTables', 'registerNamespace',
     'registerVirtualFolder', 'registeredDocumentations',
@@ -339,7 +336,8 @@ class QHelpCollectionHandler(QObject):
       self._noteCreation(
           QHelpCollectionHandler.ContentsData, lambda: Rituals.callFrom(
               'QtHelp',
-              'ritual_ZN22QHelpCollectionHandler12ContentsDataC1Ev'))
+              'ritual_ZN22QHelpCollectionHandler12ContentsDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHelpCollectionHandler.ContentsData) -> None:
@@ -365,7 +363,8 @@ class QHelpCollectionHandler(QObject):
           QHelpCollectionHandler.ContentsData, lambda: Rituals.callFrom(
               'QtHelp',
               'ritual_ZN22QHelpCollectionHandler12ContentsDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,7 +390,7 @@ class QHelpCollectionHandler(QObject):
   #  QHelpCollectionHandler::ContentsData, which 'QList[ContentsData]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QHelpCollectionHandler::ContentsData.
-  QList.createKind(
+  QList.createSpecialization(
       ContentsData, 'value',
       make='ritual_list_make_QHelpCollectionHandler__ContentsData',
       add='ritual_list_add_QHelpCollectionHandler__ContentsData',
@@ -602,7 +601,8 @@ class QHelpCollectionHandler(QObject):
       #  QHelpCollectionHandler::FileInfo::FileInfo()
       self._noteCreation(
           QHelpCollectionHandler.FileInfo, lambda: Rituals.callFrom(
-              'QtHelp', 'ritual_ZN22QHelpCollectionHandler8FileInfoC1Ev'))
+              'QtHelp', 'ritual_ZN22QHelpCollectionHandler8FileInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHelpCollectionHandler.FileInfo) -> None:
@@ -627,7 +627,8 @@ class QHelpCollectionHandler(QObject):
       self._noteCreation(
           QHelpCollectionHandler.FileInfo, lambda: Rituals.callFrom(
               'QtHelp', 'ritual_ZN22QHelpCollectionHandler8FileInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -910,7 +911,8 @@ class QHelpCollectionHandler(QObject):
       #  QHelpCollectionHandler::TimeStamp::TimeStamp()
       self._noteCreation(
           QHelpCollectionHandler.TimeStamp, lambda: Rituals.callFrom(
-              'QtHelp', 'ritual_ZN22QHelpCollectionHandler9TimeStampC1Ev'))
+              'QtHelp', 'ritual_ZN22QHelpCollectionHandler9TimeStampC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHelpCollectionHandler.TimeStamp) -> None:
@@ -936,7 +938,8 @@ class QHelpCollectionHandler(QObject):
           QHelpCollectionHandler.TimeStamp, lambda: Rituals.callFrom(
               'QtHelp',
               'ritual_ZN22QHelpCollectionHandler9TimeStampC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1000,7 +1003,8 @@ class QHelpCollectionHandler(QObject):
     address = Rituals.callFrom(
         'QtHelp',
         'ritual_ZN22QHelpCollectionHandler9buildQUrlERK7QStringS2_S2_S2_',
-        ns, folder, relFileName, anchor)
+        ns, folder, relFileName, anchor,
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -1252,6 +1256,27 @@ class QHelpCollectionHandler(QObject):
     )
     from ..QtCore import QVersionNumber
     return QList[QVersionNumber]._cuteOwning(address)
+
+  def namespaceToComponent(self) -> QMap[str, str]:
+    """
+    Calls Qt's 'QMap<QString, QString>
+    QHelpCollectionHandler::namespaceToComponent() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpcollectionhandler.html#namespaceToComponent
+
+    Returns
+    -------
+
+    QMap[str, str]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMap<QString, QString> QHelpCollectionHandler::namespaceToComponent()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK22QHelpCollectionHandler20namespaceToComponentEv',
+    )
+    return QMap[str, str]._cuteOwning(address)
 
   def namespaceToVersion(self) -> QMap[str, QVersionNumber]:
     """
@@ -2212,19 +2237,6 @@ class QHelpCollectionHandler(QObject):
         "'QHelpCollectionHandler::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def namespaceToComponent(*__, **_) -> Never:
-    """
-    Qt's 'QMap<QString, QString>
-    QHelpCollectionHandler::namespaceToComponent() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpCollectionHandler.namespaceToComponent' has no cute function "
-        "yet. Qt's 'QMap<QString, QString> "
-        "QHelpCollectionHandler::namespaceToComponent() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def namespacesForFilter(*__, **_) -> Never:

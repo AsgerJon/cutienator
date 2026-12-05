@@ -102,7 +102,8 @@ class QSGNodeDumper(QSGNodeVisitor):
     #  void QSGNodeDumper::dump(QSGNode *n)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QSGNodeDumper4dumpEP7QSGNode',
-        CuteMixin._addressOf(n, 'QSGNode'))
+        CuteMixin._addressOf(n, 'QSGNode'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,7 +192,8 @@ class QSGNodeDumper(QSGNodeVisitor):
     """
     #  QSGNodeDumper::QSGNodeDumper()
     self._noteCreation(QSGNodeDumper, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGNodeDumperC1Ev'))
+        'QtQuick', 'ritual_ZN13QSGNodeDumperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGNodeDumper) -> None:
@@ -210,7 +212,8 @@ class QSGNodeDumper(QSGNodeVisitor):
     """
     #  QSGNodeDumper::QSGNodeDumper(const QSGNodeDumper &other)
     self._noteCreation(QSGNodeDumper, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN13QSGNodeDumperC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN13QSGNodeDumperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

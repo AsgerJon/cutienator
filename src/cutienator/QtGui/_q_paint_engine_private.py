@@ -121,7 +121,8 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
     #      *paintEngine)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN19QPaintEnginePrivate3getEP12QPaintEngine',
-        CuteMixin._addressOf(paintEngine))
+        CuteMixin._addressOf(paintEngine),
+    )
     return QPaintEnginePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -587,7 +588,8 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPaintEnginePrivate::QPaintEnginePrivate()
     self._noteCreation(QPaintEnginePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QPaintEnginePrivateC1Ev'))
+        'QtGui', 'ritual_ZN19QPaintEnginePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPaintEnginePrivate) -> None:
@@ -610,7 +612,8 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPaintEnginePrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QPaintEnginePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

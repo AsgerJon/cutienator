@@ -246,6 +246,12 @@
     ],
     "ritual_set_29QHttpNetworkConnectionChannel5proxy": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QHttpNetworkConnectionChannel16sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_29QHttpNetworkConnectionChannel16sslConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

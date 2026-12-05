@@ -671,7 +671,8 @@ class QQuickLayoutItemProxyPrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickLayoutItemProxyPrivate::QQuickLayoutItemProxyPrivate()
     self._noteCreation(
         QQuickLayoutItemProxyPrivate, lambda: Rituals.callFrom(
-            'QtQuickLayouts', 'ritual_ZN28QQuickLayoutItemProxyPrivateC1Ev'))
+            'QtQuickLayouts', 'ritual_ZN28QQuickLayoutItemProxyPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -27,6 +27,9 @@
     ],
     "ritual_set_25QRestAccessManagerPrivate24deletesRepliesOnFinished": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN25QRestAccessManagerPrivate14executeRequestEN3qxp12function_refIJKFP13QNetworkReplyP21QNetworkAccessManagerRK15QNetworkRequestRK10QByteArrayEEEERK13QJsonDocumentS8_PK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
+      "address", "address", "address", "address", "address", "address", "address"
     ]
   }
 }

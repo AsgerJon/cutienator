@@ -185,7 +185,8 @@ class Layer(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Layer::Layer()
     self._noteCreation(Layer, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5LayerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5LayerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

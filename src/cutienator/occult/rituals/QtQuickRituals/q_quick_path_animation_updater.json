@@ -98,6 +98,12 @@
     ],
     "ritual_set_26QQuickPathAnimationUpdater12exitInterval": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater15attributePoints": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater15attributePoints": [
+      "nothing", "address", "address"
     ]
   }
 }

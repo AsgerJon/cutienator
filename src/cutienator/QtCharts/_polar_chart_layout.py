@@ -243,7 +243,8 @@ class PolarChartLayout(AbstractChartLayout):
     #  PolarChartLayout::PolarChartLayout(ChartPresenter *presenter)
     self._noteCreation(PolarChartLayout, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN16PolarChartLayoutC1EP14ChartPresenter',
-        self._addressOf(presenter)))
+        self._addressOf(presenter),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

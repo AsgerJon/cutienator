@@ -275,6 +275,12 @@
     ],
     "ritual_set_22QQuick3DParticleSystem17m_particleIdIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DParticleSystem13m_connections": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DParticleSystem13m_connections": [
+      "nothing", "address", "address"
     ]
   }
 }

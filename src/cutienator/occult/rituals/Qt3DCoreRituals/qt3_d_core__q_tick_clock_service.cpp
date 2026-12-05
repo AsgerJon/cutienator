@@ -345,3 +345,26 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_Qt3DCore_QTickClockService() {
   return &Qt3DCore::QTickClockService::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *Qt3DCore::QTickClockService::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN8Qt3DCore17QTickClockService11qt_metacastEPKc(
+    Qt3DCore::QTickClockService *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int Qt3DCore::QTickClockService::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN8Qt3DCore17QTickClockService11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DCore::QTickClockService *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}

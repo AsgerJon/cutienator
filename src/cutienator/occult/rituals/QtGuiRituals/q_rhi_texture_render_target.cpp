@@ -296,3 +296,47 @@ void ritual_qset_drop_QRhiTextureRenderTarget_ptr(
     QSet<QRhiTextureRenderTarget *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QRhiTextureRenderTarget *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiTextureRenderTarget *> *ritual_list_make_QRhiTextureRenderTarget_ptr() {
+  return new QList<QRhiTextureRenderTarget *>();
+}
+
+//  void QList<QRhiTextureRenderTarget *>::append(const
+//      QRhiTextureRenderTarget * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiTextureRenderTarget_ptr(
+    QList<QRhiTextureRenderTarget *> *self,
+    QRhiTextureRenderTarget *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QRhiTextureRenderTarget *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiTextureRenderTarget_ptr(
+    const QList<QRhiTextureRenderTarget *> *self) {
+  return self->size();
+}
+
+//  const QRhiTextureRenderTarget * &QList<QRhiTextureRenderTarget
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_list_at_QRhiTextureRenderTarget_ptr(
+    const QList<QRhiTextureRenderTarget *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QRhiTextureRenderTarget *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiTextureRenderTarget_ptr(
+    QList<QRhiTextureRenderTarget *> *self) {
+  delete self;
+}

@@ -220,7 +220,8 @@ class QGridLayoutRowInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QGridLayoutRowInfo::QGridLayoutRowInfo()
     self._noteCreation(QGridLayoutRowInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QGridLayoutRowInfoC1Ev'))
+        'QtGui', 'ritual_ZN18QGridLayoutRowInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGridLayoutRowInfo) -> None:
@@ -243,7 +244,8 @@ class QGridLayoutRowInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QGridLayoutRowInfo, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QGridLayoutRowInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

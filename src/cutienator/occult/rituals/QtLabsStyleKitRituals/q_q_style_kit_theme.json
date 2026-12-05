@@ -26,6 +26,9 @@
     "ritual_get_15QQStyleKitTheme11m_completed": ["bool", "address"],
     "ritual_set_15QQStyleKitTheme11m_completed": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZNK15QQStyleKitTheme18fontForControlTypeEj": [
+      "address", "address", "unsigned int"
     ]
   }
 }

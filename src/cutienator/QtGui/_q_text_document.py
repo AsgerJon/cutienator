@@ -241,7 +241,8 @@ class QTextDocument(QObject):
     #  QString QTextDocument::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QTextDocument2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1799,7 +1800,8 @@ class QTextDocument(QObject):
     #  QTextDocument::QTextDocument(QObject *parent)
     self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QTextDocumentC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -1823,8 +1825,9 @@ class QTextDocument(QObject):
     """
     #  QTextDocument::QTextDocument(const QString &text, QObject *parent)
     self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QTextDocumentC1ERK7QStringP7QObject', text,
-        self._addressOf(parent, 'QObject')))
+        'QtGui', 'ritual_ZN13QTextDocumentC1ERK7QStringP7QObject',
+        text, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QTextDocumentPrivate, QObject)
   @overload(QTextDocumentPrivate, NoneType)
@@ -1856,7 +1859,8 @@ class QTextDocument(QObject):
     self._noteCreation(QTextDocument, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QTextDocumentC1ER20QTextDocumentPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

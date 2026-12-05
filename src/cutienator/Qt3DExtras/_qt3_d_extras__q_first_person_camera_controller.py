@@ -126,7 +126,8 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras28QFirstPersonCameraController2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,8 +217,10 @@ class QFirstPersonCameraController(Qt3DExtras.QAbstractCameraController):
     self._noteCreation(
         QFirstPersonCameraController, lambda: Rituals.callFrom(
             'Qt3DExtras',
-            'ritual_ZN10Qt3DExtras28QFirstPersonCameraControllerC1EPN8Qt3DCo'
-            're5' 'QNodeE', self._addressOf(parent)))
+            'ritual_ZN10Qt3DExtras28QFirstPersonCameraControllerC1EPN8Qt3DC'
+            'ore5QNodeE',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

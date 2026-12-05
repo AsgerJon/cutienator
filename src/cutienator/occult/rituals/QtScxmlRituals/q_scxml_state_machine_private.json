@@ -245,6 +245,39 @@
     ],
     "ritual_ZN25QScxmlStateMachinePrivate53_qt_property_m_invokedServicesComputedProperty_offsetEv": [
       "size_t"
+    ],
+    "ritual_ZNK25QScxmlStateMachinePrivate10stateNamesERKSt6vectorIiSaIiEE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK25QScxmlStateMachinePrivate13historyStatesEi": [
+      "address", "address", "int"
+    ],
+    "ritual_ZNK25QScxmlStateMachinePrivate17selectTransitionsERNS_10OrderedSetERKSt6vectorIiSaIiEEP11QScxmlEvent": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZNK25QScxmlStateMachinePrivate18getProperAncestorsEPSt6vectorIiSaIiEEii": [
+      "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_ZNK25QScxmlStateMachinePrivate16allInFinalStatesERKSt6vectorIiSaIiEE": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK25QScxmlStateMachinePrivate17someInFinalStatesERKSt6vectorIiSaIiEE": [
+      "bool", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate16m_statesToInvoke": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate16m_statesToInvoke": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate25m_stateIndexToSignalIndex": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate25m_stateIndexToSignalIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QScxmlStateMachinePrivate__std_vector_int": [
+      "nothing", "address"
     ]
   }
 }

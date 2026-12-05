@@ -191,7 +191,8 @@ class QPauseAnimationJob(QAbstractAnimationJob):
     """
     #  QPauseAnimationJob::QPauseAnimationJob(int duration)
     self._noteCreation(QPauseAnimationJob, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QPauseAnimationJobC1Ei', duration))
+        'QtQml', 'ritual_ZN18QPauseAnimationJobC1Ei', duration,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

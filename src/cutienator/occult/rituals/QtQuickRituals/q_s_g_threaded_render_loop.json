@@ -155,6 +155,16 @@
     "ritual_get_21QSGThreadedRenderLoop10m_inPolish": ["bool", "address"],
     "ritual_set_21QSGThreadedRenderLoop10m_inPolish": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop21pendingRenderContexts": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGThreadedRenderLoop21pendingRenderContexts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGThreadedRenderLoop9m_windows": ["address", "address"],
+    "ritual_set_21QSGThreadedRenderLoop9m_windows": [
+      "nothing", "address", "address"
     ]
   }
 }

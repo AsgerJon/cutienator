@@ -208,7 +208,8 @@ class QMediaPlayer(QObject):
     #  QString QMediaPlayer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QMediaPlayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1036,7 +1037,8 @@ class QMediaPlayer(QObject):
     #  QMediaPlayer::QMediaPlayer(QObject *parent)
     self._noteCreation(QMediaPlayer, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QMediaPlayerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

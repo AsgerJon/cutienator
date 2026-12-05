@@ -74,6 +74,26 @@
     "ritual_list_size_QTextCodec_ptr": ["long long", "address"],
     "ritual_list_at_QTextCodec_ptr": ["address", "address", "long long"],
     "ritual_list_drop_QTextCodec_ptr": ["nothing", "address"],
-    "ritual_own_ZNK10QTextCodec7aliasesEv": ["address", "address"]
+    "ritual_own_ZNK10QTextCodec7aliasesEv": ["address", "address"],
+    "ritual_map_make_QHash_QByteArray_QTextCodec_ptr": ["address"],
+    "ritual_map_put_QHash_QByteArray_QTextCodec_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QByteArray_QTextCodec_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QByteArray_QTextCodec_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_QTextCodec_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QByteArray_QTextCodec_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QByteArray_QTextCodec_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QByteArray_QTextCodec_ptr": ["nothing", "address"]
   }
 }

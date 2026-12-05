@@ -101,7 +101,9 @@ class QPickTriangleEventPrivate(Qt3DRender.QPickEventPrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender25QPickTriangleEventPrivate3getEPKNS_18QPickT'
-        'riangleEventE', CuteMixin._addressOf(ev))
+        'riangleEventE',
+        CuteMixin._addressOf(ev),
+    )
     return QPickTriangleEventPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,8 +340,8 @@ class QPickTriangleEventPrivate(Qt3DRender.QPickEventPrivate):
     """
     #  Qt3DRender::QPickTriangleEventPrivate::QPickTriangleEventPrivate()
     self._noteCreation(QPickTriangleEventPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender25QPickTriangleEventPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender25QPickTriangleEventPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

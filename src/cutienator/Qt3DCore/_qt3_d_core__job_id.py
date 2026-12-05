@@ -151,7 +151,8 @@ class JobId(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::JobId::JobId()
     self._noteCreation(JobId, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore5JobIdC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore5JobIdC1Ev',
+    ))
 
   @overload(int, int)
   def __init__(self, t: int, i: int) -> None:
@@ -172,7 +173,8 @@ class JobId(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::JobId::JobId(quint32 t, quint32 i)
     self._noteCreation(JobId, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore5JobIdC1Ejj', t, i))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore5JobIdC1Ejj', t, i,
+    ))
 
   @overload(THIS)
   def __init__(self, other: JobId) -> None:
@@ -191,8 +193,8 @@ class JobId(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::JobId::JobId(const Qt3DCore::JobId &other)
     self._noteCreation(JobId, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore5JobIdC1ERKS0_',
-        self._valueOf(other)))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore5JobIdC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,7 +138,8 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     #      int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN25QPlatformFileDialogHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -167,7 +168,8 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN25QPlatformFileDialogHelper15cleanFilterListERK7QString',
-        filter)
+        filter,
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

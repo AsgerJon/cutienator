@@ -419,3 +419,28 @@ void ritual_set_24QNmeaSatelliteInfoUpdate3gsv(
   self->gsv = *value;
 }
 #endif  // USE_SATELLITE_NMEA_PIMPL
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<QGeoSatelliteInfo::SatelliteSystem,
+//      SatelliteInfo> QNmeaSatelliteInfoUpdate::m_satellites
+extern "C" Q_DECL_EXPORT
+QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *ritual_get_24QNmeaSatelliteInfoUpdate12m_satellites(
+    QNmeaSatelliteInfoUpdate *self) {
+  return &self->m_satellites;
+}
+
+//  writes the data member QMap<QGeoSatelliteInfo::SatelliteSystem,
+//      SatelliteInfo> QNmeaSatelliteInfoUpdate::m_satellites
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNmeaSatelliteInfoUpdate12m_satellites(
+    QNmeaSatelliteInfoUpdate *self,
+    const QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *value) {
+  self->m_satellites = *value;
+}

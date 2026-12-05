@@ -159,7 +159,8 @@ class QRemoteObjectReplica(QObject):
     #  QString QRemoteObjectReplica::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN20QRemoteObjectReplica2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,7 +442,9 @@ class QRemoteObjectReplica(QObject):
     #  QRemoteObjectReplica::QRemoteObjectReplica(ConstructorType t)
     self._noteCreation(QRemoteObjectReplica, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN20QRemoteObjectReplicaC1ENS_15ConstructorTypeE', t.value))
+        'ritual_ZN20QRemoteObjectReplicaC1ENS_15ConstructorTypeE',
+        t.value,
+    ))
 
   @overload(QObjectPrivate, QObject)
   @overload(QObjectPrivate, NoneType)
@@ -474,8 +477,9 @@ class QRemoteObjectReplica(QObject):
     self._noteCreation(QRemoteObjectReplica, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectReplicaC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dptr, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(dptr, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -742,7 +746,7 @@ class QRemoteObjectReplica(QObject):
 #  Qt's 'QList<QRemoteObjectReplica *>': the list of QRemoteObjectReplica,
 #  which 'QList[QRemoteObjectReplica]' gives. It is made here, so that there
 #  is one as soon as there can be a QRemoteObjectReplica.
-QList.createKind(
+QList.createSpecialization(
     QRemoteObjectReplica, 'address',
     make='ritual_list_make_QRemoteObjectReplica_ptr',
     add='ritual_list_add_QRemoteObjectReplica_ptr',

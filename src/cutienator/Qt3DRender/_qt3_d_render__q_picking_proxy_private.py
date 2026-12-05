@@ -154,7 +154,8 @@ class QPickingProxyPrivate(Qt3DCore.QBoundingVolumePrivate):
     """
     #  Qt3DRender::QPickingProxyPrivate::QPickingProxyPrivate()
     self._noteCreation(QPickingProxyPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender20QPickingProxyPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender20QPickingProxyPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

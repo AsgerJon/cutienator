@@ -262,7 +262,8 @@ class QQmlContext(QObject):
       """
       #  QQmlContext::PropertyPair::PropertyPair()
       self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN11QQmlContext12PropertyPairC1Ev'))
+          'QtQml', 'ritual_ZN11QQmlContext12PropertyPairC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlContext.PropertyPair) -> None:
@@ -285,7 +286,8 @@ class QQmlContext(QObject):
       #      QQmlContext::PropertyPair &other)
       self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN11QQmlContext12PropertyPairC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,7 +313,7 @@ class QQmlContext(QObject):
   #  QQmlContext::PropertyPair, which 'QList[PropertyPair]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQmlContext::PropertyPair.
-  QList.createKind(
+  QList.createSpecialization(
       PropertyPair, 'value',
       make='ritual_list_make_QQmlContext__PropertyPair',
       add='ritual_list_add_QQmlContext__PropertyPair',
@@ -363,8 +365,9 @@ class QQmlContext(QObject):
     """
     #  QString QQmlContext::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlContext2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQml', 'ritual_ZN11QQmlContext2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -862,7 +865,8 @@ class QQmlContext(QObject):
     #  QQmlContext::QQmlContext(QQmlEngine *parent, QObject *objParent)
     self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlContextC1EP10QQmlEngineP7QObject',
-        self._addressOf(parent), self._addressOf(objParent, 'QObject')))
+        self._addressOf(parent), self._addressOf(objParent, 'QObject'),
+    ))
 
   @overload(THIS)
   @overload(THIS, QObject)
@@ -892,7 +896,8 @@ class QQmlContext(QObject):
     #  QQmlContext::QQmlContext(QQmlContext *parent, QObject *objParent)
     self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlContextC1EPS_P7QObject',
-        self._addressOf(parent), self._addressOf(objParent, 'QObject')))
+        self._addressOf(parent), self._addressOf(objParent, 'QObject'),
+    ))
 
   @overload(QQmlContextPrivate)
   @overload(QQmlContextPrivate, QObject)
@@ -923,7 +928,8 @@ class QQmlContext(QObject):
     #  QQmlContext::QQmlContext(QQmlContextPrivate &dd, QObject *parent)
     self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlContextC1ER18QQmlContextPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlEngine, bool)
   @overload(NoneType, bool)
@@ -947,7 +953,8 @@ class QQmlContext(QObject):
     #  QQmlContext::QQmlContext(QQmlEngine *a0, bool a1)
     self._noteCreation(QQmlContext, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlContextC1EP10QQmlEngineb',
-        self._addressOf(a0), parent))
+        self._addressOf(a0), parent,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -991,7 +998,7 @@ class QQmlContext(QObject):
 #  Qt's 'QList<QQmlContext *>': the list of QQmlContext, which
 #  'QList[QQmlContext]' gives. It is made here, so that there is one as soon
 #  as there can be a QQmlContext.
-QList.createKind(
+QList.createSpecialization(
     QQmlContext, 'address',
     make='ritual_list_make_QQmlContext_ptr',
     add='ritual_list_add_QQmlContext_ptr',

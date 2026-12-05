@@ -505,7 +505,8 @@ class QPdfDocumentRenderOptions(CuteMixin, metaclass=MetaCute):
     #      QPdfDocumentRenderOptions &rhs)
     return Rituals.callFrom(
         'QtPdf', 'ritual_ZeqRK25QPdfDocumentRenderOptionsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -532,7 +533,8 @@ class QPdfDocumentRenderOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfDocumentRenderOptions::QPdfDocumentRenderOptions()
     self._noteCreation(QPdfDocumentRenderOptions, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN25QPdfDocumentRenderOptionsC1Ev'))
+        'QtPdf', 'ritual_ZN25QPdfDocumentRenderOptionsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPdfDocumentRenderOptions) -> None:
@@ -555,7 +557,8 @@ class QPdfDocumentRenderOptions(CuteMixin, metaclass=MetaCute):
     #      QPdfDocumentRenderOptions &other)
     self._noteCreation(QPdfDocumentRenderOptions, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN25QPdfDocumentRenderOptionsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

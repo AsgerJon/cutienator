@@ -1087,3 +1087,72 @@ extern "C" Q_DECL_EXPORT
 qint64 ritual_own_ZN9QIODevice8skipDataEx(QIODevice *self, qint64 maxSize) {
   return static_cast<OwnQIODevice *>(self)->OwnQIODevice::skipData(maxSize);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QIODevice *, quint32>: QHash<QIODevice *, quint32>()
+extern "C" Q_DECL_EXPORT
+QHash<QIODevice *, quint32> *ritual_map_make_QHash_QIODevice_ptr_quint32() {
+  return new QHash<QIODevice *, quint32>();
+}
+
+//  QHash<QIODevice *, quint32>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QIODevice_ptr_quint32(
+    QHash<QIODevice *, quint32> *self,
+    QIODevice *key,
+    quint32 value) {
+  self->insert(key, value);
+}
+
+//  QHash<QIODevice *, quint32>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QIODevice_ptr_quint32(
+    const QHash<QIODevice *, quint32> *self) {
+  return self->size();
+}
+
+//  QHash<QIODevice *, quint32>: the key at a place
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_map_key_QHash_QIODevice_ptr_quint32(
+    const QHash<QIODevice *, quint32> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QIODevice *, quint32>: the value at a place
+extern "C" Q_DECL_EXPORT
+quint32 ritual_map_value_QHash_QIODevice_ptr_quint32(
+    const QHash<QIODevice *, quint32> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QIODevice *, quint32>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QIODevice_ptr_quint32(
+    const QHash<QIODevice *, quint32> *self,
+    QIODevice *key) {
+  return self->contains(key);
+}
+
+//  QHash<QIODevice *, quint32>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+quint32 ritual_map_get_QHash_QIODevice_ptr_quint32(
+    const QHash<QIODevice *, quint32> *self,
+    QIODevice *key) {
+  return self->value(key);
+}
+
+//  QHash<QIODevice *, quint32>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QIODevice_ptr_quint32(
+    QHash<QIODevice *, quint32> *self) {
+  delete self;
+}

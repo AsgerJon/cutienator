@@ -28,6 +28,12 @@
     ],
     "ritual_get_6QQmlJS16AotStatsReporter21m_onlyBytecodeModules": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS16AotStatsReporter15m_totalCounters": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS16AotStatsReporter15m_totalCounters": [
+      "nothing", "address", "address"
     ]
   }
 }

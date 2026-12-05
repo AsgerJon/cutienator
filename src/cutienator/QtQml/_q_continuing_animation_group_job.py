@@ -149,7 +149,8 @@ class QContinuingAnimationGroupJob(QAnimationGroupJob):
     #  QContinuingAnimationGroupJob::QContinuingAnimationGroupJob()
     self._noteCreation(
         QContinuingAnimationGroupJob, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN28QContinuingAnimationGroupJobC1Ev'))
+            'QtQml', 'ritual_ZN28QContinuingAnimationGroupJobC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

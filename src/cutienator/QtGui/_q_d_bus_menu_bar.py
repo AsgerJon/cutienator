@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QHash
 from . import QPlatformMenuBar
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,8 +55,8 @@ class QDBusMenuBar(QPlatformMenuBar):
   'syncMenu', 'handleReparent', 'menuForTag', 'createMenu'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QDBusMenuBar that Python can read are
-  attributes, 4 in all: 'm_menu', 'm_menuAdaptor', 'm_windowId',
-  'm_objectPath'; see the section 'NAMESPACE'.
+  attributes, 5 in all: 'm_menu', 'm_menuAdaptor', 'm_menuItems',
+  'm_windowId', 'm_objectPath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +125,7 @@ class QDBusMenuBar(QPlatformMenuBar):
   #  function writing it, and writing it is refused.
   m_menu = Field()
   m_menuAdaptor = Field()
+  m_menuItems = Field()
   m_windowId = Field()
   m_objectPath = Field()
 
@@ -152,6 +154,20 @@ class QDBusMenuBar(QPlatformMenuBar):
     address = self.uglySide.call('ritual_get_12QDBusMenuBar13m_menuAdaptor')
     from . import QDBusMenuAdaptor
     return QDBusMenuAdaptor._cuteAt(address)
+
+  @m_menuItems.GET
+  def _getM_menuItems(self) -> QHash['quint64', QDBusPlatformMenuItem]:
+    """
+    Reads Qt's data member 'QHash<quintptr, QDBusPlatformMenuItem *>
+    QDBusMenuBar::m_menuItems' in place: what it gives stands for the member
+    itself, and a change made through it changes this QDBusMenuBar. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<quintptr, QDBusPlatformMenuItem *>
+    #      QDBusMenuBar::m_menuItems
+    address = self.uglySide.call('ritual_get_12QDBusMenuBar11m_menuItems')
+    from . import QDBusPlatformMenuItem
+    return QHash['quint64', QDBusPlatformMenuItem]._cuteInside(address, self)
 
   @m_windowId.GET
   def _getM_windowId(self) -> int:
@@ -263,6 +279,28 @@ class QDBusMenuBar(QPlatformMenuBar):
     #  writes the data member QDBusMenuAdaptor * QDBusMenuBar::m_menuAdaptor
     self.uglySide.call(
         'ritual_set_12QDBusMenuBar13m_menuAdaptor', self._addressOf(value),
+    )
+
+  @m_menuItems.SET
+  def _setM_menuItems(
+      self,
+      value: QHash['quint64', QDBusPlatformMenuItem],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quintptr, QDBusPlatformMenuItem *>
+    QDBusMenuBar::m_menuItems'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QDBusPlatformMenuItem
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint64', QDBusPlatformMenuItem](value)
+    if not isinstance(value, QHash['quint64', QDBusPlatformMenuItem]):
+      raise TypeException(
+          'm_menuItems', value, QHash['quint64', QDBusPlatformMenuItem])
+    #  writes the data member QHash<quintptr, QDBusPlatformMenuItem *>
+    #      QDBusMenuBar::m_menuItems
+    self.uglySide.call(
+        'ritual_set_12QDBusMenuBar11m_menuItems', self._valueOf(value),
     )
 
   @m_windowId.SET

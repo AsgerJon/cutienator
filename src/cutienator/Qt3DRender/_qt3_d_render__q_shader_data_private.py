@@ -122,7 +122,8 @@ class QShaderDataPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DRender::QShaderDataPrivate::QShaderDataPrivate()
     self._noteCreation(QShaderDataPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderDataPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderDataPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -355,7 +355,8 @@ class QNdefNfcSmartPosterRecordPrivate(QSharedData):
     #  QNdefNfcSmartPosterRecordPrivate::QNdefNfcSmartPosterRecordPrivate()
     self._noteCreation(
         QNdefNfcSmartPosterRecordPrivate, lambda: Rituals.callFrom(
-            'QtNfc', 'ritual_ZN32QNdefNfcSmartPosterRecordPrivateC1Ev'))
+            'QtNfc', 'ritual_ZN32QNdefNfcSmartPosterRecordPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QNdefNfcSmartPosterRecordPrivate) -> None:
@@ -381,7 +382,8 @@ class QNdefNfcSmartPosterRecordPrivate(QSharedData):
     self._noteCreation(
         QNdefNfcSmartPosterRecordPrivate, lambda: Rituals.callFrom(
             'QtNfc', 'ritual_ZN32QNdefNfcSmartPosterRecordPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

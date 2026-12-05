@@ -877,6 +877,9 @@
     ],
     "ritual_set_9Qt3DInput5Input14KeyboardDevice9KeyStates7Buttons13keyydiaeresis": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStates7ButtonsD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -128,7 +128,8 @@ class QQuickFluentWinUI3FocusFrame(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuickControls2FluentWinUI3StyleImpl',
         'ritual_ZN28QQuickFluentWinUI3FocusFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,7 +242,8 @@ class QQuickFluentWinUI3FocusFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickFluentWinUI3FocusFrame, lambda: Rituals.callFrom(
             'QtQuickControls2FluentWinUI3StyleImpl',
-            'ritual_ZN28QQuickFluentWinUI3FocusFrameC1Ev'))
+            'ritual_ZN28QQuickFluentWinUI3FocusFrameC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

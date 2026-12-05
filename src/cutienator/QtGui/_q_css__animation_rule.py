@@ -283,8 +283,8 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
       #  QCss::AnimationRule::AnimationRuleSet::AnimationRuleSet()
       self._noteCreation(
           AnimationRule.AnimationRuleSet, lambda: Rituals.callFrom(
-              'QtGui',
-              'ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1Ev'))
+              'QtGui', 'ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: AnimationRule.AnimationRuleSet) -> None:
@@ -310,7 +310,8 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
           AnimationRule.AnimationRuleSet, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN4QCss13AnimationRule16AnimationRuleSetC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,7 +337,7 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
   #  QCss::AnimationRule::AnimationRuleSet, which 'QList[AnimationRuleSet]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QCss::AnimationRule::AnimationRuleSet.
-  QList.createKind(
+  QList.createSpecialization(
       AnimationRuleSet, 'value',
       make='ritual_list_make_QCss__AnimationRule__AnimationRuleSet',
       add='ritual_list_add_QCss__AnimationRule__AnimationRuleSet',
@@ -470,7 +471,8 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::AnimationRule::AnimationRule()
     self._noteCreation(AnimationRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss13AnimationRuleC1Ev'))
+        'QtGui', 'ritual_ZN4QCss13AnimationRuleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AnimationRule) -> None:
@@ -491,7 +493,8 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
     #  QCss::AnimationRule::AnimationRule(const QCss::AnimationRule &other)
     self._noteCreation(AnimationRule, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QCss13AnimationRuleC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,7 +520,7 @@ class AnimationRule(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::AnimationRule>': the list of QCss::AnimationRule, which
 #  'QList[AnimationRule]' gives. It is made here, so that there is one as
 #  soon as there can be a QCss::AnimationRule.
-QList.createKind(
+QList.createSpecialization(
     AnimationRule, 'value',
     make='ritual_list_make_QCss__AnimationRule',
     add='ritual_list_add_QCss__AnimationRule',

@@ -269,7 +269,8 @@ class MouseHandler(Qt3DInput.Input.BackendNode):
     """
     #  Qt3DInput::Input::MouseHandler::MouseHandler()
     self._noteCreation(MouseHandler, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12MouseHandlerC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12MouseHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

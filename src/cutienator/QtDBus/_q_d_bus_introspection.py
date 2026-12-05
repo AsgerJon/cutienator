@@ -284,7 +284,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #  QDBusIntrospection::Annotation::Annotation()
       self._noteCreation(
           QDBusIntrospection.Annotation, lambda: Rituals.callFrom(
-              'QtDBus', 'ritual_ZN18QDBusIntrospection10AnnotationC1Ev'))
+              'QtDBus', 'ritual_ZN18QDBusIntrospection10AnnotationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.Annotation) -> None:
@@ -309,7 +310,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDBusIntrospection.Annotation, lambda: Rituals.callFrom(
               'QtDBus', 'ritual_ZN18QDBusIntrospection10AnnotationC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,7 +533,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #  QDBusIntrospection::Argument::Argument()
       self._noteCreation(
           QDBusIntrospection.Argument, lambda: Rituals.callFrom(
-              'QtDBus', 'ritual_ZN18QDBusIntrospection8ArgumentC1Ev'))
+              'QtDBus', 'ritual_ZN18QDBusIntrospection8ArgumentC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.Argument) -> None:
@@ -556,7 +559,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDBusIntrospection.Argument, lambda: Rituals.callFrom(
               'QtDBus', 'ritual_ZN18QDBusIntrospection8ArgumentC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -947,7 +951,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #  QDBusIntrospection::Interface::Interface()
       self._noteCreation(
           QDBusIntrospection.Interface, lambda: Rituals.callFrom(
-              'QtDBus', 'ritual_ZN18QDBusIntrospection9InterfaceC1Ev'))
+              'QtDBus', 'ritual_ZN18QDBusIntrospection9InterfaceC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.Interface) -> None:
@@ -972,7 +977,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDBusIntrospection.Interface, lambda: Rituals.callFrom(
               'QtDBus', 'ritual_ZN18QDBusIntrospection9InterfaceC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1178,7 +1184,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       """
       #  QDBusIntrospection::Method::Method()
       self._noteCreation(QDBusIntrospection.Method, lambda: Rituals.callFrom(
-          'QtDBus', 'ritual_ZN18QDBusIntrospection6MethodC1Ev'))
+          'QtDBus', 'ritual_ZN18QDBusIntrospection6MethodC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.Method) -> None:
@@ -1201,7 +1208,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QDBusIntrospection.Method, lambda: Rituals.callFrom(
           'QtDBus', 'ritual_ZN18QDBusIntrospection6MethodC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1462,7 +1470,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       """
       #  QDBusIntrospection::Object::Object()
       self._noteCreation(QDBusIntrospection.Object, lambda: Rituals.callFrom(
-          'QtDBus', 'ritual_ZN18QDBusIntrospection6ObjectC1Ev'))
+          'QtDBus', 'ritual_ZN18QDBusIntrospection6ObjectC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.Object) -> None:
@@ -1485,7 +1494,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QDBusIntrospection.Object, lambda: Rituals.callFrom(
           'QtDBus', 'ritual_ZN18QDBusIntrospection6ObjectC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1748,7 +1758,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #  QDBusIntrospection::Property::Property()
       self._noteCreation(
           QDBusIntrospection.Property, lambda: Rituals.callFrom(
-              'QtDBus', 'ritual_ZN18QDBusIntrospection8PropertyC1Ev'))
+              'QtDBus', 'ritual_ZN18QDBusIntrospection8PropertyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.Property) -> None:
@@ -1773,7 +1784,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDBusIntrospection.Property, lambda: Rituals.callFrom(
               'QtDBus', 'ritual_ZN18QDBusIntrospection8PropertyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1974,7 +1986,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       """
       #  QDBusIntrospection::Signal::Signal()
       self._noteCreation(QDBusIntrospection.Signal, lambda: Rituals.callFrom(
-          'QtDBus', 'ritual_ZN18QDBusIntrospection6SignalC1Ev'))
+          'QtDBus', 'ritual_ZN18QDBusIntrospection6SignalC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.Signal) -> None:
@@ -1997,7 +2010,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QDBusIntrospection.Signal, lambda: Rituals.callFrom(
           'QtDBus', 'ritual_ZN18QDBusIntrospection6SignalC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2193,7 +2207,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
       #  QDBusIntrospection::SourceLocation::SourceLocation()
       self._noteCreation(
           QDBusIntrospection.SourceLocation, lambda: Rituals.callFrom(
-              'QtDBus', 'ritual_ZN18QDBusIntrospection14SourceLocationC1Ev'))
+              'QtDBus', 'ritual_ZN18QDBusIntrospection14SourceLocationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDBusIntrospection.SourceLocation) -> None:
@@ -2219,7 +2234,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
           QDBusIntrospection.SourceLocation, lambda: Rituals.callFrom(
               'QtDBus',
               'ritual_ZN18QDBusIntrospection14SourceLocationC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2282,7 +2298,9 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDBus',
         'ritual_ZN18QDBusIntrospection14parseInterfaceERK7QStringPNS_19Diag'
-        'nosticsReporterE', xml, CuteMixin._addressOf(reporter))
+        'nosticsReporterE',
+        xml, CuteMixin._addressOf(reporter),
+    )
     return QDBusIntrospection.Interface._cuteOwning(address)
 
   @staticmethod
@@ -2336,8 +2354,9 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDBus',
         'ritual_ZN18QDBusIntrospection11parseObjectERK7QStringS2_S2_PNS_19D'
-        'iagnosticsReporterE', xml, service, path,
-        CuteMixin._addressOf(reporter))
+        'iagnosticsReporterE',
+        xml, service, path, CuteMixin._addressOf(reporter),
+    )
     return QDBusIntrospection.Object._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2414,7 +2433,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QDBusIntrospection, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN18QDBusIntrospectionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

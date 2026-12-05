@@ -265,7 +265,8 @@ class QCallbackMappingData(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::QCallbackMappingData::QCallbackMappingData()
     self._noteCreation(QCallbackMappingData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation20QCallbackMappingDataC1Ev'))
+        'ritual_ZN13Qt3DAnimation20QCallbackMappingDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCallbackMappingData) -> None:
@@ -290,7 +291,8 @@ class QCallbackMappingData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCallbackMappingData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QCallbackMappingDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

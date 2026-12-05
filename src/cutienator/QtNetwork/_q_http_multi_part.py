@@ -140,7 +140,8 @@ class QHttpMultiPart(QObject):
     #  QString QHttpMultiPart::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN14QHttpMultiPart2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,8 @@ class QHttpMultiPart(QObject):
     #  QHttpMultiPart::QHttpMultiPart(QObject *parent)
     self._noteCreation(QHttpMultiPart, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN14QHttpMultiPartC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(ContentType)
   @overload(ContentType, QObject)
@@ -311,7 +313,8 @@ class QHttpMultiPart(QObject):
     self._noteCreation(QHttpMultiPart, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN14QHttpMultiPartC1ENS_11ContentTypeEP7QObject',
-        contentType.value, self._addressOf(parent, 'QObject')))
+        contentType.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

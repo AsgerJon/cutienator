@@ -107,7 +107,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     #  float QVector3D::dotProduct(QVector3D v1, QVector3D v2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector3D10dotProductES_S_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -138,7 +139,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     #  QVector3D QVector3D::crossProduct(QVector3D v1, QVector3D v2)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector3D12crossProductES_S_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
     return QVector3D._cuteOwning(address)
 
   @staticmethod
@@ -168,8 +170,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D QVector3D::normal(QVector3D v1, QVector3D v2)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3D6normalES_S_', CuteMixin._valueOf(v1),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_ZN9QVector3D6normalES_S_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
     return QVector3D._cuteOwning(address)
 
   @staticmethod
@@ -204,8 +207,10 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D QVector3D::normal(QVector3D v1, QVector3D v2, QVector3D v3)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3D6normalES_S_S_', CuteMixin._valueOf(v1),
-        CuteMixin._valueOf(v2), CuteMixin._valueOf(v3))
+        'QtGui', 'ritual_ZN9QVector3D6normalES_S_S_',
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+        CuteMixin._valueOf(v3),
+    )
     return QVector3D._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -805,8 +810,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QVector3D v1, QVector3D v2)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zeq9QVector3DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zeq9QVector3DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -833,8 +839,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(QVector3D v1, QVector3D v2)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zne9QVector3DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zne9QVector3DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -867,8 +874,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator+(QVector3D v1, QVector3D v2)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zpl9QVector3DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zpl9QVector3DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -902,8 +910,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator-(QVector3D v1, QVector3D v2)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zmi9QVector3DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zmi9QVector3DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -936,7 +945,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator*(float factor, QVector3D vector)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zmlf9QVector3D', factor, CuteMixin._valueOf(self))
+        'QtGui', 'ritual_Zmlf9QVector3D', factor, CuteMixin._valueOf(self),
+    )
     return QVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -969,7 +979,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator*(QVector3D vector, float factor)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zml9QVector3Df', CuteMixin._valueOf(self), factor)
+        'QtGui', 'ritual_Zml9QVector3Df', CuteMixin._valueOf(self), factor,
+    )
     return QVector3D._cuteOwning(address)
 
   @overload(THIS)
@@ -994,8 +1005,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator*(QVector3D v1, QVector3D v2)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zml9QVector3DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zml9QVector3DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QVector3D._cuteOwning(address)
 
   @overload(QMatrix4x4)
@@ -1022,7 +1034,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     #  QVector3D operator*(const QVector3D &vector, const QMatrix4x4 &matrix)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZmlRK9QVector3DRK10QMatrix4x4',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(matrix))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(matrix),
+    )
     return QVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -1048,7 +1061,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator-(QVector3D vector)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zng9QVector3D', CuteMixin._valueOf(self))
+        'QtGui', 'ritual_Zng9QVector3D', CuteMixin._valueOf(self),
+    )
     return QVector3D._cuteOwning(address)
 
   @overload(float)
@@ -1072,7 +1086,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator/(QVector3D vector, float divisor)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zdv9QVector3Df', CuteMixin._valueOf(self), divisor)
+        'QtGui', 'ritual_Zdv9QVector3Df', CuteMixin._valueOf(self), divisor,
+    )
     return QVector3D._cuteOwning(address)
 
   @overload(THIS)
@@ -1097,8 +1112,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D operator/(QVector3D vector, QVector3D divisor)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zdv9QVector3DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(divisor))
+        'QtGui', 'ritual_Zdv9QVector3DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(divisor),
+    )
     return QVector3D._cuteOwning(address)
 
   @overload.fallback
@@ -1124,7 +1140,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D()
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1Ev'))
+        'QtGui', 'ritual_ZN9QVector3DC1Ev',
+    ))
 
   @overload(Qt.Initialization)
   def __init__(self, a0: Qt.Initialization) -> None:
@@ -1142,7 +1159,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D(Qt::Initialization a0)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1EN2Qt14InitializationE', a0.value))
+        'QtGui', 'ritual_ZN9QVector3DC1EN2Qt14InitializationE', a0.value,
+    ))
 
   @overload(float, float, float)
   def __init__(self, xpos: float, ypos: float, zpos: float) -> None:
@@ -1166,7 +1184,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D(float xpos, float ypos, float zpos)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1Efff', xpos, ypos, zpos))
+        'QtGui', 'ritual_ZN9QVector3DC1Efff', xpos, ypos, zpos,
+    ))
 
   @overload(QPoint)
   def __init__(self, point: QPoint) -> None:
@@ -1185,7 +1204,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D(QPoint point)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1E6QPoint', self._valueOf(point)))
+        'QtGui', 'ritual_ZN9QVector3DC1E6QPoint', self._valueOf(point),
+    ))
 
   @overload(QPointF)
   def __init__(self, point: QPointF) -> None:
@@ -1205,7 +1225,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     #  QVector3D::QVector3D(QPointF point)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector3DC1E7QPointF',
-        self._valueOf(point, 'QPointF')))
+        self._valueOf(point, 'QPointF'),
+    ))
 
   @overload(QVector2D)
   def __init__(self, vector: QVector2D) -> None:
@@ -1224,7 +1245,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D(QVector2D vector)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1E9QVector2D', self._valueOf(vector)))
+        'QtGui', 'ritual_ZN9QVector3DC1E9QVector2D', self._valueOf(vector),
+    ))
 
   @overload(QVector2D, float)
   def __init__(self, vector: QVector2D, zpos: float) -> None:
@@ -1246,8 +1268,9 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D(QVector2D vector, float zpos)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1E9QVector2Df', self._valueOf(vector),
-        zpos))
+        'QtGui', 'ritual_ZN9QVector3DC1E9QVector2Df',
+        self._valueOf(vector), zpos,
+    ))
 
   @overload(QVector4D)
   def __init__(self, vector: QVector4D) -> None:
@@ -1266,7 +1289,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D(QVector4D vector)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1E9QVector4D', self._valueOf(vector)))
+        'QtGui', 'ritual_ZN9QVector3DC1E9QVector4D', self._valueOf(vector),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVector3D) -> None:
@@ -1285,7 +1309,8 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector3D::QVector3D(const QVector3D &other)
     self._noteCreation(QVector3D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector3DC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QVector3DC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1320,7 +1345,7 @@ class QVector3D(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QVector3D>': the list of QVector3D, which 'QList[QVector3D]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QVector3D.
-QList.createKind(
+QList.createSpecialization(
     QVector3D, 'value',
     make='ritual_list_make_QVector3D',
     add='ritual_list_add_QVector3D',

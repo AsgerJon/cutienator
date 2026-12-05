@@ -441,3 +441,31 @@ void ritual_set_22QColorTransformPrivate11colorMatrix(
     const QColorMatrix *value) {
   self->colorMatrix = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QColorTransformPrivate::isIdentity() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK22QColorTransformPrivate10isIdentityEv(
+    const QColorTransformPrivate *self) {
+  return self->isIdentity();
+}
+
+//  QColorVector QColorTransformPrivate::map(QColorVector color) const
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_ZNK22QColorTransformPrivate3mapE12QColorVector(
+    const QColorTransformPrivate *self,
+    const QColorVector *color) {
+  return new QColorVector(self->map(*color));
+}
+
+//  QColorVector QColorTransformPrivate::mapExtended(QColorVector color)
+//      const
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_ZNK22QColorTransformPrivate11mapExtendedE12QColorVector(
+    const QColorTransformPrivate *self,
+    const QColorVector *color) {
+  return new QColorVector(self->mapExtended(*color));
+}

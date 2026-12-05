@@ -679,7 +679,8 @@ class SpriteVertex(CuteMixin, metaclass=MetaCute):
     """
     #  SpriteVertex::SpriteVertex()
     self._noteCreation(SpriteVertex, lambda: Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN12SpriteVertexC1Ev'))
+        'QtQuickParticles', 'ritual_ZN12SpriteVertexC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SpriteVertex) -> None:
@@ -699,7 +700,8 @@ class SpriteVertex(CuteMixin, metaclass=MetaCute):
     #  SpriteVertex::SpriteVertex(const SpriteVertex &other)
     self._noteCreation(SpriteVertex, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN12SpriteVertexC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

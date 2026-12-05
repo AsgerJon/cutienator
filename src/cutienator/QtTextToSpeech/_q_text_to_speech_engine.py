@@ -131,7 +131,8 @@ class QTextToSpeechEngine(QObject):
     #  QString QTextToSpeechEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN19QTextToSpeechEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str, QLocale, QVoice.Gender, QVoice.Age, QVariant)
@@ -182,9 +183,10 @@ class QTextToSpeechEngine(QObject):
     address = Rituals.callFrom(
         'QtTextToSpeech',
         'ritual_ZN19QTextToSpeechEngine11createVoiceERK7QStringRK7QLocaleN6'
-        'QVoice6GenderENS6_3AgeERK8QVariant', name,
-        CuteMixin._valueOf(locale), gender.value, age.value,
-        CuteMixin._valueOf(data))
+        'QVoice6GenderENS6_3AgeERK8QVariant',
+        name, CuteMixin._valueOf(locale), gender.value, age.value,
+        CuteMixin._valueOf(data),
+    )
     return QVoice._cuteOwning(address)
 
   @staticmethod
@@ -213,7 +215,8 @@ class QTextToSpeechEngine(QObject):
     address = Rituals.callFrom(
         'QtTextToSpeech',
         'ritual_ZN19QTextToSpeechEngine9voiceDataERK6QVoice',
-        CuteMixin._valueOf(voice))
+        CuteMixin._valueOf(voice),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -708,7 +711,8 @@ class QTextToSpeechEngine(QObject):
     #  QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)
     self._noteCreation(QTextToSpeechEngine, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN19QTextToSpeechEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

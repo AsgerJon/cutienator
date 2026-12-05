@@ -266,7 +266,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       #  QSpirvShader::MultiViewInfo::MultiViewInfo()
       self._noteCreation(
           QSpirvShader.MultiViewInfo, lambda: Rituals.callFrom(
-              'QtShaderTools', 'ritual_ZN12QSpirvShader13MultiViewInfoC1Ev'))
+              'QtShaderTools', 'ritual_ZN12QSpirvShader13MultiViewInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSpirvShader.MultiViewInfo) -> None:
@@ -291,7 +292,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
           QSpirvShader.MultiViewInfo, lambda: Rituals.callFrom(
               'QtShaderTools',
               'ritual_ZN12QSpirvShader13MultiViewInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,7 +561,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtShaderTools',
               'ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappi'
-              'ngC1Ev'))
+              'ngC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -592,7 +595,9 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtShaderTools',
               'ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappi'
-              'ngC1ERKS0_', self._valueOf(other)))
+              'ngC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,7 +728,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSpirvShader.TessellationInfo, lambda: Rituals.callFrom(
               'QtShaderTools',
-              'ritual_ZN12QSpirvShader16TessellationInfoC1Ev'))
+              'ritual_ZN12QSpirvShader16TessellationInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSpirvShader.TessellationInfo) -> None:
@@ -749,7 +755,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
           QSpirvShader.TessellationInfo, lambda: Rituals.callFrom(
               'QtShaderTools',
               'ritual_ZN12QSpirvShader16TessellationInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1144,7 +1151,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     """
     #  QSpirvShader::QSpirvShader()
     self._noteCreation(QSpirvShader, lambda: Rituals.callFrom(
-        'QtShaderTools', 'ritual_ZN12QSpirvShaderC1Ev'))
+        'QtShaderTools', 'ritual_ZN12QSpirvShaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

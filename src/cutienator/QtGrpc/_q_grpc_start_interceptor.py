@@ -145,7 +145,8 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
     """
     #  QGrpcStartInterceptor::QGrpcStartInterceptor()
     self._noteCreation(QGrpcStartInterceptor, lambda: Rituals.callFrom(
-        'QtGrpc', 'ritual_ZN21QGrpcStartInterceptorC1Ev'))
+        'QtGrpc', 'ritual_ZN21QGrpcStartInterceptorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

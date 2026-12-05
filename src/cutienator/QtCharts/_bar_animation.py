@@ -134,7 +134,8 @@ class BarAnimation(ChartAnimation):
     #  QString BarAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN12BarAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +304,8 @@ class BarAnimation(ChartAnimation):
     self._noteCreation(BarAnimation, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN12BarAnimationC1EP20AbstractBarChartItemiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve)))
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

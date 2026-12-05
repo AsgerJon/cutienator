@@ -218,7 +218,8 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
     """
     #  HPack::HuffmanDecoder::HuffmanDecoder()
     self._noteCreation(HuffmanDecoder, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5HPack14HuffmanDecoderC1Ev'))
+        'QtNetwork', 'ritual_ZN5HPack14HuffmanDecoderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: HuffmanDecoder) -> None:
@@ -241,7 +242,8 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(HuffmanDecoder, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN5HPack14HuffmanDecoderC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

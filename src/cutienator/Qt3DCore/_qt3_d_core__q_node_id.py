@@ -78,7 +78,8 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
     """
     #  QNodeId Qt3DCore::QNodeId::createId()
     address = Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeId8createIdEv')
+        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeId8createIdEv',
+    )
     return QNodeId._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,7 +316,8 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QNodeId::QNodeId(quint64 i)
     self._noteCreation(QNodeId, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1Ey', i))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1Ey', i,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -327,7 +329,8 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QNodeId::QNodeId()
     self._noteCreation(QNodeId, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNodeId) -> None:
@@ -347,7 +350,8 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QNodeId::QNodeId(const Qt3DCore::QNodeId &other)
     self._noteCreation(QNodeId, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore7QNodeIdC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +377,7 @@ class QNodeId(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<Qt3DCore::QNodeId>': the list of Qt3DCore::QNodeId, which
 #  'QList[QNodeId]' gives. It is made here, so that there is one as soon as
 #  there can be a Qt3DCore::QNodeId.
-QList.createKind(
+QList.createSpecialization(
     QNodeId, 'value',
     make='ritual_list_make_Qt3DCore__QNodeId',
     add='ritual_list_add_Qt3DCore__QNodeId',

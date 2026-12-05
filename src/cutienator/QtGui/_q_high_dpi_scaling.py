@@ -288,7 +288,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
       """
       #  QHighDpiScaling::Point::Point()
       self._noteCreation(QHighDpiScaling.Point, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN15QHighDpiScaling5PointC1Ev'))
+          'QtGui', 'ritual_ZN15QHighDpiScaling5PointC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QHighDpiScaling.Point) -> None:
@@ -308,7 +309,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
       #  QHighDpiScaling::Point::Point(const QHighDpiScaling::Point &other)
       self._noteCreation(QHighDpiScaling.Point, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN15QHighDpiScaling5PointC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +506,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
       #  QHighDpiScaling::ScaleAndOrigin::ScaleAndOrigin()
       self._noteCreation(
           QHighDpiScaling.ScaleAndOrigin, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN15QHighDpiScaling14ScaleAndOriginC1Ev'))
+              'QtGui', 'ritual_ZN15QHighDpiScaling14ScaleAndOriginC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHighDpiScaling.ScaleAndOrigin) -> None:
@@ -529,7 +532,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QHighDpiScaling.ScaleAndOrigin, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN15QHighDpiScaling14ScaleAndOriginC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -725,8 +729,9 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QHighDpiScaling.ScreenFactor, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN15QHighDpiScaling12ScreenFactorC1E7QStringd', name,
-              factor))
+              'ritual_ZN15QHighDpiScaling12ScreenFactorC1E7QStringd',
+              name, factor,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHighDpiScaling.ScreenFactor) -> None:
@@ -751,7 +756,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QHighDpiScaling.ScreenFactor, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN15QHighDpiScaling12ScreenFactorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -777,7 +783,7 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
   #  QHighDpiScaling::ScreenFactor, which 'QList[ScreenFactor]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QHighDpiScaling::ScreenFactor.
-  QList.createKind(
+  QList.createSpecialization(
       ScreenFactor, 'value',
       make='ritual_list_make_QHighDpiScaling__ScreenFactor',
       add='ritual_list_add_QHighDpiScaling__ScreenFactor',
@@ -800,7 +806,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     """
     #  void QHighDpiScaling::initHighDpiScaling()
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QHighDpiScaling18initHighDpiScalingEv')
+        'QtGui', 'ritual_ZN15QHighDpiScaling18initHighDpiScalingEv',
+    )
 
   @staticmethod
   def updateHighDpiScaling() -> None:
@@ -812,7 +819,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     """
     #  void QHighDpiScaling::updateHighDpiScaling()
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QHighDpiScaling20updateHighDpiScalingEv')
+        'QtGui', 'ritual_ZN15QHighDpiScaling20updateHighDpiScalingEv',
+    )
 
   @staticmethod
   @overload(float)
@@ -831,7 +839,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     """
     #  void QHighDpiScaling::setGlobalFactor(qreal factor)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QHighDpiScaling15setGlobalFactorEd', factor)
+        'QtGui', 'ritual_ZN15QHighDpiScaling15setGlobalFactorEd', factor,
+    )
 
   @staticmethod
   @overload(QScreen, float)
@@ -857,7 +866,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     #  void QHighDpiScaling::setScreenFactor(QScreen *screen, qreal factor)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN15QHighDpiScaling15setScreenFactorEP7QScreend',
-        CuteMixin._addressOf(screen), factor)
+        CuteMixin._addressOf(screen), factor,
+    )
 
   @staticmethod
   def isActive() -> bool:
@@ -906,8 +916,9 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling14scaleAndOriginEPK15QPlatformScreenNS_5'
-        'PointE', CuteMixin._addressOf(platformScreen),
-        CuteMixin._valueOf(position))
+        'PointE',
+        CuteMixin._addressOf(platformScreen), CuteMixin._valueOf(position),
+    )
     return QHighDpiScaling.ScaleAndOrigin._cuteOwning(address)
 
   @staticmethod
@@ -946,7 +957,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling14scaleAndOriginEPK7QScreenNS_5PointE',
-        CuteMixin._addressOf(screen), CuteMixin._valueOf(position))
+        CuteMixin._addressOf(screen), CuteMixin._valueOf(position),
+    )
     return QHighDpiScaling.ScaleAndOrigin._cuteOwning(address)
 
   @staticmethod
@@ -985,7 +997,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling14scaleAndOriginEPK7QWindowNS_5PointE',
-        CuteMixin._addressOf(platformScreen), CuteMixin._valueOf(position))
+        CuteMixin._addressOf(platformScreen), CuteMixin._valueOf(position),
+    )
     return QHighDpiScaling.ScaleAndOrigin._cuteOwning(address)
 
   @staticmethod
@@ -1024,8 +1037,9 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling21mapPositionFromNativeERK6QPointPK15QPl'
-        'atformScreen', CuteMixin._valueOf(pos),
-        CuteMixin._addressOf(platformScreen))
+        'atformScreen',
+        CuteMixin._valueOf(pos), CuteMixin._addressOf(platformScreen),
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1065,8 +1079,9 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling19mapPositionToNativeERK6QPointPK15QPlat'
-        'formScreen', CuteMixin._valueOf(pos),
-        CuteMixin._addressOf(platformScreen))
+        'formScreen',
+        CuteMixin._valueOf(pos), CuteMixin._addressOf(platformScreen),
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1087,7 +1102,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     """
     #  qreal QHighDpiScaling::roundScaleFactor(qreal rawFactor)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QHighDpiScaling16roundScaleFactorEd', rawFactor)
+        'QtGui', 'ritual_ZN15QHighDpiScaling16roundScaleFactorEd', rawFactor,
+    )
 
   @staticmethod
   @overload(QPlatformScreen)
@@ -1111,7 +1127,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling14rawScaleFactorEPK15QPlatformScreen',
-        CuteMixin._addressOf(screen))
+        CuteMixin._addressOf(screen),
+    )
 
   @staticmethod
   @overload(QPlatformScreen)
@@ -1135,7 +1152,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling15screenSubfactorEPK15QPlatformScreen',
-        CuteMixin._addressOf(screen))
+        CuteMixin._addressOf(screen),
+    )
 
   @staticmethod
   @overload(Point, QScreen)
@@ -1174,7 +1192,8 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling17screenForPositionENS_5PointEP7QScreen',
-        CuteMixin._valueOf(position), CuteMixin._addressOf(guess))
+        CuteMixin._valueOf(position), CuteMixin._addressOf(guess),
+    )
     from . import QScreen
     return QScreen._cuteAt(address)
 
@@ -1209,7 +1228,9 @@ class QHighDpiScaling(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QHighDpiScaling27parseScreenScaleFactorsSpecE11QStringV'
-        'iew', screenScaleFactors)
+        'iew',
+        screenScaleFactors,
+    )
     return QList[QHighDpiScaling.ScreenFactor]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

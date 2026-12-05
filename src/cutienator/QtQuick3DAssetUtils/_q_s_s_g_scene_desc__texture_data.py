@@ -315,8 +315,10 @@ class TextureData(QSSGSceneDesc.Node):
     self._noteCreation(TextureData, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc11TextureDataC1ERK10QByteArray5QSizeS3_hS1'
-        '_', self._valueOf(textureData), self._valueOf(size),
-        self._valueOf(format), flags, self._valueOf(name)))
+        '_',
+        self._valueOf(textureData), self._valueOf(size),
+        self._valueOf(format), flags, self._valueOf(name),
+    ))
 
   @overload(THIS)
   def __init__(self, other: TextureData) -> None:
@@ -340,7 +342,8 @@ class TextureData(QSSGSceneDesc.Node):
     self._noteCreation(TextureData, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc11TextureDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

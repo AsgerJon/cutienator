@@ -125,7 +125,8 @@ class QBarrier(QObject):
     #  QString QtTaskTree::QBarrier::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrier2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,7 +268,8 @@ class QBarrier(QObject):
     """
     #  QtTaskTree::QBarrier::QBarrier()
     self._noteCreation(QBarrier, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrierC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrierC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -288,7 +290,8 @@ class QBarrier(QObject):
     #  QtTaskTree::QBarrier::QBarrier(QObject *parent)
     self._noteCreation(QBarrier, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree8QBarrierC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

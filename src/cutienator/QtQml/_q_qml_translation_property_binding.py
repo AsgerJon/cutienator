@@ -151,7 +151,8 @@ class QQmlTranslationPropertyBinding(CuteMixin, metaclass=MetaCute):
     #  QQmlTranslationPropertyBinding::QQmlTranslationPropertyBinding()
     self._noteCreation(
         QQmlTranslationPropertyBinding, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN30QQmlTranslationPropertyBindingC1Ev'))
+            'QtQml', 'ritual_ZN30QQmlTranslationPropertyBindingC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlTranslationPropertyBinding) -> None:
@@ -176,7 +177,8 @@ class QQmlTranslationPropertyBinding(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlTranslationPropertyBinding, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN30QQmlTranslationPropertyBindingC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

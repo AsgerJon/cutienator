@@ -1453,3 +1453,32 @@ QList<QRectF> *ritual_own_ZN16BoxPlotChartItem15calculateLayoutEv(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  reads the data member QHash<QBoxSet *, BoxWhiskers *>
+//      BoxPlotChartItem::m_boxTable
+extern "C" Q_DECL_EXPORT
+QHash<QBoxSet *, BoxWhiskers *> *ritual_get_16BoxPlotChartItem10m_boxTable(
+    BoxPlotChartItem *self) {
+  return &self->m_boxTable;
+}
+
+//  writes the data member QHash<QBoxSet *, BoxWhiskers *>
+//      BoxPlotChartItem::m_boxTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotChartItem10m_boxTable(
+    BoxPlotChartItem *self,
+    const QHash<QBoxSet *, BoxWhiskers *> *value) {
+  self->m_boxTable = *value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

@@ -102,7 +102,9 @@ class StringObject(QV4.Heap.Object, QV4.Heap.StringObjectData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap12StringObject11markObjectsEPNS0_4BaseEPNS_9Mark'
-        'StackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'StackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

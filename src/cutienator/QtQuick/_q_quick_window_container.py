@@ -154,7 +154,8 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
     #  QString QQuickWindowContainer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickWindowContainer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,7 +322,9 @@ class QQuickWindowContainer(QQuickImplicitSizeItem):
     self._noteCreation(QQuickWindowContainer, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickWindowContainerC1EP10QQuickItemNS_13ContainerMode'
-        'E', self._addressOf(parent), containerMode.value))
+        'E',
+        self._addressOf(parent), containerMode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

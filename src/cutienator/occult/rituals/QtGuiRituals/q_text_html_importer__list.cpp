@@ -94,3 +94,17 @@ void ritual_list_drop_QTextHtmlImporter__List(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  QTextHtmlImporter::List::~List()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QTextHtmlImporter4ListD1Ev(QTextHtmlImporter::List *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

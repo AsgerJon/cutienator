@@ -18,8 +18,6 @@ from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -41,9 +39,9 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaHistoryEvent that has a ritual and that Python
-  can call so far, 9 names in all: 'swap', 'statusCode', 'setStatusCode',
-  'count', 'addEvent', 'nodeId', 'setNodeId', '__eq__', '__ne__'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  can call so far, 10 names in all: 'swap', 'statusCode', 'setStatusCode',
+  'events', 'count', 'addEvent', 'nodeId', 'setNodeId', '__eq__', '__ne__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,8 +56,6 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QOpcUaHistoryEvent::~QOpcUaHistoryEvent()': the destructor: Python
     removes its C++ QOpcUaHistoryEvent by it, and has no other use for it.
-  - Qt's 'QList<QVariantList> QOpcUaHistoryEvent::events() const': gives a
-    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -73,9 +69,6 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaHistoryEvent back gives a copy the ritual made
     for Python, in a new cute QOpcUaHistoryEvent.
-  - Each name of Qt's QOpcUaHistoryEvent that has no cute function yet,
-    'events', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +118,23 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     return QOpcUa.UaStatusCode(self.uglySide.call(
         'ritual_ZNK18QOpcUaHistoryEvent10statusCodeEv',
     ))
+
+  def events(self) -> QList[QList[QVariant]]:
+    """
+    Calls Qt's 'QList<QVariantList> QOpcUaHistoryEvent::events() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuahistoryevent.html#events
+
+    Returns
+    -------
+
+    QList[QList[QVariant]]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QVariantList> QOpcUaHistoryEvent::events() const
+    address = self.uglySide.call('ritual_ZNK18QOpcUaHistoryEvent6eventsEv')
+    from ..QtCore import QVariant
+    return QList[QList[QVariant]]._cuteOwning(address)
 
   def count(self) -> int:
     """
@@ -234,7 +244,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     #      QOpcUaHistoryEvent &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK18QOpcUaHistoryEventS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -264,7 +275,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     #      QOpcUaHistoryEvent &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK18QOpcUaHistoryEventS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -291,7 +303,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaHistoryEvent::QOpcUaHistoryEvent()
     self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1Ev'))
+        'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, nodeId: str) -> None:
@@ -311,7 +324,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaHistoryEvent::QOpcUaHistoryEvent(const QString &nodeId)
     self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1ERK7QString', nodeId))
+        'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1ERK7QString', nodeId,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryEvent) -> None:
@@ -334,7 +348,8 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpcUaHistoryEvent, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN18QOpcUaHistoryEventC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,22 +412,11 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
-  @staticmethod
-  def events(*__, **_) -> Never:
-    """
-    Qt's 'QList<QVariantList> QOpcUaHistoryEvent::events() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaHistoryEvent.events' has no cute function yet. Qt's "
-        "'QList<QVariantList> QOpcUaHistoryEvent::events() const': gives a "
-        "type Python has no way to take yet.")
-
 
 #  Qt's 'QList<QOpcUaHistoryEvent>': the list of QOpcUaHistoryEvent, which
 #  'QList[QOpcUaHistoryEvent]' gives. It is made here, so that there is one
 #  as soon as there can be a QOpcUaHistoryEvent.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaHistoryEvent, 'value',
     make='ritual_list_make_QOpcUaHistoryEvent',
     add='ritual_list_add_QOpcUaHistoryEvent',

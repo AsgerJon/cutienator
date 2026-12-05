@@ -142,7 +142,8 @@ class Quick3DTechnique(QObject):
     return Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DTechnique2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +258,8 @@ class Quick3DTechnique(QObject):
     self._noteCreation(Quick3DTechnique, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DTechniqueC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

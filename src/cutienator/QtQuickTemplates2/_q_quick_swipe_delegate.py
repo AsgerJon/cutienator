@@ -153,7 +153,8 @@ class QQuickSwipeDelegate(QQuickItemDelegate):
     #  QString QQuickSwipeDelegate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN19QQuickSwipeDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -187,7 +188,8 @@ class QQuickSwipeDelegate(QQuickItemDelegate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN19QQuickSwipeDelegate21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickSwipeDelegateAttached
     return QQuickSwipeDelegateAttached._cuteAt(address)
 
@@ -332,7 +334,8 @@ class QQuickSwipeDelegate(QQuickItemDelegate):
     self._noteCreation(QQuickSwipeDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN19QQuickSwipeDelegateC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

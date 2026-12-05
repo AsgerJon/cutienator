@@ -97,6 +97,9 @@
     ],
     "ritual_set_18qdesigner_internal24QDesignerPromotionDialog23m_lastSelectedBaseClass": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZNK18qdesigner_internal24QDesignerPromotionDialog14databaseItemAtERK14QItemSelectionRj": [
+      "address", "address", "address", "address"
     ]
   }
 }

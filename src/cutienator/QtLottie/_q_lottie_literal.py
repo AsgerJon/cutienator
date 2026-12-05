@@ -145,7 +145,8 @@ class QLottieLiteral(CuteMixin, metaclass=MetaCute):
     #  QString QLottieLiteral::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLottie', 'ritual_ZN14QLottieLiteral2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +227,8 @@ class QLottieLiteral(CuteMixin, metaclass=MetaCute):
     #  QLottieLiteral::QLottieLiteral(QObject *parent)
     self._noteCreation(QLottieLiteral, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN14QLottieLiteralC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -324,7 +324,8 @@ class QAxisAccumulatorPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DInput::QAxisAccumulatorPrivate::QAxisAccumulatorPrivate()
     self._noteCreation(QAxisAccumulatorPrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput23QAxisAccumulatorPrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput23QAxisAccumulatorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

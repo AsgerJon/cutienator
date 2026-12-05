@@ -263,7 +263,9 @@ class PostDecrementExpression(QQmlJS.AST.ExpressionNode):
     self._noteCreation(PostDecrementExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST23PostDecrementExpressionC1EPNS0_14ExpressionN'
-        'odeE', self._addressOf(pool), self._addressOf(b)))
+        'odeE',
+        self._addressOf(pool), self._addressOf(b),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

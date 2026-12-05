@@ -142,7 +142,8 @@ class QAspectEngine(QObject):
     #      n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore13QAspectEngine2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,7 +382,8 @@ class QAspectEngine(QObject):
     #  Qt3DCore::QAspectEngine::QAspectEngine(QObject *parent)
     self._noteCreation(QAspectEngine, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore13QAspectEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

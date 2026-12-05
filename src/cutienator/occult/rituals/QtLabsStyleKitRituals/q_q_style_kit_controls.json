@@ -297,6 +297,10 @@
     "ritual_get_18QQStyleKitControls6m_data": ["address", "address"],
     "ritual_set_18QQStyleKitControls6m_data": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQStyleKitControls10m_controls": ["address", "address"],
+    "ritual_set_18QQStyleKitControls10m_controls": [
+      "nothing", "address", "address"
     ]
   }
 }

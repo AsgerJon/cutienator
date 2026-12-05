@@ -216,3 +216,14 @@ void ritual_set_25QSGSoftwareRenderableNode20RenderableNodeHandle10renderNode(
     QSGRenderNode *value) {
   self->renderNode = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGSoftwareRenderableNode::RenderableNodeHandle::~RenderableNodeHandle()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleD1Ev(
+    QSGSoftwareRenderableNode::RenderableNodeHandle *self) {
+  delete self;
+}

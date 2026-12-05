@@ -378,7 +378,8 @@ class QWebEngineCookieStore(QObject):
       self._noteCreation(
           QWebEngineCookieStore.FilterRequest, lambda: Rituals.callFrom(
               'QtWebEngineCore',
-              'ritual_ZN21QWebEngineCookieStore13FilterRequestC1Ev'))
+              'ritual_ZN21QWebEngineCookieStore13FilterRequestC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QWebEngineCookieStore.FilterRequest) -> None:
@@ -404,7 +405,8 @@ class QWebEngineCookieStore(QObject):
           QWebEngineCookieStore.FilterRequest, lambda: Rituals.callFrom(
               'QtWebEngineCore',
               'ritual_ZN21QWebEngineCookieStore13FilterRequestC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,7 +472,8 @@ class QWebEngineCookieStore(QObject):
     #  QString QWebEngineCookieStore::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN21QWebEngineCookieStore2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,7 +599,8 @@ class QWebEngineCookieStore(QObject):
     #  QWebEngineCookieStore::QWebEngineCookieStore(QObject *parent)
     self._noteCreation(QWebEngineCookieStore, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN21QWebEngineCookieStoreC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

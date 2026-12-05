@@ -323,8 +323,9 @@ class RenderSceneFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(RenderSceneFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18RenderSceneFunctorC1EPNS0_16Abstract'
-        'RendererEPNS0_12SceneManagerE', self._addressOf(renderer),
-        self._addressOf(sceneManager)))
+        'RendererEPNS0_12SceneManagerE',
+        self._addressOf(renderer), self._addressOf(sceneManager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: RenderSceneFunctor) -> None:
@@ -349,7 +350,8 @@ class RenderSceneFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(RenderSceneFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18RenderSceneFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -345,7 +345,8 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
     #  QQmlBindingInstantiationContext::QQmlBindingInstantiationContext()
     self._noteCreation(
         QQmlBindingInstantiationContext, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN31QQmlBindingInstantiationContextC1Ev'))
+            'QtQml', 'ritual_ZN31QQmlBindingInstantiationContextC1Ev',
+        ))
 
   @overload(
       int, WAIT['QV4.CompiledData.Binding'], str, QQmlPropertyCache.ConstPtr,
@@ -393,11 +394,12 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlBindingInstantiationContext, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN31QQmlBindingInstantiationContextC1EiPKN3QV412Compiled'
-            'Dat' 'a7BindingERK7QStringRKN17QQmlPropertyCache8ConstPtrE',
+            'ritual_ZN31QQmlBindingInstantiationContextC1EiPKN3QV412Compile'
+            'dData7BindingERK7QStringRKN17QQmlPropertyCache8ConstPtrE',
             referencingObjectIndex, self._addressOf(instantiatingBinding),
             instantiatingPropertyName,
-            self._valueOf(referencingObjectPropertyCache)))
+            self._valueOf(referencingObjectPropertyCache),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlBindingInstantiationContext) -> None:
@@ -422,7 +424,8 @@ class QQmlBindingInstantiationContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlBindingInstantiationContext, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN31QQmlBindingInstantiationContextC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

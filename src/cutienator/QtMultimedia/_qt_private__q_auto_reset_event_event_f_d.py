@@ -134,7 +134,8 @@ class QAutoResetEventEventFD(QObject):
     return Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN9QtPrivate22QAutoResetEventEventFD2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,7 +264,8 @@ class QAutoResetEventEventFD(QObject):
     self._noteCreation(QAutoResetEventEventFD, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN9QtPrivate22QAutoResetEventEventFDC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

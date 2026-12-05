@@ -128,6 +128,36 @@
     "ritual_list_at_QQuick3DParticleAffector_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuick3DParticleAffector_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuick3DParticleAffector_ptr": ["nothing", "address"],
+    "ritual_get_24QQuick3DParticleAffector13m_connections": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DParticleAffector13m_connections": [
+      "nothing", "address", "address"
+    ],
+    "ritual_map_make_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "address"
+    ],
+    "ritual_map_put_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "nothing", "address"
+    ]
   }
 }

@@ -117,7 +117,9 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickShapes',
         'ritual_ZN33QQuickShapeGenericMaterialFactory17createVertexColorEP1'
-        '2QQuickWindow', CuteMixin._addressOf(window))
+        '2QQuickWindow',
+        CuteMixin._addressOf(window),
+    )
     from ..QtQuick import QSGMaterial
     return QSGMaterial._cuteAt(address)
 
@@ -162,7 +164,8 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
         'QtQuickShapes',
         'ritual_ZN33QQuickShapeGenericMaterialFactory20createLinearGradient'
         'EP12QQuickWindowP32QQuickShapeGenericStrokeFillNode',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(node))
+        CuteMixin._addressOf(window), CuteMixin._addressOf(node),
+    )
     from ..QtQuick import QSGMaterial
     return QSGMaterial._cuteAt(address)
 
@@ -207,7 +210,8 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
         'QtQuickShapes',
         'ritual_ZN33QQuickShapeGenericMaterialFactory20createRadialGradient'
         'EP12QQuickWindowP32QQuickShapeGenericStrokeFillNode',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(node))
+        CuteMixin._addressOf(window), CuteMixin._addressOf(node),
+    )
     from ..QtQuick import QSGMaterial
     return QSGMaterial._cuteAt(address)
 
@@ -252,7 +256,8 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
         'QtQuickShapes',
         'ritual_ZN33QQuickShapeGenericMaterialFactory21createConicalGradien'
         'tEP12QQuickWindowP32QQuickShapeGenericStrokeFillNode',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(node))
+        CuteMixin._addressOf(window), CuteMixin._addressOf(node),
+    )
     from ..QtQuick import QSGMaterial
     return QSGMaterial._cuteAt(address)
 
@@ -298,7 +303,8 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
         'QtQuickShapes',
         'ritual_ZN33QQuickShapeGenericMaterialFactory17createTextureFillEP1'
         '2QQuickWindowP32QQuickShapeGenericStrokeFillNode',
-        CuteMixin._addressOf(window), CuteMixin._addressOf(node))
+        CuteMixin._addressOf(window), CuteMixin._addressOf(node),
+    )
     from ..QtQuick import QSGMaterial
     return QSGMaterial._cuteAt(address)
 
@@ -369,7 +375,8 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickShapeGenericMaterialFactory, lambda: Rituals.callFrom(
             'QtQuickShapes',
-            'ritual_ZN33QQuickShapeGenericMaterialFactoryC1Ev'))
+            'ritual_ZN33QQuickShapeGenericMaterialFactoryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuickShapeGenericMaterialFactory) -> None:
@@ -396,7 +403,8 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
         QQuickShapeGenericMaterialFactory, lambda: Rituals.callFrom(
             'QtQuickShapes',
             'ritual_ZN33QQuickShapeGenericMaterialFactoryC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

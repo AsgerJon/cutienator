@@ -68,6 +68,12 @@
     ],
     "ritual_ZN6QQmlJS21LoggerCategoryPrivate3getEPNS_14LoggerCategoryE": [
       "address", "address"
+    ],
+    "ritual_ZN6QQmlJSeqERKNS_21LoggerCategoryPrivateES2_": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN6QQmlJSneERKNS_21LoggerCategoryPrivateES2_": [
+      "bool", "address", "address"
     ]
   }
 }

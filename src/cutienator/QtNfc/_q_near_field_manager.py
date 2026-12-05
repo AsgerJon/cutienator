@@ -147,7 +147,8 @@ class QNearFieldManager(QObject):
     #  QString QNearFieldManager::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNfc', 'ritual_ZN17QNearFieldManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,7 +344,9 @@ class QNearFieldManager(QObject):
     self._noteCreation(QNearFieldManager, lambda: Rituals.callFrom(
         'QtNfc',
         'ritual_ZN17QNearFieldManagerC1EP24QNearFieldManagerPrivateP7QObjec'
-        't', self._addressOf(backend), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(backend), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -367,7 +370,8 @@ class QNearFieldManager(QObject):
     #  QNearFieldManager::QNearFieldManager(QObject *parent)
     self._noteCreation(QNearFieldManager, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN17QNearFieldManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -353,3 +353,17 @@ void ritual_set_10LoadHelper19m_resolveTypeResult(
     LoadHelper::ResolveTypeResult value) {
   self->m_resolveTypeResult = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/6.12.0/QtQml/private/qqmldatablob_p.h>
+
+//  void LoadHelper::dataReceived(const SourceCodeData &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10LoadHelper12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE(
+    LoadHelper *self,
+    const QQmlDataBlob::SourceCodeData *a0) {
+  self->dataReceived(*a0);
+}

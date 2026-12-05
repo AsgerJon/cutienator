@@ -15,10 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
+from ..QtCore import QObject
 from . import QDeclarativePlaceContentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QDeclarativePlaceReviewModel(QDeclarativePlaceContentModel):
@@ -33,14 +41,13 @@ class QDeclarativePlaceReviewModel(QDeclarativePlaceContentModel):
   What exists
   -----------
 
-  No function of Qt's QDeclarativePlaceReviewModel yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QDeclarativePlaceReviewModel yet. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has no ritual
   ------------------
 
-  4 of the 4 functions Qt declares: 3 not a gap; 1 leans on
-  'QDeclarativePlaceReviewModel.
+  3 of the 4 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -56,9 +63,6 @@ class QDeclarativePlaceReviewModel(QDeclarativePlaceContentModel):
   - Qt tells when it has removed the C++ QDeclarativePlaceReviewModel. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDeclarativePlaceReviewModel that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,22 +110,33 @@ class QDeclarativePlaceReviewModel(QDeclarativePlaceContentModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QDeclarativePlaceReviewModel::QDeclarativePlaceReviewModel(QObject
-    *parent)': leans on 'QDeclarativePlaceReviewModel::staticMetaObject',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    Notes what was given, for Qt's
+    'QDeclarativePlaceReviewModel::QDeclarativePlaceReviewModel(QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativeplacereviewmodel.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QDeclarativePlaceReviewModel.__init__' has no cute function yet. "
-        "Qt's "
-        "'QDeclarativePlaceReviewModel::QDeclarativePlaceReviewModel(QObject"
-        " *parent)': leans on "
-        "'QDeclarativePlaceReviewModel::staticMetaObject', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    #  QDeclarativePlaceReviewModel::QDeclarativePlaceReviewModel(QObject
+    #      *parent)
+    self._noteCreation(
+        QDeclarativePlaceReviewModel, lambda: Rituals.callFrom(
+            'QtLocation',
+            'ritual_ZN28QDeclarativePlaceReviewModelC1EP7QObject',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

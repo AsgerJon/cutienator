@@ -19,3 +19,20 @@ QNativeInterface::Private::QGLXIntegration::TypeInfo *ritual_ZN16QNativeInterfac
 
 #endif  // QT_CONFIG(xcb_glx_plugin)
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_OPENGL)
+#if QT_CONFIG(xcb_glx_plugin)
+
+//  QNativeInterface::Private::QGLXIntegration::TypeInfo::~TypeInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QNativeInterface7Private15QGLXIntegration8TypeInfoD1Ev(
+    QNativeInterface::Private::QGLXIntegration::TypeInfo *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(xcb_glx_plugin)
+#endif  // !defined(QT_NO_OPENGL)

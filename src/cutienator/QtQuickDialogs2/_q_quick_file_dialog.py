@@ -161,7 +161,8 @@ class QQuickFileDialog(QQuickAbstractDialog):
     #  QString QQuickFileDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickDialogs2', 'ritual_ZN16QQuickFileDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -181,7 +182,8 @@ class QQuickFileDialog(QQuickAbstractDialog):
     #  const QMetaObject *QQuickFileDialog::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtQuickDialogs2',
-        'ritual_ZN16QQuickFileDialog20qmlExtendedNamespaceEv')
+        'ritual_ZN16QQuickFileDialog20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -901,7 +903,8 @@ class QQuickFileDialog(QQuickAbstractDialog):
     #  QQuickFileDialog::QQuickFileDialog(QObject *parent)
     self._noteCreation(QQuickFileDialog, lambda: Rituals.callFrom(
         'QtQuickDialogs2', 'ritual_ZN16QQuickFileDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

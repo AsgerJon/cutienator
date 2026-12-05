@@ -860,7 +860,8 @@ class ChartTheme(CuteMixin, metaclass=MetaCute):
     #  ChartTheme::ChartTheme(QChart::ChartTheme id)
     self._noteCreation(ChartTheme, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN10ChartThemeC1EN6QChart10ChartThemeE',
-        id.value))
+        id.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ChartTheme) -> None:
@@ -879,7 +880,8 @@ class ChartTheme(CuteMixin, metaclass=MetaCute):
     """
     #  ChartTheme::ChartTheme(const ChartTheme &other)
     self._noteCreation(ChartTheme, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN10ChartThemeC1ERKS_', self._valueOf(other)))
+        'QtCharts', 'ritual_ZN10ChartThemeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

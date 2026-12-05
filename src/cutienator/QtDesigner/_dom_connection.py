@@ -508,7 +508,8 @@ class DomConnection(CuteMixin, metaclass=MetaCute):
     """
     #  DomConnection::DomConnection()
     self._noteCreation(DomConnection, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN13DomConnectionC1Ev'))
+        'QtDesigner', 'ritual_ZN13DomConnectionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,7 +653,7 @@ class DomConnection(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomConnection *>': the list of DomConnection, which
 #  'QList[DomConnection]' gives. It is made here, so that there is one as
 #  soon as there can be a DomConnection.
-QList.createKind(
+QList.createSpecialization(
     DomConnection, 'address',
     make='ritual_list_make_DomConnection_ptr',
     add='ritual_list_add_DomConnection_ptr',

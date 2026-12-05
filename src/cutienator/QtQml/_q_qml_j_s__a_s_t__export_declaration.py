@@ -370,7 +370,8 @@ class ExportDeclaration(QQmlJS.AST.Statement):
     self._noteCreation(ExportDeclaration, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17ExportDeclarationC1EPNS0_10FromClauseE',
-        self._addressOf(pool), self._addressOf(fromClause)))
+        self._addressOf(pool), self._addressOf(fromClause),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.ExportClause'],
@@ -425,8 +426,10 @@ class ExportDeclaration(QQmlJS.AST.Statement):
     self._noteCreation(ExportDeclaration, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17ExportDeclarationC1EPNS0_12ExportClauseEPNS0'
-        '_10FromClauseE', self._addressOf(pool),
-        self._addressOf(exportClause), self._addressOf(fromClause)))
+        '_10FromClauseE',
+        self._addressOf(pool), self._addressOf(exportClause),
+        self._addressOf(fromClause),
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.ExportClause'])
   @overload(NoneType, WAIT['QQmlJS.AST.ExportClause'])
@@ -459,7 +462,8 @@ class ExportDeclaration(QQmlJS.AST.Statement):
     self._noteCreation(ExportDeclaration, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17ExportDeclarationC1EPNS0_12ExportClauseE',
-        self._addressOf(pool), self._addressOf(exportClause)))
+        self._addressOf(pool), self._addressOf(exportClause),
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], bool, QQmlJS.AST.Node)
   @overload(WAIT['QQmlJS.MemoryPool'], bool, NoneType)
@@ -498,7 +502,8 @@ class ExportDeclaration(QQmlJS.AST.Statement):
     self._noteCreation(ExportDeclaration, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST17ExportDeclarationC1EbPNS0_4NodeE',
         self._addressOf(pool), exportDefault,
-        self._addressOf(variableStatementOrDeclaration)))
+        self._addressOf(variableStatementOrDeclaration),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

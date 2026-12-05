@@ -19,6 +19,15 @@
     "ritual_get_15QCAreaAllocator6m_root": ["address", "address"],
     "ritual_set_15QCAreaAllocator6m_root": ["nothing", "address", "address"],
     "ritual_get_15QCAreaAllocator6m_size": ["address", "address"],
-    "ritual_set_15QCAreaAllocator6m_size": ["nothing", "address", "address"]
+    "ritual_set_15QCAreaAllocator6m_size": ["nothing", "address", "address"],
+    "ritual_ZN15QCAreaAllocator14allocateInNodeE5QSizeR6QPoint5QRectP19QCAreaAllocatorNode": [
+      "bool", "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN15QCAreaAllocator16deallocateInNodeE6QPointP19QCAreaAllocatorNode": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN15QCAreaAllocator22mergeNodeWithNeighborsEP19QCAreaAllocatorNode": [
+      "nothing", "address", "address"
+    ]
   }
 }

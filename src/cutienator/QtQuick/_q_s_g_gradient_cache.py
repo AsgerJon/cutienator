@@ -356,7 +356,8 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       #  QSGGradientCache::GradientDesc::GradientDesc()
       self._noteCreation(
           QSGGradientCache.GradientDesc, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN16QSGGradientCache12GradientDescC1Ev'))
+              'QtQuick', 'ritual_ZN16QSGGradientCache12GradientDescC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGGradientCache.GradientDesc) -> None:
@@ -381,7 +382,8 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGGradientCache.GradientDesc, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN16QSGGradientCache12GradientDescC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,7 +544,8 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       #  QSGGradientCache::IndexHolder::IndexHolder()
       self._noteCreation(
           QSGGradientCache.IndexHolder, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN16QSGGradientCache11IndexHolderC1Ev'))
+              'QtQuick', 'ritual_ZN16QSGGradientCache11IndexHolderC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGGradientCache.IndexHolder) -> None:
@@ -567,7 +570,8 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGGradientCache.IndexHolder, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN16QSGGradientCache11IndexHolderC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,7 +623,8 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     #  QSGGradientCache *QSGGradientCache::cacheForRhi(QRhi *rhi)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGGradientCache11cacheForRhiEP4QRhi',
-        CuteMixin._addressOf(rhi))
+        CuteMixin._addressOf(rhi),
+    )
     return QSGGradientCache._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -760,7 +765,8 @@ class QSGGradientCache(CuteMixin, metaclass=MetaCute):
     """
     #  QSGGradientCache::QSGGradientCache()
     self._noteCreation(QSGGradientCache, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGGradientCacheC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGGradientCacheC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,7 +155,8 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     #  QString QRemoteObjectHostBase::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN21QRemoteObjectHostBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,7 +351,9 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     self._noteCreation(QRemoteObjectHostBase, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN21QRemoteObjectHostBaseC1ER28QRemoteObjectHostBasePrivate'
-        'P7QObject', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        'P7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

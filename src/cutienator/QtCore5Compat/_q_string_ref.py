@@ -188,8 +188,10 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QStringRef14compare_helperEPK5QCharxS2_xN2Qt15CaseSensi'
-        'tivityE', CuteMixin._addressOf(data1), length1,
-        CuteMixin._addressOf(data2), length2, cs.value)
+        'tivityE',
+        CuteMixin._addressOf(data1), length1, CuteMixin._addressOf(data2),
+        length2, cs.value,
+    )
 
   @staticmethod
   @overload(QChar, int, str, int)
@@ -234,8 +236,10 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QStringRef14compare_helperEPK5QCharxPKcxN2Qt15CaseSensi'
-        'tivityE', CuteMixin._addressOf(data1), length1,
-        CuteMixin._bytesOf(data2), length2, cs.value)
+        'tivityE',
+        CuteMixin._addressOf(data1), length1, CuteMixin._bytesOf(data2),
+        length2, cs.value,
+    )
 
   @staticmethod
   @overload(QChar, int, QLatin1String)
@@ -277,8 +281,10 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QStringRef14compare_helperEPK5QCharx13QLatin1StringN2Qt'
-        '15CaseSensitivityE', CuteMixin._addressOf(data1), length1,
-        CuteMixin._valueOf(s2), cs.value)
+        '15CaseSensitivityE',
+        CuteMixin._addressOf(data1), length1, CuteMixin._valueOf(s2),
+        cs.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1868,7 +1874,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QStringRef7compareERKS_RK7QStringN2Qt15CaseSensitivityE',
-        CuteMixin._valueOf(s1), s2, a2.value)
+        CuteMixin._valueOf(s1), s2, a2.value,
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -1904,7 +1911,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QStringRef7compareERKS_S1_N2Qt15CaseSensitivityE',
-        CuteMixin._valueOf(s1), CuteMixin._valueOf(s2), a2.value)
+        CuteMixin._valueOf(s1), CuteMixin._valueOf(s2), a2.value,
+    )
 
   @staticmethod
   @overload(THIS, QLatin1String)
@@ -1940,7 +1948,9 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QStringRef7compareERKS_13QLatin1StringN2Qt15CaseSensiti'
-        'vityE', CuteMixin._valueOf(s1), CuteMixin._valueOf(s2), cs.value)
+        'vityE',
+        CuteMixin._valueOf(s1), CuteMixin._valueOf(s2), cs.value,
+    )
 
   @overload(str)
   def localeAwareCompare(self, s: str) -> int:
@@ -2004,7 +2014,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN10QStringRef18localeAwareCompareERKS_RK7QString',
-        CuteMixin._valueOf(s1), s2)
+        CuteMixin._valueOf(s1), s2,
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -2030,7 +2041,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #      QStringRef &s2)
     return Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QStringRef18localeAwareCompareERKS_S1_',
-        CuteMixin._valueOf(s1), CuteMixin._valueOf(s2))
+        CuteMixin._valueOf(s1), CuteMixin._valueOf(s2),
+    )
 
   def trimmed(self) -> QStringRef:
     """
@@ -2431,7 +2443,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #  bool operator==(QChar a0, const QStringRef &a1)
     return Rituals.callFrom(
         'QtCore5Compat', 'ritual_Zeq5QCharRK10QStringRef',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2505,7 +2518,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #  bool operator>(QChar a0, const QStringRef &a1)
     return Rituals.callFrom(
         'QtCore5Compat', 'ritual_Zgt5QCharRK10QStringRef',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -2579,7 +2593,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #  bool operator<(QChar a0, const QStringRef &a1)
     return Rituals.callFrom(
         'QtCore5Compat', 'ritual_Zlt5QCharRK10QStringRef',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -2632,7 +2647,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QStringRef::QStringRef()
     self._noteCreation(QStringRef, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QStringRefC1Ev'))
+        'QtCore5Compat', 'ritual_ZN10QStringRefC1Ev',
+    ))
 
   @overload(QString, int, int)
   @overload(NoneType, int, int)
@@ -2666,7 +2682,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #      qsizetype size)
     self._noteCreation(QStringRef, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QStringRefC1EPK7QStringxx',
-        self._addressOf(string), position, size))
+        self._addressOf(string), position, size,
+    ))
 
   @overload(QString)
   @overload(NoneType)
@@ -2687,7 +2704,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #  QStringRef::QStringRef(const QString *string)
     self._noteCreation(QStringRef, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QStringRefC1EPK7QString',
-        self._addressOf(string)))
+        self._addressOf(string),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStringRef) -> None:
@@ -2707,7 +2725,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
     #  QStringRef::QStringRef(const QStringRef &other)
     self._noteCreation(QStringRef, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN10QStringRefC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2833,7 +2852,7 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QStringRef>': the list of QStringRef, which
 #  'QList[QStringRef]' gives. It is made here, so that there is one as soon
 #  as there can be a QStringRef.
-QList.createKind(
+QList.createSpecialization(
     QStringRef, 'value',
     make='ritual_list_make_QStringRef',
     add='ritual_list_add_QStringRef',

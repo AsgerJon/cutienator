@@ -148,7 +148,8 @@ class QQuickPathArc(QQuickCurve):
     #  QString QQuickPathArc::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QQuickPathArc2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,7 +489,8 @@ class QQuickPathArc(QQuickCurve):
     #  QQuickPathArc::QQuickPathArc(QObject *parent)
     self._noteCreation(QQuickPathArc, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QQuickPathArcC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

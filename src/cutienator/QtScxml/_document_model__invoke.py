@@ -352,7 +352,8 @@ class Invoke(DocumentModel.Instruction):
     #  DocumentModel::Invoke::Invoke(const XmlLocation &xmlLocation)
     self._noteCreation(Invoke, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel6InvokeC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,7 +421,7 @@ class Invoke(DocumentModel.Instruction):
 #  Qt's 'QList<DocumentModel::Invoke *>': the list of DocumentModel::Invoke,
 #  which 'QList[Invoke]' gives. It is made here, so that there is one as soon
 #  as there can be a DocumentModel::Invoke.
-QList.createKind(
+QList.createSpecialization(
     Invoke, 'address',
     make='ritual_list_make_DocumentModel__Invoke_ptr',
     add='ritual_list_add_DocumentModel__Invoke_ptr',

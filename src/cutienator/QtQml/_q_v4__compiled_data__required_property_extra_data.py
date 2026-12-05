@@ -135,7 +135,8 @@ class RequiredPropertyExtraData(CuteMixin, metaclass=MetaCute):
     #      RequiredPropertyExtraData()
     self._noteCreation(RequiredPropertyExtraData, lambda: Rituals.callFrom(
         'QtQml',
-        'ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataC1Ev'))
+        'ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RequiredPropertyExtraData) -> None:
@@ -161,7 +162,8 @@ class RequiredPropertyExtraData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(RequiredPropertyExtraData, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412CompiledData25RequiredPropertyExtraDataC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

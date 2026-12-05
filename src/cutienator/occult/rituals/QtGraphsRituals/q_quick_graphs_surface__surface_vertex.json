@@ -39,6 +39,9 @@
     ],
     "ritual_list_drop_QQuickGraphsSurface__SurfaceVertex": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface13SurfaceVertexD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -1456,3 +1456,116 @@ void ritual_set_33QOpcUaGenericStructHandlerPrivate13m_initialized(
     bool value) {
   self->m_initialized = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtOpcUa/qopcuaextensionobject.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  QOpcUaGenericStructValue QOpcUaGenericStructHandlerPrivate::decode(const
+//      QOpcUaExtensionObject &extensionObject, bool &success) const
+extern "C" Q_DECL_EXPORT
+QOpcUaGenericStructValue *ritual_ZNK33QOpcUaGenericStructHandlerPrivate6decodeERK21QOpcUaExtensionObjectRb(
+    const QOpcUaGenericStructHandlerPrivate *self,
+    const QOpcUaExtensionObject *extensionObject,
+    bool *success) {
+  return new QOpcUaGenericStructValue(
+      self->decode(
+          *extensionObject,
+          *success));
+}
+
+//  bool QOpcUaGenericStructHandlerPrivate::encode(const
+//      QOpcUaGenericStructValue &value, QOpcUaExtensionObject &output)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN33QOpcUaGenericStructHandlerPrivate6encodeERK24QOpcUaGenericStructValueR21QOpcUaExtensionObject(
+    QOpcUaGenericStructHandlerPrivate *self,
+    const QOpcUaGenericStructValue *value,
+    QOpcUaExtensionObject *output) {
+  return self->encode(*value, *output);
+}
+
+//  QOpcUaGenericStructValue QOpcUaGenericStructHandlerPrivate::decodeStructI
+//      nternal(QOpcUaBinaryDataEncoding &decoder, const QString &dataTypeId,
+//      bool &success, int currentDepth) const
+extern "C" Q_DECL_EXPORT
+QOpcUaGenericStructValue *ritual_ZNK33QOpcUaGenericStructHandlerPrivate20decodeStructInternalER24QOpcUaBinaryDataEncodingRK7QStringRbi(
+    const QOpcUaGenericStructHandlerPrivate *self,
+    QOpcUaBinaryDataEncoding *decoder,
+    const QString *dataTypeId,
+    bool *success,
+    int currentDepth) {
+  return new QOpcUaGenericStructValue(
+      self->decodeStructInternal(
+          *decoder,
+          *dataTypeId,
+          *success,
+          currentDepth));
+}
+
+//  QVariant QOpcUaGenericStructHandlerPrivate::decodeKnownTypesInternal(QOpc
+//      UaBinaryDataEncoding &decoder, const QString &dataTypeId, qint32
+//      valueRank, bool &success, int currentDepth) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZNK33QOpcUaGenericStructHandlerPrivate24decodeKnownTypesInternalER24QOpcUaBinaryDataEncodingRK7QStringiRbi(
+    const QOpcUaGenericStructHandlerPrivate *self,
+    QOpcUaBinaryDataEncoding *decoder,
+    const QString *dataTypeId,
+    qint32 valueRank,
+    bool *success,
+    int currentDepth) {
+  return new QVariant(
+      self->decodeKnownTypesInternal(
+          *decoder,
+          *dataTypeId,
+          valueRank,
+          *success,
+          currentDepth));
+}
+
+//  bool QOpcUaGenericStructHandlerPrivate::encodeStructInternal(QOpcUaBinary
+//      DataEncoding &encoder, const QOpcUaGenericStructValue &value)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN33QOpcUaGenericStructHandlerPrivate20encodeStructInternalER24QOpcUaBinaryDataEncodingRK24QOpcUaGenericStructValue(
+    QOpcUaGenericStructHandlerPrivate *self,
+    QOpcUaBinaryDataEncoding *encoder,
+    const QOpcUaGenericStructValue *value) {
+  return self->encodeStructInternal(*encoder, *value);
+}
+
+//  bool QOpcUaGenericStructHandlerPrivate::encodeKnownTypesInternal(QOpcUaBi
+//      naryDataEncoding &encoder, const QVariant &value, qint32 valueRank,
+//      const QString &dataTypeId)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN33QOpcUaGenericStructHandlerPrivate24encodeKnownTypesInternalER24QOpcUaBinaryDataEncodingRK8QVariantiRK7QString(
+    QOpcUaGenericStructHandlerPrivate *self,
+    QOpcUaBinaryDataEncoding *encoder,
+    const QVariant *value,
+    qint32 valueRank,
+    const QString *dataTypeId) {
+  return self->encodeKnownTypesInternal(
+      *encoder,
+      *value,
+      valueRank,
+      *dataTypeId);
+}
+
+//  reads the data member QSet<QString>
+//      QOpcUaGenericStructHandlerPrivate::m_abstractTypeIds
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_33QOpcUaGenericStructHandlerPrivate17m_abstractTypeIds(
+    QOpcUaGenericStructHandlerPrivate *self) {
+  return &self->m_abstractTypeIds;
+}
+
+//  writes the data member QSet<QString>
+//      QOpcUaGenericStructHandlerPrivate::m_abstractTypeIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QOpcUaGenericStructHandlerPrivate17m_abstractTypeIds(
+    QOpcUaGenericStructHandlerPrivate *self,
+    const QSet<QString> *value) {
+  self->m_abstractTypeIds = *value;
+}

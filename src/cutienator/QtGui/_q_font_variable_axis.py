@@ -338,7 +338,8 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QFontVariableAxis &axis)
     address = Rituals.callFrom(
         'QtGui', 'ritual_Zls6QDebugRK17QFontVariableAxis',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -366,7 +367,8 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     """
     #  QFontVariableAxis::QFontVariableAxis()
     self._noteCreation(QFontVariableAxis, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QFontVariableAxisC1Ev'))
+        'QtGui', 'ritual_ZN17QFontVariableAxisC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, axis: QFontVariableAxis) -> None:
@@ -387,7 +389,8 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
     """
     #  QFontVariableAxis::QFontVariableAxis(const QFontVariableAxis &axis)
     self._noteCreation(QFontVariableAxis, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QFontVariableAxisC1ERKS_', self._valueOf(axis)))
+        'QtGui', 'ritual_ZN17QFontVariableAxisC1ERKS_', self._valueOf(axis),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,7 +460,7 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QFontVariableAxis>': the list of QFontVariableAxis, which
 #  'QList[QFontVariableAxis]' gives. It is made here, so that there is one as
 #  soon as there can be a QFontVariableAxis.
-QList.createKind(
+QList.createSpecialization(
     QFontVariableAxis, 'value',
     make='ritual_list_make_QFontVariableAxis',
     add='ritual_list_add_QFontVariableAxis',

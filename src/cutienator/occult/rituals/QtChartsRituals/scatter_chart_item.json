@@ -160,6 +160,10 @@
     "ritual_get_16ScatterChartItem14m_mousePressed": ["bool", "address"],
     "ritual_set_16ScatterChartItem14m_mousePressed": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_16ScatterChartItem11m_markerMap": ["address", "address"],
+    "ritual_set_16ScatterChartItem11m_markerMap": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -132,7 +132,8 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleEmitBurst2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,7 +440,8 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
     self._noteCreation(QQuick3DParticleEmitBurst, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN25QQuick3DParticleEmitBurstC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,7 +529,7 @@ class QQuick3DParticleEmitBurst(QObject, QQmlParserStatus):
 #  QQuick3DParticleEmitBurst, which 'QList[QQuick3DParticleEmitBurst]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QQuick3DParticleEmitBurst.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DParticleEmitBurst, 'address',
     make='ritual_list_make_QQuick3DParticleEmitBurst_ptr',
     add='ritual_list_add_QQuick3DParticleEmitBurst_ptr',

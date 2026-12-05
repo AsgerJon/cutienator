@@ -122,7 +122,8 @@ class QFrameAction(Qt3DCore.QComponent):
     #      n)
     return Rituals.callFrom(
         'Qt3DLogic', 'ritual_ZN9Qt3DLogic12QFrameAction2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,7 +220,8 @@ class QFrameAction(Qt3DCore.QComponent):
     self._noteCreation(QFrameAction, lambda: Rituals.callFrom(
         'Qt3DLogic',
         'ritual_ZN9Qt3DLogic12QFrameActionC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DLogic.QFrameActionPrivate'])
   @overload(WAIT['Qt3DLogic.QFrameActionPrivate'], Qt3DCore.QNode)
@@ -253,7 +255,9 @@ class QFrameAction(Qt3DCore.QComponent):
     self._noteCreation(QFrameAction, lambda: Rituals.callFrom(
         'Qt3DLogic',
         'ritual_ZN9Qt3DLogic12QFrameActionC1ERNS_19QFrameActionPrivateEPN8Q'
-        't3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        't3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -297,7 +297,8 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStyleMargins::QQuickStyleMargins()
     self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickStyleMargins) -> None:
@@ -320,7 +321,8 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QMargins)
   def __init__(self, margins: QMargins) -> None:
@@ -342,7 +344,8 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
     #  QQuickStyleMargins::QQuickStyleMargins(const QMargins &margins)
     self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1ERK8QMargins',
-        self._valueOf(margins, 'QMargins')))
+        self._valueOf(margins, 'QMargins'),
+    ))
 
   @overload(QRect, QRect)
   def __init__(self, outer: QRect, inner: QRect) -> None:
@@ -367,7 +370,8 @@ class QQuickStyleMargins(CuteMixin, metaclass=MetaCute):
     #      &inner)
     self._noteCreation(QQuickStyleMargins, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN18QQuickStyleMarginsC1ERK5QRectS2_',
-        self._valueOf(outer), self._valueOf(inner)))
+        self._valueOf(outer), self._valueOf(inner),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

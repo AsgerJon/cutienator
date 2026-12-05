@@ -195,7 +195,8 @@ class Param(DocumentModel.Node):
     #  DocumentModel::Param::Param(const XmlLocation &xmlLocation)
     self._noteCreation(Param, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel5ParamC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,7 +243,7 @@ class Param(DocumentModel.Node):
 #  Qt's 'QList<DocumentModel::Param *>': the list of DocumentModel::Param,
 #  which 'QList[Param]' gives. It is made here, so that there is one as soon
 #  as there can be a DocumentModel::Param.
-QList.createKind(
+QList.createSpecialization(
     Param, 'address',
     make='ritual_list_make_DocumentModel__Param_ptr',
     add='ritual_list_add_DocumentModel__Param_ptr',

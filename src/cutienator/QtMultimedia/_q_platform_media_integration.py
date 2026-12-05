@@ -192,7 +192,8 @@ class QPlatformMediaIntegration(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN25QPlatformMediaIntegration2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QPlatformMediaIntegration]:
@@ -212,7 +213,8 @@ class QPlatformMediaIntegration(QObject):
     """
     #  QPlatformMediaIntegration *QPlatformMediaIntegration::instance()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN25QPlatformMediaIntegration8instanceEv')
+        'QtMultimedia', 'ritual_ZN25QPlatformMediaIntegration8instanceEv',
+    )
     return QPlatformMediaIntegration._cuteAt(address)
 
   @staticmethod
@@ -232,7 +234,8 @@ class QPlatformMediaIntegration(QObject):
     #  QStringList QPlatformMediaIntegration::availableBackends()
     address = Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN25QPlatformMediaIntegration17availableBackendsEv')
+        'ritual_ZN25QPlatformMediaIntegration17availableBackendsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -252,7 +255,8 @@ class QPlatformMediaIntegration(QObject):
     #  QString QPlatformMediaIntegration::defaultBackend()
     return Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN25QPlatformMediaIntegration14defaultBackendEv')
+        'ritual_ZN25QPlatformMediaIntegration14defaultBackendEv',
+    )
 
   @staticmethod
   @overload(str)
@@ -274,7 +278,8 @@ class QPlatformMediaIntegration(QObject):
     Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN25QPlatformMediaIntegration10setBackendERK7QString',
-        backend)
+        backend,
+    )
 
   @staticmethod
   def audioBackendName() -> QLatin1String:
@@ -293,7 +298,8 @@ class QPlatformMediaIntegration(QObject):
     #  QLatin1String QPlatformMediaIntegration::audioBackendName()
     address = Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN25QPlatformMediaIntegration16audioBackendNameEv')
+        'ritual_ZN25QPlatformMediaIntegration16audioBackendNameEv',
+    )
     from ..QtCore import QLatin1String
     return QLatin1String._cuteOwning(address)
 
@@ -537,7 +543,8 @@ class QPlatformMediaIntegration(QObject):
     self._noteCreation(QPlatformMediaIntegration, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN25QPlatformMediaIntegrationC1E13QLatin1String',
-        self._valueOf(name)))
+        self._valueOf(name),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

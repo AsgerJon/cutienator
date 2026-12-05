@@ -133,7 +133,8 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
     #      n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN24QPlatformVideoFrameInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,7 +428,8 @@ class QPlatformVideoFrameInput(QPlatformVideoSource):
     self._noteCreation(QPlatformVideoFrameInput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN24QPlatformVideoFrameInputC1E17QVideoFrameFormat',
-        self._valueOf(format)))
+        self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

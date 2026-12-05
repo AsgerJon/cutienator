@@ -489,7 +489,8 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     #      QHttpServerConfiguration &rhs)
     return Rituals.callFrom(
         'QtHttpServer', 'ritual_ZeqRK24QHttpServerConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -520,7 +521,8 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     #      QHttpServerConfiguration &rhs)
     return Rituals.callFrom(
         'QtHttpServer', 'ritual_ZneRK24QHttpServerConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -547,7 +549,8 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerConfiguration::QHttpServerConfiguration()
     self._noteCreation(QHttpServerConfiguration, lambda: Rituals.callFrom(
-        'QtHttpServer', 'ritual_ZN24QHttpServerConfigurationC1Ev'))
+        'QtHttpServer', 'ritual_ZN24QHttpServerConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerConfiguration) -> None:
@@ -570,7 +573,8 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
     #      QHttpServerConfiguration &other)
     self._noteCreation(QHttpServerConfiguration, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN24QHttpServerConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

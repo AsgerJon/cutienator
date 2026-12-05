@@ -221,7 +221,8 @@ class QPlatformServices(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformServices::QPlatformServices()
     self._noteCreation(QPlatformServices, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QPlatformServicesC1Ev'))
+        'QtGui', 'ritual_ZN17QPlatformServicesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

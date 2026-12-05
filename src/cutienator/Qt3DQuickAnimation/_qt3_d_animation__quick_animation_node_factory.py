@@ -316,8 +316,8 @@ class QuickAnimationNodeFactory(Qt3DCore.QAbstractNodeFactory):
       self._noteCreation(
           QuickAnimationNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickAnimation',
-              'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactory4TypeC1E'
-              'v'))
+              'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactory4TypeC1Ev',
+          ))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -353,7 +353,9 @@ class QuickAnimationNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickAnimationNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickAnimation',
               'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactory4TypeC1EP'
-              'Kcii', self._bytesOf(quickName), major, minor))
+              'Kcii',
+              self._bytesOf(quickName), major, minor,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QuickAnimationNodeFactory.Type) -> None:
@@ -380,7 +382,9 @@ class QuickAnimationNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickAnimationNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickAnimation',
               'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactory4TypeC1ER'
-              'KS1_', self._valueOf(other)))
+              'KS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -474,7 +478,8 @@ class QuickAnimationNodeFactory(Qt3DCore.QAbstractNodeFactory):
     #  Qt3DAnimation::QuickAnimationNodeFactory::QuickAnimationNodeFactory()
     self._noteCreation(QuickAnimationNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation',
-        'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1Ev'))
+        'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QuickAnimationNodeFactory) -> None:
@@ -500,7 +505,8 @@ class QuickAnimationNodeFactory(Qt3DCore.QAbstractNodeFactory):
     self._noteCreation(QuickAnimationNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,7 +128,8 @@ class QTextureLoader(Qt3DRender.QAbstractTexture):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender14QTextureLoader2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,7 +292,8 @@ class QTextureLoader(Qt3DRender.QAbstractTexture):
     self._noteCreation(QTextureLoader, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender14QTextureLoaderC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -13,6 +13,9 @@
     ],
     "ritual_set_20QQmlJSTypePropagator21ExpectedRegisterState17originatingOffset": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateD1Ev": [
+      "nothing", "address"
     ]
   }
 }

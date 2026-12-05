@@ -172,7 +172,7 @@ class QWizard(QDialog):
   #  Qt's 'QList<QWizard::WizardButton>': the list of QWizard::WizardButton,
   #  which 'QList[WizardButton]' gives. It is made here, so that there is one
   #  as soon as there can be a QWizard::WizardButton.
-  QList.createKind(
+  QList.createSpecialization(
       WizardButton, 'enum',
       make='ritual_list_make_QWizard__WizardButton',
       add='ritual_list_add_QWizard__WizardButton',
@@ -223,8 +223,9 @@ class QWizard(QDialog):
     """
     #  QString QWizard::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN7QWizard2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN7QWizard2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1058,7 +1059,8 @@ class QWizard(QDialog):
     self._noteCreation(QWizard, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN7QWizardC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value))
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

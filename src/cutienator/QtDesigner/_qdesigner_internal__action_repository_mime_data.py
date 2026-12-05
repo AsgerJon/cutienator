@@ -142,7 +142,8 @@ class ActionRepositoryMimeData(QMimeData):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24ActionRepositoryMimeData2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QAction)
@@ -175,7 +176,9 @@ class ActionRepositoryMimeData(QMimeData):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24ActionRepositoryMimeData16actionDra'
-        'gPixmapEPK7QAction', CuteMixin._addressOf(action))
+        'gPixmapEPK7QAction',
+        CuteMixin._addressOf(action),
+    )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -376,7 +379,9 @@ class ActionRepositoryMimeData(QMimeData):
     self._noteCreation(ActionRepositoryMimeData, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24ActionRepositoryMimeDataC1ERK5QList'
-        'IP7QActionEN2Qt10DropActionE', self._valueOf(a0), dropAction.value))
+        'IP7QActionEN2Qt10DropActionE',
+        self._valueOf(a0), dropAction.value,
+    ))
 
   @overload(QAction, Qt.DropAction)
   @overload(NoneType, Qt.DropAction)
@@ -409,7 +414,9 @@ class ActionRepositoryMimeData(QMimeData):
     self._noteCreation(ActionRepositoryMimeData, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24ActionRepositoryMimeDataC1EP7QActio'
-        'nN2Qt10DropActionE', self._addressOf(a0), dropAction.value))
+        'nN2Qt10DropActionE',
+        self._addressOf(a0), dropAction.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

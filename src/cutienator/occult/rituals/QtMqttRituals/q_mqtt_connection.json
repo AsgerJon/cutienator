@@ -106,6 +106,28 @@
     "ritual_get_15QMqttConnection16m_publishAliases": ["address", "address"],
     "ritual_set_15QMqttConnection16m_publishAliases": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection16m_currentPublish": ["address", "address"],
+    "ritual_set_15QMqttConnection16m_currentPublish": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection24m_pendingSubscriptionAck": [
+      "address", "address"
+    ],
+    "ritual_set_15QMqttConnection24m_pendingSubscriptionAck": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection24m_pendingUnsubscriptions": [
+      "address", "address"
+    ],
+    "ritual_set_15QMqttConnection24m_pendingUnsubscriptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QMqttConnection21m_activeSubscriptions": [
+      "address", "address"
+    ],
+    "ritual_set_15QMqttConnection21m_activeSubscriptions": [
+      "nothing", "address", "address"
     ]
   }
 }

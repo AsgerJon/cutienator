@@ -131,7 +131,8 @@ class QQuickKeyframe(QObject):
     #  QString QQuickKeyframe::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTimeline', 'ritual_ZN14QQuickKeyframe2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +374,8 @@ class QQuickKeyframe(QObject):
     #  QQuickKeyframe::QQuickKeyframe(QObject *parent)
     self._noteCreation(QQuickKeyframe, lambda: Rituals.callFrom(
         'QtQuickTimeline', 'ritual_ZN14QQuickKeyframeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

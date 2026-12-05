@@ -262,7 +262,8 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN25QXmlStreamPrivateTagStack20NamespaceDeclarationC1'
-              'Ev'))
+              'Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -294,7 +295,9 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN25QXmlStreamPrivateTagStack20NamespaceDeclarationC1'
-              'ERKS0_', self._valueOf(other)))
+              'ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,7 +568,8 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
       #  QXmlStreamPrivateTagStack::Tag::Tag()
       self._noteCreation(
           QXmlStreamPrivateTagStack.Tag, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStack3TagC1Ev'))
+              'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStack3TagC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QXmlStreamPrivateTagStack.Tag) -> None:
@@ -590,7 +594,8 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QXmlStreamPrivateTagStack.Tag, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStack3TagC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -791,7 +796,8 @@ class QXmlStreamPrivateTagStack(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamPrivateTagStack::QXmlStreamPrivateTagStack()
     self._noteCreation(QXmlStreamPrivateTagStack, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStackC1Ev'))
+        'QtCore', 'ritual_ZN25QXmlStreamPrivateTagStackC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

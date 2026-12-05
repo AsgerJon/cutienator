@@ -249,3 +249,28 @@ void ritual_set_31QWebEngineUrlRequestInfoPrivate5q_ptr(
     QWebEngineUrlRequestInfo *value) {
   self->q_ptr = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QByteArray, QByteArray>
+//      QWebEngineUrlRequestInfoPrivate::extraHeaders
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QByteArray> *ritual_get_31QWebEngineUrlRequestInfoPrivate12extraHeaders(
+    QWebEngineUrlRequestInfoPrivate *self) {
+  return &self->extraHeaders;
+}
+
+//  writes the data member QHash<QByteArray, QByteArray>
+//      QWebEngineUrlRequestInfoPrivate::extraHeaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QWebEngineUrlRequestInfoPrivate12extraHeaders(
+    QWebEngineUrlRequestInfoPrivate *self,
+    const QHash<QByteArray, QByteArray> *value) {
+  self->extraHeaders = *value;
+}

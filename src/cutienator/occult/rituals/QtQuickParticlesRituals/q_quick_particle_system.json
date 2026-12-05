@@ -194,6 +194,16 @@
     "ritual_get_20QQuickParticleSystem7m_empty": ["bool", "address"],
     "ritual_set_20QQuickParticleSystem7m_empty": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickParticleSystem10needsReset": ["address", "address"],
+    "ritual_set_20QQuickParticleSystem10needsReset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickParticleSystem17m_reusableIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickParticleSystem17m_reusableIndexes": [
+      "nothing", "address", "address"
     ]
   }
 }

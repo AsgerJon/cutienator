@@ -468,8 +468,8 @@ class QVulkanWindowPrivate(QWindowPrivate):
       #  QVulkanWindowPrivate::FrameResources::FrameResources()
       self._noteCreation(
           QVulkanWindowPrivate.FrameResources, lambda: Rituals.callFrom(
-              'QtGui',
-              'ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1Ev'))
+              'QtGui', 'ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QVulkanWindowPrivate.FrameResources) -> None:
@@ -495,7 +495,8 @@ class QVulkanWindowPrivate(QWindowPrivate):
           QVulkanWindowPrivate.FrameResources, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,8 +734,8 @@ class QVulkanWindowPrivate(QWindowPrivate):
       #  QVulkanWindowPrivate::ImageResources::ImageResources()
       self._noteCreation(
           QVulkanWindowPrivate.ImageResources, lambda: Rituals.callFrom(
-              'QtGui',
-              'ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1Ev'))
+              'QtGui', 'ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QVulkanWindowPrivate.ImageResources) -> None:
@@ -760,7 +761,8 @@ class QVulkanWindowPrivate(QWindowPrivate):
           QVulkanWindowPrivate.ImageResources, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN20QVulkanWindowPrivate14ImageResourcesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1655,7 +1657,8 @@ class QVulkanWindowPrivate(QWindowPrivate):
     """
     #  QVulkanWindowPrivate::QVulkanWindowPrivate()
     self._noteCreation(QVulkanWindowPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QVulkanWindowPrivateC1Ev'))
+        'QtGui', 'ritual_ZN20QVulkanWindowPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

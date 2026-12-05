@@ -148,7 +148,8 @@ class QLCDNumber(QFrame):
     #  QString QLCDNumber::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QLCDNumber2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,7 +461,8 @@ class QLCDNumber(QFrame):
     #  QLCDNumber::QLCDNumber(QWidget *parent)
     self._noteCreation(QLCDNumber, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QLCDNumberC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(int)
   @overload(int, QWidget)
@@ -488,8 +490,9 @@ class QLCDNumber(QFrame):
     """
     #  QLCDNumber::QLCDNumber(uint numDigits, QWidget *parent)
     self._noteCreation(QLCDNumber, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN10QLCDNumberC1EjP7QWidget', numDigits,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN10QLCDNumberC1EjP7QWidget',
+        numDigits, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

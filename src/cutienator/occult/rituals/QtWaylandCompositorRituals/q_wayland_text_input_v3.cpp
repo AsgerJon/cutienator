@@ -46,3 +46,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QWaylandTextInputV3D1Ev(QWaylandTextInputV3 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *QWaylandTextInputV3::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN19QWaylandTextInputV311qt_metacastEPKc(
+    QWaylandTextInputV3 *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QWaylandTextInputV3::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN19QWaylandTextInputV311qt_metacallEN11QMetaObject4CallEiPPv(
+    QWaylandTextInputV3 *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QWaylandTextInputV3Private *QWaylandTextInputV3::d_func()
+extern "C" Q_DECL_EXPORT
+QWaylandTextInputV3Private *ritual_ZN19QWaylandTextInputV36d_funcEv(
+    QWaylandTextInputV3 *self) {
+  return self->d_func();
+}
+
+//  const QWaylandTextInputV3Private *QWaylandTextInputV3::d_func() const
+extern "C" Q_DECL_EXPORT
+const QWaylandTextInputV3Private *ritual_ZNK19QWaylandTextInputV36d_funcEv(
+    const QWaylandTextInputV3 *self) {
+  return self->d_func();
+}

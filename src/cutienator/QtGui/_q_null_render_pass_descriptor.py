@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QRhiRenderPassDescriptor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,17 +49,15 @@ class QNullRenderPassDescriptor(QRhiRenderPassDescriptor):
   -----------
 
   Every function of Qt's QNullRenderPassDescriptor that has a ritual and that
-  Python can call so far, 3 names in all: 'destroy', 'isCompatible',
-  'newCompatibleRenderPassDescriptor'. It can be made from Python, in 1 way;
-  see '__init__'.
+  Python can call so far, 4 names in all: 'destroy', 'isCompatible',
+  'newCompatibleRenderPassDescriptor', 'serializedFormat'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNullRenderPassDescriptor::~QNullRenderPassDescriptor()': the
     destructor: Python never removes a C++ QNullRenderPassDescriptor.
-  - Qt's 'QVector<quint32> QNullRenderPassDescriptor::serializedFormat()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -166,6 +165,28 @@ class QNullRenderPassDescriptor(QRhiRenderPassDescriptor):
     address = self.uglySide.call(ritual)
     return QRhiRenderPassDescriptor._cuteAt(address)
 
+  def serializedFormat(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QVector<quint32>
+    QNullRenderPassDescriptor::serializedFormat() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnullrenderpassdescriptor.html#serializedFormat
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<quint32> QNullRenderPassDescriptor::serializedFormat() const
+    ritual = 'ritual_ZNK25QNullRenderPassDescriptor16serializedFormatEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK25QNullRenderPassDescriptor16serializedFormatEv')
+    address = self.uglySide.call(ritual)
+    return QList['quint32']._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,7 +226,8 @@ class QNullRenderPassDescriptor(QRhiRenderPassDescriptor):
     self._noteCreation(QNullRenderPassDescriptor, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN25QNullRenderPassDescriptorC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

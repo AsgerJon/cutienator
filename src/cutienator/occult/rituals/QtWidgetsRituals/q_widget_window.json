@@ -74,6 +74,9 @@
     "ritual_own_ZNK13QWidgetWindow14accessibleRootEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK13QWidgetWindow11focusObjectEv": ["address", "address"]
+    "ritual_own_ZNK13QWidgetWindow11focusObjectEv": ["address", "address"],
+    "ritual_ZN13QWidgetWindow19handleDragMoveEventEP14QDragMoveEvent": [
+      "nothing", "address", "address"
+    ]
   }
 }

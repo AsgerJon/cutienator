@@ -134,8 +134,9 @@ class XYDomain(AbstractDomain):
     """
     #  QString XYDomain::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN8XYDomain2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCharts', 'ritual_ZN8XYDomain2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,7 +361,8 @@ class XYDomain(AbstractDomain):
     #  XYDomain::XYDomain(QObject *object)
     self._noteCreation(XYDomain, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN8XYDomainC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

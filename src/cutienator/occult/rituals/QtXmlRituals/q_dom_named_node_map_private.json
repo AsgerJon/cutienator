@@ -66,6 +66,10 @@
     ],
     "ritual_set_23QDomNamedNodeMapPrivate14appendToParent": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_23QDomNamedNodeMapPrivate3map": ["address", "address"],
+    "ritual_set_23QDomNamedNodeMapPrivate3map": [
+      "nothing", "address", "address"
     ]
   }
 }

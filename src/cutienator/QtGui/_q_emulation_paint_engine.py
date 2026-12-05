@@ -287,7 +287,8 @@ class QEmulationPaintEngine(QPaintEngineEx):
     #  QEmulationPaintEngine::QEmulationPaintEngine(QPaintEngineEx *engine)
     self._noteCreation(QEmulationPaintEngine, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QEmulationPaintEngineC1EP14QPaintEngineEx',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

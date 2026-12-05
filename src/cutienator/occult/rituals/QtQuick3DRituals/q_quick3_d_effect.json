@@ -64,6 +64,17 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_14QQuick3DEffect8m_passes": ["address", "address"],
-    "ritual_set_14QQuick3DEffect8m_passes": ["nothing", "address", "address"]
+    "ritual_set_14QQuick3DEffect8m_passes": ["nothing", "address", "address"],
+    "ritual_get_14QQuick3DEffect20m_dynamicTextureMaps": [
+      "address", "address"
+    ],
+    "ritual_set_14QQuick3DEffect20m_dynamicTextureMaps": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuick3DEffect_ptr": ["address"],
+    "ritual_list_add_QQuick3DEffect_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuick3DEffect_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DEffect_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuick3DEffect_ptr": ["nothing", "address"]
   }
 }

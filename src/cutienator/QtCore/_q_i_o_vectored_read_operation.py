@@ -159,7 +159,9 @@ class QIOVectoredReadOperation(QIOReadWriteOperationBase):
     self._noteCreation(QIOVectoredReadOperation, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN24QIOVectoredReadOperationC1ER19QIOOperationPrivateP7QObj'
-        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

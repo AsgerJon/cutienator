@@ -135,7 +135,8 @@ class QSceneLoaderForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSceneLoaderForeign::QSceneLoaderForeign()
     self._noteCreation(QSceneLoaderForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN19QSceneLoaderForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN19QSceneLoaderForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSceneLoaderForeign) -> None:
@@ -158,7 +159,8 @@ class QSceneLoaderForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSceneLoaderForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN19QSceneLoaderForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

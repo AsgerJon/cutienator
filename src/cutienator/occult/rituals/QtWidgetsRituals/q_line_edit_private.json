@@ -159,6 +159,9 @@
     "ritual_get_16QLineEditPrivate15mouseYThreshold": ["int", "address"],
     "ritual_set_16QLineEditPrivate15mouseYThreshold": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN16QLineEditPrivate11textChangedERK7QString": [
+      "nothing", "address", "text"
     ]
   }
 }

@@ -984,3 +984,123 @@ void ritual_set_22QNetworkHeadersPrivate11httpHeaders(
     const QHttpHeaders *value) {
   self->httpHeaders = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if defined(Q_OS_LINUX)
+//  void QNetworkHeadersPrivate::setRawHeader(const QByteArray &key, const
+//      QByteArray &value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QNetworkHeadersPrivate12setRawHeaderERK10QByteArrayS2_(
+    QNetworkHeadersPrivate *self,
+    const QByteArray *key,
+    const QByteArray *value) {
+  self->setRawHeader(*key, *value);
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  void
+//      QNetworkHeadersPrivate::setCookedHeader(QNetworkRequest::KnownHeaders
+//      header, const QVariant &value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QNetworkHeadersPrivate15setCookedHeaderEN15QNetworkRequest12KnownHeadersERK8QVariant(
+    QNetworkHeadersPrivate *self,
+    QNetworkRequest::KnownHeaders header,
+    const QVariant *value) {
+  self->setCookedHeader(header, *value);
+}
+
+#if defined(Q_OS_LINUX)
+//  void QNetworkHeadersPrivate::setHeaders(const QHttpHeaders &newHeaders)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QNetworkHeadersPrivate10setHeadersERK12QHttpHeaders(
+    QNetworkHeadersPrivate *self,
+    const QHttpHeaders *newHeaders) {
+  self->setHeaders(*newHeaders);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QNetworkHeadersPrivate::setHeaders(QHttpHeaders &&newHeaders)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QNetworkHeadersPrivate10setHeadersEO12QHttpHeaders(
+    QNetworkHeadersPrivate *self,
+    QHttpHeaders *newHeaders) {
+  self->setHeaders(std::move(*newHeaders));
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QNetworkHeadersPrivate::setCookedFromHttp(const QHttpHeaders
+//      &newHeaders)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QNetworkHeadersPrivate17setCookedFromHttpERK12QHttpHeaders(
+    QNetworkHeadersPrivate *self,
+    const QHttpHeaders *newHeaders) {
+  self->setCookedFromHttp(*newHeaders);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView key,
+//      QByteArrayView value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QNetworkHeadersPrivate17parseAndSetHeaderE14QByteArrayViewS0_(
+    QNetworkHeadersPrivate *self,
+    const QByteArrayView *key,
+    const QByteArrayView *value) {
+  self->parseAndSetHeader(*key, *value);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#if defined(Q_OS_LINUX)
+//  void
+//      QNetworkHeadersPrivate::parseAndSetHeader(QNetworkRequest::KnownHeade
+//      rs key, QByteArrayView value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QNetworkHeadersPrivate17parseAndSetHeaderEN15QNetworkRequest12KnownHeadersE14QByteArrayView(
+    QNetworkHeadersPrivate *self,
+    QNetworkRequest::KnownHeaders key,
+    const QByteArrayView *value) {
+  self->parseAndSetHeader(key, *value);
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  reads the data member CookedHeadersMap
+//      QNetworkHeadersPrivate::cookedHeaders
+extern "C" Q_DECL_EXPORT
+QHash<QNetworkRequest::KnownHeaders, QVariant> *ritual_get_22QNetworkHeadersPrivate13cookedHeaders(
+    QNetworkHeadersPrivate *self) {
+  return &self->cookedHeaders;
+}
+
+//  writes the data member CookedHeadersMap
+//      QNetworkHeadersPrivate::cookedHeaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QNetworkHeadersPrivate13cookedHeaders(
+    QNetworkHeadersPrivate *self,
+    const QHash<QNetworkRequest::KnownHeaders, QVariant> *value) {
+  self->cookedHeaders = *value;
+}
+
+//  reads the data member AttributesMap QNetworkHeadersPrivate::attributes
+extern "C" Q_DECL_EXPORT
+QHash<QNetworkRequest::Attribute, QVariant> *ritual_get_22QNetworkHeadersPrivate10attributes(
+    QNetworkHeadersPrivate *self) {
+  return &self->attributes;
+}
+
+//  writes the data member AttributesMap QNetworkHeadersPrivate::attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QNetworkHeadersPrivate10attributes(
+    QNetworkHeadersPrivate *self,
+    const QHash<QNetworkRequest::Attribute, QVariant> *value) {
+  self->attributes = *value;
+}

@@ -63,6 +63,10 @@
     ],
     "ritual_set_19QCanvasImageTracker23m_doingResourcesRemoval": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19QCanvasImageTracker6m_data": ["address", "address"],
+    "ritual_set_19QCanvasImageTracker6m_data": [
+      "nothing", "address", "address"
     ]
   }
 }

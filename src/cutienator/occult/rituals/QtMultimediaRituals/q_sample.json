@@ -28,6 +28,9 @@
     "ritual_set_7QSample13m_audioFormat": ["nothing", "address", "address"],
     "ritual_get_7QSample5m_url": ["address", "address"],
     "ritual_get_7QSample7m_state": ["unsigned char", "address"],
-    "ritual_set_7QSample7m_state": ["nothing", "address", "unsigned char"]
+    "ritual_set_7QSample7m_state": ["nothing", "address", "unsigned char"],
+    "ritual_ZNK7QSample15dataAsFloatSpanEv": ["address", "address"],
+    "ritual_get_7QSample18m_targetSampleRate": ["address", "address"],
+    "ritual_drop_QSample__QSpan_const_float": ["nothing", "address"]
   }
 }

@@ -120,7 +120,8 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN26QWaylandXdgOutputManagerV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -140,7 +141,8 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
     #  const wl_interface *QWaylandXdgOutputManagerV1::interface()
     return Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN26QWaylandXdgOutputManagerV19interfaceEv')
+        'ritual_ZN26QWaylandXdgOutputManagerV19interfaceEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +238,8 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandXdgOutputManagerV1::QWaylandXdgOutputManagerV1()
     self._noteCreation(QWaylandXdgOutputManagerV1, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN26QWaylandXdgOutputManagerV1C1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN26QWaylandXdgOutputManagerV1C1Ev',
+    ))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -261,7 +264,8 @@ class QWaylandXdgOutputManagerV1(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandXdgOutputManagerV1, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN26QWaylandXdgOutputManagerV1C1EP18QWaylandCompositor',
-        self._addressOf(compositor)))
+        self._addressOf(compositor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

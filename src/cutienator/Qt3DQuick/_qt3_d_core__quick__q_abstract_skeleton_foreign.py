@@ -160,7 +160,8 @@ class QAbstractSkeletonForeign(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::Quick::QAbstractSkeletonForeign::QAbstractSkeletonForeign()
     self._noteCreation(QAbstractSkeletonForeign, lambda: Rituals.callFrom(
         'Qt3DQuick',
-        'ritual_ZN8Qt3DCore5Quick24QAbstractSkeletonForeignC1Ev'))
+        'ritual_ZN8Qt3DCore5Quick24QAbstractSkeletonForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAbstractSkeletonForeign) -> None:
@@ -186,7 +187,8 @@ class QAbstractSkeletonForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAbstractSkeletonForeign, lambda: Rituals.callFrom(
         'Qt3DQuick',
         'ritual_ZN8Qt3DCore5Quick24QAbstractSkeletonForeignC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

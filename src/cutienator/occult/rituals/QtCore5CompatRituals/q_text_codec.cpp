@@ -416,3 +416,78 @@ QList<QByteArray> *ritual_own_ZNK10QTextCodec7aliasesEv(
 
 #endif  // QT_CONFIG(textcodec)
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  QHash<QByteArray, QTextCodec *>: QHash<QByteArray, QTextCodec *>()
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QTextCodec *> *ritual_map_make_QHash_QByteArray_QTextCodec_ptr() {
+  return new QHash<QByteArray, QTextCodec *>();
+}
+
+//  QHash<QByteArray, QTextCodec *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QByteArray_QTextCodec_ptr(
+    QHash<QByteArray, QTextCodec *> *self,
+    const QByteArray *key,
+    QTextCodec *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QByteArray, QTextCodec *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QByteArray_QTextCodec_ptr(
+    const QHash<QByteArray, QTextCodec *> *self) {
+  return self->size();
+}
+
+//  QHash<QByteArray, QTextCodec *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_key_QHash_QByteArray_QTextCodec_ptr(
+    const QHash<QByteArray, QTextCodec *> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QByteArray, QTextCodec *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QTextCodec *ritual_map_value_QHash_QByteArray_QTextCodec_ptr(
+    const QHash<QByteArray, QTextCodec *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QByteArray, QTextCodec *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QByteArray_QTextCodec_ptr(
+    const QHash<QByteArray, QTextCodec *> *self,
+    const QByteArray *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QByteArray, QTextCodec *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QTextCodec *ritual_map_get_QHash_QByteArray_QTextCodec_ptr(
+    const QHash<QByteArray, QTextCodec *> *self,
+    const QByteArray *key) {
+  return self->value(*key);
+}
+
+//  QHash<QByteArray, QTextCodec *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QByteArray_QTextCodec_ptr(
+    QHash<QByteArray, QTextCodec *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)

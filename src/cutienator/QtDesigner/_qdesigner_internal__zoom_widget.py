@@ -149,7 +149,8 @@ class ZoomWidget(qdesigner_internal.ZoomView):
     #      *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal10ZoomWidget2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -713,7 +714,8 @@ class ZoomWidget(qdesigner_internal.ZoomView):
     self._noteCreation(ZoomWidget, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal10ZoomWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

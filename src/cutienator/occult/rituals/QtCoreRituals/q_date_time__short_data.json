@@ -15,6 +15,7 @@
     "ritual_get_9QDateTime9ShortData5msecs": ["long long", "address"],
     "ritual_set_9QDateTime9ShortData5msecs": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_ZN9QDateTime9ShortDataD1Ev": ["nothing", "address"]
   }
 }

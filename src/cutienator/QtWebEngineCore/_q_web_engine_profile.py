@@ -212,7 +212,8 @@ class QWebEngineProfile(QObject):
     #  QString QWebEngineProfile::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN17QWebEngineProfile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def defaultProfile() -> Optional[QWebEngineProfile]:
@@ -231,7 +232,8 @@ class QWebEngineProfile(QObject):
     """
     #  QWebEngineProfile *QWebEngineProfile::defaultProfile()
     address = Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN17QWebEngineProfile14defaultProfileEv')
+        'QtWebEngineCore', 'ritual_ZN17QWebEngineProfile14defaultProfileEv',
+    )
     return QWebEngineProfile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,7 +1135,8 @@ class QWebEngineProfile(QObject):
     #  QWebEngineProfile::QWebEngineProfile(QObject *parent)
     self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN17QWebEngineProfileC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -1161,8 +1164,9 @@ class QWebEngineProfile(QObject):
     #      *parent)
     self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineCore',
-        'ritual_ZN17QWebEngineProfileC1ERK7QStringP7QObject', name,
-        self._addressOf(parent, 'QObject')))
+        'ritual_ZN17QWebEngineProfileC1ERK7QStringP7QObject',
+        name, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int)
   @overload(int, QObject)
@@ -1199,7 +1203,9 @@ class QWebEngineProfile(QObject):
     self._noteCreation(QWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN17QWebEngineProfileC1EP24QWebEngineProfilePrivateP7QObjec'
-        't', a0, self._addressOf(parent, 'QObject')))
+        't',
+        a0, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -636,7 +636,8 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedStringRef::QHashedStringRef()
     self._noteCreation(QHashedStringRef, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QHashedStringRefC1Ev'))
+        'QtQml', 'ritual_ZN16QHashedStringRefC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, a0: str) -> None:
@@ -655,7 +656,8 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedStringRef::QHashedStringRef(const QString &a0)
     self._noteCreation(QHashedStringRef, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QHashedStringRefC1ERK7QString', a0))
+        'QtQml', 'ritual_ZN16QHashedStringRefC1ERK7QString', a0,
+    ))
 
   @overload(QChar, int)
   @overload(NoneType, int)
@@ -680,7 +682,8 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     #  QHashedStringRef::QHashedStringRef(const QChar *a0, int a1)
     self._noteCreation(QHashedStringRef, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN16QHashedStringRefC1EPK5QChari',
-        self._addressOf(a0), a1))
+        self._addressOf(a0), a1,
+    ))
 
   @overload(QChar, int, int)
   @overload(NoneType, int, int)
@@ -709,7 +712,8 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     #      a2)
     self._noteCreation(QHashedStringRef, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN16QHashedStringRefC1EPK5QCharij',
-        self._addressOf(a0), a1, a2))
+        self._addressOf(a0), a1, a2,
+    ))
 
   @overload(QHashedString)
   def __init__(self, a0: QHashedString) -> None:
@@ -730,7 +734,8 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     #  QHashedStringRef::QHashedStringRef(const QHashedString &a0)
     self._noteCreation(QHashedStringRef, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN16QHashedStringRefC1ERK13QHashedString',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QHashedStringRef) -> None:
@@ -750,7 +755,8 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
     """
     #  QHashedStringRef::QHashedStringRef(const QHashedStringRef &a0)
     self._noteCreation(QHashedStringRef, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QHashedStringRefC1ERKS_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN16QHashedStringRefC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -803,7 +809,7 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QHashedStringRef>': the list of QHashedStringRef, which
 #  'QList[QHashedStringRef]' gives. It is made here, so that there is one as
 #  soon as there can be a QHashedStringRef.
-QList.createKind(
+QList.createSpecialization(
     QHashedStringRef, 'value',
     make='ritual_list_make_QHashedStringRef',
     add='ritual_list_add_QHashedStringRef',

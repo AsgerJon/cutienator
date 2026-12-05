@@ -308,7 +308,8 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
           QOpenGL2GradientCache.CacheInfo, lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN21QOpenGL2GradientCache9CacheInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +427,8 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
     #  QOpenGL2GradientCache::QOpenGL2GradientCache(QOpenGLContext *a0)
     self._noteCreation(QOpenGL2GradientCache, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN21QOpenGL2GradientCacheC1EP14QOpenGLContext',
-        self._addressOf(ctx)))
+        self._addressOf(ctx),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

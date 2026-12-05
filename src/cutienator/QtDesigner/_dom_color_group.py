@@ -308,7 +308,8 @@ class DomColorGroup(CuteMixin, metaclass=MetaCute):
     """
     #  DomColorGroup::DomColorGroup()
     self._noteCreation(DomColorGroup, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN13DomColorGroupC1Ev'))
+        'QtDesigner', 'ritual_ZN13DomColorGroupC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

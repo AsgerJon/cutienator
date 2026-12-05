@@ -47,3 +47,15 @@ void ritual_set_19QAudioEnginePrivate29SmallestRoomForListenerResult6volume(
     float value) {
   self->volume = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QAudioEnginePrivate::SmallestRoomForListenerResult::~SmallestRoomForListe
+//      nerResult()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResultD1Ev(
+    QAudioEnginePrivate::SmallestRoomForListenerResult *self) {
+  delete self;
+}

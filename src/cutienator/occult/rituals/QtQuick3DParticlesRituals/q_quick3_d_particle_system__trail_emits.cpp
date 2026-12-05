@@ -63,3 +63,47 @@ void ritual_set_22QQuick3DParticleSystem10TrailEmits6amount(
     int value) {
   self->amount = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DParticleSystem::TrailEmits>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleSystem::TrailEmits> *ritual_list_make_QQuick3DParticleSystem__TrailEmits() {
+  return new QList<QQuick3DParticleSystem::TrailEmits>();
+}
+
+//  void QList<QQuick3DParticleSystem::TrailEmits>::append(const
+//      QQuick3DParticleSystem::TrailEmits &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleSystem__TrailEmits(
+    QList<QQuick3DParticleSystem::TrailEmits> *self,
+    const QQuick3DParticleSystem::TrailEmits *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DParticleSystem::TrailEmits>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleSystem__TrailEmits(
+    const QList<QQuick3DParticleSystem::TrailEmits> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleSystem::TrailEmits
+//      &QList<QQuick3DParticleSystem::TrailEmits>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem::TrailEmits *ritual_list_at_QQuick3DParticleSystem__TrailEmits(
+    const QList<QQuick3DParticleSystem::TrailEmits> *self,
+    long long index) {
+  return new QQuick3DParticleSystem::TrailEmits(self->at(index));
+}
+
+//  QList<QQuick3DParticleSystem::TrailEmits>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleSystem__TrailEmits(
+    QList<QQuick3DParticleSystem::TrailEmits> *self) {
+  delete self;
+}

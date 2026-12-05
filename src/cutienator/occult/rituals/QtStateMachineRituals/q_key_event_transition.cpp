@@ -388,3 +388,72 @@ void ritual_own_ZN19QKeyEventTransition12onTransitionEP6QEvent(
 }
 
 #endif  // QT_CONFIG(qeventtransition)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qeventtransition)
+
+//  void *QKeyEventTransition::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN19QKeyEventTransition11qt_metacastEPKc(
+    QKeyEventTransition *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QKeyEventTransition::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN19QKeyEventTransition11qt_metacallEN11QMetaObject4CallEiPPv(
+    QKeyEventTransition *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QBindable<int> QKeyEventTransition::bindableKey()
+extern "C" Q_DECL_EXPORT
+QBindable<int> *ritual_ZN19QKeyEventTransition11bindableKeyEv(
+    QKeyEventTransition *self) {
+  return new QBindable<int>(self->bindableKey());
+}
+
+//  QBindable<Qt::KeyboardModifiers>
+//      QKeyEventTransition::bindableModifierMask()
+extern "C" Q_DECL_EXPORT
+QBindable<Qt::KeyboardModifiers> *ritual_ZN19QKeyEventTransition20bindableModifierMaskEv(
+    QKeyEventTransition *self) {
+  return new QBindable<Qt::KeyboardModifiers>(self->bindableModifierMask());
+}
+
+//  QKeyEventTransitionPrivate *QKeyEventTransition::d_func()
+extern "C" Q_DECL_EXPORT
+QKeyEventTransitionPrivate *ritual_ZN19QKeyEventTransition6d_funcEv(
+    QKeyEventTransition *self) {
+  return self->d_func();
+}
+
+//  const QKeyEventTransitionPrivate *QKeyEventTransition::d_func() const
+extern "C" Q_DECL_EXPORT
+const QKeyEventTransitionPrivate *ritual_ZNK19QKeyEventTransition6d_funcEv(
+    const QKeyEventTransition *self) {
+  return self->d_func();
+}
+
+//  a QBindable<int> a ritual of QKeyEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QKeyEventTransition__QBindable_int(QBindable<int> *self) {
+  delete self;
+}
+
+//  a QBindable<Qt::KeyboardModifiers> a ritual of QKeyEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QKeyEventTransition__QBindable_Qt_KeyboardModifiers(
+    QBindable<Qt::KeyboardModifiers> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qeventtransition)

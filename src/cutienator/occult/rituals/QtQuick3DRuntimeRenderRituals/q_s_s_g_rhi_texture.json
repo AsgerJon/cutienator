@@ -15,6 +15,26 @@
     "ritual_get_14QSSGRhiTexture11samplerDesc": ["address", "address"],
     "ritual_set_14QSSGRhiTexture11samplerDesc": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_map_make_QHash_QByteArray_QSSGRhiTexture": ["address"],
+    "ritual_map_put_QHash_QByteArray_QSSGRhiTexture": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QByteArray_QSSGRhiTexture": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QByteArray_QSSGRhiTexture": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_QSSGRhiTexture": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QByteArray_QSSGRhiTexture": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QByteArray_QSSGRhiTexture": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QByteArray_QSSGRhiTexture": ["nothing", "address"]
   }
 }

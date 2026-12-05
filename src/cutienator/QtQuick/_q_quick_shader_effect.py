@@ -167,7 +167,8 @@ class QQuickShaderEffect(QQuickItem):
     #  QString QQuickShaderEffect::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickShaderEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,7 +529,8 @@ class QQuickShaderEffect(QQuickItem):
     #  QQuickShaderEffect::QQuickShaderEffect(QQuickItem *parent)
     self._noteCreation(QQuickShaderEffect, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickShaderEffectC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -833,7 +835,7 @@ class QQuickShaderEffect(QQuickItem):
 #  Qt's 'QList<QQuickShaderEffect *>': the list of QQuickShaderEffect, which
 #  'QList[QQuickShaderEffect]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuickShaderEffect.
-QList.createKind(
+QList.createSpecialization(
     QQuickShaderEffect, 'address',
     make='ritual_list_make_QQuickShaderEffect_ptr',
     add='ritual_list_add_QQuickShaderEffect_ptr',

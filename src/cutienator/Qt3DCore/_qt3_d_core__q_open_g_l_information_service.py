@@ -125,7 +125,8 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QOpenGLInformationService2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,7 +252,8 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(QOpenGLInformationService, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QOpenGLInformationServiceC1ERK7QString',
-        description))
+        description,
+    ))
 
   @overload(WAIT['Qt3DCore.QOpenGLInformationServicePrivate'])
   def __init__(self, dd: Qt3DCore.QOpenGLInformationServicePrivate) -> None:
@@ -275,7 +277,9 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(QOpenGLInformationService, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QOpenGLInformationServiceC1ERNS_32QOpenGLInfor'
-        'mationServicePrivateE', self._addressOf(dd)))
+        'mationServicePrivateE',
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

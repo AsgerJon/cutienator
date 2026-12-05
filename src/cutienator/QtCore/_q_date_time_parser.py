@@ -409,7 +409,8 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDateTimeParser.ParsedSection, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN15QDateTimeParser13ParsedSectionC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -687,7 +688,8 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDateTimeParser.SectionNode, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN15QDateTimeParser11SectionNodeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -713,7 +715,7 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   #  QDateTimeParser::SectionNode, which 'QList[SectionNode]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QDateTimeParser::SectionNode.
-  QList.createKind(
+  QList.createSpecialization(
       SectionNode, 'value',
       make='ritual_list_make_QDateTimeParser__SectionNode',
       add='ritual_list_add_QDateTimeParser__SectionNode',
@@ -921,7 +923,8 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
       """
       #  QDateTimeParser::StateNode::StateNode()
       self._noteCreation(QDateTimeParser.StateNode, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN15QDateTimeParser9StateNodeC1Ev'))
+          'QtCore', 'ritual_ZN15QDateTimeParser9StateNodeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDateTimeParser.StateNode) -> None:
@@ -944,7 +947,8 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
       #      QDateTimeParser::StateNode &other)
       self._noteCreation(QDateTimeParser.StateNode, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN15QDateTimeParser9StateNodeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2598,7 +2602,9 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDateTimeParser, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN15QDateTimeParserC1EN9QMetaType4TypeENS_7ContextE9QCalend'
-        'ar', t.value, ctx.value, self._valueOf(cal)))
+        'ar',
+        t.value, ctx.value, self._valueOf(cal),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDateTimeParser) -> None:
@@ -2619,7 +2625,8 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     #  QDateTimeParser::QDateTimeParser(const QDateTimeParser &other)
     self._noteCreation(QDateTimeParser, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QDateTimeParserC1ERKS_',
-        self._valueOf(other, 'QDateTimeParser')))
+        self._valueOf(other, 'QDateTimeParser'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

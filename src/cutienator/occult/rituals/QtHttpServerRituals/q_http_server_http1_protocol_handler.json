@@ -112,6 +112,9 @@
     ],
     "ritual_set_31QHttpServerHttp1ProtocolHandler9keepAlive": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN31QHttpServerHttp1ProtocolHandler21writeStatusAndHeadersEN20QHttpServerResponder10StatusCodeERK12QHttpHeaders": [
+      "nothing", "address", "int", "address"
     ]
   }
 }

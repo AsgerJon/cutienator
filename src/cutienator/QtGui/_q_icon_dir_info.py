@@ -332,7 +332,8 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QIconDirInfo::QIconDirInfo(const QString &_path)
     self._noteCreation(QIconDirInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QIconDirInfoC1ERK7QString', _path))
+        'QtGui', 'ritual_ZN12QIconDirInfoC1ERK7QString', _path,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIconDirInfo) -> None:
@@ -351,7 +352,8 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QIconDirInfo::QIconDirInfo(const QIconDirInfo &other)
     self._noteCreation(QIconDirInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QIconDirInfoC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QIconDirInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +379,7 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QIconDirInfo>': the list of QIconDirInfo, which
 #  'QList[QIconDirInfo]' gives. It is made here, so that there is one as soon
 #  as there can be a QIconDirInfo.
-QList.createKind(
+QList.createSpecialization(
     QIconDirInfo, 'value',
     make='ritual_list_make_QIconDirInfo',
     add='ritual_list_add_QIconDirInfo',

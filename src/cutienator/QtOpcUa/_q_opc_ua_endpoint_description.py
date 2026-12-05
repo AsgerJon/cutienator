@@ -545,7 +545,8 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEndpointDescription::QOpcUaEndpointDescription()
     self._noteCreation(QOpcUaEndpointDescription, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN25QOpcUaEndpointDescriptionC1Ev'))
+        'QtOpcUa', 'ritual_ZN25QOpcUaEndpointDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaEndpointDescription) -> None:
@@ -568,7 +569,8 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
     #      QOpcUaEndpointDescription &a0)
     self._noteCreation(QOpcUaEndpointDescription, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN25QOpcUaEndpointDescriptionC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -630,7 +632,7 @@ class QOpcUaEndpointDescription(CuteMixin, metaclass=MetaCute):
 #  QOpcUaEndpointDescription, which 'QList[QOpcUaEndpointDescription]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QOpcUaEndpointDescription.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaEndpointDescription, 'value',
     make='ritual_list_make_QOpcUaEndpointDescription',
     add='ritual_list_add_QOpcUaEndpointDescription',

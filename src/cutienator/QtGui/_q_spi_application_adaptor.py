@@ -129,7 +129,8 @@ class QSpiApplicationAdaptor(QObject):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QSpiApplicationAdaptor12copyKeyEventEP9QKeyEvent',
-        CuteMixin._addressOf(old))
+        CuteMixin._addressOf(old),
+    )
     from . import QKeyEvent
     return QKeyEvent._cuteAt(address)
 

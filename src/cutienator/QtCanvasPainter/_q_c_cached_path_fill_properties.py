@@ -185,7 +185,8 @@ class QCCachedPathFillProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QCCachedPathFillProperties::QCCachedPathFillProperties()
     self._noteCreation(QCCachedPathFillProperties, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN26QCCachedPathFillPropertiesC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN26QCCachedPathFillPropertiesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCCachedPathFillProperties) -> None:
@@ -208,7 +209,8 @@ class QCCachedPathFillProperties(CuteMixin, metaclass=MetaCute):
     #      QCCachedPathFillProperties &other)
     self._noteCreation(QCCachedPathFillProperties, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN26QCCachedPathFillPropertiesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -165,7 +165,8 @@ class QSkeletonData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QSkeletonData::QSkeletonData()
     self._noteCreation(QSkeletonData, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore13QSkeletonDataC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore13QSkeletonDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSkeletonData) -> None:
@@ -188,7 +189,8 @@ class QSkeletonData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSkeletonData, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore13QSkeletonDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

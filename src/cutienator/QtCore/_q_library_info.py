@@ -121,7 +121,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLibraryInfo::isDebugBuild()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLibraryInfo12isDebugBuildEv')
+        'QtCore', 'ritual_ZN12QLibraryInfo12isDebugBuildEv',
+    )
 
   @staticmethod
   def isSharedBuild() -> bool:
@@ -132,7 +133,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLibraryInfo::isSharedBuild()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLibraryInfo13isSharedBuildEv')
+        'QtCore', 'ritual_ZN12QLibraryInfo13isSharedBuildEv',
+    )
 
   @staticmethod
   def version() -> QVersionNumber:
@@ -174,7 +176,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QLibraryInfo::path(LibraryPath p)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLibraryInfo4pathENS_11LibraryPathE', p.value)
+        'QtCore', 'ritual_ZN12QLibraryInfo4pathENS_11LibraryPathE', p.value,
+    )
 
   @staticmethod
   @overload(LibraryPath)
@@ -198,7 +201,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QLibraryInfo::paths(LibraryPath p)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLibraryInfo5pathsENS_11LibraryPathE', p.value)
+        'QtCore', 'ritual_ZN12QLibraryInfo5pathsENS_11LibraryPathE', p.value,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -224,7 +228,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     #  QString QLibraryInfo::location(LibraryLocation location)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN12QLibraryInfo8locationENS_11LibraryPathE',
-        location.value)
+        location.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -253,7 +258,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN12QLibraryInfo23platformPluginArgumentsERK7QString',
-        platformName)
+        platformName,
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,7 +323,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QLibraryInfo::QLibraryInfo()
     self._noteCreation(QLibraryInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLibraryInfoC1Ev'))
+        'QtCore', 'ritual_ZN12QLibraryInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLibraryInfo) -> None:
@@ -336,7 +343,8 @@ class QLibraryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QLibraryInfo::QLibraryInfo(const QLibraryInfo &other)
     self._noteCreation(QLibraryInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLibraryInfoC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN12QLibraryInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

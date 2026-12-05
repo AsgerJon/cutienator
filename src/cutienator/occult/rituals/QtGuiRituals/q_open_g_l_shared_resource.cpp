@@ -186,3 +186,86 @@ void ritual_set_21QOpenGLSharedResource7m_group(
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>:
+//      QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>()
+extern "C" Q_DECL_EXPORT
+QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *ritual_map_make_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr() {
+  return new QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>();
+}
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>:
+//      insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr(
+    QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *self,
+    QOpenGLMultiGroupSharedResource *key,
+    QOpenGLSharedResource *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>: size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr(
+    const QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *self) {
+  return self->size();
+}
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>: the
+//      key at a place
+extern "C" Q_DECL_EXPORT
+QOpenGLMultiGroupSharedResource *ritual_map_key_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr(
+    const QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>: the
+//      value at a place
+extern "C" Q_DECL_EXPORT
+QOpenGLSharedResource *ritual_map_value_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr(
+    const QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr(
+    const QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *self,
+    QOpenGLMultiGroupSharedResource *key) {
+  return self->contains(key);
+}
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>:
+//      value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QOpenGLSharedResource *ritual_map_get_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr(
+    const QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *self,
+    QOpenGLMultiGroupSharedResource *key) {
+  return self->value(key);
+}
+
+//  QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *>:
+//      ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr(
+    QHash<QOpenGLMultiGroupSharedResource *, QOpenGLSharedResource *> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

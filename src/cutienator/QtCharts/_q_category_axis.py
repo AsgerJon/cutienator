@@ -140,7 +140,8 @@ class QCategoryAxis(QValueAxis):
     #  QString QCategoryAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QCategoryAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,7 +372,8 @@ class QCategoryAxis(QValueAxis):
     self._noteCreation(QCategoryAxis, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN13QCategoryAxisC1ER20QCategoryAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -393,7 +395,8 @@ class QCategoryAxis(QValueAxis):
     #  QCategoryAxis::QCategoryAxis(QObject *parent)
     self._noteCreation(QCategoryAxis, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QCategoryAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

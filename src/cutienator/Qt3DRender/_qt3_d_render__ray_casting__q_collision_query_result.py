@@ -452,8 +452,8 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
       #  Qt3DRender::RayCasting::QCollisionQueryResult::Hit::Hit()
       self._noteCreation(QCollisionQueryResult.Hit, lambda: Rituals.callFrom(
           'Qt3DRender',
-          'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitC1E'
-          'v'))
+          'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitC1Ev',
+      ))
 
     @overload(WAIT['Qt3DCore.QNodeId'], QVector3D, float, QVector3D)
     def __init__(
@@ -496,8 +496,10 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCollisionQueryResult.Hit, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitC1EN'
-          '8Qt3DCore7QNodeIdERK9QVector3DfS7_', self._valueOf(entity),
-          self._valueOf(intersection), distance, self._valueOf(uvw)))
+          '8Qt3DCore7QNodeIdERK9QVector3DfS7_',
+          self._valueOf(entity), self._valueOf(intersection), distance,
+          self._valueOf(uvw),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCollisionQueryResult.Hit) -> None:
@@ -523,7 +525,9 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCollisionQueryResult.Hit, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitC1ER'
-          'KS2_', self._valueOf(other)))
+          'KS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -631,7 +635,8 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::RayCasting::QCollisionQueryResult::QCollisionQueryResult()
     self._noteCreation(QCollisionQueryResult, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResultC1Ev'))
+        'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCollisionQueryResult) -> None:
@@ -656,7 +661,8 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCollisionQueryResult, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResultC1ERKS1_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(WAIT['Qt3DRender.RayCasting.QCollisionQueryResultPrivate'])
   def __init__(
@@ -683,7 +689,9 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCollisionQueryResult, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResultC1ERNS0_28'
-        'QCollisionQueryResultPrivateE', self._addressOf(p)))
+        'QCollisionQueryResultPrivateE',
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -788,7 +796,7 @@ class QCollisionQueryResult(CuteMixin, metaclass=MetaCute):
 #  'QList[QCollisionQueryResult]' gives. It is made here, so that there is
 #  one as soon as there can be a
 #  Qt3DRender::RayCasting::QCollisionQueryResult.
-QList.createKind(
+QList.createSpecialization(
     QCollisionQueryResult, 'value',
     make='ritual_list_make_Qt3DRender__RayCasting__QCollisionQueryResult',
     add='ritual_list_add_Qt3DRender__RayCasting__QCollisionQueryResult',

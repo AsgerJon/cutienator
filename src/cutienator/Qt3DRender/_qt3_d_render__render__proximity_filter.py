@@ -221,7 +221,8 @@ class ProximityFilter(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::ProximityFilter::ProximityFilter()
     self._noteCreation(ProximityFilter, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15ProximityFilterC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15ProximityFilterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

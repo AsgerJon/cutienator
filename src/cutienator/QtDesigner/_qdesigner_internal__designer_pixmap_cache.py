@@ -129,7 +129,8 @@ class DesignerPixmapCache(QObject):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19DesignerPixmapCache2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,7 +260,8 @@ class DesignerPixmapCache(QObject):
     self._noteCreation(DesignerPixmapCache, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19DesignerPixmapCacheC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

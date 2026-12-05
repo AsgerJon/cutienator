@@ -141,7 +141,8 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     #  QString Q3DSurfaceWidgetItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN20Q3DSurfaceWidgetItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,7 +443,8 @@ class Q3DSurfaceWidgetItem(Q3DGraphsWidgetItem):
     #  Q3DSurfaceWidgetItem::Q3DSurfaceWidgetItem(QObject *parent)
     self._noteCreation(Q3DSurfaceWidgetItem, lambda: Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN20Q3DSurfaceWidgetItemC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

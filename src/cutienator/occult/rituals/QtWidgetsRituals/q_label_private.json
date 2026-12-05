@@ -126,6 +126,10 @@
     ],
     "ritual_set_13QLabelPrivate17openExternalLinks": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_get_13QLabelPrivate4icon": ["address", "address"],
+    "ritual_set_13QLabelPrivate4icon": ["nothing", "address", "address"],
+    "ritual_get_13QLabelPrivate7picture": ["address", "address"],
+    "ritual_set_13QLabelPrivate7picture": ["nothing", "address", "address"]
   }
 }

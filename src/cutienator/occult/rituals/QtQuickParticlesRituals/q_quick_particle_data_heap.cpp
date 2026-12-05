@@ -187,3 +187,26 @@ void ritual_set_22QQuickParticleDataHeap6m_data(
     const QList<QQuickParticleDataHeapNode> *value) {
   self->m_data = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<int, int> QQuickParticleDataHeap::m_lookups
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_22QQuickParticleDataHeap9m_lookups(
+    QQuickParticleDataHeap *self) {
+  return &self->m_lookups;
+}
+
+//  writes the data member QHash<int, int> QQuickParticleDataHeap::m_lookups
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleDataHeap9m_lookups(
+    QQuickParticleDataHeap *self,
+    const QHash<int, int> *value) {
+  self->m_lookups = *value;
+}

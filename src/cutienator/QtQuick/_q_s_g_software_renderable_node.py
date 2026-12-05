@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -671,7 +671,8 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleC1'
-              'Ev'))
+              'Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -703,7 +704,9 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleC1'
-              'ERKS0_', self._valueOf(other)))
+              'ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1449,7 +1452,8 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN25QSGSoftwareRenderableNodeC1ENS_8NodeTypeEP7QSGNode',
-        type.value, self._addressOf(node, 'QSGNode')))
+        type.value, self._addressOf(node, 'QSGNode'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGSoftwareRenderableNode) -> None:
@@ -1472,7 +1476,8 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
     #      QSGSoftwareRenderableNode &other)
     self._noteCreation(QSGSoftwareRenderableNode, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QSGSoftwareRenderableNodeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1629,11 +1634,29 @@ class QSGSoftwareRenderableNode(CuteMixin, metaclass=MetaCute):
 #  QSGSoftwareRenderableNode, which 'QList[QSGSoftwareRenderableNode]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QSGSoftwareRenderableNode.
-QList.createKind(
+QList.createSpecialization(
     QSGSoftwareRenderableNode, 'address',
     make='ritual_list_make_QSGSoftwareRenderableNode_ptr',
     add='ritual_list_add_QSGSoftwareRenderableNode_ptr',
     size='ritual_list_size_QSGSoftwareRenderableNode_ptr',
     at='ritual_list_at_QSGSoftwareRenderableNode_ptr',
     drop='ritual_list_drop_QSGSoftwareRenderableNode_ptr',
+)
+
+
+#  Qt's 'QHash<QSGNode *, QSGSoftwareRenderableNode *>', which
+#  'QHash[QSGNode, QSGSoftwareRenderableNode]' gives. It is completed here,
+#  in the file of the class whose rituals it has.
+from . import QSGNode
+QHash.createSpecialization(
+    QSGNode, QSGSoftwareRenderableNode, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
+    put='ritual_map_put_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
+    size='ritual_map_size_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
+    key='ritual_map_key_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
+    value='ritual_map_value_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
+    has='ritual_map_has_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
+    get='ritual_map_get_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
+    drop='ritual_map_drop_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr',
 )

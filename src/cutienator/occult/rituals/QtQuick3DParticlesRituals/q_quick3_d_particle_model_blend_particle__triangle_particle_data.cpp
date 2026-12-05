@@ -135,3 +135,59 @@ void ritual_set_34QQuick3DParticleModelBlendParticle20TriangleParticleData12emit
     int value) {
   self->emitterIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QQuick3DParticleModelBlendParticle::TriangleParticleData::~TrianglePartic
+//      leData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParticleDataD1Ev(
+    QQuick3DParticleModelBlendParticle::TriangleParticleData *self) {
+  delete self;
+}
+
+//  QList<QQuick3DParticleModelBlendParticle::TriangleParticleData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleModelBlendParticle::TriangleParticleData> *ritual_list_make_QQuick3DParticleModelBlendParticle__TriangleParticleData() {
+  return new QList<QQuick3DParticleModelBlendParticle::TriangleParticleData>();
+}
+
+//  void QList<QQuick3DParticleModelBlendParticle::TriangleParticleData>::app
+//      end(const QQuick3DParticleModelBlendParticle::TriangleParticleData
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleModelBlendParticle__TriangleParticleData(
+    QList<QQuick3DParticleModelBlendParticle::TriangleParticleData> *self,
+    const QQuick3DParticleModelBlendParticle::TriangleParticleData *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<QQuick3DParticleModelBlendParticle::TriangleParticleData>::size
+//      () const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleModelBlendParticle__TriangleParticleData(
+    const QList<QQuick3DParticleModelBlendParticle::TriangleParticleData> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleModelBlendParticle::TriangleParticleData &QList<QQu
+//      ick3DParticleModelBlendParticle::TriangleParticleData>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleModelBlendParticle::TriangleParticleData *ritual_list_at_QQuick3DParticleModelBlendParticle__TriangleParticleData(
+    const QList<QQuick3DParticleModelBlendParticle::TriangleParticleData> *self,
+    long long index) {
+  return new QQuick3DParticleModelBlendParticle::TriangleParticleData(self->at(index));
+}
+
+//  QList<QQuick3DParticleModelBlendParticle::TriangleParticleData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleModelBlendParticle__TriangleParticleData(
+    QList<QQuick3DParticleModelBlendParticle::TriangleParticleData> *self) {
+  delete self;
+}

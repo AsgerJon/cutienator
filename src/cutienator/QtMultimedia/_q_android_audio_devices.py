@@ -94,7 +94,8 @@ class QAndroidAudioDevices(QPlatformAudioDevices):
     #  bool QAndroidAudioDevices::registerNativeMethods()
     return Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN20QAndroidAudioDevices21registerNativeMethodsEv')
+        'ritual_ZN20QAndroidAudioDevices21registerNativeMethodsEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +228,8 @@ class QAndroidAudioDevices(QPlatformAudioDevices):
     """
     #  QAndroidAudioDevices::QAndroidAudioDevices()
     self._noteCreation(QAndroidAudioDevices, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN20QAndroidAudioDevicesC1Ev'))
+        'QtMultimedia', 'ritual_ZN20QAndroidAudioDevicesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

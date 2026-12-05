@@ -311,6 +311,18 @@
     ],
     "ritual_own_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionModeERK5QListI7QStringES5_": [
       "address", "address", "int", "address", "address"
+    ],
+    "ritual_ZN14QWebEnginePage13runJavaScriptERK7QStringDn": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN14QWebEnginePage13runJavaScriptERK7QStringjDn": [
+      "nothing", "address", "text", "unsigned int"
+    ],
+    "ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRanges": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN14QWebEnginePage14printToPdfImplEPN9QtPrivate15QSlotObjectBaseERK11QPageLayoutRK11QPageRanges": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

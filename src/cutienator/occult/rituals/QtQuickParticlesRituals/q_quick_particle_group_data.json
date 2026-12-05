@@ -49,6 +49,10 @@
     ],
     "ritual_set_23QQuickParticleGroupData22m_latestAliveParticles": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickParticleGroupData8freeList": ["address", "address"],
+    "ritual_set_23QQuickParticleGroupData8freeList": [
+      "nothing", "address", "address"
     ]
   }
 }

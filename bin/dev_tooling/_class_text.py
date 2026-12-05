@@ -526,11 +526,11 @@ class ClassText:
       #  A list of an enum of the class is made right under the enums,
       #  so that a signature further down can name it.
       rituals = viewer.getRitualGenerator()
-      for listed in rituals.getOwnListKinds():
+      for listed in rituals.getOwnListSpecializations():
         if listed['crossing'] != 'enum':
           continue
         lines.append('')
-        lines.extend(self._writeKind(
+        lines.extend(self._writeSpecialization(
             rituals, listed, listed['holds'],
             listed['holds'].rpartition('::')[2], '  '))
     inner = viewer.getInnerGenerators()
@@ -546,11 +546,11 @@ class ClassText:
         #  under that class, so that a signature further down can name
         #  it.
         rituals = generator.getRitualGenerator()
-        for listed in rituals.getOwnListKinds():
+        for listed in rituals.getOwnListSpecializations():
           if listed['crossing'] == 'enum':
             continue
           lines.append('')
-          lines.extend(self._writeKind(
+          lines.extend(self._writeSpecialization(
               rituals, listed, generator.getClassName(),
               generator.getPythonName(), '  '))
     return lines
@@ -1508,7 +1508,7 @@ class ClassText:
       lines.extend(self._writeFallback(function['pythonName']))
     return lines
 
-  def _writeListKinds(self) -> List[str]:
+  def _writeListSpecializations(self) -> List[str]:
     """
     Gives the lines at the end of the file that make the class of each
     specialization of a list holding the class, and collect it in 'QList'.
@@ -1518,7 +1518,7 @@ class ClassText:
     viewer = self.getViewer()
     generator = viewer.getRitualGenerator()
     className, lines = viewer.getClassName(), []  # type: str, List[str]
-    for listed in generator.getOwnListKinds():
+    for listed in generator.getOwnListSpecializations():
       if listed['crossing'] == 'enum':
         #  Made in the class body, right under the enum; see
         #  '_writeNames'.
@@ -1532,9 +1532,9 @@ class ClassText:
         element = '%s[%s]' % (inner['container'], element)
         shownName = listed['element']
       lines.extend(('', ''))
-      lines.extend(self._writeKind(
+      lines.extend(self._writeSpecialization(
           generator, listed, shownName, element, ''))
-    for mapped in generator.getOwnMapKinds():
+    for mapped in generator.getOwnMapSpecializations():
       names = generator.getMapNames(mapped)
       rituals = {
           plan['mapRole']: plan['ritualName']
@@ -1559,7 +1559,12 @@ class ClassText:
           #  class of another file, or an enum of one: brought in here.
           top = holds if crossing != 'enum' else holds.rpartition('::')[0]
           if top != className:
-            line = self._writeBringing(top.partition('::')[0], '')
+            #  'getImportName' finds what to bring in for the whole name:
+            #  the outer class of a nested one, the namespace object of
+            #  one inside a namespace, as 'QtPrivate' for
+            #  'QtPrivate::QSlotObjectBase'. Its first word alone may be
+            #  a namespace, which the tree has no class of.
+            line = self._writeBringing(top, '')
             if line not in brought:
               brought.append(line)
           spelled.append(holds.replace('::', '.'))
@@ -1571,7 +1576,7 @@ class ClassText:
       lines.extend(('', ''))
       lines.extend(self._wrapWords(infoSpec, '#  '))
       lines.extend(brought)
-      lines.append('%s%s.createKind(' % (
+      lines.append('%s%s.createSpecialization(' % (
           ''.join('%s = ' % name for name in names), pattern))
       lines.append("    %s, %s, '%s'," % (
           spelled[0], spelled[1], mapped['valueSide']['crossing']))
@@ -1584,7 +1589,7 @@ class ClassText:
       lines.append(')')
     return lines
 
-  def _writeKind(
+  def _writeSpecialization(
       self,
       generator: Any,
       listed: Record,
@@ -1605,7 +1610,7 @@ class ClassText:
       The 'RitualGenerator' that wrote the rituals of the kind.
 
     listed : Record
-      The kind, as 'ListExpert.findListKind' describes it.
+      The kind, as 'ListExpert.findListSpecialization' describes it.
 
     shownName : str
       The class or enum the list holds as Qt writes it.
@@ -1634,7 +1639,7 @@ class ClassText:
     if names:
       infoSpec = """%s Qt has a name of its own for it.""" % infoSpec
     lines = self._wrapWords(infoSpec, '%s#  ' % indent)
-    lines.append('%s%s%s.createKind(' % (indent, ''.join(
+    lines.append('%s%s%s.createSpecialization(' % (indent, ''.join(
         '%s = ' % name for name in names), container))
     lines.append("%s    %s, '%s'," % (indent, element, listed['crossing']))
     if names:
@@ -1842,7 +1847,7 @@ class ClassText:
     heading = self._getHeading()
     imports = self._writeImports()
     body = self._getClassLines()
-    lists = self._writeListKinds()
+    lists = self._writeListSpecializations()
     #  The body of an abstract method is its docstring alone, so what its
     #  plan noted it would need, as 'ctypes' for a number Qt changes, may
     #  be needed nowhere: such a module is not brought in.

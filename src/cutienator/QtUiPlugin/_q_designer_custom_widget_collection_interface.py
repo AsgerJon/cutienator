@@ -147,7 +147,8 @@ class QDesignerCustomWidgetCollectionInterface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QDesignerCustomWidgetCollectionInterface, lambda: Rituals.callFrom(
             'QtUiPlugin',
-            'ritual_ZN40QDesignerCustomWidgetCollectionInterfaceC1Ev'))
+            'ritual_ZN40QDesignerCustomWidgetCollectionInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

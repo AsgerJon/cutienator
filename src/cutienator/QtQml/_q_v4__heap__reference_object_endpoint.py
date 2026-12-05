@@ -199,7 +199,9 @@ class ReferenceObjectEndpoint(QQmlNotifierEndpoint):
     self._noteCreation(ReferenceObjectEndpoint, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap23ReferenceObjectEndpointC1EPNS0_15ReferenceObje'
-        'ctE', self._addressOf(reference)))
+        'ctE',
+        self._addressOf(reference),
+    ))
 
   @overload(THIS)
   def __init__(self, other: ReferenceObjectEndpoint) -> None:
@@ -223,7 +225,8 @@ class ReferenceObjectEndpoint(QQmlNotifierEndpoint):
     #      QV4::Heap::ReferenceObjectEndpoint &other)
     self._noteCreation(ReferenceObjectEndpoint, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap23ReferenceObjectEndpointC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

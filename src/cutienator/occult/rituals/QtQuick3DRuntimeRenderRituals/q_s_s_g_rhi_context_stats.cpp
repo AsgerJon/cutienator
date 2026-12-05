@@ -225,3 +225,27 @@ void ritual_set_19QSSGRhiContextStats8layerKey(
     QSSGRenderLayer *value) {
   self->layerKey = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderlayer_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QSSGRenderLayer *>
+//      QSSGRhiContextStats::dynamicDataSources
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderLayer *> *ritual_get_19QSSGRhiContextStats18dynamicDataSources(
+    QSSGRhiContextStats *self) {
+  return &self->dynamicDataSources;
+}
+
+//  writes the data member QSet<QSSGRenderLayer *>
+//      QSSGRhiContextStats::dynamicDataSources
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats18dynamicDataSources(
+    QSSGRhiContextStats *self,
+    const QSet<QSSGRenderLayer *> *value) {
+  self->dynamicDataSources = *value;
+}

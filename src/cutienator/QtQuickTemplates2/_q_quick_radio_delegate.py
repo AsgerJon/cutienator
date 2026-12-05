@@ -125,7 +125,8 @@ class QQuickRadioDelegate(QQuickItemDelegate):
     #  QString QQuickRadioDelegate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN19QQuickRadioDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,7 +251,8 @@ class QQuickRadioDelegate(QQuickItemDelegate):
     self._noteCreation(QQuickRadioDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN19QQuickRadioDelegateC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

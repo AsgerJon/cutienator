@@ -136,7 +136,8 @@ class QDeclarativeGeoAddress(QObject):
     #      n)
     return Rituals.callFrom(
         'QtPositioningQuick', 'ritual_ZN22QDeclarativeGeoAddress2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -689,7 +690,8 @@ class QDeclarativeGeoAddress(QObject):
     self._noteCreation(QDeclarativeGeoAddress, lambda: Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN22QDeclarativeGeoAddressC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGeoAddress)
   @overload(QGeoAddress, QObject)
@@ -723,7 +725,8 @@ class QDeclarativeGeoAddress(QObject):
     self._noteCreation(QDeclarativeGeoAddress, lambda: Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN22QDeclarativeGeoAddressC1ERK11QGeoAddressP7QObject',
-        self._valueOf(address), self._addressOf(parent, 'QObject')))
+        self._valueOf(address), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,7 +136,8 @@ class QQuickPathQuad(QQuickCurve):
     #  QString QQuickPathQuad::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickPathQuad2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +378,8 @@ class QQuickPathQuad(QQuickCurve):
     #  QQuickPathQuad::QQuickPathQuad(QObject *parent)
     self._noteCreation(QQuickPathQuad, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickPathQuadC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

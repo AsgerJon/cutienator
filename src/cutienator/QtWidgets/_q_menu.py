@@ -152,8 +152,9 @@ class QMenu(QWidget):
     """
     #  QString QMenu::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN5QMenu2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN5QMenu2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QAction)
@@ -181,7 +182,8 @@ class QMenu(QWidget):
     #  QMenu *QMenu::menuInAction(const QAction *action)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN5QMenu12menuInActionEPK7QAction',
-        CuteMixin._addressOf(action))
+        CuteMixin._addressOf(action),
+    )
     return QMenu._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,7 +669,8 @@ class QMenu(QWidget):
     """
     #  QMenu::QMenu(QWidget *parent)
     self._noteCreation(QMenu, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN5QMenuC1EP7QWidget', self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN5QMenuC1EP7QWidget', self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -691,8 +694,9 @@ class QMenu(QWidget):
     """
     #  QMenu::QMenu(const QString &title, QWidget *parent)
     self._noteCreation(QMenu, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN5QMenuC1ERK7QStringP7QWidget', title,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN5QMenuC1ERK7QStringP7QWidget',
+        title, self._addressOf(parent),
+    ))
 
   @overload(QMenuPrivate)
   @overload(QMenuPrivate, QWidget)
@@ -722,7 +726,8 @@ class QMenu(QWidget):
     #  QMenu::QMenu(QMenuPrivate &dd, QWidget *parent)
     self._noteCreation(QMenu, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN5QMenuC1ER12QMenuPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1367,7 +1372,8 @@ class QMenu(QWidget):
         'QtWidgets',
         'ritual_ZN5QMenu4execERK5QListIP7QActionERK6QPointS2_P7QWidget',
         CuteMixin._valueOf(actions), CuteMixin._valueOf(pos),
-        CuteMixin._addressOf(at), CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(at), CuteMixin._addressOf(parent),
+    )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 

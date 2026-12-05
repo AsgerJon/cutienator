@@ -471,6 +471,146 @@
     "ritual_qset_add_QByteArray": ["nothing", "address", "address"],
     "ritual_qset_size_QByteArray": ["long long", "address"],
     "ritual_qset_at_QByteArray": ["address", "address", "long long"],
-    "ritual_qset_drop_QByteArray": ["nothing", "address"]
+    "ritual_qset_drop_QByteArray": ["nothing", "address"],
+    "ritual_map_make_QHash_QByteArray_QByteArray": ["address"],
+    "ritual_map_put_QHash_QByteArray_QByteArray": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QByteArray_QByteArray": ["long long", "address"],
+    "ritual_map_key_QHash_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QByteArray_QByteArray": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QByteArray_QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QByteArray_QByteArray": ["nothing", "address"],
+    "ritual_map_make_QMultiHash_quint16_QByteArray": ["address"],
+    "ritual_map_put_QMultiHash_quint16_QByteArray": [
+      "nothing", "address", "unsigned short", "address"
+    ],
+    "ritual_map_size_QMultiHash_quint16_QByteArray": ["long long", "address"],
+    "ritual_map_key_QMultiHash_quint16_QByteArray": [
+      "unsigned short", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_quint16_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_quint16_QByteArray": [
+      "bool", "address", "unsigned short"
+    ],
+    "ritual_map_get_QMultiHash_quint16_QByteArray": [
+      "address", "address", "unsigned short"
+    ],
+    "ritual_map_drop_QMultiHash_quint16_QByteArray": ["nothing", "address"],
+    "ritual_map_make_QMultiHash_QByteArray_QByteArray": ["address"],
+    "ritual_map_put_QMultiHash_QByteArray_QByteArray": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMultiHash_QByteArray_QByteArray": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiHash_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QByteArray_QByteArray": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMultiHash_QByteArray_QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMultiHash_QByteArray_QByteArray": [
+      "nothing", "address"
+    ],
+    "ritual_map_make_QMultiMap_QByteArray_QByteArray": ["address"],
+    "ritual_map_put_QMultiMap_QByteArray_QByteArray": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMultiMap_QByteArray_QByteArray": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiMap_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMultiMap_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiMap_QByteArray_QByteArray": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMultiMap_QByteArray_QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMultiMap_QByteArray_QByteArray": ["nothing", "address"],
+    "ritual_map_make_QMap_QByteArray_QByteArray": ["address"],
+    "ritual_map_put_QMap_QByteArray_QByteArray": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMap_QByteArray_QByteArray": ["long long", "address"],
+    "ritual_map_key_QMap_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QByteArray_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QByteArray_QByteArray": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMap_QByteArray_QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMap_QByteArray_QByteArray": ["nothing", "address"],
+    "ritual_map_make_QHash_QByteArray_bool": ["address"],
+    "ritual_map_put_QHash_QByteArray_bool": [
+      "nothing", "address", "address", "bool"
+    ],
+    "ritual_map_size_QHash_QByteArray_bool": ["long long", "address"],
+    "ritual_map_key_QHash_QByteArray_bool": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_bool": [
+      "bool", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QByteArray_bool": ["bool", "address", "address"],
+    "ritual_map_get_QHash_QByteArray_bool": ["bool", "address", "address"],
+    "ritual_map_drop_QHash_QByteArray_bool": ["nothing", "address"],
+    "ritual_map_make_QHash_QByteArray_int": ["address"],
+    "ritual_map_put_QHash_QByteArray_int": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_map_size_QHash_QByteArray_int": ["long long", "address"],
+    "ritual_map_key_QHash_QByteArray_int": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_int": ["int", "address", "long long"],
+    "ritual_map_has_QHash_QByteArray_int": ["bool", "address", "address"],
+    "ritual_map_get_QHash_QByteArray_int": ["int", "address", "address"],
+    "ritual_map_drop_QHash_QByteArray_int": ["nothing", "address"],
+    "ritual_map_make_QMultiMap_QString_QByteArray": ["address"],
+    "ritual_map_put_QMultiMap_QString_QByteArray": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_map_size_QMultiMap_QString_QByteArray": ["long long", "address"],
+    "ritual_map_key_QMultiMap_QString_QByteArray": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_value_QMultiMap_QString_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiMap_QString_QByteArray": [
+      "bool", "address", "text"
+    ],
+    "ritual_map_get_QMultiMap_QString_QByteArray": [
+      "address", "address", "text"
+    ],
+    "ritual_map_drop_QMultiMap_QString_QByteArray": ["nothing", "address"]
   }
 }

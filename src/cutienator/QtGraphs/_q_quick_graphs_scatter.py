@@ -320,7 +320,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
       #  QQuickGraphsScatter::ChangeItem::ChangeItem()
       self._noteCreation(
           QQuickGraphsScatter.ChangeItem, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN19QQuickGraphsScatter10ChangeItemC1Ev'))
+              'QtGraphs', 'ritual_ZN19QQuickGraphsScatter10ChangeItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsScatter.ChangeItem) -> None:
@@ -346,7 +347,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
           QQuickGraphsScatter.ChangeItem, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsScatter10ChangeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,7 +374,7 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   #  QQuickGraphsScatter::ChangeItem, which 'QList[ChangeItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQuickGraphsScatter::ChangeItem.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeItem, 'value',
       make='ritual_list_make_QQuickGraphsScatter__ChangeItem',
       add='ritual_list_add_QQuickGraphsScatter__ChangeItem',
@@ -630,7 +632,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
       self._noteCreation(
           QQuickGraphsScatter.InsertRemoveRecord, lambda: Rituals.callFrom(
               'QtGraphs',
-              'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1Ev'))
+              'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1Ev',
+          ))
 
     @overload(bool, int, int, QAbstract3DSeries)
     @overload(bool, int, int, NoneType)
@@ -673,8 +676,9 @@ class QQuickGraphsScatter(QQuickGraphsItem):
           QQuickGraphsScatter.InsertRemoveRecord, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1EbxxP17Q'
-              'Abstract3DSeries', isInsert, startIndex, count,
-              self._addressOf(series)))
+              'Abstract3DSeries',
+              isInsert, startIndex, count, self._addressOf(series),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -703,7 +707,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
           QQuickGraphsScatter.InsertRemoveRecord, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsScatter18InsertRemoveRecordC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -729,7 +734,7 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   #  QQuickGraphsScatter::InsertRemoveRecord, which
   #  'QList[InsertRemoveRecord]' gives. It is made here, so that there is one
   #  as soon as there can be a QQuickGraphsScatter::InsertRemoveRecord.
-  QList.createKind(
+  QList.createSpecialization(
       InsertRemoveRecord, 'value',
       make='ritual_list_make_QQuickGraphsScatter__InsertRemoveRecord',
       add='ritual_list_add_QQuickGraphsScatter__InsertRemoveRecord',
@@ -1189,8 +1194,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
       #  QQuickGraphsScatter::ScatterModel::ScatterModel()
       self._noteCreation(
           QQuickGraphsScatter.ScatterModel, lambda: Rituals.callFrom(
-              'QtGraphs',
-              'ritual_ZN19QQuickGraphsScatter12ScatterModelC1Ev'))
+              'QtGraphs', 'ritual_ZN19QQuickGraphsScatter12ScatterModelC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsScatter.ScatterModel) -> None:
@@ -1216,7 +1221,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
           QQuickGraphsScatter.ScatterModel, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsScatter12ScatterModelC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1242,7 +1248,7 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   #  QQuickGraphsScatter::ScatterModel, which 'QList[ScatterModel]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QQuickGraphsScatter::ScatterModel.
-  QList.createKind(
+  QList.createSpecialization(
       ScatterModel, 'address',
       make='ritual_list_make_QQuickGraphsScatter__ScatterModel_ptr',
       add='ritual_list_add_QQuickGraphsScatter__ScatterModel_ptr',
@@ -1437,8 +1443,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
       #  QQuickGraphsScatter::SplineVertex::SplineVertex()
       self._noteCreation(
           QQuickGraphsScatter.SplineVertex, lambda: Rituals.callFrom(
-              'QtGraphs',
-              'ritual_ZN19QQuickGraphsScatter12SplineVertexC1Ev'))
+              'QtGraphs', 'ritual_ZN19QQuickGraphsScatter12SplineVertexC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsScatter.SplineVertex) -> None:
@@ -1464,7 +1470,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
           QQuickGraphsScatter.SplineVertex, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsScatter12SplineVertexC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1530,7 +1537,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     #  QString QQuickGraphsScatter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN19QQuickGraphsScatter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QScatter3DSeries)
@@ -1567,7 +1575,9 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsScatter16appendSeriesFuncEP16QQmlListProper'
-        'tyI16QScatter3DSeriesEPS1_', list, CuteMixin._addressOf(series))
+        'tyI16QScatter3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
 
   @staticmethod
   @overload(int)
@@ -1594,7 +1604,9 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     return Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsScatter15countSeriesFuncEP16QQmlListPropert'
-        'yI16QScatter3DSeriesE', list)
+        'yI16QScatter3DSeriesE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1634,7 +1646,9 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     address = Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsScatter12atSeriesFuncEP16QQmlListPropertyI1'
-        '6QScatter3DSeriesEx', list, index)
+        '6QScatter3DSeriesEx',
+        list, index,
+    )
     from . import QScatter3DSeries
     return QScatter3DSeries._cuteAt(address)
 
@@ -1663,7 +1677,9 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsScatter15clearSeriesFuncEP16QQmlListPropert'
-        'yI16QScatter3DSeriesE', list)
+        'yI16QScatter3DSeriesE',
+        list,
+    )
 
   @staticmethod
   def invalidSelectionIndex() -> int:
@@ -1676,7 +1692,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     #  qsizetype QQuickGraphsScatter::invalidSelectionIndex()
     return Rituals.callFrom(
         'QtGraphs',
-        'ritual_ZN19QQuickGraphsScatter21invalidSelectionIndexEv')
+        'ritual_ZN19QQuickGraphsScatter21invalidSelectionIndexEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2683,7 +2700,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     #  QQuickGraphsScatter::QQuickGraphsScatter(QQuickItem *parent)
     self._noteCreation(QQuickGraphsScatter, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN19QQuickGraphsScatterC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

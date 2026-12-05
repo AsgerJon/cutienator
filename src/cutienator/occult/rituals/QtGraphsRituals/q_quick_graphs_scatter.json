@@ -460,6 +460,18 @@
     ],
     "ritual_set_19QQuickGraphsScatter21m_selectedSeriesColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter21m_insertRemoveRecords": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter21m_insertRemoveRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter15m_scatterGraphs": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter15m_scatterGraphs": [
+      "nothing", "address", "address"
     ]
   }
 }

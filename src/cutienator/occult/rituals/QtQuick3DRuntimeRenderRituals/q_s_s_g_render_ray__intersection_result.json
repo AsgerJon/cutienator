@@ -57,6 +57,19 @@
     ],
     "ritual_set_13QSSGRenderRay18IntersectionResult15sceneFaceNormal": [
       "nothing", "address", "address"
+    ],
+    "ritual_list_make_QSSGRenderRay__IntersectionResult": ["address"],
+    "ritual_list_add_QSSGRenderRay__IntersectionResult": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGRenderRay__IntersectionResult": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSSGRenderRay__IntersectionResult": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGRenderRay__IntersectionResult": [
+      "nothing", "address"
     ]
   }
 }

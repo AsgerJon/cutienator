@@ -190,8 +190,8 @@ class UpdateWorldBoundingVolumeJob(Qt3DCore.QAspectJob):
     self._noteCreation(
         UpdateWorldBoundingVolumeJob, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender6Render28UpdateWorldBoundingVolumeJobC1E'
-            'v'))
+            'ritual_ZN10Qt3DRender6Render28UpdateWorldBoundingVolumeJobC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

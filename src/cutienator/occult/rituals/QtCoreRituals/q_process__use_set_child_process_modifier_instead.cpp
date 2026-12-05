@@ -18,3 +18,25 @@ QProcess::Use_setChildProcessModifier_Instead *ritual_ZN8QProcess35Use_setChildP
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 #endif  // (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
+
+//  QProcess::Use_setChildProcessModifier_Instead::~Use_setChildProcessModifi
+//      er_Instead()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadD1Ev(
+    QProcess::Use_setChildProcessModifier_Instead *self) {
+  delete self;
+}
+
+#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))

@@ -28,6 +28,12 @@
     ],
     "ritual_ZN26QQuickGStreamerVideoSource23setQmlGstBinDescriptionE7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_26QQuickGStreamerVideoSource19m_pendingProperties": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickGStreamerVideoSource19m_pendingProperties": [
+      "nothing", "address", "address"
     ]
   }
 }

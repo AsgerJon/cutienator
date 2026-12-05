@@ -39,6 +39,37 @@
     "ritual_get_22QQStyleKitControlState13m_nestedState": ["int", "address"],
     "ritual_set_22QQStyleKitControlState13m_nestedState": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZNK22QQStyleKitControlState7controlEv": ["address", "address"],
+    "ritual_get_22QQStyleKitControlState20m_nestedStateObjects": [
+      "address", "address"
+    ],
+    "ritual_set_22QQStyleKitControlState20m_nestedStateObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_map_make_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "address"
+    ],
+    "ritual_map_put_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "address", "address", "int"
+    ],
+    "ritual_map_drop_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr": [
+      "nothing", "address"
     ]
   }
 }

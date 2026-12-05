@@ -269,7 +269,8 @@ class QScene2DData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Quick::QScene2DData::QScene2DData()
     self._noteCreation(QScene2DData, lambda: Rituals.callFrom(
-        'Qt3DQuickScene2D', 'ritual_ZN10Qt3DRender5Quick12QScene2DDataC1Ev'))
+        'Qt3DQuickScene2D', 'ritual_ZN10Qt3DRender5Quick12QScene2DDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScene2DData) -> None:
@@ -294,7 +295,8 @@ class QScene2DData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScene2DData, lambda: Rituals.callFrom(
         'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender5Quick12QScene2DDataC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

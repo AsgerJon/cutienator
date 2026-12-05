@@ -1305,7 +1305,8 @@ class DomGradient(CuteMixin, metaclass=MetaCute):
     """
     #  DomGradient::DomGradient()
     self._noteCreation(DomGradient, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN11DomGradientC1Ev'))
+        'QtDesigner', 'ritual_ZN11DomGradientC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -227,3 +227,77 @@ void ritual_set_9QConfFile9userPerms(QConfFile *self, bool value) {
 }
 
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(settings)
+
+//  reads the data member UnparsedSettingsMap QConfFile::unparsedIniSections
+extern "C" Q_DECL_EXPORT
+QMap<QSettingsKey, QByteArray> *ritual_get_9QConfFile19unparsedIniSections(
+    QConfFile *self) {
+  return &self->unparsedIniSections;
+}
+
+//  writes the data member UnparsedSettingsMap QConfFile::unparsedIniSections
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile19unparsedIniSections(
+    QConfFile *self,
+    const QMap<QSettingsKey, QByteArray> *value) {
+  self->unparsedIniSections = *value;
+}
+
+//  reads the data member ParsedSettingsMap QConfFile::originalKeys
+extern "C" Q_DECL_EXPORT
+QMap<QSettingsKey, QVariant> *ritual_get_9QConfFile12originalKeys(
+    QConfFile *self) {
+  return &self->originalKeys;
+}
+
+//  writes the data member ParsedSettingsMap QConfFile::originalKeys
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile12originalKeys(
+    QConfFile *self,
+    const QMap<QSettingsKey, QVariant> *value) {
+  self->originalKeys = *value;
+}
+
+//  reads the data member ParsedSettingsMap QConfFile::addedKeys
+extern "C" Q_DECL_EXPORT
+QMap<QSettingsKey, QVariant> *ritual_get_9QConfFile9addedKeys(
+    QConfFile *self) {
+  return &self->addedKeys;
+}
+
+//  writes the data member ParsedSettingsMap QConfFile::addedKeys
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile9addedKeys(
+    QConfFile *self,
+    const QMap<QSettingsKey, QVariant> *value) {
+  self->addedKeys = *value;
+}
+
+//  reads the data member ParsedSettingsMap QConfFile::removedKeys
+extern "C" Q_DECL_EXPORT
+QMap<QSettingsKey, QVariant> *ritual_get_9QConfFile11removedKeys(
+    QConfFile *self) {
+  return &self->removedKeys;
+}
+
+//  writes the data member ParsedSettingsMap QConfFile::removedKeys
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QConfFile11removedKeys(
+    QConfFile *self,
+    const QMap<QSettingsKey, QVariant> *value) {
+  self->removedKeys = *value;
+}
+
+#endif  // QT_CONFIG(settings)

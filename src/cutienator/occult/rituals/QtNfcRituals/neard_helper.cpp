@@ -179,3 +179,78 @@ void ritual_ZN11NeardHelper17interfacesRemovedERK15QDBusObjectPathRK5QListI7QStr
 }
 
 #endif  // QT_CONFIG(neard)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(neard)
+
+//  void *NeardHelper::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN11NeardHelper11qt_metacastEPKc(
+    NeardHelper *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int NeardHelper::qt_metacall(QMetaObject::Call a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN11NeardHelper11qt_metacallEN11QMetaObject4CallEiPPv(
+    NeardHelper *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  void NeardHelper::interfacesAdded(const QDBusObjectPath &a0,
+//      InterfaceList a1)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11NeardHelper15interfacesAddedERK15QDBusObjectPath4QMapI7QStringS3_IS4_8QVariantEE(
+    NeardHelper *self,
+    const QDBusObjectPath *a0,
+    const InterfaceList *a1) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "NeardHelper")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "interfacesAdded(const QDBusObjectPath &,InterfaceList)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "interfacesAdded(const QDBusObjectPath &,InterfaceList)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(a0)),
+      const_cast<void *>(static_cast<const void *>(a1)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+//  reads the data member
+//      QtNfcPrivate::OrgFreedesktopDBusObjectManagerInterface *
+//      NeardHelper::m_dbusObjectManager
+extern "C" Q_DECL_EXPORT
+QtNfcPrivate::OrgFreedesktopDBusObjectManagerInterface *ritual_get_11NeardHelper19m_dbusObjectManager(
+    NeardHelper *self) {
+  return self->m_dbusObjectManager;
+}
+
+//  writes the data member
+//      QtNfcPrivate::OrgFreedesktopDBusObjectManagerInterface *
+//      NeardHelper::m_dbusObjectManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_11NeardHelper19m_dbusObjectManager(
+    NeardHelper *self,
+    QtNfcPrivate::OrgFreedesktopDBusObjectManagerInterface *value) {
+  self->m_dbusObjectManager = value;
+}
+
+#endif  // QT_CONFIG(neard)

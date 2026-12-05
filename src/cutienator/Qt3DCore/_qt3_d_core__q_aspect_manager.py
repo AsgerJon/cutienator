@@ -144,7 +144,8 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
     #      n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore14QAspectManager2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -648,14 +649,11 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
     """
     #  QList<QNode *> Qt3DCore::QAspectManager::lookupNodes(const
     #      QList<QNodeId> &ids) const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK8Qt3DCore14QAspectManager11lookupNodesERK5QListINS_7QNod'
-        'eIdEE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK8Qt3DCore14QAspectManager11lookupNodesERK5QListINS'
-          '_7QNodeIdEE')
-    address = self.uglySide.call(ritual, self._valueOf(ids))
+        'eIdEE',
+        self._valueOf(ids),
+    )
     return QList[Qt3DCore.QNode]._cuteOwning(address)
 
   def scene(self) -> Optional[Qt3DCore.QScene]:
@@ -1039,7 +1037,8 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
     self._noteCreation(QAspectManager, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore14QAspectManagerC1EPNS_13QAspectEngineE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

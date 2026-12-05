@@ -68,3 +68,14 @@ void ritual_set_19QQmlJSOptimizations14RegisterAccess15trackedRegister(
     int value) {
   self->trackedRegister = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSOptimizations::RegisterAccess::~RegisterAccess()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQmlJSOptimizations14RegisterAccessD1Ev(
+    QQmlJSOptimizations::RegisterAccess *self) {
+  delete self;
+}

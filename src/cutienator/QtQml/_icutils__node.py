@@ -209,7 +209,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     """
     #  icutils::Node::Node()
     self._noteCreation(Node, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN7icutils4NodeC1Ev'))
+        'QtQml', 'ritual_ZN7icutils4NodeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: Node) -> None:
@@ -228,7 +229,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     """
     #  icutils::Node::Node(const Node &a0)
     self._noteCreation(Node, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN7icutils4NodeC1ERKS0_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN7icutils4NodeC1ERKS0_', self._valueOf(a0),
+    ))
 
   @overload(int)
   def __init__(self, s: int) -> None:
@@ -246,7 +248,8 @@ class Node(CuteMixin, metaclass=MetaCute):
     """
     #  icutils::Node::Node(IndexType s)
     self._noteCreation(Node, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN7icutils4NodeC1Em', s))
+        'QtQml', 'ritual_ZN7icutils4NodeC1Em', s,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

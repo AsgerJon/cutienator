@@ -227,7 +227,8 @@ class QSpriteSheetItemPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DExtras::QSpriteSheetItemPrivate::QSpriteSheetItemPrivate()
     self._noteCreation(QSpriteSheetItemPrivate, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras23QSpriteSheetItemPrivateC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras23QSpriteSheetItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

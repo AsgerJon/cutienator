@@ -135,3 +135,13 @@ void ritual_drop_QSizePolicy_Bits__QSizePolicy_Bits(
     QSizePolicy::Bits *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSizePolicy::Bits::~Bits()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QSizePolicy4BitsD1Ev(QSizePolicy::Bits *self) {
+  delete self;
+}

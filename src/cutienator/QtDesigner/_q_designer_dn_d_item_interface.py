@@ -281,7 +281,8 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerDnDItemInterface::QDesignerDnDItemInterface()
     self._noteCreation(QDesignerDnDItemInterface, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN25QDesignerDnDItemInterfaceC1Ev'))
+        'QtDesigner', 'ritual_ZN25QDesignerDnDItemInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +309,7 @@ class QDesignerDnDItemInterface(CuteMixin, metaclass=MetaCute):
 #  QDesignerDnDItemInterface, which 'QList[QDesignerDnDItemInterface]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QDesignerDnDItemInterface.
-QList.createKind(
+QList.createSpecialization(
     QDesignerDnDItemInterface, 'address',
     make='ritual_list_make_QDesignerDnDItemInterface_ptr',
     add='ritual_list_add_QDesignerDnDItemInterface_ptr',

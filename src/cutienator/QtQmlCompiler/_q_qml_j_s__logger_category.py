@@ -278,7 +278,8 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::LoggerCategory::LoggerCategory()
     self._noteCreation(LoggerCategory, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlJS14LoggerCategoryC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS14LoggerCategoryC1Ev',
+    ))
 
   @overload(str, str, str, QQmlSA.WarningSeverity)
   @overload(str, str, str, QQmlSA.WarningSeverity, Essentiality)
@@ -324,8 +325,9 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(LoggerCategory, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJS14LoggerCategoryC1ERK7QStringS3_S3_N6QQmlSA15Warni'
-        'ngSeverityENS0_12EssentialityE', name, settingsName, description,
-        severity.value, essentiality.value))
+        'ngSeverityENS0_12EssentialityE',
+        name, settingsName, description, severity.value, essentiality.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: LoggerCategory) -> None:
@@ -347,7 +349,8 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::LoggerCategory::LoggerCategory(const LoggerCategory &a0)
     self._noteCreation(LoggerCategory, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJS14LoggerCategoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +393,7 @@ class LoggerCategory(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlJS::LoggerCategory>': the list of QQmlJS::LoggerCategory,
 #  which 'QList[LoggerCategory]' gives. It is made here, so that there is one
 #  as soon as there can be a QQmlJS::LoggerCategory.
-QList.createKind(
+QList.createSpecialization(
     LoggerCategory, 'value',
     make='ritual_list_make_QQmlJS__LoggerCategory',
     add='ritual_list_add_QQmlJS__LoggerCategory',

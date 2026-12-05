@@ -95,3 +95,79 @@ void ritual_set_22QPixmapStyleDescriptor9tileRules(
     const QTileRules *value) {
   self->tileRules = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>:
+//      QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>()
+extern "C" Q_DECL_EXPORT
+QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *ritual_map_make_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor() {
+  return new QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>();
+}
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>:
+//      insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor(
+    QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *self,
+    QPixmapStyle::ControlDescriptor key,
+    const QPixmapStyleDescriptor *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>: size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor(
+    const QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *self) {
+  return self->size();
+}
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>: the key
+//      at a place
+extern "C" Q_DECL_EXPORT
+QPixmapStyle::ControlDescriptor ritual_map_key_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor(
+    const QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>: the value
+//      at a place
+extern "C" Q_DECL_EXPORT
+QPixmapStyleDescriptor *ritual_map_value_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor(
+    const QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *self,
+    long long index) {
+  return new QPixmapStyleDescriptor(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor(
+    const QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *self,
+    QPixmapStyle::ControlDescriptor key) {
+  return self->contains(key);
+}
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>:
+//      value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QPixmapStyleDescriptor *ritual_map_get_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor(
+    const QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *self,
+    QPixmapStyle::ControlDescriptor key) {
+  return new QPixmapStyleDescriptor(self->value(key));
+}
+
+//  QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QPixmapStyle__ControlDescriptor_QPixmapStyleDescriptor(
+    QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *self) {
+  delete self;
+}

@@ -154,7 +154,8 @@ class QClearBuffers(Qt3DRender.QFrameGraphNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QClearBuffers2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,7 +449,8 @@ class QClearBuffers(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QClearBuffers, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QClearBuffersC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QClearBuffersPrivate'])
   @overload(WAIT['Qt3DRender.QClearBuffersPrivate'], Qt3DCore.QNode)
@@ -482,7 +484,9 @@ class QClearBuffers(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QClearBuffers, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QClearBuffersC1ERNS_20QClearBuffersPrivateE'
-        'PN8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'PN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

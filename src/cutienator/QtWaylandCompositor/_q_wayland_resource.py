@@ -183,7 +183,8 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandResource::QWaylandResource()
     self._noteCreation(QWaylandResource, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN16QWaylandResourceC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN16QWaylandResourceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWaylandResource) -> None:
@@ -204,7 +205,8 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
     #  QWaylandResource::QWaylandResource(const QWaylandResource &other)
     self._noteCreation(QWaylandResource, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN16QWaylandResourceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -227,7 +229,9 @@ class QWaylandResource(CuteMixin, metaclass=MetaCute):
     #  QWaylandResource::QWaylandResource(wl_resource *resource)
     self._noteCreation(QWaylandResource, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN16QWaylandResourceC1EP11wl_resource', resource))
+        'ritual_ZN16QWaylandResourceC1EP11wl_resource',
+        resource,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

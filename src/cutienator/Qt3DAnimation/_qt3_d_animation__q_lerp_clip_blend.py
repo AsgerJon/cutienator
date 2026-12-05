@@ -125,7 +125,8 @@ class QLerpClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation14QLerpClipBlend2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +354,8 @@ class QLerpClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     self._noteCreation(QLerpClipBlend, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation14QLerpClipBlendC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DAnimation.QLerpClipBlendPrivate'])
   @overload(WAIT['Qt3DAnimation.QLerpClipBlendPrivate'], Qt3DCore.QNode)
@@ -387,8 +389,9 @@ class QLerpClipBlend(Qt3DAnimation.QAbstractClipBlendNode):
     self._noteCreation(QLerpClipBlend, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation14QLerpClipBlendC1ERNS_21QLerpClipBlendPri'
-        'vateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'vateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

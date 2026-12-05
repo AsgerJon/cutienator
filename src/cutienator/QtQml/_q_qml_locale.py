@@ -105,7 +105,7 @@ class QQmlLocale(QLocale):
   #  Qt's 'QList<QQmlLocale::DayOfWeek>': the list of QQmlLocale::DayOfWeek,
   #  which 'QList[DayOfWeek]' gives. It is made here, so that there is one as
   #  soon as there can be a QQmlLocale::DayOfWeek.
-  QList.createKind(
+  QList.createSpecialization(
       DayOfWeek, 'enum',
       make='ritual_list_make_QQmlLocale__DayOfWeek',
       add='ritual_list_add_QQmlLocale__DayOfWeek',
@@ -143,7 +143,8 @@ class QQmlLocale(QLocale):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN10QQmlLocale6localeEPN3QV415ExecutionEngineERK7QString',
-        CuteMixin._addressOf(engine), localeName)
+        CuteMixin._addressOf(engine), localeName,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -170,7 +171,9 @@ class QQmlLocale(QLocale):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN10QQmlLocale27registerStringLocaleCompareEPN3QV415Executi'
-        'onEngineE', CuteMixin._addressOf(engine))
+        'onEngineE',
+        CuteMixin._addressOf(engine),
+    )
 
   @staticmethod
   @overload(
@@ -221,8 +224,10 @@ class QQmlLocale(QLocale):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN10QQmlLocale20method_localeCompareEPKN3QV414FunctionObjec'
-        'tEPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'tEPKNS0_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,7 +290,8 @@ class QQmlLocale(QLocale):
     """
     #  QQmlLocale::QQmlLocale()
     self._noteCreation(QQmlLocale, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN10QQmlLocaleC1Ev'))
+        'QtQml', 'ritual_ZN10QQmlLocaleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlLocale) -> None:
@@ -304,7 +310,8 @@ class QQmlLocale(QLocale):
     """
     #  QQmlLocale::QQmlLocale(const QQmlLocale &other)
     self._noteCreation(QQmlLocale, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN10QQmlLocaleC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN10QQmlLocaleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

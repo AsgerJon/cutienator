@@ -176,7 +176,8 @@ class QQmlScriptData(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlScriptData::QQmlScriptData()
     self._noteCreation(QQmlScriptData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlScriptDataC1Ev'))
+        'QtQml', 'ritual_ZN14QQmlScriptDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

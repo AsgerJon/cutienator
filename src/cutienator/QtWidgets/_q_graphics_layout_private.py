@@ -287,7 +287,8 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
     """
     #  QGraphicsLayoutPrivate::QGraphicsLayoutPrivate()
     self._noteCreation(QGraphicsLayoutPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QGraphicsLayoutPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN22QGraphicsLayoutPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsLayoutPrivate) -> None:
@@ -310,7 +311,8 @@ class QGraphicsLayoutPrivate(QGraphicsLayoutItemPrivate):
     #      QGraphicsLayoutPrivate &other)
     self._noteCreation(QGraphicsLayoutPrivate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsLayoutPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

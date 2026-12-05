@@ -192,7 +192,8 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QEGLIntegration.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface7Private15QEGLIntegration8TypeInfoC1E'
-          'v'))
+          'v',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QEGLIntegration.TypeInfo) -> None:
@@ -218,7 +219,9 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QEGLIntegration.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface7Private15QEGLIntegration8TypeInfoC1E'
-          'RKS2_', self._valueOf(other)))
+          'RKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,7 +362,8 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeInterface::Private::QEGLIntegration::QEGLIntegration()
     self._noteCreation(QEGLIntegration, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QNativeInterface7Private15QEGLIntegrationC1Ev'))
+        'QtGui', 'ritual_ZN16QNativeInterface7Private15QEGLIntegrationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

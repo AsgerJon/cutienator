@@ -27,6 +27,17 @@
     "ritual_get_20QPrivateLinearBuffer8capacity": ["size_t", "address"],
     "ritual_set_20QPrivateLinearBuffer8capacity": [
       "nothing", "address", "size_t"
+    ],
+    "ritual_ZN20QPrivateLinearBuffer9makeSpaceEmNS_12FreeSpacePosE": [
+      "nothing", "address", "size_t", "int"
+    ],
+    "ritual_get_20QPrivateLinearBuffer5first": ["address", "address"],
+    "ritual_set_20QPrivateLinearBuffer5first": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPrivateLinearBuffer3buf": ["address", "address"],
+    "ritual_set_20QPrivateLinearBuffer3buf": [
+      "nothing", "address", "address"
     ]
   }
 }

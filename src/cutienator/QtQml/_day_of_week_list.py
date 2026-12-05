@@ -155,7 +155,8 @@ class DayOfWeekList(CuteMixin, metaclass=MetaCute):
     """
     #  DayOfWeekList::DayOfWeekList()
     self._noteCreation(DayOfWeekList, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13DayOfWeekListC1Ev'))
+        'QtQml', 'ritual_ZN13DayOfWeekListC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DayOfWeekList) -> None:
@@ -174,7 +175,8 @@ class DayOfWeekList(CuteMixin, metaclass=MetaCute):
     """
     #  DayOfWeekList::DayOfWeekList(const DayOfWeekList &other)
     self._noteCreation(DayOfWeekList, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13DayOfWeekListC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN13DayOfWeekListC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,7 +150,8 @@ class QDeclarativeCircleMapItem(QDeclarativeGeoMapItemBase):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN25QDeclarativeCircleMapItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,7 +542,8 @@ class QDeclarativeCircleMapItem(QDeclarativeGeoMapItemBase):
     #      *parent)
     self._noteCreation(QDeclarativeCircleMapItem, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN25QDeclarativeCircleMapItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

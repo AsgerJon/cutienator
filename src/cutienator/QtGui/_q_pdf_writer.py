@@ -147,8 +147,9 @@ class QPdfWriter(QObject, QPagedPaintDevice):
     """
     #  QString QPdfWriter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QPdfWriter2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN10QPdfWriter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,7 +590,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
     """
     #  QPdfWriter::QPdfWriter(const QString &filename)
     self._noteCreation(QPdfWriter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QPdfWriterC1ERK7QString', filename))
+        'QtGui', 'ritual_ZN10QPdfWriterC1ERK7QString', filename,
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -610,7 +612,8 @@ class QPdfWriter(QObject, QPagedPaintDevice):
     #  QPdfWriter::QPdfWriter(QIODevice *device)
     self._noteCreation(QPdfWriter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QPdfWriterC1EP9QIODevice',
-        self._addressOf(device)))
+        self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

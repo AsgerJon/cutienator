@@ -174,10 +174,9 @@ class QAudioDevices(QPlatformAudioDevices):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QtPipeWire::QAudioDevices::findAudioInputs() const
-    ritual = 'ritual_ZNK10QtPipeWire13QAudioDevices15findAudioInputsEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK10QtPipeWire13QAudioDevices15findAudioInputsEv'
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call(
+        'ritual_ZNK10QtPipeWire13QAudioDevices15findAudioInputsEv',
+    )
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -197,11 +196,9 @@ class QAudioDevices(QPlatformAudioDevices):
     """
     #  QList<QAudioDevice> QtPipeWire::QAudioDevices::findAudioOutputs()
     #      const
-    ritual = 'ritual_ZNK10QtPipeWire13QAudioDevices16findAudioOutputsEv'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK10QtPipeWire13QAudioDevices16findAudioOutputsEv')
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call(
+        'ritual_ZNK10QtPipeWire13QAudioDevices16findAudioOutputsEv',
+    )
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 

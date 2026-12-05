@@ -135,7 +135,8 @@ class Writer(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonPrivate::Writer::Writer()
     self._noteCreation(Writer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QJsonPrivate6WriterC1Ev'))
+        'QtCore', 'ritual_ZN12QJsonPrivate6WriterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Writer) -> None:
@@ -155,7 +156,8 @@ class Writer(CuteMixin, metaclass=MetaCute):
     #  QJsonPrivate::Writer::Writer(const QJsonPrivate::Writer &other)
     self._noteCreation(Writer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QJsonPrivate6WriterC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -157,7 +157,8 @@ class QSystemTrayIcon(QObject):
     #  QString QSystemTrayIcon::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QSystemTrayIcon2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def isSystemTrayAvailable() -> bool:
@@ -169,7 +170,8 @@ class QSystemTrayIcon(QObject):
     """
     #  bool QSystemTrayIcon::isSystemTrayAvailable()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QSystemTrayIcon21isSystemTrayAvailableEv')
+        'QtWidgets', 'ritual_ZN15QSystemTrayIcon21isSystemTrayAvailableEv',
+    )
 
   @staticmethod
   def supportsMessages() -> bool:
@@ -181,7 +183,8 @@ class QSystemTrayIcon(QObject):
     """
     #  bool QSystemTrayIcon::supportsMessages()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QSystemTrayIcon16supportsMessagesEv')
+        'QtWidgets', 'ritual_ZN15QSystemTrayIcon16supportsMessagesEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,7 +427,8 @@ class QSystemTrayIcon(QObject):
     #  QSystemTrayIcon::QSystemTrayIcon(QObject *parent)
     self._noteCreation(QSystemTrayIcon, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QSystemTrayIconC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QIcon)
   @overload(QIcon, QObject)
@@ -450,7 +454,8 @@ class QSystemTrayIcon(QObject):
     #  QSystemTrayIcon::QSystemTrayIcon(const QIcon &icon, QObject *parent)
     self._noteCreation(QSystemTrayIcon, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QSystemTrayIconC1ERK5QIconP7QObject',
-        self._valueOf(icon), self._addressOf(parent, 'QObject')))
+        self._valueOf(icon), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

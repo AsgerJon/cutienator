@@ -410,3 +410,36 @@ QJSPrimitiveValue *ritual_ZN17QJSPrimitiveValueC1ERKS_(
     const QJSPrimitiveValue *other) {
   return new QJSPrimitiveValue(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QMetaType QJSPrimitiveValue::metaType() const
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_ZNK17QJSPrimitiveValue8metaTypeEv(
+    const QJSPrimitiveValue *self) {
+  return new QMetaType(self->metaType());
+}
+
+//  QVariant QJSPrimitiveValue::toVariant() const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZNK17QJSPrimitiveValue9toVariantEv(
+    const QJSPrimitiveValue *self) {
+  return new QVariant(self->toVariant());
+}
+
+//  reads the data member QJSPrimitiveValuePrivate QJSPrimitiveValue::d
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue::QJSPrimitiveValuePrivate *ritual_get_17QJSPrimitiveValue1d(
+    QJSPrimitiveValue *self) {
+  return &self->d;
+}
+
+//  writes the data member QJSPrimitiveValuePrivate QJSPrimitiveValue::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QJSPrimitiveValue1d(
+    QJSPrimitiveValue *self,
+    const QJSPrimitiveValue::QJSPrimitiveValuePrivate *value) {
+  self->d = *value;
+}

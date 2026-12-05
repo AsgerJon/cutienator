@@ -268,7 +268,8 @@ class QSGFlatColorMaterial(QSGMaterial):
     """
     #  QSGFlatColorMaterial::QSGFlatColorMaterial()
     self._noteCreation(QSGFlatColorMaterial, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QSGFlatColorMaterialC1Ev'))
+        'QtQuick', 'ritual_ZN20QSGFlatColorMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

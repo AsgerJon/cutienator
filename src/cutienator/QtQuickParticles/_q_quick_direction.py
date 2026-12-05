@@ -138,7 +138,8 @@ class QQuickDirection(QObject):
     #  QString QQuickDirection::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN15QQuickDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,7 +235,8 @@ class QQuickDirection(QObject):
     #  QQuickDirection::QQuickDirection(QObject *parent)
     self._noteCreation(QQuickDirection, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN15QQuickDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +290,7 @@ class QQuickDirection(QObject):
 #  Qt's 'QList<QQuickDirection *>': the list of QQuickDirection, which
 #  'QList[QQuickDirection]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickDirection.
-QList.createKind(
+QList.createSpecialization(
     QQuickDirection, 'address',
     make='ritual_list_make_QQuickDirection_ptr',
     add='ritual_list_add_QQuickDirection_ptr',

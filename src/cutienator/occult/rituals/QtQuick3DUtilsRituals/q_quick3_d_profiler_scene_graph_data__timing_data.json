@@ -5,6 +5,9 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1Ev": ["address"]
+    "ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1Ev": ["address"],
+    "ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

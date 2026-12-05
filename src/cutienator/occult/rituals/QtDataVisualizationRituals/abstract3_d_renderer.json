@@ -742,6 +742,18 @@
     ],
     "ritual_own_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbstract3DSeriesE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18Abstract3DRenderer17m_renderCacheList": [
+      "address", "address"
+    ],
+    "ritual_set_18Abstract3DRenderer17m_renderCacheList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18Abstract3DRenderer19m_customRenderCache": [
+      "address", "address"
+    ],
+    "ritual_set_18Abstract3DRenderer19m_customRenderCache": [
+      "nothing", "address", "address"
     ]
   }
 }

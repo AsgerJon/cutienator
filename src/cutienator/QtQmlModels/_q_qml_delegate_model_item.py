@@ -291,7 +291,8 @@ class QQmlDelegateModelItem(QObject):
           QQmlDelegateModelItem.ObjectReference, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN21QQmlDelegateModelItem15ObjectReferenceC1EPS_',
-              self._addressOf(item)))
+              self._addressOf(item),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -608,7 +609,8 @@ class QQmlDelegateModelItem(QObject):
           QQmlDelegateModelItem.ScriptReference, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN21QQmlDelegateModelItem15ScriptReferenceC1EPS_',
-              self._addressOf(item)))
+              self._addressOf(item),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,7 +676,8 @@ class QQmlDelegateModelItem(QObject):
     #  QString QQmlDelegateModelItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN21QQmlDelegateModelItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -708,7 +711,8 @@ class QQmlDelegateModelItem(QObject):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem13dataForObjectEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQmlDelegateModelItem._cuteAt(address)
 
   @staticmethod
@@ -760,8 +764,10 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem9get_modelEPKN3QV414FunctionObject'
-        'EPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS0_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -812,8 +818,10 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10get_groupsEPKN3QV414FunctionObje'
-        'ctEPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ctEPKNS0_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(
@@ -864,8 +872,10 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10set_groupsEPKN3QV414FunctionObje'
-        'ctEPKNS0_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ctEPKNS0_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(THIS, int, WAIT['QV4.Value'])
@@ -903,7 +913,8 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10get_memberEPS_jRKN3QV45ValueE',
-        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(a2))
+        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(a2),
+    )
 
   @staticmethod
   @overload(THIS, int, WAIT['QV4.Value'])
@@ -941,7 +952,8 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem10set_memberEPS_jRKN3QV45ValueE',
-        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg))
+        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg),
+    )
 
   @staticmethod
   @overload(THIS, int, WAIT['QV4.Value'])
@@ -979,7 +991,8 @@ class QQmlDelegateModelItem(QObject):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN21QQmlDelegateModelItem9get_indexEPS_jRKN3QV45ValueE',
-        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg))
+        CuteMixin._addressOf(thisItem), flag, CuteMixin._valueOf(arg),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2236,7 +2249,7 @@ class QQmlDelegateModelItem(QObject):
 #  Qt's 'QList<QQmlDelegateModelItem *>': the list of QQmlDelegateModelItem,
 #  which 'QList[QQmlDelegateModelItem]' gives. It is made here, so that there
 #  is one as soon as there can be a QQmlDelegateModelItem.
-QList.createKind(
+QList.createSpecialization(
     QQmlDelegateModelItem, 'address',
     make='ritual_list_make_QQmlDelegateModelItem_ptr',
     add='ritual_list_add_QQmlDelegateModelItem_ptr',
@@ -2246,10 +2259,10 @@ QList.createKind(
 )
 
 
-#  Qt's 'QHash<int, QQmlDelegateModelItem *>': the QHash from a number to
-#  QQmlDelegateModelItem, which 'QHash[int, QQmlDelegateModelItem]' gives. It
-#  is completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QQmlDelegateModelItem *>', which 'QHash[int,
+#  QQmlDelegateModelItem]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
     int, QQmlDelegateModelItem, 'address',
     make='ritual_map_make_QHash_int_QQmlDelegateModelItem_ptr',
     put='ritual_map_put_QHash_int_QQmlDelegateModelItem_ptr',

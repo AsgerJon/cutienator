@@ -195,7 +195,8 @@ class QQuickStackLayoutPrivate(QQuickLayoutPrivate):
     """
     #  QQuickStackLayoutPrivate::QQuickStackLayoutPrivate()
     self._noteCreation(QQuickStackLayoutPrivate, lambda: Rituals.callFrom(
-        'QtQuickLayouts', 'ritual_ZN24QQuickStackLayoutPrivateC1Ev'))
+        'QtQuickLayouts', 'ritual_ZN24QQuickStackLayoutPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

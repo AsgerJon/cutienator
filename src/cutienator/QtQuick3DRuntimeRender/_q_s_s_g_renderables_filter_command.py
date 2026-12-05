@@ -221,7 +221,8 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
     self._noteCreation(
         QSSGRenderablesFilterCommand, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN28QSSGRenderablesFilterCommandC1Ev'))
+            'ritual_ZN28QSSGRenderablesFilterCommandC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderablesFilterCommand) -> None:
@@ -246,7 +247,8 @@ class QSSGRenderablesFilterCommand(QSSGCommand):
         QSSGRenderablesFilterCommand, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN28QSSGRenderablesFilterCommandC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

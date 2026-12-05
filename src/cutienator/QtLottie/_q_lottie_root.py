@@ -393,7 +393,8 @@ class QLottieRoot(QLottieBase):
     """
     #  QLottieRoot::QLottieRoot()
     self._noteCreation(QLottieRoot, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN11QLottieRootC1Ev'))
+        'QtLottie', 'ritual_ZN11QLottieRootC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieRoot) -> None:
@@ -412,7 +413,8 @@ class QLottieRoot(QLottieBase):
     """
     #  QLottieRoot::QLottieRoot(const QLottieRoot &other)
     self._noteCreation(QLottieRoot, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN11QLottieRootC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN11QLottieRootC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,10 +516,9 @@ class QLottieRoot(QLottieBase):
     )
 
 
-#  Qt's 'QHash<int, QLottieRoot *>': the QHash from a number to QLottieRoot,
-#  which 'QHash[int, QLottieRoot]' gives. It is completed here, in the file
-#  of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QLottieRoot *>', which 'QHash[int, QLottieRoot]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     int, QLottieRoot, 'address',
     make='ritual_map_make_QHash_int_QLottieRoot_ptr',
     put='ritual_map_put_QHash_int_QLottieRoot_ptr',

@@ -160,7 +160,8 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
     #  QString QQuickSafeArea::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickSafeArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -194,7 +195,8 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickSafeArea21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(attachee, 'QObject'))
+        CuteMixin._addressOf(attachee, 'QObject'),
+    )
     return QQuickSafeArea._cuteAt(address)
 
   @staticmethod
@@ -219,7 +221,9 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickSafeArea26updateSafeAreasRecursivelyEP10QQuickIte'
-        'm', CuteMixin._addressOf(fromItem))
+        'm',
+        CuteMixin._addressOf(fromItem),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,7 +500,8 @@ class QQuickSafeArea(QObject, QQuickItemChangeListener):
     #  QQuickSafeArea::QQuickSafeArea(QQuickItem *attachee)
     self._noteCreation(QQuickSafeArea, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickSafeAreaC1EP10QQuickItem',
-        self._addressOf(attachee)))
+        self._addressOf(attachee),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -260,7 +260,8 @@ class QSSGRenderSkeleton(QSSGRenderNode):
     """
     #  QSSGRenderSkeleton::QSSGRenderSkeleton()
     self._noteCreation(QSSGRenderSkeleton, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderSkeletonC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderSkeletonC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

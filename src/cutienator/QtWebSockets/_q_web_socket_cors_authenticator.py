@@ -200,7 +200,9 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
     #      &origin)
     self._noteCreation(QWebSocketCorsAuthenticator, lambda: Rituals.callFrom(
         'QtWebSockets',
-        'ritual_ZN27QWebSocketCorsAuthenticatorC1ERK7QString', origin))
+        'ritual_ZN27QWebSocketCorsAuthenticatorC1ERK7QString',
+        origin,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebSocketCorsAuthenticator) -> None:
@@ -223,7 +225,8 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
     #      QWebSocketCorsAuthenticator &other)
     self._noteCreation(QWebSocketCorsAuthenticator, lambda: Rituals.callFrom(
         'QtWebSockets', 'ritual_ZN27QWebSocketCorsAuthenticatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

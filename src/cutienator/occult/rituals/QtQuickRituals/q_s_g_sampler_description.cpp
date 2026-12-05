@@ -159,3 +159,48 @@ void ritual_set_21QSGSamplerDescription15anisotropylevel(
     QSGTexture::AnisotropyLevel value) {
   self->anisotropylevel = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QSGSamplerDescription, QRhiSampler *>: QHash<QSGSamplerDescription,
+//      QRhiSampler *>()
+extern "C" Q_DECL_EXPORT
+QHash<QSGSamplerDescription, QRhiSampler *> *ritual_map_make_QHash_QSGSamplerDescription_QRhiSampler_ptr() {
+  return new QHash<QSGSamplerDescription, QRhiSampler *>();
+}
+
+//  QHash<QSGSamplerDescription, QRhiSampler *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSGSamplerDescription_QRhiSampler_ptr(
+    const QHash<QSGSamplerDescription, QRhiSampler *> *self) {
+  return self->size();
+}
+
+//  QHash<QSGSamplerDescription, QRhiSampler *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QSGSamplerDescription *ritual_map_key_QHash_QSGSamplerDescription_QRhiSampler_ptr(
+    const QHash<QSGSamplerDescription, QRhiSampler *> *self,
+    long long index) {
+  return new QSGSamplerDescription(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QSGSamplerDescription, QRhiSampler *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRhiSampler *ritual_map_value_QHash_QSGSamplerDescription_QRhiSampler_ptr(
+    const QHash<QSGSamplerDescription, QRhiSampler *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSGSamplerDescription, QRhiSampler *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSGSamplerDescription_QRhiSampler_ptr(
+    QHash<QSGSamplerDescription, QRhiSampler *> *self) {
+  delete self;
+}

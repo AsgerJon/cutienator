@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -222,7 +223,8 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiTexture::QSSGRhiTexture()
     self._noteCreation(QSSGRhiTexture, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRhiTextureC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRhiTextureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiTexture) -> None:
@@ -242,7 +244,8 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
     #  QSSGRhiTexture::QSSGRhiTexture(const QSSGRhiTexture &other)
     self._noteCreation(QSSGRhiTexture, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRhiTextureC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,3 +266,21 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QByteArray, QSSGRhiTexture>', which 'QHash[QByteArray,
+#  QSSGRhiTexture]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+from ..QtCore import QByteArray
+QHash.createSpecialization(
+    QByteArray, QSSGRhiTexture, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QByteArray_QSSGRhiTexture',
+    put='ritual_map_put_QHash_QByteArray_QSSGRhiTexture',
+    size='ritual_map_size_QHash_QByteArray_QSSGRhiTexture',
+    key='ritual_map_key_QHash_QByteArray_QSSGRhiTexture',
+    value='ritual_map_value_QHash_QByteArray_QSSGRhiTexture',
+    has='ritual_map_has_QHash_QByteArray_QSSGRhiTexture',
+    get='ritual_map_get_QHash_QByteArray_QSSGRhiTexture',
+    drop='ritual_map_drop_QHash_QByteArray_QSSGRhiTexture',
+)

@@ -29,6 +29,9 @@
     ],
     "ritual_set_5HPack10BitOStream7bitsSet": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_ZN5HPack10BitOStream5writeE14QByteArrayViewb": [
+      "nothing", "address", "address", "bool"
     ]
   }
 }

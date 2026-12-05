@@ -151,7 +151,8 @@ class QAccessibilityHintsForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibilityHintsForeign::QAccessibilityHintsForeign()
     self._noteCreation(QAccessibilityHintsForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QAccessibilityHintsForeignC1Ev'))
+        'QtQuick', 'ritual_ZN26QAccessibilityHintsForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAccessibilityHintsForeign) -> None:
@@ -174,7 +175,8 @@ class QAccessibilityHintsForeign(CuteMixin, metaclass=MetaCute):
     #      QAccessibilityHintsForeign &other)
     self._noteCreation(QAccessibilityHintsForeign, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QAccessibilityHintsForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

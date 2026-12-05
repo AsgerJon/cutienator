@@ -155,7 +155,8 @@ class ScatterAnimation(XYAnimation):
     self._noteCreation(ScatterAnimation, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16ScatterAnimationC1EP16ScatterChartItemiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve)))
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

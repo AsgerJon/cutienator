@@ -234,7 +234,9 @@ class QProtobufFieldInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QProtobufFieldInfo, lambda: Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN17QtProtobufPrivate18QProtobufFieldInfoC1ENS_25QProtobufP'
-        'ropertyOrderingEi', self._valueOf(ord), ind))
+        'ropertyOrderingEi',
+        self._valueOf(ord), ind,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProtobufFieldInfo) -> None:
@@ -259,7 +261,8 @@ class QProtobufFieldInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QProtobufFieldInfo, lambda: Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN17QtProtobufPrivate18QProtobufFieldInfoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

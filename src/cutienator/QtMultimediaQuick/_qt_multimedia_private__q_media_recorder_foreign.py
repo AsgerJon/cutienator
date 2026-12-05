@@ -143,7 +143,8 @@ class QMediaRecorderForeign(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::QMediaRecorderForeign::QMediaRecorderForeign()
     self._noteCreation(QMediaRecorderForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
-        'ritual_ZN19QtMultimediaPrivate21QMediaRecorderForeignC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate21QMediaRecorderForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMediaRecorderForeign) -> None:
@@ -168,7 +169,8 @@ class QMediaRecorderForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMediaRecorderForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate21QMediaRecorderForeignC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

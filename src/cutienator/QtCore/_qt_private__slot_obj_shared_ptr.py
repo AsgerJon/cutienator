@@ -156,7 +156,8 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::SlotObjSharedPtr::SlotObjSharedPtr()
     self._noteCreation(SlotObjSharedPtr, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate16SlotObjSharedPtrC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate16SlotObjSharedPtrC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SlotObjSharedPtr) -> None:
@@ -179,7 +180,8 @@ class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(SlotObjSharedPtr, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate16SlotObjSharedPtrC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

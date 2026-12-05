@@ -270,6 +270,12 @@
     ],
     "ritual_ZN17QtVirtualKeyboard8Settings16setActiveLocalesERK5QListI7QStringE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard8Settings11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN17QtVirtualKeyboard8Settings11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

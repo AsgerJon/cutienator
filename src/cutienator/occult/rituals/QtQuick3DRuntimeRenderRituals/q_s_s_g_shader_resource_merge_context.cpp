@@ -151,3 +151,45 @@ void ritual_set_30QSSGShaderResourceMergeContext9viewCount(
     int value) {
   self->viewCount = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<int, int>
+//      QSSGShaderResourceMergeContext::m_nextFreeInLocation
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_30QSSGShaderResourceMergeContext20m_nextFreeInLocation(
+    QSSGShaderResourceMergeContext *self) {
+  return &self->m_nextFreeInLocation;
+}
+
+//  writes the data member QHash<int, int>
+//      QSSGShaderResourceMergeContext::m_nextFreeInLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSSGShaderResourceMergeContext20m_nextFreeInLocation(
+    QSSGShaderResourceMergeContext *self,
+    const QHash<int, int> *value) {
+  self->m_nextFreeInLocation = *value;
+}
+
+//  reads the data member QHash<int, int>
+//      QSSGShaderResourceMergeContext::m_nextFreeOutLocation
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_30QSSGShaderResourceMergeContext21m_nextFreeOutLocation(
+    QSSGShaderResourceMergeContext *self) {
+  return &self->m_nextFreeOutLocation;
+}
+
+//  writes the data member QHash<int, int>
+//      QSSGShaderResourceMergeContext::m_nextFreeOutLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSSGShaderResourceMergeContext21m_nextFreeOutLocation(
+    QSSGShaderResourceMergeContext *self,
+    const QHash<int, int> *value) {
+  self->m_nextFreeOutLocation = *value;
+}

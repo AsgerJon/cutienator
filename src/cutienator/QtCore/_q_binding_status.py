@@ -232,7 +232,8 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
     """
     #  QBindingStatus::QBindingStatus()
     self._noteCreation(QBindingStatus, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QBindingStatusC1Ev'))
+        'QtCore', 'ritual_ZN14QBindingStatusC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBindingStatus) -> None:
@@ -251,7 +252,8 @@ class QBindingStatus(CuteMixin, metaclass=MetaCute):
     """
     #  QBindingStatus::QBindingStatus(const QBindingStatus &other)
     self._noteCreation(QBindingStatus, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QBindingStatusC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QBindingStatusC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -99,6 +99,12 @@
     "ritual_get_21QSGSoftwareRenderLoop11grabContent": ["address", "address"],
     "ritual_set_21QSGSoftwareRenderLoop11grabContent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGSoftwareRenderLoop15m_backingStores": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGSoftwareRenderLoop15m_backingStores": [
+      "nothing", "address", "address"
     ]
   }
 }

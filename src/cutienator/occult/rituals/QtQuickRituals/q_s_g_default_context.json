@@ -163,6 +163,12 @@
     ],
     "ritual_set_17QSGDefaultContext34m_distanceFieldAntialiasingDecided": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSGDefaultContext27m_distanceFieldAntialiasing": [
+      "int", "address"
+    ],
+    "ritual_set_17QSGDefaultContext27m_distanceFieldAntialiasing": [
+      "nothing", "address", "int"
     ]
   }
 }

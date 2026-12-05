@@ -1487,3 +1487,125 @@ void ritual_set_14QTextOdfWriter15m_createArchive(
 
 #endif  // !defined(QT_NO_TEXTODFWRITER)
 #endif  // QT_CONFIG(textodfwriter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(textodfwriter)
+#if !defined(QT_NO_TEXTODFWRITER)
+
+#if !defined(QT_NO_TEXTODFWRITER)
+//  void QTextOdfWriter::writeBlockFormat(QXmlStreamWriter &writer, const
+//      QTextBlockFormat &format, int formatIndex) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK14QTextOdfWriter16writeBlockFormatER16QXmlStreamWriterRK16QTextBlockFormati(
+    const QTextOdfWriter *self,
+    QXmlStreamWriter *writer,
+    const QTextBlockFormat *format,
+    int formatIndex) {
+  self->writeBlockFormat(*writer, *format, formatIndex);
+}
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+
+#if !defined(QT_NO_TEXTODFWRITER)
+//  void QTextOdfWriter::writeCharacterFormat(QXmlStreamWriter &writer, const
+//      QTextCharFormat &format, int formatIndex) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK14QTextOdfWriter20writeCharacterFormatER16QXmlStreamWriterRK15QTextCharFormati(
+    const QTextOdfWriter *self,
+    QXmlStreamWriter *writer,
+    const QTextCharFormat *format,
+    int formatIndex) {
+  self->writeCharacterFormat(*writer, *format, formatIndex);
+}
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+
+#if !defined(QT_NO_TEXTODFWRITER)
+//  void QTextOdfWriter::writeListFormat(QXmlStreamWriter &writer, const
+//      QTextListFormat &format, int formatIndex) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK14QTextOdfWriter15writeListFormatER16QXmlStreamWriterRK15QTextListFormati(
+    const QTextOdfWriter *self,
+    QXmlStreamWriter *writer,
+    const QTextListFormat *format,
+    int formatIndex) {
+  self->writeListFormat(*writer, *format, formatIndex);
+}
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+
+#if !defined(QT_NO_TEXTODFWRITER)
+//  void QTextOdfWriter::writeFrameFormat(QXmlStreamWriter &writer, const
+//      QTextFrameFormat &format, int formatIndex) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK14QTextOdfWriter16writeFrameFormatER16QXmlStreamWriterRK16QTextFrameFormati(
+    const QTextOdfWriter *self,
+    QXmlStreamWriter *writer,
+    const QTextFrameFormat *format,
+    int formatIndex) {
+  self->writeFrameFormat(*writer, *format, formatIndex);
+}
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+
+#if !defined(QT_NO_TEXTODFWRITER)
+//  void QTextOdfWriter::writeInlineCharacter(QXmlStreamWriter &writer, const
+//      QTextFragment &fragment) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK14QTextOdfWriter20writeInlineCharacterER16QXmlStreamWriterRK13QTextFragment(
+    const QTextOdfWriter *self,
+    QXmlStreamWriter *writer,
+    const QTextFragment *fragment) {
+  self->writeInlineCharacter(*writer, *fragment);
+}
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+
+#if !defined(QT_NO_TEXTODFWRITER)
+//  void QTextOdfWriter::tableCellStyleElement(QXmlStreamWriter &writer, int
+//      formatIndex, const QTextTableCellFormat &format, bool hasBorder)
+//      const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK14QTextOdfWriter21tableCellStyleElementER16QXmlStreamWriteriRK20QTextTableCellFormatb(
+    const QTextOdfWriter *self,
+    QXmlStreamWriter *writer,
+    int formatIndex,
+    const QTextTableCellFormat *format,
+    bool hasBorder) {
+  self->tableCellStyleElement(*writer, formatIndex, *format, hasBorder);
+}
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+
+//  reads the data member QSet<int> QTextOdfWriter::m_tableFormatsWithBorders
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_14QTextOdfWriter25m_tableFormatsWithBorders(
+    QTextOdfWriter *self) {
+  return &self->m_tableFormatsWithBorders;
+}
+
+//  writes the data member QSet<int>
+//      QTextOdfWriter::m_tableFormatsWithBorders
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextOdfWriter25m_tableFormatsWithBorders(
+    QTextOdfWriter *self,
+    const QSet<int> *value) {
+  self->m_tableFormatsWithBorders = *value;
+}
+
+//  reads the data member QSet<int>
+//      QTextOdfWriter::m_tableFormatsWithColWidthConstraints
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_14QTextOdfWriter37m_tableFormatsWithColWidthConstraints(
+    QTextOdfWriter *self) {
+  return &self->m_tableFormatsWithColWidthConstraints;
+}
+
+//  writes the data member QSet<int>
+//      QTextOdfWriter::m_tableFormatsWithColWidthConstraints
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextOdfWriter37m_tableFormatsWithColWidthConstraints(
+    QTextOdfWriter *self,
+    const QSet<int> *value) {
+  self->m_tableFormatsWithColWidthConstraints = *value;
+}
+
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+#endif  // QT_CONFIG(textodfwriter)

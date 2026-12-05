@@ -258,7 +258,8 @@ class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineWebAuthPinRequest::QWebEngineWebAuthPinRequest()
     self._noteCreation(QWebEngineWebAuthPinRequest, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN27QWebEngineWebAuthPinRequestC1Ev'))
+        'QtWebEngineCore', 'ritual_ZN27QWebEngineWebAuthPinRequestC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineWebAuthPinRequest) -> None:
@@ -281,7 +282,8 @@ class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
     #      QWebEngineWebAuthPinRequest &other)
     self._noteCreation(QWebEngineWebAuthPinRequest, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN27QWebEngineWebAuthPinRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -124,8 +124,9 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN30QOpenGLVersionFunctionsFactory3getERK21QOpenGLVersionPr'
-        'ofileP14QOpenGLContext', CuteMixin._valueOf(versionProfile),
-        CuteMixin._addressOf(context))
+        'ofileP14QOpenGLContext',
+        CuteMixin._valueOf(versionProfile), CuteMixin._addressOf(context),
+    )
     from . import QAbstractOpenGLFunctions
     return QAbstractOpenGLFunctions._cuteAt(address)
 
@@ -195,7 +196,8 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     #  QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory()
     self._noteCreation(
         QOpenGLVersionFunctionsFactory, lambda: Rituals.callFrom(
-            'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev'))
+            'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionFunctionsFactory) -> None:
@@ -220,7 +222,8 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpenGLVersionFunctionsFactory, lambda: Rituals.callFrom(
             'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

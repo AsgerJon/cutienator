@@ -119,7 +119,8 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN25QQuickWheelHandlerPrivate3getEP18QQuickWheelHandler',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QQuickWheelHandlerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +498,8 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
     """
     #  QQuickWheelHandlerPrivate::QQuickWheelHandlerPrivate()
     self._noteCreation(QQuickWheelHandlerPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN25QQuickWheelHandlerPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN25QQuickWheelHandlerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

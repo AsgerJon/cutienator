@@ -19,6 +19,9 @@
     ],
     "ritual_set_19QAudioEnginePrivate29SmallestRoomForListenerResult6volume": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResultD1Ev": [
+      "nothing", "address"
     ]
   }
 }

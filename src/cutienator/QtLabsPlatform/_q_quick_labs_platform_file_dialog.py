@@ -152,7 +152,8 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
     #      *QQuickLabsPlatformFileDialog::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtLabsPlatform',
-        'ritual_ZN28QQuickLabsPlatformFileDialog20qmlExtendedNamespaceEv')
+        'ritual_ZN28QQuickLabsPlatformFileDialog20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

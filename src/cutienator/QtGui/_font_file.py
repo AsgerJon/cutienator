@@ -200,7 +200,8 @@ class FontFile(CuteMixin, metaclass=MetaCute):
     """
     #  FontFile::FontFile()
     self._noteCreation(FontFile, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8FontFileC1Ev'))
+        'QtGui', 'ritual_ZN8FontFileC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: FontFile) -> None:
@@ -219,7 +220,8 @@ class FontFile(CuteMixin, metaclass=MetaCute):
     """
     #  FontFile::FontFile(const FontFile &other)
     self._noteCreation(FontFile, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8FontFileC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN8FontFileC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

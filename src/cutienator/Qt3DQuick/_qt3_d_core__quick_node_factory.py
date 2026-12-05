@@ -295,7 +295,8 @@ class QuickNodeFactory(Qt3DCore.QAbstractNodeFactory):
       """
       #  Qt3DCore::QuickNodeFactory::Type::Type()
       self._noteCreation(QuickNodeFactory.Type, lambda: Rituals.callFrom(
-          'Qt3DQuick', 'ritual_ZN8Qt3DCore16QuickNodeFactory4TypeC1Ev'))
+          'Qt3DQuick', 'ritual_ZN8Qt3DCore16QuickNodeFactory4TypeC1Ev',
+      ))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -329,7 +330,8 @@ class QuickNodeFactory(Qt3DCore.QAbstractNodeFactory):
       #      major, int minor)
       self._noteCreation(QuickNodeFactory.Type, lambda: Rituals.callFrom(
           'Qt3DQuick', 'ritual_ZN8Qt3DCore16QuickNodeFactory4TypeC1EPKcii',
-          self._bytesOf(quickName), major, minor))
+          self._bytesOf(quickName), major, minor,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QuickNodeFactory.Type) -> None:
@@ -353,7 +355,8 @@ class QuickNodeFactory(Qt3DCore.QAbstractNodeFactory):
       #      Qt3DCore::QuickNodeFactory::Type &other)
       self._noteCreation(QuickNodeFactory.Type, lambda: Rituals.callFrom(
           'Qt3DQuick', 'ritual_ZN8Qt3DCore16QuickNodeFactory4TypeC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +447,8 @@ class QuickNodeFactory(Qt3DCore.QAbstractNodeFactory):
     """
     #  Qt3DCore::QuickNodeFactory::QuickNodeFactory()
     self._noteCreation(QuickNodeFactory, lambda: Rituals.callFrom(
-        'Qt3DQuick', 'ritual_ZN8Qt3DCore16QuickNodeFactoryC1Ev'))
+        'Qt3DQuick', 'ritual_ZN8Qt3DCore16QuickNodeFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QuickNodeFactory) -> None:
@@ -467,7 +471,8 @@ class QuickNodeFactory(Qt3DCore.QAbstractNodeFactory):
     #      Qt3DCore::QuickNodeFactory &other)
     self._noteCreation(QuickNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuick', 'ritual_ZN8Qt3DCore16QuickNodeFactoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

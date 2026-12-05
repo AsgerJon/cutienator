@@ -243,7 +243,8 @@ class QQmlTranslationPropertyBindingFunctor(QQmlTranslationPropertyBindingFuncto
         QQmlTranslationPropertyBindingFunctor, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN37QQmlTranslationPropertyBindingFunctorC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

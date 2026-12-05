@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QStringList
+from ..QtCore import QHash, QList, QMultiHash, QStringList
 from ..QtQml import QQmlJS
 from . import QQmlSA
 
@@ -143,7 +143,7 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
   #  QQmlJSMetaMethod::AbsoluteFunctionIndex, which
   #  'QList[AbsoluteFunctionIndex]' gives. It is made here, so that there is
   #  one as soon as there can be a QQmlJSMetaMethod::AbsoluteFunctionIndex.
-  QList.createKind(
+  QList.createSpecialization(
       AbsoluteFunctionIndex, 'enum',
       make='ritual_list_make_QQmlJSMetaMethod__AbsoluteFunctionIndex',
       add='ritual_list_add_QQmlJSMetaMethod__AbsoluteFunctionIndex',
@@ -1321,7 +1321,8 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaMethod::QQmlJSMetaMethod()
     self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1Ev',
+    ))
 
   @overload(str)
   @overload(str, str)
@@ -1346,8 +1347,9 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaMethod::QQmlJSMetaMethod(QString name, QString returnType)
     self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1E7QStringS0_', name,
-        returnType))
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1E7QStringS0_',
+        name, returnType,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaMethod) -> None:
@@ -1368,7 +1370,8 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
     #  QQmlJSMetaMethod::QQmlJSMetaMethod(const QQmlJSMetaMethod &other)
     self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN16QQmlJSMetaMethodC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1453,7 +1456,7 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlJSMetaMethod>': the list of QQmlJSMetaMethod, which
 #  'QList[QQmlJSMetaMethod]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlJSMetaMethod.
-QList.createKind(
+QList.createSpecialization(
     QQmlJSMetaMethod, 'value',
     make='ritual_list_make_QQmlJSMetaMethod',
     add='ritual_list_add_QQmlJSMetaMethod',
@@ -1463,10 +1466,26 @@ QList.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QQmlJSMetaMethod>': the QHash from text to
-#  QQmlJSMetaMethod, which 'QHash[str, QQmlJSMetaMethod]' gives. It is
-#  completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QMultiHash<QString, QQmlJSMetaMethod>', which 'QMultiHash[str,
+#  QQmlJSMetaMethod]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QMultiHash.createSpecialization(
+    str, QQmlJSMetaMethod, 'value',
+    make='ritual_map_make_QMultiHash_QString_QQmlJSMetaMethod',
+    put='ritual_map_put_QMultiHash_QString_QQmlJSMetaMethod',
+    size='ritual_map_size_QMultiHash_QString_QQmlJSMetaMethod',
+    key='ritual_map_key_QMultiHash_QString_QQmlJSMetaMethod',
+    value='ritual_map_value_QMultiHash_QString_QQmlJSMetaMethod',
+    has='ritual_map_has_QMultiHash_QString_QQmlJSMetaMethod',
+    get='ritual_map_get_QMultiHash_QString_QQmlJSMetaMethod',
+    drop='ritual_map_drop_QMultiHash_QString_QQmlJSMetaMethod',
+)
+
+
+#  Qt's 'QHash<QString, QQmlJSMetaMethod>', which 'QHash[str,
+#  QQmlJSMetaMethod]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QHash.createSpecialization(
     str, QQmlJSMetaMethod, 'value',
     make='ritual_map_make_QHash_QString_QQmlJSMetaMethod',
     put='ritual_map_put_QHash_QString_QQmlJSMetaMethod',

@@ -374,6 +374,12 @@
     ],
     "ritual_set_19QQuickWindowPrivate26rmbContextMenuEventEnabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWindowPrivate15parentlessItems": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate15parentlessItems": [
+      "nothing", "address", "address"
     ]
   }
 }

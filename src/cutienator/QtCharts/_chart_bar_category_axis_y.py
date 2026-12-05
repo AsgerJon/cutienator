@@ -135,7 +135,8 @@ class ChartBarCategoryAxisY(VerticalAxis):
     #  QString ChartBarCategoryAxisY::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN21ChartBarCategoryAxisY2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,8 +371,9 @@ class ChartBarCategoryAxisY(VerticalAxis):
     self._noteCreation(ChartBarCategoryAxisY, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN21ChartBarCategoryAxisYC1EP16QBarCategoryAxisP13QGraphics'
-        'Item', self._addressOf(axis),
-        self._addressOf(item, 'QGraphicsItem')))
+        'Item',
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

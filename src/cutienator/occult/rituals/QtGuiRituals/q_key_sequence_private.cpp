@@ -190,3 +190,29 @@ void ritual_set_19QKeySequencePrivate3ref(
 
 #endif  // QT_CONFIG(shortcut)
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qnamespace.h>
+
+#if QT_CONFIG(shortcut)
+#if QT_CONFIG(shortcut)
+
+#if defined(Q_OS_LINUX)
+//  QString QKeySequencePrivate::encodeString(QKeyCombination keyCombination,
+//      QKeySequence::SequenceFormat format)
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN19QKeySequencePrivate12encodeStringE15QKeyCombinationN12QKeySequence14SequenceFormatE(
+    const QKeyCombination *keyCombination,
+    QKeySequence::SequenceFormat format) {
+  return new QString(
+      QKeySequencePrivate::encodeString(
+          *keyCombination,
+          format));
+}
+#endif  // defined(Q_OS_LINUX)
+
+#endif  // QT_CONFIG(shortcut)
+#endif  // QT_CONFIG(shortcut)

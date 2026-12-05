@@ -12,6 +12,12 @@
     "ritual_get_24QHttpServerRouterPrivate6server": ["address", "address"],
     "ritual_set_24QHttpServerRouterPrivate6server": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpServerRouterPrivate10converters": [
+      "address", "address"
+    ],
+    "ritual_set_24QHttpServerRouterPrivate10converters": [
+      "nothing", "address", "address"
     ]
   }
 }

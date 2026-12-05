@@ -602,7 +602,8 @@ class QXmlSimpleReader(QXmlReader):
     """
     #  QXmlSimpleReader::QXmlSimpleReader()
     self._noteCreation(QXmlSimpleReader, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN16QXmlSimpleReaderC1Ev'))
+        'QtCore5Compat', 'ritual_ZN16QXmlSimpleReaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

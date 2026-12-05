@@ -328,7 +328,8 @@ class QForwardRendererPrivate(Qt3DRender.QTechniqueFilterPrivate):
     """
     #  Qt3DExtras::QForwardRendererPrivate::QForwardRendererPrivate()
     self._noteCreation(QForwardRendererPrivate, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras23QForwardRendererPrivateC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras23QForwardRendererPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

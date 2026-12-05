@@ -164,7 +164,9 @@ class QObjectRegistry(QObject):
       Rituals.callFrom(
           'QtQmlDesignSupport',
           'ritual_ZN15QObjectRegistry11TargetGuard19objectDestroyedImplEP13'
-          'QQmlGuardImpl', CuteMixin._addressOf(guard))
+          'QQmlGuardImpl',
+          CuteMixin._addressOf(guard),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +280,8 @@ class QObjectRegistry(QObject):
           QObjectRegistry.TargetGuard, lambda: Rituals.callFrom(
               'QtQmlDesignSupport',
               'ritual_ZN15QObjectRegistry11TargetGuardC1EPS_',
-              self._addressOf(owner)))
+              self._addressOf(owner),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QObjectRegistry.TargetGuard) -> None:
@@ -304,7 +307,8 @@ class QObjectRegistry(QObject):
           QObjectRegistry.TargetGuard, lambda: Rituals.callFrom(
               'QtQmlDesignSupport',
               'ritual_ZN15QObjectRegistry11TargetGuardC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,7 +374,8 @@ class QObjectRegistry(QObject):
     #  QString QObjectRegistry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlDesignSupport', 'ritual_ZN15QObjectRegistry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -404,7 +409,8 @@ class QObjectRegistry(QObject):
     address = Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN15QObjectRegistry21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QObjectRegistryAttachedType
     return QObjectRegistryAttachedType._cuteAt(address)
 
@@ -618,7 +624,8 @@ class QObjectRegistry(QObject):
     #  QObjectRegistry::QObjectRegistry(QObject *parent)
     self._noteCreation(QObjectRegistry, lambda: Rituals.callFrom(
         'QtQmlDesignSupport', 'ritual_ZN15QObjectRegistryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

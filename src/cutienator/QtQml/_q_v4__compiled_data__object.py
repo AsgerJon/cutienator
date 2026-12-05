@@ -203,9 +203,11 @@ class Object(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412CompiledData6Object37calculateSizeExcludingSignalsA'
-        'ndEnumsEiiiiiiiii', nFunctions, nProperties, nAliases, nEnums,
-        nSignals, nBindings, nNamedObjectsInComponent, nInlineComponents,
-        nRequiredPropertyExtraData)
+        'ndEnumsEiiiiiiiii',
+        nFunctions, nProperties, nAliases, nEnums, nSignals, nBindings,
+        nNamedObjectsInComponent, nInlineComponents,
+        nRequiredPropertyExtraData,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -983,7 +985,8 @@ class Object(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Object::Object()
     self._noteCreation(Object, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData6ObjectC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData6ObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Object) -> None:
@@ -1005,7 +1008,8 @@ class Object(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Object, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData6ObjectC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

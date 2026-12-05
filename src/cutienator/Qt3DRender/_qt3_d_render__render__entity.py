@@ -1138,7 +1138,8 @@ class Entity(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Entity::Entity()
     self._noteCreation(Entity, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6EntityC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6EntityC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1588,7 +1589,7 @@ class Entity(Qt3DRender.Render.BackendNode):
 #  Qt's 'QList<Qt3DRender::Render::Entity *>': the list of
 #  Qt3DRender::Render::Entity, which 'QList[Entity]' gives. It is made here,
 #  so that there is one as soon as there can be a Qt3DRender::Render::Entity.
-QList.createKind(
+QList.createSpecialization(
     Entity, 'address',
     make='ritual_list_make_Qt3DRender__Render__Entity_ptr',
     add='ritual_list_add_Qt3DRender__Render__Entity_ptr',

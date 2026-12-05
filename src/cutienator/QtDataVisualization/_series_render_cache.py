@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtCore import QHash
 from . import Q3DTheme, QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1136,3 +1137,21 @@ class SeriesRenderCache(CuteMixin, metaclass=MetaCute):
         "'SeriesRenderCache.mesh' has no cute function yet. Qt's 'const "
         "QAbstract3DSeries::Mesh &SeriesRenderCache::mesh() const': gives "
         "'QAbstract3DSeries::Mesh', which has no cute class yet.")
+
+
+#  Qt's 'QHash<QAbstract3DSeries *, SeriesRenderCache *>', which
+#  'QHash[QAbstract3DSeries, SeriesRenderCache]' gives. It is completed here,
+#  in the file of the class whose rituals it has.
+from . import QAbstract3DSeries
+QHash.createSpecialization(
+    QAbstract3DSeries, SeriesRenderCache, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+    put='ritual_map_put_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+    size='ritual_map_size_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+    key='ritual_map_key_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+    value='ritual_map_value_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+    has='ritual_map_has_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+    get='ritual_map_get_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+    drop='ritual_map_drop_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr',
+)

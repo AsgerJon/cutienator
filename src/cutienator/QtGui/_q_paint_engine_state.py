@@ -468,7 +468,8 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
     """
     #  QPaintEngineState::QPaintEngineState()
     self._noteCreation(QPaintEngineState, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QPaintEngineStateC1Ev'))
+        'QtGui', 'ritual_ZN17QPaintEngineStateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPaintEngineState) -> None:
@@ -489,8 +490,8 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
     """
     #  QPaintEngineState::QPaintEngineState(const QPaintEngineState &other)
     self._noteCreation(QPaintEngineState, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QPaintEngineStateC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QPaintEngineStateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

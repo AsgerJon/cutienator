@@ -137,7 +137,8 @@ class QSqlQueryModel(QAbstractTableModel):
     #  QString QSqlQueryModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSql', 'ritual_ZN14QSqlQueryModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,7 +654,8 @@ class QSqlQueryModel(QAbstractTableModel):
     #  QSqlQueryModel::QSqlQueryModel(QObject *parent)
     self._noteCreation(QSqlQueryModel, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN14QSqlQueryModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QSqlQueryModelPrivate)
   @overload(QSqlQueryModelPrivate, QObject)
@@ -686,7 +688,8 @@ class QSqlQueryModel(QAbstractTableModel):
     self._noteCreation(QSqlQueryModel, lambda: Rituals.callFrom(
         'QtSql',
         'ritual_ZN14QSqlQueryModelC1ER21QSqlQueryModelPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

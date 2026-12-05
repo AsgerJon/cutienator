@@ -426,7 +426,8 @@ class QWidgetLineControl(QInputControl):
       self._noteCreation(
           QWidgetLineControl.Command, lambda: Rituals.callFrom(
               'QtWidgets', 'ritual_ZN18QWidgetLineControl7CommandC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -672,7 +673,8 @@ class QWidgetLineControl(QInputControl):
       self._noteCreation(
           QWidgetLineControl.MaskInputData, lambda: Rituals.callFrom(
               'QtWidgets',
-              'ritual_ZN18QWidgetLineControl13MaskInputDataC1Ev'))
+              'ritual_ZN18QWidgetLineControl13MaskInputDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QWidgetLineControl.MaskInputData) -> None:
@@ -698,7 +700,8 @@ class QWidgetLineControl(QInputControl):
           QWidgetLineControl.MaskInputData, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN18QWidgetLineControl13MaskInputDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,7 +767,8 @@ class QWidgetLineControl(QInputControl):
     #  QString QWidgetLineControl::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QWidgetLineControl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2980,7 +2984,8 @@ class QWidgetLineControl(QInputControl):
     """
     #  QWidgetLineControl::QWidgetLineControl(const QString &txt)
     self._noteCreation(QWidgetLineControl, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QWidgetLineControlC1ERK7QString', txt))
+        'QtWidgets', 'ritual_ZN18QWidgetLineControlC1ERK7QString', txt,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

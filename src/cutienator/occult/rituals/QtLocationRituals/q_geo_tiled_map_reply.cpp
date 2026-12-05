@@ -465,3 +465,74 @@ void ritual_set_17QGeoTiledMapReply5d_ptr(
     QGeoTiledMapReplyPrivate *value) {
   self->d_ptr = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: QHash<QGeoTileSpec,
+//      QGeoTiledMapReply *>()
+extern "C" Q_DECL_EXPORT
+QHash<QGeoTileSpec, QGeoTiledMapReply *> *ritual_map_make_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr() {
+  return new QHash<QGeoTileSpec, QGeoTiledMapReply *>();
+}
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr(
+    QHash<QGeoTileSpec, QGeoTiledMapReply *> *self,
+    const QGeoTileSpec *key,
+    QGeoTiledMapReply *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr(
+    const QHash<QGeoTileSpec, QGeoTiledMapReply *> *self) {
+  return self->size();
+}
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGeoTileSpec *ritual_map_key_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr(
+    const QHash<QGeoTileSpec, QGeoTiledMapReply *> *self,
+    long long index) {
+  return new QGeoTileSpec(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapReply *ritual_map_value_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr(
+    const QHash<QGeoTileSpec, QGeoTiledMapReply *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr(
+    const QHash<QGeoTileSpec, QGeoTiledMapReply *> *self,
+    const QGeoTileSpec *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapReply *ritual_map_get_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr(
+    const QHash<QGeoTileSpec, QGeoTiledMapReply *> *self,
+    const QGeoTileSpec *key) {
+  return self->value(*key);
+}
+
+//  QHash<QGeoTileSpec, QGeoTiledMapReply *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QGeoTileSpec_QGeoTiledMapReply_ptr(
+    QHash<QGeoTileSpec, QGeoTiledMapReply *> *self) {
+  delete self;
+}

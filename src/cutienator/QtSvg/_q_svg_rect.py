@@ -500,7 +500,8 @@ class QSvgRect(QSvgNode):
     #      qreal ry)
     self._noteCreation(QSvgRect, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN8QSvgRectC1EP8QSvgNodeRK6QRectFdd',
-        self._addressOf(paren), self._valueOf(rect), rx, ry))
+        self._addressOf(paren), self._valueOf(rect), rx, ry,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

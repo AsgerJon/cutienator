@@ -18,6 +18,10 @@
     "ritual_set_26QAbstractFileEnginePrivate11errorString": [
       "nothing", "address", "text"
     ],
-    "ritual_get_26QAbstractFileEnginePrivate5q_ptr": ["address", "address"]
+    "ritual_get_26QAbstractFileEnginePrivate5q_ptr": ["address", "address"],
+    "ritual_get_26QAbstractFileEnginePrivate9fileError": ["int", "address"],
+    "ritual_set_26QAbstractFileEnginePrivate9fileError": [
+      "nothing", "address", "int"
+    ]
   }
 }

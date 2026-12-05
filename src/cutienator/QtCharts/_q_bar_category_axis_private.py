@@ -143,7 +143,8 @@ class QBarCategoryAxisPrivate(QAbstractAxisPrivate):
     #      n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN23QBarCategoryAxisPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +505,8 @@ class QBarCategoryAxisPrivate(QAbstractAxisPrivate):
     self._noteCreation(QBarCategoryAxisPrivate, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN23QBarCategoryAxisPrivateC1EP16QBarCategoryAxis',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

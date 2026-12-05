@@ -372,8 +372,9 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     """
     #  QTextInlineObject::QTextInlineObject(int i, QTextEngine *e)
     self._noteCreation(QTextInlineObject, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextInlineObjectC1EiP11QTextEngine', i,
-        self._addressOf(e)))
+        'QtGui', 'ritual_ZN17QTextInlineObjectC1EiP11QTextEngine',
+        i, self._addressOf(e),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -386,7 +387,8 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     """
     #  QTextInlineObject::QTextInlineObject()
     self._noteCreation(QTextInlineObject, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextInlineObjectC1Ev'))
+        'QtGui', 'ritual_ZN17QTextInlineObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextInlineObject) -> None:
@@ -407,8 +409,8 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     """
     #  QTextInlineObject::QTextInlineObject(const QTextInlineObject &other)
     self._noteCreation(QTextInlineObject, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QTextInlineObjectC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QTextInlineObjectC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

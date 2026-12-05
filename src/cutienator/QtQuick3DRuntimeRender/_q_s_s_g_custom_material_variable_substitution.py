@@ -247,7 +247,8 @@ class QSSGCustomMaterialVariableSubstitution(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGCustomMaterialVariableSubstitution, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1Ev'))
+            'ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGCustomMaterialVariableSubstitution) -> None:
@@ -274,7 +275,8 @@ class QSSGCustomMaterialVariableSubstitution(CuteMixin, metaclass=MetaCute):
         QSSGCustomMaterialVariableSubstitution, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

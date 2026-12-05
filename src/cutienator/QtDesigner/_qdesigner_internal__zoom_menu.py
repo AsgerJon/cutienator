@@ -135,7 +135,8 @@ class ZoomMenu(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomMenu2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def zoomValues() -> QList[int]:
@@ -153,7 +154,8 @@ class ZoomMenu(QObject):
     """
     #  QList<int> qdesigner_internal::ZoomMenu::zoomValues()
     address = Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomMenu10zoomValuesEv')
+        'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomMenu10zoomValuesEv',
+    )
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -177,7 +179,8 @@ class ZoomMenu(QObject):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal8ZoomMenu6zoomOfEPK7QAction',
-        CuteMixin._addressOf(a))
+        CuteMixin._addressOf(a),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,7 +340,8 @@ class ZoomMenu(QObject):
     #  qdesigner_internal::ZoomMenu::ZoomMenu(QObject *parent)
     self._noteCreation(ZoomMenu, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomMenuC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

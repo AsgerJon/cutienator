@@ -81,6 +81,9 @@
     "ritual_get_21QCborContainerPrivate8elements": ["address", "address"],
     "ritual_set_21QCborContainerPrivate8elements": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN21QCborContainerPrivate11compareUtf8EPKN6QtCbor8ByteDataE11QStringView": [
+      "int", "address", "text"
     ]
   }
 }

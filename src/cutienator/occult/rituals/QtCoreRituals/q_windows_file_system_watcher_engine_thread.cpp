@@ -505,3 +505,30 @@ void ritual_list_drop_QWindowsFileSystemWatcherEngineThread_ptr(
 }
 
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  void *QWindowsFileSystemWatcherEngineThread::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN37QWindowsFileSystemWatcherEngineThread11qt_metacastEPKc(
+    QWindowsFileSystemWatcherEngineThread *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QWindowsFileSystemWatcherEngineThread::qt_metacall(QMetaObject::Call
+//      a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN37QWindowsFileSystemWatcherEngineThread11qt_metacallEN11QMetaObject4CallEiPPv(
+    QWindowsFileSystemWatcherEngineThread *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)

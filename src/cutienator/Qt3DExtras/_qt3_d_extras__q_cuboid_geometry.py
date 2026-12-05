@@ -134,7 +134,8 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
     #      int n)
     return Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras15QCuboidGeometry2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -568,7 +569,8 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
     self._noteCreation(QCuboidGeometry, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras15QCuboidGeometryC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'])
   @overload(WAIT['Qt3DExtras.QCuboidGeometryPrivate'], Qt3DCore.QNode)
@@ -602,8 +604,9 @@ class QCuboidGeometry(Qt3DCore.QGeometry):
     self._noteCreation(QCuboidGeometry, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras15QCuboidGeometryC1ERNS_22QCuboidGeometryPriv'
-        'ateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'ateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

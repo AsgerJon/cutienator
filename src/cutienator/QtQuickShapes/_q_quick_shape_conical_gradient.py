@@ -128,7 +128,8 @@ class QQuickShapeConicalGradient(QQuickShapeGradient):
     #      int n)
     return Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN26QQuickShapeConicalGradient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,7 +376,8 @@ class QQuickShapeConicalGradient(QQuickShapeGradient):
     #      *parent)
     self._noteCreation(QQuickShapeConicalGradient, lambda: Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN26QQuickShapeConicalGradientC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

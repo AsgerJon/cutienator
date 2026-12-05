@@ -1120,3 +1120,37 @@ void ritual_set_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture(
     QRhiTexture *value) {
   self->m_prevColorGlyphTexture = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qrect.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qfontmetrics.h>
+#include <QtGui/qglyphrun.h>
+#include <QtCore/qlist.h>
+
+//  QList<QGlyphRun> QCDistanceFieldGlyphCache::generateGlyphRuns(const
+//      QString &text, const QRectF &rect, const QFont &font, const
+//      QFontMetricsF &metrics, QCState *state, QCanvasPainter::TextAlign
+//      alignment)
+extern "C" Q_DECL_EXPORT
+QList<QGlyphRun> *ritual_ZN25QCDistanceFieldGlyphCache17generateGlyphRunsERK7QStringRK6QRectFRK5QFontRK13QFontMetricsFP7QCStateN14QCanvasPainter9TextAlignE(
+    QCDistanceFieldGlyphCache *self,
+    const QString *text,
+    const QRectF *rect,
+    const QFont *font,
+    const QFontMetricsF *metrics,
+    QCState *state,
+    QCanvasPainter::TextAlign alignment) {
+  return new QList<QGlyphRun>(
+      self->generateGlyphRuns(
+          *text,
+          *rect,
+          *font,
+          *metrics,
+          state,
+          alignment));
+}

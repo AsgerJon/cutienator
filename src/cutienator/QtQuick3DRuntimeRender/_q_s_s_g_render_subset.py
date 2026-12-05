@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3DUtils import QSSGMeshBVHNode
 
 
@@ -39,8 +40,8 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGRenderSubset that has a ritual and that Python
   can call so far, 2 names in all: 'lodCount', 'lodOffset'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGRenderSubset that Python can read are attributes, 4 in all: 'count',
-  'offset', 'bounds', 'bvhRoot'; see the section 'NAMESPACE'.
+  QSSGRenderSubset that Python can read are attributes, 5 in all: 'count',
+  'offset', 'bounds', 'bvhRoot', 'lods'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,9 +51,6 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QSSGRenderSubset::~QSSGRenderSubset()': the destructor: Python
     removes its C++ QSSGRenderSubset by it, and has no other use for it.
-  - Qt's 'reads the data member QVector<Lod> QSSGRenderSubset::lods': a list
-    of 'QSSGRenderSubset::Lod', whose class has no rituals of that list, so
-    its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -240,7 +238,8 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGRenderSubset::Lod::Lod()
       self._noteCreation(QSSGRenderSubset.Lod, lambda: Rituals.callFrom(
-          'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubset3LodC1Ev'))
+          'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubset3LodC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderSubset.Lod) -> None:
@@ -260,7 +259,9 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
       #  QSSGRenderSubset::Lod::Lod(const QSSGRenderSubset::Lod &other)
       self._noteCreation(QSSGRenderSubset.Lod, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender',
-          'ritual_ZN16QSSGRenderSubset3LodC1ERKS0_', self._valueOf(other)))
+          'ritual_ZN16QSSGRenderSubset3LodC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,6 +282,18 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGRenderSubset::Lod>': the list of QSSGRenderSubset::Lod,
+  #  which 'QList[Lod]' gives. It is made here, so that there is one as soon
+  #  as there can be a QSSGRenderSubset::Lod.
+  QList.createSpecialization(
+      Lod, 'value',
+      make='ritual_list_make_QSSGRenderSubset__Lod',
+      add='ritual_list_add_QSSGRenderSubset__Lod',
+      size='ritual_list_size_QSSGRenderSubset__Lod',
+      at='ritual_list_at_QSSGRenderSubset__Lod',
+      drop='ritual_list_drop_QSSGRenderSubset__Lod',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,6 +326,7 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
   offset = Field()
   bounds = Field()
   bvhRoot = Field()
+  lods = Field()
 
   #  Virtual Variables
 
@@ -361,6 +375,18 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderSubset::bvhRoot
     address = self.uglySide.call('ritual_get_16QSSGRenderSubset7bvhRoot')
     return QSSGMeshBVHNode.Handle._cuteInside(address, self)
+
+  @lods.GET
+  def _getLods(self) -> QList[Lod]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderSubset::Lod>
+    QSSGRenderSubset::lods' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGRenderSubset. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<Lod> QSSGRenderSubset::lods
+    address = self.uglySide.call('ritual_get_16QSSGRenderSubset4lods')
+    return QList[QSSGRenderSubset.Lod]._cuteInside(address, self)
 
   @overload(int)
   def lodCount(self, lodLevel: int) -> int:
@@ -453,6 +479,22 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
         'ritual_set_16QSSGRenderSubset7bvhRoot', self._valueOf(value),
     )
 
+  @lods.SET
+  def _setLods(self, value: QList[Lod]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderSubset::Lod>
+    QSSGRenderSubset::lods'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderSubset.Lod](value)
+    if not isinstance(value, QList[QSSGRenderSubset.Lod]):
+      raise TypeException('lods', value, QList[QSSGRenderSubset.Lod])
+    #  writes the data member QVector<Lod> QSSGRenderSubset::lods
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderSubset4lods', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,7 +530,8 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderSubset::QSSGRenderSubset()
     self._noteCreation(QSSGRenderSubset, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubsetC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubsetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, inOther: QSSGRenderSubset) -> None:
@@ -509,7 +552,8 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderSubset::QSSGRenderSubset(const QSSGRenderSubset &inOther)
     self._noteCreation(QSSGRenderSubset, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGRenderSubsetC1ERKS_',
-        self._valueOf(inOther)))
+        self._valueOf(inOther),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -530,3 +574,16 @@ class QSSGRenderSubset(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGRenderSubset>': the list of QSSGRenderSubset, which
+#  'QList[QSSGRenderSubset]' gives. It is made here, so that there is one as
+#  soon as there can be a QSSGRenderSubset.
+QList.createSpecialization(
+    QSSGRenderSubset, 'value',
+    make='ritual_list_make_QSSGRenderSubset',
+    add='ritual_list_add_QSSGRenderSubset',
+    size='ritual_list_size_QSSGRenderSubset',
+    at='ritual_list_at_QSSGRenderSubset',
+    drop='ritual_list_drop_QSSGRenderSubset',
+)

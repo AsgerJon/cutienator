@@ -297,7 +297,8 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
     """
     #  StringOrTranslation::StringOrTranslation()
     self._noteCreation(StringOrTranslation, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN19StringOrTranslationC1Ev'))
+        'QtQmlModels', 'ritual_ZN19StringOrTranslationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: StringOrTranslation) -> None:
@@ -320,7 +321,8 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(StringOrTranslation, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN19StringOrTranslationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

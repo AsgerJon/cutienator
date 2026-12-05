@@ -188,7 +188,8 @@ class NumericLiteralPropertyName(QQmlJS.AST.PropertyName):
     #      NumericLiteralPropertyName(double n)
     self._noteCreation(NumericLiteralPropertyName, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST26NumericLiteralPropertyNameC1Ed',
-        self._addressOf(pool), n))
+        self._addressOf(pool), n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

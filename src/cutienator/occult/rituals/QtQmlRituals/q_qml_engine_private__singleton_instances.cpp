@@ -31,3 +31,14 @@ extern "C" Q_DECL_EXPORT
 QQmlEnginePrivate::SingletonInstances *ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev() {
   return new QQmlEnginePrivate::SingletonInstances();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlEnginePrivate::SingletonInstances::~SingletonInstances()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQmlEnginePrivate18SingletonInstancesD1Ev(
+    QQmlEnginePrivate::SingletonInstances *self) {
+  delete self;
+}

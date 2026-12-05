@@ -133,7 +133,8 @@ class QQuickFocusFrame(QObject):
     #  QString QQuickFocusFrame::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN16QQuickFocusFrame2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

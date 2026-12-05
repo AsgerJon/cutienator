@@ -129,7 +129,8 @@ class QAudioBufferInput(QObject):
     #  QString QAudioBufferInput::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN17QAudioBufferInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +309,8 @@ class QAudioBufferInput(QObject):
     #  QAudioBufferInput::QAudioBufferInput(QObject *parent)
     self._noteCreation(QAudioBufferInput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN17QAudioBufferInputC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAudioFormat)
   @overload(QAudioFormat, QObject)
@@ -342,7 +344,8 @@ class QAudioBufferInput(QObject):
     self._noteCreation(QAudioBufferInput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN17QAudioBufferInputC1ERK12QAudioFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject')))
+        self._valueOf(format), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

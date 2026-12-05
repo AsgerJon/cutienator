@@ -128,7 +128,8 @@ class QQuickProgressBar(QQuickControl):
     #  QString QQuickProgressBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickProgressBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +364,8 @@ class QQuickProgressBar(QQuickControl):
     #  QQuickProgressBar::QQuickProgressBar(QQuickItem *parent)
     self._noteCreation(QQuickProgressBar, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickProgressBarC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

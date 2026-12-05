@@ -47,6 +47,12 @@
     "ritual_get_15QtParseTemporal14ParsedTemporal5month": ["int", "address"],
     "ritual_set_15QtParseTemporal14ParsedTemporal5month": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_15QtParseTemporal14ParsedTemporal4year": [
+      "address", "address"
+    ],
+    "ritual_set_15QtParseTemporal14ParsedTemporal4year": [
+      "nothing", "address", "address"
     ]
   }
 }

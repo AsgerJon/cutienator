@@ -191,7 +191,8 @@ class ExecutableItem(QtTaskTree.GroupItem):
     """
     #  QtTaskTree::ExecutableItem::ExecutableItem()
     self._noteCreation(ExecutableItem, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree14ExecutableItemC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree14ExecutableItemC1Ev',
+    ))
 
   @overload(QtTaskTree.GroupItem.TaskHandler)
   def __init__(self, handler: QtTaskTree.GroupItem.TaskHandler) -> None:
@@ -214,7 +215,9 @@ class ExecutableItem(QtTaskTree.GroupItem):
     self._noteCreation(ExecutableItem, lambda: Rituals.callFrom(
         'QtTaskTree',
         'ritual_ZN10QtTaskTree14ExecutableItemC1ERKNS_9GroupItem11TaskHandl'
-        'erE', self._valueOf(handler)))
+        'erE',
+        self._valueOf(handler),
+    ))
 
   @overload(THIS)
   def __init__(self, other: ExecutableItem) -> None:
@@ -237,7 +240,8 @@ class ExecutableItem(QtTaskTree.GroupItem):
     #      QtTaskTree::ExecutableItem &other)
     self._noteCreation(ExecutableItem, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree14ExecutableItemC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

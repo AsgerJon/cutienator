@@ -131,7 +131,8 @@ class QRemoteObjectSettingsStore(QRemoteObjectAbstractPersistedStore):
     return Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectSettingsStore2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +228,8 @@ class QRemoteObjectSettingsStore(QRemoteObjectAbstractPersistedStore):
     self._noteCreation(QRemoteObjectSettingsStore, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectSettingsStoreC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

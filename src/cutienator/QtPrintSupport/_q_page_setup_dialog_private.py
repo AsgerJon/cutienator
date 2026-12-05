@@ -256,7 +256,8 @@ class QPageSetupDialogPrivate(QDialogPrivate):
     #  QPageSetupDialogPrivate::QPageSetupDialogPrivate(QPrinter *printer)
     self._noteCreation(QPageSetupDialogPrivate, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN23QPageSetupDialogPrivateC1EP8QPrinter',
-        self._addressOf(printer)))
+        self._addressOf(printer),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

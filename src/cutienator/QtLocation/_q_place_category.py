@@ -311,7 +311,8 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QPlaceCategory &lhs, const QPlaceCategory &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK14QPlaceCategoryS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -340,7 +341,8 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QPlaceCategory &lhs, const QPlaceCategory &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK14QPlaceCategoryS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -365,7 +367,8 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceCategory::QPlaceCategory()
     self._noteCreation(QPlaceCategory, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN14QPlaceCategoryC1Ev'))
+        'QtLocation', 'ritual_ZN14QPlaceCategoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceCategory) -> None:
@@ -385,7 +388,8 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
     #  QPlaceCategory::QPlaceCategory(const QPlaceCategory &other)
     self._noteCreation(QPlaceCategory, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN14QPlaceCategoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,7 +434,7 @@ class QPlaceCategory(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPlaceCategory>': the list of QPlaceCategory, which
 #  'QList[QPlaceCategory]' gives. It is made here, so that there is one as
 #  soon as there can be a QPlaceCategory.
-QList.createKind(
+QList.createSpecialization(
     QPlaceCategory, 'value',
     make='ritual_list_make_QPlaceCategory',
     add='ritual_list_add_QPlaceCategory',

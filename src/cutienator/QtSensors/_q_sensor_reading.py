@@ -123,7 +123,8 @@ class QSensorReading(QObject):
     #  QString QSensorReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN14QSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +290,8 @@ class QSensorReading(QObject):
     self._noteCreation(QSensorReading, lambda: Rituals.callFrom(
         'QtSensors',
         'ritual_ZN14QSensorReadingC1EP7QObjectP21QSensorReadingPrivate',
-        self._addressOf(parent, 'QObject'), self._addressOf(d)))
+        self._addressOf(parent, 'QObject'), self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

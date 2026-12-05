@@ -119,7 +119,8 @@ class QQuickColumnLayout(QQuickLinearLayout):
     #  QString QQuickColumnLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN18QQuickColumnLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,7 +205,8 @@ class QQuickColumnLayout(QQuickLinearLayout):
     #  QQuickColumnLayout::QQuickColumnLayout(QQuickItem *parent)
     self._noteCreation(QQuickColumnLayout, lambda: Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN18QQuickColumnLayoutC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

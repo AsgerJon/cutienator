@@ -132,7 +132,9 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture4loadERK7QStringRK23QSSGRenderTextureF'
-        'ormatb', inPath, CuteMixin._valueOf(inFormat), inFlipY)
+        'ormatb',
+        inPath, CuteMixin._valueOf(inFormat), inFlipY,
+    )
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -167,8 +169,9 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     #      &inPath, qint32 flipVertical)
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN17QSSGLoadedTexture10loadQImageERK7QStringi', inPath,
-        flipVertical)
+        'ritual_ZN17QSSGLoadedTexture10loadQImageERK7QStringi',
+        inPath, flipVertical,
+    )
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -199,7 +202,8 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture19loadCompressedImageERK7QString',
-        inPath)
+        inPath,
+    )
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -235,7 +239,9 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture15loadTextureDataEP21QSSGRenderTexture'
-        'Data', CuteMixin._addressOf(textureData))
+        'Data',
+        CuteMixin._addressOf(textureData),
+    )
     return QSSGLoadedTexture._cuteAt(address)
 
   @staticmethod
@@ -279,7 +285,9 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGLoadedTexture17loadLightmapImageERK7QStringRK23QSSG'
-        'RenderTextureFormatS2_', inPath, CuteMixin._valueOf(inFormat), key)
+        'RenderTextureFormatS2_',
+        inPath, CuteMixin._valueOf(inFormat), key,
+    )
     return QSSGLoadedTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -621,7 +629,8 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLoadedTexture::QSSGLoadedTexture()
     self._noteCreation(QSSGLoadedTexture, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGLoadedTextureC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGLoadedTextureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGLoadedTexture) -> None:
@@ -643,7 +652,8 @@ class QSSGLoadedTexture(CuteMixin, metaclass=MetaCute):
     #  QSSGLoadedTexture::QSSGLoadedTexture(const QSSGLoadedTexture &other)
     self._noteCreation(QSSGLoadedTexture, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGLoadedTextureC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

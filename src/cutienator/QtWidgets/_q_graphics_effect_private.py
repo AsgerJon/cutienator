@@ -274,7 +274,8 @@ class QGraphicsEffectPrivate(QObjectPrivate):
     """
     #  QGraphicsEffectPrivate::QGraphicsEffectPrivate()
     self._noteCreation(QGraphicsEffectPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QGraphicsEffectPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN22QGraphicsEffectPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

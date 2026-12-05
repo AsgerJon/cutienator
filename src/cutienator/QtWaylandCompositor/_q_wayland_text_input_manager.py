@@ -120,7 +120,8 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN24QWaylandTextInputManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -141,7 +142,8 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     #  const struct wl_interface *QWaylandTextInputManager::interface()
     return Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN24QWaylandTextInputManager9interfaceEv')
+        'ritual_ZN24QWaylandTextInputManager9interfaceEv',
+    )
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -160,7 +162,8 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     #  QByteArray QWaylandTextInputManager::interfaceName()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN24QWaylandTextInputManager13interfaceNameEv')
+        'ritual_ZN24QWaylandTextInputManager13interfaceNameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -257,7 +260,8 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandTextInputManager::QWaylandTextInputManager()
     self._noteCreation(QWaylandTextInputManager, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN24QWaylandTextInputManagerC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN24QWaylandTextInputManagerC1Ev',
+    ))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -282,7 +286,8 @@ class QWaylandTextInputManager(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandTextInputManager, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN24QWaylandTextInputManagerC1EP18QWaylandCompositor',
-        self._addressOf(compositor)))
+        self._addressOf(compositor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

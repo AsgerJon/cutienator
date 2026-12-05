@@ -105,7 +105,8 @@ class QHttpMultiPartPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QHttpMultiPartPrivate3getEP14QHttpMultiPart',
-        CuteMixin._addressOf(message))
+        CuteMixin._addressOf(message),
+    )
     return QHttpMultiPartPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,7 +284,8 @@ class QHttpMultiPartPrivate(QObjectPrivate):
     """
     #  QHttpMultiPartPrivate::QHttpMultiPartPrivate()
     self._noteCreation(QHttpMultiPartPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN21QHttpMultiPartPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN21QHttpMultiPartPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

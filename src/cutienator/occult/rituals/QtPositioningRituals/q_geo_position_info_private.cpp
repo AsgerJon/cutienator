@@ -134,3 +134,28 @@ void ritual_set_23QGeoPositionInfoPrivate5coord(
     const QGeoCoordinate *value) {
   self->coord = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QGeoPositionInfo::Attribute, qreal>
+//      QGeoPositionInfoPrivate::doubleAttribs
+extern "C" Q_DECL_EXPORT
+QHash<QGeoPositionInfo::Attribute, double> *ritual_get_23QGeoPositionInfoPrivate13doubleAttribs(
+    QGeoPositionInfoPrivate *self) {
+  return &self->doubleAttribs;
+}
+
+//  writes the data member QHash<QGeoPositionInfo::Attribute, qreal>
+//      QGeoPositionInfoPrivate::doubleAttribs
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoPositionInfoPrivate13doubleAttribs(
+    QGeoPositionInfoPrivate *self,
+    const QHash<QGeoPositionInfo::Attribute, double> *value) {
+  self->doubleAttribs = *value;
+}

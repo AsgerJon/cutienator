@@ -566,3 +566,41 @@ void ritual_set_16QQmlMetaTypeData26m_typeRegistrationFailures(
     QStringList *value) {
   self->m_typeRegistrationFailures = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QSet<QQmlType> QQmlMetaTypeData::undeletableTypes
+extern "C" Q_DECL_EXPORT
+QSet<QQmlType> *ritual_get_16QQmlMetaTypeData16undeletableTypes(
+    QQmlMetaTypeData *self) {
+  return &self->undeletableTypes;
+}
+
+//  writes the data member QSet<QQmlType> QQmlMetaTypeData::undeletableTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData16undeletableTypes(
+    QQmlMetaTypeData *self,
+    const QSet<QQmlType> *value) {
+  self->undeletableTypes = *value;
+}
+
+//  reads the data member QSet<QUrl>
+//      QQmlMetaTypeData::speculativeInlineComponentTypes
+extern "C" Q_DECL_EXPORT
+QSet<QUrl> *ritual_get_16QQmlMetaTypeData31speculativeInlineComponentTypes(
+    QQmlMetaTypeData *self) {
+  return &self->speculativeInlineComponentTypes;
+}
+
+//  writes the data member QSet<QUrl>
+//      QQmlMetaTypeData::speculativeInlineComponentTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData31speculativeInlineComponentTypes(
+    QQmlMetaTypeData *self,
+    const QSet<QUrl> *value) {
+  self->speculativeInlineComponentTypes = *value;
+}

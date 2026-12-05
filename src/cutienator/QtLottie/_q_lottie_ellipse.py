@@ -329,8 +329,8 @@ class QLottieEllipse(QLottieShape):
     """
     #  QLottieEllipse::QLottieEllipse(const QLottieEllipse &other)
     self._noteCreation(QLottieEllipse, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN14QLottieEllipseC1ERKS_',
-        self._valueOf(other)))
+        'QtLottie', 'ritual_ZN14QLottieEllipseC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -353,7 +353,8 @@ class QLottieEllipse(QLottieShape):
     #  QLottieEllipse::QLottieEllipse(QLottieBase *parent)
     self._noteCreation(QLottieEllipse, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN14QLottieEllipseC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

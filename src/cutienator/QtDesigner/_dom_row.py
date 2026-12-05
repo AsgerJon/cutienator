@@ -224,7 +224,8 @@ class DomRow(CuteMixin, metaclass=MetaCute):
     """
     #  DomRow::DomRow()
     self._noteCreation(DomRow, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN6DomRowC1Ev'))
+        'QtDesigner', 'ritual_ZN6DomRowC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +296,7 @@ class DomRow(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<DomRow *>': the list of DomRow, which 'QList[DomRow]' gives.
 #  It is made here, so that there is one as soon as there can be a DomRow.
-QList.createKind(
+QList.createSpecialization(
     DomRow, 'address',
     make='ritual_list_make_DomRow_ptr',
     add='ritual_list_add_DomRow_ptr',

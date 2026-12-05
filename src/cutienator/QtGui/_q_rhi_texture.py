@@ -321,7 +321,8 @@ class QRhiTexture(QRhiResource):
       """
       #  QRhiTexture::NativeTexture::NativeTexture()
       self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QRhiTexture13NativeTextureC1Ev'))
+          'QtGui', 'ritual_ZN11QRhiTexture13NativeTextureC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QRhiTexture.NativeTexture) -> None:
@@ -344,7 +345,8 @@ class QRhiTexture(QRhiResource):
       #      QRhiTexture::NativeTexture &other)
       self._noteCreation(QRhiTexture.NativeTexture, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QRhiTexture13NativeTextureC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,7 +503,8 @@ class QRhiTexture(QRhiResource):
       """
       #  QRhiTexture::ViewFormat::ViewFormat()
       self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QRhiTexture10ViewFormatC1Ev'))
+          'QtGui', 'ritual_ZN11QRhiTexture10ViewFormatC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QRhiTexture.ViewFormat) -> None:
@@ -524,7 +527,8 @@ class QRhiTexture(QRhiResource):
       #      &other)
       self._noteCreation(QRhiTexture.ViewFormat, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QRhiTexture10ViewFormatC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1243,9 +1247,10 @@ class QRhiTexture(QRhiResource):
     self._noteCreation(QRhiTexture, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QRhiTextureC1EP18QRhiImplementationNS_6FormatERK5QSizei'
-        'ii6QFlagsINS_4FlagEE', self._addressOf(rhi), format_.value,
-        self._valueOf(pixelSize_), depth_, arraySize_, sampleCount_,
-        flags_.value))
+        'ii6QFlagsINS_4FlagEE',
+        self._addressOf(rhi), format_.value, self._valueOf(pixelSize_),
+        depth_, arraySize_, sampleCount_, flags_.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1321,7 +1326,7 @@ class QRhiTexture(QRhiResource):
 #  Qt's 'QSet<QRhiTexture *>': the set of QRhiTexture, which
 #  'QSet[QRhiTexture]' gives. It is made here, so that there is one as soon
 #  as there can be a QRhiTexture.
-QSet.createKind(
+QSet.createSpecialization(
     QRhiTexture, 'address',
     make='ritual_qset_make_QRhiTexture_ptr',
     add='ritual_qset_add_QRhiTexture_ptr',
@@ -1334,7 +1339,7 @@ QSet.createKind(
 #  Qt's 'QList<QRhiTexture *>': the list of QRhiTexture, which
 #  'QList[QRhiTexture]' gives. It is made here, so that there is one as soon
 #  as there can be a QRhiTexture.
-QList.createKind(
+QList.createSpecialization(
     QRhiTexture, 'address',
     make='ritual_list_make_QRhiTexture_ptr',
     add='ritual_list_add_QRhiTexture_ptr',

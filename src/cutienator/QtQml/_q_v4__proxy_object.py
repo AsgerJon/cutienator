@@ -105,7 +105,8 @@ class ProxyObject(QV4.FunctionObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject20defaultInternalClassEPNS_10EngineBaseE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -151,9 +152,10 @@ class ProxyObject(QV4.FunctionObject):
     given = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject10virtualGetEPKNS_7ManagedENS_11Property'
-        'KeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
-        ctypes.addressof(hasProperty))
+        'KeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -197,9 +199,10 @@ class ProxyObject(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject10virtualPutEPNS_7ManagedENS_11PropertyK'
-        'eyERKNS_5ValueEPS4_', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
-        CuteMixin._addressOf(receiver))
+        'eyERKNS_5ValueEPS4_',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'])
@@ -231,7 +234,9 @@ class ProxyObject(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject21virtualDeletePropertyEPNS_7ManagedENS_'
-        '11PropertyKeyE', CuteMixin._addressOf(m), CuteMixin._valueOf(id))
+        '11PropertyKeyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'])
@@ -263,7 +268,9 @@ class ProxyObject(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject18virtualHasPropertyEPKNS_7ManagedENS_11'
-        'PropertyKeyE', CuteMixin._addressOf(m), CuteMixin._valueOf(id))
+        'PropertyKeyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -310,8 +317,10 @@ class ProxyObject(QV4.FunctionObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject21virtualGetOwnPropertyEPKNS_7ManagedENS'
-        '_11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
+        '_11PropertyKeyEPNS_8PropertyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(p),
+    )
     return QV4.PropertyAttributes._cuteOwning(address)
 
   @staticmethod
@@ -370,7 +379,8 @@ class ProxyObject(QV4.FunctionObject):
         'ritual_ZN3QV411ProxyObject24virtualDefineOwnPropertyEPNS_7ManagedE'
         'NS_11PropertyKeyEPKNS_8PropertyENS_18PropertyAttributesE',
         CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(p), CuteMixin._valueOf(attrs))
+        CuteMixin._addressOf(p), CuteMixin._valueOf(attrs),
+    )
 
   @staticmethod
   @overload(QV4.Managed)
@@ -394,7 +404,8 @@ class ProxyObject(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject19virtualIsExtensibleEPKNS_7ManagedE',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
 
   @staticmethod
   @overload(QV4.Managed)
@@ -418,7 +429,8 @@ class ProxyObject(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject24virtualPreventExtensionsEPNS_7ManagedE',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
 
   @staticmethod
   @overload(QV4.Managed)
@@ -452,7 +464,8 @@ class ProxyObject(QV4.FunctionObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject21virtualGetPrototypeOfEPKNS_7ManagedE',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
     return QV4.Heap.Object._cuteAt(address)
 
   @staticmethod
@@ -487,7 +500,9 @@ class ProxyObject(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ProxyObject21virtualSetPrototypeOfEPNS_7ManagedEPKN'
-        'S_6ObjectE', CuteMixin._addressOf(m), CuteMixin._addressOf(p))
+        'S_6ObjectE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(p),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

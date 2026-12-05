@@ -118,7 +118,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   #  QPainterPath::ElementType, which 'QList[ElementType]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QPainterPath::ElementType.
-  QList.createKind(
+  QList.createSpecialization(
       ElementType, 'enum',
       make='ritual_list_make_QPainterPath__ElementType',
       add='ritual_list_add_QPainterPath__ElementType',
@@ -384,7 +384,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       """
       #  QPainterPath::Element::Element()
       self._noteCreation(QPainterPath.Element, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN12QPainterPath7ElementC1Ev'))
+          'QtGui', 'ritual_ZN12QPainterPath7ElementC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QPainterPath.Element) -> None:
@@ -405,7 +406,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
       #  QPainterPath::Element::Element(const QPainterPath::Element &other)
       self._noteCreation(QPainterPath.Element, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN12QPainterPath7ElementC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,7 +432,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QPainterPath::Element>': the list of QPainterPath::Element,
   #  which 'QList[Element]' gives. It is made here, so that there is one as
   #  soon as there can be a QPainterPath::Element.
-  QList.createKind(
+  QList.createSpecialization(
       Element, 'value',
       make='ritual_list_make_QPainterPath__Element',
       add='ritual_list_add_QPainterPath__Element',
@@ -1603,7 +1605,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QPainterPath &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK12QPainterPath',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1630,7 +1633,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterPath::QPainterPath()
     self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPainterPathC1Ev'))
+        'QtGui', 'ritual_ZN12QPainterPathC1Ev',
+    ))
 
   @overload(QPointF)
   def __init__(self, startPoint: QPointF) -> None:
@@ -1650,7 +1654,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  QPainterPath::QPainterPath(const QPointF &startPoint)
     self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPainterPathC1ERK7QPointF',
-        self._valueOf(startPoint, 'QPointF')))
+        self._valueOf(startPoint, 'QPointF'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPainterPath) -> None:
@@ -1669,7 +1674,8 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterPath::QPainterPath(const QPainterPath &other)
     self._noteCreation(QPainterPath, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPainterPathC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QPainterPathC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2525,7 +2531,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPainterPath>': the list of QPainterPath, which
 #  'QList[QPainterPath]' gives. It is made here, so that there is one as soon
 #  as there can be a QPainterPath.
-QList.createKind(
+QList.createSpecialization(
     QPainterPath, 'value',
     make='ritual_list_make_QPainterPath',
     add='ritual_list_add_QPainterPath',

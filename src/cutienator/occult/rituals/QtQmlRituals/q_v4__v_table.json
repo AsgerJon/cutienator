@@ -58,6 +58,72 @@
     "ritual_list_add_QV4__VTable": ["nothing", "address", "address"],
     "ritual_list_size_QV4__VTable": ["long long", "address"],
     "ritual_list_at_QV4__VTable": ["address", "address", "long long"],
-    "ritual_list_drop_QV4__VTable": ["nothing", "address"]
+    "ritual_list_drop_QV4__VTable": ["nothing", "address"],
+    "ritual_get_3QV46VTable7destroy": ["address", "address"],
+    "ritual_set_3QV46VTable7destroy": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable11markObjects": ["address", "address"],
+    "ritual_set_3QV46VTable11markObjects": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable9isEqualTo": ["address", "address"],
+    "ritual_set_3QV46VTable9isEqualTo": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable3get": ["address", "address"],
+    "ritual_set_3QV46VTable3get": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable3put": ["address", "address"],
+    "ritual_set_3QV46VTable3put": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable14deleteProperty": ["address", "address"],
+    "ritual_set_3QV46VTable14deleteProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable11hasProperty": ["address", "address"],
+    "ritual_set_3QV46VTable11hasProperty": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable14getOwnProperty": ["address", "address"],
+    "ritual_set_3QV46VTable14getOwnProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable17defineOwnProperty": ["address", "address"],
+    "ritual_set_3QV46VTable17defineOwnProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable12isExtensible": ["address", "address"],
+    "ritual_set_3QV46VTable12isExtensible": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable17preventExtensions": ["address", "address"],
+    "ritual_set_3QV46VTable17preventExtensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable14getPrototypeOf": ["address", "address"],
+    "ritual_set_3QV46VTable14getPrototypeOf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable14setPrototypeOf": ["address", "address"],
+    "ritual_set_3QV46VTable14setPrototypeOf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable9getLength": ["address", "address"],
+    "ritual_set_3QV46VTable9getLength": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable15ownPropertyKeys": ["address", "address"],
+    "ritual_set_3QV46VTable15ownPropertyKeys": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable10instanceOf": ["address", "address"],
+    "ritual_set_3QV46VTable10instanceOf": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable4call": ["address", "address"],
+    "ritual_set_3QV46VTable4call": ["nothing", "address", "address"],
+    "ritual_get_3QV46VTable17callAsConstructor": ["address", "address"],
+    "ritual_set_3QV46VTable17callAsConstructor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable17callWithMetaTypes": ["address", "address"],
+    "ritual_set_3QV46VTable17callWithMetaTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable19resolveLookupGetter": ["address", "address"],
+    "ritual_set_3QV46VTable19resolveLookupGetter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable19resolveLookupSetter": ["address", "address"],
+    "ritual_set_3QV46VTable19resolveLookupSetter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV46VTable8metacall": ["address", "address"],
+    "ritual_set_3QV46VTable8metacall": ["nothing", "address", "address"]
   }
 }

@@ -104,6 +104,21 @@
     ],
     "ritual_set_26QItemSelectionModelPrivate13tableRowCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN26QItemSelectionModelPrivate9initModelEP18QAbstractItemModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN26QItemSelectionModelPrivate22layoutAboutToBeChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN26QItemSelectionModelPrivate24triggerLayoutToBeChangedEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN26QItemSelectionModelPrivate13layoutChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN26QItemSelectionModelPrivate20triggerLayoutChangedEv": [
+      "nothing", "address"
     ]
   }
 }

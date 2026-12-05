@@ -212,7 +212,8 @@ class QAccessibleQuickSlider(QAccessibleQuickControl):
     self._noteCreation(QAccessibleQuickSlider, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QAccessibleQuickSliderC1EP12QQuickSlider',
-        self._addressOf(slider)))
+        self._addressOf(slider),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

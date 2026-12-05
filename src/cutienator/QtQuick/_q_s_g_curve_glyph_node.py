@@ -274,7 +274,8 @@ class QSGCurveGlyphNode(QSGGlyphNode):
       #  QSGCurveGlyphNode::GlyphInfo::GlyphInfo()
       self._noteCreation(
           QSGCurveGlyphNode.GlyphInfo, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN17QSGCurveGlyphNode9GlyphInfoC1Ev'))
+              'QtQuick', 'ritual_ZN17QSGCurveGlyphNode9GlyphInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGCurveGlyphNode.GlyphInfo) -> None:
@@ -299,7 +300,8 @@ class QSGCurveGlyphNode(QSGGlyphNode):
       self._noteCreation(
           QSGCurveGlyphNode.GlyphInfo, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN17QSGCurveGlyphNode9GlyphInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -848,7 +850,8 @@ class QSGCurveGlyphNode(QSGGlyphNode):
     #  QSGCurveGlyphNode::QSGCurveGlyphNode(QSGRenderContext *context)
     self._noteCreation(QSGCurveGlyphNode, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QSGCurveGlyphNodeC1EP16QSGRenderContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

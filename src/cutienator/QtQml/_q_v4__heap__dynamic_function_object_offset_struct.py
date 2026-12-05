@@ -165,7 +165,8 @@ class DynamicFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         DynamicFunctionObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructC1Ev'))
+            'ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: DynamicFunctionObjectOffsetStruct) -> None:
@@ -193,7 +194,9 @@ class DynamicFunctionObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
         DynamicFunctionObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap33DynamicFunctionObjectOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::DynamicFunctionObjectOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::DynamicFunctionObjectOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

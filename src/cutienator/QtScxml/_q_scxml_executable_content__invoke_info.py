@@ -329,7 +329,8 @@ class InvokeInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlExecutableContent::InvokeInfo::InvokeInfo()
     self._noteCreation(InvokeInfo, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10InvokeInfoC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent10InvokeInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: InvokeInfo) -> None:
@@ -353,7 +354,8 @@ class InvokeInfo(CuteMixin, metaclass=MetaCute):
     #      QScxmlExecutableContent::InvokeInfo &other)
     self._noteCreation(InvokeInfo, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN23QScxmlExecutableContent10InvokeInfoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

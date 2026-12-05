@@ -140,7 +140,8 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlPropertyValidator2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,7 +731,8 @@ class QQmlPropertyValidator(CuteMixin, metaclass=MetaCute):
     #      QQmlPropertyValidator &other)
     self._noteCreation(QQmlPropertyValidator, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlPropertyValidatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

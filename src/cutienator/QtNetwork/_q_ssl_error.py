@@ -291,7 +291,8 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     """
     #  QSslError::QSslError()
     self._noteCreation(QSslError, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN9QSslErrorC1Ev'))
+        'QtNetwork', 'ritual_ZN9QSslErrorC1Ev',
+    ))
 
   @overload(SslError)
   def __init__(self, error: SslError) -> None:
@@ -309,7 +310,8 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     """
     #  QSslError::QSslError(SslError error)
     self._noteCreation(QSslError, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN9QSslErrorC1ENS_8SslErrorE', error.value))
+        'QtNetwork', 'ritual_ZN9QSslErrorC1ENS_8SslErrorE', error.value,
+    ))
 
   @overload(SslError, QSslCertificate)
   def __init__(self, error: SslError, certificate: QSslCertificate) -> None:
@@ -334,7 +336,8 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslError, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN9QSslErrorC1ENS_8SslErrorERK15QSslCertificate',
-        error.value, self._valueOf(certificate)))
+        error.value, self._valueOf(certificate),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslError) -> None:
@@ -353,7 +356,8 @@ class QSslError(CuteMixin, metaclass=MetaCute):
     """
     #  QSslError::QSslError(const QSslError &other)
     self._noteCreation(QSslError, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN9QSslErrorC1ERKS_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN9QSslErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,7 +402,7 @@ class QSslError(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSslError>': the list of QSslError, which 'QList[QSslError]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSslError.
-QList.createKind(
+QList.createSpecialization(
     QSslError, 'value',
     make='ritual_list_make_QSslError',
     add='ritual_list_add_QSslError',

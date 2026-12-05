@@ -48,3 +48,28 @@ QScxmlStateMachinePrivate::HistoryContent *ritual_ZN25QScxmlStateMachinePrivate1
     const QScxmlStateMachinePrivate::HistoryContent *other) {
   return new QScxmlStateMachinePrivate::HistoryContent(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<int, int>
+//      QScxmlStateMachinePrivate::HistoryContent::storage
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_25QScxmlStateMachinePrivate14HistoryContent7storage(
+    QScxmlStateMachinePrivate::HistoryContent *self) {
+  return &self->storage;
+}
+
+//  writes the data member QHash<int, int>
+//      QScxmlStateMachinePrivate::HistoryContent::storage
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate14HistoryContent7storage(
+    QScxmlStateMachinePrivate::HistoryContent *self,
+    const QHash<int, int> *value) {
+  self->storage = *value;
+}

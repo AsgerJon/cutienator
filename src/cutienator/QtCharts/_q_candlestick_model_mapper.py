@@ -132,7 +132,8 @@ class QCandlestickModelMapper(QObject):
     #      n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN23QCandlestickModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -564,7 +565,8 @@ class QCandlestickModelMapper(QObject):
     #  QCandlestickModelMapper::QCandlestickModelMapper(QObject *parent)
     self._noteCreation(QCandlestickModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN23QCandlestickModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

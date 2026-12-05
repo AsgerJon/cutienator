@@ -1227,3 +1227,28 @@ void ritual_drop_Qt3DRender_Render_AbstractRenderer__QSharedPointer_Qt3DRender_R
     QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QByteArray, QByteArray>
+//      Qt3DRender::Render::AbstractRenderer::m_cachedGeneratedShaderGraphes
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QByteArray> *ritual_get_10Qt3DRender6Render16AbstractRenderer30m_cachedGeneratedShaderGraphes(
+    Qt3DRender::Render::AbstractRenderer *self) {
+  return &self->m_cachedGeneratedShaderGraphes;
+}
+
+//  writes the data member QHash<QByteArray, QByteArray>
+//      Qt3DRender::Render::AbstractRenderer::m_cachedGeneratedShaderGraphes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16AbstractRenderer30m_cachedGeneratedShaderGraphes(
+    Qt3DRender::Render::AbstractRenderer *self,
+    const QHash<QByteArray, QByteArray> *value) {
+  self->m_cachedGeneratedShaderGraphes = *value;
+}

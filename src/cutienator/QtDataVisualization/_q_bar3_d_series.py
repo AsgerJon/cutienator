@@ -129,7 +129,8 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QString QBar3DSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN12QBar3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -148,7 +149,8 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QPoint QBar3DSeries::invalidSelectionPosition()
     address = Rituals.callFrom(
         'QtDataVisualization',
-        'ritual_ZN12QBar3DSeries24invalidSelectionPositionEv')
+        'ritual_ZN12QBar3DSeries24invalidSelectionPositionEv',
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -408,7 +410,8 @@ class QBar3DSeries(QAbstract3DSeries):
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN12QBar3DSeriesC1EP13QBarDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -430,7 +433,8 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QBar3DSeries::QBar3DSeries(QObject *parent)
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN12QBar3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -555,7 +559,7 @@ class QBar3DSeries(QAbstract3DSeries):
 #  Qt's 'QList<QBar3DSeries *>': the list of QBar3DSeries, which
 #  'QList[QBar3DSeries]' gives. It is made here, so that there is one as soon
 #  as there can be a QBar3DSeries.
-QList.createKind(
+QList.createSpecialization(
     QBar3DSeries, 'address',
     make='ritual_list_make_QBar3DSeries_ptr',
     add='ritual_list_add_QBar3DSeries_ptr',

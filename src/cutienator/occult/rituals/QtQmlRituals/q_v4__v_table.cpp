@@ -216,3 +216,289 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QV4__VTable(QList<QV4::VTable> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member Destroy QV4::VTable::destroy
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable7destroy(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->destroy);
+}
+
+//  writes the data member Destroy QV4::VTable::destroy
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable7destroy(QV4::VTable *self, void *value) {
+  self->destroy = reinterpret_cast<QV4::VTable::Destroy>(value);
+}
+
+//  reads the data member MarkObjects QV4::VTable::markObjects
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable11markObjects(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->markObjects);
+}
+
+//  writes the data member MarkObjects QV4::VTable::markObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable11markObjects(QV4::VTable *self, void *value) {
+  self->markObjects = reinterpret_cast<QV4::VTable::MarkObjects>(value);
+}
+
+//  reads the data member IsEqualTo QV4::VTable::isEqualTo
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable9isEqualTo(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->isEqualTo);
+}
+
+//  writes the data member IsEqualTo QV4::VTable::isEqualTo
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable9isEqualTo(QV4::VTable *self, void *value) {
+  self->isEqualTo = reinterpret_cast<QV4::VTable::IsEqualTo>(value);
+}
+
+//  reads the data member Get QV4::VTable::get
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable3get(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->get);
+}
+
+//  writes the data member Get QV4::VTable::get
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable3get(QV4::VTable *self, void *value) {
+  self->get = reinterpret_cast<QV4::VTable::Get>(value);
+}
+
+//  reads the data member Put QV4::VTable::put
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable3put(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->put);
+}
+
+//  writes the data member Put QV4::VTable::put
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable3put(QV4::VTable *self, void *value) {
+  self->put = reinterpret_cast<QV4::VTable::Put>(value);
+}
+
+//  reads the data member DeleteProperty QV4::VTable::deleteProperty
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable14deleteProperty(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->deleteProperty);
+}
+
+//  writes the data member DeleteProperty QV4::VTable::deleteProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable14deleteProperty(QV4::VTable *self, void *value) {
+  self->deleteProperty = reinterpret_cast<QV4::VTable::DeleteProperty>(value);
+}
+
+//  reads the data member HasProperty QV4::VTable::hasProperty
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable11hasProperty(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->hasProperty);
+}
+
+//  writes the data member HasProperty QV4::VTable::hasProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable11hasProperty(QV4::VTable *self, void *value) {
+  self->hasProperty = reinterpret_cast<QV4::VTable::HasProperty>(value);
+}
+
+//  reads the data member GetOwnProperty QV4::VTable::getOwnProperty
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable14getOwnProperty(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->getOwnProperty);
+}
+
+//  writes the data member GetOwnProperty QV4::VTable::getOwnProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable14getOwnProperty(QV4::VTable *self, void *value) {
+  self->getOwnProperty = reinterpret_cast<QV4::VTable::GetOwnProperty>(value);
+}
+
+//  reads the data member DefineOwnProperty QV4::VTable::defineOwnProperty
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable17defineOwnProperty(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->defineOwnProperty);
+}
+
+//  writes the data member DefineOwnProperty QV4::VTable::defineOwnProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable17defineOwnProperty(
+    QV4::VTable *self,
+    void *value) {
+  self->defineOwnProperty = reinterpret_cast<QV4::VTable::DefineOwnProperty>(value);
+}
+
+//  reads the data member IsExtensible QV4::VTable::isExtensible
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable12isExtensible(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->isExtensible);
+}
+
+//  writes the data member IsExtensible QV4::VTable::isExtensible
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable12isExtensible(QV4::VTable *self, void *value) {
+  self->isExtensible = reinterpret_cast<QV4::VTable::IsExtensible>(value);
+}
+
+//  reads the data member PreventExtensions QV4::VTable::preventExtensions
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable17preventExtensions(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->preventExtensions);
+}
+
+//  writes the data member PreventExtensions QV4::VTable::preventExtensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable17preventExtensions(
+    QV4::VTable *self,
+    void *value) {
+  self->preventExtensions = reinterpret_cast<QV4::VTable::PreventExtensions>(value);
+}
+
+//  reads the data member GetPrototypeOf QV4::VTable::getPrototypeOf
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable14getPrototypeOf(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->getPrototypeOf);
+}
+
+//  writes the data member GetPrototypeOf QV4::VTable::getPrototypeOf
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable14getPrototypeOf(QV4::VTable *self, void *value) {
+  self->getPrototypeOf = reinterpret_cast<QV4::VTable::GetPrototypeOf>(value);
+}
+
+//  reads the data member SetPrototypeOf QV4::VTable::setPrototypeOf
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable14setPrototypeOf(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->setPrototypeOf);
+}
+
+//  writes the data member SetPrototypeOf QV4::VTable::setPrototypeOf
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable14setPrototypeOf(QV4::VTable *self, void *value) {
+  self->setPrototypeOf = reinterpret_cast<QV4::VTable::SetPrototypeOf>(value);
+}
+
+//  reads the data member GetLength QV4::VTable::getLength
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable9getLength(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->getLength);
+}
+
+//  writes the data member GetLength QV4::VTable::getLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable9getLength(QV4::VTable *self, void *value) {
+  self->getLength = reinterpret_cast<QV4::VTable::GetLength>(value);
+}
+
+//  reads the data member OwnPropertyKeys QV4::VTable::ownPropertyKeys
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable15ownPropertyKeys(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->ownPropertyKeys);
+}
+
+//  writes the data member OwnPropertyKeys QV4::VTable::ownPropertyKeys
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable15ownPropertyKeys(
+    QV4::VTable *self,
+    void *value) {
+  self->ownPropertyKeys = reinterpret_cast<QV4::VTable::OwnPropertyKeys>(value);
+}
+
+//  reads the data member InstanceOf QV4::VTable::instanceOf
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable10instanceOf(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->instanceOf);
+}
+
+//  writes the data member InstanceOf QV4::VTable::instanceOf
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable10instanceOf(QV4::VTable *self, void *value) {
+  self->instanceOf = reinterpret_cast<QV4::VTable::InstanceOf>(value);
+}
+
+//  reads the data member Call QV4::VTable::call
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable4call(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->call);
+}
+
+//  writes the data member Call QV4::VTable::call
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable4call(QV4::VTable *self, void *value) {
+  self->call = reinterpret_cast<QV4::VTable::Call>(value);
+}
+
+//  reads the data member CallAsConstructor QV4::VTable::callAsConstructor
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable17callAsConstructor(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->callAsConstructor);
+}
+
+//  writes the data member CallAsConstructor QV4::VTable::callAsConstructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable17callAsConstructor(
+    QV4::VTable *self,
+    void *value) {
+  self->callAsConstructor = reinterpret_cast<QV4::VTable::CallAsConstructor>(value);
+}
+
+//  reads the data member CallWithMetaTypes QV4::VTable::callWithMetaTypes
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable17callWithMetaTypes(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->callWithMetaTypes);
+}
+
+//  writes the data member CallWithMetaTypes QV4::VTable::callWithMetaTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable17callWithMetaTypes(
+    QV4::VTable *self,
+    void *value) {
+  self->callWithMetaTypes = reinterpret_cast<QV4::VTable::CallWithMetaTypes>(value);
+}
+
+//  reads the data member ResolveLookupGetter
+//      QV4::VTable::resolveLookupGetter
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable19resolveLookupGetter(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->resolveLookupGetter);
+}
+
+//  writes the data member ResolveLookupGetter
+//      QV4::VTable::resolveLookupGetter
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable19resolveLookupGetter(
+    QV4::VTable *self,
+    void *value) {
+  self->resolveLookupGetter = reinterpret_cast<QV4::VTable::ResolveLookupGetter>(value);
+}
+
+//  reads the data member ResolveLookupSetter
+//      QV4::VTable::resolveLookupSetter
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable19resolveLookupSetter(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->resolveLookupSetter);
+}
+
+//  writes the data member ResolveLookupSetter
+//      QV4::VTable::resolveLookupSetter
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable19resolveLookupSetter(
+    QV4::VTable *self,
+    void *value) {
+  self->resolveLookupSetter = reinterpret_cast<QV4::VTable::ResolveLookupSetter>(value);
+}
+
+//  reads the data member Metacall QV4::VTable::metacall
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV46VTable8metacall(QV4::VTable *self) {
+  return reinterpret_cast<void *>(self->metacall);
+}
+
+//  writes the data member Metacall QV4::VTable::metacall
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46VTable8metacall(QV4::VTable *self, void *value) {
+  self->metacall = reinterpret_cast<QV4::VTable::Metacall>(value);
+}

@@ -223,7 +223,8 @@ class QmltcTypeData(CuteMixin, metaclass=MetaCute):
     """
     #  QmltcTypeData::QmltcTypeData(const QmltcTypeData &other)
     self._noteCreation(QmltcTypeData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QmltcTypeDataC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN13QmltcTypeDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

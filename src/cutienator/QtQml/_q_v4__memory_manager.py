@@ -52,13 +52,12 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
   'cleanupDeletedQObjectWrappersInSweep', 'isAboveUnmanagedHeapLimit',
   'shouldRunGC'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QV4::MemoryManager that Python can read are
-  attributes, 18 in all: 'engine', 'blockAllocator', 'icAllocator',
+  attributes, 16 in all: 'engine', 'blockAllocator', 'icAllocator',
   'hugeItemAllocator', 'm_persistentValues', 'm_weakValues',
   'm_pendingFreedObjectWrapperValue', 'weakMaps', 'weakSets',
   'm_recordedObjects', 'unmanagedHeapSize', 'unmanagedHeapSizeGCLimit',
   'usedSlotsAfterLastFullSweep', 'gcBlocked', 'aggressiveGC',
-  'crossValidateIncrementalGC', 'allocationCount', 'lastAllocRequestedSlots';
-  see the section 'NAMESPACE'.
+  'crossValidateIncrementalGC'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -431,7 +430,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           MemoryManager.CollectorStatistics, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV413MemoryManager19CollectorStatisticsC1Ev'))
+              'ritual_ZN3QV413MemoryManager19CollectorStatisticsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: MemoryManager.CollectorStatistics) -> None:
@@ -457,7 +457,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
           MemoryManager.CollectorStatistics, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV413MemoryManager19CollectorStatisticsC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,7 +650,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           MemoryManager.ObjectsForCompilationUnit, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1Ev'))
+              'ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -681,7 +683,9 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
           MemoryManager.ObjectsForCompilationUnit, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV413MemoryManager25ObjectsForCompilationUnitC1ERK'
-              'S1_', self._valueOf(other)))
+              'S1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -906,7 +910,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::MemoryManager::Statistics::Statistics()
       self._noteCreation(MemoryManager.Statistics, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV413MemoryManager10StatisticsC1Ev'))
+          'QtQml', 'ritual_ZN3QV413MemoryManager10StatisticsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: MemoryManager.Statistics) -> None:
@@ -930,7 +935,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
       #      QV4::MemoryManager::Statistics &other)
       self._noteCreation(MemoryManager.Statistics, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV413MemoryManager10StatisticsC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -972,7 +978,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
     """
     #  std::size_t QV4::MemoryManager::align(std::size_t size)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV413MemoryManager5alignEm', size)
+        'QtQml', 'ritual_ZN3QV413MemoryManager5alignEm', size,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1014,8 +1021,6 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
   gcBlocked = Field()
   aggressiveGC = Field()
   crossValidateIncrementalGC = Field()
-  allocationCount = Field()
-  lastAllocRequestedSlots = Field()
 
   #  Virtual Variables
 
@@ -1217,28 +1222,6 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
     #      QV4::MemoryManager::crossValidateIncrementalGC
     return self.uglySide.call(
         'ritual_get_3QV413MemoryManager26crossValidateIncrementalGC',
-    )
-
-  @allocationCount.GET
-  def _getAllocationCount(self) -> int:
-    """
-    Reads Qt's data member 'int QV4::MemoryManager::allocationCount'.
-    """
-    #  reads the data member int QV4::MemoryManager::allocationCount
-    return self.uglySide.call(
-        'ritual_get_3QV413MemoryManager15allocationCount',
-    )
-
-  @lastAllocRequestedSlots.GET
-  def _getLastAllocRequestedSlots(self) -> int:
-    """
-    Reads Qt's data member 'size_t
-    QV4::MemoryManager::lastAllocRequestedSlots'.
-    """
-    #  reads the data member size_t
-    #      QV4::MemoryManager::lastAllocRequestedSlots
-    return self.uglySide.call(
-        'ritual_get_3QV413MemoryManager23lastAllocRequestedSlots',
     )
 
   def getRegularItemsMem(self) -> int:
@@ -1540,34 +1523,6 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
         'ritual_set_3QV413MemoryManager26crossValidateIncrementalGC', value,
     )
 
-  @allocationCount.SET
-  def _setAllocationCount(self, value: int) -> None:
-    """
-    Writes Qt's data member 'int QV4::MemoryManager::allocationCount'.
-    Anything but what the member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('allocationCount', value, int)
-    #  writes the data member int QV4::MemoryManager::allocationCount
-    self.uglySide.call(
-        'ritual_set_3QV413MemoryManager15allocationCount', value,
-    )
-
-  @lastAllocRequestedSlots.SET
-  def _setLastAllocRequestedSlots(self, value: int) -> None:
-    """
-    Writes Qt's data member 'size_t
-    QV4::MemoryManager::lastAllocRequestedSlots'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, int):
-      raise TypeException('lastAllocRequestedSlots', value, int)
-    #  writes the data member size_t
-    #      QV4::MemoryManager::lastAllocRequestedSlots
-    self.uglySide.call(
-        'ritual_set_3QV413MemoryManager23lastAllocRequestedSlots', value,
-    )
-
   @overload(int)
   def setGCTimeLimit(self, timeMs: int) -> None:
     """
@@ -1620,7 +1575,8 @@ class MemoryManager(CuteMixin, metaclass=MetaCute):
     #  QV4::MemoryManager::MemoryManager(ExecutionEngine *engine)
     self._noteCreation(MemoryManager, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV413MemoryManagerC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

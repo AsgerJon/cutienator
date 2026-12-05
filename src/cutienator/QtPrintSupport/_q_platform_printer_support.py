@@ -120,7 +120,9 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPrintSupport',
         'ritual_ZN23QPlatformPrinterSupport14createPageSizeERK7QString5QSiz'
-        'eS2_', id, CuteMixin._valueOf(size), localizedName)
+        'eS2_',
+        id, CuteMixin._valueOf(size), localizedName,
+    )
     from ..QtGui import QPageSize
     return QPageSize._cuteOwning(address)
 
@@ -284,7 +286,8 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformPrinterSupport::QPlatformPrinterSupport()
     self._noteCreation(QPlatformPrinterSupport, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN23QPlatformPrinterSupportC1Ev'))
+        'QtPrintSupport', 'ritual_ZN23QPlatformPrinterSupportC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformPrinterSupport) -> None:
@@ -307,7 +310,8 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
     #      QPlatformPrinterSupport &other)
     self._noteCreation(QPlatformPrinterSupport, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN23QPlatformPrinterSupportC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

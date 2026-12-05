@@ -129,7 +129,8 @@ class QAbstractOAuthReplyHandler(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN26QAbstractOAuthReplyHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,7 +269,8 @@ class QAbstractOAuthReplyHandler(QObject):
     #      *parent)
     self._noteCreation(QAbstractOAuthReplyHandler, lambda: Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN26QAbstractOAuthReplyHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -302,8 +304,9 @@ class QAbstractOAuthReplyHandler(QObject):
     self._noteCreation(QAbstractOAuthReplyHandler, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN26QAbstractOAuthReplyHandlerC1ER14QObjectPrivateP7QObject',
-        self._addressOf(d, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(d, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

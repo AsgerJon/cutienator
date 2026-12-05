@@ -197,7 +197,8 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QRenderCaptureRequest::QRenderCaptureRequest()
     self._noteCreation(QRenderCaptureRequest, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRenderCaptureRequest) -> None:
@@ -221,7 +222,8 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QRenderCaptureRequest &other)
     self._noteCreation(QRenderCaptureRequest, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,7 +250,7 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::QRenderCaptureRequest, which 'QList[QRenderCaptureRequest]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Qt3DRender::QRenderCaptureRequest.
-QList.createKind(
+QList.createSpecialization(
     QRenderCaptureRequest, 'value',
     make='ritual_list_make_Qt3DRender__QRenderCaptureRequest',
     add='ritual_list_add_Qt3DRender__QRenderCaptureRequest',

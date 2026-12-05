@@ -127,7 +127,8 @@ class QParallelTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::QParallelTaskTreeRunner::QParallelTaskTreeRunner()
     self._noteCreation(QParallelTaskTreeRunner, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree23QParallelTaskTreeRunnerC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree23QParallelTaskTreeRunnerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,7 +136,8 @@ class QDesignerWidget(QWidget):
     #  QString QDesignerWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN15QDesignerWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,7 +311,9 @@ class QDesignerWidget(QWidget):
     self._noteCreation(QDesignerWidget, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN15QDesignerWidgetC1EP28QDesignerFormWindowInterfaceP7QWid'
-        'get', self._addressOf(formWindow), self._addressOf(parent)))
+        'get',
+        self._addressOf(formWindow), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

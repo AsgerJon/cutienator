@@ -29,3 +29,14 @@ void ritual_set_20QQmlJSTypePropagator21ExpectedRegisterState17originatingOffset
     int value) {
   self->originatingOffset = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSTypePropagator::ExpectedRegisterState::~ExpectedRegisterState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateD1Ev(
+    QQmlJSTypePropagator::ExpectedRegisterState *self) {
+  delete self;
+}

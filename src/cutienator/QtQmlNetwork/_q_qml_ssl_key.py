@@ -465,7 +465,8 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QQmlSslKey &lvalue, const QQmlSslKey &rvalue)
     return Rituals.callFrom(
         'QtQmlNetwork', 'ritual_ZeqRK10QQmlSslKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rvalue))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rvalue),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -490,7 +491,8 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSslKey::QQmlSslKey()
     self._noteCreation(QQmlSslKey, lambda: Rituals.callFrom(
-        'QtQmlNetwork', 'ritual_ZN10QQmlSslKeyC1Ev'))
+        'QtQmlNetwork', 'ritual_ZN10QQmlSslKeyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlSslKey) -> None:
@@ -509,8 +511,8 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSslKey::QQmlSslKey(const QQmlSslKey &other)
     self._noteCreation(QQmlSslKey, lambda: Rituals.callFrom(
-        'QtQmlNetwork', 'ritual_ZN10QQmlSslKeyC1ERKS_',
-        self._valueOf(other)))
+        'QtQmlNetwork', 'ritual_ZN10QQmlSslKeyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

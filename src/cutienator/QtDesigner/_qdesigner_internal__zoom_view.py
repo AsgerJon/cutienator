@@ -142,7 +142,8 @@ class ZoomView(QGraphicsView):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomView2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,7 +515,8 @@ class ZoomView(QGraphicsView):
     #  qdesigner_internal::ZoomView::ZoomView(QWidget *parent)
     self._noteCreation(ZoomView, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal8ZoomViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

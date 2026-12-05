@@ -54,6 +54,10 @@
     ],
     "ritual_set_20CandlestickAnimation16m_animationCurve": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20CandlestickAnimation12m_animations": ["address", "address"],
+    "ritual_set_20CandlestickAnimation12m_animations": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -1073,3 +1073,19 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_Qt3DExtras_QTextureAtlas() {
   return &Qt3DExtras::QTextureAtlas::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qimage.h>
+
+//  TextureId Qt3DExtras::QTextureAtlas::addImage(const QImage &image, int
+//      padding)
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QTextureAtlas::TextureId ritual_ZN10Qt3DExtras13QTextureAtlas8addImageERK6QImagei(
+    Qt3DExtras::QTextureAtlas *self,
+    const QImage *image,
+    int padding) {
+  return self->addImage(*image, padding);
+}

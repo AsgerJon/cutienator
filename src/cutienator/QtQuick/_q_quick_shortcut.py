@@ -329,7 +329,8 @@ class QQuickShortcut(QObject, QQmlParserStatus):
       """
       #  QQuickShortcut::Shortcut::Shortcut()
       self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN14QQuickShortcut8ShortcutC1Ev'))
+          'QtQuick', 'ritual_ZN14QQuickShortcut8ShortcutC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuickShortcut.Shortcut) -> None:
@@ -352,7 +353,8 @@ class QQuickShortcut(QObject, QQmlParserStatus):
       #      &other)
       self._noteCreation(QQuickShortcut.Shortcut, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN14QQuickShortcut8ShortcutC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,7 +380,7 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   #  QQuickShortcut::Shortcut, which 'QList[Shortcut]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQuickShortcut::Shortcut.
-  QList.createKind(
+  QList.createSpecialization(
       Shortcut, 'value',
       make='ritual_list_make_QQuickShortcut__Shortcut',
       add='ritual_list_add_QQuickShortcut__Shortcut',
@@ -431,7 +433,8 @@ class QQuickShortcut(QObject, QQmlParserStatus):
     #  QString QQuickShortcut::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickShortcut2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -914,7 +917,8 @@ class QQuickShortcut(QObject, QQmlParserStatus):
     #  QQuickShortcut::QQuickShortcut(QObject *parent)
     self._noteCreation(QQuickShortcut, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickShortcutC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

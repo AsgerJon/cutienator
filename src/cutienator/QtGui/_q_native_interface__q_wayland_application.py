@@ -177,7 +177,8 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
           QWaylandApplication.TypeInfo, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1E'
-              'v'))
+              'v',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QWaylandApplication.TypeInfo) -> None:
@@ -203,8 +204,10 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QWaylandApplication.TypeInfo, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1ER'
-              'KS1' '_', self._valueOf(other)))
+              'ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoC1E'
+              'RKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +500,8 @@ class QWaylandApplication(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeInterface::QWaylandApplication::QWaylandApplication()
     self._noteCreation(QWaylandApplication, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QNativeInterface19QWaylandApplicationC1Ev'))
+        'QtGui', 'ritual_ZN16QNativeInterface19QWaylandApplicationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

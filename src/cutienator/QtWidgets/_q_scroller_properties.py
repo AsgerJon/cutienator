@@ -147,7 +147,8 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QScrollerProperties28setDefaultScrollerPropertiesERKS_',
-        CuteMixin._valueOf(sp))
+        CuteMixin._valueOf(sp),
+    )
 
   @staticmethod
   def unsetDefaultScrollerProperties() -> None:
@@ -160,7 +161,8 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     #  void QScrollerProperties::unsetDefaultScrollerProperties()
     Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN19QScrollerProperties30unsetDefaultScrollerPropertiesEv')
+        'ritual_ZN19QScrollerProperties30unsetDefaultScrollerPropertiesEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +353,8 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QScrollerProperties::QScrollerProperties()
     self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QScrollerPropertiesC1Ev'))
+        'QtWidgets', 'ritual_ZN19QScrollerPropertiesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, sp: QScrollerProperties) -> None:
@@ -374,7 +377,8 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     #      &sp)
     self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QScrollerPropertiesC1ERKS_',
-        self._valueOf(sp)))
+        self._valueOf(sp),
+    ))
 
   @overload(QScrollerPropertiesPrivate)
   def __init__(self, dd: QScrollerPropertiesPrivate) -> None:
@@ -398,7 +402,8 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScrollerProperties, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QScrollerPropertiesC1ER26QScrollerPropertiesPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

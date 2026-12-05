@@ -38,6 +38,9 @@
     "ritual_get_21FaviconImageRequester11m_isIconUrl": ["bool", "address"],
     "ritual_set_21FaviconImageRequester11m_isIconUrl": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN21FaviconImageRequester24getNextViewForProcessingEv": [
+      "address", "address"
     ]
   }
 }

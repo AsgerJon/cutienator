@@ -220,7 +220,8 @@ class QSGSoftwarePixmapRenderer(QSGAbstractSoftwareRenderer):
     self._noteCreation(QSGSoftwarePixmapRenderer, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN25QSGSoftwarePixmapRendererC1EP16QSGRenderContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

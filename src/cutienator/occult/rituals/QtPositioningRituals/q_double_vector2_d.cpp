@@ -329,3 +329,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_15QDoubleVector2D2yp(QDoubleVector2D *self, double value) {
   self->yp = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QList<QDoubleVector2D>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QDoubleVector2D>> *ritual_list_make_QList_QDoubleVector2D() {
+  return new QList<QList<QDoubleVector2D>>();
+}
+
+//  void QList<QList<QDoubleVector2D>>::append(const QList<QDoubleVector2D>
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QDoubleVector2D(
+    QList<QList<QDoubleVector2D>> *self,
+    const QList<QDoubleVector2D> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QDoubleVector2D>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QDoubleVector2D(
+    const QList<QList<QDoubleVector2D>> *self) {
+  return self->size();
+}
+
+//  const QList<QDoubleVector2D> &QList<QList<QDoubleVector2D>>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector2D> *ritual_list_at_QList_QDoubleVector2D(
+    const QList<QList<QDoubleVector2D>> *self,
+    long long index) {
+  return new QList<QDoubleVector2D>(self->at(index));
+}
+
+//  QList<QList<QDoubleVector2D>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QDoubleVector2D(
+    QList<QList<QDoubleVector2D>> *self) {
+  delete self;
+}

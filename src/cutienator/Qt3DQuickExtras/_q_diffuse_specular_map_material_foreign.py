@@ -140,7 +140,8 @@ class QDiffuseSpecularMapMaterialForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QDiffuseSpecularMapMaterialForeign, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
-            'ritual_ZN34QDiffuseSpecularMapMaterialForeignC1Ev'))
+            'ritual_ZN34QDiffuseSpecularMapMaterialForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QDiffuseSpecularMapMaterialForeign) -> None:
@@ -167,7 +168,8 @@ class QDiffuseSpecularMapMaterialForeign(CuteMixin, metaclass=MetaCute):
         QDiffuseSpecularMapMaterialForeign, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
             'ritual_ZN34QDiffuseSpecularMapMaterialForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

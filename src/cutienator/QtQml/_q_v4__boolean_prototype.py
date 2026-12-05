@@ -103,7 +103,9 @@ class BooleanPrototype(QV4.BooleanObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416BooleanPrototype16defaultPrototypeEPNS_15ExecutionE'
-        'ngineE', CuteMixin._addressOf(e))
+        'ngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

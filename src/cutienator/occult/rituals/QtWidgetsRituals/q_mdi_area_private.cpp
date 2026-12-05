@@ -2165,3 +2165,51 @@ void ritual_set_15QMdiAreaPrivate20indexToLastActiveTab(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+#if QT_CONFIG(scrollarea)
+//  void QMdiAreaPrivate::updateScrollBars()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QMdiAreaPrivate16updateScrollBarsEv(QMdiAreaPrivate *self) {
+  self->updateScrollBars();
+}
+#endif  // QT_CONFIG(scrollarea)
+
+//  void QMdiAreaPrivate::internalRaise(QMdiSubWindow *child) const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK15QMdiAreaPrivate13internalRaiseEP13QMdiSubWindow(
+    const QMdiAreaPrivate *self,
+    QMdiSubWindow *child) {
+  self->internalRaise(child);
+}
+
+//  QMdiSubWindow *QMdiAreaPrivate::nextVisibleSubWindow(int increaseFactor,
+//      QMdiArea::WindowOrder a1, int removed, int fromIndex) const
+extern "C" Q_DECL_EXPORT
+QMdiSubWindow *ritual_ZNK15QMdiAreaPrivate20nextVisibleSubWindowEiN8QMdiArea11WindowOrderEii(
+    const QMdiAreaPrivate *self,
+    int increaseFactor,
+    QMdiArea::WindowOrder a1,
+    int removed,
+    int fromIndex) {
+  return self->nextVisibleSubWindow(increaseFactor, a1, removed, fromIndex);
+}
+
+#if QT_CONFIG(rubberband)
+//  void QMdiAreaPrivate::showRubberBandFor(QMdiSubWindow *subWindow)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QMdiAreaPrivate17showRubberBandForEP13QMdiSubWindow(
+    QMdiAreaPrivate *self,
+    QMdiSubWindow *subWindow) {
+  self->showRubberBandFor(subWindow);
+}
+#endif  // QT_CONFIG(rubberband)
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

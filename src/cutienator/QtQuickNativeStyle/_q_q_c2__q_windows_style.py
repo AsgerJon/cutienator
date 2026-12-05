@@ -134,7 +134,8 @@ class QWindowsStyle(QQC2.QCommonStyle):
     #  QString QQC2::QWindowsStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC213QWindowsStyle2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,7 +484,8 @@ class QWindowsStyle(QQC2.QCommonStyle):
     """
     #  QQC2::QWindowsStyle::QWindowsStyle()
     self._noteCreation(QWindowsStyle, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC213QWindowsStyleC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC213QWindowsStyleC1Ev',
+    ))
 
   @overload(WAIT['QQC2.QWindowsStylePrivate'])
   def __init__(self, dd: QQC2.QWindowsStylePrivate) -> None:
@@ -506,7 +508,8 @@ class QWindowsStyle(QQC2.QCommonStyle):
     self._noteCreation(QWindowsStyle, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC213QWindowsStyleC1ERNS_20QWindowsStylePrivateE',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -139,7 +139,8 @@ class QQuickCustomAffector(QQuickParticleAffector):
     #  QString QQuickCustomAffector::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN20QQuickCustomAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,7 +510,8 @@ class QQuickCustomAffector(QQuickParticleAffector):
     self._noteCreation(QQuickCustomAffector, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN20QQuickCustomAffectorC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

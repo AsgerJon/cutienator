@@ -376,7 +376,9 @@ class QQmlSorterCompositor(QQmlSorterBase):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlSorterCompositor6appendEP16QQmlListPropertyI14QQmlS'
-        'orterBaseEPS1_', sorterComp, CuteMixin._addressOf(sorter))
+        'orterBaseEPS1_',
+        sorterComp, CuteMixin._addressOf(sorter),
+    )
 
   @overload()
   def count(self) -> int:
@@ -412,7 +414,9 @@ class QQmlSorterCompositor(QQmlSorterBase):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlSorterCompositor5countEP16QQmlListPropertyI14QQmlSo'
-        'rterBaseE', sorterComp)
+        'rterBaseE',
+        sorterComp,
+    )
 
   @overload(int)
   def at(self, index: int) -> Optional[QQmlSorterBase]:
@@ -475,7 +479,9 @@ class QQmlSorterCompositor(QQmlSorterBase):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlSorterCompositor2atEP16QQmlListPropertyI14QQmlSorte'
-        'rBaseEx', sorterComp, index)
+        'rBaseEx',
+        sorterComp, index,
+    )
     return QQmlSorterBase._cuteAt(address)
 
   @overload()
@@ -512,7 +518,9 @@ class QQmlSorterCompositor(QQmlSorterBase):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlSorterCompositor5clearEP16QQmlListPropertyI14QQmlSo'
-        'rterBaseE', sorterComp)
+        'rterBaseE',
+        sorterComp,
+    )
 
   def updateSorters(self) -> None:
     """

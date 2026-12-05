@@ -128,7 +128,8 @@ class QGeometry(Qt3DCore.QNode):
     #  QString Qt3DCore::QGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QGeometry2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,7 +323,8 @@ class QGeometry(Qt3DCore.QNode):
     #  Qt3DCore::QGeometry::QGeometry(Qt3DCore::QNode *parent)
     self._noteCreation(QGeometry, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore9QGeometryC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DCore.QGeometryPrivate'])
   @overload(WAIT['Qt3DCore.QGeometryPrivate'], Qt3DCore.QNode)
@@ -355,7 +357,8 @@ class QGeometry(Qt3DCore.QNode):
     self._noteCreation(QGeometry, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore9QGeometryC1ERNS_16QGeometryPrivateEPNS_5QNodeE',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

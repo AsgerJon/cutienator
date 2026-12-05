@@ -107,7 +107,9 @@ class PropertyListPrototype(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421PropertyListPrototype16defaultPrototypeEPNS_15Execu'
-        'tionEngineE', CuteMixin._addressOf(e))
+        'tionEngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -157,8 +159,10 @@ class PropertyListPrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421PropertyListPrototype10method_popEPKNS_14FunctionOb'
-        'jectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'jectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -207,8 +211,10 @@ class PropertyListPrototype(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421PropertyListPrototype12method_shiftEPKNS_14Function'
-        'ObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

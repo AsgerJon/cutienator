@@ -42,6 +42,9 @@
     ],
     "ritual_list_drop_QSGSoftwareThreadedRenderLoop__WindowData": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

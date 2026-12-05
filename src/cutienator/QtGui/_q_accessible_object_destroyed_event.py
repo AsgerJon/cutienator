@@ -150,7 +150,8 @@ class QAccessibleObjectDestroyedEvent(QAccessibleEvent):
         QAccessibleObjectDestroyedEvent, lambda: Rituals.callFrom(
             'QtGui',
             'ritual_ZN31QAccessibleObjectDestroyedEventC1EP7QObject',
-            self._addressOf(obj, 'QObject')))
+            self._addressOf(obj, 'QObject'),
+        ))
 
   @overload(QAccessibleInterface)
   def __init__(self, iface: Optional[QAccessibleInterface]) -> None:
@@ -174,8 +175,10 @@ class QAccessibleObjectDestroyedEvent(QAccessibleEvent):
     self._noteCreation(
         QAccessibleObjectDestroyedEvent, lambda: Rituals.callFrom(
             'QtGui',
-            'ritual_ZN31QAccessibleObjectDestroyedEventC1EP20QAccessibleInte'
-            'rfa' 'ce', self._addressOf(iface, 'QAccessibleInterface')))
+            'ritual_ZN31QAccessibleObjectDestroyedEventC1EP20QAccessibleInt'
+            'erface',
+            self._addressOf(iface, 'QAccessibleInterface'),
+        ))
 
   @overload(int)
   def __init__(self, uniqueId: int) -> None:
@@ -198,7 +201,8 @@ class QAccessibleObjectDestroyedEvent(QAccessibleEvent):
     self._noteCreation(
         QAccessibleObjectDestroyedEvent, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN31QAccessibleObjectDestroyedEventC1Ej',
-            uniqueId))
+            uniqueId,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

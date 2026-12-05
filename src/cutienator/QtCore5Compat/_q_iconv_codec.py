@@ -59,7 +59,7 @@ class QIconvCodec(QTextCodec):
 
   - Qt's 'QIconvCodec::~QIconvCodec()': the destructor: Python never removes
     a C++ QIconvCodec.
-  - Qt's 'iconv_t QIconvCodec::createIconv_t(const char *to, const char
+  - Qt's 'libiconv_t QIconvCodec::createIconv_t(const char *to, const char
     *from) const': gives a type Python has no way to take yet.
 
   What to expect
@@ -102,7 +102,7 @@ class QIconvCodec(QTextCodec):
       never removes a C++ QIconvCodec::IconvState.
     - Qt's 'writes the data member char * QIconvCodec::IconvState::buffer': a
       data member of a type Python has no way to hand over yet.
-    - Qt's 'writes the data member iconv_t QIconvCodec::IconvState::cd': a
+    - Qt's 'writes the data member libiconv_t QIconvCodec::IconvState::cd': a
       data member of a type Python has no way to hand over yet.
 
     What to expect
@@ -174,9 +174,9 @@ class QIconvCodec(QTextCodec):
     @cd.GET
     def _getCd(self) -> Optional[int]:
       """
-      Reads Qt's data member 'iconv_t QIconvCodec::IconvState::cd'.
+      Reads Qt's data member 'libiconv_t QIconvCodec::IconvState::cd'.
       """
-      #  reads the data member iconv_t QIconvCodec::IconvState::cd
+      #  reads the data member libiconv_t QIconvCodec::IconvState::cd
       return self.uglySide.call('ritual_get_11QIconvCodec10IconvState2cd')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,7 +212,7 @@ class QIconvCodec(QTextCodec):
     def __init__(self, x: object) -> None:
       """
       Notes what was given, for Qt's
-      'QIconvCodec::IconvState::IconvState(iconv_t x)', which is called at
+      'QIconvCodec::IconvState::IconvState(libiconv_t x)', which is called at
       the first use.
 
       Qt's own words:
@@ -228,10 +228,11 @@ class QIconvCodec(QTextCodec):
         where it begins. An int is taken as an address and passed on as it
         is, and None as no address.
       """
-      #  QIconvCodec::IconvState::IconvState(iconv_t x)
+      #  QIconvCodec::IconvState::IconvState(libiconv_t x)
       x = self._memoryOf(x, None, True)
       self._noteCreation(QIconvCodec.IconvState, lambda: Rituals.callFrom(
-          'QtCore5Compat', 'ritual_ZN11QIconvCodec10IconvStateC1EPv', x[0]))
+          'QtCore5Compat', 'ritual_ZN11QIconvCodec10IconvStateC1EPv', x[0],
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,7 +480,8 @@ class QIconvCodec(QTextCodec):
     """
     #  QIconvCodec::QIconvCodec()
     self._noteCreation(QIconvCodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QIconvCodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN11QIconvCodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,10 +515,10 @@ class QIconvCodec(QTextCodec):
   @staticmethod
   def createIconv_t(*__, **_) -> Never:
     """
-    Qt's 'iconv_t QIconvCodec::createIconv_t(const char *to, const char
+    Qt's 'libiconv_t QIconvCodec::createIconv_t(const char *to, const char
     *from) const': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QIconvCodec.createIconv_t' has no cute function yet. Qt's "
-        "'iconv_t QIconvCodec::createIconv_t(const char *to, const char "
+        "'libiconv_t QIconvCodec::createIconv_t(const char *to, const char "
         "*from) const': gives a type Python has no way to take yet.")

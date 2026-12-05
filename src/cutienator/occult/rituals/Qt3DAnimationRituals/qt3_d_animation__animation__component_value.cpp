@@ -65,3 +65,48 @@ void ritual_set_13Qt3DAnimation9Animation14ComponentValue5value(
     float value) {
   self->value = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DAnimation::Animation::ComponentValue>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::ComponentValue> *ritual_list_make_Qt3DAnimation__Animation__ComponentValue() {
+  return new QList<Qt3DAnimation::Animation::ComponentValue>();
+}
+
+//  void QList<Qt3DAnimation::Animation::ComponentValue>::append(const
+//      Qt3DAnimation::Animation::ComponentValue &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__Animation__ComponentValue(
+    QList<Qt3DAnimation::Animation::ComponentValue> *self,
+    const Qt3DAnimation::Animation::ComponentValue *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DAnimation::Animation::ComponentValue>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__Animation__ComponentValue(
+    const QList<Qt3DAnimation::Animation::ComponentValue> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::Animation::ComponentValue
+//      &QList<Qt3DAnimation::Animation::ComponentValue>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ComponentValue *ritual_list_at_Qt3DAnimation__Animation__ComponentValue(
+    const QList<Qt3DAnimation::Animation::ComponentValue> *self,
+    long long index) {
+  return new Qt3DAnimation::Animation::ComponentValue(self->at(index));
+}
+
+//  QList<Qt3DAnimation::Animation::ComponentValue>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__Animation__ComponentValue(
+    QList<Qt3DAnimation::Animation::ComponentValue> *self) {
+  delete self;
+}

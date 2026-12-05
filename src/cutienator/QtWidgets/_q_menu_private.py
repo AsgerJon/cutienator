@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QHash, QList
 from ..QtGui import QAction
 from . import QWidget, QWidgetPrivate
 
@@ -75,9 +75,9 @@ class QMenuPrivate(QWidgetPrivate):
   '_q_platformMenuAboutToShow', 'hasMouseMoved', 'updateLayoutDirection',
   'drawTearOff', 'rect', 'considerAction'. None can be made from Python: one
   comes out of a function of another class that gives one back. The data
-  members of Qt's QMenuPrivate that Python can read are attributes, 30 in
-  all: 'actionRects', 'mousePopupPos', 'currentAction', 'scroll',
-  'eventLoop', 'searchBuffer', 'causedPopup', 'menuAction',
+  members of Qt's QMenuPrivate that Python can read are attributes, 31 in
+  all: 'actionRects', 'widgetItems', 'mousePopupPos', 'currentAction',
+  'scroll', 'eventLoop', 'searchBuffer', 'causedPopup', 'menuAction',
   'defaultMenuAction', 'scrollUpTearOffItem', 'scrollDownItem',
   'maxIconWidth', 'tabWidth', 'motions', 'mousePopupDelay',
   'activationRecursionGuard', 'ncols', 'itemsDirty', 'hasCheckableItems',
@@ -321,7 +321,8 @@ class QMenuPrivate(QWidgetPrivate):
       """
       #  QMenuPrivate::DelayState::DelayState()
       self._noteCreation(QMenuPrivate.DelayState, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN12QMenuPrivate10DelayStateC1Ev'))
+          'QtWidgets', 'ritual_ZN12QMenuPrivate10DelayStateC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,7 +509,8 @@ class QMenuPrivate(QWidgetPrivate):
       """
       #  QMenuPrivate::QMenuCaused::QMenuCaused()
       self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN12QMenuPrivate11QMenuCausedC1Ev'))
+          'QtWidgets', 'ritual_ZN12QMenuPrivate11QMenuCausedC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QMenuPrivate.QMenuCaused) -> None:
@@ -531,7 +533,8 @@ class QMenuPrivate(QWidgetPrivate):
       #      QMenuPrivate::QMenuCaused &other)
       self._noteCreation(QMenuPrivate.QMenuCaused, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,7 +754,8 @@ class QMenuPrivate(QWidgetPrivate):
       #  QMenuPrivate::QMenuScroller::QMenuScroller()
       self._noteCreation(
           QMenuPrivate.QMenuScroller, lambda: Rituals.callFrom(
-              'QtWidgets', 'ritual_ZN12QMenuPrivate13QMenuScrollerC1Ev'))
+              'QtWidgets', 'ritual_ZN12QMenuPrivate13QMenuScrollerC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -985,8 +989,10 @@ class QMenuPrivate(QWidgetPrivate):
           QMenuPrivate.ScrollerTearOffItem, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN12QMenuPrivate19ScrollerTearOffItemC1ENS0_4TypeEPS_'
-              'P7QWidget6QFlagsIN2Qt10WindowTypeEE', type.value,
-              self._addressOf(mPrivate), self._addressOf(parent), f.value))
+              'P7QWidget6QFlagsIN2Qt10WindowTypeEE',
+              type.value, self._addressOf(mPrivate), self._addressOf(parent),
+              f.value,
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1090,7 +1096,8 @@ class QMenuPrivate(QWidgetPrivate):
     #  QMenuPrivate *QMenuPrivate::get(QMenu *m)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QMenuPrivate3getEP5QMenu',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
     return QMenuPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1127,6 +1134,7 @@ class QMenuPrivate(QWidgetPrivate):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   actionRects = Field()
+  widgetItems = Field()
   mousePopupPos = Field()
   currentAction = Field()
   scroll = Field()
@@ -1174,6 +1182,20 @@ class QMenuPrivate(QWidgetPrivate):
     address = self.uglySide.call('ritual_get_12QMenuPrivate11actionRects')
     from ..QtCore import QRect
     return QList[QRect]._cuteInside(address, self)
+
+  @widgetItems.GET
+  def _getWidgetItems(self) -> QHash[QAction, QWidget]:
+    """
+    Reads Qt's data member 'QHash<QAction *, QWidget *>
+    QMenuPrivate::widgetItems' in place: what it gives stands for the member
+    itself, and a change made through it changes this QMenuPrivate. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<QAction *, QWidget *>
+    #      QMenuPrivate::widgetItems
+    address = self.uglySide.call('ritual_get_12QMenuPrivate11widgetItems')
+    from . import QWidget
+    return QHash[QAction, QWidget]._cuteInside(address, self)
 
   @mousePopupPos.GET
   def _getMousePopupPos(self) -> QPointF:
@@ -1728,6 +1750,24 @@ class QMenuPrivate(QWidgetPrivate):
     #  writes the data member QList<QRect> QMenuPrivate::actionRects
     self.uglySide.call(
         'ritual_set_12QMenuPrivate11actionRects', self._valueOf(value),
+    )
+
+  @widgetItems.SET
+  def _setWidgetItems(self, value: QHash[QAction, QWidget]) -> None:
+    """
+    Writes Qt's data member 'QHash<QAction *, QWidget *>
+    QMenuPrivate::widgetItems'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QHash[QAction, QWidget](value)
+    if not isinstance(value, QHash[QAction, QWidget]):
+      raise TypeException('widgetItems', value, QHash[QAction, QWidget])
+    #  writes the data member QHash<QAction *, QWidget *>
+    #      QMenuPrivate::widgetItems
+    self.uglySide.call(
+        'ritual_set_12QMenuPrivate11widgetItems', self._valueOf(value),
     )
 
   @mousePopupPos.SET

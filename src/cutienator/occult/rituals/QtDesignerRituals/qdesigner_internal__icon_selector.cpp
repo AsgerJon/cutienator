@@ -1044,3 +1044,26 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_qdesigner_internal_IconSelector() {
   return &qdesigner_internal::IconSelector::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void *qdesigner_internal::IconSelector::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN18qdesigner_internal12IconSelector11qt_metacastEPKc(
+    qdesigner_internal::IconSelector *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int qdesigner_internal::IconSelector::qt_metacall(QMetaObject::Call a0,
+//      int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN18qdesigner_internal12IconSelector11qt_metacallEN11QMetaObject4CallEiPPv(
+    qdesigner_internal::IconSelector *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}

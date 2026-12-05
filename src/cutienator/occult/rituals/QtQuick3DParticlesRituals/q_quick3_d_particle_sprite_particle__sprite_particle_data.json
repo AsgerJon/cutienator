@@ -55,6 +55,21 @@
     ],
     "ritual_set_30QQuick3DParticleSpriteParticle18SpriteParticleData12emitterIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuick3DParticleSpriteParticle__SpriteParticleData": [
+      "address"
+    ],
+    "ritual_list_add_QQuick3DParticleSpriteParticle__SpriteParticleData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DParticleSpriteParticle__SpriteParticleData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DParticleSpriteParticle__SpriteParticleData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleSpriteParticle__SpriteParticleData": [
+      "nothing", "address"
     ]
   }
 }

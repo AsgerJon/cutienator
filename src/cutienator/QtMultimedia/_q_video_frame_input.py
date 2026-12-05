@@ -129,7 +129,8 @@ class QVideoFrameInput(QObject):
     #  QString QVideoFrameInput::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN16QVideoFrameInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +309,8 @@ class QVideoFrameInput(QObject):
     #  QVideoFrameInput::QVideoFrameInput(QObject *parent)
     self._noteCreation(QVideoFrameInput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN16QVideoFrameInputC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QVideoFrameFormat)
   @overload(QVideoFrameFormat, QObject)
@@ -342,7 +344,8 @@ class QVideoFrameInput(QObject):
     self._noteCreation(QVideoFrameInput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN16QVideoFrameInputC1ERK17QVideoFrameFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject')))
+        self._valueOf(format), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

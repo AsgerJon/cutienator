@@ -144,3 +144,17 @@ extern "C" Q_DECL_EXPORT
 uint ritual_ZNK3QV410MemberData4sizeEv(const QV4::MemberData *self) {
   return self->size();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Heap::MemberData *QV4::MemberData::allocate(QV4::ExecutionEngine *e, uint
+//      n, Heap::MemberData *old)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::MemberData *ritual_ZN3QV410MemberData8allocateEPNS_15ExecutionEngineEjPNS_4Heap10MemberDataE(
+    QV4::ExecutionEngine *e,
+    uint n,
+    QV4::Heap::MemberData *old) {
+  return QV4::MemberData::allocate(e, n, old);
+}

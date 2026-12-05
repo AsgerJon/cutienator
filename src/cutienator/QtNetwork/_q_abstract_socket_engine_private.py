@@ -524,7 +524,8 @@ class QAbstractSocketEnginePrivate(QObjectPrivate):
     #  QAbstractSocketEnginePrivate::QAbstractSocketEnginePrivate()
     self._noteCreation(
         QAbstractSocketEnginePrivate, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN28QAbstractSocketEnginePrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN28QAbstractSocketEnginePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

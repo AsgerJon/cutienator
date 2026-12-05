@@ -20,6 +20,9 @@
     ],
     "ritual_set_16QLineEditPrivate18SideWidgetLocation5index": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN16QLineEditPrivate18SideWidgetLocationD1Ev": [
+      "nothing", "address"
     ]
   }
 }

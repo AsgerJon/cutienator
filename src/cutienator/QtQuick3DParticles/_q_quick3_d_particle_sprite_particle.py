@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQuick3DRuntimeRender import QSSGRenderParticles
 from ..QtQuick3D import QQuick3DNode, QQuick3DObject
 from . import QQuick3DParticle
@@ -87,10 +87,11 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   'updateSceneManager', 'updateFeatureLevel', 'qmlAppendLight', 'qmlLightAt',
   'qmlLightsCount', 'qmlClearLights'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQuick3DParticleSpriteParticle
-  that Python can read are attributes, 11 in all: 'm_nextEmitterIndex',
-  'm_featureLevel', 'n_noPerEmitterData', 'm_blendMode', 'm_sprite',
-  'm_colorTable', 'm_particleScale', 'm_billboard', 'm_useAnimatedParticle',
-  'm_offset', 'm_castsReflections'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 13 in all: 'm_spriteParticleData',
+  'm_nextEmitterIndex', 'm_featureLevel', 'n_noPerEmitterData',
+  'm_blendMode', 'm_sprite', 'm_colorTable', 'm_particleScale',
+  'm_billboard', 'm_useAnimatedParticle', 'm_lights', 'm_offset',
+  'm_castsReflections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,14 +106,6 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   - Qt's 'QQmlListProperty<QQuick3DAbstractLight>
     QQuick3DParticleSpriteParticle::lights()': gives a type Python has no way
     to take yet.
-  - Qt's 'reads the data member QVector<SpriteParticleData>
-    QQuick3DParticleSpriteParticle::m_spriteParticleData': a list of
-    'QQuick3DParticleSpriteParticle::SpriteParticleData', whose class has no
-    rituals of that list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<QQuick3DAbstractLight *>
-    QQuick3DParticleSpriteParticle::m_lights': a list of
-    'QQuick3DAbstractLight', whose class has no rituals of that list, so its
-    cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -366,7 +359,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle18ParticleUpdateNod'
-              'eC1EP12QQuick3DNode', self._addressOf(parent)))
+              'eC1EP12QQuick3DNode',
+              self._addressOf(parent),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,7 +653,8 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1E'
-              'v'))
+              'v',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -689,7 +685,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle14PerEmitterDataC1E'
-              'RKS0_', self._valueOf(other)))
+              'RKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1077,7 +1075,8 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDat'
-              'aC1Ev'))
+              'aC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1110,7 +1109,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN30QQuick3DParticleSpriteParticle18SpriteParticleDat'
-              'aC1ERKS0_', self._valueOf(other)))
+              'aC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1131,6 +1132,20 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DParticleSpriteParticle::SpriteParticleData>': the
+  #  list of QQuick3DParticleSpriteParticle::SpriteParticleData, which
+  #  'QList[SpriteParticleData]' gives. It is made here, so that there is one
+  #  as soon as there can be a
+  #  QQuick3DParticleSpriteParticle::SpriteParticleData.
+  QList.createSpecialization(
+      SpriteParticleData, 'value',
+      make='ritual_list_make_QQuick3DParticleSpriteParticle__SpriteParticleData',
+      add='ritual_list_add_QQuick3DParticleSpriteParticle__SpriteParticleData',
+      size='ritual_list_size_QQuick3DParticleSpriteParticle__SpriteParticleData',
+      at='ritual_list_at_QQuick3DParticleSpriteParticle__SpriteParticleData',
+      drop='ritual_list_drop_QQuick3DParticleSpriteParticle__SpriteParticleData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1179,7 +1194,8 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(FeatureLevel)
@@ -1214,7 +1230,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     return QSSGRenderParticles.FeatureLevel(Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle15mapFeatureLevelENS_12Fe'
-        'atureLevelE', level.value))
+        'atureLevelE',
+        level.value,
+    ))
 
   @staticmethod
   @overload(int, QQuick3DAbstractLight)
@@ -1251,8 +1269,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle14qmlAppendLightEP16QQmlL'
-        'istPropertyI21QQuick3DAbstractLightEPS1_', list,
-        CuteMixin._addressOf(light))
+        'istPropertyI21QQuick3DAbstractLightEPS1_',
+        list, CuteMixin._addressOf(light),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1292,7 +1311,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     address = Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle10qmlLightAtEP16QQmlListP'
-        'ropertyI21QQuick3DAbstractLightEx', list, index)
+        'ropertyI21QQuick3DAbstractLightEx',
+        list, index,
+    )
     from ..QtQuick3D import QQuick3DAbstractLight
     return QQuick3DAbstractLight._cuteAt(address)
 
@@ -1320,7 +1341,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle14qmlLightsCountEP16QQmlL'
-        'istPropertyI21QQuick3DAbstractLightE', list)
+        'istPropertyI21QQuick3DAbstractLightE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -1346,7 +1369,9 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleSpriteParticle14qmlClearLightsEP16QQmlL'
-        'istPropertyI21QQuick3DAbstractLightE', list)
+        'istPropertyI21QQuick3DAbstractLightE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1437,6 +1462,7 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_spriteParticleData = Field()
   m_nextEmitterIndex = Field()
   m_featureLevel = Field()
   n_noPerEmitterData = Field()
@@ -1446,6 +1472,7 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   m_particleScale = Field()
   m_billboard = Field()
   m_useAnimatedParticle = Field()
+  m_lights = Field()
   m_offset = Field()
   m_castsReflections = Field()
 
@@ -1454,6 +1481,23 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_spriteParticleData.GET
+  def _getM_spriteParticleData(self) -> QList[SpriteParticleData]:
+    """
+    Reads Qt's data member
+    'QVector<QQuick3DParticleSpriteParticle::SpriteParticleData>
+    QQuick3DParticleSpriteParticle::m_spriteParticleData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleSpriteParticle. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector<SpriteParticleData>
+    #      QQuick3DParticleSpriteParticle::m_spriteParticleData
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle20m_spriteParticleData',
+    )
+    return QList[QQuick3DParticleSpriteParticle.SpriteParticleData]._cuteInside(address, self)
 
   @m_nextEmitterIndex.GET
   def _getM_nextEmitterIndex(self) -> int:
@@ -1569,6 +1613,23 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     return self.uglySide.call(
         'ritual_get_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle',
     )
+
+  @m_lights.GET
+  def _getM_lights(self) -> QList[QQuick3DAbstractLight]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DAbstractLight *>
+    QQuick3DParticleSpriteParticle::m_lights' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleSpriteParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<QQuick3DAbstractLight *>
+    #      QQuick3DParticleSpriteParticle::m_lights
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteParticle8m_lights',
+    )
+    from ..QtQuick3D import QQuick3DAbstractLight
+    return QList[QQuick3DAbstractLight]._cuteInside(address, self)
 
   @m_offset.GET
   def _getM_offset(self) -> QVector3D:
@@ -1772,6 +1833,29 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_spriteParticleData.SET
+  def _setM_spriteParticleData(
+      self,
+      value: QList[SpriteParticleData],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QVector<QQuick3DParticleSpriteParticle::SpriteParticleData>
+    QQuick3DParticleSpriteParticle::m_spriteParticleData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleSpriteParticle.SpriteParticleData](value)
+    if not isinstance(value, QList[QQuick3DParticleSpriteParticle.SpriteParticleData]):
+      raise TypeException(
+          'm_spriteParticleData', value, QList[QQuick3DParticleSpriteParticle.SpriteParticleData])
+    #  writes the data member QVector<SpriteParticleData>
+    #      QQuick3DParticleSpriteParticle::m_spriteParticleData
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle20m_spriteParticleData',
+        self._valueOf(value),
+    )
+
   @m_nextEmitterIndex.SET
   def _setM_nextEmitterIndex(self, value: int) -> None:
     """
@@ -1918,6 +2002,25 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
     self.uglySide.call(
         'ritual_set_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle',
         value,
+    )
+
+  @m_lights.SET
+  def _setM_lights(self, value: QList[QQuick3DAbstractLight]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DAbstractLight *>
+    QQuick3DParticleSpriteParticle::m_lights'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DAbstractLight
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DAbstractLight](value)
+    if not isinstance(value, QList[QQuick3DAbstractLight]):
+      raise TypeException('m_lights', value, QList[QQuick3DAbstractLight])
+    #  writes the data member QVector<QQuick3DAbstractLight *>
+    #      QQuick3DParticleSpriteParticle::m_lights
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteParticle8m_lights',
+        self._valueOf(value),
     )
 
   @m_offset.SET
@@ -2281,7 +2384,8 @@ class QQuick3DParticleSpriteParticle(QQuick3DParticle):
         QQuick3DParticleSpriteParticle, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN30QQuick3DParticleSpriteParticleC1EP12QQuick3DNode',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

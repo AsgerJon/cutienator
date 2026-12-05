@@ -260,7 +260,8 @@ class QQmlTypeLoaderLockedData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlTypeLoaderLockedData, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN24QQmlTypeLoaderLockedDataC1EPN3QV415ExecutionEngineE',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

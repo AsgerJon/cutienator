@@ -271,7 +271,8 @@ class QActionGroupPrivate(QObjectPrivate):
     """
     #  QActionGroupPrivate::QActionGroupPrivate()
     self._noteCreation(QActionGroupPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QActionGroupPrivateC1Ev'))
+        'QtGui', 'ritual_ZN19QActionGroupPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -129,7 +129,8 @@ class ProxyObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ProxyObjectOffsetStruct::ProxyObjectOffsetStruct()
     self._noteCreation(ProxyObjectOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap23ProxyObjectOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap23ProxyObjectOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ProxyObjectOffsetStruct) -> None:
@@ -153,7 +154,8 @@ class ProxyObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ProxyObjectOffsetStruct &other)
     self._noteCreation(ProxyObjectOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap23ProxyObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ProxyObjectOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::ProxyObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

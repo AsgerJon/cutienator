@@ -118,7 +118,8 @@ class QFrustumCulling(Qt3DRender.QFrameGraphNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender15QFrustumCulling2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,7 +207,8 @@ class QFrustumCulling(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QFrustumCulling, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QFrustumCullingC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

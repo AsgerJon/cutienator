@@ -140,6 +140,26 @@
     "ritual_own_ZNK6QStyle15standardPaletteEv": ["address", "address"],
     "ritual_own_ZN6QStyle6polishER8QPalette": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_map_make_QHash_QStyle__SubControl_QRect": ["address"],
+    "ritual_map_put_QHash_QStyle__SubControl_QRect": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QHash_QStyle__SubControl_QRect": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QStyle__SubControl_QRect": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QStyle__SubControl_QRect": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QStyle__SubControl_QRect": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QHash_QStyle__SubControl_QRect": [
+      "address", "address", "int"
+    ],
+    "ritual_map_drop_QHash_QStyle__SubControl_QRect": ["nothing", "address"]
   }
 }

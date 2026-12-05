@@ -381,7 +381,8 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuickShapes',
               'ritual_ZN29QQuickShapeSoftwareRenderNode19ShapePathRenderDat'
-              'aC1Ev'))
+              'aC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -414,7 +415,9 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuickShapes',
               'ritual_ZN29QQuickShapeSoftwareRenderNode19ShapePathRenderDat'
-              'aC1ERKS0_', self._valueOf(other)))
+              'aC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,7 +444,7 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
   #  'QList[ShapePathRenderData]' gives. It is made here, so that there is
   #  one as soon as there can be a
   #  QQuickShapeSoftwareRenderNode::ShapePathRenderData.
-  QList.createKind(
+  QList.createSpecialization(
       ShapePathRenderData, 'value',
       make='ritual_list_make_QQuickShapeSoftwareRenderNode__ShapePathRenderData',
       add='ritual_list_add_QQuickShapeSoftwareRenderNode__ShapePathRenderData',
@@ -697,7 +700,8 @@ class QQuickShapeSoftwareRenderNode(CuteMixin, metaclass=MetaCute):
         QQuickShapeSoftwareRenderNode, lambda: Rituals.callFrom(
             'QtQuickShapes',
             'ritual_ZN29QQuickShapeSoftwareRenderNodeC1EP11QQuickShape',
-            self._addressOf(item)))
+            self._addressOf(item),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

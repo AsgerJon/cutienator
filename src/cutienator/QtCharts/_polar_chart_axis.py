@@ -136,7 +136,8 @@ class PolarChartAxis(ChartAxisElement):
     #  QString PolarChartAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14PolarChartAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +330,8 @@ class PolarChartAxis(ChartAxisElement):
         'QtCharts',
         'ritual_ZN14PolarChartAxisC1EP13QAbstractAxisP13QGraphicsItemb',
         self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis))
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

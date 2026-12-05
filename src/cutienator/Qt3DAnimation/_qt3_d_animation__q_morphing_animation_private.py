@@ -643,7 +643,8 @@ class QMorphingAnimationPrivate(Qt3DAnimation.QAbstractAnimationPrivate):
     #  Qt3DAnimation::QMorphingAnimationPrivate::QMorphingAnimationPrivate()
     self._noteCreation(QMorphingAnimationPrivate, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation25QMorphingAnimationPrivateC1Ev'))
+        'ritual_ZN13Qt3DAnimation25QMorphingAnimationPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -161,7 +161,8 @@ class QQuickTextArea(QQuickTextEdit):
     #  QString QQuickTextArea::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN14QQuickTextArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -195,7 +196,8 @@ class QQuickTextArea(QQuickTextEdit):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN14QQuickTextArea21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickTextAreaAttached
     return QQuickTextAreaAttached._cuteAt(address)
 
@@ -692,7 +694,8 @@ class QQuickTextArea(QQuickTextEdit):
     #  QQuickTextArea::QQuickTextArea(QQuickItem *parent)
     self._noteCreation(QQuickTextArea, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN14QQuickTextAreaC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

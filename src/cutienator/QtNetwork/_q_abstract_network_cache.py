@@ -128,7 +128,8 @@ class QAbstractNetworkCache(QObject):
     #  QString QAbstractNetworkCache::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN21QAbstractNetworkCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,7 +288,8 @@ class QAbstractNetworkCache(QObject):
     #  QAbstractNetworkCache::QAbstractNetworkCache(QObject *parent)
     self._noteCreation(QAbstractNetworkCache, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN21QAbstractNetworkCacheC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractNetworkCachePrivate, QObject)
   @overload(QAbstractNetworkCachePrivate, NoneType)
@@ -321,8 +323,9 @@ class QAbstractNetworkCache(QObject):
     self._noteCreation(QAbstractNetworkCache, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QAbstractNetworkCacheC1ER28QAbstractNetworkCachePrivate'
-        'P7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'P7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -109,7 +109,8 @@ class QQuickTransformPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickTransformPrivate3getEP15QQuickTransform',
-        CuteMixin._addressOf(transform))
+        CuteMixin._addressOf(transform),
+    )
     return QQuickTransformPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,7 +204,8 @@ class QQuickTransformPrivate(QObjectPrivate):
     """
     #  QQuickTransformPrivate::QQuickTransformPrivate()
     self._noteCreation(QQuickTransformPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickTransformPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickTransformPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -145,7 +145,8 @@ class ElementPass(QQmlSA.GenericPass):
     self._noteCreation(ElementPass, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA11ElementPassC1EPNS_11PassManagerE',
-        self._addressOf(manager)))
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

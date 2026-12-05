@@ -724,3 +724,34 @@ void ritual_drop_QFileSystemMetaData__QFile_Permissions(
     QFile::Permissions *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QFile::Permissions QFileSystemMetaData::permissions() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK19QFileSystemMetaData11permissionsEv(
+    const QFileSystemMetaData *self) {
+  return static_cast<int>(self->permissions().toInt());
+}
+
+//  QDateTime QFileSystemMetaData::fileTime(QFile::FileTime time) const
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_ZNK19QFileSystemMetaData8fileTimeEN11QFileDevice8FileTimeE(
+    const QFileSystemMetaData *self,
+    QFile::FileTime time) {
+  return new QDateTime(self->fileTime(time));
+}
+
+#if defined(Q_OS_UNIX)
+#if defined(Q_OS_LINUX)
+//  void QFileSystemMetaData::fillFromDirEnt(const struct dirent &statBuffer)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QFileSystemMetaData14fillFromDirEntERK6dirent(
+    QFileSystemMetaData *self,
+    const struct dirent *statBuffer) {
+  self->fillFromDirEnt(*statBuffer);
+}
+#endif  // defined(Q_OS_LINUX)
+#endif  // defined(Q_OS_UNIX)

@@ -143,3 +143,27 @@ void ritual_set_13QMutexPrivate16possiblyUnlocked(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qdeadlinetimer.h>
+
+#if QT_CONFIG(thread)
+
+//  bool QMutexPrivate::wait(QDeadlineTimer timeout)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13QMutexPrivate4waitE14QDeadlineTimer(
+    QMutexPrivate *self,
+    const QDeadlineTimer *timeout) {
+  return self->wait(*timeout);
+}
+
+//  void QMutexPrivate::wakeUp()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QMutexPrivate6wakeUpEv(QMutexPrivate *self) {
+  self->wakeUp();
+}
+
+#endif  // QT_CONFIG(thread)

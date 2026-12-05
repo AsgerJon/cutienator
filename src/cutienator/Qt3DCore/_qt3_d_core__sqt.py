@@ -302,7 +302,8 @@ class Sqt(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Sqt::Sqt()
     self._noteCreation(Sqt, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore3SqtC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore3SqtC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Sqt) -> None:
@@ -321,7 +322,8 @@ class Sqt(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::Sqt::Sqt(const Qt3DCore::Sqt &other)
     self._noteCreation(Sqt, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore3SqtC1ERKS0_', self._valueOf(other)))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore3SqtC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,7 +349,7 @@ class Sqt(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<Qt3DCore::Sqt>': the list of Qt3DCore::Sqt, which 'QList[Sqt]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Qt3DCore::Sqt.
-QList.createKind(
+QList.createSpecialization(
     Sqt, 'value',
     make='ritual_list_make_Qt3DCore__Sqt',
     add='ritual_list_add_Qt3DCore__Sqt',

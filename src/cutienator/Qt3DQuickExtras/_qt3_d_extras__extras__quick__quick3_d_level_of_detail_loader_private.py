@@ -258,7 +258,8 @@ class Quick3DLevelOfDetailLoaderPrivate(Qt3DCore.QEntityPrivate):
         Quick3DLevelOfDetailLoaderPrivate, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
             'ritual_ZN10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoader'
-            'PrivateC1Ev'))
+            'PrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

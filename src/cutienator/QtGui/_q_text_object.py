@@ -125,8 +125,9 @@ class QTextObject(QObject):
     """
     #  QString QTextObject::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextObject2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN11QTextObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,8 @@ class QTextObject(QObject):
     #  QTextObject::QTextObject(QTextDocument *doc)
     self._noteCreation(QTextObject, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextObjectC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   @overload(QTextObjectPrivate, QTextDocument)
   @overload(QTextObjectPrivate, NoneType)
@@ -310,7 +312,8 @@ class QTextObject(QObject):
     self._noteCreation(QTextObject, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QTextObjectC1ER18QTextObjectPrivateP13QTextDocument',
-        self._addressOf(p), self._addressOf(doc)))
+        self._addressOf(p), self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,10 +354,9 @@ class QTextObject(QObject):
     return QTextObjectPrivate._cuteAt(address)
 
 
-#  Qt's 'QMap<int, QTextObject *>': the QMap from a number to QTextObject,
-#  which 'QMap[int, QTextObject]' gives. It is completed here, in the file of
-#  the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<int, QTextObject *>', which 'QMap[int, QTextObject]' gives. It
+#  is completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QTextObject, 'address',
     make='ritual_map_make_QMap_int_QTextObject_ptr',
     put='ritual_map_put_QMap_int_QTextObject_ptr',

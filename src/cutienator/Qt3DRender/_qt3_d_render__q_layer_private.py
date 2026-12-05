@@ -150,7 +150,8 @@ class QLayerPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DRender::QLayerPrivate::QLayerPrivate()
     self._noteCreation(QLayerPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender13QLayerPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QLayerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

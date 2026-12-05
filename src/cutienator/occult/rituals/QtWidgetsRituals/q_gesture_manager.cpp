@@ -662,3 +662,116 @@ void ritual_set_15QGestureManager21m_lastCustomGestureId(
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qgesturerecognizer.h>
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if !defined(QT_NO_GESTURES)
+
+//  reads the data member QSet<QGesture *> QGestureManager::m_activeGestures
+extern "C" Q_DECL_EXPORT
+QSet<QGesture *> *ritual_get_15QGestureManager16m_activeGestures(
+    QGestureManager *self) {
+  return &self->m_activeGestures;
+}
+
+//  writes the data member QSet<QGesture *> QGestureManager::m_activeGestures
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGestureManager16m_activeGestures(
+    QGestureManager *self,
+    const QSet<QGesture *> *value) {
+  self->m_activeGestures = *value;
+}
+
+//  reads the data member QSet<QGesture *> QGestureManager::m_maybeGestures
+extern "C" Q_DECL_EXPORT
+QSet<QGesture *> *ritual_get_15QGestureManager15m_maybeGestures(
+    QGestureManager *self) {
+  return &self->m_maybeGestures;
+}
+
+//  writes the data member QSet<QGesture *> QGestureManager::m_maybeGestures
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGestureManager15m_maybeGestures(
+    QGestureManager *self,
+    const QSet<QGesture *> *value) {
+  self->m_maybeGestures = *value;
+}
+
+//  reads the data member QHash<QGesture *, QGestureRecognizer *>
+//      QGestureManager::m_gestureToRecognizer
+extern "C" Q_DECL_EXPORT
+QHash<QGesture *, QGestureRecognizer *> *ritual_get_15QGestureManager21m_gestureToRecognizer(
+    QGestureManager *self) {
+  return &self->m_gestureToRecognizer;
+}
+
+//  writes the data member QHash<QGesture *, QGestureRecognizer *>
+//      QGestureManager::m_gestureToRecognizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGestureManager21m_gestureToRecognizer(
+    QGestureManager *self,
+    const QHash<QGesture *, QGestureRecognizer *> *value) {
+  self->m_gestureToRecognizer = *value;
+}
+
+//  reads the data member QHash<QGesture *, QObject *>
+//      QGestureManager::m_gestureOwners
+extern "C" Q_DECL_EXPORT
+QHash<QGesture *, QObject *> *ritual_get_15QGestureManager15m_gestureOwners(
+    QGestureManager *self) {
+  return &self->m_gestureOwners;
+}
+
+//  writes the data member QHash<QGesture *, QObject *>
+//      QGestureManager::m_gestureOwners
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGestureManager15m_gestureOwners(
+    QGestureManager *self,
+    const QHash<QGesture *, QObject *> *value) {
+  self->m_gestureOwners = *value;
+}
+
+//  reads the data member QHash<QGesture *, QGestureRecognizer *>
+//      QGestureManager::m_deletedRecognizers
+extern "C" Q_DECL_EXPORT
+QHash<QGesture *, QGestureRecognizer *> *ritual_get_15QGestureManager20m_deletedRecognizers(
+    QGestureManager *self) {
+  return &self->m_deletedRecognizers;
+}
+
+//  writes the data member QHash<QGesture *, QGestureRecognizer *>
+//      QGestureManager::m_deletedRecognizers
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGestureManager20m_deletedRecognizers(
+    QGestureManager *self,
+    const QHash<QGesture *, QGestureRecognizer *> *value) {
+  self->m_deletedRecognizers = *value;
+}
+
+//  reads the data member QSet<QGesture *>
+//      QGestureManager::m_gesturesToDelete
+extern "C" Q_DECL_EXPORT
+QSet<QGesture *> *ritual_get_15QGestureManager18m_gesturesToDelete(
+    QGestureManager *self) {
+  return &self->m_gesturesToDelete;
+}
+
+//  writes the data member QSet<QGesture *>
+//      QGestureManager::m_gesturesToDelete
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGestureManager18m_gesturesToDelete(
+    QGestureManager *self,
+    const QSet<QGesture *> *value) {
+  self->m_gesturesToDelete = *value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

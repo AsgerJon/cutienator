@@ -181,7 +181,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -214,7 +215,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface14appendFunctionEP16QQmlListPrope'
-        'rtyI7QObjectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
+        'rtyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -241,7 +244,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface13countFunctionEP16QQmlListProper'
-        'tyI7QObjectE', list)
+        'tyI7QObjectE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -278,7 +283,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface10atFunctionEP16QQmlListPropertyI'
-        '7QObjectEx', list, index)
+        '7QObjectEx',
+        list, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -306,7 +313,9 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface13clearFunctionEP16QQmlListProper'
-        'tyI7QObjectE', list)
+        'tyI7QObjectE',
+        list,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -327,7 +336,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     #  const struct wl_interface *QWaylandWlShellSurface::interface()
     return Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN22QWaylandWlShellSurface9interfaceEv')
+        'ritual_ZN22QWaylandWlShellSurface9interfaceEv',
+    )
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -346,7 +356,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     #  QByteArray QWaylandWlShellSurface::interfaceName()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN22QWaylandWlShellSurface13interfaceNameEv')
+        'ritual_ZN22QWaylandWlShellSurface13interfaceNameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -366,7 +377,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandSurfaceRole *QWaylandWlShellSurface::role()
     address = Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN22QWaylandWlShellSurface4roleEv')
+        'QtWaylandCompositor', 'ritual_ZN22QWaylandWlShellSurface4roleEv',
+    )
     from . import QWaylandSurfaceRole
     return QWaylandSurfaceRole._cuteAt(address)
 
@@ -400,7 +412,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurface12fromResourceEP11wl_resource',
-        res)
+        res,
+    )
     return QWaylandWlShellSurface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -798,7 +811,8 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandWlShellSurface::QWaylandWlShellSurface()
     self._noteCreation(QWaylandWlShellSurface, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN22QWaylandWlShellSurfaceC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN22QWaylandWlShellSurfaceC1Ev',
+    ))
 
   @overload(QWaylandWlShell, QWaylandSurface, QWaylandResource)
   @overload(QWaylandWlShell, NoneType, QWaylandResource)
@@ -839,8 +853,10 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandWlShellSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandWlShellSurfaceC1EP15QWaylandWlShellP15QWaylandS'
-        'urfaceRK16QWaylandResource', self._addressOf(shell),
-        self._addressOf(surface), self._valueOf(resource)))
+        'urfaceRK16QWaylandResource',
+        self._addressOf(shell), self._addressOf(surface),
+        self._valueOf(resource),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1186,7 +1202,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
 #  QWaylandWlShellSurface, which 'QList[QWaylandWlShellSurface]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QWaylandWlShellSurface.
-QList.createKind(
+QList.createSpecialization(
     QWaylandWlShellSurface, 'address',
     make='ritual_list_make_QWaylandWlShellSurface_ptr',
     add='ritual_list_add_QWaylandWlShellSurface_ptr',

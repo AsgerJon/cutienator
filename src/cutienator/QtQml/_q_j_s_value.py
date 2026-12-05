@@ -877,7 +877,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue::QJSValue(SpecialValue value)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1ENS_12SpecialValueE', value.value))
+        'QtQml', 'ritual_ZN8QJSValueC1ENS_12SpecialValueE', value.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJSValue) -> None:
@@ -896,7 +897,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue::QJSValue(const QJSValue &other)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN8QJSValueC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(bool)
   def __init__(self, value: bool) -> None:
@@ -914,7 +916,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue::QJSValue(bool value)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1Eb', value))
+        'QtQml', 'ritual_ZN8QJSValueC1Eb', value,
+    ))
 
   @overload(int)
   def __init__(self, value: int) -> None:
@@ -932,7 +935,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue::QJSValue(int value)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1Ei', value))
+        'QtQml', 'ritual_ZN8QJSValueC1Ei', value,
+    ))
 
   @overload(float)
   def __init__(self, value: float) -> None:
@@ -950,7 +954,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue::QJSValue(double value)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1Ed', value))
+        'QtQml', 'ritual_ZN8QJSValueC1Ed', value,
+    ))
 
   @overload(str)
   def __init__(self, value: str) -> None:
@@ -968,7 +973,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue::QJSValue(const QString &value)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1ERK7QString', value))
+        'QtQml', 'ritual_ZN8QJSValueC1ERK7QString', value,
+    ))
 
   @overload(QLatin1String)
   def __init__(self, value: QLatin1String) -> None:
@@ -988,7 +994,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     #  QJSValue::QJSValue(const QLatin1String &value)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QJSValueC1ERK13QLatin1String',
-        self._valueOf(value)))
+        self._valueOf(value),
+    ))
 
   @overload(NoneType)
   def __init__(self, str: Optional[str]) -> None:
@@ -1006,7 +1013,8 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSValue::QJSValue(const char *str)
     self._noteCreation(QJSValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QJSValueC1EPKc', self._bytesOf(str)))
+        'QtQml', 'ritual_ZN8QJSValueC1EPKc', self._bytesOf(str),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1050,7 +1058,7 @@ class QJSValue(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QJSValue>': the list of QJSValue, which 'QList[QJSValue]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QJSValue. Qt has a name of its own for it.
-QJSValueList = QList.createKind(
+QJSValueList = QList.createSpecialization(
     QJSValue, 'value',
     name='QJSValueList',
     make='ritual_list_make_QJSValue',
@@ -1061,10 +1069,9 @@ QJSValueList = QList.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QJSValue>': the QHash from text to QJSValue, which
-#  'QHash[str, QJSValue]' gives. It is completed here, in the file of the
-#  class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QJSValue>', which 'QHash[str, QJSValue]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     str, QJSValue, 'value',
     make='ritual_map_make_QHash_QString_QJSValue',
     put='ritual_map_put_QHash_QString_QJSValue',

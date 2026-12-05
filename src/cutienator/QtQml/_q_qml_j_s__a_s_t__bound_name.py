@@ -254,8 +254,10 @@ class BoundName(CuteMixin, metaclass=MetaCute):
     self._noteCreation(BoundName, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST9BoundNameC1ERK7QStringRKNS_14SourceLocationEP'
-        'NS0_14TypeAnnotationENS1_4TypeE', id, self._valueOf(location),
-        self._addressOf(typeAnnotation), type.value))
+        'NS0_14TypeAnnotationENS1_4TypeE',
+        id, self._valueOf(location), self._addressOf(typeAnnotation),
+        type.value,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -268,7 +270,8 @@ class BoundName(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::AST::BoundName::BoundName()
     self._noteCreation(BoundName, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS3AST9BoundNameC1Ev'))
+        'QtQml', 'ritual_ZN6QQmlJS3AST9BoundNameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BoundName) -> None:
@@ -289,7 +292,8 @@ class BoundName(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::AST::BoundName::BoundName(const QQmlJS::AST::BoundName &other)
     self._noteCreation(BoundName, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST9BoundNameC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

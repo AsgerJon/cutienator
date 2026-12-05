@@ -163,7 +163,8 @@ class QQuickFontDialogImplAttached(QObject):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN28QQuickFontDialogImplAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1029,7 +1030,8 @@ class QQuickFontDialogImplAttached(QObject):
         QQuickFontDialogImplAttached, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
             'ritual_ZN28QQuickFontDialogImplAttachedC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

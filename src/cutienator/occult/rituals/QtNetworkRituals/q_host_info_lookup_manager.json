@@ -47,6 +47,9 @@
     "ritual_get_22QHostInfoLookupManager10wasDeleted": ["bool", "address"],
     "ritual_set_22QHostInfoLookupManager10wasDeleted": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN22QHostInfoLookupManager23rescheduleWithMutexHeldEv": [
+      "nothing", "address"
     ]
   }
 }

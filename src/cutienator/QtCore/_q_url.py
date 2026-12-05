@@ -1898,7 +1898,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QUrl>': the list of QUrl, which 'QList[QUrl]' gives. It is
 #  made here, so that there is one as soon as there can be a QUrl.
-QList.createKind(
+QList.createSpecialization(
     QUrl, 'value',
     make='ritual_list_make_QUrl',
     add='ritual_list_add_QUrl',
@@ -1910,7 +1910,7 @@ QList.createKind(
 
 #  Qt's 'QSet<QUrl>': the set of QUrl, which 'QSet[QUrl]' gives. It is made
 #  here, so that there is one as soon as there can be a QUrl.
-QSet.createKind(
+QSet.createSpecialization(
     QUrl, 'value',
     make='ritual_qset_make_QUrl',
     add='ritual_qset_add_QUrl',

@@ -116,7 +116,9 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19TableWidgetContents8nonEmptyEPK16QT'
-        'ableWidgetItemi', CuteMixin._addressOf(item), headerColumn)
+        'ableWidgetItemi',
+        CuteMixin._addressOf(item), headerColumn,
+    )
 
   @staticmethod
   @overload(int)
@@ -145,7 +147,9 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19TableWidgetContents17defaultHeaderT'
-        'extEi', i)
+        'extEi',
+        i,
+    )
 
   @staticmethod
   @overload(
@@ -191,7 +195,8 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19TableWidgetContents16insertHeaderIt'
         'emEPK16QTableWidgetItemiPNS_12ListContentsEb',
-        CuteMixin._addressOf(item), i, CuteMixin._addressOf(header), editor)
+        CuteMixin._addressOf(item), i, CuteMixin._addressOf(header), editor,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,7 +414,8 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_19TableWidgetContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -441,7 +447,8 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_19TableWidgetContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -469,7 +476,8 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::TableWidgetContents::TableWidgetContents()
     self._noteCreation(TableWidgetContents, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal19TableWidgetContentsC1Ev'))
+        'ritual_ZN18qdesigner_internal19TableWidgetContentsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TableWidgetContents) -> None:
@@ -494,7 +502,8 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
     self._noteCreation(TableWidgetContents, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19TableWidgetContentsC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

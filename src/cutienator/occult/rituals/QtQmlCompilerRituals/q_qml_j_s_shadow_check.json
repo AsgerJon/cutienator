@@ -86,6 +86,16 @@
     ],
     "ritual_own_ZN17QQmlJSShadowCheck16startInstructionEN3QV44Moth5Instr4TypeE": [
       "int", "address", "int"
+    ],
+    "ritual_get_17QQmlJSShadowCheck18m_resettableStores": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSShadowCheck18m_resettableStores": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSShadowCheck15m_adjustedTypes": ["address", "address"],
+    "ritual_set_17QQmlJSShadowCheck15m_adjustedTypes": [
+      "nothing", "address", "address"
     ]
   }
 }

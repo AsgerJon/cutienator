@@ -121,7 +121,8 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN32QWaylandQtTextInputMethodManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -143,7 +144,8 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
     #      *QWaylandQtTextInputMethodManager::interface()
     return Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN32QWaylandQtTextInputMethodManager9interfaceEv')
+        'ritual_ZN32QWaylandQtTextInputMethodManager9interfaceEv',
+    )
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -163,7 +165,8 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
     #  QByteArray QWaylandQtTextInputMethodManager::interfaceName()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN32QWaylandQtTextInputMethodManager13interfaceNameEv')
+        'ritual_ZN32QWaylandQtTextInputMethodManager13interfaceNameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -264,7 +267,8 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWaylandQtTextInputMethodManager, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN32QWaylandQtTextInputMethodManagerC1Ev'))
+            'ritual_ZN32QWaylandQtTextInputMethodManagerC1Ev',
+        ))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -290,7 +294,9 @@ class QWaylandQtTextInputMethodManager(CuteMixin, metaclass=MetaCute):
         QWaylandQtTextInputMethodManager, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN32QWaylandQtTextInputMethodManagerC1EP18QWaylandCompo'
-            'sitor', self._addressOf(compositor)))
+            'sitor',
+            self._addressOf(compositor),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

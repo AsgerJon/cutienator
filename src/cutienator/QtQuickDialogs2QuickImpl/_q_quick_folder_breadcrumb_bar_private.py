@@ -126,7 +126,9 @@ class QQuickFolderBreadcrumbBarPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN32QQuickFolderBreadcrumbBarPrivate14folderBaseNameERK7QSt'
-        'ring', folderPath)
+        'ring',
+        folderPath,
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -157,7 +159,9 @@ class QQuickFolderBreadcrumbBarPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN32QQuickFolderBreadcrumbBarPrivate19crumbPathsForFolderER'
-        'K4QUrl', CuteMixin._valueOf(folder))
+        'K4QUrl',
+        CuteMixin._valueOf(folder),
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,7 +603,8 @@ class QQuickFolderBreadcrumbBarPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickFolderBreadcrumbBarPrivate, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
-            'ritual_ZN32QQuickFolderBreadcrumbBarPrivateC1Ev'))
+            'ritual_ZN32QQuickFolderBreadcrumbBarPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

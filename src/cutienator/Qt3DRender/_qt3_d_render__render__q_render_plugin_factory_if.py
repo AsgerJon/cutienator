@@ -131,7 +131,8 @@ class QRenderPluginFactoryIf(QObject):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22QRenderPluginFactoryIf2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,7 +241,8 @@ class QRenderPluginFactoryIf(QObject):
     self._noteCreation(QRenderPluginFactoryIf, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22QRenderPluginFactoryIfC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

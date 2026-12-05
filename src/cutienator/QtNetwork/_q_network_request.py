@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -1130,7 +1130,8 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkRequest::QNetworkRequest()
     self._noteCreation(QNetworkRequest, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN15QNetworkRequestC1Ev'))
+        'QtNetwork', 'ritual_ZN15QNetworkRequestC1Ev',
+    ))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -1150,7 +1151,8 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     #  QNetworkRequest::QNetworkRequest(const QUrl &url)
     self._noteCreation(QNetworkRequest, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN15QNetworkRequestC1ERK4QUrl',
-        self._valueOf(url)))
+        self._valueOf(url),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkRequest) -> None:
@@ -1171,7 +1173,8 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
     #  QNetworkRequest::QNetworkRequest(const QNetworkRequest &other)
     self._noteCreation(QNetworkRequest, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN15QNetworkRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1261,3 +1264,21 @@ class QNetworkRequest(CuteMixin, metaclass=MetaCute):
         'durationIiSt5ratioILl1ELl1EEEE',
         interval,
     )
+
+
+#  Qt's 'QHash<QNetworkRequest::Attribute, QVariant>', which
+#  'QHash[QNetworkRequest.Attribute, QVariant]' gives. It is completed here,
+#  in the file of the class whose rituals it has.
+from ..QtCore import QVariant
+QHash.createSpecialization(
+    QNetworkRequest.Attribute, QVariant, 'value',
+    keyCrossing='enum',
+    make='ritual_map_make_QHash_QNetworkRequest__Attribute_QVariant',
+    put='ritual_map_put_QHash_QNetworkRequest__Attribute_QVariant',
+    size='ritual_map_size_QHash_QNetworkRequest__Attribute_QVariant',
+    key='ritual_map_key_QHash_QNetworkRequest__Attribute_QVariant',
+    value='ritual_map_value_QHash_QNetworkRequest__Attribute_QVariant',
+    has='ritual_map_has_QHash_QNetworkRequest__Attribute_QVariant',
+    get='ritual_map_get_QHash_QNetworkRequest__Attribute_QVariant',
+    drop='ritual_map_drop_QHash_QNetworkRequest__Attribute_QVariant',
+)

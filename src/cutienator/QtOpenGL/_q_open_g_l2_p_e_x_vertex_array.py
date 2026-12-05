@@ -278,7 +278,8 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGL2PEXVertexArray::QOpenGL2PEXVertexArray()
     self._noteCreation(QOpenGL2PEXVertexArray, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN22QOpenGL2PEXVertexArrayC1Ev'))
+        'QtOpenGL', 'ritual_ZN22QOpenGL2PEXVertexArrayC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

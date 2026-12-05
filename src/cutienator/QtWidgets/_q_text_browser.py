@@ -139,7 +139,8 @@ class QTextBrowser(QTextEdit):
     #  QString QTextBrowser::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QTextBrowser2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,7 +519,8 @@ class QTextBrowser(QTextEdit):
     #  QTextBrowser::QTextBrowser(QWidget *parent)
     self._noteCreation(QTextBrowser, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QTextBrowserC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

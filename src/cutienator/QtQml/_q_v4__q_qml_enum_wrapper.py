@@ -84,7 +84,8 @@ class QQmlEnumWrapper(QV4.Object):
     """
     #  const QV4::VTable *QV4::QQmlEnumWrapper::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV415QQmlEnumWrapper12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV415QQmlEnumWrapper12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -109,7 +110,8 @@ class QQmlEnumWrapper(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415QQmlEnumWrapper14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -155,9 +157,10 @@ class QQmlEnumWrapper(QV4.Object):
     given = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415QQmlEnumWrapper10virtualGetEPKNS_7ManagedENS_11Prop'
-        'ertyKeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
-        ctypes.addressof(hasProperty))
+        'ertyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

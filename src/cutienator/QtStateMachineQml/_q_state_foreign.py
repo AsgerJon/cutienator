@@ -144,7 +144,8 @@ class QStateForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QStateForeign::QStateForeign()
     self._noteCreation(QStateForeign, lambda: Rituals.callFrom(
-        'QtStateMachineQml', 'ritual_ZN13QStateForeignC1Ev'))
+        'QtStateMachineQml', 'ritual_ZN13QStateForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStateForeign) -> None:
@@ -164,7 +165,8 @@ class QStateForeign(CuteMixin, metaclass=MetaCute):
     #  QStateForeign::QStateForeign(const QStateForeign &other)
     self._noteCreation(QStateForeign, lambda: Rituals.callFrom(
         'QtStateMachineQml', 'ritual_ZN13QStateForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

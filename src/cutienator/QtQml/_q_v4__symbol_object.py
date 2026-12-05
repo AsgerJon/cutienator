@@ -99,7 +99,9 @@ class SymbolObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412SymbolObject20defaultInternalClassEPNS_10EngineBase'
-        'E', CuteMixin._addressOf(e))
+        'E',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -134,7 +136,9 @@ class SymbolObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412SymbolObject16defaultPrototypeEPNS_15ExecutionEngin'
-        'eE', CuteMixin._addressOf(e))
+        'eE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

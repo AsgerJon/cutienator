@@ -21,6 +21,7 @@
     "ritual_get_14QQmlV4Function6retVal": ["address", "address"],
     "ritual_set_14QQmlV4Function6retVal": ["nothing", "address", "address"],
     "ritual_get_14QQmlV4Function1e": ["address", "address"],
-    "ritual_set_14QQmlV4Function1e": ["nothing", "address", "address"]
+    "ritual_set_14QQmlV4Function1e": ["nothing", "address", "address"],
+    "ritual_ZN14QQmlV4FunctionD1Ev": ["nothing", "address"]
   }
 }

@@ -244,8 +244,9 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QArgumentType &lhs, const QArgumentType &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK13QArgumentTypeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK13QArgumentTypeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -273,8 +274,9 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QArgumentType &lhs, const QArgumentType &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK13QArgumentTypeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK13QArgumentTypeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -299,7 +301,8 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
     """
     #  QArgumentType::QArgumentType()
     self._noteCreation(QArgumentType, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QArgumentTypeC1Ev'))
+        'QtCore', 'ritual_ZN13QArgumentTypeC1Ev',
+    ))
 
   @overload(QMetaType)
   def __init__(self, metaType: QMetaType) -> None:
@@ -319,7 +322,8 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
     #  QArgumentType::QArgumentType(QMetaType metaType)
     self._noteCreation(QArgumentType, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QArgumentTypeC1E9QMetaType',
-        self._valueOf(metaType)))
+        self._valueOf(metaType),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QArgumentType) -> None:
@@ -338,7 +342,8 @@ class QArgumentType(CuteMixin, metaclass=MetaCute):
     """
     #  QArgumentType::QArgumentType(const QArgumentType &other)
     self._noteCreation(QArgumentType, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QArgumentTypeC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QArgumentTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

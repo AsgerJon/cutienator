@@ -149,7 +149,8 @@ class QQuickDragEvent(QObject):
     #  QString QQuickDragEvent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickDragEvent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,7 +597,8 @@ class QQuickDragEvent(QObject):
     self._noteCreation(QQuickDragEvent, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN15QQuickDragEventC1EP21QQuickDropAreaPrivateP10QDropEvent',
-        d, self._addressOf(event)))
+        d, self._addressOf(event),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

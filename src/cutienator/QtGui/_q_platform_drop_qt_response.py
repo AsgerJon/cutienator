@@ -230,7 +230,8 @@ class QPlatformDropQtResponse(CuteMixin, metaclass=MetaCute):
     #      Qt::DropAction acceptedAction)
     self._noteCreation(QPlatformDropQtResponse, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN23QPlatformDropQtResponseC1EbN2Qt10DropActionE',
-        accepted, acceptedAction.value))
+        accepted, acceptedAction.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformDropQtResponse) -> None:
@@ -253,7 +254,8 @@ class QPlatformDropQtResponse(CuteMixin, metaclass=MetaCute):
     #      QPlatformDropQtResponse &other)
     self._noteCreation(QPlatformDropQtResponse, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN23QPlatformDropQtResponseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -103,6 +103,10 @@
     ],
     "ritual_set_22QGeoCameraTilesPrivate15m_viewExpansion": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate7m_tiles": ["address", "address"],
+    "ritual_set_22QGeoCameraTilesPrivate7m_tiles": [
+      "nothing", "address", "address"
     ]
   }
 }

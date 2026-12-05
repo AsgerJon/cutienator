@@ -331,7 +331,8 @@ class QSSGMeshBVHTriangle(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMeshBVHTriangle::QSSGMeshBVHTriangle()
     self._noteCreation(QSSGMeshBVHTriangle, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN19QSSGMeshBVHTriangleC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN19QSSGMeshBVHTriangleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGMeshBVHTriangle) -> None:
@@ -354,7 +355,8 @@ class QSSGMeshBVHTriangle(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGMeshBVHTriangle, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN19QSSGMeshBVHTriangleC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

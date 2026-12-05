@@ -657,7 +657,8 @@ class QStyleOptionViewItem(QStyleOption):
     """
     #  QStyleOptionViewItem::QStyleOptionViewItem()
     self._noteCreation(QStyleOptionViewItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN20QStyleOptionViewItemC1Ev'))
+        'QtWidgets', 'ritual_ZN20QStyleOptionViewItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionViewItem) -> None:
@@ -680,7 +681,8 @@ class QStyleOptionViewItem(QStyleOption):
     #      &other)
     self._noteCreation(QStyleOptionViewItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QStyleOptionViewItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -700,7 +702,8 @@ class QStyleOptionViewItem(QStyleOption):
     """
     #  QStyleOptionViewItem::QStyleOptionViewItem(int version)
     self._noteCreation(QStyleOptionViewItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN20QStyleOptionViewItemC1Ei', version))
+        'QtWidgets', 'ritual_ZN20QStyleOptionViewItemC1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -182,7 +182,8 @@ class RenderTargetSelector(Qt3DRender.Render.FrameGraphNode):
     #  Qt3DRender::Render::RenderTargetSelector::RenderTargetSelector()
     self._noteCreation(RenderTargetSelector, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20RenderTargetSelectorC1Ev'))
+        'ritual_ZN10Qt3DRender6Render20RenderTargetSelectorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

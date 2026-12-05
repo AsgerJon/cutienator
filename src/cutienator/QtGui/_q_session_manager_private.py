@@ -172,8 +172,9 @@ class QSessionManagerPrivate(QObjectPrivate):
     #  QSessionManagerPrivate::QSessionManagerPrivate(const QString &id,
     #      const QString &key)
     self._noteCreation(QSessionManagerPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QSessionManagerPrivateC1ERK7QStringS2_', id,
-        key))
+        'QtGui', 'ritual_ZN22QSessionManagerPrivateC1ERK7QStringS2_',
+        id, key,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

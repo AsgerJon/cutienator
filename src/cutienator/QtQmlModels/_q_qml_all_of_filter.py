@@ -131,7 +131,8 @@ class QQmlAllOfFilter(QQmlCompositeFilterBase):
     #  QString QQmlAllOfFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlAllOfFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +295,8 @@ class QQmlAllOfFilter(QQmlCompositeFilterBase):
     #  QQmlAllOfFilter::QQmlAllOfFilter(QObject *parent)
     self._noteCreation(QQmlAllOfFilter, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlAllOfFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

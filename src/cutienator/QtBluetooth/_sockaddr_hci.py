@@ -190,7 +190,8 @@ class sockaddr_hci(CuteMixin, metaclass=MetaCute):
     """
     #  sockaddr_hci::sockaddr_hci()
     self._noteCreation(sockaddr_hci, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN12sockaddr_hciC1Ev'))
+        'QtBluetooth', 'ritual_ZN12sockaddr_hciC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: sockaddr_hci) -> None:
@@ -210,7 +211,8 @@ class sockaddr_hci(CuteMixin, metaclass=MetaCute):
     #  sockaddr_hci::sockaddr_hci(const sockaddr_hci &other)
     self._noteCreation(sockaddr_hci, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN12sockaddr_hciC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

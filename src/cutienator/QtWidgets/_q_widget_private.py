@@ -450,7 +450,8 @@ class QWidgetPrivate(QObjectPrivate):
       #  QWidgetPrivate::TextureData::TextureData()
       self._noteCreation(
           QWidgetPrivate.TextureData, lambda: Rituals.callFrom(
-              'QtWidgets', 'ritual_ZN14QWidgetPrivate11TextureDataC1Ev'))
+              'QtWidgets', 'ritual_ZN14QWidgetPrivate11TextureDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QWidgetPrivate.TextureData) -> None:
@@ -474,7 +475,8 @@ class QWidgetPrivate(QObjectPrivate):
       self._noteCreation(
           QWidgetPrivate.TextureData, lambda: Rituals.callFrom(
               'QtWidgets', 'ritual_ZN14QWidgetPrivate11TextureDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -526,7 +528,8 @@ class QWidgetPrivate(QObjectPrivate):
     #  QWidgetPrivate *QWidgetPrivate::get(QWidget *w)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QWidgetPrivate3getEP7QWidget',
-        CuteMixin._addressOf(w))
+        CuteMixin._addressOf(w),
+    )
     return QWidgetPrivate._cuteAt(address)
 
   @staticmethod
@@ -563,7 +566,8 @@ class QWidgetPrivate(QObjectPrivate):
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate21checkRestoredGeometryERK5QRectPS0_i',
         CuteMixin._valueOf(availableGeometry),
-        CuteMixin._addressOf(restoredGeometry), frameHeight)
+        CuteMixin._addressOf(restoredGeometry), frameHeight,
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -597,7 +601,8 @@ class QWidgetPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate26nearestGraphicsProxyWidgetEPK7QWidget',
-        CuteMixin._addressOf(origin))
+        CuteMixin._addressOf(origin),
+    )
     from . import QGraphicsProxyWidget
     return QGraphicsProxyWidget._cuteAt(address)
 
@@ -630,7 +635,8 @@ class QWidgetPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate18parentGraphicsViewEPK7QWidget',
-        CuteMixin._addressOf(widget))
+        CuteMixin._addressOf(widget),
+    )
     return QWidget._cuteAt(address)
 
   @staticmethod
@@ -658,7 +664,8 @@ class QWidgetPrivate(QObjectPrivate):
     #  QRect QWidgetPrivate::screenGeometry(const QWidget *widget)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QWidgetPrivate14screenGeometryEPK7QWidget',
-        CuteMixin._addressOf(widget))
+        CuteMixin._addressOf(widget),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -704,7 +711,8 @@ class QWidgetPrivate(QObjectPrivate):
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate14screenGeometryEPK7QWidgetRK6QPointb',
         CuteMixin._addressOf(widget), CuteMixin._valueOf(globalPosition),
-        hasPosition)
+        hasPosition,
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -736,7 +744,8 @@ class QWidgetPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate23availableScreenGeometryEPK7QWidget',
-        CuteMixin._addressOf(widget))
+        CuteMixin._addressOf(widget),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -782,8 +791,10 @@ class QWidgetPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate23availableScreenGeometryEPK7QWidgetRK6QP'
-        'ointb', CuteMixin._addressOf(widget),
-        CuteMixin._valueOf(globalPosition), hasPosition)
+        'ointb',
+        CuteMixin._addressOf(widget), CuteMixin._valueOf(globalPosition),
+        hasPosition,
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -829,7 +840,8 @@ class QWidgetPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QWidgetPrivate6screenEPK7QWidgetRK6QPointb',
         CuteMixin._addressOf(widget), CuteMixin._valueOf(globalPosition),
-        hasPosition)
+        hasPosition,
+    )
     from ..QtGui import QScreen
     return QScreen._cuteAt(address)
 
@@ -858,7 +870,8 @@ class QWidgetPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate17sendComposeStatusEP7QWidgetb',
-        CuteMixin._addressOf(w), end)
+        CuteMixin._addressOf(w), end,
+    )
 
   @staticmethod
   @overload(QObject, QObject)
@@ -893,7 +906,8 @@ class QWidgetPrivate(QObjectPrivate):
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate21setWidgetParentHelperEP7QObjectS1_',
         CuteMixin._addressOf(widgetAsObject, 'QObject'),
-        CuteMixin._addressOf(newParent, 'QObject'))
+        CuteMixin._addressOf(newParent, 'QObject'),
+    )
 
   @staticmethod
   @overload(QWidget, QWidget)
@@ -942,8 +956,10 @@ class QWidgetPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate18takeFromFocusChainEP7QWidgetS1_NS_14Foc'
-        'usDirectionE', CuteMixin._addressOf(from_),
-        CuteMixin._addressOf(to), direction.value)
+        'usDirectionE',
+        CuteMixin._addressOf(from_), CuteMixin._addressOf(to),
+        direction.value,
+    )
     return QList[QWidget]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4350,7 +4366,8 @@ class QWidgetPrivate(QObjectPrivate):
     #  QWidgetPrivate::QWidgetPrivate(decltype(QObjectPrivateVersion) a0)
     self._noteCreation(QWidgetPrivate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QWidgetPrivateC1E16QtPrivate_6_12_0',
-        version.value))
+        version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6112,8 +6129,10 @@ class QWidgetPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QWidgetPrivate20insertIntoFocusChainERK5QListIP7QWidget'
-        'ENS_14FocusDirectionES2_', CuteMixin._valueOf(toBeInserted),
-        direction.value, CuteMixin._addressOf(position))
+        'ENS_14FocusDirectionES2_',
+        CuteMixin._valueOf(toBeInserted), direction.value,
+        CuteMixin._addressOf(position),
+    )
 
   @overload(QWidget)
   @overload(NoneType)

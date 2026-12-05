@@ -144,7 +144,8 @@ class QQuickFontLoader(QObject):
     #  QString QQuickFontLoader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickFontLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,7 +326,8 @@ class QQuickFontLoader(QObject):
     #  QQuickFontLoader::QQuickFontLoader(QObject *parent)
     self._noteCreation(QQuickFontLoader, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickFontLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

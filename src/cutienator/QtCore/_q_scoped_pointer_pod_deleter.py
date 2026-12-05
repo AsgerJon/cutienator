@@ -80,7 +80,8 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
     pointer = CuteMixin._memoryOf(pointer, None, True)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN24QScopedPointerPodDeleter7cleanupEPv',
-        pointer[0])
+        pointer[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,7 +173,8 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
     """
     #  QScopedPointerPodDeleter::QScopedPointerPodDeleter()
     self._noteCreation(QScopedPointerPodDeleter, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN24QScopedPointerPodDeleterC1Ev'))
+        'QtCore', 'ritual_ZN24QScopedPointerPodDeleterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScopedPointerPodDeleter) -> None:
@@ -195,7 +197,8 @@ class QScopedPointerPodDeleter(CuteMixin, metaclass=MetaCute):
     #      QScopedPointerPodDeleter &other)
     self._noteCreation(QScopedPointerPodDeleter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QScopedPointerPodDeleterC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

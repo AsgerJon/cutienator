@@ -98,7 +98,8 @@ class QMetaObjectWrapper(QV4.FunctionObject):
     """
     #  const QV4::VTable *QV4::QMetaObjectWrapper::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV418QMetaObjectWrapper12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV418QMetaObjectWrapper12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -123,7 +124,8 @@ class QMetaObjectWrapper(QV4.FunctionObject):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QMetaObjectWrapper14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QMetaObject)
@@ -156,8 +158,10 @@ class QMetaObjectWrapper(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QMetaObjectWrapper6createEPNS_15ExecutionEngineEPK1'
-        '1QMetaObject', CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(metaObject, 'QMetaObject'))
+        '1QMetaObject',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(metaObject,
+        'QMetaObject'),
+    )
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, int, QV4.Value)
@@ -205,8 +209,10 @@ class QMetaObjectWrapper(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QMetaObjectWrapper24virtualCallAsConstructorEPKNS_1'
-        '4FunctionObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(a3))
+        '4FunctionObjectEPKNS_5ValueEiS6_',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(a3),
+    )
 
   @staticmethod
   @overload(QV4.Managed, QV4.Managed)
@@ -239,7 +245,9 @@ class QMetaObjectWrapper(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418QMetaObjectWrapper16virtualIsEqualToEPNS_7ManagedES'
-        '2_', CuteMixin._addressOf(a), CuteMixin._addressOf(b))
+        '2_',
+        CuteMixin._addressOf(a), CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(
@@ -325,7 +333,8 @@ class QMetaObjectWrapper(QV4.FunctionObject):
         'ctPK16QQmlPropertyDataPNS_4Heap14FunctionObjectEPKNS_5ValueEi',
         CuteMixin._addressOf(mo, 'QMetaObject'),
         CuteMixin._addressOf(constructors), CuteMixin._addressOf(d),
-        CuteMixin._addressOf(argv), argc)
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

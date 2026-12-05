@@ -251,6 +251,16 @@
     ],
     "ritual_set_19QQuick3DRenderStats17m_graphicsApiName": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_19QQuick3DRenderStats9m_results": ["address", "address"],
+    "ritual_set_19QQuick3DRenderStats9m_results": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats17m_notifiedResults": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats17m_notifiedResults": [
+      "nothing", "address", "address"
     ]
   }
 }

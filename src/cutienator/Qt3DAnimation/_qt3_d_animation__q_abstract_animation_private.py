@@ -278,7 +278,9 @@ class QAbstractAnimationPrivate(QObjectPrivate):
     self._noteCreation(QAbstractAnimationPrivate, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation25QAbstractAnimationPrivateC1ENS_18QAbstra'
-        'ctAnimation13AnimationTypeE', type.value))
+        'ctAnimation13AnimationTypeE',
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

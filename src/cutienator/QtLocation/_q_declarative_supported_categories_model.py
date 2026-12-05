@@ -339,7 +339,8 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
           lambda: Rituals.callFrom(
               'QtLocation',
               'ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCatego'
-              'ryNodeC1Ev'))
+              'ryNodeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -372,7 +373,9 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
           lambda: Rituals.callFrom(
               'QtLocation',
               'ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCatego'
-              'ryNodeC1ERKS0_', self._valueOf(other)))
+              'ryNodeC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,7 +444,8 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN36QDeclarativeSupportedCategoriesModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1110,7 +1114,8 @@ class QDeclarativeSupportedCategoriesModel(QAbstractItemModel, QQmlParserStatus)
         QDeclarativeSupportedCategoriesModel, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN36QDeclarativeSupportedCategoriesModelC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

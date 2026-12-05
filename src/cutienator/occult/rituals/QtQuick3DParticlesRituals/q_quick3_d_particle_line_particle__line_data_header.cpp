@@ -80,3 +80,56 @@ void ritual_set_28QQuick3DParticleLineParticle14LineDataHeader6length(
     float value) {
   self->length = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QQuick3DParticleLineParticle::LineDataHeader::~LineDataHeader()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderD1Ev(
+    QQuick3DParticleLineParticle::LineDataHeader *self) {
+  delete self;
+}
+
+//  QList<QQuick3DParticleLineParticle::LineDataHeader>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleLineParticle::LineDataHeader> *ritual_list_make_QQuick3DParticleLineParticle__LineDataHeader() {
+  return new QList<QQuick3DParticleLineParticle::LineDataHeader>();
+}
+
+//  void QList<QQuick3DParticleLineParticle::LineDataHeader>::append(const
+//      QQuick3DParticleLineParticle::LineDataHeader &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleLineParticle__LineDataHeader(
+    QList<QQuick3DParticleLineParticle::LineDataHeader> *self,
+    const QQuick3DParticleLineParticle::LineDataHeader *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DParticleLineParticle::LineDataHeader>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleLineParticle__LineDataHeader(
+    const QList<QQuick3DParticleLineParticle::LineDataHeader> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleLineParticle::LineDataHeader
+//      &QList<QQuick3DParticleLineParticle::LineDataHeader>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleLineParticle::LineDataHeader *ritual_list_at_QQuick3DParticleLineParticle__LineDataHeader(
+    const QList<QQuick3DParticleLineParticle::LineDataHeader> *self,
+    long long index) {
+  return new QQuick3DParticleLineParticle::LineDataHeader(self->at(index));
+}
+
+//  QList<QQuick3DParticleLineParticle::LineDataHeader>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleLineParticle__LineDataHeader(
+    QList<QQuick3DParticleLineParticle::LineDataHeader> *self) {
+  delete self;
+}

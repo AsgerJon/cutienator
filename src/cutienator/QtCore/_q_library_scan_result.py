@@ -174,7 +174,8 @@ class QLibraryScanResult(CuteMixin, metaclass=MetaCute):
     """
     #  QLibraryScanResult::QLibraryScanResult()
     self._noteCreation(QLibraryScanResult, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QLibraryScanResultC1Ev'))
+        'QtCore', 'ritual_ZN18QLibraryScanResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLibraryScanResult) -> None:
@@ -197,7 +198,8 @@ class QLibraryScanResult(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QLibraryScanResult, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QLibraryScanResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

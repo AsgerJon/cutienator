@@ -148,7 +148,8 @@ class QQmlFilterBase(QObject):
     #  QString QQmlFilterBase::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN14QQmlFilterBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,7 +494,8 @@ class QQmlFilterBase(QObject):
     self._noteCreation(QQmlFilterBase, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN14QQmlFilterBaseC1EP21QQmlFilterBasePrivateP7QObject',
-        self._addressOf(privObj), self._addressOf(parent, 'QObject')))
+        self._addressOf(privObj), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,7 +643,7 @@ class QQmlFilterBase(QObject):
 #  Qt's 'QList<QQmlFilterBase *>': the list of QQmlFilterBase, which
 #  'QList[QQmlFilterBase]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlFilterBase.
-QList.createKind(
+QList.createSpecialization(
     QQmlFilterBase, 'address',
     make='ritual_list_make_QQmlFilterBase_ptr',
     add='ritual_list_add_QQmlFilterBase_ptr',

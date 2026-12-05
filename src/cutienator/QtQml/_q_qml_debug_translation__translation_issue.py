@@ -294,7 +294,9 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_16Translation'
-        'IssueE', CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
+        'IssueE',
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -328,7 +330,8 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebugTranslationeqERKNS_16TranslationIssueES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(second))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(second),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -355,7 +358,8 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDebugTranslation::TranslationIssue::TranslationIssue()
     self._noteCreation(TranslationIssue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebugTranslation16TranslationIssueC1Ev'))
+        'QtQml', 'ritual_ZN20QQmlDebugTranslation16TranslationIssueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TranslationIssue) -> None:
@@ -379,7 +383,8 @@ class TranslationIssue(CuteMixin, metaclass=MetaCute):
     #      QQmlDebugTranslation::TranslationIssue &other)
     self._noteCreation(TranslationIssue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlDebugTranslation16TranslationIssueC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

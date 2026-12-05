@@ -134,7 +134,8 @@ class QWindowContainer(QWidget):
     #  QString QWindowContainer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QWindowContainer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -158,7 +159,8 @@ class QWindowContainer(QWidget):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QWindowContainer26toplevelAboutToBeDestroyedEP7QWidget',
-        CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(parent),
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -181,7 +183,8 @@ class QWindowContainer(QWidget):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QWindowContainer16parentWasChangedEP7QWidget',
-        CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(parent),
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -203,7 +206,8 @@ class QWindowContainer(QWidget):
     #  void QWindowContainer::parentWasMoved(QWidget *parent)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QWindowContainer14parentWasMovedEP7QWidget',
-        CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(parent),
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -226,7 +230,8 @@ class QWindowContainer(QWidget):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QWindowContainer15parentWasRaisedEP7QWidget',
-        CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(parent),
+    )
 
   @staticmethod
   @overload(QWidget)
@@ -249,7 +254,8 @@ class QWindowContainer(QWidget):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QWindowContainer16parentWasLoweredEP7QWidget',
-        CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(parent),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,8 +404,9 @@ class QWindowContainer(QWidget):
     self._noteCreation(QWindowContainer, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QWindowContainerC1EP7QWindowP7QWidget6QFlagsIN2Qt10Wind'
-        'owTypeEE', self._addressOf(embeddedWindow), self._addressOf(parent),
-        f.value))
+        'owTypeEE',
+        self._addressOf(embeddedWindow), self._addressOf(parent), f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

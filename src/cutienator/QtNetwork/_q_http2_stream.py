@@ -333,7 +333,8 @@ class QHttp2Stream(QObject):
       #  QHttp2Stream::Configuration::Configuration()
       self._noteCreation(
           QHttp2Stream.Configuration, lambda: Rituals.callFrom(
-              'QtNetwork', 'ritual_ZN12QHttp2Stream13ConfigurationC1Ev'))
+              'QtNetwork', 'ritual_ZN12QHttp2Stream13ConfigurationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHttp2Stream.Configuration) -> None:
@@ -357,7 +358,8 @@ class QHttp2Stream(QObject):
       self._noteCreation(
           QHttp2Stream.Configuration, lambda: Rituals.callFrom(
               'QtNetwork', 'ritual_ZN12QHttp2Stream13ConfigurationC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,7 +425,8 @@ class QHttp2Stream(QObject):
     #  QString QHttp2Stream::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHttp2Stream2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -985,7 +988,8 @@ class QHttp2Stream(QObject):
     self._noteCreation(QHttp2Stream, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN12QHttp2StreamC1EP16QHttp2ConnectionjNS_13ConfigurationE',
-        self._addressOf(connection), streamID, self._valueOf(configuration)))
+        self._addressOf(connection), streamID, self._valueOf(configuration),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,7 +138,8 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivate3getEP19QQuickRenderControl',
-        CuteMixin._addressOf(renderControl))
+        CuteMixin._addressOf(renderControl),
+    )
     return QQuickRenderControlPrivate._cuteAt(address)
 
   @staticmethod
@@ -174,8 +175,9 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivate17isRenderWindowForEP12QQuick'
-        'WindowPK7QWindow', CuteMixin._addressOf(quickWin),
-        CuteMixin._addressOf(renderWin))
+        'WindowPK7QWindow',
+        CuteMixin._addressOf(quickWin), CuteMixin._addressOf(renderWin),
+    )
 
   @staticmethod
   @overload(QQuickWindow, QWindow)
@@ -210,8 +212,9 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivate16isFocusWindowForEP12QQuickW'
-        'indowPK7QWindow', CuteMixin._addressOf(quickWindow),
-        CuteMixin._addressOf(focusWindow))
+        'indowPK7QWindow',
+        CuteMixin._addressOf(quickWindow), CuteMixin._addressOf(focusWindow),
+    )
 
   @staticmethod
   def cleanup() -> None:
@@ -223,7 +226,8 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     """
     #  void QQuickRenderControlPrivate::cleanup()
     Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QQuickRenderControlPrivate7cleanupEv')
+        'QtQuick', 'ritual_ZN26QQuickRenderControlPrivate7cleanupEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -600,7 +604,8 @@ class QQuickRenderControlPrivate(QObjectPrivate):
     self._noteCreation(QQuickRenderControlPrivate, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickRenderControlPrivateC1EP19QQuickRenderControl',
-        self._addressOf(renderControl)))
+        self._addressOf(renderControl),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

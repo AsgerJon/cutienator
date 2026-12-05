@@ -256,7 +256,8 @@ class LegendLayout(QGraphicsLayout):
       #  LegendLayout::LegendWidthStruct::LegendWidthStruct()
       self._noteCreation(
           LegendLayout.LegendWidthStruct, lambda: Rituals.callFrom(
-              'QtCharts', 'ritual_ZN12LegendLayout17LegendWidthStructC1Ev'))
+              'QtCharts', 'ritual_ZN12LegendLayout17LegendWidthStructC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: LegendLayout.LegendWidthStruct) -> None:
@@ -282,7 +283,8 @@ class LegendLayout(QGraphicsLayout):
           LegendLayout.LegendWidthStruct, lambda: Rituals.callFrom(
               'QtCharts',
               'ritual_ZN12LegendLayout17LegendWidthStructC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,7 +341,9 @@ class LegendLayout(QGraphicsLayout):
     return Rituals.callFrom(
         'QtCharts',
         'ritual_ZN12LegendLayout15widthLongerThanEPKNS_17LegendWidthStructE'
-        'S2_', CuteMixin._addressOf(item1), CuteMixin._addressOf(item2))
+        'S2_',
+        CuteMixin._addressOf(item1), CuteMixin._addressOf(item2),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -778,7 +782,8 @@ class LegendLayout(QGraphicsLayout):
     #  LegendLayout::LegendLayout(QLegend *legend)
     self._noteCreation(LegendLayout, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN12LegendLayoutC1EP7QLegend',
-        self._addressOf(legend)))
+        self._addressOf(legend),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

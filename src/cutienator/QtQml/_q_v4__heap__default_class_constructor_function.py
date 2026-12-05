@@ -111,8 +111,9 @@ class DefaultClassConstructorFunction(QV4.Heap.FunctionObject, QV4.Heap.DefaultC
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap31DefaultClassConstructorFunction11markObjectsEP'
-        'NS0_4BaseEPNS_9MarkStackE', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(stack))
+        'NS0_4BaseEPNS_9MarkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

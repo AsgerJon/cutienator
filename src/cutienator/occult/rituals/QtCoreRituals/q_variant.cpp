@@ -1488,3 +1488,406 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_int_QVariant(QHash<int, QVariant::Private> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QList<QVariant>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QVariant>> *ritual_list_make_QList_QVariant() {
+  return new QList<QList<QVariant>>();
+}
+
+//  void QList<QList<QVariant>>::append(const QList<QVariant> &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QVariant(
+    QList<QList<QVariant>> *self,
+    const QList<QVariant> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QVariant>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QVariant(
+    const QList<QList<QVariant>> *self) {
+  return self->size();
+}
+
+//  const QList<QVariant> &QList<QList<QVariant>>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_list_at_QList_QVariant(
+    const QList<QList<QVariant>> *self,
+    long long index) {
+  return new QList<QVariant>(self->at(index));
+}
+
+//  QList<QList<QVariant>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QVariant(QList<QList<QVariant>> *self) {
+  delete self;
+}
+
+//  QMultiMap<QString, QVariant>: QMultiMap<QString, QVariant>()
+extern "C" Q_DECL_EXPORT
+QMultiMap<QString, QVariant> *ritual_map_make_QMultiMap_QString_QVariant() {
+  return new QMultiMap<QString, QVariant>();
+}
+
+//  QMultiMap<QString, QVariant>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiMap_QString_QVariant(
+    QMultiMap<QString, QVariant> *self,
+    const QString *key,
+    const QVariant *value) {
+  self->insert(*key, *value);
+}
+
+//  QMultiMap<QString, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiMap_QString_QVariant(
+    const QMultiMap<QString, QVariant> *self) {
+  return self->size();
+}
+
+//  QMultiMap<QString, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_key_QMultiMap_QString_QVariant(
+    const QMultiMap<QString, QVariant> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiMap<QString, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QMultiMap_QString_QVariant(
+    const QMultiMap<QString, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QMultiMap<QString, QVariant>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiMap_QString_QVariant(
+    const QMultiMap<QString, QVariant> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMultiMap<QString, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QMultiMap_QString_QVariant(
+    const QMultiMap<QString, QVariant> *self,
+    const QString *key) {
+  return new QVariant(self->value(*key));
+}
+
+//  QMultiMap<QString, QVariant>: ~QMultiMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiMap_QString_QVariant(
+    QMultiMap<QString, QVariant> *self) {
+  delete self;
+}
+
+//  QHash<QByteArray, QVariant>: QHash<QByteArray, QVariant>()
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QVariant> *ritual_map_make_QHash_QByteArray_QVariant() {
+  return new QHash<QByteArray, QVariant>();
+}
+
+//  QHash<QByteArray, QVariant>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QByteArray_QVariant(
+    QHash<QByteArray, QVariant> *self,
+    const QByteArray *key,
+    const QVariant *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QByteArray, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QByteArray_QVariant(
+    const QHash<QByteArray, QVariant> *self) {
+  return self->size();
+}
+
+//  QHash<QByteArray, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_key_QHash_QByteArray_QVariant(
+    const QHash<QByteArray, QVariant> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QByteArray, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QHash_QByteArray_QVariant(
+    const QHash<QByteArray, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QByteArray, QVariant>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QByteArray_QVariant(
+    const QHash<QByteArray, QVariant> *self,
+    const QByteArray *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QByteArray, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QHash_QByteArray_QVariant(
+    const QHash<QByteArray, QVariant> *self,
+    const QByteArray *key) {
+  return new QVariant(self->value(*key));
+}
+
+//  QHash<QByteArray, QVariant>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QByteArray_QVariant(
+    QHash<QByteArray, QVariant> *self) {
+  delete self;
+}
+
+//  QMap<QByteArray, QVariant>: QMap<QByteArray, QVariant>()
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QVariant> *ritual_map_make_QMap_QByteArray_QVariant() {
+  return new QMap<QByteArray, QVariant>();
+}
+
+//  QMap<QByteArray, QVariant>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QByteArray_QVariant(
+    QMap<QByteArray, QVariant> *self,
+    const QByteArray *key,
+    const QVariant *value) {
+  self->insert(*key, *value);
+}
+
+//  QMap<QByteArray, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QByteArray_QVariant(
+    const QMap<QByteArray, QVariant> *self) {
+  return self->size();
+}
+
+//  QMap<QByteArray, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_key_QMap_QByteArray_QVariant(
+    const QMap<QByteArray, QVariant> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QByteArray, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QMap_QByteArray_QVariant(
+    const QMap<QByteArray, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QByteArray, QVariant>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QByteArray_QVariant(
+    const QMap<QByteArray, QVariant> *self,
+    const QByteArray *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QByteArray, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QMap_QByteArray_QVariant(
+    const QMap<QByteArray, QVariant> *self,
+    const QByteArray *key) {
+  return new QVariant(self->value(*key));
+}
+
+//  QMap<QByteArray, QVariant>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QByteArray_QVariant(
+    QMap<QByteArray, QVariant> *self) {
+  delete self;
+}
+
+//  QMap<quint16, QVariant>: QMap<quint16, QVariant>()
+extern "C" Q_DECL_EXPORT
+QMap<quint16, QVariant> *ritual_map_make_QMap_quint16_QVariant() {
+  return new QMap<quint16, QVariant>();
+}
+
+//  QMap<quint16, QVariant>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_quint16_QVariant(
+    QMap<quint16, QVariant> *self,
+    quint16 key,
+    const QVariant *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<quint16, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_quint16_QVariant(
+    const QMap<quint16, QVariant> *self) {
+  return self->size();
+}
+
+//  QMap<quint16, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+quint16 ritual_map_key_QMap_quint16_QVariant(
+    const QMap<quint16, QVariant> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<quint16, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QMap_quint16_QVariant(
+    const QMap<quint16, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QMap<quint16, QVariant>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_quint16_QVariant(
+    const QMap<quint16, QVariant> *self,
+    quint16 key) {
+  return self->contains(key);
+}
+
+//  QMap<quint16, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QMap_quint16_QVariant(
+    const QMap<quint16, QVariant> *self,
+    quint16 key) {
+  return new QVariant(self->value(key));
+}
+
+//  QMap<quint16, QVariant>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_quint16_QVariant(QMap<quint16, QVariant> *self) {
+  delete self;
+}
+
+//  QMap<QUrl, QVariant>: QMap<QUrl, QVariant>()
+extern "C" Q_DECL_EXPORT
+QMap<QUrl, QVariant> *ritual_map_make_QMap_QUrl_QVariant() {
+  return new QMap<QUrl, QVariant>();
+}
+
+//  QMap<QUrl, QVariant>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QUrl_QVariant(
+    QMap<QUrl, QVariant> *self,
+    const QUrl *key,
+    const QVariant *value) {
+  self->insert(*key, *value);
+}
+
+//  QMap<QUrl, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QUrl_QVariant(
+    const QMap<QUrl, QVariant> *self) {
+  return self->size();
+}
+
+//  QMap<QUrl, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_map_key_QMap_QUrl_QVariant(
+    const QMap<QUrl, QVariant> *self,
+    long long index) {
+  return new QUrl(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QUrl, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QMap_QUrl_QVariant(
+    const QMap<QUrl, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QUrl, QVariant>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QUrl_QVariant(
+    const QMap<QUrl, QVariant> *self,
+    const QUrl *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QUrl, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QMap_QUrl_QVariant(
+    const QMap<QUrl, QVariant> *self,
+    const QUrl *key) {
+  return new QVariant(self->value(*key));
+}
+
+//  QMap<QUrl, QVariant>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QUrl_QVariant(QMap<QUrl, QVariant> *self) {
+  delete self;
+}
+
+//  QHash<unsigned int, QVariant>: QHash<unsigned int, QVariant>()
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QVariant> *ritual_map_make_QHash_quint32_QVariant() {
+  return new QHash<unsigned int, QVariant>();
+}
+
+//  QHash<unsigned int, QVariant>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint32_QVariant(
+    QHash<unsigned int, QVariant> *self,
+    unsigned int key,
+    const QVariant *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<unsigned int, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint32_QVariant(
+    const QHash<unsigned int, QVariant> *self) {
+  return self->size();
+}
+
+//  QHash<unsigned int, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_map_key_QHash_quint32_QVariant(
+    const QHash<unsigned int, QVariant> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<unsigned int, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QHash_quint32_QVariant(
+    const QHash<unsigned int, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QHash<unsigned int, QVariant>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint32_QVariant(
+    const QHash<unsigned int, QVariant> *self,
+    unsigned int key) {
+  return self->contains(key);
+}
+
+//  QHash<unsigned int, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QHash_quint32_QVariant(
+    const QHash<unsigned int, QVariant> *self,
+    unsigned int key) {
+  return new QVariant(self->value(key));
+}
+
+//  QHash<unsigned int, QVariant>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint32_QVariant(
+    QHash<unsigned int, QVariant> *self) {
+  delete self;
+}

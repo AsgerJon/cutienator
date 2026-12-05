@@ -150,7 +150,8 @@ class QQmlTableModel(QQmlAbstractColumnModel):
     #  QString QQmlTableModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN14QQmlTableModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,7 +650,8 @@ class QQmlTableModel(QQmlAbstractColumnModel):
     #  QQmlTableModel::QQmlTableModel(QObject *parent)
     self._noteCreation(QQmlTableModel, lambda: Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN14QQmlTableModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

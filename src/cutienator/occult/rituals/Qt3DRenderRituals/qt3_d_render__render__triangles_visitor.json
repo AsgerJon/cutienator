@@ -47,6 +47,12 @@
     ],
     "ritual_ZN10Qt3DRender6Render16TrianglesVisitorC1EPNS0_12NodeManagersE": [
       "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKN8Qt3DCore7QEntityE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render16TrianglesVisitor5applyEPKNS0_16GeometryRendererEN8Qt3DCore7QNodeIdE": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

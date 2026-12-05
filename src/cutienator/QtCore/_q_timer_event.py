@@ -245,7 +245,8 @@ class QTimerEvent(QEvent):
     """
     #  QTimerEvent::QTimerEvent(const QTimerEvent &a0)
     self._noteCreation(QTimerEvent, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QTimerEventC1ERKS_', self._valueOf(timerId)))
+        'QtCore', 'ritual_ZN11QTimerEventC1ERKS_', self._valueOf(timerId),
+    ))
 
   @overload(int)
   def __init__(self, timerId: int) -> None:
@@ -263,7 +264,8 @@ class QTimerEvent(QEvent):
     """
     #  QTimerEvent::QTimerEvent(int timerId)
     self._noteCreation(QTimerEvent, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QTimerEventC1Ei', timerId))
+        'QtCore', 'ritual_ZN11QTimerEventC1Ei', timerId,
+    ))
 
   @overload(Qt.TimerId)
   def __init__(self, timerId: Qt.TimerId) -> None:
@@ -281,7 +283,8 @@ class QTimerEvent(QEvent):
     """
     #  QTimerEvent::QTimerEvent(Qt::TimerId timerId)
     self._noteCreation(QTimerEvent, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QTimerEventC1EN2Qt7TimerIdE', timerId.value))
+        'QtCore', 'ritual_ZN11QTimerEventC1EN2Qt7TimerIdE', timerId.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

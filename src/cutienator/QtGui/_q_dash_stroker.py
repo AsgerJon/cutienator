@@ -24,7 +24,7 @@ from ..QtCore import Qt, QList
 from . import QStrokerOps
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QStroker
 else:
@@ -50,7 +50,8 @@ class QDashStroker(QStrokerOps):
   -----------
 
   Every function of Qt's QDashStroker that has a ritual and that Python can
-  call so far, 9 names in all: 'stroker', 'repetitionLimit', 'setDashOffset',
+  call so far, 12 names in all: 'stroker', 'patternForStyle',
+  'repetitionLimit', 'setDashPattern', 'dashPattern', 'setDashOffset',
   'dashOffset', 'begin', 'end', 'setStrokeWidth', 'setMiterLimit',
   'processCurrentSubpath'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QDashStroker that Python can read are
@@ -62,12 +63,6 @@ class QDashStroker(QStrokerOps):
 
   - Qt's 'QDashStroker::~QDashStroker()': the destructor: Python never
     removes a C++ QDashStroker.
-  - Qt's 'QList<qfixed> QDashStroker::patternForStyle(Qt::PenStyle style)':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QDashStroker::setDashPattern(const QList<qfixed>
-    &dashPattern)': names 'QList<qfixed>', which has no cute class yet.
-  - Qt's 'QList<qfixed> QDashStroker::dashPattern() const': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -80,14 +75,39 @@ class QDashStroker(QStrokerOps):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDashStroker.
-  - Each name of Qt's QDashStroker that has no cute function yet,
-    'dashPattern', 'patternForStyle', 'setDashPattern', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(Qt.PenStyle)
+  def patternForStyle(style: Qt.PenStyle) -> QList[float]:
+    """
+    Calls Qt's 'QList<qfixed> QDashStroker::patternForStyle(Qt::PenStyle
+    style)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdashstroker.html#patternForStyle
+
+    Parameters
+    ----------
+
+    style : Qt.PenStyle
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qfixed> QDashStroker::patternForStyle(Qt::PenStyle style)
+    address = Rituals.callFrom(
+        'QtGui', 'ritual_ZN12QDashStroker15patternForStyleEN2Qt8PenStyleE',
+        style.value,
+    )
+    return QList[float]._cuteOwning(address)
 
   @staticmethod
   def repetitionLimit() -> int:
@@ -98,7 +118,8 @@ class QDashStroker(QStrokerOps):
     """
     #  int QDashStroker::repetitionLimit()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QDashStroker15repetitionLimitEv')
+        'QtGui', 'ritual_ZN12QDashStroker15repetitionLimitEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +226,22 @@ class QDashStroker(QStrokerOps):
     from . import QStroker
     return QStroker._cuteAt(address)
 
+  def dashPattern(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qfixed> QDashStroker::dashPattern() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdashstroker.html#dashPattern
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qfixed> QDashStroker::dashPattern() const
+    address = self.uglySide.call('ritual_ZNK12QDashStroker11dashPatternEv')
+    return QList[float]._cuteOwning(address)
+
   def dashOffset(self) -> float:
     """
     Calls Qt's 'qreal QDashStroker::dashOffset() const'.
@@ -279,6 +316,28 @@ class QDashStroker(QStrokerOps):
       raise TypeException('m_miter_limit', value, int, float)
     #  writes the data member qreal QDashStroker::m_miter_limit
     self.uglySide.call('ritual_set_12QDashStroker13m_miter_limit', value)
+
+  @overload(QList[float])
+  def setDashPattern(self, dashPattern: QList[float]) -> None:
+    """
+    Calls Qt's 'void QDashStroker::setDashPattern(const QList<qfixed>
+    &dashPattern)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdashstroker.html#setDashPattern
+
+    Parameters
+    ----------
+
+    dashPattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QDashStroker::setDashPattern(const QList<qfixed> &dashPattern)
+    self.uglySide.call(
+        'ritual_ZN12QDashStroker14setDashPatternERK5QListIdE',
+        self._valueOf(dashPattern),
+    )
 
   @overload(float)
   def setDashOffset(self, offset: float) -> None:
@@ -359,7 +418,8 @@ class QDashStroker(QStrokerOps):
     #  QDashStroker::QDashStroker(QStroker *stroker)
     self._noteCreation(QDashStroker, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QDashStrokerC1EP8QStroker',
-        self._addressOf(stroker)))
+        self._addressOf(stroker),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,36 +489,3 @@ class QDashStroker(QStrokerOps):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN12QDashStroker21processCurrentSubpathEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def dashPattern(*__, **_) -> Never:
-    """
-    Qt's 'QList<qfixed> QDashStroker::dashPattern() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDashStroker.dashPattern' has no cute function yet. Qt's "
-        "'QList<qfixed> QDashStroker::dashPattern() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def patternForStyle(*__, **_) -> Never:
-    """
-    Qt's 'QList<qfixed> QDashStroker::patternForStyle(Qt::PenStyle style)':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDashStroker.patternForStyle' has no cute function yet. Qt's "
-        "'QList<qfixed> QDashStroker::patternForStyle(Qt::PenStyle style)': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setDashPattern(*__, **_) -> Never:
-    """
-    Qt's 'void QDashStroker::setDashPattern(const QList<qfixed>
-    &dashPattern)': names 'QList<qfixed>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDashStroker.setDashPattern' has no cute function yet. Qt's 'void "
-        "QDashStroker::setDashPattern(const QList<qfixed> &dashPattern)': "
-        "names 'QList<qfixed>', which has no cute class yet.")

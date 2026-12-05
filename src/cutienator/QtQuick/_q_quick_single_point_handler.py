@@ -144,7 +144,8 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QQuickSinglePointHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,7 +313,8 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     #  QQuickSinglePointHandler::QQuickSinglePointHandler(QQuickItem *parent)
     self._noteCreation(QQuickSinglePointHandler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QQuickSinglePointHandlerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickSinglePointHandlerPrivate, QQuickItem)
   @overload(QQuickSinglePointHandlerPrivate, NoneType)
@@ -346,7 +348,9 @@ class QQuickSinglePointHandler(QQuickPointerDeviceHandler):
     self._noteCreation(QQuickSinglePointHandler, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN24QQuickSinglePointHandlerC1ER31QQuickSinglePointHandlerP'
-        'rivateP10QQuickItem', self._addressOf(dd), self._addressOf(parent)))
+        'rivateP10QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -178,7 +178,8 @@ class AssociativeIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(AssociativeIterator, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN22QtMetaContainerPrivate19AssociativeIteratorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

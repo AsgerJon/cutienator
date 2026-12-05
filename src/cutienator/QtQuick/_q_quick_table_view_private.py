@@ -136,7 +136,7 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'logicalRowIndex', 'logicalColumnIndex', 'visualRowIndex',
   'visualColumnIndex', 'setContainsDragOnDelegateItem', 'getEditCellIndex'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuickTableViewPrivate that Python can read are attributes, 71 in all:
+  Qt's QQuickTableViewPrivate that Python can read are attributes, 70 in all:
   'loadedItems', 'model', 'assignedModel', 'loadedTableOuterRect',
   'loadedTableInnerRect', 'origin', 'endExtent', 'viewportRect', 'tableSize',
   'rebuildState', 'rebuildOptions', 'scheduledRebuildOptions', 'loadRequest',
@@ -160,7 +160,7 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'edgesBeforeRebuild', 'tableSizeBeforeRebuild', 'currentRow',
   'currentColumn', 'hoverHandler', 'resizeHandler', 'sectionDragHandler',
   'activePtrHandler', 'editModel', 'editItem', 'editIndex', 'editTriggers',
-  'forcedIncubationMode', 'm_sectionState'; see the section 'NAMESPACE'.
+  'm_sectionState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -462,7 +462,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       #  QQuickTableViewPrivate::EdgeRange::EdgeRange()
       self._noteCreation(
           QQuickTableViewPrivate.EdgeRange, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1Ev'))
+              'QtQuick', 'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickTableViewPrivate.EdgeRange) -> None:
@@ -488,7 +489,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
           QQuickTableViewPrivate.EdgeRange, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN22QQuickTableViewPrivate9EdgeRangeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,7 +712,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
       self._noteCreation(
           QQuickTableViewPrivate.SectionData, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN22QQuickTableViewPrivate11SectionDataC1Ev'))
+              'ritual_ZN22QQuickTableViewPrivate11SectionDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickTableViewPrivate.SectionData) -> None:
@@ -736,7 +739,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
           QQuickTableViewPrivate.SectionData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN22QQuickTableViewPrivate11SectionDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1321,7 +1325,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
           QQuickTableViewPrivate.TableEdgeLoadRequest,
           lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1Ev'))
+              'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1353,7 +1358,9 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1519,7 +1526,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickTableViewPrivate3getEP15QQuickTableView',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QQuickTableViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1762,7 +1770,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   editItem = Field()
   editIndex = Field()
   editTriggers = Field()
-  forcedIncubationMode = Field()
   m_sectionState = Field()
 
   #  Virtual Variables
@@ -2669,18 +2676,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     return QQuickTableView.EditTriggers(self.uglySide.call(
         'ritual_get_22QQuickTableViewPrivate12editTriggers',
     ))
-
-  @forcedIncubationMode.GET
-  def _getForcedIncubationMode(self) -> str:
-    """
-    Reads Qt's data member 'QString
-    QQuickTableViewPrivate::forcedIncubationMode'.
-    """
-    #  reads the data member QString
-    #      QQuickTableViewPrivate::forcedIncubationMode
-    return self.uglySide.call(
-        'ritual_get_22QQuickTableViewPrivate20forcedIncubationMode',
-    )
 
   @m_sectionState.GET
   def _getM_sectionState(self) -> SectionState:
@@ -4805,21 +4800,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
         'ritual_set_22QQuickTableViewPrivate12editTriggers', value.value,
     )
 
-  @forcedIncubationMode.SET
-  def _setForcedIncubationMode(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString
-    QQuickTableViewPrivate::forcedIncubationMode'. Anything but what the
-    member holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('forcedIncubationMode', value, str)
-    #  writes the data member QString
-    #      QQuickTableViewPrivate::forcedIncubationMode
-    self.uglySide.call(
-        'ritual_set_22QQuickTableViewPrivate20forcedIncubationMode', value,
-    )
-
   @m_sectionState.SET
   def _setM_sectionState(self, value: SectionState) -> None:
     """
@@ -5215,7 +5195,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     """
     #  QQuickTableViewPrivate::QQuickTableViewPrivate()
     self._noteCreation(QQuickTableViewPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickTableViewPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickTableViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

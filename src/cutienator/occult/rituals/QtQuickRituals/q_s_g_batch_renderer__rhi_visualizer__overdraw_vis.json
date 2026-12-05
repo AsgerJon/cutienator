@@ -61,6 +61,9 @@
     ],
     "ritual_set_16QSGBatchRenderer13RhiVisualizer11OverdrawVis8rotation": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVisD1Ev": [
+      "nothing", "address"
     ]
   }
 }

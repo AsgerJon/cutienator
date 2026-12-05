@@ -202,7 +202,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       #  TimeStamp QCanBusFrame::TimeStamp::fromMicroSeconds(qint64 usec)
       address = Rituals.callFrom(
           'QtSerialBus',
-          'ritual_ZN12QCanBusFrame9TimeStamp16fromMicroSecondsEx', usec)
+          'ritual_ZN12QCanBusFrame9TimeStamp16fromMicroSecondsEx',
+          usec,
+      )
       return QCanBusFrame.TimeStamp._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -357,7 +359,8 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       """
       #  QCanBusFrame::TimeStamp::TimeStamp(qint64 s, qint64 usec)
       self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.callFrom(
-          'QtSerialBus', 'ritual_ZN12QCanBusFrame9TimeStampC1Exx', s, usec))
+          'QtSerialBus', 'ritual_ZN12QCanBusFrame9TimeStampC1Exx', s, usec,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCanBusFrame.TimeStamp) -> None:
@@ -380,7 +383,8 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.callFrom(
           'QtSerialBus', 'ritual_ZN12QCanBusFrame9TimeStampC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1090,7 +1094,8 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QCanBusFrame &a1)
     address = Rituals.callFrom(
         'QtSerialBus', 'ritual_ZlsR11QDataStreamRK12QCanBusFrame',
-        CuteMixin._addressOf(dbg), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(dbg), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1126,7 +1131,8 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     #  QCanBusFrame::QCanBusFrame(FrameType type)
     self._noteCreation(QCanBusFrame, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN12QCanBusFrameC1ENS_9FrameTypeE',
-        type.value))
+        type.value,
+    ))
 
   @overload(int, QByteArray)
   def __init__(self, identifier: int, data: QByteArray) -> None:
@@ -1151,7 +1157,8 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     #      QByteArray &data)
     self._noteCreation(QCanBusFrame, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN12QCanBusFrameC1EjRK10QByteArray',
-        identifier, self._valueOf(data)))
+        identifier, self._valueOf(data),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCanBusFrame) -> None:
@@ -1171,7 +1178,8 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     #  QCanBusFrame::QCanBusFrame(const QCanBusFrame &other)
     self._noteCreation(QCanBusFrame, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN12QCanBusFrameC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1197,7 +1205,7 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCanBusFrame>': the list of QCanBusFrame, which
 #  'QList[QCanBusFrame]' gives. It is made here, so that there is one as soon
 #  as there can be a QCanBusFrame.
-QList.createKind(
+QList.createSpecialization(
     QCanBusFrame, 'value',
     make='ritual_list_make_QCanBusFrame',
     add='ritual_list_add_QCanBusFrame',

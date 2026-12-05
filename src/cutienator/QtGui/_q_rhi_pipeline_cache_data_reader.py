@@ -213,8 +213,9 @@ class QRhiPipelineCacheDataReader(CuteMixin, metaclass=MetaCute):
     #  QRhiPipelineCacheDataReader::QRhiPipelineCacheDataReader(const char
     #      *data, quint32 size)
     self._noteCreation(QRhiPipelineCacheDataReader, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN27QRhiPipelineCacheDataReaderC1EPKcj', data,
-        len(data)))
+        'QtGui', 'ritual_ZN27QRhiPipelineCacheDataReaderC1EPKcj',
+        data, len(data),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiPipelineCacheDataReader) -> None:
@@ -237,7 +238,8 @@ class QRhiPipelineCacheDataReader(CuteMixin, metaclass=MetaCute):
     #      QRhiPipelineCacheDataReader &other)
     self._noteCreation(QRhiPipelineCacheDataReader, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN27QRhiPipelineCacheDataReaderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

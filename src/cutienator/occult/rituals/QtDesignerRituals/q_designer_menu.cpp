@@ -1783,3 +1783,89 @@ void ritual_set_13QDesignerMenu18m_lastSubMenuIndex(
     int value) {
   self->m_lastSubMenuIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QAction *, QDesignerMenu *>
+//      QDesignerMenu::m_subMenus
+extern "C" Q_DECL_EXPORT
+QHash<QAction *, QDesignerMenu *> *ritual_get_13QDesignerMenu10m_subMenus(
+    QDesignerMenu *self) {
+  return &self->m_subMenus;
+}
+
+//  writes the data member QHash<QAction *, QDesignerMenu *>
+//      QDesignerMenu::m_subMenus
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDesignerMenu10m_subMenus(
+    QDesignerMenu *self,
+    const QHash<QAction *, QDesignerMenu *> *value) {
+  self->m_subMenus = *value;
+}
+
+//  QHash<QAction *, QDesignerMenu *>: QHash<QAction *, QDesignerMenu *>()
+extern "C" Q_DECL_EXPORT
+QHash<QAction *, QDesignerMenu *> *ritual_map_make_QHash_QAction_ptr_QDesignerMenu_ptr() {
+  return new QHash<QAction *, QDesignerMenu *>();
+}
+
+//  QHash<QAction *, QDesignerMenu *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QAction_ptr_QDesignerMenu_ptr(
+    QHash<QAction *, QDesignerMenu *> *self,
+    QAction *key,
+    QDesignerMenu *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAction *, QDesignerMenu *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QAction_ptr_QDesignerMenu_ptr(
+    const QHash<QAction *, QDesignerMenu *> *self) {
+  return self->size();
+}
+
+//  QHash<QAction *, QDesignerMenu *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAction *ritual_map_key_QHash_QAction_ptr_QDesignerMenu_ptr(
+    const QHash<QAction *, QDesignerMenu *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAction *, QDesignerMenu *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QDesignerMenu *ritual_map_value_QHash_QAction_ptr_QDesignerMenu_ptr(
+    const QHash<QAction *, QDesignerMenu *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAction *, QDesignerMenu *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QAction_ptr_QDesignerMenu_ptr(
+    const QHash<QAction *, QDesignerMenu *> *self,
+    QAction *key) {
+  return self->contains(key);
+}
+
+//  QHash<QAction *, QDesignerMenu *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QDesignerMenu *ritual_map_get_QHash_QAction_ptr_QDesignerMenu_ptr(
+    const QHash<QAction *, QDesignerMenu *> *self,
+    QAction *key) {
+  return self->value(key);
+}
+
+//  QHash<QAction *, QDesignerMenu *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QAction_ptr_QDesignerMenu_ptr(
+    QHash<QAction *, QDesignerMenu *> *self) {
+  delete self;
+}

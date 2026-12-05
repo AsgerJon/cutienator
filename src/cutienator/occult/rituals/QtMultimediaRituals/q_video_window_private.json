@@ -67,6 +67,10 @@
     "ritual_get_19QVideoWindowPrivate6format": ["address", "address"],
     "ritual_set_19QVideoWindowPrivate6format": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19QVideoWindowPrivate7initRhiEv": ["nothing", "address"],
+    "ritual_ZN19QVideoWindowPrivate21setupGraphicsPipelineEP20QRhiGraphicsPipelineP26QRhiShaderResourceBindingsRK17QVideoFrameFormat": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

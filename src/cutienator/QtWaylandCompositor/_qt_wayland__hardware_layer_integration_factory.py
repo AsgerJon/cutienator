@@ -90,7 +90,8 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #  QStringList QtWayland::HardwareLayerIntegrationFactory::keys()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactory4keysEv')
+        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -131,7 +132,9 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland31HardwareLayerIntegrationFactory6createERK7QSt'
-        'ringRK5QListIS1_E', name, CuteMixin._valueOf(args))
+        'ringRK5QListIS1_E',
+        name, CuteMixin._valueOf(args),
+    )
     return QtWayland.HardwareLayerIntegration._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,7 +207,8 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         HardwareLayerIntegrationFactory, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev'))
+            'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: HardwareLayerIntegrationFactory) -> None:
@@ -232,7 +236,8 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
         HardwareLayerIntegrationFactory, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

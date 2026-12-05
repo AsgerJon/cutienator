@@ -131,7 +131,8 @@ class QQuickActionGroupAttached(QObject):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QQuickActionGroupAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,7 +262,8 @@ class QQuickActionGroupAttached(QObject):
     self._noteCreation(QQuickActionGroupAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QQuickActionGroupAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

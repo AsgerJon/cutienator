@@ -308,7 +308,8 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
       self._noteCreation(
           QuickRenderNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickRender',
-              'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1Ev'))
+              'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1Ev',
+          ))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -344,7 +345,8 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickRenderNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickRender',
               'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1EPKcii',
-              self._bytesOf(quickName), major, minor))
+              self._bytesOf(quickName), major, minor,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QuickRenderNodeFactory.Type) -> None:
@@ -370,7 +372,8 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickRenderNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickRender',
               'ritual_ZN10Qt3DRender22QuickRenderNodeFactory4TypeC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,7 +465,8 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
     #  Qt3DRender::QuickRenderNodeFactory::QuickRenderNodeFactory()
     self._noteCreation(QuickRenderNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
-        'ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1Ev'))
+        'ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QuickRenderNodeFactory) -> None:
@@ -487,7 +491,8 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
     self._noteCreation(QuickRenderNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

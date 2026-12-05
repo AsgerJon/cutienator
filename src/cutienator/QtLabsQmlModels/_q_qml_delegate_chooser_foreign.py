@@ -135,7 +135,8 @@ class QQmlDelegateChooserForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelegateChooserForeign::QQmlDelegateChooserForeign()
     self._noteCreation(QQmlDelegateChooserForeign, lambda: Rituals.callFrom(
-        'QtLabsQmlModels', 'ritual_ZN26QQmlDelegateChooserForeignC1Ev'))
+        'QtLabsQmlModels', 'ritual_ZN26QQmlDelegateChooserForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlDelegateChooserForeign) -> None:
@@ -158,7 +159,8 @@ class QQmlDelegateChooserForeign(CuteMixin, metaclass=MetaCute):
     #      QQmlDelegateChooserForeign &other)
     self._noteCreation(QQmlDelegateChooserForeign, lambda: Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN26QQmlDelegateChooserForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

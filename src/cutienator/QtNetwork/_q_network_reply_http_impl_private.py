@@ -164,7 +164,9 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     return QHttpNetworkRequest.Priority(Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN28QNetworkReplyHttpImplPrivate7convertEN15QNetworkRequest'
-        '8PriorityE', prio.value))
+        '8PriorityE',
+        prio.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1148,7 +1150,8 @@ class QNetworkReplyHttpImplPrivate(QNetworkReplyPrivate):
     #  QNetworkReplyHttpImplPrivate::QNetworkReplyHttpImplPrivate()
     self._noteCreation(
         QNetworkReplyHttpImplPrivate, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN28QNetworkReplyHttpImplPrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN28QNetworkReplyHttpImplPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

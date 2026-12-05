@@ -147,7 +147,8 @@ class QSocketNotifierSetUNIX(CuteMixin, metaclass=MetaCute):
     """
     #  QSocketNotifierSetUNIX::QSocketNotifierSetUNIX()
     self._noteCreation(QSocketNotifierSetUNIX, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN22QSocketNotifierSetUNIXC1Ev'))
+        'QtCore', 'ritual_ZN22QSocketNotifierSetUNIXC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSocketNotifierSetUNIX) -> None:
@@ -170,7 +171,8 @@ class QSocketNotifierSetUNIX(CuteMixin, metaclass=MetaCute):
     #      QSocketNotifierSetUNIX &other)
     self._noteCreation(QSocketNotifierSetUNIX, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN22QSocketNotifierSetUNIXC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,10 +195,10 @@ class QSocketNotifierSetUNIX(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<int, QSocketNotifierSetUNIX>': the QHash from a number to
-#  QSocketNotifierSetUNIX, which 'QHash[int, QSocketNotifierSetUNIX]' gives.
-#  It is completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QSocketNotifierSetUNIX>', which 'QHash[int,
+#  QSocketNotifierSetUNIX]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
     int, QSocketNotifierSetUNIX, 'value',
     make='ritual_map_make_QHash_int_QSocketNotifierSetUNIX',
     put='ritual_map_put_QHash_int_QSocketNotifierSetUNIX',

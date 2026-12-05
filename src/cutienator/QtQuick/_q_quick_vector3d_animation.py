@@ -135,7 +135,8 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickVector3dAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +306,8 @@ class QQuickVector3dAnimation(QQuickPropertyAnimation):
     #  QQuickVector3dAnimation::QQuickVector3dAnimation(QObject *parent)
     self._noteCreation(QQuickVector3dAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickVector3dAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

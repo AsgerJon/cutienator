@@ -261,7 +261,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       #  QXmlStreamReaderPrivate::Attribute::Attribute()
       self._noteCreation(
           QXmlStreamReaderPrivate.Attribute, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate9AttributeC1Ev'))
+              'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate9AttributeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QXmlStreamReaderPrivate.Attribute) -> None:
@@ -287,7 +288,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           QXmlStreamReaderPrivate.Attribute, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate9AttributeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,7 +491,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           QXmlStreamReaderPrivate.BufferAndEncoding,
           lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1Ev'))
+              'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1Ev',
+          ))
 
     @overload(QByteArray, QStringConverter.Encoding)
     def __init__(self, b: QByteArray, e: QStringConverter.Encoding) -> None:
@@ -519,8 +522,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1ERK10'
-              'QByteArrayN16QStringConverter8EncodingE', self._valueOf(b),
-              e.value))
+              'QByteArrayN16QStringConverter8EncodingE',
+              self._valueOf(b), e.value,
+          ))
 
     @overload(THIS)
     def __init__(
@@ -550,7 +554,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,7 +582,7 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   #  QXmlStreamReaderPrivate::BufferAndEncoding, which
   #  'QList[BufferAndEncoding]' gives. It is made here, so that there is one
   #  as soon as there can be a QXmlStreamReaderPrivate::BufferAndEncoding.
-  QList.createKind(
+  QList.createSpecialization(
       BufferAndEncoding, 'value',
       make='ritual_list_make_QXmlStreamReaderPrivate__BufferAndEncoding',
       add='ritual_list_add_QXmlStreamReaderPrivate__BufferAndEncoding',
@@ -943,7 +949,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       self._noteCreation(
           QXmlStreamReaderPrivate.DtdAttribute, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeC1Ev'))
+              'ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QXmlStreamReaderPrivate.DtdAttribute) -> None:
@@ -969,7 +976,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           QXmlStreamReaderPrivate.DtdAttribute, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1081,7 +1089,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       address = Rituals.callFrom(
           'QtCore',
           'ritual_ZN23QXmlStreamReaderPrivate6Entity13createLiteralE13QLati'
-          'n1StringS1_', CuteMixin._valueOf(name), CuteMixin._valueOf(value))
+          'n1StringS1_',
+          CuteMixin._valueOf(name), CuteMixin._valueOf(value),
+      )
       return QXmlStreamReaderPrivate.Entity._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1347,7 +1357,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       #  QXmlStreamReaderPrivate::Entity::Entity()
       self._noteCreation(
           QXmlStreamReaderPrivate.Entity, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate6EntityC1Ev'))
+              'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate6EntityC1Ev',
+          ))
 
     @overload(str, str)
     def __init__(self, name: str, value: str) -> None:
@@ -1374,7 +1385,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           QXmlStreamReaderPrivate.Entity, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate6EntityC1ERK7QStringS3_',
-              name, value))
+              name, value,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QXmlStreamReaderPrivate.Entity) -> None:
@@ -1399,7 +1411,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       self._noteCreation(
           QXmlStreamReaderPrivate.Entity, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate6EntityC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1773,7 +1786,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           QXmlStreamReaderPrivate.EntityDeclaration,
           lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN23QXmlStreamReaderPrivate17EntityDeclarationC1Ev'))
+              'ritual_ZN23QXmlStreamReaderPrivate17EntityDeclarationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1803,7 +1817,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate17EntityDeclarationC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2064,7 +2080,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           QXmlStreamReaderPrivate.NotationDeclaration,
           lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationC1Ev'))
+              'ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -2096,7 +2113,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2285,7 +2304,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       self._noteCreation(
           QXmlStreamReaderPrivate.QEntityReference, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN23QXmlStreamReaderPrivate16QEntityReferenceC1Ev'))
+              'ritual_ZN23QXmlStreamReaderPrivate16QEntityReferenceC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -2314,7 +2334,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
           QXmlStreamReaderPrivate.QEntityReference, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN23QXmlStreamReaderPrivate16QEntityReferenceC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2551,7 +2572,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       #  QXmlStreamReaderPrivate::Value::Value()
       self._noteCreation(
           QXmlStreamReaderPrivate.Value, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate5ValueC1Ev'))
+              'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate5ValueC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QXmlStreamReaderPrivate.Value) -> None:
@@ -2576,7 +2598,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       self._noteCreation(
           QXmlStreamReaderPrivate.Value, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN23QXmlStreamReaderPrivate5ValueC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4457,7 +4480,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  QXmlStreamReaderPrivate::QXmlStreamReaderPrivate(QXmlStreamReader *q)
     self._noteCreation(QXmlStreamReaderPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN23QXmlStreamReaderPrivateC1EP16QXmlStreamReader',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

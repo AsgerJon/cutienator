@@ -19,6 +19,9 @@
     ],
     "ritual_set_34QQmlReusableDelegateModelItemsPool8PoolItem8poolTime": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -348,7 +348,8 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterClipInfo::QPainterClipInfo()
     self._noteCreation(QPainterClipInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QPainterClipInfoC1Ev'))
+        'QtGui', 'ritual_ZN16QPainterClipInfoC1Ev',
+    ))
 
   @overload(QPainterPath, Qt.ClipOperation, QTransform)
   def __init__(
@@ -384,7 +385,9 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPainterClipInfo, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QPainterClipInfoC1ERK12QPainterPathN2Qt13ClipOperationE'
-        'RK10QTransform', self._valueOf(p), op.value, self._valueOf(m)))
+        'RK10QTransform',
+        self._valueOf(p), op.value, self._valueOf(m),
+    ))
 
   @overload(QRegion, Qt.ClipOperation, QTransform)
   def __init__(
@@ -420,7 +423,9 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPainterClipInfo, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QPainterClipInfoC1ERK7QRegionN2Qt13ClipOperationERK10QT'
-        'ransform', self._valueOf(r), op.value, self._valueOf(m)))
+        'ransform',
+        self._valueOf(r), op.value, self._valueOf(m),
+    ))
 
   @overload(QRect, Qt.ClipOperation, QTransform)
   def __init__(self, r: QRect, op: Qt.ClipOperation, m: QTransform) -> None:
@@ -450,7 +455,9 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPainterClipInfo, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QPainterClipInfoC1ERK5QRectN2Qt13ClipOperationERK10QTra'
-        'nsform', self._valueOf(r), op.value, self._valueOf(m)))
+        'nsform',
+        self._valueOf(r), op.value, self._valueOf(m),
+    ))
 
   @overload(QRectF, Qt.ClipOperation, QTransform)
   def __init__(self, r: QRectF, op: Qt.ClipOperation, m: QTransform) -> None:
@@ -481,7 +488,9 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPainterClipInfo, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QPainterClipInfoC1ERK6QRectFN2Qt13ClipOperationERK10QTr'
-        'ansform', self._valueOf(r), op.value, self._valueOf(m)))
+        'ansform',
+        self._valueOf(r), op.value, self._valueOf(m),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPainterClipInfo) -> None:
@@ -501,7 +510,8 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterClipInfo::QPainterClipInfo(const QPainterClipInfo &other)
     self._noteCreation(QPainterClipInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QPainterClipInfoC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QPainterClipInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,7 +537,7 @@ class QPainterClipInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPainterClipInfo>': the list of QPainterClipInfo, which
 #  'QList[QPainterClipInfo]' gives. It is made here, so that there is one as
 #  soon as there can be a QPainterClipInfo.
-QList.createKind(
+QList.createSpecialization(
     QPainterClipInfo, 'value',
     make='ritual_list_make_QPainterClipInfo',
     add='ritual_list_add_QPainterClipInfo',

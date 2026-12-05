@@ -1091,3 +1091,25 @@ void ritual_ZN10Qt3DRender6Render15LoadSkeletonJob21processJointHierarchyEN8Qt3D
     Qt3DRender::Render::SkeletonData *skeletonData) {
   self->processJointHierarchy(*jointId, parentJointIndex, *skeletonData);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DRender::Render::LoadSkeletonJob::loadSkeleton(Skeleton
+//      *skeleton)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render15LoadSkeletonJob12loadSkeletonEPNS0_8SkeletonE(
+    Qt3DRender::Render::LoadSkeletonJob *self,
+    Qt3DRender::Render::Skeleton *skeleton) {
+  self->loadSkeleton(skeleton);
+}
+
+//  void Qt3DRender::Render::LoadSkeletonJob::loadSkeletonFromUrl(Skeleton
+//      *skeleton)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render15LoadSkeletonJob19loadSkeletonFromUrlEPNS0_8SkeletonE(
+    Qt3DRender::Render::LoadSkeletonJob *self,
+    Qt3DRender::Render::Skeleton *skeleton) {
+  self->loadSkeletonFromUrl(skeleton);
+}

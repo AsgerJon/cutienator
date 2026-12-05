@@ -208,7 +208,8 @@ class QGraphicsScene(QObject):
     #  QString QGraphicsScene::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QGraphicsScene2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1753,7 +1754,8 @@ class QGraphicsScene(QObject):
     #  QGraphicsScene::QGraphicsScene(QObject *parent)
     self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QGraphicsSceneC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QRectF)
   @overload(QRectF, QObject)
@@ -1784,7 +1786,8 @@ class QGraphicsScene(QObject):
     #      *parent)
     self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN14QGraphicsSceneC1ERK6QRectFP7QObject',
-        self._valueOf(sceneRect), self._addressOf(parent, 'QObject')))
+        self._valueOf(sceneRect), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QObject)
@@ -1826,8 +1829,9 @@ class QGraphicsScene(QObject):
     #  QGraphicsScene::QGraphicsScene(qreal x, qreal y, qreal width, qreal
     #      height, QObject *parent)
     self._noteCreation(QGraphicsScene, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN14QGraphicsSceneC1EddddP7QObject', x, y,
-        width, height, self._addressOf(parent, 'QObject')))
+        'QtWidgets', 'ritual_ZN14QGraphicsSceneC1EddddP7QObject',
+        x, y, width, height, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3535,7 +3539,7 @@ class QGraphicsScene(QObject):
 #  Qt's 'QList<QGraphicsScene *>': the list of QGraphicsScene, which
 #  'QList[QGraphicsScene]' gives. It is made here, so that there is one as
 #  soon as there can be a QGraphicsScene.
-QList.createKind(
+QList.createSpecialization(
     QGraphicsScene, 'address',
     make='ritual_list_make_QGraphicsScene_ptr',
     add='ritual_list_add_QGraphicsScene_ptr',

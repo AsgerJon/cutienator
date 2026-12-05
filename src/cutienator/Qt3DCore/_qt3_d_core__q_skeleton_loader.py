@@ -143,7 +143,8 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     #      int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QSkeletonLoader2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,7 +375,8 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     #  Qt3DCore::QSkeletonLoader::QSkeletonLoader(Qt3DCore::QNode *parent)
     self._noteCreation(QSkeletonLoader, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QSkeletonLoaderC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QUrl)
   @overload(QUrl, Qt3DCore.QNode)
@@ -407,7 +409,8 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     self._noteCreation(QSkeletonLoader, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERK4QUrlPNS_5QNodeE',
-        self._valueOf(source), self._addressOf(parent)))
+        self._valueOf(source), self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'])
   @overload(WAIT['Qt3DCore.QSkeletonLoaderPrivate'], Qt3DCore.QNode)
@@ -441,7 +444,9 @@ class QSkeletonLoader(Qt3DCore.QAbstractSkeleton):
     self._noteCreation(QSkeletonLoader, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QSkeletonLoaderC1ERNS_22QSkeletonLoaderPrivate'
-        'EPNS_5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'EPNS_5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -308,7 +308,8 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
       self._noteCreation(
           QuickExtrasNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickExtras',
-              'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1Ev'))
+              'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1Ev',
+          ))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -344,7 +345,8 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickExtrasNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickExtras',
               'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1EPKcii',
-              self._bytesOf(quickName), major, minor))
+              self._bytesOf(quickName), major, minor,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QuickExtrasNodeFactory.Type) -> None:
@@ -370,7 +372,8 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickExtrasNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickExtras',
               'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,7 +465,8 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
     #  Qt3DExtras::QuickExtrasNodeFactory::QuickExtrasNodeFactory()
     self._noteCreation(QuickExtrasNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickExtras',
-        'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1Ev'))
+        'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QuickExtrasNodeFactory) -> None:
@@ -487,7 +491,8 @@ class QuickExtrasNodeFactory(Qt3DCore.QAbstractNodeFactory):
     self._noteCreation(QuickExtrasNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras22QuickExtrasNodeFactoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,11 +14,13 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
+from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from ..QtCore import QDateTime, QUrl
+  from ..QtCore import QDateTime, QUrl, QVariant
   from . import QHttpHeaders
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -27,6 +29,7 @@ else:
   QDateTime = WAIT['QDateTime']
   QHttpHeaders = WAIT['QHttpHeaders']
   QUrl = WAIT['QUrl']
+  QVariant = WAIT['QVariant']
 
 
 class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
@@ -42,10 +45,11 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNetworkCacheMetaData that has a ritual and that
-  Python can call so far, 14 names in all: 'swap', '__eq__', '__ne__',
+  Python can call so far, 16 names in all: 'swap', '__eq__', '__ne__',
   'isValid', 'url', 'setUrl', 'headers', 'setHeaders', 'lastModified',
   'setLastModified', 'expirationDate', 'setExpirationDate', 'saveToDisk',
-  'setSaveToDisk'. It can be made from Python, in 2 ways; see '__init__'.
+  'setSaveToDisk', 'attributes', 'setAttributes'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +68,6 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QNetworkCacheMetaData::setRawHeaders(const RawHeaderList
     &headers)': names 'QNetworkCacheMetaData::RawHeaderList', which has no
     cute class yet.
-  - Qt's 'AttributesMap QNetworkCacheMetaData::attributes() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void QNetworkCacheMetaData::setAttributes(const AttributesMap
-    &attributes)': names 'QNetworkCacheMetaData::AttributesMap', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -83,8 +82,8 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
   - A function giving a QNetworkCacheMetaData back gives a copy the ritual
     made for Python, in a new cute QNetworkCacheMetaData.
   - Each name of Qt's QNetworkCacheMetaData that has no cute function yet,
-    'attributes', 'rawHeaders', 'setAttributes', 'setRawHeaders', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'rawHeaders', 'setRawHeaders', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +212,26 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK21QNetworkCacheMetaData10saveToDiskEv',
     )
 
+  def attributes(self) -> QHash[QNetworkRequest.Attribute, QVariant]:
+    """
+    Calls Qt's 'AttributesMap QNetworkCacheMetaData::attributes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkcachemetadata.html#attributes
+
+    Returns
+    -------
+
+    QHash[QNetworkRequest.Attribute, QVariant]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  AttributesMap QNetworkCacheMetaData::attributes() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QNetworkCacheMetaData10attributesEv',
+    )
+    from ..QtCore import QVariant
+    return QHash[QNetworkRequest.Attribute, QVariant]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,6 +341,34 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QNetworkCacheMetaData13setSaveToDiskEb', allow,
     )
 
+  @overload(QHash[QNetworkRequest.Attribute, QVariant])
+  def setAttributes(
+      self,
+      attributes: QHash[QNetworkRequest.Attribute, QVariant],
+  ) -> None:
+    """
+    Calls Qt's 'void QNetworkCacheMetaData::setAttributes(const AttributesMap
+    &attributes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkcachemetadata.html#setAttributes
+
+    Parameters
+    ----------
+
+    attributes : QHash[QNetworkRequest.Attribute, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QNetworkCacheMetaData::setAttributes(const AttributesMap
+    #      &attributes)
+    self.uglySide.call(
+        'ritual_ZN21QNetworkCacheMetaData13setAttributesERK5QHashIN15QNetwo'
+        'rkRequest9AttributeE8QVariantE',
+        self._valueOf(attributes),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,7 +467,8 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkCacheMetaData::QNetworkCacheMetaData()
     self._noteCreation(QNetworkCacheMetaData, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN21QNetworkCacheMetaDataC1Ev'))
+        'QtNetwork', 'ritual_ZN21QNetworkCacheMetaDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkCacheMetaData) -> None:
@@ -443,7 +491,8 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
     #      QNetworkCacheMetaData &other)
     self._noteCreation(QNetworkCacheMetaData, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN21QNetworkCacheMetaDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,17 +535,6 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def attributes(*__, **_) -> Never:
-    """
-    Qt's 'AttributesMap QNetworkCacheMetaData::attributes() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkCacheMetaData.attributes' has no cute function yet. Qt's "
-        "'AttributesMap QNetworkCacheMetaData::attributes() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def rawHeaders(*__, **_) -> Never:
     """
     Qt's 'RawHeaderList QNetworkCacheMetaData::rawHeaders() const': gives a
@@ -506,20 +544,6 @@ class QNetworkCacheMetaData(CuteMixin, metaclass=MetaCute):
         "'QNetworkCacheMetaData.rawHeaders' has no cute function yet. Qt's "
         "'RawHeaderList QNetworkCacheMetaData::rawHeaders() const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def setAttributes(*__, **_) -> Never:
-    """
-    Qt's 'void QNetworkCacheMetaData::setAttributes(const AttributesMap
-    &attributes)': names 'QNetworkCacheMetaData::AttributesMap', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNetworkCacheMetaData.setAttributes' has no cute function yet. "
-        "Qt's 'void QNetworkCacheMetaData::setAttributes(const "
-        "AttributesMap &attributes)': names "
-        "'QNetworkCacheMetaData::AttributesMap', which has no cute class "
-        "yet.")
 
   @staticmethod
   def setRawHeaders(*__, **_) -> Never:

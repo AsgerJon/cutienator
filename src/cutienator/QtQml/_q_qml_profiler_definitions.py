@@ -269,7 +269,8 @@ class QQmlProfilerDefinitions(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlProfilerDefinitions::QQmlProfilerDefinitions()
     self._noteCreation(QQmlProfilerDefinitions, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlProfilerDefinitionsC1Ev'))
+        'QtQml', 'ritual_ZN23QQmlProfilerDefinitionsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlProfilerDefinitions) -> None:
@@ -292,7 +293,8 @@ class QQmlProfilerDefinitions(CuteMixin, metaclass=MetaCute):
     #      QQmlProfilerDefinitions &other)
     self._noteCreation(QQmlProfilerDefinitions, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN23QQmlProfilerDefinitionsC1ERKS_',
-        self._valueOf(other, 'QQmlProfilerDefinitions')))
+        self._valueOf(other, 'QQmlProfilerDefinitions'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

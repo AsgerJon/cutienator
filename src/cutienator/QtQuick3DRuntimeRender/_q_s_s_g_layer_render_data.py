@@ -34,15 +34,16 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QMatrix4x4, QRhiRenderPassDescriptor, QRhiTexture
   from ..QtGui import QVector3D
   from ..QtQuick3DUtils import QSSGBounds3
-  from . import QSSGClippingFrustum, QSSGDefaultMaterialPreparationResult
-  from . import QSSGFrameData, QSSGLayerRenderPreparationResultFlags
-  from . import QSSGModelContext, QSSGOITRenderContext, QSSGRenderCamera
-  from . import QSSGRenderCameraData, QSSGRenderContextInterface
-  from . import QSSGRenderCustomMaterial, QSSGRenderDefaultMaterial
-  from . import QSSGRenderExtension, QSSGRenderGraphObject, QSSGRenderModel
-  from . import QSSGRenderNode, QSSGRenderableObjectFlags
-  from . import QSSGRenderableObjectHandle, QSSGRenderer, QSSGRhiContext
-  from . import QSSGRhiGraphicsPipelineState, QSSGRhiRenderableTexture
+  from . import QSSGBakedLightingModel, QSSGClippingFrustum
+  from . import QSSGDefaultMaterialPreparationResult, QSSGFrameData
+  from . import QSSGLayerRenderPreparationResultFlags, QSSGModelContext
+  from . import QSSGOITRenderContext, QSSGRenderCamera, QSSGRenderCameraData
+  from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
+  from . import QSSGRenderDefaultMaterial, QSSGRenderExtension
+  from . import QSSGRenderGraphObject, QSSGRenderModel, QSSGRenderNode
+  from . import QSSGRenderableObjectFlags, QSSGRenderableObjectHandle
+  from . import QSSGRenderer, QSSGRhiContext, QSSGRhiGraphicsPipelineState
+  from . import QSSGRhiRenderableTexture
   from . import QSSGShaderDefaultMaterialKeyProperties, QSSGShaderFeatures
   from . import QSSGShaderParticleMaterialKeyProperties, QSSGSubsetRenderable
 else:
@@ -87,12 +88,12 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLayerRenderData that has a ritual and that
-  Python can call so far, 54 names in all: 'prepareResourceLoaders',
+  Python can call so far, 55 names in all: 'prepareResourceLoaders',
   'prepareForRender', 'prepareReflectionProbesForRender',
   'frustumCullingInline', 'filterLayerMaskInline',
   'getSortedOpaqueRenderableObjects',
   'getSortedTransparentRenderableObjects',
-  'getSortedScreenTextureRenderableObjects',
+  'getSortedScreenTextureRenderableObjects', 'getSortedBakedLightingModels',
   'getSortedRenderedDepthWriteObjects',
   'getSortedrenderedOpaqueDepthPrepassObjects', 'getShadowCastingObjects',
   'resetForFrame', 'getFrameData', 'getShaderFeatures', 'getPipelineState',
@@ -112,13 +113,14 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   'updateFilteredLayerNodes', 'ensureCachedCameraDatas',
   'updateSortedDepthObjectsListImp'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QSSGLayerRenderData that Python
-  can read are attributes, 48 in all: 'reflectionMapPass', 'zPrePassPass',
+  can read are attributes, 50 in all: 'reflectionMapPass', 'zPrePassPass',
   'ssaoMapPass', 'depthMapPass', 'depthMapPassMS', 'skyMaterialPass',
   'screenMapPass', 'reflectionPass', 'item2DPass', 'skyboxPass',
   'skyMaterialBackgroundPass', 'skyboxCubeMapPass', 'userRenderPasses',
   'opaquePass', 'transparentPass', 'oitRenderPass', 'oitCompositePass',
   'infiniteGridPass', 'debugDrawPass', 'normalPass', 'motionVectorMapPass',
-  'layer', 'renderer', 'layerPrepResult', 'm_particleShaderEntries',
+  'layer', 'renderer', 'bakedLightingModels', 'renderedBakedLightingModels',
+  'layerPrepResult', 'm_particleShaderEntries',
   'nonExplicitCameraWithLayerMaskWarningShown', 'tooManyLightsWarningShown',
   'tooManyDirectionalLightsWarningShown', 'oitWarningUnsupportedShown',
   'oitWarningInvalidBlendModeShown', 'orderIndependentTransparencyEnabled',
@@ -155,9 +157,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     &cameraData, QSSGLayerRenderPreparationResultFlags &ioFlags)': names a
     list of 'QSSGRenderableNodeEntry', whose class has no rituals of that
     list, so its cute class makes no kind of list of it.
-  - Qt's 'const QVector<QSSGBakedLightingModel>
-    &QSSGLayerRenderData::getSortedBakedLightingModels()': gives
-    'QVector<QSSGBakedLightingModel>', which has no cute class yet.
   - Qt's 'const RenderableItem2DEntries
     &QSSGLayerRenderData::getRenderableItem2Ds()': gives a list of
     'QSSGRenderItem2D', whose class has no rituals of that list, so its cute
@@ -285,14 +284,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   - Qt's 'reads the data member QSSGNonCategorizedView &
     QSSGLayerRenderData::nonCategorizedView': gives
     'QSSGDataView<QSSGRenderNode *>', which has no cute class yet.
-  - Qt's 'reads the data member QVector<QSSGBakedLightingModel>
-    QSSGLayerRenderData::bakedLightingModels': a list of
-    'QSSGBakedLightingModel', whose class has no rituals of that list, so its
-    cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<QSSGBakedLightingModel>
-    QSSGLayerRenderData::renderedBakedLightingModels': a list of
-    'QSSGBakedLightingModel', whose class has no rituals of that list, so its
-    cute class makes no kind of list of it.
   - Qt's 'reads the data member RenderableItem2DEntries
     QSSGLayerRenderData::renderedItem2Ds': a list of 'QSSGRenderItem2D',
     whose class has no rituals of that list, so its cute class makes no kind
@@ -330,13 +321,13 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     'getItem2DRenderer', 'getModelMvps', 'getMotionvectorMapManager',
     'getNormalMatrix', 'getReflectionMapManager', 'getRenderableItem2Ds',
     'getShadowMapManager', 'getSkyMaterialManager',
-    'getSortedBakedLightingModels', 'getUserRenderPassManager',
-    'perFrameAllocator', 'prepareImageForRender', 'prepareModelBoneTextures',
-    'prepareParticlesForRender', 'requestMotionVectorMapManager',
-    'requestReflectionMapManager', 'requestShadowMapManager',
-    'requestSkyMaterialManager', 'requestUserRenderPassManager',
-    'setModelMaterials', 'setVertexInputPresence', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'getUserRenderPassManager', 'perFrameAllocator', 'prepareImageForRender',
+    'prepareModelBoneTextures', 'prepareParticlesForRender',
+    'requestMotionVectorMapManager', 'requestReflectionMapManager',
+    'requestShadowMapManager', 'requestSkyMaterialManager',
+    'requestUserRenderPassManager', 'setModelMaterials',
+    'setVertexInputPresence', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGLayerRenderData, each a class in here as
@@ -478,7 +469,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGLayerRenderData.CameraKeyEq, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1Ev'))
+              'ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.CameraKeyEq) -> None:
@@ -504,7 +496,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
           QSSGLayerRenderData.CameraKeyEq, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -638,7 +631,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGLayerRenderData.CameraKeyHash, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1Ev'))
+              'ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.CameraKeyHash) -> None:
@@ -664,7 +658,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
           QSSGLayerRenderData.CameraKeyHash, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -964,7 +959,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGLayerRenderData.ExtensionContext, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1Ev'))
+              'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1Ev',
+          ))
 
     @overload(QSSGRenderExtension, QSSGRenderCamera, int, int)
     @overload(QSSGRenderExtension, NoneType, int, int)
@@ -1009,7 +1005,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1ERK19QSSGR'
               'enderExtensionP16QSSGRenderCameramj',
-              self._addressOf(ownerExt), self._addressOf(cam), idx, slot))
+              self._addressOf(ownerExt), self._addressOf(cam), idx, slot,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.ExtensionContext) -> None:
@@ -1035,7 +1032,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
           QSSGLayerRenderData.ExtensionContext, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData16ExtensionContextC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1277,7 +1275,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
           QSSGLayerRenderData.GlobalRenderProperties,
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1Ev'))
+              'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1309,7 +1308,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1414,7 +1415,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGLayerRenderData.NodeCollection, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGLayerRenderData14NodeCollectionC1Ev'))
+              'ritual_ZN19QSSGLayerRenderData14NodeCollectionC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1656,7 +1658,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGLayerRenderData.SavedRenderState, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN19QSSGLayerRenderData16SavedRenderStateC1Ev'))
+              'ritual_ZN19QSSGLayerRenderData16SavedRenderStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGLayerRenderData.SavedRenderState) -> None:
@@ -1682,7 +1685,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
           QSSGLayerRenderData.SavedRenderState, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN19QSSGLayerRenderData16SavedRenderStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1746,7 +1750,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData20frustumCullingInlineERK19QSSGClipp'
         'ingFrustumR5QListI26QSSGRenderableObjectHandleE',
-        CuteMixin._valueOf(clipFrustum), CuteMixin._valueOf(renderables))
+        CuteMixin._valueOf(clipFrustum), CuteMixin._valueOf(renderables),
+    )
     return given, renderables
 
   @staticmethod
@@ -1783,8 +1788,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData21filterLayerMaskInlineEjR5QListI26Q'
-        'SSGRenderableObjectHandleE', layerMask,
-        CuteMixin._valueOf(renderables))
+        'SSGRenderableObjectHandleE',
+        layerMask, CuteMixin._valueOf(renderables),
+    )
     return given, renderables
 
   @staticmethod
@@ -1820,7 +1826,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData22globalRenderPropertiesERK26QSSGRen'
-        'derContextInterface', CuteMixin._addressOf(ctx))
+        'derContextInterface',
+        CuteMixin._addressOf(ctx),
+    )
     return QSSGLayerRenderData.GlobalRenderProperties._cuteOwning(address)
 
   @staticmethod
@@ -1885,7 +1893,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         'tP20QSSGSubsetRenderableRK9QVector3DS6_ff',
         CuteMixin._addressOf(rhiCtx), CuteMixin._addressOf(renderable),
         CuteMixin._valueOf(cameraDirection),
-        CuteMixin._valueOf(cameraPosition), minThreshold, maxThreshold)
+        CuteMixin._valueOf(cameraPosition), minThreshold, maxThreshold,
+    )
 
   @staticmethod
   @overload(QSSGRenderer)
@@ -1916,7 +1925,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData10getCurrentERK12QSSGRenderer',
-        CuteMixin._addressOf(renderer))
+        CuteMixin._addressOf(renderer),
+    )
     return QSSGLayerRenderData._cuteAt(address)
 
   @staticmethod
@@ -1948,7 +1958,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData10getCurrentERK13QSSGFrameData',
-        CuteMixin._valueOf(data))
+        CuteMixin._valueOf(data),
+    )
     return QSSGLayerRenderData._cuteAt(address)
 
   @staticmethod
@@ -1981,7 +1992,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderData18setTonemapFeaturesER18QSSGShaderFe'
         'aturesN15QSSGRenderLayer11TonemapModeE',
-        CuteMixin._addressOf(features), tonemapMode.value)
+        CuteMixin._addressOf(features), tonemapMode.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2024,6 +2036,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   motionVectorMapPass = Field()
   layer = Field()
   renderer = Field()
+  bakedLightingModels = Field()
+  renderedBakedLightingModels = Field()
   layerPrepResult = Field()
   m_particleShaderEntries = Field()
   nonExplicitCameraWithLayerMaskWarningShown = Field()
@@ -2399,6 +2413,38 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_19QSSGLayerRenderData8renderer')
     from . import QSSGRenderer
     return QSSGRenderer._cuteAt(address)
+
+  @bakedLightingModels.GET
+  def _getBakedLightingModels(self) -> QList[QSSGBakedLightingModel]:
+    """
+    Reads Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::bakedLightingModels' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::bakedLightingModels
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData19bakedLightingModels',
+    )
+    from . import QSSGBakedLightingModel
+    return QList[QSSGBakedLightingModel]._cuteInside(address, self)
+
+  @renderedBakedLightingModels.GET
+  def _getRenderedBakedLightingModels(self) -> QList[QSSGBakedLightingModel]:
+    """
+    Reads Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::renderedBakedLightingModels' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::renderedBakedLightingModels
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData27renderedBakedLightingModels',
+    )
+    from . import QSSGBakedLightingModel
+    return QList[QSSGBakedLightingModel]._cuteInside(address, self)
 
   @layerPrepResult.GET
   def _getLayerPrepResult(self) -> QSSGLayerRenderPreparationResult:
@@ -3415,6 +3461,52 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         'ritual_set_19QSSGLayerRenderData8renderer', self._addressOf(value),
     )
 
+  @bakedLightingModels.SET
+  def _setBakedLightingModels(
+      self,
+      value: QList[QSSGBakedLightingModel],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::bakedLightingModels'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGBakedLightingModel
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGBakedLightingModel](value)
+    if not isinstance(value, QList[QSSGBakedLightingModel]):
+      raise TypeException(
+          'bakedLightingModels', value, QList[QSSGBakedLightingModel])
+    #  writes the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::bakedLightingModels
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData19bakedLightingModels',
+        self._valueOf(value),
+    )
+
+  @renderedBakedLightingModels.SET
+  def _setRenderedBakedLightingModels(
+      self,
+      value: QList[QSSGBakedLightingModel],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::renderedBakedLightingModels'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSSGBakedLightingModel
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGBakedLightingModel](value)
+    if not isinstance(value, QList[QSSGBakedLightingModel]):
+      raise TypeException(
+          'renderedBakedLightingModels', value, QList[QSSGBakedLightingModel])
+    #  writes the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::renderedBakedLightingModels
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData27renderedBakedLightingModels',
+        self._valueOf(value),
+    )
+
   @layerPrepResult.SET
   def _setLayerPrepResult(
       self,
@@ -4014,7 +4106,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGLayerRenderData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGLayerRenderDataC1ER15QSSGRenderLayerR12QSSGRenderer',
-        self._addressOf(inLayer), self._addressOf(inRenderer)))
+        self._addressOf(inLayer), self._addressOf(inRenderer),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4206,6 +4299,28 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     )
     from . import QSSGRenderableObjectHandle
     return QList[QSSGRenderableObjectHandle]._cuteOwning(address)
+
+  def getSortedBakedLightingModels(self) -> QList[QSSGBakedLightingModel]:
+    """
+    Calls Qt's 'const QVector<QSSGBakedLightingModel>
+    &QSSGLayerRenderData::getSortedBakedLightingModels()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html
+
+    Returns
+    -------
+
+    QList[QSSGBakedLightingModel]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QVector<QSSGBakedLightingModel>
+    #      &QSSGLayerRenderData::getSortedBakedLightingModels()
+    address = self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData28getSortedBakedLightingModelsEv',
+    )
+    from . import QSSGBakedLightingModel
+    return QList[QSSGBakedLightingModel]._cuteOwning(address)
 
   @overload(QSSGRenderCamera)
   @overload(QSSGRenderCamera, int)
@@ -5370,19 +5485,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "&QSSGLayerRenderData::getSkyMaterialManager() const': gives "
         "'std::shared_ptr<QSSGRenderSkyMaterialManager>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def getSortedBakedLightingModels(*__, **_) -> Never:
-    """
-    Qt's 'const QVector<QSSGBakedLightingModel>
-    &QSSGLayerRenderData::getSortedBakedLightingModels()': gives
-    'QVector<QSSGBakedLightingModel>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.getSortedBakedLightingModels' has no cute "
-        "function yet. Qt's 'const QVector<QSSGBakedLightingModel> "
-        "&QSSGLayerRenderData::getSortedBakedLightingModels()': gives "
-        "'QVector<QSSGBakedLightingModel>', which has no cute class yet.")
 
   @staticmethod
   def getUserRenderPassManager(*__, **_) -> Never:

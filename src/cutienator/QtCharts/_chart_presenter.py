@@ -207,7 +207,8 @@ class ChartPresenter(QObject):
     #  QString ChartPresenter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14ChartPresenter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QFont, str)
@@ -243,7 +244,8 @@ class ChartPresenter(QObject):
     address = Rituals.callFrom(
         'QtCharts',
         'ritual_ZN14ChartPresenter16textBoundingRectERK5QFontRK7QStringd',
-        CuteMixin._valueOf(font), text, angle)
+        CuteMixin._valueOf(font), text, angle,
+    )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -298,8 +300,10 @@ class ChartPresenter(QObject):
     return Rituals.callFrom(
         'QtCharts',
         'ritual_ZN14ChartPresenter13truncatedTextERK5QFontRK7QStringdddR6QR'
-        'ectF', CuteMixin._valueOf(font), text, angle, maxWidth, maxHeight,
-        CuteMixin._addressOf(boundingRect))
+        'ectF',
+        CuteMixin._valueOf(font), text, angle, maxWidth, maxHeight,
+        CuteMixin._addressOf(boundingRect),
+    )
 
   @staticmethod
   def textMargin() -> float:
@@ -310,7 +314,8 @@ class ChartPresenter(QObject):
     """
     #  qreal ChartPresenter::textMargin()
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14ChartPresenter10textMarginEv')
+        'QtCharts', 'ritual_ZN14ChartPresenter10textMarginEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1701,7 +1706,8 @@ class ChartPresenter(QObject):
     #  ChartPresenter::ChartPresenter(QChart *chart, QChart::ChartType type)
     self._noteCreation(ChartPresenter, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14ChartPresenterC1EP6QChartNS0_9ChartTypeE',
-        self._addressOf(chart), type.value))
+        self._addressOf(chart), type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

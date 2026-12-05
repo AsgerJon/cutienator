@@ -122,7 +122,8 @@ class NormalDeleter(CuteMixin, metaclass=MetaCute):
     """
     #  QtSharedPointer::NormalDeleter::NormalDeleter()
     self._noteCreation(NormalDeleter, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QtSharedPointer13NormalDeleterC1Ev'))
+        'QtCore', 'ritual_ZN15QtSharedPointer13NormalDeleterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: NormalDeleter) -> None:
@@ -146,7 +147,8 @@ class NormalDeleter(CuteMixin, metaclass=MetaCute):
     #      QtSharedPointer::NormalDeleter &other)
     self._noteCreation(NormalDeleter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QtSharedPointer13NormalDeleterC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

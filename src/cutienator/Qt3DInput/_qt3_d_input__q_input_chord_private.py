@@ -180,7 +180,8 @@ class QInputChordPrivate(Qt3DInput.QAbstractActionInputPrivate):
     """
     #  Qt3DInput::QInputChordPrivate::QInputChordPrivate()
     self._noteCreation(QInputChordPrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput18QInputChordPrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput18QInputChordPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

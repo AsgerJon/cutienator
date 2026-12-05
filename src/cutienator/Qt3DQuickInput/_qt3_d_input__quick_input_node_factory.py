@@ -306,7 +306,8 @@ class QuickInputNodeFactory(Qt3DCore.QAbstractNodeFactory):
       self._noteCreation(
           QuickInputNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickInput',
-              'ritual_ZN9Qt3DInput21QuickInputNodeFactory4TypeC1Ev'))
+              'ritual_ZN9Qt3DInput21QuickInputNodeFactory4TypeC1Ev',
+          ))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -342,7 +343,8 @@ class QuickInputNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickInputNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickInput',
               'ritual_ZN9Qt3DInput21QuickInputNodeFactory4TypeC1EPKcii',
-              self._bytesOf(quickName), major, minor))
+              self._bytesOf(quickName), major, minor,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QuickInputNodeFactory.Type) -> None:
@@ -368,7 +370,8 @@ class QuickInputNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickInputNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickInput',
               'ritual_ZN9Qt3DInput21QuickInputNodeFactory4TypeC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,7 +462,8 @@ class QuickInputNodeFactory(Qt3DCore.QAbstractNodeFactory):
     """
     #  Qt3DInput::QuickInputNodeFactory::QuickInputNodeFactory()
     self._noteCreation(QuickInputNodeFactory, lambda: Rituals.callFrom(
-        'Qt3DQuickInput', 'ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1Ev'))
+        'Qt3DQuickInput', 'ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QuickInputNodeFactory) -> None:
@@ -484,7 +488,8 @@ class QuickInputNodeFactory(Qt3DCore.QAbstractNodeFactory):
     self._noteCreation(QuickInputNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickInput',
         'ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

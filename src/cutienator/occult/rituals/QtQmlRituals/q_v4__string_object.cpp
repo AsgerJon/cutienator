@@ -167,3 +167,15 @@ QV4::PropertyAttributes *ritual_ZN3QV412StringObject21virtualGetOwnPropertyEPKNS
           *id,
           p));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QV4::StringObject::virtualDeleteProperty(Managed *m, PropertyKey id)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN3QV412StringObject21virtualDeletePropertyEPNS_7ManagedENS_11PropertyKeyE(
+    QV4::Managed *m,
+    const QV4::PropertyKey *id) {
+  return QV4::StringObject::virtualDeleteProperty(m, *id);
+}

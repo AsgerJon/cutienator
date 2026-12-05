@@ -244,6 +244,12 @@
     ],
     "ritual_set_19QHttpThreadDelegate22synchronousRequestLoop": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeconds": [
+      "address", "address"
+    ],
+    "ritual_set_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeconds": [
+      "nothing", "address", "address"
     ]
   }
 }

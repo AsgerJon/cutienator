@@ -95,7 +95,8 @@ class ModelObject(QV4.QObjectWrapper):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN3QV411ModelObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -140,9 +141,10 @@ class ModelObject(QV4.QObjectWrapper):
     given = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN3QV411ModelObject10virtualGetEPKNS_7ManagedENS_11Property'
-        'KeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
-        ctypes.addressof(hasProperty))
+        'KeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -187,8 +189,10 @@ class ModelObject(QV4.QObjectWrapper):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN3QV411ModelObject26virtualResolveLookupGetterEPKNS_6Objec'
-        'tEPNS_15ExecutionEngineEPNS_6LookupE', CuteMixin._addressOf(object),
-        CuteMixin._addressOf(engine), CuteMixin._addressOf(lookup))
+        'tEPNS_15ExecutionEngineEPNS_6LookupE',
+        CuteMixin._addressOf(object), CuteMixin._addressOf(engine),
+        CuteMixin._addressOf(lookup),
+    )
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -230,7 +234,9 @@ class ModelObject(QV4.QObjectWrapper):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN3QV411ModelObject22virtualOwnPropertyKeysEPKNS_6ObjectEPN'
-        'S_5ValueE', CuteMixin._addressOf(m), CuteMixin._addressOf(target))
+        'S_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

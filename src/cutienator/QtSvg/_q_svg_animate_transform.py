@@ -138,7 +138,8 @@ class QSvgAnimateTransform(QSvgAnimateNode):
     """
     #  QSvgAnimateTransform::QSvgAnimateTransform()
     self._noteCreation(QSvgAnimateTransform, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN20QSvgAnimateTransformC1Ev'))
+        'QtSvg', 'ritual_ZN20QSvgAnimateTransformC1Ev',
+    ))
 
   @overload(QSvgNode)
   @overload(NoneType)
@@ -161,7 +162,8 @@ class QSvgAnimateTransform(QSvgAnimateNode):
     #  QSvgAnimateTransform::QSvgAnimateTransform(QSvgNode *parent)
     self._noteCreation(QSvgAnimateTransform, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN20QSvgAnimateTransformC1EP8QSvgNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -154,7 +154,8 @@ class QCamera(Qt3DCore.QEntity):
     #  QString Qt3DRender::QCamera::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender7QCamera2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -897,7 +898,8 @@ class QCamera(Qt3DCore.QEntity):
     #  Qt3DRender::QCamera::QCamera(QNode *parent)
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender7QCameraC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QCameraPrivate'])
   @overload(WAIT['Qt3DRender.QCameraPrivate'], Qt3DCore.QNode)
@@ -929,7 +931,9 @@ class QCamera(Qt3DCore.QEntity):
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender7QCameraC1ERNS_14QCameraPrivateEPN8Qt3DCore5Q'
-        'NodeE', self._addressOf(dd), self._addressOf(parent)))
+        'NodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

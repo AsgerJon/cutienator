@@ -145,7 +145,8 @@ class LogXLogYDomain(AbstractDomain):
     #  QString LogXLogYDomain::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14LogXLogYDomain2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,7 +503,8 @@ class LogXLogYDomain(AbstractDomain):
     #  LogXLogYDomain::LogXLogYDomain(QObject *object)
     self._noteCreation(LogXLogYDomain, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14LogXLogYDomainC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -202,7 +202,8 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
           QQuickUntypedDeferredPointer.DeferredState,
           lambda: Rituals.callFrom(
               'QtQuickTemplates2',
-              'ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateC1Ev'))
+              'ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +374,8 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickUntypedDeferredPointer, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN28QQuickUntypedDeferredPointerC1Ev'))
+            'ritual_ZN28QQuickUntypedDeferredPointerC1Ev',
+        ))
 
   @overload(object)
   def __init__(self, v: object) -> None:
@@ -400,7 +402,9 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickUntypedDeferredPointer, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN28QQuickUntypedDeferredPointerC1EPv', v[0]))
+            'ritual_ZN28QQuickUntypedDeferredPointerC1EPv',
+            v[0],
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

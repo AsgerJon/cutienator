@@ -608,6 +608,24 @@
     ],
     "ritual_own_ZNK24QAbstractItemViewPrivate19draggablePaintPairsERK5QListI11QModelIndexEP5QRect": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15editorIndexHash": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15editorIndexHash": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15indexEditorHash": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15indexEditorHash": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate10persistent": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate10persistent": [
+      "nothing", "address", "address"
     ]
   }
 }

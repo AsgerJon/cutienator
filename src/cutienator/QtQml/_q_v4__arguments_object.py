@@ -130,7 +130,8 @@ class ArgumentsObject(QV4.Object):
         'ritual_ZN3QV415ArgumentsObject24virtualDefineOwnPropertyEPNS_7Mana'
         'gedENS_11PropertyKeyEPKNS_8PropertyENS_18PropertyAttributesE',
         CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(desc), CuteMixin._valueOf(attrs))
+        CuteMixin._addressOf(desc), CuteMixin._valueOf(attrs),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -176,9 +177,10 @@ class ArgumentsObject(QV4.Object):
     given = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ArgumentsObject10virtualGetEPKNS_7ManagedENS_11Prop'
-        'ertyKeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
-        ctypes.addressof(hasProperty))
+        'ertyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -223,9 +225,10 @@ class ArgumentsObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ArgumentsObject10virtualPutEPNS_7ManagedENS_11Prope'
-        'rtyKeyERKNS_5ValueEPS4_', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
-        CuteMixin._addressOf(receiver))
+        'rtyKeyERKNS_5ValueEPS4_',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'])
@@ -257,8 +260,9 @@ class ArgumentsObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ArgumentsObject21virtualDeletePropertyEPNS_7Managed'
-        'ENS_11PropertyKeyE', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id))
+        'ENS_11PropertyKeyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -305,8 +309,10 @@ class ArgumentsObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ArgumentsObject21virtualGetOwnPropertyEPKNS_7Manage'
-        'dENS_11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
+        'dENS_11PropertyKeyEPNS_8PropertyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(p),
+    )
     return QV4.PropertyAttributes._cuteOwning(address)
 
   @staticmethod
@@ -331,7 +337,8 @@ class ArgumentsObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ArgumentsObject16virtualGetLengthEPKNS_7ManagedE',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -374,8 +381,9 @@ class ArgumentsObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415ArgumentsObject22virtualOwnPropertyKeysEPKNS_6Objec'
-        'tEPNS_5ValueE', CuteMixin._addressOf(m),
-        CuteMixin._addressOf(target))
+        'tEPNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -139,7 +139,8 @@ class QSampleCache(QObject):
     """
     #  QSampleCache *QSampleCache::instance()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN12QSampleCache8instanceEv')
+        'QtMultimedia', 'ritual_ZN12QSampleCache8instanceEv',
+    )
     return QSampleCache._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +231,8 @@ class QSampleCache(QObject):
     #  QSampleCache::QSampleCache(QObject *parent)
     self._noteCreation(QSampleCache, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QSampleCacheC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -309,7 +309,8 @@ class QPdfLinkModelPrivate(CuteMixin, metaclass=MetaCute):
     #  QPdfLinkModelPrivate::QPdfLinkModelPrivate(QPdfLinkModel *qq)
     self._noteCreation(QPdfLinkModelPrivate, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN20QPdfLinkModelPrivateC1EP13QPdfLinkModel',
-        self._addressOf(qq)))
+        self._addressOf(qq),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPdfLinkModelPrivate) -> None:
@@ -332,7 +333,8 @@ class QPdfLinkModelPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPdfLinkModelPrivate, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN20QPdfLinkModelPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

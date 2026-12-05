@@ -5448,7 +5448,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QByteArray>': the list of QByteArray, which
 #  'QList[QByteArray]' gives. It is made here, so that there is one as soon
 #  as there can be a QByteArray. Qt has a name of its own for it.
-QByteArrayList = QList.createKind(
+QByteArrayList = QList.createSpecialization(
     QByteArray, 'value',
     name='QByteArrayList',
     make='ritual_list_make_QByteArray',
@@ -5462,7 +5462,7 @@ QByteArrayList = QList.createKind(
 #  Qt's 'QSet<QByteArray>': the set of QByteArray, which 'QSet[QByteArray]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QByteArray.
-QSet.createKind(
+QSet.createSpecialization(
     QByteArray, 'value',
     make='ritual_qset_make_QByteArray',
     add='ritual_qset_add_QByteArray',
@@ -5475,7 +5475,7 @@ QSet.createKind(
 #  Qt's 'QMap<int, QByteArray>': the QMap from a number to QByteArray, which
 #  'QMap[int, QByteArray]' gives. It is completed here, in the file of the
 #  class of its values.
-QMap.createKind(
+QMap.createSpecialization(
     int, QByteArray, 'value',
     make='ritual_map_make_QMap_int_QByteArray',
     put='ritual_map_put_QMap_int_QByteArray',
@@ -5491,7 +5491,7 @@ QMap.createKind(
 #  Qt's 'QHash<int, QByteArray>': the QHash from a number to QByteArray,
 #  which 'QHash[int, QByteArray]' gives. It is completed here, in the file of
 #  the class of its values. Qt has a name of its own for it.
-QIntHash = QHash.createKind(
+QIntHash = QHash.createSpecialization(
     int, QByteArray, 'value',
     name='QIntHash',
     make='ritual_map_make_QHash_int_QByteArray',

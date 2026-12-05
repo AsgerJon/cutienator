@@ -398,3 +398,93 @@ void ritual_set_25QSGSoftwareRenderableNode17m_boundingRectMax(
     const QRect *value) {
   self->m_boundingRectMax = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member RenderableNodeHandle
+//      QSGSoftwareRenderableNode::m_handle
+extern "C" Q_DECL_EXPORT
+QSGSoftwareRenderableNode::RenderableNodeHandle *ritual_get_25QSGSoftwareRenderableNode8m_handle(
+    QSGSoftwareRenderableNode *self) {
+  return &self->m_handle;
+}
+
+//  writes the data member RenderableNodeHandle
+//      QSGSoftwareRenderableNode::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGSoftwareRenderableNode8m_handle(
+    QSGSoftwareRenderableNode *self,
+    const QSGSoftwareRenderableNode::RenderableNodeHandle *value) {
+  self->m_handle = *value;
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: QHash<QSGNode *,
+//      QSGSoftwareRenderableNode *>()
+extern "C" Q_DECL_EXPORT
+QHash<QSGNode *, QSGSoftwareRenderableNode *> *ritual_map_make_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr() {
+  return new QHash<QSGNode *, QSGSoftwareRenderableNode *>();
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr(
+    QHash<QSGNode *, QSGSoftwareRenderableNode *> *self,
+    QSGNode *key,
+    QSGSoftwareRenderableNode *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr(
+    const QHash<QSGNode *, QSGSoftwareRenderableNode *> *self) {
+  return self->size();
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_map_key_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr(
+    const QHash<QSGNode *, QSGSoftwareRenderableNode *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSGSoftwareRenderableNode *ritual_map_value_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr(
+    const QHash<QSGNode *, QSGSoftwareRenderableNode *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr(
+    const QHash<QSGNode *, QSGSoftwareRenderableNode *> *self,
+    QSGNode *key) {
+  return self->contains(key);
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QSGSoftwareRenderableNode *ritual_map_get_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr(
+    const QHash<QSGNode *, QSGSoftwareRenderableNode *> *self,
+    QSGNode *key) {
+  return self->value(key);
+}
+
+//  QHash<QSGNode *, QSGSoftwareRenderableNode *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSGNode_ptr_QSGSoftwareRenderableNode_ptr(
+    QHash<QSGNode *, QSGSoftwareRenderableNode *> *self) {
+  delete self;
+}

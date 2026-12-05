@@ -81,12 +81,13 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   'regenerate', 'updateParticles', 'handleEndNodeChanged', 'perEmitterData'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
   Qt's QQuick3DParticleModelBlendParticle that Python can read are
-  attributes, 19 in all: 'm_centerData', 'm_randomParticles',
-  'n_noPerEmitterData', 'm_nextEmitterIndex', 'm_delegate', 'm_model',
-  'm_modelGeometry', 'm_endNode', 'm_endNodePosition', 'm_endNodeRotation',
-  'm_endNodeScale', 'm_endRotationMatrix', 'm_particleCount',
-  'm_modelBlendMode', 'm_endTime', 'm_dataChanged', 'm_emitMode',
-  'm_activationNode', 'm_maxTriangleRadius'; see the section 'NAMESPACE'.
+  attributes, 20 in all: 'm_triangleParticleData', 'm_centerData',
+  'm_randomParticles', 'n_noPerEmitterData', 'm_nextEmitterIndex',
+  'm_delegate', 'm_model', 'm_modelGeometry', 'm_endNode',
+  'm_endNodePosition', 'm_endNodeRotation', 'm_endNodeScale',
+  'm_endRotationMatrix', 'm_particleCount', 'm_modelBlendMode', 'm_endTime',
+  'm_dataChanged', 'm_emitMode', 'm_activationNode', 'm_maxTriangleRadius';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,11 +101,6 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     'QQuick3DParticleModelBlendParticle::~QQuick3DParticleModelBlendParticle(
     )': the destructor: Python never removes a C++
     QQuick3DParticleModelBlendParticle.
-  - Qt's 'reads the data member QVector<TriangleParticleData>
-    QQuick3DParticleModelBlendParticle::m_triangleParticleData': a list of
-    'QQuick3DParticleModelBlendParticle::TriangleParticleData', whose class
-    has no rituals of that list, so its cute class makes no kind of list of
-    it.
 
   What has no ritual
   ------------------
@@ -381,7 +377,8 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDat'
-              'aC1Ev'))
+              'aC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -413,7 +410,9 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDat'
-              'aC1ERKS0_', self._valueOf(other)))
+              'aC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -818,7 +817,8 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParti'
-              'cleDataC1Ev'))
+              'cleDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -851,7 +851,9 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN34QQuick3DParticleModelBlendParticle20TriangleParti'
-              'cleDataC1ERKS0_', self._valueOf(other)))
+              'cleDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,6 +874,20 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DParticleModelBlendParticle::TriangleParticleData>':
+  #  the list of QQuick3DParticleModelBlendParticle::TriangleParticleData,
+  #  which 'QList[TriangleParticleData]' gives. It is made here, so that
+  #  there is one as soon as there can be a
+  #  QQuick3DParticleModelBlendParticle::TriangleParticleData.
+  QList.createSpecialization(
+      TriangleParticleData, 'value',
+      make='ritual_list_make_QQuick3DParticleModelBlendParticle__TriangleParticleData',
+      add='ritual_list_add_QQuick3DParticleModelBlendParticle__TriangleParticleData',
+      size='ritual_list_size_QQuick3DParticleModelBlendParticle__TriangleParticleData',
+      at='ritual_list_at_QQuick3DParticleModelBlendParticle__TriangleParticleData',
+      drop='ritual_list_drop_QQuick3DParticleModelBlendParticle__TriangleParticleData',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -920,7 +936,8 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN34QQuick3DParticleModelBlendParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -959,6 +976,7 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_triangleParticleData = Field()
   m_centerData = Field()
   m_randomParticles = Field()
   n_noPerEmitterData = Field()
@@ -984,6 +1002,24 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_triangleParticleData.GET
+  def _getM_triangleParticleData(self) -> QList[TriangleParticleData]:
+    """
+    Reads Qt's data member
+    'QVector<QQuick3DParticleModelBlendParticle::TriangleParticleData>
+    QQuick3DParticleModelBlendParticle::m_triangleParticleData' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DParticleModelBlendParticle. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector<TriangleParticleData>
+    #      QQuick3DParticleModelBlendParticle::m_triangleParticleData
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle22m_triangleParticl'
+        'eData',
+    )
+    return QList[QQuick3DParticleModelBlendParticle.TriangleParticleData]._cuteInside(address, self)
 
   @m_centerData.GET
   def _getM_centerData(self) -> QList[QVector3D]:
@@ -1526,6 +1562,30 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_triangleParticleData.SET
+  def _setM_triangleParticleData(
+      self,
+      value: QList[TriangleParticleData],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QVector<QQuick3DParticleModelBlendParticle::TriangleParticleData>
+    QQuick3DParticleModelBlendParticle::m_triangleParticleData'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleModelBlendParticle.TriangleParticleData](value)
+    if not isinstance(value, QList[QQuick3DParticleModelBlendParticle.TriangleParticleData]):
+      raise TypeException(
+          'm_triangleParticleData', value, QList[QQuick3DParticleModelBlendParticle.TriangleParticleData])
+    #  writes the data member QVector<TriangleParticleData>
+    #      QQuick3DParticleModelBlendParticle::m_triangleParticleData
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle22m_triangleParticl'
+        'eData',
+        self._valueOf(value),
+    )
 
   @m_centerData.SET
   def _setM_centerData(self, value: QList[QVector3D]) -> None:
@@ -2095,7 +2155,9 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
         QQuick3DParticleModelBlendParticle, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN34QQuick3DParticleModelBlendParticleC1EP12QQuick3DNod'
-            'e', self._addressOf(parent)))
+            'e',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

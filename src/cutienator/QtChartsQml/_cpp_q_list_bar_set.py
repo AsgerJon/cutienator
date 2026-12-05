@@ -156,7 +156,8 @@ class CppQListBarSet(CuteMixin, metaclass=MetaCute):
     """
     #  CppQListBarSet::CppQListBarSet()
     self._noteCreation(CppQListBarSet, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN14CppQListBarSetC1Ev'))
+        'QtChartsQml', 'ritual_ZN14CppQListBarSetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQListBarSet) -> None:
@@ -176,7 +177,8 @@ class CppQListBarSet(CuteMixin, metaclass=MetaCute):
     #  CppQListBarSet::CppQListBarSet(const CppQListBarSet &other)
     self._noteCreation(CppQListBarSet, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN14CppQListBarSetC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

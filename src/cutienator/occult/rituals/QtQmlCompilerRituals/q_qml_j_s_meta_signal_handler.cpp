@@ -65,3 +65,78 @@ void ritual_set_23QQmlJSMetaSignalHandler11isMultiline(
     bool value) {
   self->isMultiline = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>:
+//      QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>()
+extern "C" Q_DECL_EXPORT
+QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *ritual_map_make_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler() {
+  return new QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>();
+}
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
+    QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self,
+    const QQmlJS::SourceLocation *key,
+    const QQmlJSMetaSignalHandler *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
+    const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self) {
+  return self->size();
+}
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_map_key_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
+    const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self,
+    long long index) {
+  return new QQmlJS::SourceLocation(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaSignalHandler *ritual_map_value_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
+    const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self,
+    long long index) {
+  return new QQmlJSMetaSignalHandler(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>: contains(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
+    const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self,
+    const QQmlJS::SourceLocation *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaSignalHandler *ritual_map_get_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
+    const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self,
+    const QQmlJS::SourceLocation *key) {
+  return new QQmlJSMetaSignalHandler(self->value(*key));
+}
+
+//  QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
+    QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self) {
+  delete self;
+}

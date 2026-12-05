@@ -124,8 +124,9 @@ class QQuickLayerItem(CuteMixin, metaclass=MetaCute):
     #  QString QQuickLayerItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLottieVectorImageHelpers',
-        'ritual_ZN15QQuickLayerItem2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN15QQuickLayerItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,7 +276,8 @@ class QQuickLayerItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickLayerItem, lambda: Rituals.callFrom(
         'QtLottieVectorImageHelpers',
         'ritual_ZN15QQuickLayerItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

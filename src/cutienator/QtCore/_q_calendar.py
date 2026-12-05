@@ -268,7 +268,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       """
       #  QCalendar::SystemId::SystemId(size_t i)
       self._noteCreation(QCalendar.SystemId, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1Em', i))
+          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1Em', i,
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -280,7 +281,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       """
       #  QCalendar::SystemId::SystemId()
       self._noteCreation(QCalendar.SystemId, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1Ev'))
+          'QtCore', 'ritual_ZN9QCalendar8SystemIdC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCalendar.SystemId) -> None:
@@ -300,7 +302,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       #  QCalendar::SystemId::SystemId(const QCalendar::SystemId &other)
       self._noteCreation(QCalendar.SystemId, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN9QCalendar8SystemIdC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,7 +517,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       """
       #  QCalendar::YearMonthDay::YearMonthDay()
       self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1Ev'))
+          'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1Ev',
+      ))
 
     @overload(int)
     @overload(int, int)
@@ -542,7 +546,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       """
       #  QCalendar::YearMonthDay::YearMonthDay(int y, int m, int d)
       self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1Eiii', y, m, d))
+          'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1Eiii', y, m, d,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCalendar.YearMonthDay) -> None:
@@ -565,7 +570,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QCalendar.YearMonthDay, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN9QCalendar12YearMonthDayC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,7 +612,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QCalendar::availableCalendars()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCalendar18availableCalendarsEv')
+        'QtCore', 'ritual_ZN9QCalendar18availableCalendarsEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1267,7 +1274,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendar::QCalendar()
     self._noteCreation(QCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCalendarC1Ev'))
+        'QtCore', 'ritual_ZN9QCalendarC1Ev',
+    ))
 
   @overload(System)
   def __init__(self, system: System) -> None:
@@ -1285,7 +1293,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendar::QCalendar(System system)
     self._noteCreation(QCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCalendarC1ENS_6SystemE', system.value))
+        'QtCore', 'ritual_ZN9QCalendarC1ENS_6SystemE', system.value,
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -1303,7 +1312,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendar::QCalendar(QAnyStringView name)
     self._noteCreation(QCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCalendarC1E14QAnyStringView', name))
+        'QtCore', 'ritual_ZN9QCalendarC1E14QAnyStringView', name,
+    ))
 
   @overload(SystemId)
   def __init__(self, id: SystemId) -> None:
@@ -1322,7 +1332,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendar::QCalendar(SystemId id)
     self._noteCreation(QCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCalendarC1ENS_8SystemIdE', self._valueOf(id)))
+        'QtCore', 'ritual_ZN9QCalendarC1ENS_8SystemIdE', self._valueOf(id),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCalendar) -> None:
@@ -1341,7 +1352,8 @@ class QCalendar(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendar::QCalendar(const QCalendar &other)
     self._noteCreation(QCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCalendarC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QCalendarC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

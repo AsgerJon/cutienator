@@ -161,7 +161,8 @@ class QFileSystemWatcherPathKey(QString):
     """
     #  QFileSystemWatcherPathKey::QFileSystemWatcherPathKey()
     self._noteCreation(QFileSystemWatcherPathKey, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QFileSystemWatcherPathKeyC1Ev'))
+        'QtCore', 'ritual_ZN25QFileSystemWatcherPathKeyC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, other: str) -> None:
@@ -182,8 +183,8 @@ class QFileSystemWatcherPathKey(QString):
     #  QFileSystemWatcherPathKey::QFileSystemWatcherPathKey(const QString
     #      &other)
     self._noteCreation(QFileSystemWatcherPathKey, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QFileSystemWatcherPathKeyC1ERK7QString',
-        other))
+        'QtCore', 'ritual_ZN25QFileSystemWatcherPathKeyC1ERK7QString', other,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFileSystemWatcherPathKey) -> None:
@@ -206,7 +207,8 @@ class QFileSystemWatcherPathKey(QString):
     #      QFileSystemWatcherPathKey &other)
     self._noteCreation(QFileSystemWatcherPathKey, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN25QFileSystemWatcherPathKeyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

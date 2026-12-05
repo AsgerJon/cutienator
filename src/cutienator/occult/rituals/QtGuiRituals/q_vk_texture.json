@@ -42,6 +42,7 @@
     "ritual_set_10QVkTexture10generation": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN10QVkTexture6createEv": ["bool", "address"]
+    "ritual_ZN10QVkTexture6createEv": ["bool", "address"],
+    "ritual_drop_QVkTexture__VkImageView": ["nothing", "address"]
   }
 }

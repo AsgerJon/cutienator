@@ -61,6 +61,10 @@
     "ritual_get_18QDockWidgetPrivate7resizer": ["address", "address"],
     "ritual_set_18QDockWidgetPrivate7resizer": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18QDockWidgetPrivate13updateButtonsEv": ["nothing", "address"],
+    "ritual_ZN18QDockWidgetPrivate21mouseDoubleClickEventEP11QMouseEvent": [
+      "bool", "address", "address"
     ]
   }
 }

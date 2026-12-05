@@ -205,7 +205,8 @@ class QQuickAttachedPropertyPropagatorTarget(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickAttachedPropertyPropagatorTarget, lambda: Rituals.callFrom(
             'QtQuick',
-            'ritual_ZN38QQuickAttachedPropertyPropagatorTargetC1Ev'))
+            'ritual_ZN38QQuickAttachedPropertyPropagatorTargetC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

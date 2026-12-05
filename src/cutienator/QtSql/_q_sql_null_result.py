@@ -248,7 +248,8 @@ class QSqlNullResult(QSqlResult):
     #  QSqlNullResult::QSqlNullResult(const QSqlDriver *d)
     self._noteCreation(QSqlNullResult, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN14QSqlNullResultC1EPK10QSqlDriver',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

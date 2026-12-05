@@ -138,7 +138,8 @@ class QAxisAccumulator(Qt3DCore.QComponent):
     #      int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput16QAxisAccumulator2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,7 +386,8 @@ class QAxisAccumulator(Qt3DCore.QComponent):
     self._noteCreation(QAxisAccumulator, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput16QAxisAccumulatorC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -170,7 +170,8 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     #      n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN23QPlatformSurfaceCapture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

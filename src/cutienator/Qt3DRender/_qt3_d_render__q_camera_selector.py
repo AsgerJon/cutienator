@@ -122,7 +122,8 @@ class QCameraSelector(Qt3DRender.QFrameGraphNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender15QCameraSelector2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +259,8 @@ class QCameraSelector(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QCameraSelector, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QCameraSelectorC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QCameraSelectorPrivate'])
   @overload(WAIT['Qt3DRender.QCameraSelectorPrivate'], Qt3DCore.QNode)
@@ -292,8 +294,9 @@ class QCameraSelector(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QCameraSelector, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender15QCameraSelectorC1ERNS_22QCameraSelectorPriv'
-        'ateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'ateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -231,7 +231,8 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickProfilerData::QQuickProfilerData()
     self._noteCreation(QQuickProfilerData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1Ev'))
+        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1Ev',
+    ))
 
   @overload(int, int, int, QUrl)
   @overload(int, int, int, QUrl, int)
@@ -289,8 +290,10 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
     #      int detailType, const QUrl &url, int x, int y, int framerate, int
     #      count)
     self._noteCreation(QQuickProfilerData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1ExiiRK4QUrliiii', time,
-        messageType, detailType, self._valueOf(url), x, y, framerate, count))
+        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1ExiiRK4QUrliiii',
+        time, messageType, detailType, self._valueOf(url), x, y, framerate,
+        count,
+    ))
 
   @overload(int, int, int)
   @overload(int, int, int, int)
@@ -339,9 +342,10 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
     #      int detailType, int framerateOrInputType, int countOrInputA, int
     #      threadIdOrInputB)
     self._noteCreation(QQuickProfilerData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1Exiiiii', time,
-        messageType, detailType, framerateOrInputType, countOrInputA,
-        threadIdOrInputB))
+        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1Exiiiii',
+        time, messageType, detailType, framerateOrInputType, countOrInputA,
+        threadIdOrInputB,
+    ))
 
   @overload(int, int, int, int, int, int, int, int)
   def __init__(
@@ -395,8 +399,9 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
     #      int detailType, qint64 d1, qint64 d2, qint64 d3, qint64 d4, qint64
     #      d5)
     self._noteCreation(QQuickProfilerData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1Exiixxxxx', time,
-        messageType, detailType, d1, d2, d3, d4, d5))
+        'QtQuick', 'ritual_ZN18QQuickProfilerDataC1Exiixxxxx',
+        time, messageType, detailType, d1, d2, d3, d4, d5,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickProfilerData) -> None:
@@ -419,7 +424,8 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickProfilerData, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickProfilerDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,7 +451,7 @@ class QQuickProfilerData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickProfilerData>': the list of QQuickProfilerData, which
 #  'QList[QQuickProfilerData]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuickProfilerData.
-QList.createKind(
+QList.createSpecialization(
     QQuickProfilerData, 'value',
     make='ritual_list_make_QQuickProfilerData',
     add='ritual_list_add_QQuickProfilerData',

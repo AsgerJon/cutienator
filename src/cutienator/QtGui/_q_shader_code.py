@@ -16,6 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -270,7 +271,8 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderCode::QShaderCode()
     self._noteCreation(QShaderCode, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QShaderCodeC1Ev'))
+        'QtGui', 'ritual_ZN11QShaderCodeC1Ev',
+    ))
 
   @overload(QByteArray)
   @overload(QByteArray, QByteArray)
@@ -303,7 +305,8 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
       entry = QByteArray()
     self._noteCreation(QShaderCode, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QShaderCodeC1ERK10QByteArrayS2_',
-        self._valueOf(code), self._valueOf(entry)))
+        self._valueOf(code), self._valueOf(entry),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderCode) -> None:
@@ -322,7 +325,8 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderCode::QShaderCode(const QShaderCode &other)
     self._noteCreation(QShaderCode, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QShaderCodeC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QShaderCodeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,3 +347,21 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QMap<QShaderKey, QShaderCode>', which 'QMap[QShaderKey,
+#  QShaderCode]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from . import QShaderKey
+QMap.createSpecialization(
+    QShaderKey, QShaderCode, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QMap_QShaderKey_QShaderCode',
+    put='ritual_map_put_QMap_QShaderKey_QShaderCode',
+    size='ritual_map_size_QMap_QShaderKey_QShaderCode',
+    key='ritual_map_key_QMap_QShaderKey_QShaderCode',
+    value='ritual_map_value_QMap_QShaderKey_QShaderCode',
+    has='ritual_map_has_QMap_QShaderKey_QShaderCode',
+    get='ritual_map_get_QMap_QShaderKey_QShaderCode',
+    drop='ritual_map_drop_QMap_QShaderKey_QShaderCode',
+)

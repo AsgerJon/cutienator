@@ -500,7 +500,8 @@ class QRasterPaintEngine(QPaintEngineEx):
     #  QRasterPaintEngine::QRasterPaintEngine(QPaintDevice *device)
     self._noteCreation(QRasterPaintEngine, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QRasterPaintEngineC1EP12QPaintDevice',
-        self._addressOf(device, 'QPaintDevice')))
+        self._addressOf(device, 'QPaintDevice'),
+    ))
 
   @overload(QRasterPaintEnginePrivate, QPaintDevice)
   @overload(QRasterPaintEnginePrivate, NoneType)
@@ -533,8 +534,9 @@ class QRasterPaintEngine(QPaintEngineEx):
     self._noteCreation(QRasterPaintEngine, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QRasterPaintEngineC1ER25QRasterPaintEnginePrivateP12QPa'
-        'intDevice', self._addressOf(d),
-        self._addressOf(device, 'QPaintDevice')))
+        'intDevice',
+        self._addressOf(d), self._addressOf(device, 'QPaintDevice'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

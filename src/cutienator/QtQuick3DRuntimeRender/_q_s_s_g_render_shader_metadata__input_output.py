@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGShaderGeneratorStage
 
 
@@ -102,7 +103,9 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     return QSSGShaderGeneratorStage(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata11InputOutput15stageFromStringE'
-        'RK7QString', stage))
+        'RK7QString',
+        stage,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,7 +305,8 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderShaderMetadata::InputOutput::InputOutput()
     self._noteCreation(InputOutput, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1Ev'))
+        'ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: InputOutput) -> None:
@@ -327,7 +331,8 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     self._noteCreation(InputOutput, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,3 +353,17 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGRenderShaderMetadata::InputOutput>': the list of
+#  QSSGRenderShaderMetadata::InputOutput, which 'QList[InputOutput]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  QSSGRenderShaderMetadata::InputOutput.
+QList.createSpecialization(
+    InputOutput, 'value',
+    make='ritual_list_make_QSSGRenderShaderMetadata__InputOutput',
+    add='ritual_list_add_QSSGRenderShaderMetadata__InputOutput',
+    size='ritual_list_size_QSSGRenderShaderMetadata__InputOutput',
+    at='ritual_list_at_QSSGRenderShaderMetadata__InputOutput',
+    drop='ritual_list_drop_QSSGRenderShaderMetadata__InputOutput',
+)

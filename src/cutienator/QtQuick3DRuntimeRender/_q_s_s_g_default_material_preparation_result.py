@@ -286,7 +286,8 @@ class QSSGDefaultMaterialPreparationResult(CuteMixin, metaclass=MetaCute):
         QSSGDefaultMaterialPreparationResult, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN36QSSGDefaultMaterialPreparationResultC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

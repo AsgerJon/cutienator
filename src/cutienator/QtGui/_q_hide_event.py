@@ -161,7 +161,8 @@ class QHideEvent(QEvent):
     """
     #  QHideEvent::QHideEvent(const QHideEvent &a0)
     self._noteCreation(QHideEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QHideEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN10QHideEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -173,7 +174,8 @@ class QHideEvent(QEvent):
     """
     #  QHideEvent::QHideEvent()
     self._noteCreation(QHideEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QHideEventC1Ev'))
+        'QtGui', 'ritual_ZN10QHideEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

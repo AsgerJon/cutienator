@@ -121,7 +121,8 @@ class QPickingProxy(Qt3DCore.QBoundingVolume):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QPickingProxy2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,7 +210,8 @@ class QPickingProxy(Qt3DCore.QBoundingVolume):
     self._noteCreation(QPickingProxy, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QPickingProxyC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QPickingProxyPrivate'])
   @overload(WAIT['Qt3DRender.QPickingProxyPrivate'], Qt3DCore.QNode)
@@ -243,7 +245,9 @@ class QPickingProxy(Qt3DCore.QBoundingVolume):
     self._noteCreation(QPickingProxy, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QPickingProxyC1ERNS_20QPickingProxyPrivateE'
-        'PN8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'PN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

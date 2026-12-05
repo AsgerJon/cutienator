@@ -93,6 +93,13 @@
     ],
     "ritual_drop_QFileSystemMetaData__QFile_Permissions": [
       "nothing", "address"
+    ],
+    "ritual_ZNK19QFileSystemMetaData11permissionsEv": ["int", "address"],
+    "ritual_ZNK19QFileSystemMetaData8fileTimeEN11QFileDevice8FileTimeE": [
+      "address", "address", "int"
+    ],
+    "ritual_ZN19QFileSystemMetaData14fillFromDirEntERK6dirent": [
+      "nothing", "address", "address"
     ]
   }
 }

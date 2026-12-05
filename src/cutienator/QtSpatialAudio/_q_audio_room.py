@@ -179,7 +179,8 @@ class QAudioRoom(QObject):
     #  QString QAudioRoom::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN10QAudioRoom2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -541,7 +542,8 @@ class QAudioRoom(QObject):
     #  QAudioRoom::QAudioRoom(QAudioEngine *engine)
     self._noteCreation(QAudioRoom, lambda: Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN10QAudioRoomC1EP12QAudioEngine',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

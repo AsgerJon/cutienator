@@ -146,7 +146,8 @@ class QSvgDummyNode(QSvgNode):
     """
     #  QSvgDummyNode::QSvgDummyNode()
     self._noteCreation(QSvgDummyNode, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN13QSvgDummyNodeC1Ev'))
+        'QtSvg', 'ritual_ZN13QSvgDummyNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

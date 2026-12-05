@@ -151,7 +151,8 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal23QDesignerPropertyEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

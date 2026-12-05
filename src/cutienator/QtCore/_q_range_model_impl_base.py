@@ -174,7 +174,8 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase17getImplementationEP11QRangeModel',
-        CuteMixin._addressOf(model))
+        CuteMixin._addressOf(model),
+    )
     return QRangeModelImplBase._cuteAt(address)
 
   @staticmethod
@@ -219,8 +220,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase11compareDataERK8QVariantS2_PK9QColl'
-        'ator', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
-        CuteMixin._addressOf(collator))
+        'ator',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+        CuteMixin._addressOf(collator),
+    )
     return Qt.weak_ordering._cuteOwning(address)
 
   @staticmethod
@@ -260,8 +263,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase22roleNamesForMetaObjectERK18QAbstra'
-        'ctItemModelRK11QMetaObject', CuteMixin._addressOf(model),
-        CuteMixin._valueOf(metaObject, 'QMetaObject'))
+        'ctItemModelRK11QMetaObject',
+        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject,
+        'QMetaObject'),
+    )
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -282,7 +287,8 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     """
     #  QHash<int, QByteArray> QRangeModelImplBase::roleNamesForSimpleType()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QRangeModelImplBase22roleNamesForSimpleTypeEv')
+        'QtCore', 'ritual_ZN19QRangeModelImplBase22roleNamesForSimpleTypeEv',
+    )
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -322,8 +328,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase14rolePropertiesERK18QAbstractItemMo'
-        'delRK11QMetaObject', CuteMixin._addressOf(model),
-        CuteMixin._valueOf(metaObject, 'QMetaObject'))
+        'delRK11QMetaObject',
+        CuteMixin._addressOf(model), CuteMixin._valueOf(metaObject,
+        'QMetaObject'),
+    )
     from . import QMetaProperty
     return QHash[int, QMetaProperty]._cuteOwning(address)
 
@@ -355,7 +363,8 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase16columnPropertiesERK11QMetaObject',
-        CuteMixin._valueOf(metaObject, 'QMetaObject'))
+        CuteMixin._valueOf(metaObject, 'QMetaObject'),
+    )
     from . import QMetaProperty
     return QHash[int, QMetaProperty]._cuteOwning(address)
 
@@ -414,9 +423,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN19QRangeModelImplBase15connectPropertyERK11QModelIndexPK7'
         'QObjectPN18QRangeModelDetails18AutoConnectContextEiRK13QMetaProper'
-        'ty', CuteMixin._valueOf(index),
-        CuteMixin._addressOf(item, 'QObject'), CuteMixin._addressOf(context),
-        role, CuteMixin._valueOf(property))
+        'ty',
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._addressOf(context), role, CuteMixin._valueOf(property),
+    )
 
   @staticmethod
   @overload(
@@ -475,9 +485,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN19QRangeModelImplBase20connectPropertyConstERK11QModelInd'
         'exPK7QObjectPN18QRangeModelDetails18AutoConnectContextEiRK13QMetaP'
-        'roperty', CuteMixin._valueOf(index),
-        CuteMixin._addressOf(item, 'QObject'), CuteMixin._addressOf(context),
-        role, CuteMixin._valueOf(property))
+        'roperty',
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._addressOf(context), role, CuteMixin._valueOf(property),
+    )
 
   @staticmethod
   @overload(
@@ -531,9 +542,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN19QRangeModelImplBase17connectPropertiesERK11QModelIndexP'
         'K7QObjectPN18QRangeModelDetails18AutoConnectContextERK5QHashIi13QM'
-        'etaPropertyE', CuteMixin._valueOf(index),
-        CuteMixin._addressOf(item, 'QObject'), CuteMixin._addressOf(context),
-        CuteMixin._valueOf(properties))
+        'etaPropertyE',
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._addressOf(context), CuteMixin._valueOf(properties),
+    )
 
   @staticmethod
   @overload(
@@ -589,9 +601,10 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN19QRangeModelImplBase22connectPropertiesConstERK11QModelI'
         'ndexPK7QObjectPN18QRangeModelDetails18AutoConnectContextERK5QHashI'
-        'i13QMetaPropertyE', CuteMixin._valueOf(index),
-        CuteMixin._addressOf(item, 'QObject'), CuteMixin._addressOf(context),
-        CuteMixin._valueOf(properties))
+        'i13QMetaPropertyE',
+        CuteMixin._valueOf(index), CuteMixin._addressOf(item, 'QObject'),
+        CuteMixin._addressOf(context), CuteMixin._valueOf(properties),
+    )
 
   @staticmethod
   @overload(QVariant, Qt.MatchFlags)
@@ -624,7 +637,9 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase17convertMatchValueERK8QVariant6QFla'
-        'gsIN2Qt9MatchFlagEE', CuteMixin._valueOf(value), flags.value)
+        'gsIN2Qt9MatchFlagEE',
+        CuteMixin._valueOf(value), flags.value,
+    )
     from . import QVariant
     return QVariant._cuteOwning(address)
 
@@ -660,8 +675,9 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase10matchValueERK7QStringRK8QVariant6Q'
-        'FlagsIN2Qt9MatchFlagEE', itemData, CuteMixin._valueOf(value),
-        flags.value)
+        'FlagsIN2Qt9MatchFlagEE',
+        itemData, CuteMixin._valueOf(value), flags.value,
+    )
 
   @staticmethod
   @overload(QVariant, QVariant, Qt.MatchFlags)
@@ -696,8 +712,9 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QRangeModelImplBase10matchValueERK8QVariantS2_6QFlagsIN'
-        '2Qt9MatchFlagEE', CuteMixin._valueOf(itemData),
-        CuteMixin._valueOf(value), flags.value)
+        '2Qt9MatchFlagEE',
+        CuteMixin._valueOf(itemData), CuteMixin._valueOf(value), flags.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -929,7 +946,8 @@ class QRangeModelImplBase(CuteMixin, metaclass=MetaCute):
     #  QRangeModelImplBase::QRangeModelImplBase(QRangeModel *itemModel)
     self._noteCreation(QRangeModelImplBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QRangeModelImplBaseC1EP11QRangeModel',
-        self._addressOf(itemModel)))
+        self._addressOf(itemModel),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

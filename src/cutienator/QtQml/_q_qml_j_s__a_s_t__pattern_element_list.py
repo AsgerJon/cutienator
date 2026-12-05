@@ -341,8 +341,10 @@ class PatternElementList(QQmlJS.AST.Node):
     self._noteCreation(PatternElementList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST18PatternElementListC1EPNS0_7ElisionEPNS0_14Pa'
-        'tternElementE', self._addressOf(pool), self._addressOf(elision),
-        self._addressOf(element)))
+        'tternElementE',
+        self._addressOf(pool), self._addressOf(elision),
+        self._addressOf(element),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

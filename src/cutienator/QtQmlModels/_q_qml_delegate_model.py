@@ -178,7 +178,8 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     #  QString QQmlDelegateModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN17QQmlDelegateModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -212,7 +213,8 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN17QQmlDelegateModel21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQmlDelegateModelAttached
     return QQmlDelegateModelAttached._cuteAt(address)
 
@@ -696,7 +698,8 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     """
     #  QQmlDelegateModel::QQmlDelegateModel()
     self._noteCreation(QQmlDelegateModel, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN17QQmlDelegateModelC1Ev'))
+        'QtQmlModels', 'ritual_ZN17QQmlDelegateModelC1Ev',
+    ))
 
   @overload(QQmlContext)
   @overload(NoneType)
@@ -732,7 +735,8 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     self._noteCreation(QQmlDelegateModel, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN17QQmlDelegateModelC1EP11QQmlContextP7QObject',
-        self._addressOf(ctxt), self._addressOf(parent, 'QObject')))
+        self._addressOf(ctxt), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

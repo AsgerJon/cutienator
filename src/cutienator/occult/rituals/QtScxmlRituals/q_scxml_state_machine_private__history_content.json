@@ -17,6 +17,12 @@
     ],
     "ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate14HistoryContent7storage": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate14HistoryContent7storage": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -70,6 +70,13 @@
     "ritual_list_add_QGeoCoordinate": ["nothing", "address", "address"],
     "ritual_list_size_QGeoCoordinate": ["long long", "address"],
     "ritual_list_at_QGeoCoordinate": ["address", "address", "long long"],
-    "ritual_list_drop_QGeoCoordinate": ["nothing", "address"]
+    "ritual_list_drop_QGeoCoordinate": ["nothing", "address"],
+    "ritual_list_make_QList_QGeoCoordinate": ["address"],
+    "ritual_list_add_QList_QGeoCoordinate": ["nothing", "address", "address"],
+    "ritual_list_size_QList_QGeoCoordinate": ["long long", "address"],
+    "ritual_list_at_QList_QGeoCoordinate": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QList_QGeoCoordinate": ["nothing", "address"]
   }
 }

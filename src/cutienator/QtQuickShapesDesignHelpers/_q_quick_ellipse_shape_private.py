@@ -423,7 +423,8 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.callFrom(
               'QtQuickShapesDesignHelpers',
-              'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1Ev'))
+              'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -452,7 +453,8 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
           QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.callFrom(
               'QtQuickShapesDesignHelpers',
               'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -659,8 +661,8 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
           QQuickEllipseShapePrivate.RoundedCornerArray,
           lambda: Rituals.callFrom(
               'QtQuickShapesDesignHelpers',
-              'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1E'
-              'v'))
+              'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -692,7 +694,9 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuickShapesDesignHelpers',
               'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1ER'
-              'KS0_', self._valueOf(other)))
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -958,7 +962,8 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickEllipseShapePrivate::QQuickEllipseShapePrivate()
     self._noteCreation(QQuickEllipseShapePrivate, lambda: Rituals.callFrom(
         'QtQuickShapesDesignHelpers',
-        'ritual_ZN25QQuickEllipseShapePrivateC1Ev'))
+        'ritual_ZN25QQuickEllipseShapePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

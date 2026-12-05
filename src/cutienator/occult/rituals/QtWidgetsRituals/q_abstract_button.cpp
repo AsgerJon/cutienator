@@ -1611,3 +1611,78 @@ void ritual_list_drop_QAbstractButton_ptr(QList<QAbstractButton *> *self) {
 
 #endif  // QT_CONFIG(abstractbutton)
 #endif  // QT_CONFIG(abstractbutton)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(abstractbutton)
+#if QT_CONFIG(abstractbutton)
+
+//  QHash<QAbstractButton *, int>: QHash<QAbstractButton *, int>()
+extern "C" Q_DECL_EXPORT
+QHash<QAbstractButton *, int> *ritual_map_make_QHash_QAbstractButton_ptr_int() {
+  return new QHash<QAbstractButton *, int>();
+}
+
+//  QHash<QAbstractButton *, int>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QAbstractButton_ptr_int(
+    QHash<QAbstractButton *, int> *self,
+    QAbstractButton *key,
+    int value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAbstractButton *, int>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QAbstractButton_ptr_int(
+    const QHash<QAbstractButton *, int> *self) {
+  return self->size();
+}
+
+//  QHash<QAbstractButton *, int>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAbstractButton *ritual_map_key_QHash_QAbstractButton_ptr_int(
+    const QHash<QAbstractButton *, int> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAbstractButton *, int>: the value at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_value_QHash_QAbstractButton_ptr_int(
+    const QHash<QAbstractButton *, int> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAbstractButton *, int>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QAbstractButton_ptr_int(
+    const QHash<QAbstractButton *, int> *self,
+    QAbstractButton *key) {
+  return self->contains(key);
+}
+
+//  QHash<QAbstractButton *, int>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+int ritual_map_get_QHash_QAbstractButton_ptr_int(
+    const QHash<QAbstractButton *, int> *self,
+    QAbstractButton *key) {
+  return self->value(key);
+}
+
+//  QHash<QAbstractButton *, int>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QAbstractButton_ptr_int(
+    QHash<QAbstractButton *, int> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(abstractbutton)
+#endif  // QT_CONFIG(abstractbutton)

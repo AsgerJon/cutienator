@@ -400,7 +400,8 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLPixelTransferOptions::QOpenGLPixelTransferOptions()
     self._noteCreation(QOpenGLPixelTransferOptions, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN27QOpenGLPixelTransferOptionsC1Ev'))
+        'QtOpenGL', 'ritual_ZN27QOpenGLPixelTransferOptionsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpenGLPixelTransferOptions) -> None:
@@ -423,7 +424,8 @@ class QOpenGLPixelTransferOptions(CuteMixin, metaclass=MetaCute):
     #      QOpenGLPixelTransferOptions &a0)
     self._noteCreation(QOpenGLPixelTransferOptions, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN27QOpenGLPixelTransferOptionsC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

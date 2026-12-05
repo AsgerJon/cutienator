@@ -130,7 +130,8 @@ class QHelpFilterSettingsWidget(QWidget):
     #      int n)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN25QHelpFilterSettingsWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +294,8 @@ class QHelpFilterSettingsWidget(QWidget):
     #  QHelpFilterSettingsWidget::QHelpFilterSettingsWidget(QWidget *parent)
     self._noteCreation(QHelpFilterSettingsWidget, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN25QHelpFilterSettingsWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

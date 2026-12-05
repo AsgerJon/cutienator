@@ -795,8 +795,9 @@ class QStyle(QObject):
     """
     #  QString QStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN6QStyle2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN6QStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(Qt.LayoutDirection, QRect, QRect)
@@ -835,7 +836,8 @@ class QStyle(QObject):
         'QtWidgets',
         'ritual_ZN6QStyle10visualRectEN2Qt15LayoutDirectionERK5QRectS4_',
         direction.value, CuteMixin._valueOf(boundingRect),
-        CuteMixin._valueOf(logicalRect))
+        CuteMixin._valueOf(logicalRect),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -877,7 +879,8 @@ class QStyle(QObject):
         'QtWidgets',
         'ritual_ZN6QStyle9visualPosEN2Qt15LayoutDirectionERK5QRectRK6QPoint',
         direction.value, CuteMixin._valueOf(boundingRect),
-        CuteMixin._valueOf(logicalPos))
+        CuteMixin._valueOf(logicalPos),
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -919,8 +922,9 @@ class QStyle(QObject):
     #  int QStyle::sliderPositionFromValue(int min, int max, int val, int
     #      space, bool upsideDown)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN6QStyle23sliderPositionFromValueEiiiib', min,
-        max, val, space, upsideDown)
+        'QtWidgets', 'ritual_ZN6QStyle23sliderPositionFromValueEiiiib',
+        min, max, val, space, upsideDown,
+    )
 
   @staticmethod
   @overload(int, int, int, int)
@@ -960,8 +964,9 @@ class QStyle(QObject):
     #  int QStyle::sliderValueFromPosition(int min, int max, int pos, int
     #      space, bool upsideDown)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN6QStyle23sliderValueFromPositionEiiiib', min,
-        max, pos, space, upsideDown)
+        'QtWidgets', 'ritual_ZN6QStyle23sliderValueFromPositionEiiiib',
+        min, max, pos, space, upsideDown,
+    )
 
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment)
@@ -995,7 +1000,9 @@ class QStyle(QObject):
     return Qt.Alignment(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN6QStyle15visualAlignmentEN2Qt15LayoutDirectionE6QFlagsINS'
-        '0_13AlignmentFlagEE', direction.value, alignment.value))
+        '0_13AlignmentFlagEE',
+        direction.value, alignment.value,
+    ))
 
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment, QSize, QRect)
@@ -1037,8 +1044,10 @@ class QStyle(QObject):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN6QStyle11alignedRectEN2Qt15LayoutDirectionE6QFlagsINS0_13'
-        'AlignmentFlagEERK5QSizeRK5QRect', direction.value, alignment.value,
-        CuteMixin._valueOf(size), CuteMixin._valueOf(rectangle))
+        'AlignmentFlagEERK5QSizeRK5QRect',
+        direction.value, alignment.value, CuteMixin._valueOf(size),
+        CuteMixin._valueOf(rectangle),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -2029,7 +2038,8 @@ class QStyle(QObject):
     #  QStyle::QStyle(QStylePrivate &dd)
     self._noteCreation(QStyle, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN6QStyleC1ER13QStylePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -2041,7 +2051,8 @@ class QStyle(QObject):
     """
     #  QStyle::QStyle()
     self._noteCreation(QStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN6QStyleC1Ev'))
+        'QtWidgets', 'ritual_ZN6QStyleC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2424,10 +2435,9 @@ class QStyle(QObject):
     """
 
 
-#  Qt's 'QHash<QString, QStyle *>': the QHash from text to QStyle, which
-#  'QHash[str, QStyle]' gives. It is completed here, in the file of the class
-#  of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QStyle *>', which 'QHash[str, QStyle]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     str, QStyle, 'address',
     make='ritual_map_make_QHash_QString_QStyle_ptr',
     put='ritual_map_put_QHash_QString_QStyle_ptr',
@@ -2437,4 +2447,22 @@ QHash.createKind(
     has='ritual_map_has_QHash_QString_QStyle_ptr',
     get='ritual_map_get_QHash_QString_QStyle_ptr',
     drop='ritual_map_drop_QHash_QString_QStyle_ptr',
+)
+
+
+#  Qt's 'QHash<QStyle::SubControl, QRect>', which 'QHash[QStyle.SubControl,
+#  QRect]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from ..QtCore import QRect
+QHash.createSpecialization(
+    QStyle.SubControl, QRect, 'value',
+    keyCrossing='enum',
+    make='ritual_map_make_QHash_QStyle__SubControl_QRect',
+    put='ritual_map_put_QHash_QStyle__SubControl_QRect',
+    size='ritual_map_size_QHash_QStyle__SubControl_QRect',
+    key='ritual_map_key_QHash_QStyle__SubControl_QRect',
+    value='ritual_map_value_QHash_QStyle__SubControl_QRect',
+    has='ritual_map_has_QHash_QStyle__SubControl_QRect',
+    get='ritual_map_get_QHash_QStyle__SubControl_QRect',
+    drop='ritual_map_drop_QHash_QStyle__SubControl_QRect',
 )

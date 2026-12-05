@@ -196,6 +196,40 @@
     ],
     "ritual_set_23QQuick3DXrSpatialAnchor10m_extent2D": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor17m_roomLayoutUuids": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor17m_roomLayoutUuids": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DXrSpatialAnchor21m_spaceContainerUuids": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DXrSpatialAnchor21m_spaceContainerUuids": [
+      "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": ["address"],
+    "ritual_map_put_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr": [
+      "nothing", "address"
     ]
   }
 }

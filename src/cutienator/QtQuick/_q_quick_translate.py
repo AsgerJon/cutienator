@@ -129,7 +129,8 @@ class QQuickTranslate(QQuickTransform):
     #  QString QQuickTranslate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickTranslate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +266,8 @@ class QQuickTranslate(QQuickTransform):
     #  QQuickTranslate::QQuickTranslate(QObject *parent)
     self._noteCreation(QQuickTranslate, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickTranslateC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

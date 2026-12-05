@@ -625,8 +625,9 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QGeoRoute &lhs, const QGeoRoute &rhs)
     return Rituals.callFrom(
-        'QtLocation', 'ritual_ZeqRK9QGeoRouteS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtLocation', 'ritual_ZeqRK9QGeoRouteS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -653,8 +654,9 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QGeoRoute &lhs, const QGeoRoute &rhs)
     return Rituals.callFrom(
-        'QtLocation', 'ritual_ZneRK9QGeoRouteS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtLocation', 'ritual_ZneRK9QGeoRouteS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -679,7 +681,8 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoRoute::QGeoRoute()
     self._noteCreation(QGeoRoute, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN9QGeoRouteC1Ev'))
+        'QtLocation', 'ritual_ZN9QGeoRouteC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoRoute) -> None:
@@ -698,7 +701,8 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoRoute::QGeoRoute(const QGeoRoute &other)
     self._noteCreation(QGeoRoute, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN9QGeoRouteC1ERKS_', self._valueOf(other)))
+        'QtLocation', 'ritual_ZN9QGeoRouteC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -771,7 +775,7 @@ class QGeoRoute(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGeoRoute>': the list of QGeoRoute, which 'QList[QGeoRoute]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QGeoRoute.
-QList.createKind(
+QList.createSpecialization(
     QGeoRoute, 'value',
     make='ritual_list_make_QGeoRoute',
     add='ritual_list_add_QGeoRoute',

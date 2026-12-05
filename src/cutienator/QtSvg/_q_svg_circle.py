@@ -156,7 +156,8 @@ class QSvgCircle(QSvgEllipse):
     #  QSvgCircle::QSvgCircle(QSvgNode *parent, const QRectF &rect)
     self._noteCreation(QSvgCircle, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN10QSvgCircleC1EP8QSvgNodeRK6QRectF',
-        self._addressOf(parent), self._valueOf(rect)))
+        self._addressOf(parent), self._valueOf(rect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

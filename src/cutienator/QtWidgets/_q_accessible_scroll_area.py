@@ -129,7 +129,8 @@ class QAccessibleScrollArea(QAccessibleAbstractScrollArea):
     #  QAccessibleScrollArea::QAccessibleScrollArea(QWidget *widget)
     self._noteCreation(QAccessibleScrollArea, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QAccessibleScrollAreaC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

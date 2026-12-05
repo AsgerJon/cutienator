@@ -154,7 +154,8 @@ class QQmlFilterCompositor(QQmlFilterBase):
     #  QString QQmlFilterCompositor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN20QQmlFilterCompositor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +333,8 @@ class QQmlFilterCompositor(QQmlFilterBase):
     #  QQmlFilterCompositor::QQmlFilterCompositor(QObject *parent)
     self._noteCreation(QQmlFilterCompositor, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN20QQmlFilterCompositorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlFilterBasePrivate, QObject)
   @overload(QQmlFilterBasePrivate, NoneType)
@@ -367,7 +369,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
     self._noteCreation(QQmlFilterCompositor, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlFilterCompositorC1EP21QQmlFilterBasePrivateP7QObjec'
-        't', self._addressOf(priv), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(priv), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,7 +473,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlFilterCompositor6appendEP16QQmlListPropertyI14QQmlF'
-        'ilterBaseEPS1_', filterComp, CuteMixin._addressOf(filter))
+        'ilterBaseEPS1_',
+        filterComp, CuteMixin._addressOf(filter),
+    )
 
   @overload()
   def count(self) -> int:
@@ -505,7 +511,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlFilterCompositor5countEP16QQmlListPropertyI14QQmlFi'
-        'lterBaseE', filterComp)
+        'lterBaseE',
+        filterComp,
+    )
 
   @overload(int)
   def at(self, index: int) -> Optional[QQmlFilterBase]:
@@ -568,7 +576,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlFilterCompositor2atEP16QQmlListPropertyI14QQmlFilte'
-        'rBaseEx', filterComp, index)
+        'rBaseEx',
+        filterComp, index,
+    )
     return QQmlFilterBase._cuteAt(address)
 
   @overload()
@@ -605,7 +615,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN20QQmlFilterCompositor5clearEP16QQmlListPropertyI14QQmlFi'
-        'lterBaseE', filterComp)
+        'lterBaseE',
+        filterComp,
+    )
 
   def refreshCache(self) -> None:
     """

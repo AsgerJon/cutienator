@@ -127,8 +127,10 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QPlatformOpenGLContext18parseOpenGLVersionERK10QByteArr'
-        'ayRiS3_', CuteMixin._valueOf(versionString),
-        ctypes.addressof(major), ctypes.addressof(minor))
+        'ayRiS3_',
+        CuteMixin._valueOf(versionString), ctypes.addressof(major),
+        ctypes.addressof(minor),
+    )
     return given, major.value, minor.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

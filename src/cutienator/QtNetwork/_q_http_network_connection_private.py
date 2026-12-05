@@ -351,7 +351,8 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtNetwork',
               'ritual_ZN29QHttpNetworkConnectionPrivate19ParseRedirectResul'
-              'tC1Ev'))
+              'tC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -384,7 +385,9 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtNetwork',
               'ritual_ZN29QHttpNetworkConnectionPrivate19ParseRedirectResul'
-              'tC1ERKS0_', self._valueOf(other)))
+              'tC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +447,9 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN29QHttpNetworkConnectionPrivate21parseRedirectResponseEP1'
-        '7QHttpNetworkReply', CuteMixin._addressOf(reply))
+        '7QHttpNetworkReply',
+        CuteMixin._addressOf(reply),
+    )
     return QHttpNetworkConnectionPrivate.ParseRedirectResult._cuteOwning(address)
 
   @overload(QIODevice, QHttpNetworkReply)

@@ -267,7 +267,9 @@ class QDeclarativePolygonMapItemPrivate(CuteMixin, metaclass=MetaCute):
         QDeclarativePolygonMapItemPrivate, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN33QDeclarativePolygonMapItemPrivateC1ER26QDeclarative'
-            'PolygonMapItem', self._addressOf(polygon)))
+            'PolygonMapItem',
+            self._addressOf(polygon),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

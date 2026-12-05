@@ -11,6 +11,9 @@
     "ritual_get_21QDBusInterfacePrivate10metaObject": ["address", "address"],
     "ritual_set_21QDBusInterfacePrivate10metaObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN21QDBusInterfacePrivate8metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

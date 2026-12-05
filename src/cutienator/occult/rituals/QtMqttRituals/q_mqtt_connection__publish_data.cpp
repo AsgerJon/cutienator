@@ -57,3 +57,14 @@ void ritual_set_15QMqttConnection11PublishData6retain(
     bool value) {
   self->retain = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QMqttConnection::PublishData::~PublishData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QMqttConnection11PublishDataD1Ev(
+    QMqttConnection::PublishData *self) {
+  delete self;
+}

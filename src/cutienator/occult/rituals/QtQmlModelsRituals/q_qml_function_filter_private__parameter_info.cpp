@@ -94,3 +94,52 @@ void ritual_set_25QQmlFunctionFilterPrivate13ParameterInfo12expectedType(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  QList<QQmlFunctionFilterPrivate::ParameterInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlFunctionFilterPrivate::ParameterInfo> *ritual_list_make_QQmlFunctionFilterPrivate__ParameterInfo() {
+  return new QList<QQmlFunctionFilterPrivate::ParameterInfo>();
+}
+
+//  void QList<QQmlFunctionFilterPrivate::ParameterInfo>::append(const
+//      QQmlFunctionFilterPrivate::ParameterInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlFunctionFilterPrivate__ParameterInfo(
+    QList<QQmlFunctionFilterPrivate::ParameterInfo> *self,
+    const QQmlFunctionFilterPrivate::ParameterInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlFunctionFilterPrivate::ParameterInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlFunctionFilterPrivate__ParameterInfo(
+    const QList<QQmlFunctionFilterPrivate::ParameterInfo> *self) {
+  return self->size();
+}
+
+//  const QQmlFunctionFilterPrivate::ParameterInfo
+//      &QList<QQmlFunctionFilterPrivate::ParameterInfo>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlFunctionFilterPrivate::ParameterInfo *ritual_list_at_QQmlFunctionFilterPrivate__ParameterInfo(
+    const QList<QQmlFunctionFilterPrivate::ParameterInfo> *self,
+    long long index) {
+  return new QQmlFunctionFilterPrivate::ParameterInfo(self->at(index));
+}
+
+//  QList<QQmlFunctionFilterPrivate::ParameterInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlFunctionFilterPrivate__ParameterInfo(
+    QList<QQmlFunctionFilterPrivate::ParameterInfo> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

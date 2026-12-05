@@ -318,7 +318,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
       #  QSSGSceneDesc::Animation::Channel::Channel()
       self._noteCreation(Animation.Channel, lambda: Rituals.callFrom(
           'QtQuick3DAssetUtils',
-          'ritual_ZN13QSSGSceneDesc9Animation7ChannelC1Ev'))
+          'ritual_ZN13QSSGSceneDesc9Animation7ChannelC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Animation.Channel) -> None:
@@ -343,7 +344,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
       self._noteCreation(Animation.Channel, lambda: Rituals.callFrom(
           'QtQuick3DAssetUtils',
           'ritual_ZN13QSSGSceneDesc9Animation7ChannelC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -692,7 +694,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
       #  QSSGSceneDesc::Animation::KeyPosition::KeyPosition()
       self._noteCreation(Animation.KeyPosition, lambda: Rituals.callFrom(
           'QtQuick3DAssetUtils',
-          'ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1Ev'))
+          'ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Animation.KeyPosition) -> None:
@@ -717,7 +720,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
       self._noteCreation(Animation.KeyPosition, lambda: Rituals.callFrom(
           'QtQuick3DAssetUtils',
           'ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -885,7 +889,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::Animation::Animation()
     self._noteCreation(Animation, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc9AnimationC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc9AnimationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Animation) -> None:
@@ -907,7 +912,8 @@ class Animation(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Animation, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc9AnimationC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

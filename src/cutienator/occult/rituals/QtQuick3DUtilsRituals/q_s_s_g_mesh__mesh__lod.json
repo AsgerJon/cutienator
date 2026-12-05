@@ -17,6 +17,11 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_8QSSGMesh4Mesh3Lod8distance": ["float", "address"],
-    "ritual_set_8QSSGMesh4Mesh3Lod8distance": ["nothing", "address", "float"]
+    "ritual_set_8QSSGMesh4Mesh3Lod8distance": ["nothing", "address", "float"],
+    "ritual_list_make_QSSGMesh__Mesh__Lod": ["address"],
+    "ritual_list_add_QSSGMesh__Mesh__Lod": ["nothing", "address", "address"],
+    "ritual_list_size_QSSGMesh__Mesh__Lod": ["long long", "address"],
+    "ritual_list_at_QSSGMesh__Mesh__Lod": ["address", "address", "long long"],
+    "ritual_list_drop_QSSGMesh__Mesh__Lod": ["nothing", "address"]
   }
 }

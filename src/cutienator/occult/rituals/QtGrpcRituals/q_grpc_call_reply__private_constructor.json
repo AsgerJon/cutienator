@@ -4,6 +4,9 @@
     "QtGrpc/qgrpccallreply.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QGrpcCallReply18PrivateConstructorC1Ev": ["address"]
+    "ritual_ZN14QGrpcCallReply18PrivateConstructorC1Ev": ["address"],
+    "ritual_ZN14QGrpcCallReply18PrivateConstructorD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

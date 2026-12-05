@@ -230,7 +230,8 @@ class QSGAreaAllocator(CuteMixin, metaclass=MetaCute):
     #  QSGAreaAllocator::QSGAreaAllocator(const QSize &size)
     self._noteCreation(QSGAreaAllocator, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGAreaAllocatorC1ERK5QSize',
-        self._valueOf(size)))
+        self._valueOf(size),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGAreaAllocator) -> None:
@@ -251,7 +252,8 @@ class QSGAreaAllocator(CuteMixin, metaclass=MetaCute):
     #  QSGAreaAllocator::QSGAreaAllocator(const QSGAreaAllocator &other)
     self._noteCreation(QSGAreaAllocator, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGAreaAllocatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

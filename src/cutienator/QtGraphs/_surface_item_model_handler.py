@@ -53,10 +53,10 @@ class SurfaceItemModelHandler(AbstractItemModelHandler):
   Python can call so far, 3 names in all: 'metaObject', 'handleDataChanged',
   'resolveModel'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  SurfaceItemModelHandler that Python can read are attributes, 13 in all:
-  'm_proxy', 'm_xPosRole', 'm_yPosRole', 'm_zPosRole', 'm_xPosPattern',
-  'm_yPosPattern', 'm_zPosPattern', 'm_xPosReplace', 'm_yPosReplace',
-  'm_zPosReplace', 'm_haveXPosPattern', 'm_haveYPosPattern',
+  SurfaceItemModelHandler that Python can read are attributes, 14 in all:
+  'm_proxy', 'm_proxyArray', 'm_xPosRole', 'm_yPosRole', 'm_zPosRole',
+  'm_xPosPattern', 'm_yPosPattern', 'm_zPosPattern', 'm_xPosReplace',
+  'm_yPosReplace', 'm_zPosReplace', 'm_haveXPosPattern', 'm_haveYPosPattern',
   'm_haveZPosPattern'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -124,6 +124,7 @@ class SurfaceItemModelHandler(AbstractItemModelHandler):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_proxy = Field()
+  m_proxyArray = Field()
   m_xPosRole = Field()
   m_yPosRole = Field()
   m_zPosRole = Field()
@@ -156,6 +157,22 @@ class SurfaceItemModelHandler(AbstractItemModelHandler):
     )
     from . import QItemModelSurfaceDataProxy
     return QItemModelSurfaceDataProxy._cuteAt(address)
+
+  @m_proxyArray.GET
+  def _getM_proxyArray(self) -> QList[QList[QSurfaceDataItem]]:
+    """
+    Reads Qt's data member 'QSurfaceDataArray
+    SurfaceItemModelHandler::m_proxyArray' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    SurfaceItemModelHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSurfaceDataArray
+    #      SurfaceItemModelHandler::m_proxyArray
+    address = self.uglySide.call(
+        'ritual_get_23SurfaceItemModelHandler12m_proxyArray',
+    )
+    from . import QSurfaceDataItem
+    return QList[QList[QSurfaceDataItem]]._cuteInside(address, self)
 
   @m_xPosRole.GET
   def _getM_xPosRole(self) -> int:
@@ -337,6 +354,26 @@ class SurfaceItemModelHandler(AbstractItemModelHandler):
     self.uglySide.call(
         'ritual_set_23SurfaceItemModelHandler7m_proxy',
         self._addressOf(value),
+    )
+
+  @m_proxyArray.SET
+  def _setM_proxyArray(self, value: QList[QList[QSurfaceDataItem]]) -> None:
+    """
+    Writes Qt's data member 'QSurfaceDataArray
+    SurfaceItemModelHandler::m_proxyArray'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSurfaceDataItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QSurfaceDataItem]](value)
+    if not isinstance(value, QList[QList[QSurfaceDataItem]]):
+      raise TypeException(
+          'm_proxyArray', value, QList[QList[QSurfaceDataItem]])
+    #  writes the data member QSurfaceDataArray
+    #      SurfaceItemModelHandler::m_proxyArray
+    self.uglySide.call(
+        'ritual_set_23SurfaceItemModelHandler12m_proxyArray',
+        self._valueOf(value),
     )
 
   @m_xPosRole.SET

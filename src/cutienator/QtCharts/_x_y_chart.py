@@ -142,8 +142,9 @@ class XYChart(ChartItem):
     """
     #  QString XYChart::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN7XYChart2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCharts', 'ritual_ZN7XYChart2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QPointF, QPointF)
@@ -168,7 +169,8 @@ class XYChart(ChartItem):
     #  bool XYChart::fuzzyComparePointF(const QPointF &p1, const QPointF &p2)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN7XYChart18fuzzyComparePointFERK7QPointFS2_',
-        CuteMixin._valueOf(p1, 'QPointF'), CuteMixin._valueOf(p2, 'QPointF'))
+        CuteMixin._valueOf(p1, 'QPointF'), CuteMixin._valueOf(p2, 'QPointF'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -620,7 +622,8 @@ class XYChart(ChartItem):
     #  XYChart::XYChart(QXYSeries *series, QGraphicsItem *item)
     self._noteCreation(XYChart, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN7XYChartC1EP9QXYSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

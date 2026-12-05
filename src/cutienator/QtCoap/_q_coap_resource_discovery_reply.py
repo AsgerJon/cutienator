@@ -131,7 +131,8 @@ class QCoapResourceDiscoveryReply(QCoapReply):
     #      int n)
     return Rituals.callFrom(
         'QtCoap', 'ritual_ZN27QCoapResourceDiscoveryReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,7 +249,8 @@ class QCoapResourceDiscoveryReply(QCoapReply):
     self._noteCreation(QCoapResourceDiscoveryReply, lambda: Rituals.callFrom(
         'QtCoap',
         'ritual_ZN27QCoapResourceDiscoveryReplyC1ERK12QCoapRequestP7QObject',
-        self._valueOf(request), self._addressOf(parent, 'QObject')))
+        self._valueOf(request), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

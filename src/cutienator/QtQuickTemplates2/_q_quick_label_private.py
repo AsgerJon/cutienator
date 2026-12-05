@@ -509,7 +509,8 @@ class QQuickLabelPrivate(QQuickTextPrivate):
       self._noteCreation(
           QQuickLabelPrivate.ExtraData, lambda: Rituals.callFrom(
               'QtQuickTemplates2',
-              'ritual_ZN18QQuickLabelPrivate9ExtraDataC1Ev'))
+              'ritual_ZN18QQuickLabelPrivate9ExtraDataC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -563,7 +564,8 @@ class QQuickLabelPrivate(QQuickTextPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN18QQuickLabelPrivate3getEP11QQuickLabel',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     return QQuickLabelPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

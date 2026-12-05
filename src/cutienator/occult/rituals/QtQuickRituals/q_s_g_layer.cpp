@@ -780,3 +780,72 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QSGLayer() {
   return &QSGLayer::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QQuickItem *, QSGLayer *>: QHash<QQuickItem *, QSGLayer *>()
+extern "C" Q_DECL_EXPORT
+QHash<QQuickItem *, QSGLayer *> *ritual_map_make_QHash_QQuickItem_ptr_QSGLayer_ptr() {
+  return new QHash<QQuickItem *, QSGLayer *>();
+}
+
+//  QHash<QQuickItem *, QSGLayer *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQuickItem_ptr_QSGLayer_ptr(
+    QHash<QQuickItem *, QSGLayer *> *self,
+    QQuickItem *key,
+    QSGLayer *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QQuickItem *, QSGLayer *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQuickItem_ptr_QSGLayer_ptr(
+    const QHash<QQuickItem *, QSGLayer *> *self) {
+  return self->size();
+}
+
+//  QHash<QQuickItem *, QSGLayer *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_map_key_QHash_QQuickItem_ptr_QSGLayer_ptr(
+    const QHash<QQuickItem *, QSGLayer *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QQuickItem *, QSGLayer *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSGLayer *ritual_map_value_QHash_QQuickItem_ptr_QSGLayer_ptr(
+    const QHash<QQuickItem *, QSGLayer *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QQuickItem *, QSGLayer *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQuickItem_ptr_QSGLayer_ptr(
+    const QHash<QQuickItem *, QSGLayer *> *self,
+    QQuickItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QQuickItem *, QSGLayer *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSGLayer *ritual_map_get_QHash_QQuickItem_ptr_QSGLayer_ptr(
+    const QHash<QQuickItem *, QSGLayer *> *self,
+    QQuickItem *key) {
+  return self->value(key);
+}
+
+//  QHash<QQuickItem *, QSGLayer *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQuickItem_ptr_QSGLayer_ptr(
+    QHash<QQuickItem *, QSGLayer *> *self) {
+  delete self;
+}

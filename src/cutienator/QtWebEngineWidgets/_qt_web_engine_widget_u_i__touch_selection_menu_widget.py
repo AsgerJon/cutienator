@@ -217,8 +217,9 @@ class TouchSelectionMenuWidget(QWidget):
           TouchSelectionMenuWidget.TouchButton, lambda: Rituals.callFrom(
               'QtWebEngineWidgets',
               'ritual_ZN19QtWebEngineWidgetUI24TouchSelectionMenuWidget11To'
-              'uchButtonC1E7QStringP7QWidget', name,
-              self._addressOf(parent)))
+              'uchButtonC1E7QStringP7QWidget',
+              name, self._addressOf(parent),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

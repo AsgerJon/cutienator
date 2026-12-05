@@ -15,10 +15,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QMultiMap, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QUrl, QUrlQuery, QVariant
 else:
@@ -44,33 +44,20 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOAuth1Signature that has a ritual and that Python
-  can call so far, 19 names in all: 'httpRequestMethod',
+  can call so far, 21 names in all: 'httpRequestMethod',
   'setHttpRequestMethod', 'customMethodString', 'setCustomMethodString',
-  'url', 'setUrl', 'addRequestBody', 'insert', 'keys', 'take', 'value',
-  'clientSharedKey', 'setClientSharedKey', 'tokenSecret', 'setTokenSecret',
-  'hmacSha1', 'rsaSha1', 'plainText', 'swap'. It can be made from Python, in
-  1 way; see '__init__'.
+  'url', 'setUrl', 'parameters', 'setParameters', 'addRequestBody', 'insert',
+  'keys', 'take', 'value', 'clientSharedKey', 'setClientSharedKey',
+  'tokenSecret', 'setTokenSecret', 'hmacSha1', 'rsaSha1', 'plainText',
+  'swap'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOAuth1Signature::QOAuth1Signature(const QUrl &url,
-    HttpRequestMethod method, const QMultiMap<QString, QVariant>
-    &parameters)': names 'QMultiMap<QString, QVariant>', which has no cute
-    class yet.
-  - Qt's 'QOAuth1Signature::QOAuth1Signature(const QUrl &url, const QString
-    &clientSharedKey, const QString &tokenSecret, HttpRequestMethod method,
-    const QMultiMap<QString, QVariant> &parameters)': names
-    'QMultiMap<QString, QVariant>', which has no cute class yet.
   - Qt's 'QOAuth1Signature::QOAuth1Signature(QOAuth1Signature &&other)':
     takes a type Python has no way to hand over yet.
   - Qt's 'QOAuth1Signature::~QOAuth1Signature()': the destructor: Python
     removes its C++ QOAuth1Signature by it, and has no other use for it.
-  - Qt's 'QMultiMap<QString, QVariant> QOAuth1Signature::parameters() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QOAuth1Signature::setParameters(const QMultiMap<QString,
-    QVariant> &parameters)': names 'QMultiMap<QString, QVariant>', which has
-    no cute class yet.
   - Qt's 'QOAuth1Signature &QOAuth1Signature::operator=(const
     QOAuth1Signature &other)': assignment: Python binds a name and has no
     operator for it.
@@ -89,9 +76,6 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOAuth1Signature back gives a copy the ritual made
     for Python, in a new cute QOAuth1Signature.
-  - Each name of Qt's QOAuth1Signature that has no cute function yet,
-    'parameters', 'setParameters', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOAuth1Signature, each a class in here as in
@@ -198,6 +182,26 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK16QOAuth1Signature3urlEv')
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
+
+  def parameters(self) -> QMultiMap[str, QVariant]:
+    """
+    Calls Qt's 'QMultiMap<QString, QVariant> QOAuth1Signature::parameters()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qoauth1signature.html#parameters
+
+    Returns
+    -------
+
+    QMultiMap[str, QVariant]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiMap<QString, QVariant> QOAuth1Signature::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QOAuth1Signature10parametersEv',
+    )
+    from ..QtCore import QVariant
+    return QMultiMap[str, QVariant]._cuteOwning(address)
 
   def keys(self) -> QStringList:
     """
@@ -370,7 +374,8 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN16QOAuth1Signature9plainTextERK7QStringS2_',
-        clientSharedSecret, tokenSecret)
+        clientSharedSecret, tokenSecret,
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -440,6 +445,31 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QOAuth1Signature6setUrlERK4QUrl', self._valueOf(url),
     )
 
+  @overload(QMultiMap[str, QVariant])
+  def setParameters(self, parameters: QMultiMap[str, QVariant]) -> None:
+    """
+    Calls Qt's 'void QOAuth1Signature::setParameters(const QMultiMap<QString,
+    QVariant> &parameters)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1signature.html#setParameters
+
+    Parameters
+    ----------
+
+    parameters : QMultiMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QOAuth1Signature::setParameters(const QMultiMap<QString,
+    #      QVariant> &parameters)
+    self.uglySide.call(
+        'ritual_ZN16QOAuth1Signature13setParametersERK9QMultiMapI7QString8Q'
+        'VariantE',
+        self._valueOf(parameters),
+    )
+
   @overload(str)
   def setClientSharedKey(self, secret: str) -> None:
     """
@@ -504,6 +534,112 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  @overload(QUrl)
+  @overload(QUrl, HttpRequestMethod)
+  @overload(QUrl, HttpRequestMethod, QMultiMap[str, QVariant])
+  def __init__(
+      self,
+      url: Optional[QUrl] = None,
+      method: HttpRequestMethod = HttpRequestMethod.Post,
+      parameters: Optional[QMultiMap[str, QVariant]] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QOAuth1Signature::QOAuth1Signature(const
+    QUrl &url, HttpRequestMethod method, const QMultiMap<QString, QVariant>
+    &parameters)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1signature.html#QOAuth1Signature
+
+    Parameters
+    ----------
+
+    url : Optional[QUrl]
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+      May be left out, as in Qt: a new 'QUrl()' is then passed on.
+
+    method : HttpRequestMethod
+      Passed on as its number. May be left out, as in Qt: it is then
+      HttpRequestMethod.Post.
+
+    parameters : Optional[QMultiMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new 'QMultiMap[str,
+      QVariant]()' is then passed on.
+    """
+    #  QOAuth1Signature::QOAuth1Signature(const QUrl &url, HttpRequestMethod
+    #      method, const QMultiMap<QString, QVariant> &parameters)
+    if url is None:
+      from ..QtCore import QUrl
+      url = QUrl()
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMultiMap[str, QVariant]()
+    self._noteCreation(QOAuth1Signature, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
+        'ritual_ZN16QOAuth1SignatureC1ERK4QUrlNS_17HttpRequestMethodERK9QMu'
+        'ltiMapI7QString8QVariantE',
+        self._valueOf(url), method.value, self._valueOf(parameters),
+    ))
+
+  @overload(QUrl, str, str)
+  @overload(QUrl, str, str, HttpRequestMethod)
+  @overload(QUrl, str, str, HttpRequestMethod, QMultiMap[str, QVariant])
+  def __init__(
+      self,
+      url: QUrl,
+      clientSharedKey: str,
+      tokenSecret: str,
+      method: HttpRequestMethod = HttpRequestMethod.Post,
+      parameters: Optional[QMultiMap[str, QVariant]] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QOAuth1Signature::QOAuth1Signature(const
+    QUrl &url, const QString &clientSharedKey, const QString &tokenSecret,
+    HttpRequestMethod method, const QMultiMap<QString, QVariant>
+    &parameters)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1signature.html#QOAuth1Signature
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    clientSharedKey : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tokenSecret : str
+      Passed on as it is: a QString is made of it for the call.
+
+    method : HttpRequestMethod
+      Passed on as its number. May be left out, as in Qt: it is then
+      HttpRequestMethod.Post.
+
+    parameters : Optional[QMultiMap[str, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new 'QMultiMap[str,
+      QVariant]()' is then passed on.
+    """
+    #  QOAuth1Signature::QOAuth1Signature(const QUrl &url, const QString
+    #      &clientSharedKey, const QString &tokenSecret, HttpRequestMethod
+    #      method, const QMultiMap<QString, QVariant> &parameters)
+    if parameters is None:
+      from ..QtCore import QVariant
+      parameters = QMultiMap[str, QVariant]()
+    self._noteCreation(QOAuth1Signature, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
+        'ritual_ZN16QOAuth1SignatureC1ERK4QUrlRK7QStringS5_NS_17HttpRequest'
+        'MethodERK9QMultiMapIS3_8QVariantE',
+        self._valueOf(url), clientSharedKey, tokenSecret, method.value,
+        self._valueOf(parameters),
+    ))
+
   @overload(THIS)
   def __init__(self, other: QOAuth1Signature) -> None:
     """
@@ -523,7 +659,8 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     #  QOAuth1Signature::QOAuth1Signature(const QOAuth1Signature &other)
     self._noteCreation(QOAuth1Signature, lambda: Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN16QOAuth1SignatureC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -636,27 +773,3 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QOAuth1Signature4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QMultiMap<QString, QVariant> QOAuth1Signature::parameters() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOAuth1Signature.parameters' has no cute function yet. Qt's "
-        "'QMultiMap<QString, QVariant> QOAuth1Signature::parameters() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setParameters(*__, **_) -> Never:
-    """
-    Qt's 'void QOAuth1Signature::setParameters(const QMultiMap<QString,
-    QVariant> &parameters)': names 'QMultiMap<QString, QVariant>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOAuth1Signature.setParameters' has no cute function yet. Qt's "
-        "'void QOAuth1Signature::setParameters(const QMultiMap<QString, "
-        "QVariant> &parameters)': names 'QMultiMap<QString, QVariant>', "
-        "which has no cute class yet.")

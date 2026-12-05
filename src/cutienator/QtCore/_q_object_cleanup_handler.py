@@ -120,7 +120,8 @@ class QObjectCleanupHandler(QObject):
     #  QString QObjectCleanupHandler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN21QObjectCleanupHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,7 +246,8 @@ class QObjectCleanupHandler(QObject):
     """
     #  QObjectCleanupHandler::QObjectCleanupHandler()
     self._noteCreation(QObjectCleanupHandler, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QObjectCleanupHandlerC1Ev'))
+        'QtCore', 'ritual_ZN21QObjectCleanupHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

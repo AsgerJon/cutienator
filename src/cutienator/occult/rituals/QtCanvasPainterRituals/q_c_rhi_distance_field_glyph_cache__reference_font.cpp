@@ -81,3 +81,14 @@ void ritual_set_28QCRhiDistanceFieldGlyphCache13ReferenceFont10glyphCount(
     int value) {
   self->glyphCount = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QCRhiDistanceFieldGlyphCache::ReferenceFont::~ReferenceFont()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontD1Ev(
+    QCRhiDistanceFieldGlyphCache::ReferenceFont *self) {
+  delete self;
+}

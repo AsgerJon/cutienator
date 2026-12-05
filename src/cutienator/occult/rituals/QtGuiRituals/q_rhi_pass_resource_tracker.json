@@ -15,6 +15,23 @@
     ],
     "ritual_ZN23QRhiPassResourceTrackerD1Ev": ["nothing", "address"],
     "ritual_ZN23QRhiPassResourceTrackerC1Ev": ["address"],
-    "ritual_ZN23QRhiPassResourceTrackerC1ERKS_": ["address", "address"]
+    "ritual_ZN23QRhiPassResourceTrackerC1ERKS_": ["address", "address"],
+    "ritual_ZN23QRhiPassResourceTracker14registerBufferEP10QRhiBufferiPNS_12BufferAccessEPNS_11BufferStageERKNS_10UsageStateE": [
+      "nothing", "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_ZN23QRhiPassResourceTracker15registerTextureEP11QRhiTexturePNS_13TextureAccessEPNS_12TextureStageERKNS_10UsageStateE": [
+      "nothing", "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZNK23QRhiPassResourceTracker7buffersEv": ["address", "address"],
+    "ritual_ZNK23QRhiPassResourceTracker8texturesEv": ["address", "address"],
+    "ritual_list_make_QRhiPassResourceTracker": ["address"],
+    "ritual_list_add_QRhiPassResourceTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRhiPassResourceTracker": ["long long", "address"],
+    "ritual_list_at_QRhiPassResourceTracker": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRhiPassResourceTracker": ["nothing", "address"]
   }
 }

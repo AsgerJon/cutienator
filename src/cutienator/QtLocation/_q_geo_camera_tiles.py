@@ -326,7 +326,8 @@ class QGeoCameraTiles(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCameraTiles::QGeoCameraTiles()
     self._noteCreation(QGeoCameraTiles, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN15QGeoCameraTilesC1Ev'))
+        'QtLocation', 'ritual_ZN15QGeoCameraTilesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

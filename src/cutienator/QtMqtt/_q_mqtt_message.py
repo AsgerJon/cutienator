@@ -285,7 +285,8 @@ class QMqttMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttMessage::QMqttMessage()
     self._noteCreation(QMqttMessage, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN12QMqttMessageC1Ev'))
+        'QtMqtt', 'ritual_ZN12QMqttMessageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMqttMessage) -> None:
@@ -304,7 +305,8 @@ class QMqttMessage(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttMessage::QMqttMessage(const QMqttMessage &other)
     self._noteCreation(QMqttMessage, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN12QMqttMessageC1ERKS_', self._valueOf(other)))
+        'QtMqtt', 'ritual_ZN12QMqttMessageC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QMqttTopicName, QByteArray, int, int, bool, bool)
   def __init__(
@@ -352,7 +354,8 @@ class QMqttMessage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMqttMessage, lambda: Rituals.callFrom(
         'QtMqtt',
         'ritual_ZN12QMqttMessageC1ERK14QMqttTopicNameRK10QByteArraythbb',
-        self._valueOf(topic), self._valueOf(payload), id, qos, dup, retain))
+        self._valueOf(topic), self._valueOf(payload), id, qos, dup, retain,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

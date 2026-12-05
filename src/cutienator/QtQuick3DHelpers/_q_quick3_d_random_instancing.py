@@ -158,7 +158,8 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
     #      n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN24QQuick3DRandomInstancing2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1002,7 +1003,8 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DRandomInstancing, lambda: Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN24QQuick3DRandomInstancingC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

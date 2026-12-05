@@ -188,7 +188,8 @@ class QWebEngineContextMenuRequest(QObject):
     return Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN28QWebEngineContextMenuRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,8 +654,10 @@ class QWebEngineContextMenuRequest(QObject):
     self._noteCreation(
         QWebEngineContextMenuRequest, lambda: Rituals.callFrom(
             'QtWebEngineCore',
-            'ritual_ZN28QWebEngineContextMenuRequestC1EP35QWebEngineContextM'
-            'enu' 'RequestPrivate', self._addressOf(d)))
+            'ritual_ZN28QWebEngineContextMenuRequestC1EP35QWebEngineContext'
+            'MenuRequestPrivate',
+            self._addressOf(d),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

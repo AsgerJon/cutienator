@@ -222,7 +222,8 @@ class QQuickRegularPolygonShapePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickRegularPolygonShapePrivate, lambda: Rituals.callFrom(
             'QtQuickShapesDesignHelpers',
-            'ritual_ZN32QQuickRegularPolygonShapePrivateC1Ev'))
+            'ritual_ZN32QQuickRegularPolygonShapePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,7 +118,8 @@ class QWaylandQuickXdgOutputV1(QWaylandXdgOutputV1):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN24QWaylandQuickXdgOutputV12trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,7 +196,8 @@ class QWaylandQuickXdgOutputV1(QWaylandXdgOutputV1):
     """
     #  QWaylandQuickXdgOutputV1::QWaylandQuickXdgOutputV1()
     self._noteCreation(QWaylandQuickXdgOutputV1, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN24QWaylandQuickXdgOutputV1C1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN24QWaylandQuickXdgOutputV1C1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

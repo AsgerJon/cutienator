@@ -171,7 +171,8 @@ class QQuickParticleEmitter(QQuickItem):
     #  QString QQuickParticleEmitter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN21QQuickParticleEmitter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1534,7 +1535,8 @@ class QQuickParticleEmitter(QQuickItem):
     self._noteCreation(QQuickParticleEmitter, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN21QQuickParticleEmitterC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

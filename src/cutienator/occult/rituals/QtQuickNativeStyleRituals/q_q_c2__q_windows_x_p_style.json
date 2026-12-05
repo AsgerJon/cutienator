@@ -88,6 +88,12 @@
     ],
     "ritual_own_ZNK4QQC215QWindowsXPStyle16ninePatchMarginsENS_6QStyle14ComplexControlEPKNS_19QStyleOptionComplexERK5QSize": [
       "address", "address", "int", "address", "address"
+    ],
+    "ritual_ZN4QQC215QWindowsXPStyle11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN4QQC215QWindowsXPStyle11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

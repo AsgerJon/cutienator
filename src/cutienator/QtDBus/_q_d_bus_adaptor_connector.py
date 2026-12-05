@@ -365,7 +365,8 @@ class QDBusAdaptorConnector(QObject):
       #  QDBusAdaptorConnector::AdaptorData::AdaptorData()
       self._noteCreation(
           QDBusAdaptorConnector.AdaptorData, lambda: Rituals.callFrom(
-              'QtDBus', 'ritual_ZN21QDBusAdaptorConnector11AdaptorDataC1Ev'))
+              'QtDBus', 'ritual_ZN21QDBusAdaptorConnector11AdaptorDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDBusAdaptorConnector.AdaptorData) -> None:
@@ -391,7 +392,8 @@ class QDBusAdaptorConnector(QObject):
           QDBusAdaptorConnector.AdaptorData, lambda: Rituals.callFrom(
               'QtDBus',
               'ritual_ZN21QDBusAdaptorConnector11AdaptorDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

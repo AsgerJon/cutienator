@@ -200,9 +200,11 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRendererPrivate30closestPointOnSubsetRenderableERK1'
         '5QSSGRenderLayerR17QSSGBufferManagerRK9QVector3DfRK14QSSGRenderNod'
-        'e', CuteMixin._addressOf(layer),
-        CuteMixin._addressOf(bufferManager), CuteMixin._valueOf(center),
-        radiusSquared, CuteMixin._addressOf(node))
+        'e',
+        CuteMixin._addressOf(layer), CuteMixin._addressOf(bufferManager),
+        CuteMixin._valueOf(center), radiusSquared,
+        CuteMixin._addressOf(node),
+    )
     if address is None:
       return None
     from . import QSSGRenderPickResult
@@ -274,7 +276,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         'rContextInterfaceRK15QSSGRenderLayerRK9QVector3DfP14QSSGRenderNode',
         CuteMixin._addressOf(ctx), CuteMixin._addressOf(layer),
         CuteMixin._valueOf(center), radiusSquared,
-        CuteMixin._addressOf(target))
+        CuteMixin._addressOf(target),
+    )
     if address is None:
       return None
     from . import QSSGRenderPickResult
@@ -302,7 +305,9 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRendererPrivate22isGlobalPickingEnabledERK12QSSGRen'
-        'derer', CuteMixin._addressOf(renderer))
+        'derer',
+        CuteMixin._addressOf(renderer),
+    )
 
   @staticmethod
   @overload(QSSGRenderer, bool)
@@ -333,7 +338,9 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRendererPrivate23setGlobalPickingEnabledER12QSSGRen'
-        'dererb', CuteMixin._addressOf(renderer), isEnabled)
+        'dererb',
+        CuteMixin._addressOf(renderer), isEnabled,
+    )
 
   @staticmethod
   @overload(QSSGRenderer, QSSGRenderContextInterface)
@@ -367,7 +374,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRendererPrivate25setRenderContextInterfaceER12QSSGR'
         'endererP26QSSGRenderContextInterface',
-        CuteMixin._addressOf(renderer), CuteMixin._addressOf(ctx))
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(ctx),
+    )
 
   @staticmethod
   @overload(QSSGRenderer, QSGRenderContext)
@@ -399,8 +407,9 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRendererPrivate18setSgRenderContextER12QSSGRenderer'
-        'P16QSGRenderContext', CuteMixin._addressOf(renderer),
-        CuteMixin._addressOf(sgRenderCtx))
+        'P16QSGRenderContext',
+        CuteMixin._addressOf(renderer), CuteMixin._addressOf(sgRenderCtx),
+    )
 
   @staticmethod
   @overload(QSSGRenderer)
@@ -434,7 +443,9 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRendererPrivate20getCurrentRenderDataERK12QSSGRende'
-        'rer', CuteMixin._addressOf(renderer))
+        'rer',
+        CuteMixin._addressOf(renderer),
+    )
     from . import QSSGLayerRenderData
     return QSSGLayerRenderData._cuteAt(address)
 
@@ -469,7 +480,9 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRendererPrivate18getSgRenderContextERK12QSSGRendere'
-        'r', CuteMixin._addressOf(renderer))
+        'r',
+        CuteMixin._addressOf(renderer),
+    )
     from ..QtQuick import QSGRenderContext
     return QSGRenderContext._cuteAt(address)
 
@@ -538,7 +551,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRendererPrivate::QSSGRendererPrivate()
     self._noteCreation(QSSGRendererPrivate, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRendererPrivateC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRendererPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRendererPrivate) -> None:
@@ -561,7 +575,8 @@ class QSSGRendererPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGRendererPrivate, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRendererPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

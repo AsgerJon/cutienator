@@ -146,7 +146,8 @@ class QProgressBar(QWidget):
     #  QString QProgressBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QProgressBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,7 +607,8 @@ class QProgressBar(QWidget):
     #  QProgressBar::QProgressBar(QWidget *parent)
     self._noteCreation(QProgressBar, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QProgressBarC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

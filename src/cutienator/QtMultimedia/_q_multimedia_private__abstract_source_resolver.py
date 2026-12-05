@@ -161,7 +161,8 @@ class AbstractSourceResolver(CuteMixin, metaclass=MetaCute):
     #  QMultimediaPrivate::AbstractSourceResolver::AbstractSourceResolver()
     self._noteCreation(AbstractSourceResolver, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN18QMultimediaPrivate22AbstractSourceResolverC1Ev'))
+        'ritual_ZN18QMultimediaPrivate22AbstractSourceResolverC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -92,7 +92,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QStorageInfo> QStorageInfo::mountedVolumes()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QStorageInfo14mountedVolumesEv')
+        'QtCore', 'ritual_ZN12QStorageInfo14mountedVolumesEv',
+    )
     return QList[QStorageInfo]._cuteOwning(address)
 
   @staticmethod
@@ -362,8 +363,9 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QStorageInfo &lhs, const QStorageInfo &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK12QStorageInfoS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK12QStorageInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -391,8 +393,9 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QStorageInfo &lhs, const QStorageInfo &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK12QStorageInfoS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK12QStorageInfoS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -426,7 +429,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QStorageInfo &a1)
     address = Rituals.callFrom(
         'QtCore', 'ritual_Zls6QDebugRK12QStorageInfo',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -453,7 +457,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QStorageInfo::QStorageInfo()
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QStorageInfoC1Ev'))
+        'QtCore', 'ritual_ZN12QStorageInfoC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, path: str) -> None:
@@ -471,7 +476,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QStorageInfo::QStorageInfo(const QString &path)
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QStorageInfoC1ERK7QString', path))
+        'QtCore', 'ritual_ZN12QStorageInfoC1ERK7QString', path,
+    ))
 
   @overload(QDir)
   def __init__(self, dir: QDir) -> None:
@@ -489,7 +495,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QStorageInfo::QStorageInfo(const QDir &dir)
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QStorageInfoC1ERK4QDir', self._valueOf(dir)))
+        'QtCore', 'ritual_ZN12QStorageInfoC1ERK4QDir', self._valueOf(dir),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStorageInfo) -> None:
@@ -508,7 +515,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QStorageInfo::QStorageInfo(const QStorageInfo &other)
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QStorageInfoC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN12QStorageInfoC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QStorageInfoPrivate)
   def __init__(self, dd: QStorageInfoPrivate) -> None:
@@ -529,7 +537,8 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
     #  QStorageInfo::QStorageInfo(QStorageInfoPrivate &dd)
     self._noteCreation(QStorageInfo, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QStorageInfoC1ER19QStorageInfoPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -583,7 +592,7 @@ class QStorageInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QStorageInfo>': the list of QStorageInfo, which
 #  'QList[QStorageInfo]' gives. It is made here, so that there is one as soon
 #  as there can be a QStorageInfo.
-QList.createKind(
+QList.createSpecialization(
     QStorageInfo, 'value',
     make='ritual_list_make_QStorageInfo',
     add='ritual_list_add_QStorageInfo',

@@ -137,7 +137,9 @@ class QQuick3DShaderUtilsRenderPassDepthStencilAttachment(QQuick3DShaderUtilsRen
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN51QQuick3DShaderUtilsRenderPassDepthStencilAttachment2trE'
-        'PKcS1_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'PKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,7 +226,8 @@ class QQuick3DShaderUtilsRenderPassDepthStencilAttachment(QQuick3DShaderUtilsRen
         lambda: Rituals.callFrom(
             'QtQuick3D',
             'ritual_ZN51QQuick3DShaderUtilsRenderPassDepthStencilAttachment'
-            'C1Ev'))
+            'C1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

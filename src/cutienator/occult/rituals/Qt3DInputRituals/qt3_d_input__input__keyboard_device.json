@@ -65,6 +65,12 @@
     ],
     "ritual_set_9Qt3DInput5Input14KeyboardDevice18m_currentFocusItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input14KeyboardDevice11m_keyStates": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input14KeyboardDevice11m_keyStates": [
+      "nothing", "address", "address"
     ]
   }
 }

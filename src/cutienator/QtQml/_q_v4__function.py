@@ -212,7 +212,8 @@ class Function(QV4.FunctionData):
       #  QV4::Function::AOTCompiledFunction::AOTCompiledFunction()
       self._noteCreation(
           Function.AOTCompiledFunction, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV48Function19AOTCompiledFunctionC1Ev'))
+              'QtQml', 'ritual_ZN3QV48Function19AOTCompiledFunctionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Function.AOTCompiledFunction) -> None:
@@ -237,7 +238,8 @@ class Function(QV4.FunctionData):
       self._noteCreation(
           Function.AOTCompiledFunction, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN3QV48Function19AOTCompiledFunctionC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,7 +368,8 @@ class Function(QV4.FunctionData):
       """
       #  QV4::Function::JSTypedFunction::JSTypedFunction()
       self._noteCreation(Function.JSTypedFunction, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Function15JSTypedFunctionC1Ev'))
+          'QtQml', 'ritual_ZN3QV48Function15JSTypedFunctionC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Function.JSTypedFunction) -> None:
@@ -390,7 +393,8 @@ class Function(QV4.FunctionData):
       #      QV4::Function::JSTypedFunction &other)
       self._noteCreation(Function.JSTypedFunction, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Function15JSTypedFunctionC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,9 +523,10 @@ class Function(QV4.FunctionData):
         'QtQml',
         'ritual_ZN3QV48Function6createEPNS_15ExecutionEngineEPNS_25Executab'
         'leCompilationUnitEPKNS_12CompiledData8FunctionEPKN11QQmlPrivate19A'
-        'OTCompiledFunctionE', CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(unit), CuteMixin._addressOf(function),
-        CuteMixin._addressOf(aotFunction))
+        'OTCompiledFunctionE',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(unit),
+        CuteMixin._addressOf(function), CuteMixin._addressOf(aotFunction),
+    )
     return Function._cuteAt(address)
 
   @staticmethod
@@ -558,7 +563,8 @@ class Function(QV4.FunctionData):
     address = CuteMixin._memoryOf(address, None, False)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Function10prettyNameEPKS0_PKv',
-        CuteMixin._addressOf(function), address[0])
+        CuteMixin._addressOf(function), address[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1030,8 +1036,10 @@ class Function(QV4.FunctionData):
         'QtQml',
         'ritual_ZN3QV48FunctionC1EPNS_15ExecutionEngineEPNS_25ExecutableCom'
         'pilationUnitEPKNS_12CompiledData8FunctionEPKN11QQmlPrivate19AOTCom'
-        'piledFunctionE', self._addressOf(engine), self._addressOf(unit),
-        self._addressOf(function), self._addressOf(aotFunction)))
+        'piledFunctionE',
+        self._addressOf(engine), self._addressOf(unit),
+        self._addressOf(function), self._addressOf(aotFunction),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1228,7 +1236,7 @@ class Function(QV4.FunctionData):
 #  Qt's 'QList<QV4::Function *>': the list of QV4::Function, which
 #  'QList[Function]' gives. It is made here, so that there is one as soon as
 #  there can be a QV4::Function.
-QList.createKind(
+QList.createSpecialization(
     Function, 'address',
     make='ritual_list_make_QV4__Function_ptr',
     add='ritual_list_add_QV4__Function_ptr',

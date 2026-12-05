@@ -1009,7 +1009,8 @@ class QGraphicsItemPaintInfo(CuteMixin, metaclass=MetaCute):
         '7QWidgetP24QStyleOptionGraphicsItemP8QPainterdbb',
         self._addressOf(xform1), self._addressOf(xform2),
         self._addressOf(xform3), self._addressOf(r), self._addressOf(w),
-        self._addressOf(opt), self._addressOf(p), o, b1, b2))
+        self._addressOf(opt), self._addressOf(p), o, b1, b2,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsItemPaintInfo) -> None:
@@ -1032,7 +1033,8 @@ class QGraphicsItemPaintInfo(CuteMixin, metaclass=MetaCute):
     #      QGraphicsItemPaintInfo &other)
     self._noteCreation(QGraphicsItemPaintInfo, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsItemPaintInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

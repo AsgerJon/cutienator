@@ -16,6 +16,18 @@
     ],
     "ritual_set_25QOpenGLContextVersionData16functionsStorage": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QOpenGLContextVersionData9functions": [
+      "address", "address"
+    ],
+    "ritual_set_25QOpenGLContextVersionData9functions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QOpenGLContextVersionData17externalFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_25QOpenGLContextVersionData17externalFunctions": [
+      "nothing", "address", "address"
     ]
   }
 }

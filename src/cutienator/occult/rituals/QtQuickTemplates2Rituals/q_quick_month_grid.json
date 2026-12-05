@@ -56,6 +56,11 @@
     "ritual_own_ZN15QQuickMonthGrid13paddingChangeERK9QMarginsFS2_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_own_ZN15QQuickMonthGrid12updatePolishEv": ["nothing", "address"]
+    "ritual_own_ZN15QQuickMonthGrid12updatePolishEv": ["nothing", "address"],
+    "ritual_ZNK15QQuickMonthGrid5monthEv": ["int", "address"],
+    "ritual_ZNK15QQuickMonthGrid4yearEv": ["int", "address"],
+    "ritual_ZNK15QQuickMonthGrid6sourceEv": ["address", "address"],
+    "ritual_ZNK15QQuickMonthGrid5titleEv": ["text", "address"],
+    "ritual_ZNK15QQuickMonthGrid8delegateEv": ["address", "address"]
   }
 }

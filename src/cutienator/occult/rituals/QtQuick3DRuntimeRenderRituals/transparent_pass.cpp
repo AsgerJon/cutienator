@@ -203,3 +203,28 @@ void ritual_set_15TransparentPass14shaderFeatures(
     const QSSGShaderFeatures *value) {
   self->shaderFeatures = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void TransparentPass::render(const QSSGRenderContextInterface &ctx, const
+//      QSSGRhiGraphicsPipelineState &ps, const QSSGRenderableObjectList
+//      &sortedTransparentObjects)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15TransparentPass6renderERK26QSSGRenderContextInterfaceRK28QSSGRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandleE(
+    const QSSGRenderContextInterface *ctx,
+    const QSSGRhiGraphicsPipelineState *ps,
+    const QList<QSSGRenderableObjectHandle> *sortedTransparentObjects) {
+  TransparentPass::render(*ctx, *ps, *sortedTransparentObjects);
+}
+
+//  void TransparentPass::renderPrep(QSSGRenderer &renderer,
+//      QSSGLayerRenderData &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15TransparentPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
+    TransparentPass *self,
+    QSSGRenderer *renderer,
+    QSSGLayerRenderData *data) {
+  self->renderPrep(*renderer, *data);
+}

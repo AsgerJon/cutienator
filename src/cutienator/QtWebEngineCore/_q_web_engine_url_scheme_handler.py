@@ -124,7 +124,8 @@ class QWebEngineUrlSchemeHandler(QObject):
     return Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN26QWebEngineUrlSchemeHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +237,8 @@ class QWebEngineUrlSchemeHandler(QObject):
     self._noteCreation(QWebEngineUrlSchemeHandler, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN26QWebEngineUrlSchemeHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

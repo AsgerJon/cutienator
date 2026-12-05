@@ -305,7 +305,8 @@ class QSqlQueryModelPrivate(QAbstractItemModelPrivate):
     """
     #  QSqlQueryModelPrivate::QSqlQueryModelPrivate()
     self._noteCreation(QSqlQueryModelPrivate, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN21QSqlQueryModelPrivateC1Ev'))
+        'QtSql', 'ritual_ZN21QSqlQueryModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

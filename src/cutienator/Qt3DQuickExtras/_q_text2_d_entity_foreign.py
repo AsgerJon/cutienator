@@ -133,7 +133,8 @@ class QText2DEntityForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QText2DEntityForeign::QText2DEntityForeign()
     self._noteCreation(QText2DEntityForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickExtras', 'ritual_ZN20QText2DEntityForeignC1Ev'))
+        'Qt3DQuickExtras', 'ritual_ZN20QText2DEntityForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QText2DEntityForeign) -> None:
@@ -156,7 +157,8 @@ class QText2DEntityForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QText2DEntityForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras', 'ritual_ZN20QText2DEntityForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

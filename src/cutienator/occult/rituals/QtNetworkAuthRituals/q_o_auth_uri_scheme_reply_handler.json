@@ -52,6 +52,12 @@
     ],
     "ritual_ZN27QOAuthUriSchemeReplyHandler18redirectUrlChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QOAuthUriSchemeReplyHandler11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN27QOAuthUriSchemeReplyHandler11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

@@ -126,7 +126,8 @@ class QTapAndHoldGesture(QGesture):
     #  QString QTapAndHoldGesture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QTapAndHoldGesture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -144,7 +145,8 @@ class QTapAndHoldGesture(QGesture):
     """
     #  void QTapAndHoldGesture::setTimeout(int msecs)
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QTapAndHoldGesture10setTimeoutEi', msecs)
+        'QtWidgets', 'ritual_ZN18QTapAndHoldGesture10setTimeoutEi', msecs,
+    )
 
   @staticmethod
   def timeout() -> int:
@@ -155,7 +157,8 @@ class QTapAndHoldGesture(QGesture):
     """
     #  int QTapAndHoldGesture::timeout()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QTapAndHoldGesture7timeoutEv')
+        'QtWidgets', 'ritual_ZN18QTapAndHoldGesture7timeoutEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +281,8 @@ class QTapAndHoldGesture(QGesture):
     #  QTapAndHoldGesture::QTapAndHoldGesture(QObject *parent)
     self._noteCreation(QTapAndHoldGesture, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QTapAndHoldGestureC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

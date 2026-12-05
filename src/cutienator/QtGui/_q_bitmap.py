@@ -119,7 +119,9 @@ class QBitmap(QPixmap):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN7QBitmap9fromImageERK6QImage6QFlagsIN2Qt19ImageConversion'
-        'FlagEE', CuteMixin._valueOf(image), flags.value)
+        'FlagEE',
+        CuteMixin._valueOf(image), flags.value,
+    )
     return QBitmap._cuteOwning(address)
 
   @staticmethod
@@ -164,7 +166,8 @@ class QBitmap(QPixmap):
     bits = CuteMixin._memoryOf(bits, ctypes.c_ubyte, False)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QBitmap8fromDataERK5QSizePKhN6QImage6FormatE',
-        CuteMixin._valueOf(size), bits[0], monoFormat.value)
+        CuteMixin._valueOf(size), bits[0], monoFormat.value,
+    )
     return QBitmap._cuteOwning(address)
 
   @staticmethod
@@ -191,7 +194,8 @@ class QBitmap(QPixmap):
     #  QBitmap QBitmap::fromPixmap(const QPixmap &pixmap)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QBitmap10fromPixmapERK7QPixmap',
-        CuteMixin._valueOf(pixmap))
+        CuteMixin._valueOf(pixmap),
+    )
     return QBitmap._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +292,8 @@ class QBitmap(QPixmap):
     """
     #  QBitmap::QBitmap()
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBitmapC1Ev'))
+        'QtGui', 'ritual_ZN7QBitmapC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBitmap) -> None:
@@ -307,7 +312,8 @@ class QBitmap(QPixmap):
     """
     #  QBitmap::QBitmap(const QBitmap &other)
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBitmapC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN7QBitmapC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QPixmap)
   def __init__(self, a0: QPixmap) -> None:
@@ -326,7 +332,8 @@ class QBitmap(QPixmap):
     """
     #  QBitmap::QBitmap(const QPixmap &a0)
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBitmapC1ERK7QPixmap', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN7QBitmapC1ERK7QPixmap', self._valueOf(a0),
+    ))
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -347,7 +354,8 @@ class QBitmap(QPixmap):
     """
     #  QBitmap::QBitmap(int w, int h)
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBitmapC1Eii', w, h))
+        'QtGui', 'ritual_ZN7QBitmapC1Eii', w, h,
+    ))
 
   @overload(QSize)
   def __init__(self, a0: QSize) -> None:
@@ -365,7 +373,8 @@ class QBitmap(QPixmap):
     """
     #  QBitmap::QBitmap(const QSize &a0)
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBitmapC1ERK5QSize', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN7QBitmapC1ERK5QSize', self._valueOf(a0),
+    ))
 
   @overload(str)
   @overload(str, str)
@@ -389,8 +398,9 @@ class QBitmap(QPixmap):
     """
     #  QBitmap::QBitmap(const QString &fileName, const char *format)
     self._noteCreation(QBitmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QBitmapC1ERK7QStringPKc', fileName,
-        self._bytesOf(format)))
+        'QtGui', 'ritual_ZN7QBitmapC1ERK7QStringPKc',
+        fileName, self._bytesOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

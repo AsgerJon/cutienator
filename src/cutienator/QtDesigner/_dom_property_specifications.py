@@ -353,7 +353,8 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
     """
     #  DomPropertySpecifications::DomPropertySpecifications()
     self._noteCreation(DomPropertySpecifications, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN25DomPropertySpecificationsC1Ev'))
+        'QtDesigner', 'ritual_ZN25DomPropertySpecificationsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

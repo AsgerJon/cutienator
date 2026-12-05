@@ -284,8 +284,10 @@ class QDomEntityPrivate(QDomNodePrivate):
     self._noteCreation(QDomEntityPrivate, lambda: Rituals.callFrom(
         'QtXml',
         'ritual_ZN17QDomEntityPrivateC1EP19QDomDocumentPrivateP15QDomNodePr'
-        'ivateRK7QStringS6_S6_S6_', self._addressOf(d),
-        self._addressOf(parent), name, pub, sys, notation))
+        'ivateRK7QStringS6_S6_S6_',
+        self._addressOf(d), self._addressOf(parent), name, pub, sys,
+        notation,
+    ))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -310,8 +312,9 @@ class QDomEntityPrivate(QDomNodePrivate):
     """
     #  QDomEntityPrivate::QDomEntityPrivate(QDomEntityPrivate *n, bool deep)
     self._noteCreation(QDomEntityPrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN17QDomEntityPrivateC1EPS_b', self._addressOf(n),
-        deep))
+        'QtXml', 'ritual_ZN17QDomEntityPrivateC1EPS_b',
+        self._addressOf(n), deep,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDomEntityPrivate) -> None:
@@ -332,8 +335,8 @@ class QDomEntityPrivate(QDomNodePrivate):
     """
     #  QDomEntityPrivate::QDomEntityPrivate(const QDomEntityPrivate &other)
     self._noteCreation(QDomEntityPrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN17QDomEntityPrivateC1ERKS_',
-        self._valueOf(other)))
+        'QtXml', 'ritual_ZN17QDomEntityPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

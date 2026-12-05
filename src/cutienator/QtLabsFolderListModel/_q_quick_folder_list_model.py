@@ -185,8 +185,9 @@ class QQuickFolderListModel(CuteMixin, metaclass=MetaCute):
     #  QString QQuickFolderListModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsFolderListModel',
-        'ritual_ZN21QQuickFolderListModel2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN21QQuickFolderListModel2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1057,7 +1058,8 @@ class QQuickFolderListModel(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickFolderListModel, lambda: Rituals.callFrom(
         'QtLabsFolderListModel',
         'ritual_ZN21QQuickFolderListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

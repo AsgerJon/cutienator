@@ -146,7 +146,8 @@ class ForeignWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCu
         ForeignWebEngineRegisterProtocolHandlerRequest,
         lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1Ev'))
+            'ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(
@@ -179,7 +180,9 @@ class ForeignWebEngineRegisterProtocolHandlerRequest(CuteMixin, metaclass=MetaCu
         lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN46ForeignWebEngineRegisterProtocolHandlerRequestC1ERK'
-            'S_', self._valueOf(other)))
+            'S_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

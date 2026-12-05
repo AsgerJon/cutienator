@@ -33,6 +33,12 @@
       "nothing", "address", "int"
     ],
     "ritual_get_10ListLayout5roles": ["address", "address"],
-    "ritual_set_10ListLayout5roles": ["nothing", "address", "address"]
+    "ritual_set_10ListLayout5roles": ["nothing", "address", "address"],
+    "ritual_ZN10ListLayout15getRoleOrCreateERK7QStringRK8QVariant": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_ZN10ListLayout15getRoleOrCreateERK7QStringNS_4Role8DataTypeE": [
+      "address", "address", "text", "int"
+    ]
   }
 }

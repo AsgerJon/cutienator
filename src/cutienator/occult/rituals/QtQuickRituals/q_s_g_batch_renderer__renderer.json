@@ -367,6 +367,24 @@
     ],
     "ritual_set_16QSGBatchRenderer8Renderer14m_dummyTexture": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer13m_taggedRoots": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer13m_taggedRoots": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer23m_mainRenderPassContext": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer23m_mainRenderPassContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer8Renderer10m_samplers": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer8Renderer10m_samplers": [
+      "nothing", "address", "address"
     ]
   }
 }

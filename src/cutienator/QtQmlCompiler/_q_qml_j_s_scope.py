@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QStringList
+from ..QtCore import QHash, QList, QMultiHash, QStringList
 from ..QtQml import QQmlJS
 from . import QQmlSA, QQmlJSMetaMethod
 
@@ -55,7 +55,7 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSScope that has a ritual and that Python can
-  call so far, 138 names in all: 'insertJSIdentifier', 'scopeType',
+  call so far, 139 names in all: 'insertJSIdentifier', 'scopeType',
   'setScopeType', 'addOwnMethod', 'ownMethods', 'hasOwnMethod', 'hasMethod',
   'methods', 'addOwnEnumeration', 'ownEnumerations', 'ownEnumeration',
   'hasOwnEnumeration', 'hasEnumeration', 'hasEnumerationKey',
@@ -73,17 +73,18 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   'hasOwnProperty', 'hasProperty', 'property', 'properties',
   'setPropertyLocallyRequired', 'isPropertyRequired',
   'isPropertyLocallyRequired', 'addOwnPropertyBinding',
-  'ownPropertyBindingsInQmlIROrder', 'hasOwnPropertyBindings',
-  'hasPropertyBindings', 'propertyBindings', 'isResolved', 'isFullyResolved',
-  'ownDefaultPropertyName', 'setOwnDefaultPropertyName',
-  'defaultPropertyName', 'ownParentPropertyName', 'setOwnParentPropertyName',
-  'parentPropertyName', 'ownAttachedTypeName', 'setOwnAttachedTypeName',
-  'attachedTypeName', 'extensionTypeName', 'setExtensionTypeName',
-  'extensionType', 'elementTypeName', 'setElementTypeName',
-  'addOwnRuntimeFunctionIndex', 'ownRuntimeFunctionIndex', 'isComposite',
-  'setIsComposite', 'isJavaScriptBuiltin', 'setIsJavaScriptBuiltin',
-  'isOpaqueType', 'setIsTypeOpaque', 'isScript', 'setIsScript',
-  'hasCustomParser', 'setHasCustomParser', 'isArrayScope', 'setIsArrayScope',
+  'ownPropertyBindings', 'ownPropertyBindingsInQmlIROrder',
+  'hasOwnPropertyBindings', 'hasPropertyBindings', 'propertyBindings',
+  'isResolved', 'isFullyResolved', 'ownDefaultPropertyName',
+  'setOwnDefaultPropertyName', 'defaultPropertyName',
+  'ownParentPropertyName', 'setOwnParentPropertyName', 'parentPropertyName',
+  'ownAttachedTypeName', 'setOwnAttachedTypeName', 'attachedTypeName',
+  'extensionTypeName', 'setExtensionTypeName', 'extensionType',
+  'elementTypeName', 'setElementTypeName', 'addOwnRuntimeFunctionIndex',
+  'ownRuntimeFunctionIndex', 'isComposite', 'setIsComposite',
+  'isJavaScriptBuiltin', 'setIsJavaScriptBuiltin', 'isOpaqueType',
+  'setIsTypeOpaque', 'isScript', 'setIsScript', 'hasCustomParser',
+  'setHasCustomParser', 'isArrayScope', 'setIsArrayScope',
   'isInlineComponent', 'setIsInlineComponent',
   'isWrappedInImplicitComponent', 'setIsWrappedInImplicitComponent',
   'isAssignedToUnknownProperty', 'setAssignedToUnknownProperty',
@@ -100,15 +101,16 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   'sizeofQQmlSAElement', 'addOwnPropertyBindingInQmlIROrder',
   'hasEnforcesScopedEnumsFlag', 'hasCreatableFlag', 'hasStructuredFlag'. It
   can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QQmlJSScope that Python can read are attributes, 26 in all:
-  'm_properties', 'm_propertyBindingsArray', 'm_runtimeFunctionIndices',
-  'm_enumerations', 'm_annotations', 'm_filePath', 'm_resolvedFilePath',
-  'm_internalName', 'm_baseTypeNameOrError', 'm_scopeType', 'm_aliases',
-  'm_interfaceNames', 'm_ownDeferredNames', 'm_ownImmediateNames',
-  'm_defaultPropertyName', 'm_parentPropertyName', 'm_attachedTypeName',
-  'm_requiredPropertyNames', 'm_elementTypeName', 'm_extensionTypeName',
-  'm_flags', 'm_semantics', 'm_sourceLocation', 'm_idSourceLocation',
-  'm_moduleName', 'm_lineNumberInResolvedFile'; see the section 'NAMESPACE'.
+  Qt's QQmlJSScope that Python can read are attributes, 28 in all:
+  'm_methods', 'm_properties', 'm_propertyBindings',
+  'm_propertyBindingsArray', 'm_runtimeFunctionIndices', 'm_enumerations',
+  'm_annotations', 'm_filePath', 'm_resolvedFilePath', 'm_internalName',
+  'm_baseTypeNameOrError', 'm_scopeType', 'm_aliases', 'm_interfaceNames',
+  'm_ownDeferredNames', 'm_ownImmediateNames', 'm_defaultPropertyName',
+  'm_parentPropertyName', 'm_attachedTypeName', 'm_requiredPropertyNames',
+  'm_elementTypeName', 'm_extensionTypeName', 'm_flags', 'm_semantics',
+  'm_sourceLocation', 'm_idSourceLocation', 'm_moduleName',
+  'm_lineNumberInResolvedFile'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,13 +133,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHash<QString, JavaScriptIdentifier>
     QQmlJSScope::ownJSIdentifiers() const': gives a type Python has no way to
     take yet.
-  - Qt's 'QMultiHash<QString, QQmlJSMetaMethod> QQmlJSScope::ownMethods()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QQmlJSScope::ConstPtr QQmlJSScope::baseType() const': gives a type
     Python has no way to take yet.
-  - Qt's 'QMultiHash<QString, QQmlJSMetaPropertyBinding>
-    QQmlJSScope::ownPropertyBindings() const': gives a type Python has no way
-    to take yet.
   - Qt's 'std::pair<QMultiHash<QString,
     QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
     QQmlJSMetaPropertyBinding>::const_iterator>
@@ -253,10 +250,10 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     'findType', 'inherits', 'inlineComponentName', 'isSameType', 'listType',
     'mutableOwnMethodsRange', 'nonCompositeBaseRevision',
     'nonCompositeBaseType', 'ownAttachedType', 'ownJSIdentifiers',
-    'ownPropertyBindings', 'ownerOfEnum', 'ownerOfMethod', 'ownerOfProperty',
-    'parentScope', 'reparent', 'resetForReparse', 'resolveEnums',
-    'resolveGroup', 'resolveList', 'resolveNonEnumTypes', 'resolveType',
-    'resolveTypes', 'scope', 'updateChildScope', holds a function that raises
+    'ownerOfEnum', 'ownerOfMethod', 'ownerOfProperty', 'parentScope',
+    'reparent', 'resetForReparse', 'resolveEnums', 'resolveGroup',
+    'resolveList', 'resolveNonEnumTypes', 'resolveType', 'resolveTypes',
+    'scope', 'updateChildScope', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -436,7 +433,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       #  QQmlJSScope::AnnotatedScope::AnnotatedScope()
       self._noteCreation(
           QQmlJSScope.AnnotatedScope, lambda: Rituals.callFrom(
-              'QtQmlCompiler', 'ritual_ZN11QQmlJSScope14AnnotatedScopeC1Ev'))
+              'QtQmlCompiler', 'ritual_ZN11QQmlJSScope14AnnotatedScopeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSScope.AnnotatedScope) -> None:
@@ -461,7 +459,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
           QQmlJSScope.AnnotatedScope, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN11QQmlJSScope14AnnotatedScopeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -703,7 +702,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1Ev'))
+              'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSScope.JavaScriptIdentifier) -> None:
@@ -729,7 +729,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
           QQmlJSScope.JavaScriptIdentifier, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -937,7 +938,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
           QQmlJSScope.QmlIRCompatibilityBindingData,
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1Ev'))
+              'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1Ev',
+          ))
 
     @overload(str, int)
     def __init__(self, name: str, offset: int) -> None:
@@ -967,7 +969,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1ERK7Q'
-              'Stringj', name, offset))
+              'Stringj',
+              name, offset,
+          ))
 
     @overload(THIS)
     def __init__(
@@ -999,7 +1003,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1026,7 +1032,7 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  'QList[QmlIRCompatibilityBindingData]' gives. It is made here, so that
   #  there is one as soon as there can be a
   #  QQmlJSScope::QmlIRCompatibilityBindingData.
-  QList.createKind(
+  QList.createSpecialization(
       QmlIRCompatibilityBindingData, 'value',
       make='ritual_list_make_QQmlJSScope__QmlIRCompatibilityBindingData',
       add='ritual_list_add_QQmlJSScope__QmlIRCompatibilityBindingData',
@@ -1062,7 +1068,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  QString QQmlJSScope::prettyName(QAnyStringView name)
     return Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN11QQmlJSScope10prettyNameE14QAnyStringView', name)
+        'ritual_ZN11QQmlJSScope10prettyNameE14QAnyStringView',
+        name,
+    )
 
   @staticmethod
   def sizeofQQmlSAElement() -> int:
@@ -1074,7 +1082,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     """
     #  qsizetype QQmlJSScope::sizeofQQmlSAElement()
     return Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN11QQmlJSScope19sizeofQQmlSAElementEv')
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSScope19sizeofQQmlSAElementEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1098,7 +1107,9 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  m_methods = Field()
   m_properties = Field()
+  m_propertyBindings = Field()
   m_propertyBindingsArray = Field()
   m_runtimeFunctionIndices = Field()
   m_enumerations = Field()
@@ -1131,6 +1142,19 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_methods.GET
+  def _getM_methods(self) -> QMultiHash[str, QQmlJSMetaMethod]:
+    """
+    Reads Qt's data member 'QMultiHash<QString, QQmlJSMetaMethod>
+    QQmlJSScope::m_methods' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlJSScope. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QString, QQmlJSMetaMethod>
+    #      QQmlJSScope::m_methods
+    address = self.uglySide.call('ritual_get_11QQmlJSScope9m_methods')
+    return QMultiHash[str, QQmlJSMetaMethod]._cuteInside(address, self)
+
   @m_properties.GET
   def _getM_properties(self) -> QHash[str, QQmlJSMetaProperty]:
     """
@@ -1144,6 +1168,24 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_11QQmlJSScope12m_properties')
     from . import QQmlJSMetaProperty
     return QHash[str, QQmlJSMetaProperty]._cuteInside(address, self)
+
+  @m_propertyBindings.GET
+  def _getM_propertyBindings(
+      self,
+  ) -> QMultiHash[str, QQmlJSMetaPropertyBinding]:
+    """
+    Reads Qt's data member 'QMultiHash<QString, QQmlJSMetaPropertyBinding>
+    QQmlJSScope::m_propertyBindings' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlJSScope. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QString, QQmlJSMetaPropertyBinding>
+    #      QQmlJSScope::m_propertyBindings
+    address = self.uglySide.call(
+        'ritual_get_11QQmlJSScope18m_propertyBindings',
+    )
+    from . import QQmlJSMetaPropertyBinding
+    return QMultiHash[str, QQmlJSMetaPropertyBinding]._cuteInside(address, self)
 
   @m_propertyBindingsArray.GET
   def _getM_propertyBindingsArray(
@@ -1451,6 +1493,24 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     return QQmlSA.ScopeType(self.uglySide.call(
         'ritual_ZNK11QQmlJSScope9scopeTypeEv',
     ))
+
+  @overload()
+  def ownMethods(self) -> QMultiHash[str, QQmlJSMetaMethod]:
+    """
+    Calls Qt's 'QMultiHash<QString, QQmlJSMetaMethod>
+    QQmlJSScope::ownMethods() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsscope.html#ownMethods
+
+    Returns
+    -------
+
+    QMultiHash[str, QQmlJSMetaMethod]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiHash<QString, QQmlJSMetaMethod> QQmlJSScope::ownMethods() const
+    address = self.uglySide.call('ritual_ZNK11QQmlJSScope10ownMethodsEv')
+    return QMultiHash[str, QQmlJSMetaMethod]._cuteOwning(address)
 
   @overload(str)
   def ownMethods(self, name: str) -> QList[QQmlJSMetaMethod]:
@@ -2256,6 +2316,30 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
         name,
     )
 
+  def ownPropertyBindings(
+      self,
+  ) -> QMultiHash[str, QQmlJSMetaPropertyBinding]:
+    """
+    Calls Qt's 'QMultiHash<QString, QQmlJSMetaPropertyBinding>
+    QQmlJSScope::ownPropertyBindings() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsscope.html#ownPropertyBindings
+
+    Returns
+    -------
+
+    QMultiHash[str, QQmlJSMetaPropertyBinding]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiHash<QString, QQmlJSMetaPropertyBinding>
+    #      QQmlJSScope::ownPropertyBindings() const
+    address = self.uglySide.call(
+        'ritual_ZNK11QQmlJSScope19ownPropertyBindingsEv',
+    )
+    from . import QQmlJSMetaPropertyBinding
+    return QMultiHash[str, QQmlJSMetaPropertyBinding]._cuteOwning(address)
+
   def ownPropertyBindingsInQmlIROrder(
       self,
   ) -> QList[QQmlJSMetaPropertyBinding]:
@@ -2917,6 +3001,24 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_methods.SET
+  def _setM_methods(self, value: QMultiHash[str, QQmlJSMetaMethod]) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QString, QQmlJSMetaMethod>
+    QQmlJSScope::m_methods'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[str, QQmlJSMetaMethod](value)
+    if not isinstance(value, QMultiHash[str, QQmlJSMetaMethod]):
+      raise TypeException(
+          'm_methods', value, QMultiHash[str, QQmlJSMetaMethod])
+    #  writes the data member QMultiHash<QString, QQmlJSMetaMethod>
+    #      QQmlJSScope::m_methods
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope9m_methods', self._valueOf(value),
+    )
+
   @m_properties.SET
   def _setM_properties(self, value: QHash[str, QQmlJSMetaProperty]) -> None:
     """
@@ -2934,6 +3036,28 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #      QQmlJSScope::m_properties
     self.uglySide.call(
         'ritual_set_11QQmlJSScope12m_properties', self._valueOf(value),
+    )
+
+  @m_propertyBindings.SET
+  def _setM_propertyBindings(
+      self,
+      value: QMultiHash[str, QQmlJSMetaPropertyBinding],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QString, QQmlJSMetaPropertyBinding>
+    QQmlJSScope::m_propertyBindings'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaPropertyBinding
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[str, QQmlJSMetaPropertyBinding](value)
+    if not isinstance(value, QMultiHash[str, QQmlJSMetaPropertyBinding]):
+      raise TypeException(
+          'm_propertyBindings', value, QMultiHash[str, QQmlJSMetaPropertyBinding])
+    #  writes the data member QMultiHash<QString, QQmlJSMetaPropertyBinding>
+    #      QQmlJSScope::m_propertyBindings
+    self.uglySide.call(
+        'ritual_set_11QQmlJSScope18m_propertyBindings', self._valueOf(value),
     )
 
   @m_propertyBindingsArray.SET
@@ -4141,8 +4265,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSScope::QQmlJSScope(const QString &internalName)
     self._noteCreation(QQmlJSScope, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1ERK7QString',
-        internalName))
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1ERK7QString', internalName,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -4154,7 +4278,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSScope::QQmlJSScope()
     self._noteCreation(QQmlJSScope, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, internalName: QQmlJSScope) -> None:
@@ -4174,7 +4299,8 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
     #  QQmlJSScope::QQmlJSScope(const QQmlJSScope &a0)
     self._noteCreation(QQmlJSScope, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN11QQmlJSScopeC1ERKS_',
-        self._valueOf(internalName)))
+        self._valueOf(internalName),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4668,28 +4794,6 @@ class QQmlJSScope(CuteMixin, metaclass=MetaCute):
         "'QHash<QString, JavaScriptIdentifier> "
         "QQmlJSScope::ownJSIdentifiers() const': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def ownPropertyBindings(*__, **_) -> Never:
-    """
-    - Qt's 'QMultiHash<QString, QQmlJSMetaPropertyBinding>
-      QQmlJSScope::ownPropertyBindings() const': gives a type Python has no
-      way to take yet.
-    - Qt's 'std::pair<QMultiHash<QString,
-      QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString,
-      QQmlJSMetaPropertyBinding>::const_iterator>
-      QQmlJSScope::ownPropertyBindings(const QString &name) const': gives a
-      type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSScope.ownPropertyBindings' has no cute function yet. Qt's "
-        "'QMultiHash<QString, QQmlJSMetaPropertyBinding> "
-        "QQmlJSScope::ownPropertyBindings() const': gives a type Python has "
-        "no way to take yet. Qt's 'std::pair<QMultiHash<QString, "
-        "QQmlJSMetaPropertyBinding>::const_iterator, QMultiHash<QString, "
-        "QQmlJSMetaPropertyBinding>::const_iterator> "
-        "QQmlJSScope::ownPropertyBindings(const QString &name) const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def ownerOfEnum(*__, **_) -> Never:

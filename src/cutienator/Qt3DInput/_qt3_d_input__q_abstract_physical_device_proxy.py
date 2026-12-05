@@ -148,7 +148,8 @@ class QAbstractPhysicalDeviceProxy(Qt3DInput.QAbstractPhysicalDevice):
     return Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput28QAbstractPhysicalDeviceProxy2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,9 +431,10 @@ class QAbstractPhysicalDeviceProxy(Qt3DInput.QAbstractPhysicalDevice):
     self._noteCreation(
         QAbstractPhysicalDeviceProxy, lambda: Rituals.callFrom(
             'Qt3DInput',
-            'ritual_ZN9Qt3DInput28QAbstractPhysicalDeviceProxyC1ERNS_35QAbst'
-            'rac' 'tPhysicalDeviceProxyPrivateEPN8Qt3DCore5QNodeE',
-            self._addressOf(dd), self._addressOf(parent)))
+            'ritual_ZN9Qt3DInput28QAbstractPhysicalDeviceProxyC1ERNS_35QAbs'
+            'tractPhysicalDeviceProxyPrivateEPN8Qt3DCore5QNodeE',
+            self._addressOf(dd), self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

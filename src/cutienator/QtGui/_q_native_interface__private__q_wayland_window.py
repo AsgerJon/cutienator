@@ -231,8 +231,8 @@ class QWaylandWindow(QObject):
       #  QNativeInterface::Private::QWaylandWindow::TypeInfo::TypeInfo()
       self._noteCreation(QWaylandWindow.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
-          'ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoC1E'
-          'v'))
+          'ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QWaylandWindow.TypeInfo) -> None:
@@ -258,7 +258,9 @@ class QWaylandWindow(QObject):
       self._noteCreation(QWaylandWindow.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoC1ER'
-          'KS2_', self._valueOf(other)))
+          'KS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,7 +329,8 @@ class QWaylandWindow(QObject):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QNativeInterface7Private14QWaylandWindow2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

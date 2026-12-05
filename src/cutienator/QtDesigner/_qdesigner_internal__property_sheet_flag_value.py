@@ -228,7 +228,9 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertySheetFlagValue, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1EiRKNS_17De'
-        'signerMetaFlagsE', v, self._valueOf(mf)))
+        'signerMetaFlagsE',
+        v, self._valueOf(mf),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -243,7 +245,8 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetFlagValue::PropertySheetFlagValue()
     self._noteCreation(PropertySheetFlagValue, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1Ev'))
+        'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetFlagValue) -> None:
@@ -269,7 +272,8 @@ class PropertySheetFlagValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertySheetFlagValue, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22PropertySheetFlagValueC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

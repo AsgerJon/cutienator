@@ -85,7 +85,8 @@ class QSceneExportFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList Qt3DRender::QSceneExportFactory::keys()
     address = Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneExportFactory4keysEv')
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneExportFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -124,7 +125,9 @@ class QSceneExportFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender19QSceneExportFactory6createERK7QStringRK5QLi'
-        'stIS1_E', name, CuteMixin._valueOf(args))
+        'stIS1_E',
+        name, CuteMixin._valueOf(args),
+    )
     return Qt3DRender.QSceneExporter._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,7 +195,8 @@ class QSceneExportFactory(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QSceneExportFactory::QSceneExportFactory()
     self._noteCreation(QSceneExportFactory, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneExportFactoryC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneExportFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSceneExportFactory) -> None:
@@ -216,7 +220,8 @@ class QSceneExportFactory(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QSceneExportFactory &other)
     self._noteCreation(QSceneExportFactory, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender19QSceneExportFactoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

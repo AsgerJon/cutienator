@@ -137,7 +137,8 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
     #      int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN26QQuick3DOrthographicCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,7 +478,8 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
     self._noteCreation(QQuick3DOrthographicCamera, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN26QQuick3DOrthographicCameraC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

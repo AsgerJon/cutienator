@@ -169,7 +169,8 @@ class QPropertyObserver(QPropertyObserverBase):
     """
     #  QPropertyObserver::QPropertyObserver()
     self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QPropertyObserverC1Ev'))
+        'QtCore', 'ritual_ZN17QPropertyObserverC1Ev',
+    ))
 
   @overload(QUntypedPropertyData)
   @overload(NoneType)
@@ -196,7 +197,8 @@ class QPropertyObserver(QPropertyObserverBase):
     #      *aliasedPropertyPtr)
     self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QPropertyObserverC1EP20QUntypedPropertyData',
-        self._addressOf(aliasedPropertyPtr)))
+        self._addressOf(aliasedPropertyPtr),
+    ))
 
   @overload(int)
   def __init__(self, changeHandler: Optional[int]) -> None:
@@ -220,7 +222,8 @@ class QPropertyObserver(QPropertyObserverBase):
     self._noteCreation(QPropertyObserver, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QPropertyObserverC1EPFvPS_P20QUntypedPropertyDataE',
-        changeHandler))
+        changeHandler,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

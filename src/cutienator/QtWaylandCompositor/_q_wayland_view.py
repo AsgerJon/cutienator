@@ -134,7 +134,8 @@ class QWaylandView(QObject):
     #  QString QWaylandView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN12QWaylandView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,8 +461,9 @@ class QWaylandView(QObject):
     #  QWaylandView::QWaylandView(QObject *renderObject, QObject *parent)
     self._noteCreation(QWaylandView, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN12QWaylandViewC1EP7QObjectS1_',
-        self._addressOf(renderObject, 'QObject'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(renderObject, 'QObject'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -654,7 +656,7 @@ class QWaylandView(QObject):
 #  Qt's 'QList<QWaylandView *>': the list of QWaylandView, which
 #  'QList[QWaylandView]' gives. It is made here, so that there is one as soon
 #  as there can be a QWaylandView.
-QList.createKind(
+QList.createSpecialization(
     QWaylandView, 'address',
     make='ritual_list_make_QWaylandView_ptr',
     add='ritual_list_add_QWaylandView_ptr',

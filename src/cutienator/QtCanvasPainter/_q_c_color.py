@@ -208,7 +208,8 @@ class QCColor(CuteMixin, metaclass=MetaCute):
     """
     #  QCColor::QCColor()
     self._noteCreation(QCColor, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN7QCColorC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN7QCColorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCColor) -> None:
@@ -227,7 +228,8 @@ class QCColor(CuteMixin, metaclass=MetaCute):
     """
     #  QCColor::QCColor(const QCColor &other)
     self._noteCreation(QCColor, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN7QCColorC1ERKS_', self._valueOf(other)))
+        'QtCanvasPainter', 'ritual_ZN7QCColorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

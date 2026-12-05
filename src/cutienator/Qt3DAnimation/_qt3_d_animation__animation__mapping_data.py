@@ -437,7 +437,8 @@ class MappingData(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::MappingData::MappingData()
     self._noteCreation(MappingData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation11MappingDataC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation11MappingDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MappingData) -> None:
@@ -462,7 +463,8 @@ class MappingData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MappingData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation11MappingDataC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,3 +485,17 @@ class MappingData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DAnimation::Animation::MappingData>': the list of
+#  Qt3DAnimation::Animation::MappingData, which 'QList[MappingData]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  Qt3DAnimation::Animation::MappingData.
+QList.createSpecialization(
+    MappingData, 'value',
+    make='ritual_list_make_Qt3DAnimation__Animation__MappingData',
+    add='ritual_list_add_Qt3DAnimation__Animation__MappingData',
+    size='ritual_list_size_Qt3DAnimation__Animation__MappingData',
+    at='ritual_list_at_Qt3DAnimation__Animation__MappingData',
+    drop='ritual_list_drop_Qt3DAnimation__Animation__MappingData',
+)

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 from . import QGeoSatelliteInfo
 
 
@@ -43,9 +43,9 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
   'consume', 'isFresh', 'clear', 'isValid', 'calculateValidInUse',
   'calculateValidInView'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QNmeaSatelliteInfoUpdate that Python
-  can read are attributes, 6 in all: 'm_satellitesInViewParsed',
-  'm_validInView', 'm_validInUse', 'm_fresh', 'gsa', 'gsv'; see the section
-  'NAMESPACE'.
+  can read are attributes, 7 in all: 'm_satellites',
+  'm_satellitesInViewParsed', 'm_validInView', 'm_validInUse', 'm_fresh',
+  'gsa', 'gsv'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +95,7 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_satellites = Field()
   m_satellitesInViewParsed = Field()
   m_validInView = Field()
   m_validInUse = Field()
@@ -107,6 +108,25 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_satellites.GET
+  def _getM_satellites(
+      self,
+  ) -> QMap[QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo]:
+    """
+    Reads Qt's data member 'QMap<QGeoSatelliteInfo::SatelliteSystem,
+    SatelliteInfo> QNmeaSatelliteInfoUpdate::m_satellites' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QNmeaSatelliteInfoUpdate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<QGeoSatelliteInfo::SatelliteSystem,
+    #      SatelliteInfo> QNmeaSatelliteInfoUpdate::m_satellites
+    address = self.uglySide.call(
+        'ritual_get_24QNmeaSatelliteInfoUpdate12m_satellites',
+    )
+    from . import SatelliteInfo
+    return QMap[QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo]._cuteInside(address, self)
 
   @m_satellitesInViewParsed.GET
   def _getM_satellitesInViewParsed(self) -> QList[QGeoSatelliteInfo]:
@@ -273,6 +293,29 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_satellites.SET
+  def _setM_satellites(
+      self,
+      value: QMap[QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QGeoSatelliteInfo::SatelliteSystem,
+    SatelliteInfo> QNmeaSatelliteInfoUpdate::m_satellites'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import SatelliteInfo
+    if isinstance(value, (list, tuple)):
+      value = QMap[QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo](value)
+    if not isinstance(value, QMap[QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo]):
+      raise TypeException(
+          'm_satellites', value, QMap[QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo])
+    #  writes the data member QMap<QGeoSatelliteInfo::SatelliteSystem,
+    #      SatelliteInfo> QNmeaSatelliteInfoUpdate::m_satellites
+    self.uglySide.call(
+        'ritual_set_24QNmeaSatelliteInfoUpdate12m_satellites',
+        self._valueOf(value),
+    )
 
   @m_satellitesInViewParsed.SET
   def _setM_satellitesInViewParsed(
@@ -468,7 +511,8 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
     """
     #  QNmeaSatelliteInfoUpdate::QNmeaSatelliteInfoUpdate()
     self._noteCreation(QNmeaSatelliteInfoUpdate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN24QNmeaSatelliteInfoUpdateC1Ev'))
+        'QtPositioning', 'ritual_ZN24QNmeaSatelliteInfoUpdateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNmeaSatelliteInfoUpdate) -> None:
@@ -491,7 +535,8 @@ class QNmeaSatelliteInfoUpdate(CuteMixin, metaclass=MetaCute):
     #      QNmeaSatelliteInfoUpdate &other)
     self._noteCreation(QNmeaSatelliteInfoUpdate, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN24QNmeaSatelliteInfoUpdateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

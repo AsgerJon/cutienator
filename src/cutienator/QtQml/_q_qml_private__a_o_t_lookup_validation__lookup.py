@@ -233,7 +233,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidationeqERKNS0_6LookupES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -263,7 +264,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidationneERKNS0_6LookupES3_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -290,7 +292,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::AOTLookupValidation::Lookup::Lookup()
     self._noteCreation(Lookup, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Lookup) -> None:
@@ -315,7 +318,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Lookup, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidation6LookupC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

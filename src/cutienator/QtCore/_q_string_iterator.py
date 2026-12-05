@@ -109,7 +109,8 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
     #  bool QStringIterator::less(const QChar *lhs, const QChar *rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN15QStringIterator4lessEPK5QCharS2_',
-        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs))
+        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,8 +398,8 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QStringIterator::QStringIterator(QStringView string, qsizetype idx)
     self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QStringIteratorC1E11QStringViewx', string,
-        idx))
+        'QtCore', 'ritual_ZN15QStringIteratorC1E11QStringViewx', string, idx,
+    ))
 
   @overload(QChar, QChar)
   @overload(QChar, NoneType)
@@ -426,7 +427,8 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
     #  QStringIterator::QStringIterator(const QChar *begin, const QChar *end)
     self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QStringIteratorC1EPK5QCharS2_',
-        self._addressOf(begin), self._addressOf(end)))
+        self._addressOf(begin), self._addressOf(end),
+    ))
 
   @overload(QChar, int, QChar)
   @overload(QChar, int, NoneType)
@@ -464,7 +466,8 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
     #      const QChar *end)
     self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QStringIteratorC1EPK5QCharxS2_',
-        self._addressOf(begin), idx, self._addressOf(end)))
+        self._addressOf(begin), idx, self._addressOf(end),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStringIterator) -> None:
@@ -484,7 +487,8 @@ class QStringIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QStringIterator::QStringIterator(const QStringIterator &other)
     self._noteCreation(QStringIterator, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QStringIteratorC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN15QStringIteratorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

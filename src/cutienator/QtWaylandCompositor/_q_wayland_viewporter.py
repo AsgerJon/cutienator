@@ -117,7 +117,8 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     #  QString QWaylandViewporter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -135,7 +136,8 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     """
     #  const struct wl_interface *QWaylandViewporter::interface()
     return Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporter9interfaceEv')
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporter9interfaceEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,7 +224,8 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandViewporter::QWaylandViewporter()
     self._noteCreation(QWaylandViewporter, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporterC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandViewporterC1Ev',
+    ))
 
   @overload(QWaylandCompositor)
   @overload(NoneType)
@@ -246,7 +249,8 @@ class QWaylandViewporter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandViewporter, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandViewporterC1EP18QWaylandCompositor',
-        self._addressOf(compositor)))
+        self._addressOf(compositor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

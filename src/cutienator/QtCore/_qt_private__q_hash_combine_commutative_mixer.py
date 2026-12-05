@@ -130,7 +130,8 @@ class QHashCombineCommutativeMixer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QHashCombineCommutativeMixer, lambda: Rituals.callFrom(
             'QtCore',
-            'ritual_ZN9QtPrivate28QHashCombineCommutativeMixerC1Ev'))
+            'ritual_ZN9QtPrivate28QHashCombineCommutativeMixerC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QHashCombineCommutativeMixer) -> None:
@@ -157,7 +158,8 @@ class QHashCombineCommutativeMixer(CuteMixin, metaclass=MetaCute):
         QHashCombineCommutativeMixer, lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN9QtPrivate28QHashCombineCommutativeMixerC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

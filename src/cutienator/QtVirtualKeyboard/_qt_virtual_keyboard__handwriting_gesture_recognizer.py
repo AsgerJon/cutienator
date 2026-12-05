@@ -141,7 +141,9 @@ class HandwritingGestureRecognizer(QtVirtualKeyboard.GestureRecognizer):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard28HandwritingGestureRecognizer2trEPKcS'
-        '2_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        '2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,8 +301,10 @@ class HandwritingGestureRecognizer(QtVirtualKeyboard.GestureRecognizer):
     self._noteCreation(
         HandwritingGestureRecognizer, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
-            'ritual_ZN17QtVirtualKeyboard28HandwritingGestureRecognizerC1EP7'
-            'QOb' 'ject', self._addressOf(parent, 'QObject')))
+            'ritual_ZN17QtVirtualKeyboard28HandwritingGestureRecognizerC1EP'
+            '7QObject',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,13 +356,10 @@ class HandwritingGestureRecognizer(QtVirtualKeyboard.GestureRecognizer):
     #  QVariantMap
     #      QtVirtualKeyboard::HandwritingGestureRecognizer::recognize(const
     #      QList<QVirtualKeyboardTrace *> traceList)
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZN17QtVirtualKeyboard28HandwritingGestureRecognizer9recogni'
-        'zeE5QListIP21QVirtualKeyboardTraceE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN17QtVirtualKeyboard28HandwritingGestureRecognizer9r'
-          'ecognizeE5QListIP21QVirtualKeyboardTraceE')
-    address = self.uglySide.call(ritual, self._valueOf(traceList))
+        'zeE5QListIP21QVirtualKeyboardTraceE',
+        self._valueOf(traceList),
+    )
     from ..QtCore import QVariant
     return QMap[str, QVariant]._cuteOwning(address)

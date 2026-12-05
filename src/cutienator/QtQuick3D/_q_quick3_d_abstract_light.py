@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -220,7 +221,8 @@ class QQuick3DAbstractLight(QQuick3DNode):
     #  QString QQuick3DAbstractLight::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN21QQuick3DAbstractLight2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1239,7 +1241,9 @@ class QQuick3DAbstractLight(QQuick3DNode):
     self._noteCreation(QQuick3DAbstractLight, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DAbstractLightC1ER19QQuick3DNodePrivateP12QQuick'
-        '3DNode', self._addressOf(dd), self._addressOf(parent)))
+        '3DNode',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1501,3 +1505,16 @@ class QQuick3DAbstractLight(QQuick3DNode):
         'hadowMapQualityE',
         resolution.value,
     )
+
+
+#  Qt's 'QList<QQuick3DAbstractLight *>': the list of QQuick3DAbstractLight,
+#  which 'QList[QQuick3DAbstractLight]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuick3DAbstractLight.
+QList.createSpecialization(
+    QQuick3DAbstractLight, 'address',
+    make='ritual_list_make_QQuick3DAbstractLight_ptr',
+    add='ritual_list_add_QQuick3DAbstractLight_ptr',
+    size='ritual_list_size_QQuick3DAbstractLight_ptr',
+    at='ritual_list_at_QQuick3DAbstractLight_ptr',
+    drop='ritual_list_drop_QQuick3DAbstractLight_ptr',
+)

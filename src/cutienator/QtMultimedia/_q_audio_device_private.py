@@ -483,7 +483,8 @@ class QAudioDevicePrivate(QSharedData):
       return Rituals.callFrom(
           'QtMultimedia',
           'ritual_ZeqRKN19QAudioDevicePrivate17AudioDeviceFormatES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -512,7 +513,8 @@ class QAudioDevicePrivate(QSharedData):
       self._noteCreation(
           QAudioDevicePrivate.AudioDeviceFormat, lambda: Rituals.callFrom(
               'QtMultimedia',
-              'ritual_ZN19QAudioDevicePrivate17AudioDeviceFormatC1Ev'))
+              'ritual_ZN19QAudioDevicePrivate17AudioDeviceFormatC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAudioDevicePrivate.AudioDeviceFormat) -> None:
@@ -538,7 +540,8 @@ class QAudioDevicePrivate(QSharedData):
           QAudioDevicePrivate.AudioDeviceFormat, lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN19QAudioDevicePrivate17AudioDeviceFormatC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -592,7 +595,8 @@ class QAudioDevicePrivate(QSharedData):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QAudioDevicePrivate6handleERK12QAudioDevice',
-        CuteMixin._valueOf(device))
+        CuteMixin._valueOf(device),
+    )
     return QAudioDevicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,8 +755,10 @@ class QAudioDevicePrivate(QSharedData):
     self._noteCreation(QAudioDevicePrivate, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QAudioDevicePrivateC1ERK10QByteArrayN12QAudioDevice4Mod'
-        'eE7QStringbNS_17AudioDeviceFormatE', self._valueOf(i), m.value,
-        description, isDefault, self._valueOf(format)))
+        'eE7QStringbNS_17AudioDeviceFormatE',
+        self._valueOf(i), m.value, description, isDefault,
+        self._valueOf(format),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QAudioDevicePrivate) -> None:
@@ -775,7 +781,8 @@ class QAudioDevicePrivate(QSharedData):
     #      &a0)
     self._noteCreation(QAudioDevicePrivate, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN19QAudioDevicePrivateC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

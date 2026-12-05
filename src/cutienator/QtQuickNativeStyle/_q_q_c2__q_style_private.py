@@ -82,7 +82,8 @@ class QStylePrivate(QObjectPrivate):
     #  bool QQC2::QStylePrivate::useFullScreenForPopup()
     return Rituals.callFrom(
         'QtQuickNativeStyle',
-        'ritual_ZN4QQC213QStylePrivate21useFullScreenForPopupEv')
+        'ritual_ZN4QQC213QStylePrivate21useFullScreenForPopupEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,7 +192,8 @@ class QStylePrivate(QObjectPrivate):
     """
     #  QQC2::QStylePrivate::QStylePrivate()
     self._noteCreation(QStylePrivate, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC213QStylePrivateC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC213QStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

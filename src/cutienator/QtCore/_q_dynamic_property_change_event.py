@@ -242,7 +242,8 @@ class QDynamicPropertyChangeEvent(QEvent):
     #      QDynamicPropertyChangeEvent &a0)
     self._noteCreation(QDynamicPropertyChangeEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN27QDynamicPropertyChangeEventC1ERKS_',
-        self._valueOf(name)))
+        self._valueOf(name),
+    ))
 
   @overload(QByteArray)
   def __init__(self, name: QByteArray) -> None:
@@ -265,7 +266,8 @@ class QDynamicPropertyChangeEvent(QEvent):
     #      QByteArray &name)
     self._noteCreation(QDynamicPropertyChangeEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN27QDynamicPropertyChangeEventC1ERK10QByteArray',
-        self._valueOf(name)))
+        self._valueOf(name),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

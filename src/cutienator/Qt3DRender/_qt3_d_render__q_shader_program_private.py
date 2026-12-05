@@ -114,7 +114,9 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate11deincludifyERK10QByt'
-        'eArrayRK7QString', CuteMixin._valueOf(contents), filePath)
+        'eArrayRK7QString',
+        CuteMixin._valueOf(contents), filePath,
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -145,7 +147,9 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate11deincludifyERK7QStri'
-        'ng', filePath)
+        'ng',
+        filePath,
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -203,10 +207,11 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate25resolveAutoBindingIn'
-        'dicesERK10QByteArrayRiS4_S4_', CuteMixin._valueOf(content),
-        ctypes.addressof(currentBinding),
+        'dicesERK10QByteArrayRiS4_S4_',
+        CuteMixin._valueOf(content), ctypes.addressof(currentBinding),
         ctypes.addressof(currentInputLocation),
-        ctypes.addressof(currentOutputLocation))
+        ctypes.addressof(currentOutputLocation),
+    )
     from ..QtCore import QByteArray
     given = QByteArray._cuteOwning(address)
     return (
@@ -244,7 +249,9 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramPrivate25resolveAutoBindingIn'
-        'dicesERK10QByteArray', CuteMixin._valueOf(content))
+        'dicesERK10QByteArray',
+        CuteMixin._valueOf(content),
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -658,7 +665,8 @@ class QShaderProgramPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DRender::QShaderProgramPrivate::QShaderProgramPrivate()
     self._noteCreation(QShaderProgramPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21QShaderProgramPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QShaderProgramPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

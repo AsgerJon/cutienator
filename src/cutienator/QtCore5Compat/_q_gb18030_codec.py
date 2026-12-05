@@ -84,7 +84,8 @@ class QGb18030Codec(QTextCodec):
     """
     #  QByteArray QGb18030Codec::_name()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN13QGb18030Codec5_nameEv')
+        'QtCore5Compat', 'ritual_ZN13QGb18030Codec5_nameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -103,7 +104,8 @@ class QGb18030Codec(QTextCodec):
     """
     #  QList<QByteArray> QGb18030Codec::_aliases()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN13QGb18030Codec8_aliasesEv')
+        'QtCore5Compat', 'ritual_ZN13QGb18030Codec8_aliasesEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -116,7 +118,8 @@ class QGb18030Codec(QTextCodec):
     """
     #  int QGb18030Codec::_mibEnum()
     return Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN13QGb18030Codec8_mibEnumEv')
+        'QtCore5Compat', 'ritual_ZN13QGb18030Codec8_mibEnumEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +311,8 @@ class QGb18030Codec(QTextCodec):
     """
     #  QGb18030Codec::QGb18030Codec()
     self._noteCreation(QGb18030Codec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN13QGb18030CodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN13QGb18030CodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

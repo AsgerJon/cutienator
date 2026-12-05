@@ -136,7 +136,8 @@ class StrictArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         StrictArgumentsObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV44Heap33StrictArgumentsObjectOffsetStructC1Ev'))
+            'ritual_ZN3QV44Heap33StrictArgumentsObjectOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: StrictArgumentsObjectOffsetStruct) -> None:
@@ -164,7 +165,9 @@ class StrictArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
         StrictArgumentsObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap33StrictArgumentsObjectOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::StrictArgumentsObjectOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::StrictArgumentsObjectOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -58,3 +58,14 @@ void ritual_set_16QQuick3DViewport10TouchState9isPressed(
     bool value) {
   self->isPressed = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuick3DViewport::TouchState::~TouchState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuick3DViewport10TouchStateD1Ev(
+    QQuick3DViewport::TouchState *self) {
+  delete self;
+}

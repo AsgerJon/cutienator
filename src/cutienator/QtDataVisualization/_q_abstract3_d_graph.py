@@ -228,7 +228,8 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     #  QString QAbstract3DGraph::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QAbstract3DGraph2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1113,8 +1114,9 @@ class QAbstract3DGraph(QWindow, QOpenGLFunctions):
     self._noteCreation(QAbstract3DGraph, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN16QAbstract3DGraphC1EP23QAbstract3DGraphPrivatePK14QSurfa'
-        'ceFormatP7QWindow', self._addressOf(d), self._addressOf(format),
-        self._addressOf(parent)))
+        'ceFormatP7QWindow',
+        self._addressOf(d), self._addressOf(format), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

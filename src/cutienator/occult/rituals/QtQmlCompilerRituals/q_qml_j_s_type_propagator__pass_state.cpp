@@ -63,3 +63,33 @@ void ritual_set_20QQmlJSTypePropagator9PassState19instructionHasError(
     bool value) {
   self->instructionHasError = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QQmlJSTypePropagator::PassState::~PassState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQmlJSTypePropagator9PassStateD1Ev(
+    QQmlJSTypePropagator::PassState *self) {
+  delete self;
+}
+
+//  reads the data member QSet<int>
+//      QQmlJSTypePropagator::PassState::jumpTargets
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_20QQmlJSTypePropagator9PassState11jumpTargets(
+    QQmlJSTypePropagator::PassState *self) {
+  return &self->jumpTargets;
+}
+
+//  writes the data member QSet<int>
+//      QQmlJSTypePropagator::PassState::jumpTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlJSTypePropagator9PassState11jumpTargets(
+    QQmlJSTypePropagator::PassState *self,
+    const QSet<int> *value) {
+  self->jumpTargets = *value;
+}

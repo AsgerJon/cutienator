@@ -152,7 +152,8 @@ class PushPromise(CuteMixin, metaclass=MetaCute):
     """
     #  Http2::PushPromise::PushPromise()
     self._noteCreation(PushPromise, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5Http211PushPromiseC1Ev'))
+        'QtNetwork', 'ritual_ZN5Http211PushPromiseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PushPromise) -> None:
@@ -172,7 +173,8 @@ class PushPromise(CuteMixin, metaclass=MetaCute):
     #  Http2::PushPromise::PushPromise(const Http2::PushPromise &other)
     self._noteCreation(PushPromise, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN5Http211PushPromiseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

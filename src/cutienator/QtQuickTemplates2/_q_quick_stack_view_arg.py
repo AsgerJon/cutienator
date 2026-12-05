@@ -293,7 +293,8 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStackViewArg::QQuickStackViewArg()
     self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1Ev',
+    ))
 
   @overload(QQuickItem)
   @overload(NoneType)
@@ -316,7 +317,8 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     #  QQuickStackViewArg::QQuickStackViewArg(QQuickItem *item)
     self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1EP10QQuickItem',
-        self._addressOf(item)))
+        self._addressOf(item),
+    ))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -337,7 +339,8 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     #  QQuickStackViewArg::QQuickStackViewArg(const QUrl &url)
     self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1ERK4QUrl',
-        self._valueOf(url)))
+        self._valueOf(url),
+    ))
 
   @overload(QQmlComponent)
   def __init__(self, component: Optional[QQmlComponent]) -> None:
@@ -360,7 +363,8 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN18QQuickStackViewArgC1EP13QQmlComponent',
-        self._addressOf(component)))
+        self._addressOf(component),
+    ))
 
   @overload(QMap[str, QVariant])
   def __init__(self, properties: QMap[str, QVariant]) -> None:
@@ -384,7 +388,8 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN18QQuickStackViewArgC1ERK4QMapI7QString8QVariantE',
-        self._valueOf(properties)))
+        self._valueOf(properties),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickStackViewArg) -> None:
@@ -407,7 +412,8 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickStackViewArg, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN18QQuickStackViewArgC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,7 +439,7 @@ class QQuickStackViewArg(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickStackViewArg>': the list of QQuickStackViewArg, which
 #  'QList[QQuickStackViewArg]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuickStackViewArg.
-QList.createKind(
+QList.createSpecialization(
     QQuickStackViewArg, 'value',
     make='ritual_list_make_QQuickStackViewArg',
     add='ritual_list_add_QQuickStackViewArg',

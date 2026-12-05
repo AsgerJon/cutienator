@@ -163,7 +163,8 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontSize::QtFontSize()
     self._noteCreation(QtFontSize, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QtFontSizeC1Ev'))
+        'QtGui', 'ritual_ZN10QtFontSizeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QtFontSize) -> None:
@@ -182,7 +183,8 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontSize::QtFontSize(const QtFontSize &other)
     self._noteCreation(QtFontSize, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QtFontSizeC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN10QtFontSizeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

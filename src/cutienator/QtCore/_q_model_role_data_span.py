@@ -334,7 +334,8 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     """
     #  QModelRoleDataSpan::QModelRoleDataSpan()
     self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QModelRoleDataSpanC1Ev'))
+        'QtCore', 'ritual_ZN18QModelRoleDataSpanC1Ev',
+    ))
 
   @overload(QModelRoleData)
   def __init__(self, modelRoleData: QModelRoleData) -> None:
@@ -356,7 +357,8 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     #  QModelRoleDataSpan::QModelRoleDataSpan(QModelRoleData &modelRoleData)
     self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QModelRoleDataSpanC1ER14QModelRoleData',
-        self._addressOf(modelRoleData)))
+        self._addressOf(modelRoleData),
+    ))
 
   @overload(QModelRoleData, int)
   @overload(NoneType, int)
@@ -387,7 +389,8 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     #      qsizetype len)
     self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QModelRoleDataSpanC1EP14QModelRoleDatax',
-        self._addressOf(modelRoleData), len))
+        self._addressOf(modelRoleData), len,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModelRoleDataSpan) -> None:
@@ -410,7 +413,8 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QModelRoleDataSpan, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QModelRoleDataSpanC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

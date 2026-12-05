@@ -133,6 +133,10 @@
     "ritual_get_13QDBusTrayIcon12m_registered": ["bool", "address"],
     "ritual_set_13QDBusTrayIcon12m_registered": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_13QDBusTrayIcon15m_ownMessageIDs": ["address", "address"],
+    "ritual_set_13QDBusTrayIcon15m_ownMessageIDs": [
+      "nothing", "address", "address"
     ]
   }
 }

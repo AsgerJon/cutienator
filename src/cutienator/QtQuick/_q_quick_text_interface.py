@@ -114,7 +114,8 @@ class QQuickTextInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTextInterface::QQuickTextInterface()
     self._noteCreation(QQuickTextInterface, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN19QQuickTextInterfaceC1Ev'))
+        'QtQuick', 'ritual_ZN19QQuickTextInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

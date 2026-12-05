@@ -281,7 +281,8 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QCameraFormat &a1)
     address = Rituals.callFrom(
         'QtMultimedia', 'ritual_Zls6QDebugRK13QCameraFormat',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -308,7 +309,8 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QCameraFormat::QCameraFormat()
     self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QCameraFormatC1Ev'))
+        'QtMultimedia', 'ritual_ZN13QCameraFormatC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCameraFormat) -> None:
@@ -328,7 +330,8 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
     #  QCameraFormat::QCameraFormat(const QCameraFormat &other)
     self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QCameraFormatC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QCameraFormatPrivate)
   @overload(NoneType)
@@ -350,7 +353,8 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
     #  QCameraFormat::QCameraFormat(QCameraFormatPrivate *p)
     self._noteCreation(QCameraFormat, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QCameraFormatC1EP20QCameraFormatPrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,7 +380,7 @@ class QCameraFormat(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCameraFormat>': the list of QCameraFormat, which
 #  'QList[QCameraFormat]' gives. It is made here, so that there is one as
 #  soon as there can be a QCameraFormat.
-QList.createKind(
+QList.createSpecialization(
     QCameraFormat, 'value',
     make='ritual_list_make_QCameraFormat',
     add='ritual_list_add_QCameraFormat',

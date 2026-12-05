@@ -166,7 +166,8 @@ class PreviewManager(QObject):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14PreviewManager2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,7 +396,9 @@ class PreviewManager(QObject):
     self._noteCreation(PreviewManager, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14PreviewManagerC1ENS0_11PreviewModeE'
-        'P7QObject', mode.value, self._addressOf(parent, 'QObject')))
+        'P7QObject',
+        mode.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: PreviewManager) -> None:
@@ -419,7 +422,8 @@ class PreviewManager(QObject):
     self._noteCreation(PreviewManager, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14PreviewManagerC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

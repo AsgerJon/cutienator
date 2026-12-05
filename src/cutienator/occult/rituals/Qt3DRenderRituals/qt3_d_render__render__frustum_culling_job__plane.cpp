@@ -61,3 +61,14 @@ float ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane1d(
     Qt3DRender::Render::FrustumCullingJob::Plane *self) {
   return self->d;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::Render::FrustumCullingJob::Plane::~Plane()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneD1Ev(
+    Qt3DRender::Render::FrustumCullingJob::Plane *self) {
+  delete self;
+}

@@ -600,7 +600,8 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
     #      QQmlSslConfiguration &rval)
     return Rituals.callFrom(
         'QtQmlNetwork', 'ritual_ZeqRK20QQmlSslConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rval))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rval),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -631,7 +632,8 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
     #      QQmlSslConfiguration &rval)
     return Rituals.callFrom(
         'QtQmlNetwork', 'ritual_ZneRK20QQmlSslConfigurationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rval))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rval),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -658,7 +660,8 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSslConfiguration::QQmlSslConfiguration()
     self._noteCreation(QQmlSslConfiguration, lambda: Rituals.callFrom(
-        'QtQmlNetwork', 'ritual_ZN20QQmlSslConfigurationC1Ev'))
+        'QtQmlNetwork', 'ritual_ZN20QQmlSslConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlSslConfiguration) -> None:
@@ -681,7 +684,8 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlSslConfiguration, lambda: Rituals.callFrom(
         'QtQmlNetwork', 'ritual_ZN20QQmlSslConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

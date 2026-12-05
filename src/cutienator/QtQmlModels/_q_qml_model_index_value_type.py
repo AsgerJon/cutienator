@@ -132,7 +132,9 @@ class QQmlModelIndexValueType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN23QQmlModelIndexValueType16propertiesStringERK11QModelInd'
-        'ex', CuteMixin._valueOf(idx))
+        'ex',
+        CuteMixin._valueOf(idx),
+    )
 
   @staticmethod
   @overload(QModelIndex)
@@ -165,7 +167,9 @@ class QQmlModelIndexValueType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN23QQmlModelIndexValueType22toPersistentModelIndexERK11QMo'
-        'delIndex', CuteMixin._valueOf(index))
+        'delIndex',
+        CuteMixin._valueOf(index),
+    )
     from ..QtCore import QPersistentModelIndex
     return QPersistentModelIndex._cuteOwning(address)
 
@@ -395,7 +399,8 @@ class QQmlModelIndexValueType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlModelIndexValueType::QQmlModelIndexValueType()
     self._noteCreation(QQmlModelIndexValueType, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN23QQmlModelIndexValueTypeC1Ev'))
+        'QtQmlModels', 'ritual_ZN23QQmlModelIndexValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlModelIndexValueType) -> None:
@@ -418,7 +423,8 @@ class QQmlModelIndexValueType(CuteMixin, metaclass=MetaCute):
     #      QQmlModelIndexValueType &other)
     self._noteCreation(QQmlModelIndexValueType, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN23QQmlModelIndexValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

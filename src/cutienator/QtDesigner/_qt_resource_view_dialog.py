@@ -131,7 +131,8 @@ class QtResourceViewDialog(QDialog):
     #  QString QtResourceViewDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN20QtResourceViewDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +282,9 @@ class QtResourceViewDialog(QDialog):
     self._noteCreation(QtResourceViewDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN20QtResourceViewDialogC1EP28QDesignerFormEditorInterfaceP'
-        '7QWidget', self._addressOf(core), self._addressOf(parent)))
+        '7QWidget',
+        self._addressOf(core), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

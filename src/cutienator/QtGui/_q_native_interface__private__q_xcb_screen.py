@@ -172,7 +172,8 @@ class QXcbScreen(CuteMixin, metaclass=MetaCute):
       #  QNativeInterface::Private::QXcbScreen::TypeInfo::TypeInfo()
       self._noteCreation(QXcbScreen.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
-          'ritual_ZN16QNativeInterface7Private10QXcbScreen8TypeInfoC1Ev'))
+          'ritual_ZN16QNativeInterface7Private10QXcbScreen8TypeInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QXcbScreen.TypeInfo) -> None:
@@ -198,7 +199,8 @@ class QXcbScreen(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QXcbScreen.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface7Private10QXcbScreen8TypeInfoC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,7 +304,8 @@ class QXcbScreen(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeInterface::Private::QXcbScreen::QXcbScreen()
     self._noteCreation(QXcbScreen, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QNativeInterface7Private10QXcbScreenC1Ev'))
+        'QtGui', 'ritual_ZN16QNativeInterface7Private10QXcbScreenC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

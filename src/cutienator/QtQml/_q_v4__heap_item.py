@@ -199,7 +199,8 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::HeapItem::HeapItem()
     self._noteCreation(HeapItem, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48HeapItemC1Ev'))
+        'QtQml', 'ritual_ZN3QV48HeapItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: HeapItem) -> None:
@@ -218,7 +219,8 @@ class HeapItem(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::HeapItem::HeapItem(const QV4::HeapItem &other)
     self._noteCreation(HeapItem, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48HeapItemC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV48HeapItemC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

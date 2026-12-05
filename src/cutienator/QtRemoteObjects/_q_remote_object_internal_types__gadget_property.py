@@ -215,7 +215,8 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectInternalTypes::GadgetProperty::GadgetProperty()
     self._noteCreation(GadgetProperty, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1Ev'))
+        'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GadgetProperty) -> None:
@@ -240,7 +241,8 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GadgetProperty, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes14GadgetPropertyC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,7 +269,7 @@ class GadgetProperty(CuteMixin, metaclass=MetaCute):
 #  QRemoteObjectInternalTypes::GadgetProperty, which 'QList[GadgetProperty]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QRemoteObjectInternalTypes::GadgetProperty.
-QList.createKind(
+QList.createSpecialization(
     GadgetProperty, 'value',
     make='ritual_list_make_QRemoteObjectInternalTypes__GadgetProperty',
     add='ritual_list_add_QRemoteObjectInternalTypes__GadgetProperty',

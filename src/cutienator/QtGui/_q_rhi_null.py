@@ -913,7 +913,8 @@ class QRhiNull(QRhiImplementation):
     #  QRhiNull::QRhiNull(QRhiNullInitParams *params)
     self._noteCreation(QRhiNull, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QRhiNullC1EP18QRhiNullInitParams',
-        self._addressOf(params)))
+        self._addressOf(params),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

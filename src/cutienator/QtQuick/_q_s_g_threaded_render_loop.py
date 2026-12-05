@@ -487,7 +487,8 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
       #  QSGThreadedRenderLoop::Window::Window()
       self._noteCreation(
           QSGThreadedRenderLoop.Window, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN21QSGThreadedRenderLoop6WindowC1Ev'))
+              'QtQuick', 'ritual_ZN21QSGThreadedRenderLoop6WindowC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGThreadedRenderLoop.Window) -> None:
@@ -512,7 +513,8 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
       self._noteCreation(
           QSGThreadedRenderLoop.Window, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN21QSGThreadedRenderLoop6WindowC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -538,7 +540,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   #  QSGThreadedRenderLoop::Window, which 'QList[Window]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QSGThreadedRenderLoop::Window.
-  QList.createKind(
+  QList.createSpecialization(
       Window, 'value',
       make='ritual_list_make_QSGThreadedRenderLoop__Window',
       add='ritual_list_add_QSGThreadedRenderLoop__Window',

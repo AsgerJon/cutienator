@@ -256,7 +256,8 @@ class QSGNodeVisitorEx(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNodeVisitorEx::QSGNodeVisitorEx()
     self._noteCreation(QSGNodeVisitorEx, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGNodeVisitorExC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGNodeVisitorExC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

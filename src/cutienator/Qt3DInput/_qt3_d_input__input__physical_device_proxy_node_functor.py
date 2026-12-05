@@ -281,8 +281,10 @@ class PhysicalDeviceProxyNodeFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(
         PhysicalDeviceProxyNodeFunctor, lambda: Rituals.callFrom(
             'Qt3DInput',
-            'ritual_ZN9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctorC1EPNS'
-            '0_2' '6PhysicalDeviceProxyManagerE', self._addressOf(manager)))
+            'ritual_ZN9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctorC1EPN'
+            'S0_26PhysicalDeviceProxyManagerE',
+            self._addressOf(manager),
+        ))
 
   @overload(THIS)
   def __init__(self, other: PhysicalDeviceProxyNodeFunctor) -> None:
@@ -310,8 +312,10 @@ class PhysicalDeviceProxyNodeFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(
         PhysicalDeviceProxyNodeFunctor, lambda: Rituals.callFrom(
             'Qt3DInput',
-            'ritual_ZN9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctorC1ERKS'
-            '1_', self._valueOf(other)))
+            'ritual_ZN9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctorC1ERK'
+            'S1_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

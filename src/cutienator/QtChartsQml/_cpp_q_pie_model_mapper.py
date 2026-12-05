@@ -147,7 +147,8 @@ class CppQPieModelMapper(CuteMixin, metaclass=MetaCute):
     """
     #  CppQPieModelMapper::CppQPieModelMapper()
     self._noteCreation(CppQPieModelMapper, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN18CppQPieModelMapperC1Ev'))
+        'QtChartsQml', 'ritual_ZN18CppQPieModelMapperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQPieModelMapper) -> None:
@@ -170,7 +171,8 @@ class CppQPieModelMapper(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(CppQPieModelMapper, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN18CppQPieModelMapperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

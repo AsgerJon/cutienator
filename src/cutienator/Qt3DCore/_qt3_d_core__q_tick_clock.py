@@ -237,7 +237,8 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QTickClock::QTickClock()
     self._noteCreation(QTickClock, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore10QTickClockC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore10QTickClockC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTickClock) -> None:
@@ -258,7 +259,8 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QTickClock::QTickClock(const Qt3DCore::QTickClock &other)
     self._noteCreation(QTickClock, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QTickClockC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -46,3 +46,14 @@ void ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader7RawData10byteLength(
     quint64 value) {
   self->byteLength = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::Render::GLTFSkeletonLoader::RawData::~RawData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader7RawDataD1Ev(
+    Qt3DRender::Render::GLTFSkeletonLoader::RawData *self) {
+  delete self;
+}

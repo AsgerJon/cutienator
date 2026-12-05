@@ -222,7 +222,8 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QScxmlCompilerPrivate.DefaultLoader, lambda: Rituals.callFrom(
               'QtScxml',
-              'ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderC1Ev'))
+              'ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QScxmlCompilerPrivate.DefaultLoader) -> None:
@@ -248,7 +249,8 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
           QScxmlCompilerPrivate.DefaultLoader, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN21QScxmlCompilerPrivate13DefaultLoaderC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,7 +427,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtScxml',
           'ritual_ZN21QScxmlCompilerPrivate11ParserState19isExecutableConte'
-          'ntENS0_4KindE', kind.value)
+          'ntENS0_4KindE',
+          kind.value,
+      )
 
     @staticmethod
     @overload(str)
@@ -457,7 +461,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
       return QScxmlCompilerPrivate.ParserState.Kind(Rituals.callFrom(
           'QtScxml',
           'ritual_ZN21QScxmlCompilerPrivate11ParserState21nameToParserState'
-          'KindE11QStringView', name))
+          'KindE11QStringView',
+          name,
+      ))
 
     @staticmethod
     @overload(Kind)
@@ -487,7 +493,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtScxml',
           'ritual_ZN21QScxmlCompilerPrivate11ParserState18requiredAttribute'
-          'sENS0_4KindE', kind.value)
+          'sENS0_4KindE',
+          kind.value,
+      )
       return QStringList._cuteOwning(address)
 
     @staticmethod
@@ -518,7 +526,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtScxml',
           'ritual_ZN21QScxmlCompilerPrivate11ParserState18optionalAttribute'
-          'sENS0_4KindE', kind.value)
+          'sENS0_4KindE',
+          kind.value,
+      )
       return QStringList._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,7 +673,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtScxml',
           'ritual_ZN21QScxmlCompilerPrivate11ParserState10validChildENS0_4K'
-          'indES1_', parent.value, child.value)
+          'indES1_',
+          parent.value, child.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,7 +776,8 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
           QScxmlCompilerPrivate.ParserState, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN21QScxmlCompilerPrivate11ParserStateC1ENS0_4KindE',
-              someKind.value))
+              someKind.value,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QScxmlCompilerPrivate.ParserState) -> None:
@@ -790,7 +803,8 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
           QScxmlCompilerPrivate.ParserState, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN21QScxmlCompilerPrivate11ParserStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -828,7 +842,7 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   #  QScxmlCompilerPrivate::ParserState, which 'QList[ParserState]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QScxmlCompilerPrivate::ParserState.
-  QList.createKind(
+  QList.createSpecialization(
       ParserState, 'value',
       make='ritual_list_make_QScxmlCompilerPrivate__ParserState',
       add='ritual_list_add_QScxmlCompilerPrivate__ParserState',
@@ -871,7 +885,8 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     #      *compiler)
     address = Rituals.callFrom(
         'QtScxml', 'ritual_ZN21QScxmlCompilerPrivate3getEP14QScxmlCompiler',
-        CuteMixin._addressOf(compiler))
+        CuteMixin._addressOf(compiler),
+    )
     return QScxmlCompilerPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1390,7 +1405,8 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     #  QScxmlCompilerPrivate::QScxmlCompilerPrivate(QXmlStreamReader *reader)
     self._noteCreation(QScxmlCompilerPrivate, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN21QScxmlCompilerPrivateC1EP16QXmlStreamReader',
-        self._addressOf(reader)))
+        self._addressOf(reader),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

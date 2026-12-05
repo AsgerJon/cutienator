@@ -133,7 +133,8 @@ class Quick3DParameter(Qt3DRender.QParameter):
     return Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DParameter2trEPKcS4_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +233,9 @@ class Quick3DParameter(Qt3DRender.QParameter):
     self._noteCreation(Quick3DParameter, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DParameterC1EPN8Qt3DCore'
-        '5QNodeE', self._addressOf(parent)))
+        '5QNodeE',
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.Render.Quick.Quick3DParameterPrivate'])
   @overload(
@@ -272,8 +275,9 @@ class Quick3DParameter(Qt3DRender.QParameter):
     self._noteCreation(Quick3DParameter, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick16Quick3DParameterC1ERNS1_23Quic'
-        'k3DParameterPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'k3DParameterPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -137,7 +137,8 @@ class QPlatformNativeInterface(QObject):
     #      n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN24QPlatformNativeInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +227,7 @@ class QPlatformNativeInterface(QObject):
       'windowProperties': (
           ('_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatformWi'
            'ndow',
-           ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           ('address', 'map', 'QMap|text|QtCore:QVariant'),
            (
                ('address', 'address', 'QtGui:QPlatformWindow'),
            )),
@@ -532,7 +533,8 @@ class QPlatformNativeInterface(QObject):
     """
     #  QPlatformNativeInterface::QPlatformNativeInterface()
     self._noteCreation(QPlatformNativeInterface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QPlatformNativeInterfaceC1Ev'))
+        'QtGui', 'ritual_ZN24QPlatformNativeInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

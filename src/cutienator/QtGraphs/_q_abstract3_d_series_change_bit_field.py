@@ -621,7 +621,8 @@ class QAbstract3DSeriesChangeBitField(CuteMixin, metaclass=MetaCute):
     #  QAbstract3DSeriesChangeBitField::QAbstract3DSeriesChangeBitField()
     self._noteCreation(
         QAbstract3DSeriesChangeBitField, lambda: Rituals.callFrom(
-            'QtGraphs', 'ritual_ZN31QAbstract3DSeriesChangeBitFieldC1Ev'))
+            'QtGraphs', 'ritual_ZN31QAbstract3DSeriesChangeBitFieldC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QAbstract3DSeriesChangeBitField) -> None:
@@ -646,7 +647,8 @@ class QAbstract3DSeriesChangeBitField(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QAbstract3DSeriesChangeBitField, lambda: Rituals.callFrom(
             'QtGraphs', 'ritual_ZN31QAbstract3DSeriesChangeBitFieldC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

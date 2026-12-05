@@ -545,7 +545,8 @@ class QBarSetPrivate(QObjectPrivate):
     """
     #  QBarSetPrivate::QBarSetPrivate(const QString &label)
     self._noteCreation(QBarSetPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN14QBarSetPrivateC1ERK7QString', label))
+        'QtGraphs', 'ritual_ZN14QBarSetPrivateC1ERK7QString', label,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

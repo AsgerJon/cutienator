@@ -267,7 +267,8 @@ class QModbusCommEvent(CuteMixin, metaclass=MetaCute):
     #  QModbusCommEvent::QModbusCommEvent(QModbusCommEvent::EventByte byte)
     self._noteCreation(QModbusCommEvent, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN16QModbusCommEventC1ENS_9EventByteE',
-        byte.value))
+        byte.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModbusCommEvent) -> None:
@@ -288,7 +289,8 @@ class QModbusCommEvent(CuteMixin, metaclass=MetaCute):
     #  QModbusCommEvent::QModbusCommEvent(const QModbusCommEvent &other)
     self._noteCreation(QModbusCommEvent, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN16QModbusCommEventC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

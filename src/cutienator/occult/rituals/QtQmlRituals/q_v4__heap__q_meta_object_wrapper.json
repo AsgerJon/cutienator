@@ -28,6 +28,12 @@
     ],
     "ritual_set_3QV44Heap18QMetaObjectWrapper14m_constructors": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV44Heap18QMetaObjectWrapper23ensureConstructorsCacheEPK11QMetaObject9QMetaType": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN3QV44Heap18QMetaObjectWrapper18createConstructorsEPK11QMetaObject9QMetaType": [
+      "address", "address", "address"
     ]
   }
 }

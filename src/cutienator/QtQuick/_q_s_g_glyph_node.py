@@ -501,7 +501,8 @@ class QSGGlyphNode(QSGVisitableNode):
     #  QSGGlyphNode::QSGGlyphNode(QSGTextNode::RenderType renderType)
     self._noteCreation(QSGGlyphNode, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QSGGlyphNodeC1EN11QSGTextNode10RenderTypeE',
-        renderType.value))
+        renderType.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

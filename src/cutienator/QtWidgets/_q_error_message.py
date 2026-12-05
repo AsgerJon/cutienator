@@ -123,7 +123,8 @@ class QErrorMessage(QDialog):
     #  QString QErrorMessage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QErrorMessage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qtHandler() -> Optional[QErrorMessage]:
@@ -141,7 +142,8 @@ class QErrorMessage(QDialog):
     """
     #  QErrorMessage *QErrorMessage::qtHandler()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QErrorMessage9qtHandlerEv')
+        'QtWidgets', 'ritual_ZN13QErrorMessage9qtHandlerEv',
+    )
     return QErrorMessage._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,7 +225,8 @@ class QErrorMessage(QDialog):
     #  QErrorMessage::QErrorMessage(QWidget *parent)
     self._noteCreation(QErrorMessage, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QErrorMessageC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

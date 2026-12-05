@@ -23,10 +23,10 @@ from worktoy.desc import Field
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QAbstractDynamicMetaObject, QDynamicMetaObjectData
-from ..QtCore import QMetaObject
+from ..QtCore import QHash, QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaPropertyBuilder, QObject, QVariant
   from . import QQmlOpenMetaObjectType
@@ -61,14 +61,15 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
   -----------
 
   Every function of Qt's QQmlOpenMetaObject that has a ritual and that Python
-  can call so far, 23 names in all: 'value', 'setValue', 'valueRef',
-  'hasValue', 'count', 'name', 'object', 'initialValue', 'setCached',
-  'autoCreatesProperties', 'setAutoCreatesProperties', 'type', 'parent',
-  'emitPropertyNotification', 'unparent', 'metaCall', 'createProperty',
-  'propertyRead', 'propertyWrite', 'propertyWriteValue', 'propertyWritten',
-  'propertyCreated', 'checkedSetValue'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QQmlOpenMetaObject that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  can call so far, 24 names in all: 'value', 'setValue', 'setValues',
+  'valueRef', 'hasValue', 'count', 'name', 'object', 'initialValue',
+  'setCached', 'autoCreatesProperties', 'setAutoCreatesProperties', 'type',
+  'parent', 'emitPropertyNotification', 'unparent', 'metaCall',
+  'createProperty', 'propertyRead', 'propertyWrite', 'propertyWriteValue',
+  'propertyWritten', 'propertyCreated', 'checkedSetValue'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlOpenMetaObject that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,9 +79,6 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     'QQmlRefPointer<QQmlOpenMetaObjectType>', which has no cute class yet.
   - Qt's 'QQmlOpenMetaObject::~QQmlOpenMetaObject()': the destructor: Python
     removes its C++ QQmlOpenMetaObject by it, and has no other use for it.
-  - Qt's 'void QQmlOpenMetaObject::setValues(const QHash<QByteArray,
-    QVariant> &a0, bool force)': names 'QHash<QByteArray, QVariant>', which
-    has no cute class yet.
   - Qt's 'writes the data member QQmlOpenMetaObjectPrivate *
     QQmlOpenMetaObject::d': a data member of a type Python has no way to hand
     over yet.
@@ -97,9 +95,6 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     is as in C++.
   - A function giving a QQmlOpenMetaObject back gives a copy the ritual made
     for Python, in a new cute QQmlOpenMetaObject.
-  - Each name of Qt's QQmlOpenMetaObject that has no cute function yet,
-    'setValues', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,6 +441,38 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
         id, self._valueOf(value),
     )
 
+  @overload(QHash[QByteArray, QVariant])
+  @overload(QHash[QByteArray, QVariant], bool)
+  def setValues(
+      self,
+      values: QHash[QByteArray, QVariant],
+      force: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlOpenMetaObject::setValues(const QHash<QByteArray,
+    QVariant> &a0, bool force)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlopenmetaobject.html#setValues
+
+    Parameters
+    ----------
+
+    values : QHash[QByteArray, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    force : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QQmlOpenMetaObject::setValues(const QHash<QByteArray, QVariant>
+    #      &a0, bool force)
+    self.uglySide.call(
+        'ritual_ZN18QQmlOpenMetaObject9setValuesERK5QHashI10QByteArray8QVar'
+        'iantEb',
+        self._valueOf(values), force,
+    )
+
   @overload(bool)
   def setCached(self, c: bool) -> None:
     """
@@ -541,7 +568,8 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     #      *a1)
     self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlOpenMetaObjectC1EP7QObjectPK11QMetaObject',
-        self._addressOf(obj, 'QObject'), self._addressOf(a1, 'QMetaObject')))
+        self._addressOf(obj, 'QObject'), self._addressOf(a1, 'QMetaObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlOpenMetaObject) -> None:
@@ -564,7 +592,8 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     #      &other)
     self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlOpenMetaObjectC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -907,16 +936,3 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
         'ritual_ZN18QQmlOpenMetaObject15checkedSetValueEiRK8QVariantb',
         index, self._valueOf(value), force,
     )
-
-  @staticmethod
-  def setValues(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlOpenMetaObject::setValues(const QHash<QByteArray,
-    QVariant> &a0, bool force)': names 'QHash<QByteArray, QVariant>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlOpenMetaObject.setValues' has no cute function yet. Qt's "
-        "'void QQmlOpenMetaObject::setValues(const QHash<QByteArray, "
-        "QVariant> &a0, bool force)': names 'QHash<QByteArray, QVariant>', "
-        "which has no cute class yet.")

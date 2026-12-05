@@ -208,7 +208,8 @@ class DomActionRef(CuteMixin, metaclass=MetaCute):
     """
     #  DomActionRef::DomActionRef()
     self._noteCreation(DomActionRef, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN12DomActionRefC1Ev'))
+        'QtDesigner', 'ritual_ZN12DomActionRefC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,7 +292,7 @@ class DomActionRef(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomActionRef *>': the list of DomActionRef, which
 #  'QList[DomActionRef]' gives. It is made here, so that there is one as soon
 #  as there can be a DomActionRef.
-QList.createKind(
+QList.createSpecialization(
     DomActionRef, 'address',
     make='ritual_list_make_DomActionRef_ptr',
     add='ritual_list_add_DomActionRef_ptr',

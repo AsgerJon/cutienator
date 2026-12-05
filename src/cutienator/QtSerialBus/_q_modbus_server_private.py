@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash
+from ..QtCore import QHash, QMap
 from . import QModbusDataUnit, QModbusDevicePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,7 +51,7 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   -----------
 
   Every function of Qt's QModbusServerPrivate that has a ritual and that
-  Python can call so far, 23 names in all: 'q_func',
+  Python can call so far, 24 names in all: 'q_func', 'setMap',
   'resetCommunicationCounters', 'incrementCounter',
   'processReadCoilsRequest', 'processReadDiscreteInputsRequest', 'readBits',
   'processReadHoldingRegistersRequest', 'processReadInputRegistersRequest',
@@ -64,16 +64,15 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   'processReadWriteMultipleRegistersRequest', 'processReadFifoQueueRequest',
   'processEncapsulatedInterfaceTransportRequest', 'storeModbusCommEvent'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QModbusServerPrivate that Python can read are attributes, 2 in all:
-  'm_serverAddress', 'm_serverOptions'; see the section 'NAMESPACE'.
+  QModbusServerPrivate that Python can read are attributes, 3 in all:
+  'm_serverAddress', 'm_serverOptions', 'm_modbusDataUnitMap'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QModbusServer *QModbusServerPrivate::q_func() const': takes
     in Python what 'QModbusServer *QModbusServerPrivate::q_func()' takes.
-  - Qt's 'bool QModbusServerPrivate::setMap(const QModbusDataUnitMap &map)':
-    names 'QModbusDataUnitMap', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -94,8 +93,8 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     is as in C++.
   - Python never removes the C++ QModbusServerPrivate.
   - Each name of Qt's QModbusServerPrivate that has no cute function yet,
-    'processDiagnosticsRequest', 'processRequest', 'setMap', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'processDiagnosticsRequest', 'processRequest', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QModbusServerPrivate, each a class in here as
@@ -146,6 +145,7 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   #  changed has no function writing it, and writing it is refused.
   m_serverAddress = Field()
   m_serverOptions = Field()
+  m_modbusDataUnitMap = Field()
 
   #  Virtual Variables
 
@@ -178,6 +178,23 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     )
     from ..QtCore import QVariant
     return QHash[int, QVariant]._cuteInside(address, self)
+
+  @m_modbusDataUnitMap.GET
+  def _getM_modbusDataUnitMap(
+      self,
+  ) -> QMap[QModbusDataUnit.RegisterType, QModbusDataUnit]:
+    """
+    Reads Qt's data member 'QModbusDataUnitMap
+    QModbusServerPrivate::m_modbusDataUnitMap' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QModbusServerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QModbusDataUnitMap
+    #      QModbusServerPrivate::m_modbusDataUnitMap
+    address = self.uglySide.call(
+        'ritual_get_20QModbusServerPrivate19m_modbusDataUnitMap',
+    )
+    return QMap[QModbusDataUnit.RegisterType, QModbusDataUnit]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +232,54 @@ class QModbusServerPrivate(QModbusDevicePrivate):
         self._valueOf(value),
     )
 
+  @m_modbusDataUnitMap.SET
+  def _setM_modbusDataUnitMap(
+      self,
+      value: QMap[QModbusDataUnit.RegisterType, QModbusDataUnit],
+  ) -> None:
+    """
+    Writes Qt's data member 'QModbusDataUnitMap
+    QModbusServerPrivate::m_modbusDataUnitMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[QModbusDataUnit.RegisterType, QModbusDataUnit](value)
+    if not isinstance(value, QMap[QModbusDataUnit.RegisterType, QModbusDataUnit]):
+      raise TypeException(
+          'm_modbusDataUnitMap', value, QMap[QModbusDataUnit.RegisterType, QModbusDataUnit])
+    #  writes the data member QModbusDataUnitMap
+    #      QModbusServerPrivate::m_modbusDataUnitMap
+    self.uglySide.call(
+        'ritual_set_20QModbusServerPrivate19m_modbusDataUnitMap',
+        self._valueOf(value),
+    )
+
+  @overload(QMap[QModbusDataUnit.RegisterType, QModbusDataUnit])
+  def setMap(
+      self,
+      map: QMap[QModbusDataUnit.RegisterType, QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QModbusServerPrivate::setMap(const QModbusDataUnitMap
+    &map)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusserverprivate.html#setMap
+
+    Parameters
+    ----------
+
+    map : QMap[QModbusDataUnit.RegisterType, QModbusDataUnit]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  bool QModbusServerPrivate::setMap(const QModbusDataUnitMap &map)
+    return self.uglySide.call(
+        'ritual_ZN20QModbusServerPrivate6setMapERK4QMapIN15QModbusDataUnit1'
+        '2RegisterTypeES1_E',
+        self._valueOf(map),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +304,8 @@ class QModbusServerPrivate(QModbusDevicePrivate):
     """
     #  QModbusServerPrivate::QModbusServerPrivate()
     self._noteCreation(QModbusServerPrivate, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN20QModbusServerPrivateC1Ev'))
+        'QtSerialBus', 'ritual_ZN20QModbusServerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1097,14 +1163,3 @@ class QModbusServerPrivate(QModbusDevicePrivate):
         "'QModbusServerPrivate::processDiagnosticsRequest(QModbusRequest "
         "const&)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def setMap(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusServerPrivate::setMap(const QModbusDataUnitMap &map)':
-    names 'QModbusDataUnitMap', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QModbusServerPrivate.setMap' has no cute function yet. Qt's 'bool "
-        "QModbusServerPrivate::setMap(const QModbusDataUnitMap &map)': "
-        "names 'QModbusDataUnitMap', which has no cute class yet.")

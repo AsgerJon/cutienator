@@ -759,7 +759,8 @@ class QQuickPinchAreaPrivate(QQuickItemPrivate):
     """
     #  QQuickPinchAreaPrivate::QQuickPinchAreaPrivate()
     self._noteCreation(QQuickPinchAreaPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickPinchAreaPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickPinchAreaPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

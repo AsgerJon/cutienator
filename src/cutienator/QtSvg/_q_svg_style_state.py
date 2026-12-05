@@ -364,7 +364,8 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgStyleState::QSvgStyleState()
     self._noteCreation(QSvgStyleState, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN14QSvgStyleStateC1Ev'))
+        'QtSvg', 'ritual_ZN14QSvgStyleStateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgStyleState) -> None:
@@ -383,7 +384,8 @@ class QSvgStyleState(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgStyleState::QSvgStyleState(const QSvgStyleState &other)
     self._noteCreation(QSvgStyleState, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN14QSvgStyleStateC1ERKS_', self._valueOf(other)))
+        'QtSvg', 'ritual_ZN14QSvgStyleStateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

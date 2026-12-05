@@ -157,7 +157,8 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::QRenderPlugin::QRenderPlugin()
     self._noteCreation(QRenderPlugin, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13QRenderPluginC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13QRenderPluginC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +296,7 @@ class QRenderPlugin(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::Render::QRenderPlugin, which 'QList[QRenderPlugin]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  Qt3DRender::Render::QRenderPlugin.
-QList.createKind(
+QList.createSpecialization(
     QRenderPlugin, 'address',
     make='ritual_list_make_Qt3DRender__Render__QRenderPlugin_ptr',
     add='ritual_list_add_Qt3DRender__Render__QRenderPlugin_ptr',

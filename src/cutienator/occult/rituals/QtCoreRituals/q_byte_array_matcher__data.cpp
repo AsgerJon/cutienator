@@ -37,3 +37,13 @@ void ritual_set_17QByteArrayMatcher4Data1l(
     qsizetype value) {
   self->l = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QByteArrayMatcher::Data::~Data()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QByteArrayMatcher4DataD1Ev(QByteArrayMatcher::Data *self) {
+  delete self;
+}

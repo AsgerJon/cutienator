@@ -392,7 +392,8 @@ class UserRenderPass(QSSGRenderPass):
       self._noteCreation(
           UserRenderPass.UserPassData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN14UserRenderPass12UserPassDataC1Ev'))
+              'ritual_ZN14UserRenderPass12UserPassDataC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

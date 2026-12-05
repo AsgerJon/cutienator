@@ -146,7 +146,8 @@ class QQmlQint8Foreign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQint8Foreign::QQmlQint8Foreign()
     self._noteCreation(QQmlQint8Foreign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlQint8ForeignC1Ev'))
+        'QtQml', 'ritual_ZN16QQmlQint8ForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlQint8Foreign) -> None:
@@ -166,7 +167,8 @@ class QQmlQint8Foreign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlQint8Foreign::QQmlQint8Foreign(const QQmlQint8Foreign &other)
     self._noteCreation(QQmlQint8Foreign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlQint8ForeignC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN16QQmlQint8ForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

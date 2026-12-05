@@ -748,7 +748,8 @@ class QGeoServiceProviderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoServiceProviderPrivate::QGeoServiceProviderPrivate()
     self._noteCreation(QGeoServiceProviderPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN26QGeoServiceProviderPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN26QGeoServiceProviderPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

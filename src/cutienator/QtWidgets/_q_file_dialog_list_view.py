@@ -221,7 +221,8 @@ class QFileDialogListView(QListView):
     #  QFileDialogListView::QFileDialogListView(QWidget *parent)
     self._noteCreation(QFileDialogListView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QFileDialogListViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

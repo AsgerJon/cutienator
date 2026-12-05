@@ -130,7 +130,8 @@ class QQmlEngineDebugService(QQmlDebugService):
     #      n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlEngineDebugService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -157,7 +158,9 @@ class QQmlEngineDebugService(QQmlDebugService):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN22QQmlEngineDebugService24setStatesDelegateFactoryEPFP23Q'
-        'QmlDebugStatesDelegatevE', factory)
+        'QmlDebugStatesDelegatevE',
+        factory,
+    )
 
   @staticmethod
   def createStatesDelegate() -> Optional[QQmlDebugStatesDelegate]:
@@ -178,7 +181,8 @@ class QQmlEngineDebugService(QQmlDebugService):
     #  QQmlDebugStatesDelegate
     #      *QQmlEngineDebugService::createStatesDelegate()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN22QQmlEngineDebugService20createStatesDelegateEv')
+        'QtQml', 'ritual_ZN22QQmlEngineDebugService20createStatesDelegateEv',
+    )
     from . import QQmlDebugStatesDelegate
     return QQmlDebugStatesDelegate._cuteAt(address)
 
@@ -289,8 +293,9 @@ class QQmlEngineDebugService(QQmlDebugService):
     #  QQmlEngineDebugService::QQmlEngineDebugService(float version, QObject
     #      *parent)
     self._noteCreation(QQmlEngineDebugService, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN22QQmlEngineDebugServiceC1EfP7QObject', version,
-        self._addressOf(parent, 'QObject')))
+        'QtQml', 'ritual_ZN22QQmlEngineDebugServiceC1EfP7QObject',
+        version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -265,7 +265,8 @@ class Property(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::Property::Property()
     self._noteCreation(Property, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8PropertyC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8PropertyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Property) -> None:
@@ -287,7 +288,8 @@ class Property(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Property, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8PropertyC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

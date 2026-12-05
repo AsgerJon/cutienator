@@ -143,7 +143,8 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
     #  QString QQuickStateGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickStateGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +324,8 @@ class QQuickStateGroup(QObject, QQmlParserStatus):
     #  QQuickStateGroup::QQuickStateGroup(QObject *a0)
     self._noteCreation(QQuickStateGroup, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickStateGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

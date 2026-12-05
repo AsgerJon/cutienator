@@ -378,7 +378,8 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QStringMatcher::QStringMatcher()
     self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QStringMatcherC1Ev'))
+        'QtCore', 'ritual_ZN14QStringMatcherC1Ev',
+    ))
 
   @overload(str)
   @overload(str, Qt.CaseSensitivity)
@@ -409,7 +410,8 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStringMatcherC1ERK7QStringN2Qt15CaseSensitivityE',
-        pattern, cs.value))
+        pattern, cs.value,
+    ))
 
   @overload(QChar, int)
   @overload(NoneType, int)
@@ -447,7 +449,8 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QStringMatcherC1EPK5QCharxN2Qt15CaseSensitivityE',
-        self._addressOf(uc), len, cs.value))
+        self._addressOf(uc), len, cs.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStringMatcher) -> None:
@@ -466,7 +469,8 @@ class QStringMatcher(CuteMixin, metaclass=MetaCute):
     """
     #  QStringMatcher::QStringMatcher(const QStringMatcher &other)
     self._noteCreation(QStringMatcher, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QStringMatcherC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QStringMatcherC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

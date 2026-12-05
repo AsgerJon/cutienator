@@ -11,6 +11,9 @@
     ],
     "ritual_set_21QSSGPerFrameAllocator14LargeAllocator4Slab4next": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN21QSSGPerFrameAllocator14LargeAllocator4SlabD1Ev": [
+      "nothing", "address"
     ]
   }
 }

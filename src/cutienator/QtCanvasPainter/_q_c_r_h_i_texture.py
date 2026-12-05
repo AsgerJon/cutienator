@@ -265,7 +265,8 @@ class QCRHITexture(CuteMixin, metaclass=MetaCute):
     """
     #  QCRHITexture::QCRHITexture()
     self._noteCreation(QCRHITexture, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN12QCRHITextureC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN12QCRHITextureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCRHITexture) -> None:
@@ -285,7 +286,8 @@ class QCRHITexture(CuteMixin, metaclass=MetaCute):
     #  QCRHITexture::QCRHITexture(const QCRHITexture &other)
     self._noteCreation(QCRHITexture, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN12QCRHITextureC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

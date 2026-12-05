@@ -106,8 +106,9 @@ class QObjectWrapper(QV4.Heap.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap14QObjectWrapper11markObjectsEPNS0_4BaseEPNS_9Ma'
-        'rkStackE', CuteMixin._addressOf(that),
-        CuteMixin._addressOf(markStack))
+        'rkStackE',
+        CuteMixin._addressOf(that), CuteMixin._addressOf(markStack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

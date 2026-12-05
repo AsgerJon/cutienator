@@ -251,7 +251,8 @@ class ChartBackground(QGraphicsRectItem):
     #  ChartBackground::ChartBackground(QGraphicsItem *parent)
     self._noteCreation(ChartBackground, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN15ChartBackgroundC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,7 +136,8 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     return Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN28QOAuthHttpServerReplyHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,7 +393,8 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
         QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
             'QtNetworkAuth',
             'ritual_ZN28QOAuthHttpServerReplyHandlerC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(int)
   @overload(int, QObject)
@@ -421,8 +423,9 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     self._noteCreation(
         QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN28QOAuthHttpServerReplyHandlerC1EtP7QObject', port,
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN28QOAuthHttpServerReplyHandlerC1EtP7QObject',
+            port, self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(QHostAddress, int)
   @overload(QHostAddress, int, QObject)
@@ -461,9 +464,10 @@ class QOAuthHttpServerReplyHandler(QOAuthOobReplyHandler):
     self._noteCreation(
         QOAuthHttpServerReplyHandler, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN28QOAuthHttpServerReplyHandlerC1ERK12QHostAddresstP7QO'
-            'bje' 'ct', self._valueOf(address), port,
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN28QOAuthHttpServerReplyHandlerC1ERK12QHostAddresstP7Q'
+            'Object',
+            self._valueOf(address), port, self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

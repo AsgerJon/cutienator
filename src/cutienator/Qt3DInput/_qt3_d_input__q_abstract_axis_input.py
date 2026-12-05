@@ -125,7 +125,8 @@ class QAbstractAxisInput(Qt3DCore.QNode):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput18QAbstractAxisInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,8 +285,9 @@ class QAbstractAxisInput(Qt3DCore.QNode):
     self._noteCreation(QAbstractAxisInput, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput18QAbstractAxisInputC1ERNS_25QAbstractAxisInput'
-        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'PrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,7 +363,7 @@ class QAbstractAxisInput(Qt3DCore.QNode):
 #  Qt3DInput::QAbstractAxisInput, which 'QList[QAbstractAxisInput]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  Qt3DInput::QAbstractAxisInput.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAxisInput, 'address',
     make='ritual_list_make_Qt3DInput__QAbstractAxisInput_ptr',
     add='ritual_list_add_Qt3DInput__QAbstractAxisInput_ptr',

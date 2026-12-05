@@ -253,7 +253,8 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QCanFrameProcessor.ParseResult, lambda: Rituals.callFrom(
               'QtSerialBus',
-              'ritual_ZN18QCanFrameProcessor11ParseResultC1Ev'))
+              'ritual_ZN18QCanFrameProcessor11ParseResultC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QCanFrameProcessor.ParseResult) -> None:
@@ -279,7 +280,8 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
           QCanFrameProcessor.ParseResult, lambda: Rituals.callFrom(
               'QtSerialBus',
               'ritual_ZN18QCanFrameProcessor11ParseResultC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,7 +507,8 @@ class QCanFrameProcessor(CuteMixin, metaclass=MetaCute):
     """
     #  QCanFrameProcessor::QCanFrameProcessor()
     self._noteCreation(QCanFrameProcessor, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN18QCanFrameProcessorC1Ev'))
+        'QtSerialBus', 'ritual_ZN18QCanFrameProcessorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

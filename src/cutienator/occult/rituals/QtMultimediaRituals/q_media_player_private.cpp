@@ -379,3 +379,16 @@ void ritual_set_19QMediaPlayerPrivate5state(
     QMediaPlayer::PlaybackState value) {
   self->state = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QMediaPlayerPrivate::setMedia(QUrl media, QIODevice *stream)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QMediaPlayerPrivate8setMediaE4QUrlP9QIODevice(
+    QMediaPlayerPrivate *self,
+    const QUrl *media,
+    QIODevice *stream) {
+  self->setMedia(*media, stream);
+}

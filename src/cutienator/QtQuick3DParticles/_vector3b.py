@@ -188,7 +188,8 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
     """
     #  Vector3b::Vector3b()
     self._noteCreation(Vector3b, lambda: Rituals.callFrom(
-        'QtQuick3DParticles', 'ritual_ZN8Vector3bC1Ev'))
+        'QtQuick3DParticles', 'ritual_ZN8Vector3bC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Vector3b) -> None:
@@ -208,7 +209,8 @@ class Vector3b(CuteMixin, metaclass=MetaCute):
     #  Vector3b::Vector3b(const Vector3b &other)
     self._noteCreation(Vector3b, lambda: Rituals.callFrom(
         'QtQuick3DParticles', 'ritual_ZN8Vector3bC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -201,8 +201,9 @@ class QListView(QAbstractItemView):
     """
     #  QString QListView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QListView2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QListView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1081,7 +1082,8 @@ class QListView(QAbstractItemView):
     #  QListView::QListView(QWidget *parent)
     self._noteCreation(QListView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QListViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QListViewPrivate)
   @overload(QListViewPrivate, QWidget)
@@ -1111,7 +1113,8 @@ class QListView(QAbstractItemView):
     #  QListView::QListView(QListViewPrivate &a0, QWidget *parent)
     self._noteCreation(QListView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QListViewC1ER16QListViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

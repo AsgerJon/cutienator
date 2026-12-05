@@ -20,6 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QHash
 from . import QHttpServerResponder, QHttpServerStream
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,9 +61,10 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   'onStreamClosed', 'onStreamHalfClosed', 'sendToStream', 'onDataReceived',
   'getStream', 'enqueueChunk'. None can be made from Python: one comes out of
   a function of another class that gives one back. The data members of Qt's
-  QHttpServerHttp2ProtocolHandler that Python can read are attributes, 7 in
+  QHttpServerHttp2ProtocolHandler that Python can read are attributes, 10 in
   all: 'm_server', 'm_socket', 'm_tcpSocket', 'm_filter', 'm_connection',
-  'm_responderCounter', 'lastActiveTimer'; see the section 'NAMESPACE'.
+  'm_streamQueue', 'm_streamData', 'm_responders', 'm_responderCounter',
+  'lastActiveTimer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,6 +132,9 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
   m_tcpSocket = Field()
   m_filter = Field()
   m_connection = Field()
+  m_streamQueue = Field()
+  m_streamData = Field()
+  m_responders = Field()
   m_responderCounter = Field()
   lastActiveTimer = Field()
 
@@ -208,6 +213,59 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
     )
     from ..QtNetwork import QHttp2Connection
     return QHttp2Connection._cuteAt(address)
+
+  @m_streamQueue.GET
+  def _getM_streamQueue(self) -> QHash['quint32', QHttpServerHttp2Queue]:
+    """
+    Reads Qt's data member 'QHash<quint32, QHttpServerHttp2Queue>
+    QHttpServerHttp2ProtocolHandler::m_streamQueue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpServerHttp2ProtocolHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<quint32, QHttpServerHttp2Queue>
+    #      QHttpServerHttp2ProtocolHandler::m_streamQueue
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler13m_streamQueue',
+    )
+    from . import QHttpServerHttp2Queue
+    return QHash['quint32', QHttpServerHttp2Queue]._cuteInside(address, self)
+
+  @m_streamData.GET
+  def _getM_streamData(self) -> QHash['quint32', QHttpServerHttp2Data]:
+    """
+    Reads Qt's data member 'QHash<quint32, QHttpServerHttp2Data>
+    QHttpServerHttp2ProtocolHandler::m_streamData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpServerHttp2ProtocolHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<quint32, QHttpServerHttp2Data>
+    #      QHttpServerHttp2ProtocolHandler::m_streamData
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler12m_streamData',
+    )
+    from . import QHttpServerHttp2Data
+    return QHash['quint32', QHttpServerHttp2Data]._cuteInside(address, self)
+
+  @m_responders.GET
+  def _getM_responders(
+      self,
+  ) -> QHash['quint32', QHttpServerResponderPrivate]:
+    """
+    Reads Qt's data member 'QHash<quint32, QHttpServerResponderPrivate *>
+    QHttpServerHttp2ProtocolHandler::m_responders' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpServerHttp2ProtocolHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<quint32, QHttpServerResponderPrivate *>
+    #      QHttpServerHttp2ProtocolHandler::m_responders
+    address = self.uglySide.call(
+        'ritual_get_31QHttpServerHttp2ProtocolHandler12m_responders',
+    )
+    from . import QHttpServerResponderPrivate
+    return QHash['quint32', QHttpServerResponderPrivate]._cuteInside(address, self)
 
   @m_responderCounter.GET
   def _getM_responderCounter(self) -> int:
@@ -378,6 +436,75 @@ class QHttpServerHttp2ProtocolHandler(QHttpServerStream):
     self.uglySide.call(
         'ritual_set_31QHttpServerHttp2ProtocolHandler12m_connection',
         self._addressOf(value),
+    )
+
+  @m_streamQueue.SET
+  def _setM_streamQueue(
+      self,
+      value: QHash['quint32', QHttpServerHttp2Queue],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quint32, QHttpServerHttp2Queue>
+    QHttpServerHttp2ProtocolHandler::m_streamQueue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerHttp2Queue
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QHttpServerHttp2Queue](value)
+    if not isinstance(value, QHash['quint32', QHttpServerHttp2Queue]):
+      raise TypeException(
+          'm_streamQueue', value, QHash['quint32', QHttpServerHttp2Queue])
+    #  writes the data member QHash<quint32, QHttpServerHttp2Queue>
+    #      QHttpServerHttp2ProtocolHandler::m_streamQueue
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler13m_streamQueue',
+        self._valueOf(value),
+    )
+
+  @m_streamData.SET
+  def _setM_streamData(
+      self,
+      value: QHash['quint32', QHttpServerHttp2Data],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quint32, QHttpServerHttp2Data>
+    QHttpServerHttp2ProtocolHandler::m_streamData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerHttp2Data
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QHttpServerHttp2Data](value)
+    if not isinstance(value, QHash['quint32', QHttpServerHttp2Data]):
+      raise TypeException(
+          'm_streamData', value, QHash['quint32', QHttpServerHttp2Data])
+    #  writes the data member QHash<quint32, QHttpServerHttp2Data>
+    #      QHttpServerHttp2ProtocolHandler::m_streamData
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler12m_streamData',
+        self._valueOf(value),
+    )
+
+  @m_responders.SET
+  def _setM_responders(
+      self,
+      value: QHash['quint32', QHttpServerResponderPrivate],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quint32, QHttpServerResponderPrivate *>
+    QHttpServerHttp2ProtocolHandler::m_responders'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerResponderPrivate
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QHttpServerResponderPrivate](value)
+    if not isinstance(value, QHash['quint32', QHttpServerResponderPrivate]):
+      raise TypeException(
+          'm_responders', value, QHash['quint32', QHttpServerResponderPrivate])
+    #  writes the data member QHash<quint32, QHttpServerResponderPrivate *>
+    #      QHttpServerHttp2ProtocolHandler::m_responders
+    self.uglySide.call(
+        'ritual_set_31QHttpServerHttp2ProtocolHandler12m_responders',
+        self._valueOf(value),
     )
 
   @m_responderCounter.SET

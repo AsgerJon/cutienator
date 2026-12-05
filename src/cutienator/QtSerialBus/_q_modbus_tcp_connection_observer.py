@@ -133,7 +133,8 @@ class QModbusTcpConnectionObserver(CuteMixin, metaclass=MetaCute):
     #  QModbusTcpConnectionObserver::QModbusTcpConnectionObserver()
     self._noteCreation(
         QModbusTcpConnectionObserver, lambda: Rituals.callFrom(
-            'QtSerialBus', 'ritual_ZN28QModbusTcpConnectionObserverC1Ev'))
+            'QtSerialBus', 'ritual_ZN28QModbusTcpConnectionObserverC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -183,7 +183,8 @@ class QModbusExceptionResponse(QModbusResponse):
     """
     #  QModbusExceptionResponse::QModbusExceptionResponse()
     self._noteCreation(QModbusExceptionResponse, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN24QModbusExceptionResponseC1Ev'))
+        'QtSerialBus', 'ritual_ZN24QModbusExceptionResponseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModbusExceptionResponse) -> None:
@@ -206,7 +207,8 @@ class QModbusExceptionResponse(QModbusResponse):
     #      QModbusExceptionResponse &other)
     self._noteCreation(QModbusExceptionResponse, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN24QModbusExceptionResponseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QModbusPdu)
   def __init__(self, pdu: QModbusPdu) -> None:
@@ -230,7 +232,8 @@ class QModbusExceptionResponse(QModbusResponse):
     self._noteCreation(QModbusExceptionResponse, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN24QModbusExceptionResponseC1ERK10QModbusPdu',
-        self._valueOf(pdu)))
+        self._valueOf(pdu),
+    ))
 
   @overload(QModbusPdu.FunctionCode, QModbusPdu.ExceptionCode)
   def __init__(
@@ -260,7 +263,9 @@ class QModbusExceptionResponse(QModbusResponse):
     self._noteCreation(QModbusExceptionResponse, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN24QModbusExceptionResponseC1EN10QModbusPdu12FunctionCodeE'
-        'NS0_13ExceptionCodeE', fc.value, ec.value))
+        'NS0_13ExceptionCodeE',
+        fc.value, ec.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

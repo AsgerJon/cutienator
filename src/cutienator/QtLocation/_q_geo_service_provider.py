@@ -240,7 +240,8 @@ class QGeoServiceProvider(QObject):
     #  QString QGeoServiceProvider::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN19QGeoServiceProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def availableServiceProviders() -> QStringList:
@@ -260,7 +261,8 @@ class QGeoServiceProvider(QObject):
     #  QStringList QGeoServiceProvider::availableServiceProviders()
     address = Rituals.callFrom(
         'QtLocation',
-        'ritual_ZN19QGeoServiceProvider25availableServiceProvidersEv')
+        'ritual_ZN19QGeoServiceProvider25availableServiceProvidersEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -894,7 +896,8 @@ class QGeoServiceProvider(QObject):
     self._noteCreation(QGeoServiceProvider, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN19QGeoServiceProviderC1ERK7QStringRK4QMapIS0_8QVariantEb',
-        providerName, self._valueOf(parameters), allowExperimental))
+        providerName, self._valueOf(parameters), allowExperimental,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

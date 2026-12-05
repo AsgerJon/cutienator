@@ -168,6 +168,28 @@
       "nothing", "address", "address"
     ],
     "ritual_get_11Candlestick10m_capsPath": ["address", "address"],
-    "ritual_set_11Candlestick10m_capsPath": ["nothing", "address", "address"]
+    "ritual_set_11Candlestick10m_capsPath": ["nothing", "address", "address"],
+    "ritual_map_make_QHash_QCandlestickSet_ptr_Candlestick_ptr": ["address"],
+    "ritual_map_put_QHash_QCandlestickSet_ptr_Candlestick_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QCandlestickSet_ptr_Candlestick_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QCandlestickSet_ptr_Candlestick_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QCandlestickSet_ptr_Candlestick_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QCandlestickSet_ptr_Candlestick_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QCandlestickSet_ptr_Candlestick_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QCandlestickSet_ptr_Candlestick_ptr": [
+      "nothing", "address"
+    ]
   }
 }

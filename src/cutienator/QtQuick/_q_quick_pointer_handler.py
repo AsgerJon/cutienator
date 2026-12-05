@@ -188,7 +188,8 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     #  QString QQuickPointerHandler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickPointerHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -819,7 +820,8 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     #  QQuickPointerHandler::QQuickPointerHandler(QQuickItem *parent)
     self._noteCreation(QQuickPointerHandler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickPointerHandlerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickPointerHandlerPrivate, QQuickItem)
   @overload(QQuickPointerHandlerPrivate, NoneType)
@@ -852,7 +854,9 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     self._noteCreation(QQuickPointerHandler, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickPointerHandlerC1ER27QQuickPointerHandlerPrivateP1'
-        '0QQuickItem', self._addressOf(dd), self._addressOf(parent)))
+        '0QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1452,7 +1456,7 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
 #  Qt's 'QList<QQuickPointerHandler *>': the list of QQuickPointerHandler,
 #  which 'QList[QQuickPointerHandler]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickPointerHandler.
-QList.createKind(
+QList.createSpecialization(
     QQuickPointerHandler, 'address',
     make='ritual_list_make_QQuickPointerHandler_ptr',
     add='ritual_list_add_QQuickPointerHandler_ptr',

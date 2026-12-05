@@ -186,7 +186,8 @@ class QQuickAbstractButton(QQuickControl):
     #  QString QQuickAbstractButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN20QQuickAbstractButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -839,7 +840,8 @@ class QQuickAbstractButton(QQuickControl):
     self._noteCreation(QQuickAbstractButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN20QQuickAbstractButtonC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickAbstractButtonPrivate, QQuickItem)
   @overload(QQuickAbstractButtonPrivate, NoneType)
@@ -872,7 +874,9 @@ class QQuickAbstractButton(QQuickControl):
     self._noteCreation(QQuickAbstractButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN20QQuickAbstractButtonC1ER27QQuickAbstractButtonPrivateP1'
-        '0QQuickItem', self._addressOf(dd), self._addressOf(parent)))
+        '0QQuickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1511,7 +1515,7 @@ class QQuickAbstractButton(QQuickControl):
 #  Qt's 'QList<QQuickAbstractButton *>': the list of QQuickAbstractButton,
 #  which 'QList[QQuickAbstractButton]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickAbstractButton.
-QList.createKind(
+QList.createSpecialization(
     QQuickAbstractButton, 'address',
     make='ritual_list_make_QQuickAbstractButton_ptr',
     add='ritual_list_add_QQuickAbstractButton_ptr',

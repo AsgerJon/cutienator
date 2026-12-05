@@ -206,7 +206,8 @@ class QListWidgetPrivate(QListViewPrivate):
     """
     #  QListWidgetPrivate::QListWidgetPrivate()
     self._noteCreation(QListWidgetPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QListWidgetPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QListWidgetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

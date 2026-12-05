@@ -89,8 +89,10 @@ class Raise(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::Raise::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent5Raise4kindEv'))
+    return QScxmlExecutableContent.Instruction.InstructionType(
+        Rituals.callFrom(
+            'QtScxml', 'ritual_ZN23QScxmlExecutableContent5Raise4kindEv',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,7 +201,8 @@ class Raise(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::Raise::Raise()
     self._noteCreation(Raise, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent5RaiseC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent5RaiseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Raise) -> None:
@@ -223,7 +226,8 @@ class Raise(QScxmlExecutableContent.Instruction):
     #      QScxmlExecutableContent::Raise &other)
     self._noteCreation(Raise, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN23QScxmlExecutableContent5RaiseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

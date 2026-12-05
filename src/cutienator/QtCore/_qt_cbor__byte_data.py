@@ -317,7 +317,8 @@ class ByteData(CuteMixin, metaclass=MetaCute):
     """
     #  QtCbor::ByteData::ByteData()
     self._noteCreation(ByteData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QtCbor8ByteDataC1Ev'))
+        'QtCore', 'ritual_ZN6QtCbor8ByteDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ByteData) -> None:
@@ -336,7 +337,8 @@ class ByteData(CuteMixin, metaclass=MetaCute):
     """
     #  QtCbor::ByteData::ByteData(const QtCbor::ByteData &other)
     self._noteCreation(ByteData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QtCbor8ByteDataC1ERKS0_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN6QtCbor8ByteDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

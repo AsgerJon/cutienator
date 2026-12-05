@@ -38,6 +38,9 @@
     ],
     "ritual_list_drop_QPdfEnginePrivate__AttachmentInfo": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QPdfEnginePrivate14AttachmentInfoD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -432,3 +432,30 @@ void ritual_ZN27QOAuthUriSchemeReplyHandler18redirectUrlChangedEv(
 }
 
 #endif  // QT_CONFIG(urischeme_replyhandler)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(urischeme_replyhandler)
+
+//  void *QOAuthUriSchemeReplyHandler::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN27QOAuthUriSchemeReplyHandler11qt_metacastEPKc(
+    QOAuthUriSchemeReplyHandler *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QOAuthUriSchemeReplyHandler::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN27QOAuthUriSchemeReplyHandler11qt_metacallEN11QMetaObject4CallEiPPv(
+    QOAuthUriSchemeReplyHandler *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // QT_CONFIG(urischeme_replyhandler)

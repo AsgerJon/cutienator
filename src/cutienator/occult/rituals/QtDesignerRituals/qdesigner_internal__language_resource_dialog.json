@@ -36,6 +36,12 @@
     "ritual_take_qdesigner_internal_LanguageResourceDialog": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_qdesigner_internal_LanguageResourceDialog": ["address"]
+    "ritual_method_list_qdesigner_internal_LanguageResourceDialog": ["address"],
+    "ritual_ZN18qdesigner_internal22LanguageResourceDialog11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN18qdesigner_internal22LanguageResourceDialog11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

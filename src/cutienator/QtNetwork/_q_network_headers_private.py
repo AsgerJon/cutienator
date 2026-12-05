@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,8 +60,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   'fromHttpDate', 'toHttpDate', 'toInt', 'fromCookieList',
   'invalidateHeaderCache', 'setCookedFromHttp', 'parseAndSetHeader'. It can
   be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QNetworkHeadersPrivate that Python can read are attributes, 1 in all:
-  'httpHeaders'; see the section 'NAMESPACE'.
+  QNetworkHeadersPrivate that Python can read are attributes, 2 in all:
+  'httpHeaders', 'attributes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +85,10 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNetworkHeadersPrivate::~QNetworkHeadersPrivate()': the destructor:
     Python removes its C++ QNetworkHeadersPrivate by it, and has no other use
     for it.
+  - Qt's 'reads the data member CookedHeadersMap
+    QNetworkHeadersPrivate::cookedHeaders': a map of
+    'QHash<QNetworkRequest::KnownHeaders, QVariant>', whose class has no
+    rituals of that map, so its cute class makes no kind of map of it.
 
   What has no ritual
   ------------------
@@ -141,7 +145,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate12fromHttpDateE14QByteArrayView',
-        CuteMixin._valueOf(value))
+        CuteMixin._valueOf(value),
+    )
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
 
@@ -172,7 +177,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate10toHttpDateERK9QDateTime',
-        CuteMixin._valueOf(dt))
+        CuteMixin._valueOf(dt),
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -203,7 +209,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate5toIntE14QByteArrayView',
-        CuteMixin._valueOf(value))
+        CuteMixin._valueOf(value),
+    )
     if address is None:
       return None
     found = ctypes.c_longlong.from_address(address).value
@@ -238,7 +245,9 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QNetworkHeadersPrivate14fromCookieListERK5QListI14QNetw'
-        'orkCookieE', CuteMixin._valueOf(cookies))
+        'orkCookieE',
+        CuteMixin._valueOf(cookies),
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -266,6 +275,7 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   httpHeaders = Field()
+  attributes = Field()
 
   #  Virtual Variables
 
@@ -288,6 +298,22 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QHttpHeaders
     return QHttpHeaders._cuteInside(address, self)
+
+  @attributes.GET
+  def _getAttributes(self) -> QHash[QNetworkRequest.Attribute, QVariant]:
+    """
+    Reads Qt's data member 'QNetworkHeadersPrivate::AttributesMap
+    QNetworkHeadersPrivate::attributes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QNetworkHeadersPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member AttributesMap QNetworkHeadersPrivate::attributes
+    address = self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_get_22QNetworkHeadersPrivate10attributes',
+    )
+    from ..QtCore import QVariant
+    return QHash[QNetworkRequest.Attribute, QVariant]._cuteInside(address, self)
 
   def rawHeadersKeys(self) -> QList[QByteArray]:
     """
@@ -382,6 +408,30 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     self._callAs(
         'QNetworkHeadersPrivate',
         'ritual_set_22QNetworkHeadersPrivate11httpHeaders',
+        self._valueOf(value),
+    )
+
+  @attributes.SET
+  def _setAttributes(
+      self,
+      value: QHash[QNetworkRequest.Attribute, QVariant],
+  ) -> None:
+    """
+    Writes Qt's data member 'QNetworkHeadersPrivate::AttributesMap
+    QNetworkHeadersPrivate::attributes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[QNetworkRequest.Attribute, QVariant](value)
+    if not isinstance(value, QHash[QNetworkRequest.Attribute, QVariant]):
+      raise TypeException(
+          'attributes', value, QHash[QNetworkRequest.Attribute, QVariant])
+    #  writes the data member AttributesMap
+    #      QNetworkHeadersPrivate::attributes
+    self._callAs(
+        'QNetworkHeadersPrivate',
+        'ritual_set_22QNetworkHeadersPrivate10attributes',
         self._valueOf(value),
     )
 
@@ -531,7 +581,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkHeadersPrivate::QNetworkHeadersPrivate()
     self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN22QNetworkHeadersPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN22QNetworkHeadersPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkHeadersPrivate) -> None:
@@ -554,7 +605,8 @@ class QNetworkHeadersPrivate(CuteMixin, metaclass=MetaCute):
     #      QNetworkHeadersPrivate &other)
     self._noteCreation(QNetworkHeadersPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN22QNetworkHeadersPrivateC1ERKS_',
-        self._valueOf(other, 'QNetworkHeadersPrivate')))
+        self._valueOf(other, 'QNetworkHeadersPrivate'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

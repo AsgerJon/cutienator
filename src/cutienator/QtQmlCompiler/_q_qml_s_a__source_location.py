@@ -88,7 +88,8 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     #  SourceLocation QQmlSA::SourceLocation::documentOrigin()
     address = Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN6QQmlSA14SourceLocation14documentOriginEv')
+        'ritual_ZN6QQmlSA14SourceLocation14documentOriginEv',
+    )
     return SourceLocation._cuteOwning(address)
 
   @staticmethod
@@ -115,7 +116,8 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     #      &location, qsizetype seed)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA14SourceLocation9qHashImplERKS0_x',
-        CuteMixin._valueOf(location), seed)
+        CuteMixin._valueOf(location), seed,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +309,8 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const SourceLocation &lhs, const SourceLocation &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_14SourceLocationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -337,7 +340,8 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const SourceLocation &lhs, const SourceLocation &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_14SourceLocationES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -390,8 +394,9 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::SourceLocation::SourceLocation(quint32 offset, quint32 length,
     #      quint32 line, quint32 column)
     self._noteCreation(SourceLocation, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlSA14SourceLocationC1Ejjjj', offset,
-        length, line, column))
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA14SourceLocationC1Ejjjj',
+        offset, length, line, column,
+    ))
 
   @overload(THIS)
   def __init__(self, other: SourceLocation) -> None:
@@ -413,7 +418,8 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::SourceLocation::SourceLocation(const SourceLocation &a0)
     self._noteCreation(SourceLocation, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA14SourceLocationC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

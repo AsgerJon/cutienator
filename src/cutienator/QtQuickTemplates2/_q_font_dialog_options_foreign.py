@@ -149,7 +149,8 @@ class QFontDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QFontDialogOptionsForeign::QFontDialogOptionsForeign()
     self._noteCreation(QFontDialogOptionsForeign, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN25QFontDialogOptionsForeignC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN25QFontDialogOptionsForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFontDialogOptionsForeign) -> None:
@@ -172,7 +173,8 @@ class QFontDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
     #      QFontDialogOptionsForeign &other)
     self._noteCreation(QFontDialogOptionsForeign, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN25QFontDialogOptionsForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

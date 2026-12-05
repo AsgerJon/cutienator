@@ -150,6 +150,16 @@
     "ritual_set_12QHttp2Stream18m_owningByteDevice": [
       "nothing", "address", "bool"
     ],
-    "ritual_get_12QHttp2Stream15m_configuration": ["address", "address"]
+    "ritual_get_12QHttp2Stream15m_configuration": ["address", "address"],
+    "ritual_get_12QHttp2Stream21m_RST_STREAM_received": [
+      "address", "address"
+    ],
+    "ritual_set_12QHttp2Stream21m_RST_STREAM_received": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QHttp2Stream17m_RST_STREAM_sent": ["address", "address"],
+    "ritual_set_12QHttp2Stream17m_RST_STREAM_sent": [
+      "nothing", "address", "address"
+    ]
   }
 }

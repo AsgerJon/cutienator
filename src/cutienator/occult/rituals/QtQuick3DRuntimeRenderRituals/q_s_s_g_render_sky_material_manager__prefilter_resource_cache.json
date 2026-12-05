@@ -139,6 +139,9 @@
     ],
     "ritual_set_28QSSGRenderSkyMaterialManager22PrefilterResourceCache18irradiancePipeline": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCacheD1Ev": [
+      "nothing", "address"
     ]
   }
 }

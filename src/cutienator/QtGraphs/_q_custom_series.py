@@ -135,7 +135,8 @@ class QCustomSeries(QAbstractSeries):
     #  QString QCustomSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QCustomSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,7 +340,8 @@ class QCustomSeries(QAbstractSeries):
     #  QCustomSeries::QCustomSeries(QObject *parent)
     self._noteCreation(QCustomSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QCustomSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,7 +580,7 @@ class QCustomSeries(QAbstractSeries):
 #  Qt's 'QSet<QCustomSeries *>': the set of QCustomSeries, which
 #  'QSet[QCustomSeries]' gives. It is made here, so that there is one as soon
 #  as there can be a QCustomSeries.
-QSet.createKind(
+QSet.createSpecialization(
     QCustomSeries, 'address',
     make='ritual_qset_make_QCustomSeries_ptr',
     add='ritual_qset_add_QCustomSeries_ptr',

@@ -58,6 +58,10 @@
     ],
     "ritual_set_26QQuickWindowQmlImplPrivate10screenInfo": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate10visibility": ["int", "address"],
+    "ritual_set_26QQuickWindowQmlImplPrivate10visibility": [
+      "nothing", "address", "int"
     ]
   }
 }

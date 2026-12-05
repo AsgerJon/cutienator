@@ -116,7 +116,8 @@ class QDesignerWidgetItemInstaller(CuteMixin, metaclass=MetaCute):
         QDesignerWidgetItemInstaller, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN18qdesigner_internal28QDesignerWidgetItemInstallerC1E'
-            'v'))
+            'v',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

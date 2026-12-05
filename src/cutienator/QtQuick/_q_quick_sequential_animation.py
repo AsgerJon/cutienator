@@ -135,7 +135,8 @@ class QQuickSequentialAnimation(QQuickAnimationGroup):
     #      int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickSequentialAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,7 +251,8 @@ class QQuickSequentialAnimation(QQuickAnimationGroup):
     #  QQuickSequentialAnimation::QQuickSequentialAnimation(QObject *parent)
     self._noteCreation(QQuickSequentialAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickSequentialAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

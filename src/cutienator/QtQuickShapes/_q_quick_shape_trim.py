@@ -138,7 +138,8 @@ class QQuickShapeTrim(QObject):
     #  QString QQuickShapeTrim::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN15QQuickShapeTrim2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,7 +365,8 @@ class QQuickShapeTrim(QObject):
     #  QQuickShapeTrim::QQuickShapeTrim(QObject *parent)
     self._noteCreation(QQuickShapeTrim, lambda: Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN15QQuickShapeTrimC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

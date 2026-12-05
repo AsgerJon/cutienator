@@ -144,7 +144,8 @@ class QGeoTiledMapScene(QObject):
     #  QString QGeoTiledMapScene::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QGeoTiledMapScene2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,7 +362,8 @@ class QGeoTiledMapScene(QObject):
     #  QGeoTiledMapScene::QGeoTiledMapScene(QObject *parent)
     self._noteCreation(QGeoTiledMapScene, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QGeoTiledMapSceneC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

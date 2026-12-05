@@ -294,3 +294,34 @@ QQuickDesignerSupport *ritual_ZN21QQuickDesignerSupportC1ERKS_(
 }
 
 #endif  // QT_CONFIG(quick_designer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+#include <QtQuick/6.12.0/QtQuick/private/qsgadaptationlayer_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(quick_designer)
+
+//  reads the data member QHash<QQuickItem *, QSGLayer *>
+//      QQuickDesignerSupport::m_itemTextureHash
+extern "C" Q_DECL_EXPORT
+QHash<QQuickItem *, QSGLayer *> *ritual_get_21QQuickDesignerSupport17m_itemTextureHash(
+    QQuickDesignerSupport *self) {
+  return &self->m_itemTextureHash;
+}
+
+//  writes the data member QHash<QQuickItem *, QSGLayer *>
+//      QQuickDesignerSupport::m_itemTextureHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickDesignerSupport17m_itemTextureHash(
+    QQuickDesignerSupport *self,
+    const QHash<QQuickItem *, QSGLayer *> *value) {
+  self->m_itemTextureHash = *value;
+}
+
+#endif  // QT_CONFIG(quick_designer)

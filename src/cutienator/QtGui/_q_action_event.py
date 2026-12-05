@@ -269,7 +269,8 @@ class QActionEvent(QEvent):
     """
     #  QActionEvent::QActionEvent(const QActionEvent &a0)
     self._noteCreation(QActionEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QActionEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN12QActionEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(int, QAction)
   @overload(int, NoneType)
@@ -305,8 +306,9 @@ class QActionEvent(QEvent):
     """
     #  QActionEvent::QActionEvent(int type, QAction *action, QAction *before)
     self._noteCreation(QActionEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QActionEventC1EiP7QActionS1_', type,
-        self._addressOf(action), self._addressOf(before)))
+        'QtGui', 'ritual_ZN12QActionEventC1EiP7QActionS1_',
+        type, self._addressOf(action), self._addressOf(before),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

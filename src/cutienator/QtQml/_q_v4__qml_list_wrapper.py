@@ -104,7 +104,8 @@ class QmlListWrapper(QV4.Object):
     """
     #  const QV4::VTable *QV4::QmlListWrapper::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV414QmlListWrapper12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV414QmlListWrapper12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -129,7 +130,8 @@ class QmlListWrapper(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -163,7 +165,9 @@ class QmlListWrapper(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper16defaultPrototypeEPNS_15ExecutionEng'
-        'ineE', CuteMixin._addressOf(e))
+        'ineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -206,9 +210,10 @@ class QmlListWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper6createEPNS_15ExecutionEngineEP7QObje'
-        'cti9QMetaType', CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(object, 'QObject'), propId,
-        CuteMixin._valueOf(propType))
+        'cti9QMetaType',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(object,
+        'QObject'), propId, CuteMixin._valueOf(propType),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QMetaType)
@@ -239,7 +244,9 @@ class QmlListWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper6createEPNS_15ExecutionEngineE9QMetaT'
-        'ype', CuteMixin._addressOf(engine), CuteMixin._valueOf(propType))
+        'ype',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(propType),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QQmlProperty)
@@ -272,8 +279,9 @@ class QmlListWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper11createOwnedEPNS_15ExecutionEngineER'
-        'K12QQmlProperty', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(prop))
+        'K12QQmlProperty',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(prop),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value)
@@ -318,9 +326,10 @@ class QmlListWrapper(QV4.Object):
     given = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper10virtualGetEPKNS_7ManagedENS_11Prope'
-        'rtyKeyEPKNS_5ValueEPb', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(receiver),
-        ctypes.addressof(hasProperty))
+        'rtyKeyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -345,7 +354,8 @@ class QmlListWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper16virtualGetLengthEPKNS_7ManagedE',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], QV4.Value, QV4.Value)
@@ -388,9 +398,10 @@ class QmlListWrapper(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper10virtualPutEPNS_7ManagedENS_11Proper'
-        'tyKeyERKNS_5ValueEPS4_', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
-        CuteMixin._addressOf(receiver))
+        'tyKeyERKNS_5ValueEPS4_',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
+    )
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -433,8 +444,9 @@ class QmlListWrapper(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV414QmlListWrapper22virtualOwnPropertyKeysEPKNS_6Object'
-        'EPNS_5ValueE', CuteMixin._addressOf(m),
-        CuteMixin._addressOf(target))
+        'EPNS_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,23 +31,25 @@ __all__ = (
     'QQuickTimeLineObject',
     'QSGDistanceFieldGlyphConsumer',
     'QSGMaterialType',
+    'QSGNode',
+    'QSGNodePrivate',
     'QQuickProfilerSceneGraphData',
     'QQuickTimeLineCallback',
     'QQuickTimeLineValue',
+    'QSGBasicGeometryNodePrivate',
+    'QSGOpacityNode',
+    'QSGRenderNode',
+    'QSGRootNode',
+    'QSGGeometryNodePrivate',
+    'QSGRenderNodePrivate',
     'QQuickContext2DTile',
     'QQuickGraphicsConfiguration',
     'QQuickSelectable',
     'QSGAreaAllocator',
-    'QSGNode',
-    'QSGNodePrivate',
     'QQuickContext2DImageTile',
     'QQuickGraphicsConfigurationPrivate',
     'QQuickProfilerData',
-    'QSGBasicGeometryNodePrivate',
     'QSGGeometry',
-    'QSGOpacityNode',
-    'QSGRenderNode',
-    'QSGRootNode',
     'QAbstractAnimationAction',
     'QAccessibilityHintsForeign',
     'QEventPointForeign',
@@ -98,9 +100,7 @@ __all__ = (
     'QQuickViewTransitionAttached',
     'QRegularExpressionValidatorForeign',
     'QSGGeometryData',
-    'QSGGeometryNodePrivate',
     'QSGGuiThreadShaderEffectManager',
-    'QSGRenderNodePrivate',
     'QSGTextureProvider',
     'QSGTextureReader',
     'QScreenForeign',
@@ -569,23 +569,25 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_quick_time_line_object import QQuickTimeLineObject
   from ._q_s_g_distance_field_glyph_consumer import QSGDistanceFieldGlyphConsumer
   from ._q_s_g_material_type import QSGMaterialType
+  from ._q_s_g_node import QSGNode
+  from ._q_s_g_node_private import QSGNodePrivate
   from ._q_quick_profiler_scene_graph_data import QQuickProfilerSceneGraphData
   from ._q_quick_time_line_callback import QQuickTimeLineCallback
   from ._q_quick_time_line_value import QQuickTimeLineValue
+  from ._q_s_g_basic_geometry_node_private import QSGBasicGeometryNodePrivate
+  from ._q_s_g_opacity_node import QSGOpacityNode
+  from ._q_s_g_render_node import QSGRenderNode
+  from ._q_s_g_root_node import QSGRootNode
+  from ._q_s_g_geometry_node_private import QSGGeometryNodePrivate
+  from ._q_s_g_render_node_private import QSGRenderNodePrivate
   from ._q_quick_context2_d_tile import QQuickContext2DTile
   from ._q_quick_graphics_configuration import QQuickGraphicsConfiguration
   from ._q_quick_selectable import QQuickSelectable
   from ._q_s_g_area_allocator import QSGAreaAllocator
-  from ._q_s_g_node import QSGNode
-  from ._q_s_g_node_private import QSGNodePrivate
   from ._q_quick_context2_d_image_tile import QQuickContext2DImageTile
   from ._q_quick_graphics_configuration_private import QQuickGraphicsConfigurationPrivate
   from ._q_quick_profiler_data import QQuickProfilerData
-  from ._q_s_g_basic_geometry_node_private import QSGBasicGeometryNodePrivate
   from ._q_s_g_geometry import QSGGeometry
-  from ._q_s_g_opacity_node import QSGOpacityNode
-  from ._q_s_g_render_node import QSGRenderNode
-  from ._q_s_g_root_node import QSGRootNode
   from ._q_abstract_animation_action import QAbstractAnimationAction
   from ._q_accessibility_hints_foreign import QAccessibilityHintsForeign
   from ._q_event_point_foreign import QEventPointForeign
@@ -636,9 +638,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_quick_view_transition_attached import QQuickViewTransitionAttached
   from ._q_regular_expression_validator_foreign import QRegularExpressionValidatorForeign
   from ._q_s_g_geometry_data import QSGGeometryData
-  from ._q_s_g_geometry_node_private import QSGGeometryNodePrivate
   from ._q_s_g_gui_thread_shader_effect_manager import QSGGuiThreadShaderEffectManager
-  from ._q_s_g_render_node_private import QSGRenderNodePrivate
   from ._q_s_g_texture_provider import QSGTextureProvider
   from ._q_s_g_texture_reader import QSGTextureReader
   from ._q_screen_foreign import QScreenForeign
@@ -1106,23 +1106,25 @@ else:
       'QQuickTimeLineObject': '_q_quick_time_line_object',
       'QSGDistanceFieldGlyphConsumer': '_q_s_g_distance_field_glyph_consumer',
       'QSGMaterialType': '_q_s_g_material_type',
+      'QSGNode': '_q_s_g_node',
+      'QSGNodePrivate': '_q_s_g_node_private',
       'QQuickProfilerSceneGraphData': '_q_quick_profiler_scene_graph_data',
       'QQuickTimeLineCallback': '_q_quick_time_line_callback',
       'QQuickTimeLineValue': '_q_quick_time_line_value',
+      'QSGBasicGeometryNodePrivate': '_q_s_g_basic_geometry_node_private',
+      'QSGOpacityNode': '_q_s_g_opacity_node',
+      'QSGRenderNode': '_q_s_g_render_node',
+      'QSGRootNode': '_q_s_g_root_node',
+      'QSGGeometryNodePrivate': '_q_s_g_geometry_node_private',
+      'QSGRenderNodePrivate': '_q_s_g_render_node_private',
       'QQuickContext2DTile': '_q_quick_context2_d_tile',
       'QQuickGraphicsConfiguration': '_q_quick_graphics_configuration',
       'QQuickSelectable': '_q_quick_selectable',
       'QSGAreaAllocator': '_q_s_g_area_allocator',
-      'QSGNode': '_q_s_g_node',
-      'QSGNodePrivate': '_q_s_g_node_private',
       'QQuickContext2DImageTile': '_q_quick_context2_d_image_tile',
       'QQuickGraphicsConfigurationPrivate': '_q_quick_graphics_configuration_private',
       'QQuickProfilerData': '_q_quick_profiler_data',
-      'QSGBasicGeometryNodePrivate': '_q_s_g_basic_geometry_node_private',
       'QSGGeometry': '_q_s_g_geometry',
-      'QSGOpacityNode': '_q_s_g_opacity_node',
-      'QSGRenderNode': '_q_s_g_render_node',
-      'QSGRootNode': '_q_s_g_root_node',
       'QAbstractAnimationAction': '_q_abstract_animation_action',
       'QAccessibilityHintsForeign': '_q_accessibility_hints_foreign',
       'QEventPointForeign': '_q_event_point_foreign',
@@ -1173,9 +1175,7 @@ else:
       'QQuickViewTransitionAttached': '_q_quick_view_transition_attached',
       'QRegularExpressionValidatorForeign': '_q_regular_expression_validator_foreign',
       'QSGGeometryData': '_q_s_g_geometry_data',
-      'QSGGeometryNodePrivate': '_q_s_g_geometry_node_private',
       'QSGGuiThreadShaderEffectManager': '_q_s_g_gui_thread_shader_effect_manager',
-      'QSGRenderNodePrivate': '_q_s_g_render_node_private',
       'QSGTextureProvider': '_q_s_g_texture_provider',
       'QSGTextureReader': '_q_s_g_texture_reader',
       'QScreenForeign': '_q_screen_foreign',

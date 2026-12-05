@@ -170,7 +170,8 @@ class ParserStatus(CuteMixin, metaclass=MetaCute):
     """
     #  ParserStatus::ParserStatus()
     self._noteCreation(ParserStatus, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12ParserStatusC1Ev'))
+        'QtQml', 'ritual_ZN12ParserStatusC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ParserStatus) -> None:
@@ -189,7 +190,8 @@ class ParserStatus(CuteMixin, metaclass=MetaCute):
     """
     #  ParserStatus::ParserStatus(const ParserStatus &other)
     self._noteCreation(ParserStatus, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12ParserStatusC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN12ParserStatusC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

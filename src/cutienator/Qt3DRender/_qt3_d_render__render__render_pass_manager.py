@@ -97,7 +97,8 @@ class RenderPassManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::RenderPassManager::RenderPassManager()
     self._noteCreation(RenderPassManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17RenderPassManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17RenderPassManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

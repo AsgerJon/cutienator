@@ -48,6 +48,21 @@
     ],
     "ritual_set_19QDBusMenuConnection19m_watcherRegistered": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN19QDBusMenuConnection20registerTrayIconMenuEP13QDBusTrayIcon": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN19QDBusMenuConnection22unregisterTrayIconMenuEP13QDBusTrayIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN19QDBusMenuConnection16registerTrayIconEP13QDBusTrayIcon": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN19QDBusMenuConnection27registerTrayIconWithWatcherEP13QDBusTrayIcon": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN19QDBusMenuConnection18unregisterTrayIconEP13QDBusTrayIcon": [
+      "nothing", "address", "address"
     ]
   }
 }

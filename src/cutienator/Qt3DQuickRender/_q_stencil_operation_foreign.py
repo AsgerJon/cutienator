@@ -133,7 +133,8 @@ class QStencilOperationForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QStencilOperationForeign::QStencilOperationForeign()
     self._noteCreation(QStencilOperationForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN24QStencilOperationForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN24QStencilOperationForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStencilOperationForeign) -> None:
@@ -156,7 +157,8 @@ class QStencilOperationForeign(CuteMixin, metaclass=MetaCute):
     #      QStencilOperationForeign &other)
     self._noteCreation(QStencilOperationForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN24QStencilOperationForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

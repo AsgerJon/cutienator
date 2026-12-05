@@ -142,7 +142,8 @@ class QNullGraphicsPipeline(QRhiGraphicsPipeline):
     #  QNullGraphicsPipeline::QNullGraphicsPipeline(QRhiImplementation *rhi)
     self._noteCreation(QNullGraphicsPipeline, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QNullGraphicsPipelineC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

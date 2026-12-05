@@ -466,7 +466,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       self._noteCreation(
           QQmlJSCompilePass.BasicBlock, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN17QQmlJSCompilePass10BasicBlockC1Ev'))
+              'ritual_ZN17QQmlJSCompilePass10BasicBlockC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSCompilePass.BasicBlock) -> None:
@@ -492,7 +493,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
           QQmlJSCompilePass.BasicBlock, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSCompilePass10BasicBlockC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,7 +630,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       self._noteCreation(
           QQmlJSCompilePass.BlocksAndAnnotations, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1Ev'))
+              'ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -657,7 +660,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
           QQmlJSCompilePass.BlocksAndAnnotations, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1136,7 +1140,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       #  QQmlJSCompilePass::Function::Function()
       self._noteCreation(
           QQmlJSCompilePass.Function, lambda: Rituals.callFrom(
-              'QtQmlCompiler', 'ritual_ZN17QQmlJSCompilePass8FunctionC1Ev'))
+              'QtQmlCompiler', 'ritual_ZN17QQmlJSCompilePass8FunctionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSCompilePass.Function) -> None:
@@ -1161,7 +1166,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
           QQmlJSCompilePass.Function, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSCompilePass8FunctionC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1497,7 +1503,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       self._noteCreation(
           QQmlJSCompilePass.InstructionAnnotation, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN17QQmlJSCompilePass21InstructionAnnotationC1Ev'))
+              'ritual_ZN17QQmlJSCompilePass21InstructionAnnotationC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1526,7 +1533,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
           QQmlJSCompilePass.InstructionAnnotation, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSCompilePass21InstructionAnnotationC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1793,7 +1801,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
           QQmlJSCompilePass.ObjectOrArrayDefinition,
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionC1Ev'))
+              'ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1824,7 +1833,9 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSCompilePass23ObjectOrArrayDefinitionC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1851,7 +1862,7 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
   #  'QList[ObjectOrArrayDefinition]' gives. It is made here, so that there
   #  is one as soon as there can be a
   #  QQmlJSCompilePass::ObjectOrArrayDefinition.
-  QList.createKind(
+  QList.createSpecialization(
       ObjectOrArrayDefinition, 'value',
       make='ritual_list_make_QQmlJSCompilePass__ObjectOrArrayDefinition',
       add='ritual_list_add_QQmlJSCompilePass__ObjectOrArrayDefinition',
@@ -2537,7 +2548,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       """
       #  QQmlJSCompilePass::State::State()
       self._noteCreation(QQmlJSCompilePass.State, lambda: Rituals.callFrom(
-          'QtQmlCompiler', 'ritual_ZN17QQmlJSCompilePass5StateC1Ev'))
+          'QtQmlCompiler', 'ritual_ZN17QQmlJSCompilePass5StateC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSCompilePass.State) -> None:
@@ -2559,7 +2571,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       #      &other)
       self._noteCreation(QQmlJSCompilePass.State, lambda: Rituals.callFrom(
           'QtQmlCompiler', 'ritual_ZN17QQmlJSCompilePass5StateC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2969,7 +2982,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       return Rituals.callFrom(
           'QtQmlCompiler',
           'ritual_ZeqRKN17QQmlJSCompilePass15VirtualRegisterES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -2998,7 +3012,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
       self._noteCreation(
           QQmlJSCompilePass.VirtualRegister, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN17QQmlJSCompilePass15VirtualRegisterC1Ev'))
+              'ritual_ZN17QQmlJSCompilePass15VirtualRegisterC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSCompilePass.VirtualRegister) -> None:
@@ -3024,7 +3039,8 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
           QQmlJSCompilePass.VirtualRegister, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSCompilePass15VirtualRegisterC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3072,7 +3088,9 @@ class QQmlJSCompilePass(QV4.Moth.ByteCodeHandler):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN17QQmlJSCompilePass29instructionManipulatesContextEN3QV44'
-        'Moth5Instr4TypeE', type.value)
+        'Moth5Instr4TypeE',
+        type.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

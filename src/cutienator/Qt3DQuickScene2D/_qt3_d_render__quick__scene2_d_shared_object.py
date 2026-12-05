@@ -567,7 +567,9 @@ class Scene2DSharedObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Scene2DSharedObject, lambda: Rituals.callFrom(
         'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender5Quick19Scene2DSharedObjectC1EPNS0_14Scene2DM'
-        'anagerE', self._addressOf(manager)))
+        'anagerE',
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

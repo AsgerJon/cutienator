@@ -2333,3 +2333,16 @@ QV4::Moth::ByteCodeHandler::Verdict ritual_own_ZN19QQmlJSOptimizations16startIns
     QV4::Moth::Instr::Type a0) {
   return self->QQmlJSOptimizations::startInstruction(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlJSOptimizations::removeReadsFromErasedInstructions(const
+//      QFlatMap<int, InstructionAnnotation>::const_iterator &it)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQmlJSOptimizations33removeReadsFromErasedInstructionsERKN8QFlatMapIiN17QQmlJSCompilePass21InstructionAnnotationESt4lessIiE5QListIiES5_IS2_EE14const_iteratorE(
+    QQmlJSOptimizations *self,
+    const QFlatMap<int, QQmlJSCompilePass::InstructionAnnotation>::const_iterator *it) {
+  self->removeReadsFromErasedInstructions(*it);
+}

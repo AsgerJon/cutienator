@@ -127,7 +127,9 @@ class QAbstractChannelMappingPrivate(Qt3DCore.QNodePrivate):
     address = Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation30QAbstractChannelMappingPrivate3getEPKNS_'
-        '23QAbstractChannelMappingE', CuteMixin._addressOf(q))
+        '23QAbstractChannelMappingE',
+        CuteMixin._addressOf(q),
+    )
     return QAbstractChannelMappingPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +228,8 @@ class QAbstractChannelMappingPrivate(Qt3DCore.QNodePrivate):
     self._noteCreation(
         QAbstractChannelMappingPrivate, lambda: Rituals.callFrom(
             'Qt3DAnimation',
-            'ritual_ZN13Qt3DAnimation30QAbstractChannelMappingPrivateC1Ev'))
+            'ritual_ZN13Qt3DAnimation30QAbstractChannelMappingPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

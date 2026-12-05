@@ -26,6 +26,7 @@
     "ritual_get_23QXmlSimpleReaderPrivate6XmlRef5index": ["int", "address"],
     "ritual_set_23QXmlSimpleReaderPrivate6XmlRef5index": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate6XmlRefD1Ev": ["nothing", "address"]
   }
 }

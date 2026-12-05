@@ -94,3 +94,106 @@ QQmlSignalNames *ritual_ZN15QQmlSignalNamesC1ERKS_(
     const QQmlSignalNames *other) {
   return new QQmlSignalNames(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+
+//  QByteArray
+//      QQmlSignalNames::propertyNameToChangedSignalName(QUtf8StringView
+//      property)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN15QQmlSignalNames31propertyNameToChangedSignalNameE20QBasicUtf8StringViewILb0EE(
+    const QUtf8StringView *property) {
+  return new QByteArray(
+      QQmlSignalNames::propertyNameToChangedSignalName(
+          *property));
+}
+
+//  std::optional<QString>
+//      QQmlSignalNames::changedSignalNameToPropertyName(QStringView
+//      changeSignal)
+extern "C" Q_DECL_EXPORT
+std::optional<QString> *ritual_ZN15QQmlSignalNames31changedSignalNameToPropertyNameE11QStringView(
+    const QString *changeSignal) {
+  return new std::optional<QString>(
+      QQmlSignalNames::changedSignalNameToPropertyName(
+          QStringView(*changeSignal)));
+}
+
+//  std::optional<QByteArray>
+//      QQmlSignalNames::changedSignalNameToPropertyName(QUtf8StringView
+//      changeSignal)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN15QQmlSignalNames31changedSignalNameToPropertyNameE20QBasicUtf8StringViewILb0EE(
+    const QUtf8StringView *changeSignal) {
+  return [](std::optional<QByteArray> given) -> QByteArray * {
+    return given ? new QByteArray(std::move(*given)) : nullptr;
+  }(
+      QQmlSignalNames::changedSignalNameToPropertyName(
+          *changeSignal));
+}
+
+//  std::optional<QString>
+//      QQmlSignalNames::changedHandlerNameToPropertyName(QStringView
+//      handler)
+extern "C" Q_DECL_EXPORT
+std::optional<QString> *ritual_ZN15QQmlSignalNames32changedHandlerNameToPropertyNameE11QStringView(
+    const QString *handler) {
+  return new std::optional<QString>(
+      QQmlSignalNames::changedHandlerNameToPropertyName(
+          QStringView(*handler)));
+}
+
+//  std::optional<QByteArray>
+//      QQmlSignalNames::changedHandlerNameToPropertyName(QUtf8StringView
+//      handler)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN15QQmlSignalNames32changedHandlerNameToPropertyNameE20QBasicUtf8StringViewILb0EE(
+    const QUtf8StringView *handler) {
+  return [](std::optional<QByteArray> given) -> QByteArray * {
+    return given ? new QByteArray(std::move(*given)) : nullptr;
+  }(
+      QQmlSignalNames::changedHandlerNameToPropertyName(
+          *handler));
+}
+
+//  std::optional<QString>
+//      QQmlSignalNames::handlerNameToSignalName(QStringView handler)
+extern "C" Q_DECL_EXPORT
+std::optional<QString> *ritual_ZN15QQmlSignalNames23handlerNameToSignalNameE11QStringView(
+    const QString *handler) {
+  return new std::optional<QString>(
+      QQmlSignalNames::handlerNameToSignalName(
+          QStringView(*handler)));
+}
+
+//  std::optional<QString>
+//      QQmlSignalNames::changedHandlerNameToSignalName(QStringView
+//      changedHandler)
+extern "C" Q_DECL_EXPORT
+std::optional<QString> *ritual_ZN15QQmlSignalNames30changedHandlerNameToSignalNameE11QStringView(
+    const QString *changedHandler) {
+  return new std::optional<QString>(
+      QQmlSignalNames::changedHandlerNameToSignalName(
+          QStringView(*changedHandler)));
+}
+
+//  std::optional<QString>
+//      QQmlSignalNames::badHandlerNameToSignalName(QStringView handler)
+extern "C" Q_DECL_EXPORT
+std::optional<QString> *ritual_ZN15QQmlSignalNames26badHandlerNameToSignalNameE11QStringView(
+    const QString *handler) {
+  return new std::optional<QString>(
+      QQmlSignalNames::badHandlerNameToSignalName(
+          QStringView(*handler)));
+}
+
+//  a std::optional<QString> a ritual of QQmlSignalNames gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlSignalNames__std_optional_QString(
+    std::optional<QString> *self) {
+  delete self;
+}

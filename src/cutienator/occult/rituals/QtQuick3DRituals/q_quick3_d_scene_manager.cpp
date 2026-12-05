@@ -695,3 +695,96 @@ void ritual_list_drop_QQuick3DSceneManager_ptr(
     QList<QQuick3DSceneManager *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QSet<QQuick3DObject *>
+//      QQuick3DSceneManager::dirtySecondPassResources
+extern "C" Q_DECL_EXPORT
+QSet<QQuick3DObject *> *ritual_get_20QQuick3DSceneManager24dirtySecondPassResources(
+    QQuick3DSceneManager *self) {
+  return &self->dirtySecondPassResources;
+}
+
+//  writes the data member QSet<QQuick3DObject *>
+//      QQuick3DSceneManager::dirtySecondPassResources
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager24dirtySecondPassResources(
+    QQuick3DSceneManager *self,
+    const QSet<QQuick3DObject *> *value) {
+  self->dirtySecondPassResources = *value;
+}
+
+//  reads the data member QSet<QSSGRenderGraphObject *>
+//      QQuick3DSceneManager::cleanupNodeList
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderGraphObject *> *ritual_get_20QQuick3DSceneManager15cleanupNodeList(
+    QQuick3DSceneManager *self) {
+  return &self->cleanupNodeList;
+}
+
+//  writes the data member QSet<QSSGRenderGraphObject *>
+//      QQuick3DSceneManager::cleanupNodeList
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager15cleanupNodeList(
+    QQuick3DSceneManager *self,
+    const QSet<QSSGRenderGraphObject *> *value) {
+  self->cleanupNodeList = *value;
+}
+
+//  reads the data member QSet<QQuick3DObject *>
+//      QQuick3DSceneManager::parentlessItems
+extern "C" Q_DECL_EXPORT
+QSet<QQuick3DObject *> *ritual_get_20QQuick3DSceneManager15parentlessItems(
+    QQuick3DSceneManager *self) {
+  return &self->parentlessItems;
+}
+
+//  writes the data member QSet<QQuick3DObject *>
+//      QQuick3DSceneManager::parentlessItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager15parentlessItems(
+    QQuick3DSceneManager *self,
+    const QSet<QQuick3DObject *> *value) {
+  self->parentlessItems = *value;
+}
+
+//  reads the data member QHash<QSSGRenderGraphObject *, QQuick3DObject *>
+//      QQuick3DSceneManager::m_nodeMap
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRenderGraphObject *, QQuick3DObject *> *ritual_get_20QQuick3DSceneManager9m_nodeMap(
+    QQuick3DSceneManager *self) {
+  return &self->m_nodeMap;
+}
+
+//  writes the data member QHash<QSSGRenderGraphObject *, QQuick3DObject *>
+//      QQuick3DSceneManager::m_nodeMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager9m_nodeMap(
+    QQuick3DSceneManager *self,
+    const QHash<QSSGRenderGraphObject *, QQuick3DObject *> *value) {
+  self->m_nodeMap = *value;
+}
+
+//  reads the data member QSet<QSSGRenderGraphObject *>
+//      QQuick3DSceneManager::resourceLoaders
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderGraphObject *> *ritual_get_20QQuick3DSceneManager15resourceLoaders(
+    QQuick3DSceneManager *self) {
+  return &self->resourceLoaders;
+}
+
+//  writes the data member QSet<QSSGRenderGraphObject *>
+//      QQuick3DSceneManager::resourceLoaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager15resourceLoaders(
+    QQuick3DSceneManager *self,
+    const QSet<QSSGRenderGraphObject *> *value) {
+  self->resourceLoaders = *value;
+}

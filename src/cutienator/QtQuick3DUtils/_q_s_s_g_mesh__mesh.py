@@ -21,19 +21,21 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderComponentType, QSSGRenderDrawMode, QSSGRenderWinding
 from . import QSSGMesh
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QIODevice, QString
+  from ..QtCore import QByteArray, QIODevice, QString
   from ..QtGui import QMatrix4x4
   from . import QSSGRenderVertexBufferEntry
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
   QMatrix4x4 = WAIT['QMatrix4x4']
   QString = WAIT['QString']
@@ -56,31 +58,22 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMesh::Mesh that has a ritual and that Python can
-  call so far, 11 names in all: 'vertexBuffer', 'indexBuffer',
-  'targetBuffer', 'loadMesh', 'fromRuntimeData', 'isValid', 'drawMode',
-  'winding', 'save', 'hasLightmapUVChannel', 'createLightmapUVChannel'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QSSGMesh::Mesh that Python can read are attributes, 5 in all:
-  'm_drawMode', 'm_winding', 'm_vertexBuffer', 'm_indexBuffer',
-  'm_targetBuffer'; see the section 'NAMESPACE'.
+  call so far, 13 names in all: 'vertexBuffer', 'indexBuffer',
+  'targetBuffer', 'subsets', 'loadMesh', 'fromAssetData', 'fromRuntimeData',
+  'isValid', 'drawMode', 'winding', 'save', 'hasLightmapUVChannel',
+  'createLightmapUVChannel'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSSGMesh::Mesh that Python can read
+  are attributes, 6 in all: 'm_drawMode', 'm_winding', 'm_vertexBuffer',
+  'm_indexBuffer', 'm_targetBuffer', 'm_subsets'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVector<Subset> QSSGMesh::Mesh::subsets() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QMap<quint32, Mesh> QSSGMesh::Mesh::loadAll(QIODevice *device)':
     gives a type Python has no way to take yet.
-  - Qt's 'Mesh QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry>
-    &vbufEntries, const QByteArray &indexBufferData, ComponentType
-    indexComponentType, const QVector<AssetMeshSubset> &subsets, quint32
-    numTargets, quint32 numTargetComps)': names
-    'QVector<QSSGMesh::AssetVertexEntry>', which has no cute class yet.
   - Qt's 'QSSGMesh::Mesh::~Mesh()': the destructor: Python removes its C++
     QSSGMesh::Mesh by it, and has no other use for it.
-  - Qt's 'reads the data member QVector<Subset> QSSGMesh::Mesh::m_subsets': a
-    list of 'QSSGMesh::Mesh::Subset', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -95,8 +88,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGMesh::Mesh back gives a copy the ritual made for
     Python, in a new cute QSSGMesh::Mesh.
   - Each name of Qt's QSSGMesh::Mesh that has no cute function yet,
-    'fromAssetData', 'loadAll', 'subsets', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'loadAll', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The classes Qt writes inside QSSGMesh::Mesh, each a class in here as in
@@ -276,7 +269,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::IndexBuffer::IndexBuffer()
       self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Mesh.IndexBuffer) -> None:
@@ -299,7 +293,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       #      QSSGMesh::Mesh::IndexBuffer &other)
       self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -490,7 +485,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::Lod::Lod()
       self._noteCreation(Mesh.Lod, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh3LodC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh3LodC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Mesh.Lod) -> None:
@@ -510,7 +506,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       #  QSSGMesh::Mesh::Lod::Lod(const QSSGMesh::Mesh::Lod &other)
       self._noteCreation(Mesh.Lod, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh3LodC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,6 +528,18 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGMesh::Mesh::Lod>': the list of QSSGMesh::Mesh::Lod,
+  #  which 'QList[Lod]' gives. It is made here, so that there is one as soon
+  #  as there can be a QSSGMesh::Mesh::Lod.
+  QList.createSpecialization(
+      Lod, 'value',
+      make='ritual_list_make_QSSGMesh__Mesh__Lod',
+      add='ritual_list_add_QSSGMesh__Mesh__Lod',
+      size='ritual_list_size_QSSGMesh__Mesh__Lod',
+      at='ritual_list_at_QSSGMesh__Mesh__Lod',
+      drop='ritual_list_drop_QSSGMesh__Mesh__Lod',
+  )
 
   class Subset(CuteMixin, metaclass=MetaCute):
     """
@@ -744,7 +753,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::Subset::Subset()
       self._noteCreation(Mesh.Subset, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh6SubsetC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh6SubsetC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Mesh.Subset) -> None:
@@ -764,7 +774,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       #  QSSGMesh::Mesh::Subset::Subset(const QSSGMesh::Mesh::Subset &other)
       self._noteCreation(Mesh.Subset, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh6SubsetC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -785,6 +796,18 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGMesh::Mesh::Subset>': the list of
+  #  QSSGMesh::Mesh::Subset, which 'QList[Subset]' gives. It is made here, so
+  #  that there is one as soon as there can be a QSSGMesh::Mesh::Subset.
+  QList.createSpecialization(
+      Subset, 'value',
+      make='ritual_list_make_QSSGMesh__Mesh__Subset',
+      add='ritual_list_add_QSSGMesh__Mesh__Subset',
+      size='ritual_list_size_QSSGMesh__Mesh__Subset',
+      at='ritual_list_at_QSSGMesh__Mesh__Subset',
+      drop='ritual_list_drop_QSSGMesh__Mesh__Subset',
+  )
 
   class SubsetBounds(CuteMixin, metaclass=MetaCute):
     """
@@ -962,7 +985,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::SubsetBounds::SubsetBounds()
       self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Mesh.SubsetBounds) -> None:
@@ -986,7 +1010,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       #      QSSGMesh::Mesh::SubsetBounds &other)
       self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1187,7 +1212,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::TargetBuffer::TargetBuffer()
       self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Mesh.TargetBuffer) -> None:
@@ -1211,7 +1237,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       #      QSSGMesh::Mesh::TargetBuffer &other)
       self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1408,7 +1435,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::VertexBuffer::VertexBuffer()
       self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Mesh.VertexBuffer) -> None:
@@ -1432,7 +1460,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       #      QSSGMesh::Mesh::VertexBuffer &other)
       self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1717,8 +1746,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMesh::Mesh::VertexBufferEntry::VertexBufferEntry()
       self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.callFrom(
-          'QtQuick3DUtils',
-          'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Mesh.VertexBufferEntry) -> None:
@@ -1743,7 +1772,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
       self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.callFrom(
           'QtQuick3DUtils',
           'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1764,6 +1794,19 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGMesh::Mesh::VertexBufferEntry>': the list of
+  #  QSSGMesh::Mesh::VertexBufferEntry, which 'QList[VertexBufferEntry]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QSSGMesh::Mesh::VertexBufferEntry.
+  QList.createSpecialization(
+      VertexBufferEntry, 'value',
+      make='ritual_list_make_QSSGMesh__Mesh__VertexBufferEntry',
+      add='ritual_list_add_QSSGMesh__Mesh__VertexBufferEntry',
+      size='ritual_list_size_QSSGMesh__Mesh__VertexBufferEntry',
+      at='ritual_list_at_QSSGMesh__Mesh__VertexBufferEntry',
+      drop='ritual_list_drop_QSSGMesh__Mesh__VertexBufferEntry',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1800,7 +1843,86 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Mesh QSSGMesh::Mesh::loadMesh(QIODevice *device, quint32 id)
     address = Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4Mesh8loadMeshEP9QIODevicej',
-        CuteMixin._addressOf(device), id)
+        CuteMixin._addressOf(device), id,
+    )
+    return Mesh._cuteOwning(address)
+
+  @staticmethod
+  @overload(
+      QList[WAIT['QSSGMesh.AssetVertexEntry']], QByteArray,
+      QSSGRenderComponentType, QList[WAIT['QSSGMesh.AssetMeshSubset']],
+  )
+  @overload(
+      QList[WAIT['QSSGMesh.AssetVertexEntry']], QByteArray,
+      QSSGRenderComponentType, QList[WAIT['QSSGMesh.AssetMeshSubset']], int,
+  )
+  @overload(
+      QList[WAIT['QSSGMesh.AssetVertexEntry']], QByteArray,
+      QSSGRenderComponentType, QList[WAIT['QSSGMesh.AssetMeshSubset']], int,
+      int,
+  )
+  def fromAssetData(
+      vbufEntries: QList[QSSGMesh.AssetVertexEntry],
+      indexBufferData: QByteArray,
+      indexComponentType: QSSGRenderComponentType,
+      subsets: QList[QSSGMesh.AssetMeshSubset],
+      numTargets: int = 0,
+      numTargetComps: int = 0,
+  ) -> Mesh:
+    """
+    Calls Qt's 'Mesh QSSGMesh::Mesh::fromAssetData(const
+    QVector<AssetVertexEntry> &vbufEntries, const QByteArray
+    &indexBufferData, ComponentType indexComponentType, const
+    QVector<AssetMeshSubset> &subsets, quint32 numTargets, quint32
+    numTargetComps)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh.html#fromAssetData
+
+    Parameters
+    ----------
+
+    vbufEntries : QList[QSSGMesh.AssetVertexEntry]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    indexBufferData : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    indexComponentType : QSSGRenderComponentType
+      Passed on as its number.
+
+    subsets : QList[QSSGMesh.AssetMeshSubset]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    numTargets : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    numTargetComps : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    Mesh
+      A new cute QSSGMesh::Mesh around the copy Qt gave back. Python owns it.
+    """
+    #  Mesh QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry>
+    #      &vbufEntries, const QByteArray &indexBufferData, ComponentType
+    #      indexComponentType, const QVector<AssetMeshSubset> &subsets,
+    #      quint32 numTargets, quint32 numTargetComps)
+    address = Rituals.callFrom(
+        'QtQuick3DUtils',
+        'ritual_ZN8QSSGMesh4Mesh13fromAssetDataERK5QListINS_16AssetVertexEn'
+        'tryEERK10QByteArray23QSSGRenderComponentTypeRKS1_INS_15AssetMeshSu'
+        'bsetEEjj',
+        CuteMixin._valueOf(vbufEntries), CuteMixin._valueOf(indexBufferData),
+        indexComponentType.value, CuteMixin._valueOf(subsets), numTargets,
+        numTargetComps,
+    )
     return Mesh._cuteOwning(address)
 
   @staticmethod
@@ -1838,7 +1960,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN8QSSGMesh4Mesh15fromRuntimeDataERKNS_15RuntimeMeshDataEP7'
-        'QString', CuteMixin._valueOf(data), CuteMixin._addressOf(error))
+        'QString',
+        CuteMixin._valueOf(data), CuteMixin._addressOf(error),
+    )
     return Mesh._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1869,6 +1993,7 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   m_vertexBuffer = Field()
   m_indexBuffer = Field()
   m_targetBuffer = Field()
+  m_subsets = Field()
 
   #  Virtual Variables
 
@@ -1934,6 +2059,18 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh14m_targetBuffer')
     return QSSGMesh.Mesh.TargetBuffer._cuteInside(address, self)
 
+  @m_subsets.GET
+  def _getM_subsets(self) -> QList[Subset]:
+    """
+    Reads Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
+    QSSGMesh::Mesh::m_subsets' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGMesh::Mesh. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
+    address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh9m_subsets')
+    return QList[QSSGMesh.Mesh.Subset]._cuteInside(address, self)
+
   def vertexBuffer(self) -> VertexBuffer:
     """
     Calls Qt's 'VertexBuffer QSSGMesh::Mesh::vertexBuffer() const'.
@@ -1984,6 +2121,22 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  TargetBuffer QSSGMesh::Mesh::targetBuffer() const
     address = self.uglySide.call('ritual_ZNK8QSSGMesh4Mesh12targetBufferEv')
     return QSSGMesh.Mesh.TargetBuffer._cuteOwning(address)
+
+  def subsets(self) -> QList[Subset]:
+    """
+    Calls Qt's 'QVector<Subset> QSSGMesh::Mesh::subsets() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh.html#subsets
+
+    Returns
+    -------
+
+    QList[Subset]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<Subset> QSSGMesh::Mesh::subsets() const
+    address = self.uglySide.call('ritual_ZNK8QSSGMesh4Mesh7subsetsEv')
+    return QList[QSSGMesh.Mesh.Subset]._cuteOwning(address)
 
   def isValid(self) -> bool:
     """
@@ -2143,6 +2296,22 @@ class Mesh(CuteMixin, metaclass=MetaCute):
         'ritual_set_8QSSGMesh4Mesh14m_targetBuffer', self._valueOf(value),
     )
 
+  @m_subsets.SET
+  def _setM_subsets(self, value: QList[Subset]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
+    QSSGMesh::Mesh::m_subsets'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGMesh.Mesh.Subset](value)
+    if not isinstance(value, QList[QSSGMesh.Mesh.Subset]):
+      raise TypeException('m_subsets', value, QList[QSSGMesh.Mesh.Subset])
+    #  writes the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh4Mesh9m_subsets', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2177,7 +2346,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMesh::Mesh::Mesh()
     self._noteCreation(Mesh, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4MeshC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4MeshC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Mesh) -> None:
@@ -2197,7 +2367,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  QSSGMesh::Mesh::Mesh(const QSSGMesh::Mesh &other)
     self._noteCreation(Mesh, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN8QSSGMesh4MeshC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2250,24 +2421,6 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def fromAssetData(*__, **_) -> Never:
-    """
-    Qt's 'Mesh QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry>
-    &vbufEntries, const QByteArray &indexBufferData, ComponentType
-    indexComponentType, const QVector<AssetMeshSubset> &subsets, quint32
-    numTargets, quint32 numTargetComps)': names
-    'QVector<QSSGMesh::AssetVertexEntry>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMesh.Mesh.fromAssetData' has no cute function yet. Qt's 'Mesh "
-        "QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry> "
-        "&vbufEntries, const QByteArray &indexBufferData, ComponentType "
-        "indexComponentType, const QVector<AssetMeshSubset> &subsets, "
-        "quint32 numTargets, quint32 numTargetComps)': names "
-        "'QVector<QSSGMesh::AssetVertexEntry>', which has no cute class yet."
-    )
-
-  @staticmethod
   def loadAll(*__, **_) -> Never:
     """
     Qt's 'QMap<quint32, Mesh> QSSGMesh::Mesh::loadAll(QIODevice *device)':
@@ -2278,13 +2431,15 @@ class Mesh(CuteMixin, metaclass=MetaCute):
         "'QMap<quint32, Mesh> QSSGMesh::Mesh::loadAll(QIODevice *device)': "
         "gives a type Python has no way to take yet.")
 
-  @staticmethod
-  def subsets(*__, **_) -> Never:
-    """
-    Qt's 'QVector<Subset> QSSGMesh::Mesh::subsets() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGMesh.Mesh.subsets' has no cute function yet. Qt's "
-        "'QVector<Subset> QSSGMesh::Mesh::subsets() const': gives a type "
-        "Python has no way to take yet.")
+
+#  Qt's 'QList<QSSGMesh::Mesh>': the list of QSSGMesh::Mesh, which
+#  'QList[Mesh]' gives. It is made here, so that there is one as soon as
+#  there can be a QSSGMesh::Mesh.
+QList.createSpecialization(
+    Mesh, 'value',
+    make='ritual_list_make_QSSGMesh__Mesh',
+    add='ritual_list_add_QSSGMesh__Mesh',
+    size='ritual_list_size_QSSGMesh__Mesh',
+    at='ritual_list_at_QSSGMesh__Mesh',
+    drop='ritual_list_drop_QSSGMesh__Mesh',
+)

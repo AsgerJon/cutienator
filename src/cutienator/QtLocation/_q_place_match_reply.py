@@ -127,7 +127,8 @@ class QPlaceMatchReply(QPlaceReply):
     #  QString QPlaceMatchReply::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN16QPlaceMatchReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,7 +311,8 @@ class QPlaceMatchReply(QPlaceReply):
     #  QPlaceMatchReply::QPlaceMatchReply(QObject *parent)
     self._noteCreation(QPlaceMatchReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN16QPlaceMatchReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

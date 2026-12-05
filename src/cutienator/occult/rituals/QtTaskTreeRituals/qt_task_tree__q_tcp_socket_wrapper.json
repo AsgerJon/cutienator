@@ -52,6 +52,10 @@
     ],
     "ritual_ZN10QtTaskTree17QTcpSocketWrapper5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapper11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10QtTaskTree17QTcpSocketWrapperD1Ev": ["nothing", "address"]
   }
 }

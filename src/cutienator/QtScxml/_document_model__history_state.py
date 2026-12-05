@@ -233,7 +233,8 @@ class HistoryState(DocumentModel.AbstractState, DocumentModel.StateOrTransition)
     self._noteCreation(HistoryState, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN13DocumentModel12HistoryStateC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -144,7 +144,8 @@ class QQuickStateOperation(QObject):
     #  QString QQuickStateOperation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickStateOperation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +283,8 @@ class QQuickStateOperation(QObject):
     #  QQuickStateOperation::QQuickStateOperation(QObject *parent)
     self._noteCreation(QQuickStateOperation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickStateOperationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -316,8 +318,9 @@ class QQuickStateOperation(QObject):
     self._noteCreation(QQuickStateOperation, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickStateOperationC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

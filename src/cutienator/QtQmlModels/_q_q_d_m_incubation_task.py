@@ -326,7 +326,7 @@ class QQDMIncubationTask(QQmlIncubator):
 #  Qt's 'QList<QQDMIncubationTask *>': the list of QQDMIncubationTask, which
 #  'QList[QQDMIncubationTask]' gives. It is made here, so that there is one
 #  as soon as there can be a QQDMIncubationTask.
-QList.createKind(
+QList.createSpecialization(
     QQDMIncubationTask, 'address',
     make='ritual_list_make_QQDMIncubationTask_ptr',
     add='ritual_list_add_QQDMIncubationTask_ptr',

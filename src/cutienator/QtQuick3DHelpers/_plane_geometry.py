@@ -384,7 +384,8 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           PlaneGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
-              'ritual_ZN13PlaneGeometry12GeometryDataC1Ev'))
+              'ritual_ZN13PlaneGeometry12GeometryDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: PlaneGeometry.GeometryData) -> None:
@@ -409,7 +410,8 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
           PlaneGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
               'ritual_ZN13PlaneGeometry12GeometryDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,7 +477,8 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     #  QString PlaneGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN13PlaneGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(float, float, QSize, Plane, bool, bool)
@@ -529,8 +532,10 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN13PlaneGeometry21generatePlaneGeometryEff5QSizeNS_5PlaneE'
-        'bb', width, height, CuteMixin._valueOf(meshResolution), plane.value,
-        reversed, mirrored)
+        'bb',
+        width, height, CuteMixin._valueOf(meshResolution), plane.value,
+        reversed, mirrored,
+    )
     return PlaneGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1071,7 +1076,8 @@ class PlaneGeometry(CuteMixin, metaclass=MetaCute):
     #  PlaneGeometry::PlaneGeometry(QQuick3DObject *parent)
     self._noteCreation(PlaneGeometry, lambda: Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN13PlaneGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

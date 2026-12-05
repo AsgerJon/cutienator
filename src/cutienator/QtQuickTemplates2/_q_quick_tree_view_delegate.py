@@ -143,7 +143,8 @@ class QQuickTreeViewDelegate(QQuickItemDelegate):
     #      n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN22QQuickTreeViewDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -604,7 +605,8 @@ class QQuickTreeViewDelegate(QQuickItemDelegate):
     self._noteCreation(QQuickTreeViewDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickTreeViewDelegateC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

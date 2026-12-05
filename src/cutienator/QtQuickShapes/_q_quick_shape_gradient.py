@@ -148,7 +148,8 @@ class QQuickShapeGradient(CuteMixin, metaclass=MetaCute):
     #  QString QQuickShapeGradient::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN19QQuickShapeGradient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +308,8 @@ class QQuickShapeGradient(CuteMixin, metaclass=MetaCute):
     #  QQuickShapeGradient::QQuickShapeGradient(QObject *parent)
     self._noteCreation(QQuickShapeGradient, lambda: Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN19QQuickShapeGradientC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -100,7 +100,8 @@ class QReadWriteLock(QBasicReadWriteLock):
     """
     #  void *QReadWriteLock::initRecursiveHelper()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QReadWriteLock19initRecursiveHelperEv')
+        'QtCore', 'ritual_ZN14QReadWriteLock19initRecursiveHelperEv',
+    )
 
   @staticmethod
   @overload(object)
@@ -125,7 +126,8 @@ class QReadWriteLock(QBasicReadWriteLock):
     dd = CuteMixin._memoryOf(dd, None, True)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN14QReadWriteLock22destroyRecursiveHelperEPv',
-        dd[0])
+        dd[0],
+    )
 
   @staticmethod
   def initRecursiveInline() -> Optional[QReadWriteLockPrivate]:
@@ -145,7 +147,8 @@ class QReadWriteLock(QBasicReadWriteLock):
     """
     #  QReadWriteLockPrivate *QReadWriteLock::initRecursiveInline()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QReadWriteLock19initRecursiveInlineEv')
+        'QtCore', 'ritual_ZN14QReadWriteLock19initRecursiveInlineEv',
+    )
     from . import QReadWriteLockPrivate
     return QReadWriteLockPrivate._cuteAt(address)
 
@@ -171,7 +174,9 @@ class QReadWriteLock(QBasicReadWriteLock):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QReadWriteLock22destroyRecursiveInlineEP21QReadWriteLoc'
-        'kPrivate', CuteMixin._addressOf(d))
+        'kPrivate',
+        CuteMixin._addressOf(d),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +237,8 @@ class QReadWriteLock(QBasicReadWriteLock):
     #  QReadWriteLock::QReadWriteLock(RecursionMode recursionMode)
     self._noteCreation(QReadWriteLock, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QReadWriteLockC1ENS_13RecursionModeE',
-        recursionMode.value))
+        recursionMode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -237,7 +237,8 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceHolderItem::QPlaceHolderItem()
     self._noteCreation(QPlaceHolderItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QPlaceHolderItemC1Ev'))
+        'QtWidgets', 'ritual_ZN16QPlaceHolderItemC1Ev',
+    ))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -260,7 +261,8 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
     #  QPlaceHolderItem::QPlaceHolderItem(QWidget *w)
     self._noteCreation(QPlaceHolderItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QPlaceHolderItemC1EP7QWidget',
-        self._addressOf(w)))
+        self._addressOf(w),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceHolderItem) -> None:
@@ -281,7 +283,8 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
     #  QPlaceHolderItem::QPlaceHolderItem(const QPlaceHolderItem &other)
     self._noteCreation(QPlaceHolderItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QPlaceHolderItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

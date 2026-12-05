@@ -228,7 +228,8 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
       #  QTextMarkdownWriter::ListInfo::ListInfo()
       self._noteCreation(
           QTextMarkdownWriter.ListInfo, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN19QTextMarkdownWriter8ListInfoC1Ev'))
+              'QtGui', 'ritual_ZN19QTextMarkdownWriter8ListInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QTextMarkdownWriter.ListInfo) -> None:
@@ -253,7 +254,8 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QTextMarkdownWriter.ListInfo, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN19QTextMarkdownWriter8ListInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -623,7 +625,9 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextMarkdownWriter, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QTextMarkdownWriterC1ER11QTextStream6QFlagsIN13QTextDoc'
-        'ument15MarkdownFeatureEE', self._addressOf(stream), features.value))
+        'ument15MarkdownFeatureEE',
+        self._addressOf(stream), features.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextMarkdownWriter) -> None:
@@ -646,7 +650,8 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTextMarkdownWriter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QTextMarkdownWriterC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

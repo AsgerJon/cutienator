@@ -136,7 +136,8 @@ class QQuickScreen(QObject):
     #  QString QQuickScreen::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN12QQuickScreen2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -170,7 +171,8 @@ class QQuickScreen(QObject):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN12QQuickScreen21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickScreenAttached
     return QQuickScreenAttached._cuteAt(address)
 
@@ -243,7 +245,8 @@ class QQuickScreen(QObject):
     """
     #  QQuickScreen::QQuickScreen()
     self._noteCreation(QQuickScreen, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN12QQuickScreenC1Ev'))
+        'QtQuick', 'ritual_ZN12QQuickScreenC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

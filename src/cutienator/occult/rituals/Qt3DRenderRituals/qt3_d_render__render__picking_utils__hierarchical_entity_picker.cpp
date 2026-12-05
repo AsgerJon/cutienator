@@ -346,3 +346,17 @@ void ritual_set_10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker17m_l
     Qt3DRender::QAbstractRayCaster::FilterMode value) {
   self->m_layerFilterMode = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::collectH
+//      its(NodeManagers *manager, Entity *root)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker11collectHitsEPNS0_12NodeManagersEPNS0_6EntityE(
+    Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker *self,
+    Qt3DRender::Render::NodeManagers *manager,
+    Qt3DRender::Render::Entity *root) {
+  return self->collectHits(manager, root);
+}

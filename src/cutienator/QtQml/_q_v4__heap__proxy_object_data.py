@@ -128,7 +128,8 @@ class ProxyObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ProxyObjectData::ProxyObjectData()
     self._noteCreation(ProxyObjectData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap15ProxyObjectDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap15ProxyObjectDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ProxyObjectData) -> None:
@@ -151,7 +152,8 @@ class ProxyObjectData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ProxyObjectData &other)
     self._noteCreation(ProxyObjectData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap15ProxyObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ProxyObjectData')))
+        self._valueOf(other, 'QV4::Heap::ProxyObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

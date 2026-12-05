@@ -65,6 +65,18 @@
     ],
     "ritual_set_27QBluetoothDeviceInfoPrivate10deviceUuid": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate16manufacturerData": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate16manufacturerData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QBluetoothDeviceInfoPrivate11serviceData": [
+      "address", "address"
+    ],
+    "ritual_set_27QBluetoothDeviceInfoPrivate11serviceData": [
+      "nothing", "address", "address"
     ]
   }
 }

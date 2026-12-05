@@ -362,7 +362,8 @@ class QLowEnergyServicePrivate(QObject):
       self._noteCreation(
           QLowEnergyServicePrivate.CharData, lambda: Rituals.callFrom(
               'QtBluetooth',
-              'ritual_ZN24QLowEnergyServicePrivate8CharDataC1Ev'))
+              'ritual_ZN24QLowEnergyServicePrivate8CharDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QLowEnergyServicePrivate.CharData) -> None:
@@ -388,7 +389,8 @@ class QLowEnergyServicePrivate(QObject):
           QLowEnergyServicePrivate.CharData, lambda: Rituals.callFrom(
               'QtBluetooth',
               'ritual_ZN24QLowEnergyServicePrivate8CharDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,7 +599,8 @@ class QLowEnergyServicePrivate(QObject):
       self._noteCreation(
           QLowEnergyServicePrivate.DescData, lambda: Rituals.callFrom(
               'QtBluetooth',
-              'ritual_ZN24QLowEnergyServicePrivate8DescDataC1Ev'))
+              'ritual_ZN24QLowEnergyServicePrivate8DescDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QLowEnergyServicePrivate.DescData) -> None:
@@ -623,7 +626,8 @@ class QLowEnergyServicePrivate(QObject):
           QLowEnergyServicePrivate.DescData, lambda: Rituals.callFrom(
               'QtBluetooth',
               'ritual_ZN24QLowEnergyServicePrivate8DescDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

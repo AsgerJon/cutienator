@@ -1580,3 +1580,78 @@ void ritual_drop_QLabel__QTextDocument_ResourceProvider(
 
 #endif  // QT_CONFIG(label)
 #endif  // QT_CONFIG(label)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(label)
+#if QT_CONFIG(label)
+
+//  QHash<QLabel *, QString>: QHash<QLabel *, QString>()
+extern "C" Q_DECL_EXPORT
+QHash<QLabel *, QString> *ritual_map_make_QHash_QLabel_ptr_QString() {
+  return new QHash<QLabel *, QString>();
+}
+
+//  QHash<QLabel *, QString>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QLabel_ptr_QString(
+    QHash<QLabel *, QString> *self,
+    QLabel *key,
+    const QString *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QLabel *, QString>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QLabel_ptr_QString(
+    const QHash<QLabel *, QString> *self) {
+  return self->size();
+}
+
+//  QHash<QLabel *, QString>: the key at a place
+extern "C" Q_DECL_EXPORT
+QLabel *ritual_map_key_QHash_QLabel_ptr_QString(
+    const QHash<QLabel *, QString> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QLabel *, QString>: the value at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_value_QHash_QLabel_ptr_QString(
+    const QHash<QLabel *, QString> *self,
+    long long index) {
+  return new QString(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QLabel *, QString>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QLabel_ptr_QString(
+    const QHash<QLabel *, QString> *self,
+    QLabel *key) {
+  return self->contains(key);
+}
+
+//  QHash<QLabel *, QString>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_get_QHash_QLabel_ptr_QString(
+    const QHash<QLabel *, QString> *self,
+    QLabel *key) {
+  return new QString(self->value(key));
+}
+
+//  QHash<QLabel *, QString>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QLabel_ptr_QString(
+    QHash<QLabel *, QString> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(label)
+#endif  // QT_CONFIG(label)

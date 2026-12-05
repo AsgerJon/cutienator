@@ -230,3 +230,25 @@ QQmlJS::LoggerCategoryPrivate *ritual_ZN6QQmlJS21LoggerCategoryPrivate3getEPNS_1
     QQmlJS::LoggerCategory *a0) {
   return QQmlJS::LoggerCategoryPrivate::get(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool operator==(const LoggerCategoryPrivate &lhs, const
+//      LoggerCategoryPrivate &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN6QQmlJSeqERKNS_21LoggerCategoryPrivateES2_(
+    const QQmlJS::LoggerCategoryPrivate *lhs,
+    const QQmlJS::LoggerCategoryPrivate *rhs) {
+  return operator==(*lhs, *rhs);
+}
+
+//  bool operator!=(const LoggerCategoryPrivate &lhs, const
+//      LoggerCategoryPrivate &rhs)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN6QQmlJSneERKNS_21LoggerCategoryPrivateES2_(
+    const QQmlJS::LoggerCategoryPrivate *lhs,
+    const QQmlJS::LoggerCategoryPrivate *rhs) {
+  return operator!=(*lhs, *rhs);
+}

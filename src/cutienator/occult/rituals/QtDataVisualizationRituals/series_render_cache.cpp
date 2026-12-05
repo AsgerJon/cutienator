@@ -650,3 +650,76 @@ void ritual_set_17SeriesRenderCache21m_staticObjectUVDirty(
     bool value) {
   self->m_staticObjectUVDirty = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: QHash<QAbstract3DSeries
+//      *, SeriesRenderCache *>()
+extern "C" Q_DECL_EXPORT
+QHash<QAbstract3DSeries *, SeriesRenderCache *> *ritual_map_make_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr() {
+  return new QHash<QAbstract3DSeries *, SeriesRenderCache *>();
+}
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr(
+    QHash<QAbstract3DSeries *, SeriesRenderCache *> *self,
+    QAbstract3DSeries *key,
+    SeriesRenderCache *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr(
+    const QHash<QAbstract3DSeries *, SeriesRenderCache *> *self) {
+  return self->size();
+}
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries *ritual_map_key_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr(
+    const QHash<QAbstract3DSeries *, SeriesRenderCache *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: the value at a place
+extern "C" Q_DECL_EXPORT
+SeriesRenderCache *ritual_map_value_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr(
+    const QHash<QAbstract3DSeries *, SeriesRenderCache *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr(
+    const QHash<QAbstract3DSeries *, SeriesRenderCache *> *self,
+    QAbstract3DSeries *key) {
+  return self->contains(key);
+}
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+SeriesRenderCache *ritual_map_get_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr(
+    const QHash<QAbstract3DSeries *, SeriesRenderCache *> *self,
+    QAbstract3DSeries *key) {
+  return self->value(key);
+}
+
+//  QHash<QAbstract3DSeries *, SeriesRenderCache *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QAbstract3DSeries_ptr_SeriesRenderCache_ptr(
+    QHash<QAbstract3DSeries *, SeriesRenderCache *> *self) {
+  delete self;
+}

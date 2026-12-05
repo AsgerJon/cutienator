@@ -94,7 +94,8 @@ class AlignedQArrayData(QArrayData):
     """
     #  QtPrivate::AlignedQArrayData::AlignedQArrayData()
     self._noteCreation(AlignedQArrayData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate17AlignedQArrayDataC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate17AlignedQArrayDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

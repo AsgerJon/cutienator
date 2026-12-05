@@ -82,7 +82,8 @@ class EvalFunction(QV4.FunctionObject):
     """
     #  const QV4::VTable *QV4::EvalFunction::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412EvalFunction12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV412EvalFunction12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -130,8 +131,10 @@ class EvalFunction(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412EvalFunction11virtualCallEPKNS_14FunctionObjectEPKN'
-        'S_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'S_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

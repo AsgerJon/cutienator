@@ -383,7 +383,8 @@ class QBlitFramebufferPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QBlitFramebufferPrivate::QBlitFramebufferPrivate()
     self._noteCreation(QBlitFramebufferPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender23QBlitFramebufferPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QBlitFramebufferPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

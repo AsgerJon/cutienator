@@ -221,7 +221,8 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickAnchorLine::QQuickAnchorLine()
     self._noteCreation(QQuickAnchorLine, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QQuickAnchorLineC1Ev'))
+        'QtQuick', 'ritual_ZN16QQuickAnchorLineC1Ev',
+    ))
 
   @overload(QQuickItem, QQuickAnchors.Anchor)
   @overload(NoneType, QQuickAnchors.Anchor)
@@ -253,7 +254,9 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickAnchorLine, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN16QQuickAnchorLineC1EP10QQuickItemN13QQuickAnchors6Anchor'
-        'E', self._addressOf(i), l.value))
+        'E',
+        self._addressOf(i), l.value,
+    ))
 
   @overload(QQuickItem, int)
   @overload(NoneType, int)
@@ -279,7 +282,8 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
     #  QQuickAnchorLine::QQuickAnchorLine(QQuickItem *i, uint l)
     self._noteCreation(QQuickAnchorLine, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickAnchorLineC1EP10QQuickItemj',
-        self._addressOf(i), l))
+        self._addressOf(i), l,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickAnchorLine) -> None:
@@ -300,7 +304,8 @@ class QQuickAnchorLine(CuteMixin, metaclass=MetaCute):
     #  QQuickAnchorLine::QQuickAnchorLine(const QQuickAnchorLine &other)
     self._noteCreation(QQuickAnchorLine, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickAnchorLineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

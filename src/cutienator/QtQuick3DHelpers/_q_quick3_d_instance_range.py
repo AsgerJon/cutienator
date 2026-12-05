@@ -131,7 +131,8 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
     #  QString QQuick3DInstanceRange::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN21QQuick3DInstanceRange2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,7 +416,8 @@ class QQuick3DInstanceRange(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DInstanceRange, lambda: Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN21QQuick3DInstanceRangeC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

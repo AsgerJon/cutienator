@@ -171,7 +171,8 @@ class InlineComponent(QV4.CompiledData.InlineComponent):
     """
     #  QmlIR::InlineComponent::InlineComponent()
     self._noteCreation(InlineComponent, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR15InlineComponentC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR15InlineComponentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: InlineComponent) -> None:
@@ -194,7 +195,8 @@ class InlineComponent(QV4.CompiledData.InlineComponent):
     #      &other)
     self._noteCreation(InlineComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN5QmlIR15InlineComponentC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

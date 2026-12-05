@@ -114,8 +114,10 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV420ArrayBufferPrototype21method_get_byteLengthEPKNS_14'
-        'FunctionObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'FunctionObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -164,8 +166,10 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV420ArrayBufferPrototype12method_sliceEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.FunctionObject'], QV4.Value, QV4.Value, int)
@@ -214,8 +218,10 @@ class ArrayBufferPrototype(QV4.SharedArrayBufferPrototype):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV420ArrayBufferPrototype15method_toStringEPKNS_14Functi'
-        'onObjectEPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'onObjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

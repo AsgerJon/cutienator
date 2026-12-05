@@ -683,7 +683,8 @@ class QOpcUaClientPrivate(QObjectPrivate):
     #  QOpcUaClientPrivate::QOpcUaClientPrivate(QOpcUaClientImpl *impl)
     self._noteCreation(QOpcUaClientPrivate, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaClientPrivateC1EP16QOpcUaClientImpl',
-        self._addressOf(impl)))
+        self._addressOf(impl),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

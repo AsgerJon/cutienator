@@ -123,7 +123,8 @@ class QMaterial(Qt3DCore.QComponent):
     #  QString Qt3DRender::QMaterial::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,8 @@ class QMaterial(Qt3DCore.QComponent):
     #  Qt3DRender::QMaterial::QMaterial(Qt3DCore::QNode *parent)
     self._noteCreation(QMaterial, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QMaterialC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QMaterialPrivate'])
   @overload(WAIT['Qt3DRender.QMaterialPrivate'], Qt3DCore.QNode)
@@ -306,7 +308,9 @@ class QMaterial(Qt3DCore.QComponent):
     self._noteCreation(QMaterial, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender9QMaterialC1ERNS_16QMaterialPrivateEPN8Qt3DCo'
-        're5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        're5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

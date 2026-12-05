@@ -126,8 +126,9 @@ class JsonObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410JsonObject13fromJsonValueEPNS_15ExecutionEngineERK1'
-        '0QJsonValue', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(value))
+        '0QJsonValue',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(value),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QJsonObject)
@@ -158,8 +159,9 @@ class JsonObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410JsonObject14fromJsonObjectEPNS_15ExecutionEngineERK'
-        '11QJsonObject', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(object))
+        '11QJsonObject',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(object),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], QJsonArray)
@@ -190,8 +192,9 @@ class JsonObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410JsonObject13fromJsonArrayEPNS_15ExecutionEngineERK1'
-        '0QJsonArray', CuteMixin._addressOf(engine),
-        CuteMixin._valueOf(array))
+        '0QJsonArray',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(array),
+    )
 
   @staticmethod
   @overload(QV4.Value)
@@ -218,7 +221,8 @@ class JsonObject(QV4.Object):
     #  QJsonValue QV4::JsonObject::toJsonValue(const QV4::Value &value)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV410JsonObject11toJsonValueERKNS_5ValueE',
-        CuteMixin._valueOf(value))
+        CuteMixin._valueOf(value),
+    )
     from ..QtCore import QJsonValue
     return QJsonValue._cuteOwning(address)
 
@@ -248,7 +252,8 @@ class JsonObject(QV4.Object):
     #  QJsonObject QV4::JsonObject::toJsonObject(const QV4::Object *o)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV410JsonObject12toJsonObjectEPKNS_6ObjectE',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
     from ..QtCore import QJsonObject
     return QJsonObject._cuteOwning(address)
 
@@ -278,7 +283,8 @@ class JsonObject(QV4.Object):
     #  QJsonArray QV4::JsonObject::toJsonArray(const QV4::Object *o)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV410JsonObject11toJsonArrayEPKNS_6ObjectE',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
     from ..QtCore import QJsonArray
     return QJsonArray._cuteOwning(address)
 

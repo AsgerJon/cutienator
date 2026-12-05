@@ -123,7 +123,8 @@ class QSpriteSheetItem(Qt3DCore.QNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DExtras', 'ritual_ZN10Qt3DExtras16QSpriteSheetItem2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,7 +325,8 @@ class QSpriteSheetItem(Qt3DCore.QNode):
     self._noteCreation(QSpriteSheetItem, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras16QSpriteSheetItemC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,7 +451,7 @@ class QSpriteSheetItem(Qt3DCore.QNode):
 #  Qt3DExtras::QSpriteSheetItem, which 'QList[QSpriteSheetItem]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DExtras::QSpriteSheetItem.
-QList.createKind(
+QList.createSpecialization(
     QSpriteSheetItem, 'address',
     make='ritual_list_make_Qt3DExtras__QSpriteSheetItem_ptr',
     add='ritual_list_add_Qt3DExtras__QSpriteSheetItem_ptr',

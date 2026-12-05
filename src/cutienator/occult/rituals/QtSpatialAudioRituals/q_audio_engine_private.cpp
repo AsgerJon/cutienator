@@ -597,3 +597,28 @@ void ritual_set_19QAudioEnginePrivate13m_currentRoom(
     QAudioRoom *value) {
   self->m_currentRoom = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member std::optional<QVector3D>
+//      QAudioEnginePrivate::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_19QAudioEnginePrivate10m_position(
+    QAudioEnginePrivate *self) {
+  return [](std::optional<QVector3D> given) -> QVector3D * {
+    return given ? new QVector3D(std::move(*given)) : nullptr;
+  }(self->m_position);
+}
+
+//  writes the data member std::optional<QVector3D>
+//      QAudioEnginePrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAudioEnginePrivate10m_position(
+    QAudioEnginePrivate *self,
+    const QVector3D *value) {
+  self->m_position = value ? std::optional<QVector3D>(*value) : std::optional<QVector3D>();
+}

@@ -18,16 +18,17 @@ from ..QtCore import QList, QObject, QStringList
 from . import QAbstract3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
   from ..QtGui import QColor, QQuaternion
-  from . import QBar3DSeriesPrivate, QBarDataProxy, QCategory3DAxis
-  from . import QValue3DAxis
+  from . import QBar3DSeriesPrivate, QBarDataItem, QBarDataProxy
+  from . import QCategory3DAxis, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QBarDataItem = WAIT['QtGraphs:QBarDataItem']
   QBarDataProxy = WAIT['QtGraphs:QBarDataProxy']
   QCategory3DAxis = WAIT['QtGraphs:QCategory3DAxis']
   QColor = WAIT['QColor']
@@ -52,21 +53,21 @@ class QBar3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QBar3DSeries that has a ritual and that Python can
-  call so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'setDataProxy',
+  call so far, 50 names in all: 'metaObject', 'tr', 'd_func', 'setDataProxy',
   'dataProxy', 'setSelectedBar', 'selectedBar', 'invalidSelectionPosition',
   'setMeshAngle', 'meshAngle', 'rowColors', 'setRowColors',
-  'isValueColoringEnabled', 'setValueColoringEnabled', 'clearRow',
-  'clearArray', 'rowLabels', 'setRowLabels', 'columnLabels',
-  'setColumnLabels', 'customRowLabels', 'setCustomRowLabels',
+  'isValueColoringEnabled', 'setValueColoringEnabled', 'setDataArray',
+  'clearRow', 'clearArray', 'dataArray', 'rowLabels', 'setRowLabels',
+  'columnLabels', 'setColumnLabels', 'customRowLabels', 'setCustomRowLabels',
   'customColumnLabels', 'setCustomColumnLabels', 'setRowAxis',
   'setValueAxis', 'setColumnAxis', 'rowAxis', 'valueAxis', 'columnAxis',
   'resetRowAxis', 'resetValueAxis', 'resetColumnAxis', 'dataProxyChanged',
   'selectedBarChanged', 'meshAngleChanged', 'rowColorsChanged',
-  'rowLabelsChanged', 'columnLabelsChanged', 'valueColoringEnabledChanged',
-  'customRowLabelsChanged', 'customColumnLabelsChanged', 'rowAxisChanged',
-  'valueAxisChanged', 'columnAxisChanged', 'connectSignals',
-  'handleMeshRotationChanged'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'rowLabelsChanged', 'columnLabelsChanged', 'dataArrayChanged',
+  'valueColoringEnabledChanged', 'customRowLabelsChanged',
+  'customColumnLabelsChanged', 'rowAxisChanged', 'valueAxisChanged',
+  'columnAxisChanged', 'connectSignals', 'handleMeshRotationChanged'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +82,6 @@ class QBar3DSeries(QAbstract3DSeries):
     inner workings.
   - Qt's 'QBar3DSeries::~QBar3DSeries()': the destructor: Python never
     removes a C++ QBar3DSeries.
-  - Qt's 'void QBar3DSeries::setDataArray(const QBarDataArray
-    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
-  - Qt's 'const QBarDataArray &QBar3DSeries::dataArray() const': gives
-    'QList<QList<QBarDataItem>>', which has no cute class yet.
-  - Qt's 'void QBar3DSeries::dataArrayChanged(const QBarDataArray &array)':
-    names 'QBarDataArray', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -107,9 +102,6 @@ class QBar3DSeries(QAbstract3DSeries):
   - Qt tells when it has removed the C++ QBar3DSeries. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QBar3DSeries that has no cute function yet,
-    'dataArray', 'dataArrayChanged', 'setDataArray', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QBar3DSeries, each a class in here as in C++,
@@ -168,7 +160,8 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QString QBar3DSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QBar3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -186,7 +179,8 @@ class QBar3DSeries(QAbstract3DSeries):
     """
     #  QPoint QBar3DSeries::invalidSelectionPosition()
     address = Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN12QBar3DSeries24invalidSelectionPositionEv')
+        'QtGraphs', 'ritual_ZN12QBar3DSeries24invalidSelectionPositionEv',
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -316,6 +310,23 @@ class QBar3DSeries(QAbstract3DSeries):
     return self.uglySide.call(
         'ritual_ZNK12QBar3DSeries22isValueColoringEnabledEv',
     )
+
+  def dataArray(self) -> QList[QList[QBarDataItem]]:
+    """
+    Calls Qt's 'const QBarDataArray &QBar3DSeries::dataArray() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#dataArray
+
+    Returns
+    -------
+
+    QList[QList[QBarDataItem]]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QBarDataArray &QBar3DSeries::dataArray() const
+    address = self.uglySide.call('ritual_ZNKR12QBar3DSeries9dataArrayEv')
+    from . import QBarDataItem
+    return QList[QList[QBarDataItem]]._cuteOwning(address)
 
   def rowLabels(self) -> QStringList:
     """
@@ -542,6 +553,29 @@ class QBar3DSeries(QAbstract3DSeries):
         'ritual_ZN12QBar3DSeries23setValueColoringEnabledEb', enabled,
     )
 
+  @overload(QList[QList[QBarDataItem]])
+  def setDataArray(self, newDataArray: QList[QList[QBarDataItem]]) -> None:
+    """
+    Calls Qt's 'void QBar3DSeries::setDataArray(const QBarDataArray
+    &newDataArray)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#setDataArray
+
+    Parameters
+    ----------
+
+    newDataArray : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBar3DSeries::setDataArray(const QBarDataArray &newDataArray)
+    self.uglySide.call(
+        'ritual_ZN12QBar3DSeries12setDataArrayERK5QListIS0_I12QBarDataItemE'
+        'E',
+        self._valueOf(newDataArray),
+    )
+
   @overload(QStringList)
   def setRowLabels(self, labels: QStringList) -> None:
     """
@@ -736,7 +770,8 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QBar3DSeries::QBar3DSeries(QBarDataProxy *dataProxy, QObject *parent)
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QBar3DSeriesC1EP13QBarDataProxyP7QObject',
-        self._addressOf(dataProxy), self._addressOf(parent, 'QObject')))
+        self._addressOf(dataProxy), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -758,7 +793,8 @@ class QBar3DSeries(QAbstract3DSeries):
     #  QBar3DSeries::QBar3DSeries(QObject *parent)
     self._noteCreation(QBar3DSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QBar3DSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -949,6 +985,29 @@ class QBar3DSeries(QAbstract3DSeries):
     #  void QBar3DSeries::columnLabelsChanged()
     self.uglySide.call('ritual_ZN12QBar3DSeries19columnLabelsChangedEv')
 
+  @overload(QList[QList[QBarDataItem]])
+  def dataArrayChanged(self, array: QList[QList[QBarDataItem]]) -> None:
+    """
+    Calls Qt's 'void QBar3DSeries::dataArrayChanged(const QBarDataArray
+    &array)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbar3dseries.html#dataArrayChanged
+
+    Parameters
+    ----------
+
+    array : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBar3DSeries::dataArrayChanged(const QBarDataArray &array)
+    self.uglySide.call(
+        'ritual_ZN12QBar3DSeries16dataArrayChangedERK5QListIS0_I12QBarDataI'
+        'temEE',
+        self._valueOf(array),
+    )
+
   @overload(bool)
   def valueColoringEnabledChanged(self, enabled: bool) -> None:
     """
@@ -1117,44 +1176,11 @@ class QBar3DSeries(QAbstract3DSeries):
         self._valueOf(rotation),
     )
 
-  @staticmethod
-  def dataArray(*__, **_) -> Never:
-    """
-    Qt's 'const QBarDataArray &QBar3DSeries::dataArray() const': gives
-    'QList<QList<QBarDataItem>>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBar3DSeries.dataArray' has no cute function yet. Qt's 'const "
-        "QBarDataArray &QBar3DSeries::dataArray() const': gives "
-        "'QList<QList<QBarDataItem>>', which has no cute class yet.")
-
-  @staticmethod
-  def dataArrayChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QBar3DSeries::dataArrayChanged(const QBarDataArray &array)':
-    names 'QBarDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBar3DSeries.dataArrayChanged' has no cute function yet. Qt's "
-        "'void QBar3DSeries::dataArrayChanged(const QBarDataArray &array)': "
-        "names 'QBarDataArray', which has no cute class yet.")
-
-  @staticmethod
-  def setDataArray(*__, **_) -> Never:
-    """
-    Qt's 'void QBar3DSeries::setDataArray(const QBarDataArray
-    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBar3DSeries.setDataArray' has no cute function yet. Qt's 'void "
-        "QBar3DSeries::setDataArray(const QBarDataArray &newDataArray)': "
-        "names 'QBarDataArray', which has no cute class yet.")
-
 
 #  Qt's 'QList<QBar3DSeries *>': the list of QBar3DSeries, which
 #  'QList[QBar3DSeries]' gives. It is made here, so that there is one as soon
 #  as there can be a QBar3DSeries.
-QList.createKind(
+QList.createSpecialization(
     QBar3DSeries, 'address',
     make='ritual_list_make_QBar3DSeries_ptr',
     add='ritual_list_add_QBar3DSeries_ptr',

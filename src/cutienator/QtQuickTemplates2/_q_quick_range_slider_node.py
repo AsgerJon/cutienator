@@ -153,7 +153,8 @@ class QQuickRangeSliderNode(QObject):
     #  QString QQuickRangeSliderNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickRangeSliderNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,8 +431,9 @@ class QQuickRangeSliderNode(QObject):
     #      QQuickRangeSlider *slider)
     self._noteCreation(QQuickRangeSliderNode, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
-        'ritual_ZN21QQuickRangeSliderNodeC1EdP17QQuickRangeSlider', value,
-        self._addressOf(slider)))
+        'ritual_ZN21QQuickRangeSliderNodeC1EdP17QQuickRangeSlider',
+        value, self._addressOf(slider),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

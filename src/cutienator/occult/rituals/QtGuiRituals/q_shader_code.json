@@ -24,6 +24,24 @@
     "ritual_get_11QShaderCode12m_entryPoint": ["address", "address"],
     "ritual_set_11QShaderCode12m_entryPoint": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_map_make_QMap_QShaderKey_QShaderCode": ["address"],
+    "ritual_map_put_QMap_QShaderKey_QShaderCode": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMap_QShaderKey_QShaderCode": ["long long", "address"],
+    "ritual_map_key_QMap_QShaderKey_QShaderCode": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QShaderKey_QShaderCode": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QShaderKey_QShaderCode": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMap_QShaderKey_QShaderCode": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMap_QShaderKey_QShaderCode": ["nothing", "address"]
   }
 }

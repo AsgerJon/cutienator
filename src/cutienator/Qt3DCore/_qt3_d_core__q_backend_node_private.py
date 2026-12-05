@@ -110,7 +110,8 @@ class QBackendNodePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore19QBackendNodePrivate3getEPNS_12QBackendNodeE',
-        CuteMixin._addressOf(n))
+        CuteMixin._addressOf(n),
+    )
     return QBackendNodePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +357,8 @@ class QBackendNodePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBackendNodePrivate, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore19QBackendNodePrivateC1ENS_12QBackendNode4ModeE',
-        mode.value))
+        mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

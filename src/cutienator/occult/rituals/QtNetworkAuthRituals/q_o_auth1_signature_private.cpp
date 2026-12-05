@@ -173,3 +173,29 @@ void ritual_set_23QOAuth1SignaturePrivate11tokenSecret(
     const QString *value) {
   self->tokenSecret = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMultiMap<QString, QVariant>
+//      QOAuth1SignaturePrivate::parameters
+extern "C" Q_DECL_EXPORT
+QMultiMap<QString, QVariant> *ritual_get_23QOAuth1SignaturePrivate10parameters(
+    QOAuth1SignaturePrivate *self) {
+  return &self->parameters;
+}
+
+//  writes the data member QMultiMap<QString, QVariant>
+//      QOAuth1SignaturePrivate::parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QOAuth1SignaturePrivate10parameters(
+    QOAuth1SignaturePrivate *self,
+    const QMultiMap<QString, QVariant> *value) {
+  self->parameters = *value;
+}

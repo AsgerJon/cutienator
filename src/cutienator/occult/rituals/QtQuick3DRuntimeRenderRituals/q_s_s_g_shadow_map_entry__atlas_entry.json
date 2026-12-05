@@ -33,6 +33,17 @@
     ],
     "ritual_set_18QSSGShadowMapEntry10AtlasEntry7uvScale": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_list_make_QSSGShadowMapEntry__AtlasEntry": ["address"],
+    "ritual_list_add_QSSGShadowMapEntry__AtlasEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGShadowMapEntry__AtlasEntry": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSSGShadowMapEntry__AtlasEntry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGShadowMapEntry__AtlasEntry": ["nothing", "address"]
   }
 }

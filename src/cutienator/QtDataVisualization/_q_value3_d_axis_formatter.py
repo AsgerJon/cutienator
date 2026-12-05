@@ -139,7 +139,8 @@ class QValue3DAxisFormatter(QObject):
     #  QString QValue3DAxisFormatter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN21QValue3DAxisFormatter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,7 +507,9 @@ class QValue3DAxisFormatter(QObject):
     self._noteCreation(QValue3DAxisFormatter, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN21QValue3DAxisFormatterC1EP28QValue3DAxisFormatterPrivate'
-        'P7QObject', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        'P7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -530,7 +533,8 @@ class QValue3DAxisFormatter(QObject):
     self._noteCreation(QValue3DAxisFormatter, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN21QValue3DAxisFormatterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

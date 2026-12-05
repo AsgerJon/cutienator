@@ -662,7 +662,7 @@ class QAbstractTransition(QObject):
 #  Qt's 'QList<QAbstractTransition *>': the list of QAbstractTransition,
 #  which 'QList[QAbstractTransition]' gives. It is made here, so that there
 #  is one as soon as there can be a QAbstractTransition.
-QList.createKind(
+QList.createSpecialization(
     QAbstractTransition, 'address',
     make='ritual_list_make_QAbstractTransition_ptr',
     add='ritual_list_add_QAbstractTransition_ptr',

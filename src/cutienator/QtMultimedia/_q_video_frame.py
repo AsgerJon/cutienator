@@ -354,7 +354,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       """
       #  QVideoFrame::PaintOptions::PaintOptions()
       self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.callFrom(
-          'QtMultimedia', 'ritual_ZN11QVideoFrame12PaintOptionsC1Ev'))
+          'QtMultimedia', 'ritual_ZN11QVideoFrame12PaintOptionsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVideoFrame.PaintOptions) -> None:
@@ -377,7 +378,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
       #      QVideoFrame::PaintOptions &other)
       self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.callFrom(
           'QtMultimedia', 'ritual_ZN11QVideoFrame12PaintOptionsC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -986,7 +988,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QVideoFrame::QVideoFrame()
     self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN11QVideoFrameC1Ev'))
+        'QtMultimedia', 'ritual_ZN11QVideoFrameC1Ev',
+    ))
 
   @overload(QVideoFrameFormat)
   def __init__(self, format: QVideoFrameFormat) -> None:
@@ -1006,7 +1009,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     #  QVideoFrame::QVideoFrame(const QVideoFrameFormat &format)
     self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERK17QVideoFrameFormat',
-        self._valueOf(format)))
+        self._valueOf(format),
+    ))
 
   @overload(QImage)
   def __init__(self, image: QImage) -> None:
@@ -1026,7 +1030,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     #  QVideoFrame::QVideoFrame(const QImage &image)
     self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERK6QImage',
-        self._valueOf(image)))
+        self._valueOf(image),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVideoFrame) -> None:
@@ -1046,7 +1051,8 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     #  QVideoFrame::QVideoFrame(const QVideoFrame &other)
     self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN11QVideoFrameC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QAbstractVideoBuffer, QVideoFrameFormat)
   @overload(NoneType, QVideoFrameFormat)
@@ -1078,7 +1084,9 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVideoFrame, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN11QVideoFrameC1EP20QAbstractVideoBufferRK17QVideoFrameFor'
-        'mat', self._addressOf(buffer), self._valueOf(format)))
+        'mat',
+        self._addressOf(buffer), self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

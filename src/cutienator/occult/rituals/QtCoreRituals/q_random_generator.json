@@ -89,6 +89,10 @@
     "ritual_get_16QRandomGenerator4type": ["unsigned int", "address"],
     "ritual_set_16QRandomGenerator4type": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QRandomGenerator7storage": ["address", "address"],
+    "ritual_set_16QRandomGenerator7storage": [
+      "nothing", "address", "address"
     ]
   }
 }

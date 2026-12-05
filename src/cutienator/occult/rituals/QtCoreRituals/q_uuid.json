@@ -75,6 +75,13 @@
     "ritual_qset_add_QUuid": ["nothing", "address", "address"],
     "ritual_qset_size_QUuid": ["long long", "address"],
     "ritual_qset_at_QUuid": ["address", "address", "long long"],
-    "ritual_qset_drop_QUuid": ["nothing", "address"]
+    "ritual_qset_drop_QUuid": ["nothing", "address"],
+    "ritual_ZN5QUuid11fromUInt128EoN8QSysInfo6EndianE": [
+      "address", "address", "int"
+    ],
+    "ritual_ZNK5QUuid9toUInt128EN8QSysInfo6EndianE": [
+      "address", "address", "int"
+    ],
+    "ritual_drop_QUuid__quint128": ["nothing", "address"]
   }
 }

@@ -237,8 +237,10 @@ class QDestructionIdAndTypeCollector(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QDestructionIdAndTypeCollector, lambda: Rituals.callFrom(
             'Qt3DCore',
-            'ritual_ZN8Qt3DCore30QDestructionIdAndTypeCollectorC1EPNS_5QNode'
-            'E', self._addressOf(rootNode)))
+            'ritual_ZN8Qt3DCore30QDestructionIdAndTypeCollectorC1EPNS_5QNod'
+            'eE',
+            self._addressOf(rootNode),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QDestructionIdAndTypeCollector) -> None:
@@ -266,7 +268,8 @@ class QDestructionIdAndTypeCollector(CuteMixin, metaclass=MetaCute):
         QDestructionIdAndTypeCollector, lambda: Rituals.callFrom(
             'Qt3DCore',
             'ritual_ZN8Qt3DCore30QDestructionIdAndTypeCollectorC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

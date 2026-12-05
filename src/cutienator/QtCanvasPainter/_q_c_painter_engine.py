@@ -966,7 +966,8 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QCPainterEngine::QCPainterEngine()
     self._noteCreation(QCPainterEngine, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN15QCPainterEngineC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN15QCPainterEngineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCPainterEngine) -> None:
@@ -987,7 +988,8 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
     #  QCPainterEngine::QCPainterEngine(const QCPainterEngine &other)
     self._noteCreation(QCPainterEngine, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN15QCPainterEngineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

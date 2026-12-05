@@ -252,3 +252,27 @@ void ritual_set_3QV415IdentifierTable11entriesById(
     QV4::Heap::StringOrSymbol **value) {
   self->entriesById = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/6.12.0/QtQml/private/qv4identifierhashdata_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<IdentifierHashData *>
+//      QV4::IdentifierTable::idHashes
+extern "C" Q_DECL_EXPORT
+QSet<QV4::IdentifierHashData *> *ritual_get_3QV415IdentifierTable8idHashes(
+    QV4::IdentifierTable *self) {
+  return &self->idHashes;
+}
+
+//  writes the data member QSet<IdentifierHashData *>
+//      QV4::IdentifierTable::idHashes
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV415IdentifierTable8idHashes(
+    QV4::IdentifierTable *self,
+    const QSet<QV4::IdentifierHashData *> *value) {
+  self->idHashes = *value;
+}

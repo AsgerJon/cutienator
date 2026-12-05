@@ -125,7 +125,8 @@ class QAnimationDriver(QObject):
     #  QString QAnimationDriver::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN16QAnimationDriver2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,7 +268,8 @@ class QAnimationDriver(QObject):
     #  QAnimationDriver::QAnimationDriver(QObject *parent)
     self._noteCreation(QAnimationDriver, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QAnimationDriverC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAnimationDriverPrivate)
   @overload(QAnimationDriverPrivate, QObject)
@@ -301,7 +303,8 @@ class QAnimationDriver(QObject):
     self._noteCreation(QAnimationDriver, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QAnimationDriverC1ER23QAnimationDriverPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

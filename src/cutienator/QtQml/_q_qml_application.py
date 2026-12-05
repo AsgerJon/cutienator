@@ -145,7 +145,8 @@ class QQmlApplication(QObject):
     #  QString QQmlApplication::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlApplication2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -365,7 +366,8 @@ class QQmlApplication(QObject):
     #  QQmlApplication::QQmlApplication(QObject *parent)
     self._noteCreation(QQmlApplication, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlApplicationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlApplicationPrivate)
   @overload(QQmlApplicationPrivate, QObject)
@@ -399,7 +401,8 @@ class QQmlApplication(QObject):
     self._noteCreation(QQmlApplication, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlApplicationC1ER22QQmlApplicationPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

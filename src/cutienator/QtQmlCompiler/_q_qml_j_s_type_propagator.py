@@ -344,7 +344,8 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
           QQmlJSTypePropagator.ExpectedRegisterState,
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1Ev'))
+              'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -376,7 +377,9 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,7 +644,8 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
       self._noteCreation(
           QQmlJSTypePropagator.PassState, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN20QQmlJSTypePropagator9PassStateC1Ev'))
+              'ritual_ZN20QQmlJSTypePropagator9PassStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSTypePropagator.PassState) -> None:
@@ -667,7 +671,8 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
           QQmlJSTypePropagator.PassState, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN20QQmlJSTypePropagator9PassStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -714,7 +719,8 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN20QQmlJSTypePropagator15isLoggingMethodERK7QString',
-        consoleMethod)
+        consoleMethod,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

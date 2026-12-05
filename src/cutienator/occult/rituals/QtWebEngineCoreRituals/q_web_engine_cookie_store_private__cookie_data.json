@@ -36,6 +36,9 @@
     ],
     "ritual_list_drop_QWebEngineCookieStorePrivate__CookieData": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QWebEngineCookieStorePrivate10CookieDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

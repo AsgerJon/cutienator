@@ -144,7 +144,8 @@ class QQmlPropertyMap(QObject):
     #  QString QQmlPropertyMap::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlPropertyMap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload()
@@ -173,7 +174,8 @@ class QQmlPropertyMap(QObject):
     #  QQmlPropertyMap *QQmlPropertyMap::create(QObject *parent)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlPropertyMap6createEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(parent, 'QObject'),
+    )
     return QQmlPropertyMap._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,7 +390,8 @@ class QQmlPropertyMap(QObject):
     #  QQmlPropertyMap::QQmlPropertyMap(QObject *parent)
     self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlPropertyMapC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QMetaObject, QObject)
   @overload(QMetaObject, NoneType)
@@ -423,7 +426,8 @@ class QQmlPropertyMap(QObject):
     self._noteCreation(QQmlPropertyMap, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlPropertyMapC1EPK11QMetaObjectP7QObject',
         self._addressOf(staticMetaObject, 'QMetaObject'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

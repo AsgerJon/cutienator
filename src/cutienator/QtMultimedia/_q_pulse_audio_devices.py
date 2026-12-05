@@ -70,7 +70,8 @@ class QPulseAudioDevices(QPlatformAudioDevices):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 leans on 'QPulseAudioContextManager.
+  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -185,10 +186,9 @@ class QPulseAudioDevices(QPlatformAudioDevices):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QPulseAudioDevices::findAudioInputs() const
-    ritual = 'ritual_ZNK18QPulseAudioDevices15findAudioInputsEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK18QPulseAudioDevices15findAudioInputsEv'
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call(
+        'ritual_ZNK18QPulseAudioDevices15findAudioInputsEv',
+    )
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -207,10 +207,9 @@ class QPulseAudioDevices(QPlatformAudioDevices):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QPulseAudioDevices::findAudioOutputs() const
-    ritual = 'ritual_ZNK18QPulseAudioDevices16findAudioOutputsEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK18QPulseAudioDevices16findAudioOutputsEv'
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call(
+        'ritual_ZNK18QPulseAudioDevices16findAudioOutputsEv',
+    )
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -233,16 +232,16 @@ class QPulseAudioDevices(QPlatformAudioDevices):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QPulseAudioDevices::QPulseAudioDevices()': leans on
-    'QPulseAudioContextManager::staticMetaObject', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    Qt's 'QPulseAudioDevices::QPulseAudioDevices()': Qt's library has no name
+    for it, and its code in Qt's source does not compile apart from its file:
+    allocation of incomplete type 'QPulseAudioContextManager'.
     """
     raise NotImplementedError(
         "'QPulseAudioDevices.__init__' has no cute function yet. Qt's "
-        "'QPulseAudioDevices::QPulseAudioDevices()': leans on "
-        "'QPulseAudioContextManager::staticMetaObject', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QPulseAudioDevices::QPulseAudioDevices()': Qt's library has no "
+        "name for it, and its code in Qt's source does not compile apart "
+        "from its file: allocation of incomplete type "
+        "'QPulseAudioContextManager'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

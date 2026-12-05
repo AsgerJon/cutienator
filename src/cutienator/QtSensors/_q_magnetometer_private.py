@@ -137,7 +137,8 @@ class QMagnetometerPrivate(QSensorPrivate):
     """
     #  QMagnetometerPrivate::QMagnetometerPrivate()
     self._noteCreation(QMagnetometerPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN20QMagnetometerPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN20QMagnetometerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

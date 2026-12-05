@@ -111,7 +111,8 @@ class QJSEnginePrivate(QObjectPrivate):
     #  QJSEnginePrivate *QJSEnginePrivate::get(QJSEngine *e)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN16QJSEnginePrivate3getEP9QJSEngine',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QJSEnginePrivate._cuteAt(address)
 
   @staticmethod
@@ -139,7 +140,8 @@ class QJSEnginePrivate(QObjectPrivate):
     #  QJSEngine *QJSEnginePrivate::get(QJSEnginePrivate *e)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN16QJSEnginePrivate3getEPS_',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     from . import QJSEngine
     return QJSEngine._cuteAt(address)
 
@@ -169,7 +171,8 @@ class QJSEnginePrivate(QObjectPrivate):
     #  QJSEnginePrivate *QJSEnginePrivate::get(QV4::ExecutionEngine *e)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN16QJSEnginePrivate3getEPN3QV415ExecutionEngineE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QJSEnginePrivate._cuteAt(address)
 
   @staticmethod
@@ -192,7 +195,8 @@ class QJSEnginePrivate(QObjectPrivate):
     #  void QJSEnginePrivate::addToDebugServer(QJSEngine *q)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN16QJSEnginePrivate16addToDebugServerEP9QJSEngine',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
 
   @staticmethod
   @overload(QJSEngine)
@@ -215,7 +219,8 @@ class QJSEnginePrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN16QJSEnginePrivate21removeFromDebugServerEP9QJSEngine',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
 
   @staticmethod
   def _qt_property_uiLanguage_offset() -> int:
@@ -228,7 +233,8 @@ class QJSEnginePrivate(QObjectPrivate):
     #  size_t QJSEnginePrivate::_qt_property_uiLanguage_offset()
     return Rituals.callFrom(
         'QtQml',
-        'ritual_ZN16QJSEnginePrivate30_qt_property_uiLanguage_offsetEv')
+        'ritual_ZN16QJSEnginePrivate30_qt_property_uiLanguage_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +288,8 @@ class QJSEnginePrivate(QObjectPrivate):
     """
     #  QJSEnginePrivate::QJSEnginePrivate()
     self._noteCreation(QJSEnginePrivate, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QJSEnginePrivateC1Ev'))
+        'QtQml', 'ritual_ZN16QJSEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -174,7 +174,8 @@ class QBluetoothSocket(QIODevice):
     #  QString QBluetoothSocket::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN16QBluetoothSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,7 +667,9 @@ class QBluetoothSocket(QIODevice):
     self._noteCreation(QBluetoothSocket, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN16QBluetoothSocketC1EN21QBluetoothServiceInfo8ProtocolEP7'
-        'QObject', socketType.value, self._addressOf(parent, 'QObject')))
+        'QObject',
+        socketType.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -690,7 +693,8 @@ class QBluetoothSocket(QIODevice):
     #  QBluetoothSocket::QBluetoothSocket(QObject *parent)
     self._noteCreation(QBluetoothSocket, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN16QBluetoothSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QBluetoothSocketBasePrivate, QBluetoothServiceInfo.Protocol)
   @overload(NoneType, QBluetoothServiceInfo.Protocol)
@@ -736,8 +740,10 @@ class QBluetoothSocket(QIODevice):
     self._noteCreation(QBluetoothSocket, lambda: Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN16QBluetoothSocketC1EP27QBluetoothSocketBasePrivateN21QBl'
-        'uetoothServiceInfo8ProtocolEP7QObject', self._addressOf(d),
-        socketType.value, self._addressOf(parent, 'QObject')))
+        'uetoothServiceInfo8ProtocolEP7QObject',
+        self._addressOf(d), socketType.value, self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

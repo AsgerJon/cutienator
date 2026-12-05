@@ -45,6 +45,26 @@
     ],
     "ritual_own_ZN21QMouseEventTransition12onTransitionEP6QEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN21QMouseEventTransition11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN21QMouseEventTransition11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN21QMouseEventTransition14bindableButtonEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QMouseEventTransition20bindableModifierMaskEv": [
+      "address", "address"
+    ],
+    "ritual_ZN21QMouseEventTransition6d_funcEv": ["address", "address"],
+    "ritual_ZNK21QMouseEventTransition6d_funcEv": ["address", "address"],
+    "ritual_drop_QMouseEventTransition__QBindable_Qt_MouseButton": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QMouseEventTransition__QBindable_Qt_KeyboardModifiers": [
+      "nothing", "address"
     ]
   }
 }

@@ -156,7 +156,8 @@ class QPlatformSystemTrayIcon(QObject):
     #      n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN23QPlatformSystemTrayIcon2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,7 +371,8 @@ class QPlatformSystemTrayIcon(QObject):
     """
     #  QPlatformSystemTrayIcon::QPlatformSystemTrayIcon()
     self._noteCreation(QPlatformSystemTrayIcon, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN23QPlatformSystemTrayIconC1Ev'))
+        'QtGui', 'ritual_ZN23QPlatformSystemTrayIconC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -136,7 +136,8 @@ class QQuickColorDialog(QQuickAbstractDialog):
     #  QString QQuickColorDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickDialogs2', 'ritual_ZN17QQuickColorDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -157,7 +158,8 @@ class QQuickColorDialog(QQuickAbstractDialog):
     #  const QMetaObject *QQuickColorDialog::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtQuickDialogs2',
-        'ritual_ZN17QQuickColorDialog20qmlExtendedNamespaceEv')
+        'ritual_ZN17QQuickColorDialog20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -378,7 +380,8 @@ class QQuickColorDialog(QQuickAbstractDialog):
     #  QQuickColorDialog::QQuickColorDialog(QObject *parent)
     self._noteCreation(QQuickColorDialog, lambda: Rituals.callFrom(
         'QtQuickDialogs2', 'ritual_ZN17QQuickColorDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

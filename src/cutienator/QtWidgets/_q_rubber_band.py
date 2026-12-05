@@ -146,7 +146,8 @@ class QRubberBand(QWidget):
     #  QString QRubberBand::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QRubberBand2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,8 +307,9 @@ class QRubberBand(QWidget):
     """
     #  QRubberBand::QRubberBand(Shape a0, QWidget *a1)
     self._noteCreation(QRubberBand, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QRubberBandC1ENS_5ShapeEP7QWidget', s.value,
-        self._addressOf(p)))
+        'QtWidgets', 'ritual_ZN11QRubberBandC1ENS_5ShapeEP7QWidget',
+        s.value, self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -226,7 +226,8 @@ class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamAttributes::QXmlStreamAttributes()
     self._noteCreation(QXmlStreamAttributes, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QXmlStreamAttributesC1Ev'))
+        'QtCore', 'ritual_ZN20QXmlStreamAttributesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamAttributes) -> None:
@@ -249,7 +250,8 @@ class QXmlStreamAttributes(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QXmlStreamAttributes, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QXmlStreamAttributesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

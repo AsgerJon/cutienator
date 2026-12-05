@@ -3707,3 +3707,60 @@ void ritual_ZN19QQuickGraphsSurface17sliceImageChangedERK6QImage(
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
 #endif  // (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  int QQuickGraphsSurface::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN19QQuickGraphsSurface11qt_metacallEN11QMetaObject4CallEiPPv(
+    QQuickGraphsSurface *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QQmlListProperty<QSurface3DSeries> QQuickGraphsSurface::seriesList()
+extern "C" Q_DECL_EXPORT
+QQmlListProperty<QSurface3DSeries> *ritual_ZN19QQuickGraphsSurface10seriesListEv(
+    QQuickGraphsSurface *self) {
+  return new QQmlListProperty<QSurface3DSeries>(self->seriesList());
+}
+
+//  QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const
+//      QSurfaceDataArray &array)
+extern "C" Q_DECL_EXPORT
+QList<QList<QSurfaceDataItem>> *ritual_ZN19QQuickGraphsSurface13removeNaNRowsERK5QListIS0_I16QSurfaceDataItemEE(
+    QQuickGraphsSurface *self,
+    const QList<QList<QSurfaceDataItem>> *array) {
+  return new QList<QList<QSurfaceDataItem>>(self->removeNaNRows(*array));
+}
+
+//  reads the data member QList<SurfaceModel *> QQuickGraphsSurface::m_model
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsSurface::SurfaceModel *> *ritual_get_19QQuickGraphsSurface7m_model(
+    QQuickGraphsSurface *self) {
+  return &self->m_model;
+}
+
+//  writes the data member QList<SurfaceModel *> QQuickGraphsSurface::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface7m_model(
+    QQuickGraphsSurface *self,
+    const QList<QQuickGraphsSurface::SurfaceModel *> *value) {
+  self->m_model = *value;
+}
+
+//  a QQmlListProperty<QSurface3DSeries> a ritual of QQuickGraphsSurface gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickGraphsSurface__QQmlListProperty_QSurface3DSeries(
+    QQmlListProperty<QSurface3DSeries> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

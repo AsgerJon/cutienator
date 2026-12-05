@@ -306,7 +306,8 @@ class QAbstractItemView(QAbstractScrollArea):
     #  QString QAbstractItemView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QAbstractItemView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2306,7 +2307,8 @@ class QAbstractItemView(QAbstractScrollArea):
     #  QAbstractItemView::QAbstractItemView(QWidget *parent)
     self._noteCreation(QAbstractItemView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QAbstractItemViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QAbstractItemViewPrivate)
   @overload(QAbstractItemViewPrivate, QWidget)
@@ -2340,7 +2342,9 @@ class QAbstractItemView(QAbstractScrollArea):
     self._noteCreation(QAbstractItemView, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QAbstractItemViewC1ER24QAbstractItemViewPrivateP7QWidge'
-        't', self._addressOf(dd), self._addressOf(parent)))
+        't',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3764,7 +3768,7 @@ class QAbstractItemView(QAbstractScrollArea):
 #  Qt's 'QList<QAbstractItemView *>': the list of QAbstractItemView, which
 #  'QList[QAbstractItemView]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstractItemView.
-QList.createKind(
+QList.createSpecialization(
     QAbstractItemView, 'address',
     make='ritual_list_make_QAbstractItemView_ptr',
     add='ritual_list_add_QAbstractItemView_ptr',

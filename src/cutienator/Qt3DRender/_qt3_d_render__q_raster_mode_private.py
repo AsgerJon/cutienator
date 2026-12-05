@@ -190,7 +190,8 @@ class QRasterModePrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QRasterModePrivate::QRasterModePrivate()
     self._noteCreation(QRasterModePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QRasterModePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QRasterModePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

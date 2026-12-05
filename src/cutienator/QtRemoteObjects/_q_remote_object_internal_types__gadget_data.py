@@ -224,7 +224,8 @@ class GadgetData(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectInternalTypes::GadgetData::GadgetData()
     self._noteCreation(GadgetData, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1Ev'))
+        'ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GadgetData) -> None:
@@ -249,7 +250,8 @@ class GadgetData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GadgetData, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes10GadgetDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

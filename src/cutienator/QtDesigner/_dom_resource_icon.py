@@ -1130,7 +1130,8 @@ class DomResourceIcon(CuteMixin, metaclass=MetaCute):
     """
     #  DomResourceIcon::DomResourceIcon()
     self._noteCreation(DomResourceIcon, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN15DomResourceIconC1Ev'))
+        'QtDesigner', 'ritual_ZN15DomResourceIconC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

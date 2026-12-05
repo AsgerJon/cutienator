@@ -24,18 +24,19 @@ from ..QtCore import QList, QStringList
 from . import QAbstract3DSeriesPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPoint
   from ..QtGui import QColor
-  from . import QAbstractDataProxy, QBar3DSeries, QCategory3DAxis
-  from . import QQuickGraphsItem, QValue3DAxis
+  from . import QAbstractDataProxy, QBar3DSeries, QBarDataItem
+  from . import QCategory3DAxis, QQuickGraphsItem, QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractDataProxy = WAIT['QtGraphs:QAbstractDataProxy']
   QBar3DSeries = WAIT['QtGraphs:QBar3DSeries']
+  QBarDataItem = WAIT['QtGraphs:QBarDataItem']
   QCategory3DAxis = WAIT['QtGraphs:QCategory3DAxis']
   QColor = WAIT['QColor']
   QPoint = WAIT['QPoint']
@@ -60,15 +61,15 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   -----------
 
   Every function of Qt's QBar3DSeriesPrivate that has a ritual and that
-  Python can call so far, 21 names in all: 'q_func', 'get', 'setDataProxy',
+  Python can call so far, 22 names in all: 'q_func', 'get', 'setDataProxy',
   'connectGraphAndProxy', 'createItemLabel', 'setSelectedBar',
-  'setRowColors', 'setValueColoringEnabled', 'clearRow', 'clearArray',
-  'setRowLabels', 'setColumnLabels', 'setCustomRowLabels',
+  'setRowColors', 'setValueColoringEnabled', 'setDataArray', 'clearRow',
+  'clearArray', 'setRowLabels', 'setColumnLabels', 'setCustomRowLabels',
   'setCustomColumnLabels', 'fixRowLabels', 'setRowAxis', 'setValueAxis',
   'setColumnAxis', 'resetRowAxis', 'resetValueAxis', 'resetColumnAxis'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QBar3DSeriesPrivate that Python can read are attributes, 10 in all:
-  'm_rowLabels', 'm_columnLabels', 'm_customRowLabels',
+  QBar3DSeriesPrivate that Python can read are attributes, 11 in all:
+  'm_dataArray', 'm_rowLabels', 'm_columnLabels', 'm_customRowLabels',
   'm_customColumnLabels', 'm_selectedBar', 'm_rowColors', 'm_valueColoring',
   'm_rowAxis', 'm_valueAxis', 'm_columnAxis'; see the section 'NAMESPACE'.
 
@@ -79,8 +80,6 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     Python what 'QBar3DSeries *QBar3DSeriesPrivate::q_func()' takes.
   - Qt's 'QBar3DSeriesPrivate::~QBar3DSeriesPrivate()': the destructor:
     Python never removes a C++ QBar3DSeriesPrivate.
-  - Qt's 'void QBar3DSeriesPrivate::setDataArray(const QBarDataArray
-    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
 
   What to expect
   --------------
@@ -93,9 +92,6 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBar3DSeriesPrivate.
-  - Each name of Qt's QBar3DSeriesPrivate that has no cute function yet,
-    'setDataArray', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,7 +125,8 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     #  QBar3DSeriesPrivate *QBar3DSeriesPrivate::get(QBar3DSeries *item)
     address = Rituals.callFrom(
         'QtGraphs', 'ritual_ZN19QBar3DSeriesPrivate3getEP12QBar3DSeries',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     return QBar3DSeriesPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +154,7 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_dataArray = Field()
   m_rowLabels = Field()
   m_columnLabels = Field()
   m_customRowLabels = Field()
@@ -173,6 +171,21 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> QList[QList[QBarDataItem]]:
+    """
+    Reads Qt's data member 'QBarDataArray QBar3DSeriesPrivate::m_dataArray'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QBar3DSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBarDataArray QBar3DSeriesPrivate::m_dataArray
+    address = self.uglySide.call(
+        'ritual_get_19QBar3DSeriesPrivate11m_dataArray',
+    )
+    from . import QBarDataItem
+    return QList[QList[QBarDataItem]]._cuteInside(address, self)
 
   @m_rowLabels.GET
   def _getM_rowLabels(self) -> QStringList:
@@ -314,6 +327,23 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dataArray.SET
+  def _setM_dataArray(self, value: QList[QList[QBarDataItem]]) -> None:
+    """
+    Writes Qt's data member 'QBarDataArray QBar3DSeriesPrivate::m_dataArray'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBarDataItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QBarDataItem]](value)
+    if not isinstance(value, QList[QList[QBarDataItem]]):
+      raise TypeException('m_dataArray', value, QList[QList[QBarDataItem]])
+    #  writes the data member QBarDataArray QBar3DSeriesPrivate::m_dataArray
+    self.uglySide.call(
+        'ritual_set_19QBar3DSeriesPrivate11m_dataArray',
+        self._valueOf(value),
+    )
 
   @m_rowLabels.SET
   def _setM_rowLabels(self, value: QStringList) -> None:
@@ -568,6 +598,31 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
         'ritual_ZN19QBar3DSeriesPrivate23setValueColoringEnabledEb', enabled,
     )
 
+  @overload(QList[QList[QBarDataItem]])
+  def setDataArray(self, newDataArray: QList[QList[QBarDataItem]]) -> None:
+    """
+    Calls Qt's 'void QBar3DSeriesPrivate::setDataArray(const QBarDataArray
+    &newDataArray)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbar3dseriesprivate.html#setDataArray
+
+    Parameters
+    ----------
+
+    newDataArray : QList[QList[QBarDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBar3DSeriesPrivate::setDataArray(const QBarDataArray
+    #      &newDataArray)
+    self.uglySide.call(
+        'ritual_ZN19QBar3DSeriesPrivate12setDataArrayERK5QListIS0_I12QBarDa'
+        'taItemEE',
+        self._valueOf(newDataArray),
+    )
+
   @overload(QStringList)
   def setRowLabels(self, labels: QStringList) -> None:
     """
@@ -755,7 +810,8 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     """
     #  QBar3DSeriesPrivate::QBar3DSeriesPrivate()
     self._noteCreation(QBar3DSeriesPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN19QBar3DSeriesPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN19QBar3DSeriesPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -933,15 +989,3 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
     """
     #  void QBar3DSeriesPrivate::resetColumnAxis()
     self.uglySide.call('ritual_ZN19QBar3DSeriesPrivate15resetColumnAxisEv')
-
-  @staticmethod
-  def setDataArray(*__, **_) -> Never:
-    """
-    Qt's 'void QBar3DSeriesPrivate::setDataArray(const QBarDataArray
-    &newDataArray)': names 'QBarDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBar3DSeriesPrivate.setDataArray' has no cute function yet. Qt's "
-        "'void QBar3DSeriesPrivate::setDataArray(const QBarDataArray "
-        "&newDataArray)': names 'QBarDataArray', which has no cute class "
-        "yet.")

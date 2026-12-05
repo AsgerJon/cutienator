@@ -185,7 +185,8 @@ class QmlState(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_8QmlStateE',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -214,7 +215,8 @@ class QmlState(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDebugTranslation::QmlState::QmlState()
     self._noteCreation(QmlState, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlDebugTranslation8QmlStateC1Ev'))
+        'QtQml', 'ritual_ZN20QQmlDebugTranslation8QmlStateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QmlState) -> None:
@@ -238,7 +240,8 @@ class QmlState(CuteMixin, metaclass=MetaCute):
     #      QQmlDebugTranslation::QmlState &other)
     self._noteCreation(QmlState, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlDebugTranslation8QmlStateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

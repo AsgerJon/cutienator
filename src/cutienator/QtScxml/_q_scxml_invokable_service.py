@@ -127,7 +127,8 @@ class QScxmlInvokableService(QObject):
     #      n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN22QScxmlInvokableService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,8 +312,9 @@ class QScxmlInvokableService(QObject):
     self._noteCreation(QScxmlInvokableService, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN22QScxmlInvokableServiceC1EP18QScxmlStateMachineP29QScxml'
-        'InvokableServiceFactory', self._addressOf(parentStateMachine),
-        self._addressOf(parent)))
+        'InvokableServiceFactory',
+        self._addressOf(parentStateMachine), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,7 +394,7 @@ class QScxmlInvokableService(QObject):
 #  QScxmlInvokableService, which 'QList[QScxmlInvokableService]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QScxmlInvokableService.
-QList.createKind(
+QList.createSpecialization(
     QScxmlInvokableService, 'address',
     make='ritual_list_make_QScxmlInvokableService_ptr',
     add='ritual_list_add_QScxmlInvokableService_ptr',

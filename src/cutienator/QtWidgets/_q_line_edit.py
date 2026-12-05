@@ -189,8 +189,9 @@ class QLineEdit(QWidget):
     """
     #  QString QLineEdit::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QLineEdit2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QLineEdit2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1066,7 +1067,8 @@ class QLineEdit(QWidget):
     #  QLineEdit::QLineEdit(QWidget *parent)
     self._noteCreation(QLineEdit, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QLineEditC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -1094,8 +1096,9 @@ class QLineEdit(QWidget):
     """
     #  QLineEdit::QLineEdit(const QString &a0, QWidget *parent)
     self._noteCreation(QLineEdit, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QLineEditC1ERK7QStringP7QWidget', contents,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN9QLineEditC1ERK7QStringP7QWidget',
+        contents, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

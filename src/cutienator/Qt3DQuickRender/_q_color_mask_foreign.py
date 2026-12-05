@@ -131,7 +131,8 @@ class QColorMaskForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMaskForeign::QColorMaskForeign()
     self._noteCreation(QColorMaskForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN17QColorMaskForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN17QColorMaskForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColorMaskForeign) -> None:
@@ -153,7 +154,8 @@ class QColorMaskForeign(CuteMixin, metaclass=MetaCute):
     #  QColorMaskForeign::QColorMaskForeign(const QColorMaskForeign &other)
     self._noteCreation(QColorMaskForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN17QColorMaskForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

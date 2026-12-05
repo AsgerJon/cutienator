@@ -139,7 +139,8 @@ class PolarChartAxisAngular(PolarChartAxis):
     #  QString PolarChartAxisAngular::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN21PolarChartAxisAngular2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,8 +359,10 @@ class PolarChartAxisAngular(PolarChartAxis):
     self._noteCreation(PolarChartAxisAngular, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN21PolarChartAxisAngularC1EP13QAbstractAxisP13QGraphicsIte'
-        'mb', self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
-        intervalAxis))
+        'mb',
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

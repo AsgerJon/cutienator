@@ -512,7 +512,9 @@ class QAccessibleTableHeaderCell(QAccessibleInterface):
     self._noteCreation(QAccessibleTableHeaderCell, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN26QAccessibleTableHeaderCellC1EP17QAbstractItemViewiN2Qt1'
-        '1OrientationE', self._addressOf(view), index, orientation.value))
+        '1OrientationE',
+        self._addressOf(view), index, orientation.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

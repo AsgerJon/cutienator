@@ -318,7 +318,8 @@ class OITCompositePass(QSSGRenderPass):
     """
     #  OITCompositePass::OITCompositePass()
     self._noteCreation(OITCompositePass, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN16OITCompositePassC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN16OITCompositePassC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: OITCompositePass) -> None:
@@ -339,7 +340,8 @@ class OITCompositePass(QSSGRenderPass):
     #  OITCompositePass::OITCompositePass(const OITCompositePass &other)
     self._noteCreation(OITCompositePass, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN16OITCompositePassC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

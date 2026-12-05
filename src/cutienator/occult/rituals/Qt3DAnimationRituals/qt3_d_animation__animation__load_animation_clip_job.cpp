@@ -1608,3 +1608,16 @@ void ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJob24clearDirtyAnimati
     Qt3DAnimation::Animation::LoadAnimationClipJob *self) {
   self->clearDirtyAnimationClips();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DAnimation::Animation::LoadAnimationClipJob::addDirtyAnimationCli
+//      ps(const QVector<HAnimationClip> &animationClipHandles)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJob22addDirtyAnimationClipsERK5QListIN8Qt3DCore7QHandleINS0_13AnimationClipEEEE(
+    Qt3DAnimation::Animation::LoadAnimationClipJob *self,
+    const QVector<Qt3DAnimation::Animation::HAnimationClip> *animationClipHandles) {
+  self->addDirtyAnimationClips(*animationClipHandles);
+}

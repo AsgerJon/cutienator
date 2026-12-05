@@ -760,3 +760,16 @@ void ritual_own_ZN14QQmlScriptBlob14scriptImportedERK14QQmlRefPointerIS_ERKN3QV4
       *qualifier,
       *nameSpace);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlScriptBlob::initializeFromCompilationUnit(QQmlRefPointer<QV4::Co
+//      mpiledData::CompilationUnit> &&cu)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQmlScriptBlob29initializeFromCompilationUnitEO14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE(
+    QQmlScriptBlob *self,
+    QQmlRefPointer<QV4::CompiledData::CompilationUnit> *cu) {
+  self->initializeFromCompilationUnit(std::move(*cu));
+}

@@ -330,7 +330,8 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
     self._noteCreation(JsonParser, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410JsonParserC1EPNS_15ExecutionEngineEPK5QChari',
-        self._addressOf(engine), self._addressOf(json), length))
+        self._addressOf(engine), self._addressOf(json), length,
+    ))
 
   @overload(THIS)
   def __init__(self, other: JsonParser) -> None:
@@ -349,7 +350,8 @@ class JsonParser(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::JsonParser::JsonParser(const QV4::JsonParser &other)
     self._noteCreation(JsonParser, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV410JsonParserC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV410JsonParserC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

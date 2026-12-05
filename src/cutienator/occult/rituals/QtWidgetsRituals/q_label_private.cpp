@@ -1385,3 +1385,50 @@ void ritual_set_13QLabelPrivate17openExternalLinks(
 }
 
 #endif  // QT_CONFIG(label)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qicon.h>
+#include <QtGui/qpicture.h>
+
+#if QT_CONFIG(label)
+
+//  reads the data member std::optional<QIcon> QLabelPrivate::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_13QLabelPrivate4icon(QLabelPrivate *self) {
+  return [](std::optional<QIcon> given) -> QIcon * {
+    return given ? new QIcon(std::move(*given)) : nullptr;
+  }(self->icon);
+}
+
+//  writes the data member std::optional<QIcon> QLabelPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate4icon(
+    QLabelPrivate *self,
+    const QIcon *value) {
+  self->icon = value ? std::optional<QIcon>(*value) : std::optional<QIcon>();
+}
+
+#if !defined(QT_NO_PICTURE)
+//  reads the data member std::optional<QPicture> QLabelPrivate::picture
+extern "C" Q_DECL_EXPORT
+QPicture *ritual_get_13QLabelPrivate7picture(QLabelPrivate *self) {
+  return [](std::optional<QPicture> given) -> QPicture * {
+    return given ? new QPicture(std::move(*given)) : nullptr;
+  }(self->picture);
+}
+#endif  // !defined(QT_NO_PICTURE)
+
+#if !defined(QT_NO_PICTURE)
+//  writes the data member std::optional<QPicture> QLabelPrivate::picture
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate7picture(
+    QLabelPrivate *self,
+    const QPicture *value) {
+  self->picture = value ? std::optional<QPicture>(*value) : std::optional<QPicture>();
+}
+#endif  // !defined(QT_NO_PICTURE)
+
+#endif  // QT_CONFIG(label)

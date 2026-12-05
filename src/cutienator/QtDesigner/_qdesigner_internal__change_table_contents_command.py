@@ -265,7 +265,9 @@ class ChangeTableContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(ChangeTableContentsCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal26ChangeTableContentsCommandC1EP28QDe'
-        'signerFormWindowInterface', self._addressOf(formWindow)))
+        'signerFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

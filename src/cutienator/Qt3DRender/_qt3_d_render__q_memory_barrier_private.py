@@ -160,7 +160,8 @@ class QMemoryBarrierPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QMemoryBarrierPrivate::QMemoryBarrierPrivate()
     self._noteCreation(QMemoryBarrierPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21QMemoryBarrierPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21QMemoryBarrierPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

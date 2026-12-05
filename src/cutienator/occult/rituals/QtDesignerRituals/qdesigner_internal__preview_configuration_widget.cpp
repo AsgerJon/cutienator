@@ -1078,3 +1078,26 @@ void ritual_ZN18qdesigner_internal26PreviewConfigurationWidget15slotSkinChangedE
     int a0) {
   self->slotSkinChanged(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int qdesigner_internal::PreviewConfigurationWidget::qt_metacall(QMetaObje
+//      ct::Call a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN18qdesigner_internal26PreviewConfigurationWidget11qt_metacallEN11QMetaObject4CallEiPPv(
+    qdesigner_internal::PreviewConfigurationWidget *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  qdesigner_internal::PreviewConfigurationWidget::~PreviewConfigurationWidg
+//      et()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18qdesigner_internal26PreviewConfigurationWidgetD1Ev(
+    qdesigner_internal::PreviewConfigurationWidget *self) {
+  delete self;
+}

@@ -74,6 +74,15 @@
     ],
     "ritual_set_10Qt3DExtras24QCylinderGeometryPrivate13m_indexBuffer": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DExtras24QCylinderGeometryPrivate4initEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZNK10Qt3DExtras24QCylinderGeometryPrivate18generateVertexDataEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK10Qt3DExtras24QCylinderGeometryPrivate17generateIndexDataEv": [
+      "address", "address"
     ]
   }
 }

@@ -2263,3 +2263,141 @@ void ritual_drop_QQuickCanvasItem__QQmlRefPointer_QQuickCanvasPixmap(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/QtQml>
+#include <QtQml/qjsvalue.h>
+#include <QtGui/qimage.h>
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  QQuickCanvasItem::~QQuickCanvasItem()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickCanvasItemD1Ev(QQuickCanvasItem *self) {
+  delete self;
+}
+
+//  bool QQuickCanvasItem::isAvailable() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK16QQuickCanvasItem11isAvailableEv(
+    const QQuickCanvasItem *self) {
+  return self->isAvailable();
+}
+
+//  QString QQuickCanvasItem::contextType() const
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK16QQuickCanvasItem11contextTypeEv(
+    const QQuickCanvasItem *self) {
+  return new QString(self->contextType());
+}
+
+//  QJSValue QQuickCanvasItem::context() const
+extern "C" Q_DECL_EXPORT
+QJSValue *ritual_ZNK16QQuickCanvasItem7contextEv(
+    const QQuickCanvasItem *self) {
+  return new QJSValue(self->context());
+}
+
+//  QSizeF QQuickCanvasItem::canvasSize() const
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_ZNK16QQuickCanvasItem10canvasSizeEv(
+    const QQuickCanvasItem *self) {
+  return new QSizeF(self->canvasSize());
+}
+
+//  QSize QQuickCanvasItem::tileSize() const
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZNK16QQuickCanvasItem8tileSizeEv(
+    const QQuickCanvasItem *self) {
+  return new QSize(self->tileSize());
+}
+
+//  QRectF QQuickCanvasItem::canvasWindow() const
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_ZNK16QQuickCanvasItem12canvasWindowEv(
+    const QQuickCanvasItem *self) {
+  return new QRectF(self->canvasWindow());
+}
+
+//  RenderTarget QQuickCanvasItem::renderTarget() const
+extern "C" Q_DECL_EXPORT
+QQuickCanvasItem::RenderTarget ritual_ZNK16QQuickCanvasItem12renderTargetEv(
+    const QQuickCanvasItem *self) {
+  return self->renderTarget();
+}
+
+//  RenderStrategy QQuickCanvasItem::renderStrategy() const
+extern "C" Q_DECL_EXPORT
+QQuickCanvasItem::RenderStrategy ritual_ZNK16QQuickCanvasItem14renderStrategyEv(
+    const QQuickCanvasItem *self) {
+  return self->renderStrategy();
+}
+
+//  QQuickCanvasContext *QQuickCanvasItem::rawContext() const
+extern "C" Q_DECL_EXPORT
+QQuickCanvasContext *ritual_ZNK16QQuickCanvasItem10rawContextEv(
+    const QQuickCanvasItem *self) {
+  return self->rawContext();
+}
+
+//  QImage QQuickCanvasItem::toImage(const QRectF &rect) const
+extern "C" Q_DECL_EXPORT
+QImage *ritual_ZNK16QQuickCanvasItem7toImageERK6QRectF(
+    const QQuickCanvasItem *self,
+    const QRectF *rect) {
+  return new QImage(self->toImage(*rect));
+}
+
+//  bool QQuickCanvasItem::save(const QString &filename, const QSizeF
+//      &imageSize) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK16QQuickCanvasItem4saveERK7QStringRK6QSizeF(
+    const QQuickCanvasItem *self,
+    const QString *filename,
+    const QSizeF *imageSize) {
+  return self->save(*filename, *imageSize);
+}
+
+//  QQmlRefPointer<QQuickCanvasPixmap> QQuickCanvasItem::loadedPixmap(const
+//      QUrl &url, QSizeF sourceSize)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQuickCanvasPixmap> *ritual_ZN16QQuickCanvasItem12loadedPixmapERK4QUrl6QSizeF(
+    QQuickCanvasItem *self,
+    const QUrl *url,
+    const QSizeF *sourceSize) {
+  return new QQmlRefPointer<QQuickCanvasPixmap>(
+      self->loadedPixmap(
+          *url,
+          *sourceSize));
+}
+
+//  bool QQuickCanvasItem::isImageLoaded(const QUrl &url) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK16QQuickCanvasItem13isImageLoadedERK4QUrl(
+    const QQuickCanvasItem *self,
+    const QUrl *url) {
+  return self->isImageLoaded(*url);
+}
+
+//  bool QQuickCanvasItem::isImageLoading(const QUrl &url) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK16QQuickCanvasItem14isImageLoadingERK4QUrl(
+    const QQuickCanvasItem *self,
+    const QUrl *url) {
+  return self->isImageLoading(*url);
+}
+
+//  bool QQuickCanvasItem::isImageError(const QUrl &url) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK16QQuickCanvasItem12isImageErrorERK4QUrl(
+    const QQuickCanvasItem *self,
+    const QUrl *url) {
+  return self->isImageError(*url);
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

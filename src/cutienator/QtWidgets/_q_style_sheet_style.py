@@ -159,7 +159,9 @@ class QStyleSheetStyle(QWindowsStyle):
     return Qt.Alignment(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QStyleSheetStyle16resolveAlignmentEN2Qt15LayoutDirectio'
-        'nE6QFlagsINS0_13AlignmentFlagEE', layDir.value, src.value))
+        'nE6QFlagsINS0_13AlignmentFlagEE',
+        layDir.value, src.value,
+    ))
 
   @staticmethod
   @overload(QObject)
@@ -182,7 +184,8 @@ class QStyleSheetStyle(QWindowsStyle):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QStyleSheetStyle14isNaturalChildEPK7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
 
   @staticmethod
   @overload(str, QObject)
@@ -215,7 +218,8 @@ class QStyleSheetStyle(QWindowsStyle):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QStyleSheetStyle10loadPixmapERK7QStringPK7QObject',
-        fileName, CuteMixin._addressOf(context, 'QObject'))
+        fileName, CuteMixin._addressOf(context, 'QObject'),
+    )
     from ..QtGui import QPixmap
     return QPixmap._cuteOwning(address)
 

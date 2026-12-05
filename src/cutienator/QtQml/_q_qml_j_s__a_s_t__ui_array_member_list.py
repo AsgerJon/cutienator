@@ -292,7 +292,8 @@ class UiArrayMemberList(QQmlJS.AST.Node):
     self._noteCreation(UiArrayMemberList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17UiArrayMemberListC1EPNS0_14UiObjectMemberE',
-        self._addressOf(pool), self._addressOf(member)))
+        self._addressOf(pool), self._addressOf(member),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.UiObjectMember'],
@@ -340,8 +341,10 @@ class UiArrayMemberList(QQmlJS.AST.Node):
     self._noteCreation(UiArrayMemberList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17UiArrayMemberListC1EPS1_PNS0_14UiObjectMembe'
-        'rE', self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(member)))
+        'rE',
+        self._addressOf(pool), self._addressOf(previous),
+        self._addressOf(member),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

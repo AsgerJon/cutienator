@@ -135,7 +135,8 @@ class QDeclarativePluginParameter(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN27QDeclarativePluginParameter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,7 +380,8 @@ class QDeclarativePluginParameter(QObject):
     self._noteCreation(QDeclarativePluginParameter, lambda: Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN27QDeclarativePluginParameterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +463,7 @@ class QDeclarativePluginParameter(QObject):
 #  QDeclarativePluginParameter, which 'QList[QDeclarativePluginParameter]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QDeclarativePluginParameter.
-QList.createKind(
+QList.createSpecialization(
     QDeclarativePluginParameter, 'address',
     make='ritual_list_make_QDeclarativePluginParameter_ptr',
     add='ritual_list_add_QDeclarativePluginParameter_ptr',

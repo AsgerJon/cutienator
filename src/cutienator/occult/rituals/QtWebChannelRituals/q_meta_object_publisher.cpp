@@ -769,3 +769,26 @@ void ritual_set_20QMetaObjectPublisher17registeredObjects(
     const QHash<QString, QObject *> *value) {
   self->registeredObjects = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWebChannel/qwebchannelabstracttransport.h>
+
+//  reads the data member QMultiHash<QWebChannelAbstractTransport *, QString>
+//      QMetaObjectPublisher::transportedWrappedObjects
+extern "C" Q_DECL_EXPORT
+QMultiHash<QWebChannelAbstractTransport *, QString> *ritual_get_20QMetaObjectPublisher25transportedWrappedObjects(
+    QMetaObjectPublisher *self) {
+  return &self->transportedWrappedObjects;
+}
+
+//  writes the data member QMultiHash<QWebChannelAbstractTransport *,
+//      QString> QMetaObjectPublisher::transportedWrappedObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetaObjectPublisher25transportedWrappedObjects(
+    QMetaObjectPublisher *self,
+    const QMultiHash<QWebChannelAbstractTransport *, QString> *value) {
+  self->transportedWrappedObjects = *value;
+}

@@ -337,7 +337,8 @@ class ObjectPicker(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::ObjectPicker::ObjectPicker()
     self._noteCreation(ObjectPicker, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12ObjectPickerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12ObjectPickerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

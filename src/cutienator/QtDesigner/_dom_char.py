@@ -207,7 +207,8 @@ class DomChar(CuteMixin, metaclass=MetaCute):
     """
     #  DomChar::DomChar()
     self._noteCreation(DomChar, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN7DomCharC1Ev'))
+        'QtDesigner', 'ritual_ZN7DomCharC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

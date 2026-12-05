@@ -178,7 +178,8 @@ class QRestAccessManagerPrivate(QObjectPrivate):
       self._noteCreation(
           QRestAccessManagerPrivate.CallerInfo, lambda: Rituals.callFrom(
               'QtNetwork',
-              'ritual_ZN25QRestAccessManagerPrivate10CallerInfoC1Ev'))
+              'ritual_ZN25QRestAccessManagerPrivate10CallerInfoC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +324,8 @@ class QRestAccessManagerPrivate(QObjectPrivate):
     """
     #  QRestAccessManagerPrivate::QRestAccessManagerPrivate()
     self._noteCreation(QRestAccessManagerPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN25QRestAccessManagerPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN25QRestAccessManagerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -224,7 +224,8 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
     #      n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN23QQuick3DDefaultMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2407,7 +2408,8 @@ class QQuick3DDefaultMaterial(QQuick3DMaterial):
     self._noteCreation(QQuick3DDefaultMaterial, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN23QQuick3DDefaultMaterialC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

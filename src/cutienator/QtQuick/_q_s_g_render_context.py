@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QSet
+from ..QtCore import QHash, QList, QObject, QSet
 from ..QtGui import QFont, QFontEngine
 from . import QSGRendererInterface
 
@@ -77,8 +77,8 @@ class QSGRenderContext(QObject):
   'initialized', 'invalidated', 'releaseCachedResourcesRequested',
   'textureFactoryDestroyed'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSGRenderContext that Python can read
-  are attributes, 2 in all: 'm_texturesToDelete', 'm_staleGlyphCaches'; see
-  the section 'NAMESPACE'.
+  are attributes, 4 in all: 'm_textures', 'm_texturesToDelete',
+  'm_staleGlyphCaches', 'm_fontEnginesToClean'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +92,11 @@ class QSGRenderContext(QObject):
   - Qt's 'bool operator==(const QSGRenderContext::FontKey &f1, const
     QSGRenderContext::FontKey &f2)': an operator between other classes,
     written inside this one.
+  - Qt's 'reads the data member QHash<FontKey, QSGDistanceFieldGlyphCache *>
+    QSGRenderContext::m_glyphCaches': a map of
+    'QHash<QSGRenderContext::FontKey, QSGDistanceFieldGlyphCache *>', whose
+    class has no rituals of that map, so its cute class makes no kind of map
+    of it.
 
   What has no ritual
   ------------------
@@ -421,7 +426,8 @@ class QSGRenderContext(QObject):
       #      renderTypeQuality)
       self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN16QSGRenderContext7FontKeyC1ERK8QRawFonti',
-          self._valueOf(font), renderTypeQuality))
+          self._valueOf(font), renderTypeQuality,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSGRenderContext.FontKey) -> None:
@@ -444,7 +450,8 @@ class QSGRenderContext(QObject):
       #      &other)
       self._noteCreation(QSGRenderContext.FontKey, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN16QSGRenderContext7FontKeyC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,7 +580,8 @@ class QSGRenderContext(QObject):
       #  QSGRenderContext::InitParams::InitParams()
       self._noteCreation(
           QSGRenderContext.InitParams, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN16QSGRenderContext10InitParamsC1Ev'))
+              'QtQuick', 'ritual_ZN16QSGRenderContext10InitParamsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGRenderContext.InitParams) -> None:
@@ -598,7 +606,8 @@ class QSGRenderContext(QObject):
       self._noteCreation(
           QSGRenderContext.InitParams, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN16QSGRenderContext10InitParamsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -664,7 +673,8 @@ class QSGRenderContext(QObject):
     #  QString QSGRenderContext::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGRenderContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -829,14 +839,30 @@ class QSGRenderContext(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_textures = Field()
   m_texturesToDelete = Field()
   m_staleGlyphCaches = Field()
+  m_fontEnginesToClean = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textures.GET
+  def _getM_textures(self) -> QHash[QObject, QSGTexture]:
+    """
+    Reads Qt's data member 'QHash<QObject *, QSGTexture *>
+    QSGRenderContext::m_textures' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSGRenderContext. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QObject *, QSGTexture *>
+    #      QSGRenderContext::m_textures
+    address = self.uglySide.call('ritual_get_16QSGRenderContext10m_textures')
+    from . import QSGTexture
+    return QHash[QObject, QSGTexture]._cuteInside(address, self)
 
   @m_texturesToDelete.GET
   def _getM_texturesToDelete(self) -> QSet[QSGTexture]:
@@ -869,6 +895,22 @@ class QSGRenderContext(QObject):
     )
     from . import QSGDistanceFieldGlyphCache
     return QList[QSGDistanceFieldGlyphCache]._cuteInside(address, self)
+
+  @m_fontEnginesToClean.GET
+  def _getM_fontEnginesToClean(self) -> QHash[QFontEngine, int]:
+    """
+    Reads Qt's data member 'QHash<QFontEngine *, int>
+    QSGRenderContext::m_fontEnginesToClean' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGRenderContext. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QFontEngine *, int>
+    #      QSGRenderContext::m_fontEnginesToClean
+    address = self.uglySide.call(
+        'ritual_get_16QSGRenderContext20m_fontEnginesToClean',
+    )
+    from ..QtGui import QFontEngine
+    return QHash[QFontEngine, int]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1031,6 +1073,24 @@ class QSGRenderContext(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_textures.SET
+  def _setM_textures(self, value: QHash[QObject, QSGTexture]) -> None:
+    """
+    Writes Qt's data member 'QHash<QObject *, QSGTexture *>
+    QSGRenderContext::m_textures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGTexture
+    if isinstance(value, (list, tuple)):
+      value = QHash[QObject, QSGTexture](value)
+    if not isinstance(value, QHash[QObject, QSGTexture]):
+      raise TypeException('m_textures', value, QHash[QObject, QSGTexture])
+    #  writes the data member QHash<QObject *, QSGTexture *>
+    #      QSGRenderContext::m_textures
+    self.uglySide.call(
+        'ritual_set_16QSGRenderContext10m_textures', self._valueOf(value),
+    )
+
   @m_texturesToDelete.SET
   def _setM_texturesToDelete(self, value: QSet[QSGTexture]) -> None:
     """
@@ -1073,6 +1133,26 @@ class QSGRenderContext(QObject):
         self._valueOf(value),
     )
 
+  @m_fontEnginesToClean.SET
+  def _setM_fontEnginesToClean(self, value: QHash[QFontEngine, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<QFontEngine *, int>
+    QSGRenderContext::m_fontEnginesToClean'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFontEngine
+    if isinstance(value, (list, tuple)):
+      value = QHash[QFontEngine, int](value)
+    if not isinstance(value, QHash[QFontEngine, int]):
+      raise TypeException(
+          'm_fontEnginesToClean', value, QHash[QFontEngine, int])
+    #  writes the data member QHash<QFontEngine *, int>
+    #      QSGRenderContext::m_fontEnginesToClean
+    self.uglySide.call(
+        'ritual_set_16QSGRenderContext20m_fontEnginesToClean',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1106,7 +1186,8 @@ class QSGRenderContext(QObject):
     #  QSGRenderContext::QSGRenderContext(QSGContext *context)
     self._noteCreation(QSGRenderContext, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGRenderContextC1EP10QSGContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1623,7 +1704,7 @@ class QSGRenderContext(QObject):
 #  Qt's 'QSet<QSGRenderContext *>': the set of QSGRenderContext, which
 #  'QSet[QSGRenderContext]' gives. It is made here, so that there is one as
 #  soon as there can be a QSGRenderContext.
-QSet.createKind(
+QSet.createSpecialization(
     QSGRenderContext, 'address',
     make='ritual_qset_make_QSGRenderContext_ptr',
     add='ritual_qset_add_QSGRenderContext_ptr',

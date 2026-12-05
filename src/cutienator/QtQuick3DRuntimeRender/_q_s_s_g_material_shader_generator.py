@@ -129,7 +129,9 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator14getSamplerNameEN19QSSGRend'
-        'erableImage4TypeE', type.value)
+        'erableImage4TypeE',
+        type.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -152,7 +154,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator37directionalLightProcessorA'
-        'rgumentListEv')
+        'rgumentListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -175,7 +178,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator31pointLightProcessorArgumen'
-        'tListEv')
+        'tListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -198,7 +202,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator30spotLightProcessorArgument'
-        'ListEv')
+        'ListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -221,7 +226,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator33ambientLightProcessorArgum'
-        'entListEv')
+        'entListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -244,7 +250,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator34specularLightProcessorArgu'
-        'mentListEv')
+        'mentListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -267,7 +274,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator30shadedFragmentMainArgument'
-        'ListEv')
+        'ListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -289,7 +297,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator25postProcessorArgumentListE'
-        'v')
+        'v',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -312,7 +321,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator29iblProbeProcessorArgumentL'
-        'istEv')
+        'istEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -333,7 +343,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     #  const char *QSSGMaterialShaderGenerator::vertexMainArgumentList()
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN27QSSGMaterialShaderGenerator22vertexMainArgumentListEv')
+        'ritual_ZN27QSSGMaterialShaderGenerator22vertexMainArgumentListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -356,7 +367,8 @@ class QSSGMaterialShaderGenerator(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGMaterialShaderGenerator31vertexInstancedMainArgumen'
-        'tListEv')
+        'tListEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -128,7 +128,8 @@ class QPlaceDetailsReplyUnsupported(QPlaceDetailsReply):
     #      *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN29QPlaceDetailsReplyUnsupported2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,8 +224,10 @@ class QPlaceDetailsReplyUnsupported(QPlaceDetailsReply):
     self._noteCreation(
         QPlaceDetailsReplyUnsupported, lambda: Rituals.callFrom(
             'QtLocation',
-            'ritual_ZN29QPlaceDetailsReplyUnsupportedC1EP19QPlaceManagerEngi'
-            'ne', self._addressOf(parent)))
+            'ritual_ZN29QPlaceDetailsReplyUnsupportedC1EP19QPlaceManagerEng'
+            'ine',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

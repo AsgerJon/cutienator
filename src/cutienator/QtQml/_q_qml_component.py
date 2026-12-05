@@ -160,7 +160,8 @@ class QQmlComponent(QObject):
     #  QString QQmlComponent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -193,7 +194,8 @@ class QQmlComponent(QObject):
     #      *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponent21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQmlComponentAttached
     return QQmlComponentAttached._cuteAt(address)
 
@@ -539,7 +541,8 @@ class QQmlComponent(QObject):
     #  QQmlComponent::QQmlComponent(QQmlEngine *a0, QObject *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP10QQmlEngineP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject')))
+        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -561,7 +564,8 @@ class QQmlComponent(QObject):
     #  QQmlComponent::QQmlComponent(QObject *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlEngine, str)
   @overload(NoneType, str)
@@ -601,8 +605,9 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK7QStringP7QObject',
-        self._addressOf(engine), fileName,
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(engine), fileName, self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(QQmlEngine, str, CompilationMode)
   @overload(NoneType, str, CompilationMode)
@@ -646,8 +651,10 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK7QStringNS_15Compilation'
-        'ModeEP7QObject', self._addressOf(engine), fileName, mode.value,
-        self._addressOf(parent, 'QObject')))
+        'ModeEP7QObject',
+        self._addressOf(engine), fileName, mode.value,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlEngine, QUrl)
   @overload(NoneType, QUrl)
@@ -686,8 +693,9 @@ class QQmlComponent(QObject):
     #      *parent)
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK4QUrlP7QObject',
-        self._addressOf(engine), self._valueOf(url),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(engine), self._valueOf(url), self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(QQmlEngine, QUrl, CompilationMode)
   @overload(NoneType, QUrl, CompilationMode)
@@ -731,8 +739,10 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngineRK4QUrlNS_15CompilationMod'
-        'eEP7QObject', self._addressOf(engine), self._valueOf(url),
-        mode.value, self._addressOf(parent, 'QObject')))
+        'eEP7QObject',
+        self._addressOf(engine), self._valueOf(url), mode.value,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlEngine, str, str)
   @overload(NoneType, str, str)
@@ -776,8 +786,10 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_P7QObje'
-        'ct', self._addressOf(engine), uri, typeName,
-        self._addressOf(parent, 'QObject')))
+        'ct',
+        self._addressOf(engine), uri, typeName, self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(QQmlEngine, str, str, CompilationMode)
   @overload(NoneType, str, str, CompilationMode)
@@ -825,8 +837,10 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEngine14QAnyStringViewS2_NS_15Co'
-        'mpilationModeEP7QObject', self._addressOf(engine), uri, typeName,
-        mode.value, self._addressOf(parent, 'QObject')))
+        'mpilationModeEP7QObject',
+        self._addressOf(engine), uri, typeName, mode.value,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlComponentPrivate, QObject)
   @overload(QQmlComponentPrivate, NoneType)
@@ -858,7 +872,8 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1ER20QQmlComponentPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlEngine, WAIT['QV4.ExecutableCompilationUnit'], int, QObject)
   @overload(QQmlEngine, WAIT['QV4.ExecutableCompilationUnit'], int, NoneType)
@@ -906,9 +921,10 @@ class QQmlComponent(QObject):
     self._noteCreation(QQmlComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlComponentC1EP10QQmlEnginePN3QV425ExecutableCompilat'
-        'ionUnitEiP7QObject', self._addressOf(engine),
-        self._addressOf(compilationUnit), a2,
-        self._addressOf(parent, 'QObject')))
+        'ionUnitEiP7QObject',
+        self._addressOf(engine), self._addressOf(compilationUnit), a2,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

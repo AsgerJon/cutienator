@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QStringList
+from ..QtCore import QList, QMultiMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -41,14 +41,14 @@ class QHelpDBReader(QObject):
   -----------
 
   Every function of Qt's QHelpDBReader that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'namespaceName',
-  'virtualFolder', 'version', 'indexTable', 'fileData', 'customFilters',
-  'filterAttributes', 'metaData', 'versionHeuristic', 'quote',
-  'qtVersionHeuristic'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QHelpDBReader that Python can read are attributes, 5 in all: 'm_initDone',
-  'm_dbName', 'm_uniqueId', 'm_error', 'm_namespace'; see the section
-  'NAMESPACE'.
+  call so far, 14 names in all: 'metaObject', 'namespaceName',
+  'virtualFolder', 'version', 'indexTable', 'filterAttributeSets',
+  'filesData', 'fileData', 'customFilters', 'filterAttributes', 'metaData',
+  'versionHeuristic', 'quote', 'qtVersionHeuristic'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QHelpDBReader that Python can read are attributes,
+  5 in all: 'm_initDone', 'm_dbName', 'm_uniqueId', 'm_error', 'm_namespace';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +59,6 @@ class QHelpDBReader(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpDBReader::~QHelpDBReader()': the destructor: Python never
     removes a C++ QHelpDBReader.
-  - Qt's 'QList<QStringList> QHelpDBReader::filterAttributeSets() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QMultiMap<QString, QByteArray> QHelpDBReader::filesData(const
-    QStringList &filterAttributes, const QString &extensionFilter) const':
-    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -85,8 +80,8 @@ class QHelpDBReader(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHelpDBReader that has no cute function yet,
-    '__init__', 'filesData', 'filterAttributeSets', 'init', 'initDB', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'init', 'initDB', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QHelpDBReader, each a class in here as in
@@ -273,7 +268,8 @@ class QHelpDBReader(QObject):
       #  QHelpDBReader::ContentsItem::ContentsItem()
       self._noteCreation(
           QHelpDBReader.ContentsItem, lambda: Rituals.callFrom(
-              'QtHelp', 'ritual_ZN13QHelpDBReader12ContentsItemC1Ev'))
+              'QtHelp', 'ritual_ZN13QHelpDBReader12ContentsItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.ContentsItem) -> None:
@@ -297,7 +293,8 @@ class QHelpDBReader(QObject):
       self._noteCreation(
           QHelpDBReader.ContentsItem, lambda: Rituals.callFrom(
               'QtHelp', 'ritual_ZN13QHelpDBReader12ContentsItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +320,7 @@ class QHelpDBReader(QObject):
   #  QHelpDBReader::ContentsItem, which 'QList[ContentsItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QHelpDBReader::ContentsItem.
-  QList.createKind(
+  QList.createSpecialization(
       ContentsItem, 'value',
       make='ritual_list_make_QHelpDBReader__ContentsItem',
       add='ritual_list_add_QHelpDBReader__ContentsItem',
@@ -518,7 +515,8 @@ class QHelpDBReader(QObject):
       """
       #  QHelpDBReader::FileItem::FileItem()
       self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.callFrom(
-          'QtHelp', 'ritual_ZN13QHelpDBReader8FileItemC1Ev'))
+          'QtHelp', 'ritual_ZN13QHelpDBReader8FileItemC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.FileItem) -> None:
@@ -540,7 +538,8 @@ class QHelpDBReader(QObject):
       #      &other)
       self._noteCreation(QHelpDBReader.FileItem, lambda: Rituals.callFrom(
           'QtHelp', 'ritual_ZN13QHelpDBReader8FileItemC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,7 +564,7 @@ class QHelpDBReader(QObject):
   #  Qt's 'QList<QHelpDBReader::FileItem>': the list of
   #  QHelpDBReader::FileItem, which 'QList[FileItem]' gives. It is made here,
   #  so that there is one as soon as there can be a QHelpDBReader::FileItem.
-  QList.createKind(
+  QList.createSpecialization(
       FileItem, 'value',
       make='ritual_list_make_QHelpDBReader__FileItem',
       add='ritual_list_add_QHelpDBReader__FileItem',
@@ -814,7 +813,8 @@ class QHelpDBReader(QObject):
       """
       #  QHelpDBReader::IndexItem::IndexItem()
       self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.callFrom(
-          'QtHelp', 'ritual_ZN13QHelpDBReader9IndexItemC1Ev'))
+          'QtHelp', 'ritual_ZN13QHelpDBReader9IndexItemC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.IndexItem) -> None:
@@ -837,7 +837,8 @@ class QHelpDBReader(QObject):
       #      &other)
       self._noteCreation(QHelpDBReader.IndexItem, lambda: Rituals.callFrom(
           'QtHelp', 'ritual_ZN13QHelpDBReader9IndexItemC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -863,7 +864,7 @@ class QHelpDBReader(QObject):
   #  QHelpDBReader::IndexItem, which 'QList[IndexItem]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QHelpDBReader::IndexItem.
-  QList.createKind(
+  QList.createSpecialization(
       IndexItem, 'value',
       make='ritual_list_make_QHelpDBReader__IndexItem',
       add='ritual_list_add_QHelpDBReader__IndexItem',
@@ -1036,7 +1037,8 @@ class QHelpDBReader(QObject):
       """
       #  QHelpDBReader::IndexTable::IndexTable()
       self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.callFrom(
-          'QtHelp', 'ritual_ZN13QHelpDBReader10IndexTableC1Ev'))
+          'QtHelp', 'ritual_ZN13QHelpDBReader10IndexTableC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QHelpDBReader.IndexTable) -> None:
@@ -1059,7 +1061,8 @@ class QHelpDBReader(QObject):
       #      QHelpDBReader::IndexTable &other)
       self._noteCreation(QHelpDBReader.IndexTable, lambda: Rituals.callFrom(
           'QtHelp', 'ritual_ZN13QHelpDBReader10IndexTableC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1111,7 +1114,8 @@ class QHelpDBReader(QObject):
     #      &namespaceName)
     address = Rituals.callFrom(
         'QtHelp', 'ritual_ZN13QHelpDBReader16versionHeuristicERK7QString',
-        namespaceName)
+        namespaceName,
+    )
     from ..QtCore import QVersionNumber
     return QVersionNumber._cuteOwning(address)
 
@@ -1269,6 +1273,67 @@ class QHelpDBReader(QObject):
     #  IndexTable QHelpDBReader::indexTable() const
     address = self.uglySide.call('ritual_ZNK13QHelpDBReader10indexTableEv')
     return QHelpDBReader.IndexTable._cuteOwning(address)
+
+  def filterAttributeSets(self) -> QList[QStringList]:
+    """
+    Calls Qt's 'QList<QStringList> QHelpDBReader::filterAttributeSets()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpdbreader.html#filterAttributeSets
+
+    Returns
+    -------
+
+    QList[QStringList]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QStringList> QHelpDBReader::filterAttributeSets() const
+    address = self.uglySide.call(
+        'ritual_ZNK13QHelpDBReader19filterAttributeSetsEv',
+    )
+    return QList[QStringList]._cuteOwning(address)
+
+  @overload(QStringList)
+  @overload(QStringList, str)
+  def filesData(
+      self,
+      filterAttributes: QStringList,
+      extensionFilter: str = '',
+  ) -> QMultiMap[str, QByteArray]:
+    """
+    Calls Qt's 'QMultiMap<QString, QByteArray> QHelpDBReader::filesData(const
+    QStringList &filterAttributes, const QString &extensionFilter) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhelpdbreader.html#filesData
+
+    Parameters
+    ----------
+
+    filterAttributes : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    extensionFilter : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    Returns
+    -------
+
+    QMultiMap[str, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiMap<QString, QByteArray> QHelpDBReader::filesData(const
+    #      QStringList &filterAttributes, const QString &extensionFilter)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13QHelpDBReader9filesDataERK5QListI7QStringERKS1_',
+        self._valueOf(filterAttributes), extensionFilter,
+    )
+    from ..QtCore import QByteArray
+    return QMultiMap[str, QByteArray]._cuteOwning(address)
 
   @overload(str, str)
   def fileData(self, virtualFolder: str, filePath: str) -> QByteArray:
@@ -1533,30 +1598,6 @@ class QHelpDBReader(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def filesData(*__, **_) -> Never:
-    """
-    Qt's 'QMultiMap<QString, QByteArray> QHelpDBReader::filesData(const
-    QStringList &filterAttributes, const QString &extensionFilter) const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpDBReader.filesData' has no cute function yet. Qt's "
-        "'QMultiMap<QString, QByteArray> QHelpDBReader::filesData(const "
-        "QStringList &filterAttributes, const QString &extensionFilter) "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def filterAttributeSets(*__, **_) -> Never:
-    """
-    Qt's 'QList<QStringList> QHelpDBReader::filterAttributeSets() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHelpDBReader.filterAttributeSets' has no cute function yet. Qt's "
-        "'QList<QStringList> QHelpDBReader::filterAttributeSets() const': "
-        "gives a type Python has no way to take yet.")
 
   @staticmethod
   def init(*__, **_) -> Never:

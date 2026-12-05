@@ -121,7 +121,8 @@ class QPluginLoader(QObject):
     #  QString QPluginLoader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN13QPluginLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def staticInstances() -> QList[QObject]:
@@ -138,7 +139,8 @@ class QPluginLoader(QObject):
     """
     #  QObjectList QPluginLoader::staticInstances()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QPluginLoader15staticInstancesEv')
+        'QtCore', 'ritual_ZN13QPluginLoader15staticInstancesEv',
+    )
     return QList[QObject]._cuteOwning(address)
 
   @staticmethod
@@ -156,7 +158,8 @@ class QPluginLoader(QObject):
     """
     #  QList<QStaticPlugin> QPluginLoader::staticPlugins()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QPluginLoader13staticPluginsEv')
+        'QtCore', 'ritual_ZN13QPluginLoader13staticPluginsEv',
+    )
     from . import QStaticPlugin
     return QList[QStaticPlugin]._cuteOwning(address)
 
@@ -401,7 +404,8 @@ class QPluginLoader(QObject):
     #  QPluginLoader::QPluginLoader(QObject *parent)
     self._noteCreation(QPluginLoader, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QPluginLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -429,8 +433,9 @@ class QPluginLoader(QObject):
     """
     #  QPluginLoader::QPluginLoader(const QString &fileName, QObject *parent)
     self._noteCreation(QPluginLoader, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QPluginLoaderC1ERK7QStringP7QObject', fileName,
-        self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN13QPluginLoaderC1ERK7QStringP7QObject',
+        fileName, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

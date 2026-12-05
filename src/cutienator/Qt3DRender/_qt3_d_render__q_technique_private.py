@@ -240,7 +240,8 @@ class QTechniquePrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DRender::QTechniquePrivate::QTechniquePrivate()
     self._noteCreation(QTechniquePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QTechniquePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QTechniquePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

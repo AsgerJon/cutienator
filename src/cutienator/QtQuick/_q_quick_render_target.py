@@ -152,7 +152,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget17fromOpenGLTextureEjRK5QSizei',
-        textureId, CuteMixin._valueOf(pixelSize), sampleCount)
+        textureId, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -198,7 +199,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget17fromOpenGLTextureEjjRK5QSizei',
-        textureId, format, CuteMixin._valueOf(pixelSize), sampleCount)
+        textureId, format, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -253,8 +255,10 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget17fromOpenGLTextureEjj5QSizeii6QFlags'
-        'INS_4FlagEE', textureId, format, CuteMixin._valueOf(pixelSize),
-        sampleCount, arraySize, flags.value)
+        'INS_4FlagEE',
+        textureId, format, CuteMixin._valueOf(pixelSize), sampleCount,
+        arraySize, flags.value,
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -297,7 +301,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget22fromOpenGLRenderBufferEjRK5QSizei',
-        renderbufferId, CuteMixin._valueOf(pixelSize), sampleCount)
+        renderbufferId, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -343,7 +348,9 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTextureRK5QS'
-        'izei', texture, CuteMixin._valueOf(pixelSize), sampleCount)
+        'izei',
+        texture, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -393,7 +400,9 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTexturejRK5Q'
-        'Sizei', texture, format, CuteMixin._valueOf(pixelSize), sampleCount)
+        'Sizei',
+        texture, format, CuteMixin._valueOf(pixelSize), sampleCount,
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -455,8 +464,10 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget16fromMetalTextureEP10MTLTexturejj5QS'
-        'izeii6QFlagsINS_4FlagEE', texture, format, viewFormat,
-        CuteMixin._valueOf(pixelSize), sampleCount, arraySize, flags.value)
+        'izeii6QFlagsINS_4FlagEE',
+        texture, format, viewFormat, CuteMixin._valueOf(pixelSize),
+        sampleCount, arraySize, flags.value,
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -492,7 +503,9 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget19fromRhiRenderTargetEP16QRhiRenderTa'
-        'rget', CuteMixin._addressOf(renderTarget))
+        'rget',
+        CuteMixin._addressOf(renderTarget),
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   @staticmethod
@@ -525,7 +538,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRenderTarget15fromPaintDeviceEP12QPaintDevice',
-        CuteMixin._addressOf(device, 'QPaintDevice'))
+        CuteMixin._addressOf(device, 'QPaintDevice'),
+    )
     return QQuickRenderTarget._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -766,7 +780,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     #      QQuickRenderTarget &rhs)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZeqRK18QQuickRenderTargetS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -796,7 +811,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     #      QQuickRenderTarget &rhs)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZneRK18QQuickRenderTargetS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -823,7 +839,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickRenderTarget::QQuickRenderTarget()
     self._noteCreation(QQuickRenderTarget, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickRenderTargetC1Ev'))
+        'QtQuick', 'ritual_ZN18QQuickRenderTargetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickRenderTarget) -> None:
@@ -846,7 +863,8 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickRenderTarget, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickRenderTargetC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -96,7 +96,8 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN30QLowEnergyConnectionParameters6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,7 +286,8 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyConnectionParameters &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK30QLowEnergyConnectionParametersS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -316,7 +318,8 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyConnectionParameters &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK30QLowEnergyConnectionParametersS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -344,7 +347,8 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
     #  QLowEnergyConnectionParameters::QLowEnergyConnectionParameters()
     self._noteCreation(
         QLowEnergyConnectionParameters, lambda: Rituals.callFrom(
-            'QtBluetooth', 'ritual_ZN30QLowEnergyConnectionParametersC1Ev'))
+            'QtBluetooth', 'ritual_ZN30QLowEnergyConnectionParametersC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyConnectionParameters) -> None:
@@ -370,7 +374,8 @@ class QLowEnergyConnectionParameters(CuteMixin, metaclass=MetaCute):
         QLowEnergyConnectionParameters, lambda: Rituals.callFrom(
             'QtBluetooth',
             'ritual_ZN30QLowEnergyConnectionParametersC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

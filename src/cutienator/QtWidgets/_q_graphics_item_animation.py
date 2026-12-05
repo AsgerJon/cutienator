@@ -153,7 +153,8 @@ class QGraphicsItemAnimation(QObject):
     #      n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsItemAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -707,7 +708,8 @@ class QGraphicsItemAnimation(QObject):
     #  QGraphicsItemAnimation::QGraphicsItemAnimation(QObject *parent)
     self._noteCreation(QGraphicsItemAnimation, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsItemAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

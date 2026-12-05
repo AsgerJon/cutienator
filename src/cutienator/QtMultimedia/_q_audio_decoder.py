@@ -150,7 +150,8 @@ class QAudioDecoder(QObject):
     #  QString QAudioDecoder::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QAudioDecoder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,7 +480,8 @@ class QAudioDecoder(QObject):
     #  QAudioDecoder::QAudioDecoder(QObject *parent)
     self._noteCreation(QAudioDecoder, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QAudioDecoderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

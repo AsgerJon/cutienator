@@ -233,7 +233,8 @@ class QQuickStateActionEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStateActionEvent::QQuickStateActionEvent()
     self._noteCreation(QQuickStateActionEvent, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickStateActionEventC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickStateActionEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

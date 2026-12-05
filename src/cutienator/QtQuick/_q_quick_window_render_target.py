@@ -327,7 +327,8 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuickWindowRenderTarget.ImplicitBuffers, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1Ev'))
+              'ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -356,7 +357,8 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
           QQuickWindowRenderTarget.ImplicitBuffers, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN24QQuickWindowRenderTarget15ImplicitBuffersC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,7 +473,8 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickWindowRenderTarget::QQuickWindowRenderTarget()
     self._noteCreation(QQuickWindowRenderTarget, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QQuickWindowRenderTargetC1Ev'))
+        'QtQuick', 'ritual_ZN24QQuickWindowRenderTargetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickWindowRenderTarget) -> None:
@@ -494,7 +497,8 @@ class QQuickWindowRenderTarget(CuteMixin, metaclass=MetaCute):
     #      QQuickWindowRenderTarget &other)
     self._noteCreation(QQuickWindowRenderTarget, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QQuickWindowRenderTargetC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

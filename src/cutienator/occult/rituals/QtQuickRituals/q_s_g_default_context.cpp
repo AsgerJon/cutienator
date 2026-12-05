@@ -1200,3 +1200,24 @@ void ritual_set_17QSGDefaultContext34m_distanceFieldAntialiasingDecided(
     bool value) {
   self->m_distanceFieldAntialiasingDecided = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSGDistanceFieldGlyphNode::AntialiasingMode
+//      QSGDefaultContext::m_distanceFieldAntialiasing
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphNode::AntialiasingMode ritual_get_17QSGDefaultContext27m_distanceFieldAntialiasing(
+    QSGDefaultContext *self) {
+  return self->m_distanceFieldAntialiasing;
+}
+
+//  writes the data member QSGDistanceFieldGlyphNode::AntialiasingMode
+//      QSGDefaultContext::m_distanceFieldAntialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGDefaultContext27m_distanceFieldAntialiasing(
+    QSGDefaultContext *self,
+    QSGDistanceFieldGlyphNode::AntialiasingMode value) {
+  self->m_distanceFieldAntialiasing = value;
+}

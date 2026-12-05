@@ -214,7 +214,8 @@ class QSGCurveAbstractNode(QSGGeometryNode):
     """
     #  QSGCurveAbstractNode::QSGCurveAbstractNode()
     self._noteCreation(QSGCurveAbstractNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QSGCurveAbstractNodeC1Ev'))
+        'QtQuick', 'ritual_ZN20QSGCurveAbstractNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

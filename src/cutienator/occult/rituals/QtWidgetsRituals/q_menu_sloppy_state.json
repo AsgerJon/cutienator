@@ -112,6 +112,7 @@
     "ritual_get_16QMenuSloppyState18m_use_reset_action": ["bool", "address"],
     "ritual_set_16QMenuSloppyState18m_use_reset_action": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN16QMenuSloppyState7timeoutEv": ["nothing", "address"]
   }
 }

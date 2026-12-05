@@ -158,3 +158,49 @@ void ritual_set_16QSurfaceDataItem10m_position(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  QList<QList<QSurfaceDataItem>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QSurfaceDataItem>> *ritual_list_make_QList_QSurfaceDataItem() {
+  return new QList<QList<QSurfaceDataItem>>();
+}
+
+//  void QList<QList<QSurfaceDataItem>>::append(const QList<QSurfaceDataItem>
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QSurfaceDataItem(
+    QList<QList<QSurfaceDataItem>> *self,
+    const QList<QSurfaceDataItem> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QSurfaceDataItem>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QSurfaceDataItem(
+    const QList<QList<QSurfaceDataItem>> *self) {
+  return self->size();
+}
+
+//  const QList<QSurfaceDataItem>
+//      &QList<QList<QSurfaceDataItem>>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QList<QSurfaceDataItem> *ritual_list_at_QList_QSurfaceDataItem(
+    const QList<QList<QSurfaceDataItem>> *self,
+    long long index) {
+  return new QList<QSurfaceDataItem>(self->at(index));
+}
+
+//  QList<QList<QSurfaceDataItem>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QSurfaceDataItem(
+    QList<QList<QSurfaceDataItem>> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

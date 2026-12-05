@@ -326,7 +326,8 @@ class ContinueStatement(QQmlJS.AST.Statement):
     #  QQmlJS::AST::ContinueStatement::ContinueStatement(QStringView l)
     self._noteCreation(ContinueStatement, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST17ContinueStatementC1E11QStringView',
-        self._addressOf(pool), l))
+        self._addressOf(pool), l,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

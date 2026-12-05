@@ -119,7 +119,8 @@ class Disambiguated_t(CuteMixin, metaclass=MetaCute):
     """
     #  Qt::Disambiguated_t::Disambiguated_t()
     self._noteCreation(Disambiguated_t, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN2Qt15Disambiguated_tC1Ev'))
+        'QtCore', 'ritual_ZN2Qt15Disambiguated_tC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Disambiguated_t) -> None:
@@ -141,7 +142,8 @@ class Disambiguated_t(CuteMixin, metaclass=MetaCute):
     #  Qt::Disambiguated_t::Disambiguated_t(const Qt::Disambiguated_t &other)
     self._noteCreation(Disambiguated_t, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN2Qt15Disambiguated_tC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -2481,3 +2481,35 @@ QDomNodePrivate *ritual_own_ZN19QDomDocumentPrivate9cloneNodeEb(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  QDomDocumentFragmentPrivate
+//      *QDomDocumentPrivate::createDocumentFragment()
+extern "C" Q_DECL_EXPORT
+QDomDocumentFragmentPrivate *ritual_ZN19QDomDocumentPrivate22createDocumentFragmentEv(
+    QDomDocumentPrivate *self) {
+  return self->createDocumentFragment();
+}
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  QDomNodePrivate *QDomDocumentPrivate::importNode(QDomNodePrivate
+//      *importedNode, bool deep)
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_ZN19QDomDocumentPrivate10importNodeEP15QDomNodePrivateb(
+    QDomDocumentPrivate *self,
+    QDomNodePrivate *importedNode,
+    bool deep) {
+  return self->importNode(importedNode, deep);
+}
+#endif  // QT_CONFIG(dom)
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

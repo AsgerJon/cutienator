@@ -140,7 +140,8 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN18QSSGShaderFeatures14asDefineStringENS_7FeatureE',
-        feature.value)
+        feature.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -167,7 +168,9 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
     #  Feature QSSGShaderFeatures::fromIndex(quint32 idx)
     return QSSGShaderFeatures.Feature(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN18QSSGShaderFeatures9fromIndexEj', idx))
+        'ritual_ZN18QSSGShaderFeatures9fromIndexEj',
+        idx,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +292,8 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
     #  bool operator==(QSSGShaderFeatures a, QSSGShaderFeatures b)
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_Zeq18QSSGShaderFeaturesS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -324,7 +328,8 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug stream, const QSSGShaderFeatures &features)
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_Zls6QDebugRK18QSSGShaderFeatures',
-        CuteMixin._valueOf(stream), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -353,7 +358,8 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderFeatures::QSSGShaderFeatures()
     self._noteCreation(QSSGShaderFeatures, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShaderFeaturesC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShaderFeaturesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderFeatures) -> None:
@@ -376,7 +382,8 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGShaderFeatures, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShaderFeaturesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

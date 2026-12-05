@@ -523,3 +523,20 @@ void ritual_set_14QMimeMagicRule12m_numberMask(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  QByteArray QMimeMagicRule::typeName(Type type)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE(
+    QMimeMagicRule::Type type) {
+  return new QByteArray(QMimeMagicRule::typeName(type));
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

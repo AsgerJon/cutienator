@@ -122,7 +122,8 @@ class SelfDeletable(CuteMixin, metaclass=MetaCute):
     """
     #  SelfDeletable::SelfDeletable()
     self._noteCreation(SelfDeletable, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13SelfDeletableC1Ev'))
+        'QtQml', 'ritual_ZN13SelfDeletableC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SelfDeletable) -> None:
@@ -141,7 +142,8 @@ class SelfDeletable(CuteMixin, metaclass=MetaCute):
     """
     #  SelfDeletable::SelfDeletable(const SelfDeletable &other)
     self._noteCreation(SelfDeletable, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13SelfDeletableC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN13SelfDeletableC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

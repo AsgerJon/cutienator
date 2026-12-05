@@ -177,7 +177,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     """
     #  QString QRegularExpression::escape(const QString &str)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QRegularExpression6escapeERK7QString', str)
+        'QtCore', 'ritual_ZN18QRegularExpression6escapeERK7QString', str,
+    )
 
   @staticmethod
   @overload(str)
@@ -215,7 +216,9 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QRegularExpression27wildcardToRegularExpressionERK7QStr'
-        'ing6QFlagsINS_24WildcardConversionOptionEE', str, options.value)
+        'ing6QFlagsINS_24WildcardConversionOptionEE',
+        str, options.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -243,7 +246,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QRegularExpression15anchoredPatternERK7QString',
-        expression)
+        expression,
+    )
 
   @staticmethod
   @overload(str)
@@ -290,8 +294,9 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QRegularExpression12fromWildcardE11QStringViewN2Qt15Cas'
-        'eSensitivityE6QFlagsINS_24WildcardConversionOptionEE', pattern,
-        cs.value, options.value)
+        'eSensitivityE6QFlagsINS_24WildcardConversionOptionEE',
+        pattern, cs.value, options.value,
+    )
     return QRegularExpression._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -720,7 +725,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     #      QRegularExpression &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK18QRegularExpressionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -750,7 +756,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     #      QRegularExpression &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK18QRegularExpressionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -777,7 +784,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     """
     #  QRegularExpression::QRegularExpression()
     self._noteCreation(QRegularExpression, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QRegularExpressionC1Ev'))
+        'QtCore', 'ritual_ZN18QRegularExpressionC1Ev',
+    ))
 
   @overload(str)
   @overload(str, PatternOptions)
@@ -809,7 +817,9 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRegularExpression, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QRegularExpressionC1ERK7QString6QFlagsINS_13PatternOpti'
-        'onEE', pattern, options.value))
+        'onEE',
+        pattern, options.value,
+    ))
 
   @overload(THIS)
   def __init__(self, re: QRegularExpression) -> None:
@@ -830,7 +840,8 @@ class QRegularExpression(CuteMixin, metaclass=MetaCute):
     """
     #  QRegularExpression::QRegularExpression(const QRegularExpression &re)
     self._noteCreation(QRegularExpression, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QRegularExpressionC1ERKS_', self._valueOf(re)))
+        'QtCore', 'ritual_ZN18QRegularExpressionC1ERKS_', self._valueOf(re),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

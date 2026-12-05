@@ -95,6 +95,10 @@
     ],
     "ritual_set_20QCoapProtocolPrivate15ackRandomFactor": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_20QCoapProtocolPrivate11exchangeMap": ["address", "address"],
+    "ritual_set_20QCoapProtocolPrivate11exchangeMap": [
+      "nothing", "address", "address"
     ]
   }
 }

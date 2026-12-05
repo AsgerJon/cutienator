@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -60,8 +61,8 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   'getResetBinding', 'hasBindingForProperty', 'setPropertyBinding',
   'keepBindingFromGettingDeleted'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickDesignerCustomObjectData that
-  Python can read are attributes, 1 in all: 'm_object'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 4 in all: 'm_object', 'm_resetValueHash',
+  'm_resetBindingHash', 'm_hasBindingHash'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +123,9 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_object = Field()
+  m_resetValueHash = Field()
+  m_resetBindingHash = Field()
+  m_hasBindingHash = Field()
 
   #  Virtual Variables
 
@@ -142,6 +146,57 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
+
+  @m_resetValueHash.GET
+  def _getM_resetValueHash(self) -> QHash[QByteArray, QVariant]:
+    """
+    Reads Qt's data member 'QHash<QQuickDesignerSupport::PropertyName,
+    QVariant> QQuickDesignerCustomObjectData::m_resetValueHash' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickDesignerCustomObjectData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHash<QQuickDesignerSupport::PropertyName,
+    #      QVariant> QQuickDesignerCustomObjectData::m_resetValueHash
+    address = self.uglySide.call(
+        'ritual_get_30QQuickDesignerCustomObjectData16m_resetValueHash',
+    )
+    from ..QtCore import QVariant
+    return QHash[QByteArray, QVariant]._cuteInside(address, self)
+
+  @m_resetBindingHash.GET
+  def _getM_resetBindingHash(self) -> QHash[QByteArray, QQmlAnyBinding]:
+    """
+    Reads Qt's data member 'QHash<QQuickDesignerSupport::PropertyName,
+    QQmlAnyBinding> QQuickDesignerCustomObjectData::m_resetBindingHash' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickDesignerCustomObjectData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QHash<QQuickDesignerSupport::PropertyName,
+    #      QQmlAnyBinding> QQuickDesignerCustomObjectData::m_resetBindingHash
+    address = self.uglySide.call(
+        'ritual_get_30QQuickDesignerCustomObjectData18m_resetBindingHash',
+    )
+    from ..QtQml import QQmlAnyBinding
+    return QHash[QByteArray, QQmlAnyBinding]._cuteInside(address, self)
+
+  @m_hasBindingHash.GET
+  def _getM_hasBindingHash(self) -> QHash[QByteArray, 'bool']:
+    """
+    Reads Qt's data member 'QHash<QQuickDesignerSupport::PropertyName, bool>
+    QQuickDesignerCustomObjectData::m_hasBindingHash' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickDesignerCustomObjectData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QQuickDesignerSupport::PropertyName, bool>
+    #      QQuickDesignerCustomObjectData::m_hasBindingHash
+    address = self.uglySide.call(
+        'ritual_get_30QQuickDesignerCustomObjectData16m_hasBindingHash',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, 'bool']._cuteInside(address, self)
 
   def object(self) -> Optional[QObject]:
     """
@@ -320,6 +375,69 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
         self._addressOf(value, 'QObject'),
     )
 
+  @m_resetValueHash.SET
+  def _setM_resetValueHash(self, value: QHash[QByteArray, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickDesignerSupport::PropertyName,
+    QVariant> QQuickDesignerCustomObjectData::m_resetValueHash'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QVariant](value)
+    if not isinstance(value, QHash[QByteArray, QVariant]):
+      raise TypeException(
+          'm_resetValueHash', value, QHash[QByteArray, QVariant])
+    #  writes the data member QHash<QQuickDesignerSupport::PropertyName,
+    #      QVariant> QQuickDesignerCustomObjectData::m_resetValueHash
+    self.uglySide.call(
+        'ritual_set_30QQuickDesignerCustomObjectData16m_resetValueHash',
+        self._valueOf(value),
+    )
+
+  @m_resetBindingHash.SET
+  def _setM_resetBindingHash(
+      self,
+      value: QHash[QByteArray, QQmlAnyBinding],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickDesignerSupport::PropertyName,
+    QQmlAnyBinding> QQuickDesignerCustomObjectData::m_resetBindingHash'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlAnyBinding
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QQmlAnyBinding](value)
+    if not isinstance(value, QHash[QByteArray, QQmlAnyBinding]):
+      raise TypeException(
+          'm_resetBindingHash', value, QHash[QByteArray, QQmlAnyBinding])
+    #  writes the data member QHash<QQuickDesignerSupport::PropertyName,
+    #      QQmlAnyBinding> QQuickDesignerCustomObjectData::m_resetBindingHash
+    self.uglySide.call(
+        'ritual_set_30QQuickDesignerCustomObjectData18m_resetBindingHash',
+        self._valueOf(value),
+    )
+
+  @m_hasBindingHash.SET
+  def _setM_hasBindingHash(self, value: QHash[QByteArray, 'bool']) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickDesignerSupport::PropertyName, bool>
+    QQuickDesignerCustomObjectData::m_hasBindingHash'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, 'bool'](value)
+    if not isinstance(value, QHash[QByteArray, 'bool']):
+      raise TypeException(
+          'm_hasBindingHash', value, QHash[QByteArray, 'bool'])
+    #  writes the data member QHash<QQuickDesignerSupport::PropertyName,
+    #      bool> QQuickDesignerCustomObjectData::m_hasBindingHash
+    self.uglySide.call(
+        'ritual_set_30QQuickDesignerCustomObjectData16m_hasBindingHash',
+        self._valueOf(value),
+    )
+
   @overload(QQmlContext, QByteArray, str)
   @overload(NoneType, QByteArray, str)
   def setPropertyBinding(
@@ -407,7 +525,8 @@ class QQuickDesignerCustomObjectData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickDesignerCustomObjectData, lambda: Rituals.callFrom(
             'QtQuick', 'ritual_ZN30QQuickDesignerCustomObjectDataC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

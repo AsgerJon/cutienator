@@ -228,7 +228,8 @@ class LabelItem(CuteMixin, metaclass=MetaCute):
     """
     #  LabelItem::LabelItem()
     self._noteCreation(LabelItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN9LabelItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN9LabelItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,7 +264,7 @@ class LabelItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<LabelItem *>': the list of LabelItem, which 'QList[LabelItem]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  LabelItem.
-QList.createKind(
+QList.createSpecialization(
     LabelItem, 'address',
     make='ritual_list_make_LabelItem_ptr',
     add='ritual_list_add_LabelItem_ptr',

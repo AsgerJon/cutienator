@@ -71,6 +71,12 @@
     ],
     "ritual_set_30QParallelAnimationGroupPrivate15lastCurrentTime": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_30QParallelAnimationGroupPrivate22uncontrolledFinishTime": [
+      "address", "address"
+    ],
+    "ritual_set_30QParallelAnimationGroupPrivate22uncontrolledFinishTime": [
+      "nothing", "address", "address"
     ]
   }
 }

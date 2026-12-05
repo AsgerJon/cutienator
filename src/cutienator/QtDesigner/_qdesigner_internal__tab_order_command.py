@@ -299,7 +299,9 @@ class TabOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(TabOrderCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15TabOrderCommandC1EP28QDesignerFormW'
-        'indowInterface', self._addressOf(formWindow)))
+        'indowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -315,7 +315,8 @@ class ImportSpecifier(QQmlJS.AST.Node):
     #      importedBinding)
     self._noteCreation(ImportSpecifier, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST15ImportSpecifierC1E11QStringView',
-        self._addressOf(pool), importedBinding))
+        self._addressOf(pool), importedBinding,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], str, str)
   @overload(NoneType, str, str)
@@ -350,7 +351,8 @@ class ImportSpecifier(QQmlJS.AST.Node):
     #      QStringView importedBinding)
     self._noteCreation(ImportSpecifier, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST15ImportSpecifierC1E11QStringViewS2_',
-        self._addressOf(pool), identifier, importedBinding))
+        self._addressOf(pool), identifier, importedBinding,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QMimeMagicRule::typeName(Type type)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE', type.value)
+        'QtCore', 'ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE', type.value,
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -185,7 +186,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN14QMimeMagicRule14matchSubstringEPKcxyyyS1_S1_',
         dataPtr, len(dataPtr), rangeStart, rangeLength, valueLength,
-        CuteMixin._bytesOf(valueData), CuteMixin._bytesOf(mask))
+        CuteMixin._bytesOf(valueData), CuteMixin._bytesOf(mask),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,7 +363,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
     #  Type QMimeMagicRule::type(const QByteArray &type)
     return QMimeMagicRule.Type(Rituals.callFrom(
         'QtCore', 'ritual_ZN14QMimeMagicRule4typeERK10QByteArray',
-        CuteMixin._valueOf(type)))
+        CuteMixin._valueOf(type),
+    ))
 
   def value(self) -> QByteArray:
     """
@@ -653,7 +656,8 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeMagicRule::QMimeMagicRule(const QMimeMagicRule &other)
     self._noteCreation(QMimeMagicRule, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QMimeMagicRuleC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QMimeMagicRuleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -709,7 +713,7 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QMimeMagicRule>': the list of QMimeMagicRule, which
 #  'QList[QMimeMagicRule]' gives. It is made here, so that there is one as
 #  soon as there can be a QMimeMagicRule.
-QList.createKind(
+QList.createSpecialization(
     QMimeMagicRule, 'value',
     make='ritual_list_make_QMimeMagicRule',
     add='ritual_list_add_QMimeMagicRule',

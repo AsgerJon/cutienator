@@ -345,7 +345,8 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
     """
     #  QCameraDevice::QCameraDevice()
     self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QCameraDeviceC1Ev'))
+        'QtMultimedia', 'ritual_ZN13QCameraDeviceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCameraDevice) -> None:
@@ -365,7 +366,8 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
     #  QCameraDevice::QCameraDevice(const QCameraDevice &other)
     self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QCameraDeviceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QCameraDevicePrivate)
   @overload(NoneType)
@@ -387,7 +389,8 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
     #  QCameraDevice::QCameraDevice(QCameraDevicePrivate *p)
     self._noteCreation(QCameraDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QCameraDeviceC1EP20QCameraDevicePrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,7 +416,7 @@ class QCameraDevice(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCameraDevice>': the list of QCameraDevice, which
 #  'QList[QCameraDevice]' gives. It is made here, so that there is one as
 #  soon as there can be a QCameraDevice.
-QList.createKind(
+QList.createSpecialization(
     QCameraDevice, 'value',
     make='ritual_list_make_QCameraDevice',
     add='ritual_list_add_QCameraDevice',

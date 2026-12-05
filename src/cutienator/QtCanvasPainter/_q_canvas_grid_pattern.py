@@ -452,7 +452,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #      QCanvasGridPattern &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZeqRK18QCanvasGridPatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -482,7 +483,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #      QCanvasGridPattern &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZneRK18QCanvasGridPatternS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -518,7 +520,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QCanvasGridPattern &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZlsR11QDataStreamRK18QCanvasGridPattern',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -545,7 +548,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QCanvasGridPattern &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_Zls6QDebugRK18QCanvasGridPattern',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -574,7 +578,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasGridPattern::QCanvasGridPattern()
     self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1Ev',
+    ))
 
   @overload(QPointF, QSizeF)
   def __init__(self, startPosition: QPointF, cellSize: QSizeF) -> None:
@@ -601,7 +606,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #      cellSize)
     self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1E7QPointF6QSizeF',
-        self._valueOf(startPosition, 'QPointF'), self._valueOf(cellSize)))
+        self._valueOf(startPosition, 'QPointF'), self._valueOf(cellSize),
+    ))
 
   @overload(float, float, float, float)
   def __init__(
@@ -637,8 +643,9 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #  QCanvasGridPattern::QCanvasGridPattern(qreal startX, qreal startY,
     #      qreal cellWidth, qreal cellHeight)
     self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1Edddd', startX,
-        startY, cellWidth, cellHeight))
+        'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1Edddd',
+        startX, startY, cellWidth, cellHeight,
+    ))
 
   @overload(THIS)
   def __init__(self, p: QCanvasGridPattern) -> None:
@@ -660,7 +667,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     #  QCanvasGridPattern::QCanvasGridPattern(const QCanvasGridPattern &a0)
     self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasGridPatternC1ERKS_',
-        self._valueOf(p)))
+        self._valueOf(p),
+    ))
 
   @overload(QCanvasGridPatternPrivate)
   @overload(NoneType)
@@ -684,7 +692,8 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanvasGridPattern, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN18QCanvasGridPatternC1EP25QCanvasGridPatternPrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

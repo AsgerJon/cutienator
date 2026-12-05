@@ -79,6 +79,12 @@
     ],
     "ritual_set_25QSSGUserRenderPassManager15m_passlistDirty": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSSGUserRenderPassManager25m_deferredReleaseTextures": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGUserRenderPassManager25m_deferredReleaseTextures": [
+      "nothing", "address", "address"
     ]
   }
 }

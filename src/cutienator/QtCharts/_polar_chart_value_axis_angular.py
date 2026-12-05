@@ -133,7 +133,8 @@ class PolarChartValueAxisAngular(PolarChartAxisAngular):
     #      int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN26PolarChartValueAxisAngular2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,8 +254,9 @@ class PolarChartValueAxisAngular(PolarChartAxisAngular):
     self._noteCreation(PolarChartValueAxisAngular, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN26PolarChartValueAxisAngularC1EP10QValueAxisP13QGraphicsI'
-        'tem', self._addressOf(axis),
-        self._addressOf(item, 'QGraphicsItem')))
+        'tem',
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

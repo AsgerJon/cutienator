@@ -11,6 +11,9 @@
     ],
     "ritual_set_20QMetaObjectPublisher14TransportState12clientIsIdle": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN20QMetaObjectPublisher14TransportStateD1Ev": [
+      "nothing", "address"
     ]
   }
 }

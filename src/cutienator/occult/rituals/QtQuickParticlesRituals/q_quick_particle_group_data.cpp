@@ -194,3 +194,22 @@ void ritual_set_23QQuickParticleGroupData22m_latestAliveParticles(
     const QList<QQuickParticleData *> *value) {
   self->m_latestAliveParticles = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member FreeList QQuickParticleGroupData::freeList
+extern "C" Q_DECL_EXPORT
+QQuickParticleGroupData::FreeList *ritual_get_23QQuickParticleGroupData8freeList(
+    QQuickParticleGroupData *self) {
+  return &self->freeList;
+}
+
+//  writes the data member FreeList QQuickParticleGroupData::freeList
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickParticleGroupData8freeList(
+    QQuickParticleGroupData *self,
+    const QQuickParticleGroupData::FreeList *value) {
+  self->freeList = *value;
+}

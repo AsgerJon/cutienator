@@ -44,8 +44,8 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
   -----------
 
   Every function of Qt's QVkRenderPassDescriptor that has a ritual and that
-  Python can call so far, 5 names in all: 'destroy', 'isCompatible',
-  'newCompatibleRenderPassDescriptor', 'nativeHandles',
+  Python can call so far, 6 names in all: 'destroy', 'isCompatible',
+  'newCompatibleRenderPassDescriptor', 'serializedFormat', 'nativeHandles',
   'updateSerializedFormat'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
   QVkRenderPassDescriptor that Python can read are attributes, 9 in all:
@@ -58,8 +58,6 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
 
   - Qt's 'QVkRenderPassDescriptor::~QVkRenderPassDescriptor()': the
     destructor: Python never removes a C++ QVkRenderPassDescriptor.
-  - Qt's 'QVector<quint32> QVkRenderPassDescriptor::serializedFormat()
-    const': gives a type Python has no way to take yet.
   - Qt's 'writes the data member VkRenderPass QVkRenderPassDescriptor::rp': a
     data member of a type Python has no way to hand over yet.
 
@@ -281,6 +279,27 @@ class QVkRenderPassDescriptor(QRhiRenderPassDescriptor):
         'ptorEv',
     )
     return QRhiRenderPassDescriptor._cuteAt(address)
+
+  def serializedFormat(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QVector<quint32> QVkRenderPassDescriptor::serializedFormat()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvkrenderpassdescriptor.html#serializedFormat
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<quint32> QVkRenderPassDescriptor::serializedFormat() const
+    ritual = 'ritual_ZNK23QVkRenderPassDescriptor16serializedFormatEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QVkRenderPassDescriptor16serializedFormatEv'
+    address = self.uglySide.call(ritual)
+    return QList['quint32']._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

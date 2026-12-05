@@ -141,7 +141,8 @@ class QAbstractAspect(QObject):
     #      int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QAbstractAspect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,7 +331,8 @@ class QAbstractAspect(QObject):
     #  Qt3DCore::QAbstractAspect::QAbstractAspect(QObject *parent)
     self._noteCreation(QAbstractAspect, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QAbstractAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'])
   @overload(WAIT['Qt3DCore.QAbstractAspectPrivate'], QObject)
@@ -364,8 +366,9 @@ class QAbstractAspect(QObject):
     self._noteCreation(QAbstractAspect, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QAbstractAspectC1ERNS_22QAbstractAspectPrivate'
-        'EP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'EP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,7 +598,7 @@ class QAbstractAspect(QObject):
 #  Qt3DCore::QAbstractAspect, which 'QList[QAbstractAspect]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DCore::QAbstractAspect.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAspect, 'address',
     make='ritual_list_make_Qt3DCore__QAbstractAspect_ptr',
     add='ritual_list_add_Qt3DCore__QAbstractAspect_ptr',

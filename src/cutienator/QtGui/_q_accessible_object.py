@@ -269,7 +269,8 @@ class QAccessibleObject(QAccessibleInterface):
     #  QAccessibleObject::QAccessibleObject(QObject *object)
     self._noteCreation(QAccessibleObject, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QAccessibleObjectC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

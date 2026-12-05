@@ -180,7 +180,8 @@ class OpaquePass(QSSGRenderPass):
         CuteMixin._addressOf(ctx), CuteMixin._addressOf(data), passKey[0],
         CuteMixin._addressOf(ps), CuteMixin._valueOf(shaderFeatures),
         CuteMixin._addressOf(rpDesc),
-        CuteMixin._valueOf(sortedOpaqueObjects))
+        CuteMixin._valueOf(sortedOpaqueObjects),
+    )
 
   @staticmethod
   @overload(
@@ -223,7 +224,8 @@ class OpaquePass(QSSGRenderPass):
         'ritual_ZN10OpaquePass6renderERK26QSSGRenderContextInterfaceRK28QSS'
         'GRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandleE',
         CuteMixin._addressOf(ctx), CuteMixin._valueOf(ps),
-        CuteMixin._valueOf(sortedOpaqueObjects))
+        CuteMixin._valueOf(sortedOpaqueObjects),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

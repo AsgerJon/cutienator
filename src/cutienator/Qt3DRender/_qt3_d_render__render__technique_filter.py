@@ -236,7 +236,8 @@ class TechniqueFilter(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::TechniqueFilter::TechniqueFilter()
     self._noteCreation(TechniqueFilter, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15TechniqueFilterC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15TechniqueFilterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

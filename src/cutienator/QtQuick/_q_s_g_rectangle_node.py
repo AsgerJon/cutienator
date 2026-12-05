@@ -247,7 +247,8 @@ class QSGRectangleNode(QSGGeometryNode):
     """
     #  QSGRectangleNode::QSGRectangleNode()
     self._noteCreation(QSGRectangleNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGRectangleNodeC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGRectangleNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

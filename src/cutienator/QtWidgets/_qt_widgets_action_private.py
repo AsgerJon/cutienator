@@ -194,7 +194,8 @@ class QtWidgetsActionPrivate(QActionPrivate):
     """
     #  QtWidgetsActionPrivate::QtWidgetsActionPrivate()
     self._noteCreation(QtWidgetsActionPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QtWidgetsActionPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN22QtWidgetsActionPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

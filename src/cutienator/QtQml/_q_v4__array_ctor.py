@@ -113,8 +113,10 @@ class ArrayCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV49ArrayCtor24virtualCallAsConstructorEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
+        'bjectEPKNS_5ValueEiS6_',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(newTarget),
+    )
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
@@ -161,8 +163,10 @@ class ArrayCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV49ArrayCtor11virtualCallEPKNS_14FunctionObjectEPKNS_5V'
-        'alueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'alueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

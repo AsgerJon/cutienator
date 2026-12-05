@@ -255,7 +255,8 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
     """
     #  QPaintEngineExPrivate::QPaintEngineExPrivate()
     self._noteCreation(QPaintEngineExPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QPaintEngineExPrivateC1Ev'))
+        'QtGui', 'ritual_ZN21QPaintEngineExPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

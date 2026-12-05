@@ -281,7 +281,8 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBaseTypeProperty::QSSGBaseTypeProperty()
     self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN20QSSGBaseTypePropertyC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN20QSSGBaseTypePropertyC1Ev',
+    ))
 
   @overload(QByteArray, QByteArray, QVariant, QSSGRenderShaderValue.Type)
   @overload(
@@ -331,9 +332,10 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN20QSSGBaseTypePropertyC1ERK10QByteArrayS2_RK8QVariantN21Q'
-        'SSGRenderShaderValue4TypeEi', self._valueOf(name),
-        self._valueOf(typeName), self._valueOf(value), shaderDataType.value,
-        pid))
+        'SSGRenderShaderValue4TypeEi',
+        self._valueOf(name), self._valueOf(typeName), self._valueOf(value),
+        shaderDataType.value, pid,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGBaseTypeProperty) -> None:
@@ -356,7 +358,8 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN20QSSGBaseTypePropertyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,7 +385,7 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSSGBaseTypeProperty>': the list of QSSGBaseTypeProperty,
 #  which 'QList[QSSGBaseTypeProperty]' gives. It is made here, so that there
 #  is one as soon as there can be a QSSGBaseTypeProperty.
-QList.createKind(
+QList.createSpecialization(
     QSSGBaseTypeProperty, 'value',
     make='ritual_list_make_QSSGBaseTypeProperty',
     add='ritual_list_add_QSSGBaseTypeProperty',

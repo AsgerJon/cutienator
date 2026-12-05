@@ -182,7 +182,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Lookup::Lookup()
     self._noteCreation(Lookup, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData6LookupC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData6LookupC1Ev',
+    ))
 
   @overload(Type, Mode, int)
   def __init__(self, type: Type, mode: Mode, nameIndex: int) -> None:
@@ -210,7 +211,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Lookup, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412CompiledData6LookupC1ENS1_4TypeENS1_4ModeEj',
-        type.value, mode.value, nameIndex))
+        type.value, mode.value, nameIndex,
+    ))
 
   @overload(THIS)
   def __init__(self, other: Lookup) -> None:
@@ -232,7 +234,8 @@ class Lookup(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Lookup, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData6LookupC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +261,7 @@ class Lookup(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QV4::CompiledData::Lookup>': the list of
 #  QV4::CompiledData::Lookup, which 'QList[Lookup]' gives. It is made here,
 #  so that there is one as soon as there can be a QV4::CompiledData::Lookup.
-QList.createKind(
+QList.createSpecialization(
     Lookup, 'value',
     make='ritual_list_make_QV4__CompiledData__Lookup',
     add='ritual_list_add_QV4__CompiledData__Lookup',

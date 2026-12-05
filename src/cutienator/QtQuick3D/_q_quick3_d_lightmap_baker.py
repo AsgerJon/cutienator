@@ -281,7 +281,8 @@ class QQuick3DLightmapBaker(QObject):
       self._noteCreation(
           QQuick3DLightmapBaker.BakingControl, lambda: Rituals.callFrom(
               'QtQuick3D',
-              'ritual_ZN21QQuick3DLightmapBaker13BakingControlC1Ev'))
+              'ritual_ZN21QQuick3DLightmapBaker13BakingControlC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DLightmapBaker.BakingControl) -> None:
@@ -307,7 +308,8 @@ class QQuick3DLightmapBaker(QObject):
           QQuick3DLightmapBaker.BakingControl, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN21QQuick3DLightmapBaker13BakingControlC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,7 +400,8 @@ class QQuick3DLightmapBaker(QObject):
     #  QString QQuick3DLightmapBaker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN21QQuick3DLightmapBaker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -680,7 +683,8 @@ class QQuick3DLightmapBaker(QObject):
     self._noteCreation(QQuick3DLightmapBaker, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DLightmapBakerC1EP16QQuick3DViewport',
-        self._addressOf(view)))
+        self._addressOf(view),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

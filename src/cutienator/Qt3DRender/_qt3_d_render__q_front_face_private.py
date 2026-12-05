@@ -160,7 +160,8 @@ class QFrontFacePrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QFrontFacePrivate::QFrontFacePrivate()
     self._noteCreation(QFrontFacePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QFrontFacePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QFrontFacePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

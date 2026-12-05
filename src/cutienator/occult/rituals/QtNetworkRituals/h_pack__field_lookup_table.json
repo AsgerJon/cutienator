@@ -107,6 +107,16 @@
     "ritual_get_5HPack16FieldLookupTable8dummyDst": ["address", "address"],
     "ritual_set_5HPack16FieldLookupTable8dummyDst": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN5HPack16FieldLookupTable12prependFieldERK10QByteArrayS3_": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN5HPack16FieldLookupTable10evictEntryEv": ["nothing", "address"],
+    "ritual_ZN5HPack16FieldLookupTable22updateDynamicTableSizeEj": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_ZN5HPack16FieldLookupTable16findInStaticPartERKNS_11HeaderFieldENS0_11CompareModeE": [
+      "address", "address", "int"
     ]
   }
 }

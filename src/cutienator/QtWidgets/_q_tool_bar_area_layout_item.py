@@ -353,7 +353,8 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     #  QToolBarAreaLayoutItem::QToolBarAreaLayoutItem(QLayoutItem *item)
     self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutItemC1EP11QLayoutItem',
-        self._addressOf(item, 'QLayoutItem')))
+        self._addressOf(item, 'QLayoutItem'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QToolBarAreaLayoutItem) -> None:
@@ -376,7 +377,8 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     #      QToolBarAreaLayoutItem &other)
     self._noteCreation(QToolBarAreaLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QToolBarAreaLayoutItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,7 +451,7 @@ class QToolBarAreaLayoutItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QToolBarAreaLayoutItem>': the list of QToolBarAreaLayoutItem,
 #  which 'QList[QToolBarAreaLayoutItem]' gives. It is made here, so that
 #  there is one as soon as there can be a QToolBarAreaLayoutItem.
-QList.createKind(
+QList.createSpecialization(
     QToolBarAreaLayoutItem, 'value',
     make='ritual_list_make_QToolBarAreaLayoutItem',
     add='ritual_list_add_QToolBarAreaLayoutItem',

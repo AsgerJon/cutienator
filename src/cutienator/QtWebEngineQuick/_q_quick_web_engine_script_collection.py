@@ -151,7 +151,8 @@ class QQuickWebEngineScriptCollection(QObject):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN31QQuickWebEngineScriptCollection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,8 +350,10 @@ class QQuickWebEngineScriptCollection(QObject):
     self._noteCreation(
         QQuickWebEngineScriptCollection, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN31QQuickWebEngineScriptCollectionC1EP26QWebEngineScrip'
-            'tCo' 'llection', self._addressOf(d)))
+            'ritual_ZN31QQuickWebEngineScriptCollectionC1EP26QWebEngineScri'
+            'ptCollection',
+            self._addressOf(d),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

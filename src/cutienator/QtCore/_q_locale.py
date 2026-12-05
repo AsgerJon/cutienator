@@ -1157,7 +1157,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QLocale::Country>': the list of QLocale::Country, which
   #  'QList[Country]' gives. It is made here, so that there is one as soon as
   #  there can be a QLocale::Country.
-  QList.createKind(
+  QList.createSpecialization(
       Country, 'enum',
       make='ritual_list_make_QLocale__Country',
       add='ritual_list_add_QLocale__Country',
@@ -3972,7 +3972,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QLocale>': the list of QLocale, which 'QList[QLocale]' gives.
 #  It is made here, so that there is one as soon as there can be a QLocale.
-QList.createKind(
+QList.createSpecialization(
     QLocale, 'value',
     make='ritual_list_make_QLocale',
     add='ritual_list_add_QLocale',

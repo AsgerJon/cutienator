@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,9 +44,9 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouter that has a ritual and that Python
-  can call so far, 5 names in all: 'd_func', 'addConverter',
-  'removeConverter', 'clearConverters', 'handleRequest'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 6 names in all: 'd_func', 'addConverter',
+  'removeConverter', 'clearConverters', 'converters', 'handleRequest'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +56,6 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     *QHttpServerRouter::d_func()' takes.
   - Qt's 'QHttpServerRouter::~QHttpServerRouter()': the destructor: Python
     never removes a C++ QHttpServerRouter.
-  - Qt's 'const QHash<QMetaType, QString> &QHttpServerRouter::converters()
-    const': gives 'QHash<QMetaType, QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -76,8 +75,8 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QHttpServerRouter.
   - Each name of Qt's QHttpServerRouter that has no cute function yet,
-    'addRule', 'addRuleHelper', 'addRuleImpl', 'converters', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'addRule', 'addRuleHelper', 'addRuleImpl', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +102,26 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def converters(self) -> QHash[QMetaType, str]:
+    """
+    Calls Qt's 'const QHash<QMetaType, QString>
+    &QHttpServerRouter::converters() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpserverrouter.html#converters
+
+    Returns
+    -------
+
+    QHash[QMetaType, str]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QHash<QMetaType, QString> &QHttpServerRouter::converters() const
+    address = self.uglySide.call(
+        'ritual_ZNKR17QHttpServerRouter10convertersEv',
+    )
+    from ..QtCore import QMetaType
+    return QHash[QMetaType, str]._cuteOwning(address)
 
   @overload(QHttpServerRequest, QHttpServerResponder)
   def handleRequest(
@@ -174,7 +193,8 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerRouter, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN17QHttpServerRouterC1EP19QAbstractHttpServer',
-        self._addressOf(server)))
+        self._addressOf(server),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,15 +330,3 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
         "le> rule, std::initializer_list<QMetaType> metaTypes)': the "
         "compiler refuses its ritual as it would be written here: call to "
         "deleted constructor of 'std::unique_ptr<QHttpServerRouterRule>'.")
-
-  @staticmethod
-  def converters(*__, **_) -> Never:
-    """
-    Qt's 'const QHash<QMetaType, QString> &QHttpServerRouter::converters()
-    const': gives 'QHash<QMetaType, QString>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHttpServerRouter.converters' has no cute function yet. Qt's "
-        "'const QHash<QMetaType, QString> &QHttpServerRouter::converters() "
-        "const': gives 'QHash<QMetaType, QString>', which has no cute class "
-        "yet.")

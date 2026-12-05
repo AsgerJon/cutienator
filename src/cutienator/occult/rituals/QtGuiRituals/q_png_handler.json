@@ -27,6 +27,7 @@
     "ritual_own_ZNK11QPngHandler7canReadEv": ["bool", "address"],
     "ritual_own_ZN11QPngHandler9setOptionEN15QImageIOHandler11ImageOptionERK8QVariant": [
       "nothing", "address", "int", "address"
-    ]
+    ],
+    "ritual_ZN11QPngHandlerD1Ev": ["nothing", "address"]
   }
 }

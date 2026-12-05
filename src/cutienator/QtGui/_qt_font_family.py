@@ -323,7 +323,8 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontFamily::QtFontFamily(const QString &n)
     self._noteCreation(QtFontFamily, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QtFontFamilyC1ERK7QString', n))
+        'QtGui', 'ritual_ZN12QtFontFamilyC1ERK7QString', n,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QtFontFamily) -> None:
@@ -342,7 +343,8 @@ class QtFontFamily(CuteMixin, metaclass=MetaCute):
     """
     #  QtFontFamily::QtFontFamily(const QtFontFamily &other)
     self._noteCreation(QtFontFamily, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QtFontFamilyC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QtFontFamilyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

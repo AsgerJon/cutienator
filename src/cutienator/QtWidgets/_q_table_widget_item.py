@@ -993,7 +993,8 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetItem::QTableWidgetItem(int type)
     self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1Ei', type))
+        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1Ei', type,
+    ))
 
   @overload(str)
   @overload(str, int)
@@ -1016,8 +1017,8 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     """
     #  QTableWidgetItem::QTableWidgetItem(const QString &text, int type)
     self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERK7QStringi', text,
-        type))
+        'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERK7QStringi', text, type,
+    ))
 
   @overload(QIcon, str)
   @overload(QIcon, str, int)
@@ -1046,7 +1047,8 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     #      &text, int type)
     self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERK5QIconRK7QStringi',
-        self._valueOf(icon), text, type))
+        self._valueOf(icon), text, type,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTableWidgetItem) -> None:
@@ -1067,7 +1069,8 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
     #  QTableWidgetItem::QTableWidgetItem(const QTableWidgetItem &other)
     self._noteCreation(QTableWidgetItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN16QTableWidgetItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,7 +1136,7 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTableWidgetItem *>': the list of QTableWidgetItem, which
 #  'QList[QTableWidgetItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QTableWidgetItem.
-QList.createKind(
+QList.createSpecialization(
     QTableWidgetItem, 'address',
     make='ritual_list_make_QTableWidgetItem_ptr',
     add='ritual_list_add_QTableWidgetItem_ptr',

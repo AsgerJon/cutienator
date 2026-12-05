@@ -440,7 +440,8 @@ class ClearBuffers(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::ClearBuffers::ClearBuffers()
     self._noteCreation(ClearBuffers, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12ClearBuffersC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12ClearBuffersC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

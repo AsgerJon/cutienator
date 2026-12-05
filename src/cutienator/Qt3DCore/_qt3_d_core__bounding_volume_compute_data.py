@@ -111,7 +111,9 @@ class BoundingVolumeComputeData(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25BoundingVolumeComputeData8fromViewEPNS_13QGeom'
-        'etryViewE', CuteMixin._addressOf(view))
+        'etryViewE',
+        CuteMixin._addressOf(view),
+    )
     return BoundingVolumeComputeData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,7 +372,8 @@ class BoundingVolumeComputeData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::BoundingVolumeComputeData::BoundingVolumeComputeData()
     self._noteCreation(BoundingVolumeComputeData, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BoundingVolumeComputeData) -> None:
@@ -394,7 +397,8 @@ class BoundingVolumeComputeData(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::BoundingVolumeComputeData &other)
     self._noteCreation(BoundingVolumeComputeData, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore25BoundingVolumeComputeDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

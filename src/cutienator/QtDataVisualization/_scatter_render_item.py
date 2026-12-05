@@ -262,7 +262,8 @@ class ScatterRenderItem(AbstractRenderItem):
     """
     #  ScatterRenderItem::ScatterRenderItem()
     self._noteCreation(ScatterRenderItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN17ScatterRenderItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN17ScatterRenderItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ScatterRenderItem) -> None:
@@ -284,7 +285,8 @@ class ScatterRenderItem(AbstractRenderItem):
     #  ScatterRenderItem::ScatterRenderItem(const ScatterRenderItem &other)
     self._noteCreation(ScatterRenderItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN17ScatterRenderItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,7 +312,7 @@ class ScatterRenderItem(AbstractRenderItem):
 #  Qt's 'QList<ScatterRenderItem>': the list of ScatterRenderItem, which
 #  'QList[ScatterRenderItem]' gives. It is made here, so that there is one as
 #  soon as there can be a ScatterRenderItem. Qt has a name of its own for it.
-ScatterRenderItemArray = QList.createKind(
+ScatterRenderItemArray = QList.createSpecialization(
     ScatterRenderItem, 'value',
     name='ScatterRenderItemArray',
     make='ritual_list_make_ScatterRenderItem',

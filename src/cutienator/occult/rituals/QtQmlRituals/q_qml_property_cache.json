@@ -249,6 +249,7 @@
     ],
     "ritual_set_17QQmlPropertyCache21_jsFactoryMethodIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_get_17QQmlPropertyCache11_metaObject": ["address", "address"]
   }
 }

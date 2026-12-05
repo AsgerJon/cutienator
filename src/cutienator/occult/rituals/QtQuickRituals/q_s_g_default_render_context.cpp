@@ -1160,3 +1160,50 @@ void ritual_set_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates(
     QRhiResourceUpdateBatch *value) {
   self->m_glyphCacheResourceUpdates = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h>
+#include <QtQuick/6.12.0/QtQuick/private/qsgcurveglyphatlas_p.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QSet<QRhiTexture *>
+//      QSGDefaultRenderContext::m_pendingGlyphCacheTextures
+extern "C" Q_DECL_EXPORT
+QSet<QRhiTexture *> *ritual_get_23QSGDefaultRenderContext27m_pendingGlyphCacheTextures(
+    QSGDefaultRenderContext *self) {
+  return &self->m_pendingGlyphCacheTextures;
+}
+
+//  writes the data member QSet<QRhiTexture *>
+//      QSGDefaultRenderContext::m_pendingGlyphCacheTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext27m_pendingGlyphCacheTextures(
+    QSGDefaultRenderContext *self,
+    const QSet<QRhiTexture *> *value) {
+  self->m_pendingGlyphCacheTextures = *value;
+}
+
+//  reads the data member QHash<FontKey, QSGCurveGlyphAtlas *>
+//      QSGDefaultRenderContext::m_curveGlyphAtlases
+extern "C" Q_DECL_EXPORT
+QHash<QSGRenderContext::FontKey, QSGCurveGlyphAtlas *> *ritual_get_23QSGDefaultRenderContext19m_curveGlyphAtlases(
+    QSGDefaultRenderContext *self) {
+  return &self->m_curveGlyphAtlases;
+}
+
+//  writes the data member QHash<FontKey, QSGCurveGlyphAtlas *>
+//      QSGDefaultRenderContext::m_curveGlyphAtlases
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultRenderContext19m_curveGlyphAtlases(
+    QSGDefaultRenderContext *self,
+    const QHash<QSGRenderContext::FontKey, QSGCurveGlyphAtlas *> *value) {
+  self->m_curveGlyphAtlases = *value;
+}

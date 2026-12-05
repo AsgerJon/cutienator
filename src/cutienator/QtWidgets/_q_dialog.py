@@ -146,8 +146,9 @@ class QDialog(QWidget):
     """
     #  QString QDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN7QDialog2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN7QDialog2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,7 +402,8 @@ class QDialog(QWidget):
     self._noteCreation(QDialog, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN7QDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value))
+        self._addressOf(parent), f.value,
+    ))
 
   @overload(QDialogPrivate, QWidget)
   @overload(QDialogPrivate, NoneType)
@@ -439,7 +441,9 @@ class QDialog(QWidget):
     self._noteCreation(QDialog, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN7QDialogC1ER14QDialogPrivateP7QWidget6QFlagsIN2Qt10Window'
-        'TypeEE', self._addressOf(dd), self._addressOf(parent), f.value))
+        'TypeEE',
+        self._addressOf(dd), self._addressOf(parent), f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

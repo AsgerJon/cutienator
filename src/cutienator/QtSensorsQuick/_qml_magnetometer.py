@@ -128,7 +128,8 @@ class QmlMagnetometer(QmlSensor):
     #  QString QmlMagnetometer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN15QmlMagnetometer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +317,8 @@ class QmlMagnetometer(QmlSensor):
     #  QmlMagnetometer::QmlMagnetometer(QObject *parent)
     self._noteCreation(QmlMagnetometer, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN15QmlMagnetometerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

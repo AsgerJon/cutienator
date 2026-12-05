@@ -171,8 +171,9 @@ class QSettings(QObject):
     """
     #  QString QSettings::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QSettings2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN9QSettings2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(Format)
@@ -191,7 +192,8 @@ class QSettings(QObject):
     #  void QSettings::setDefaultFormat(Format format)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSettings16setDefaultFormatENS_6FormatE',
-        format.value)
+        format.value,
+    )
 
   @staticmethod
   def defaultFormat() -> Format:
@@ -209,7 +211,8 @@ class QSettings(QObject):
     """
     #  Format QSettings::defaultFormat()
     return QSettings.Format(Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QSettings13defaultFormatEv'))
+        'QtCore', 'ritual_ZN9QSettings13defaultFormatEv',
+    ))
 
   @staticmethod
   @overload(Format, Scope, str)
@@ -237,7 +240,8 @@ class QSettings(QObject):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QSettings7setPathENS_6FormatENS_5ScopeERK7QString',
-        format.value, scope.value, path)
+        format.value, scope.value, path,
+    )
 
   @staticmethod
   @overload(str, int, int)
@@ -294,8 +298,9 @@ class QSettings(QObject):
     return QSettings.Format(Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QSettings14registerFormatERK7QStringPFbR9QIODeviceR4QMap'
-        'IS0_8QVariantEEPFbS4_RKS7_EN2Qt15CaseSensitivityE', extension,
-        readFunc, writeFunc, caseSensitivity.value))
+        'IS0_8QVariantEEPFbS4_RKS7_EN2Qt15CaseSensitivityE',
+        extension, readFunc, writeFunc, caseSensitivity.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,7 +738,8 @@ class QSettings(QObject):
     #      &application, QObject *parent)
     self._noteCreation(QSettings, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSettingsC1ERK7QStringS2_P7QObject',
-        organization, application, self._addressOf(parent, 'QObject')))
+        organization, application, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Scope, str)
   @overload(Scope, str, str)
@@ -774,8 +780,9 @@ class QSettings(QObject):
     #      QString &application, QObject *parent)
     self._noteCreation(QSettings, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSettingsC1ENS_5ScopeERK7QStringS3_P7QObject',
-        scope.value, organization, application,
-        self._addressOf(parent, 'QObject')))
+        scope.value, organization, application, self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(Format, Scope, str)
   @overload(Format, Scope, str, str)
@@ -822,7 +829,8 @@ class QSettings(QObject):
         'QtCore',
         'ritual_ZN9QSettingsC1ENS_6FormatENS_5ScopeERK7QStringS4_P7QObject',
         format.value, scope.value, organization, application,
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, Format)
   @overload(str, Format, QObject)
@@ -857,7 +865,8 @@ class QSettings(QObject):
     #      *parent)
     self._noteCreation(QSettings, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSettingsC1ERK7QStringNS_6FormatEP7QObject',
-        fileName, format.value, self._addressOf(parent, 'QObject')))
+        fileName, format.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -879,7 +888,8 @@ class QSettings(QObject):
     #  QSettings::QSettings(QObject *parent)
     self._noteCreation(QSettings, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSettingsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Scope)
   @overload(Scope, QObject)
@@ -903,8 +913,9 @@ class QSettings(QObject):
     """
     #  QSettings::QSettings(Scope scope, QObject *parent)
     self._noteCreation(QSettings, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QSettingsC1ENS_5ScopeEP7QObject', scope.value,
-        self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN9QSettingsC1ENS_5ScopeEP7QObject',
+        scope.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

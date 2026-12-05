@@ -102,8 +102,9 @@ class QLoggingCategoryWithEnvironmentOverride(QLoggingCategory):
     chars = Rituals.callFrom(
         'QtCore',
         'ritual_ZN39QLoggingCategoryWithEnvironmentOverride16registerOverri'
-        'deEPKcS1_', CuteMixin._bytesOf(categoryName),
-        CuteMixin._bytesOf(environment))
+        'deEPKcS1_',
+        CuteMixin._bytesOf(categoryName), CuteMixin._bytesOf(environment),
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,7 +172,8 @@ class QLoggingCategoryWithEnvironmentOverride(QLoggingCategory):
         QLoggingCategoryWithEnvironmentOverride, lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN39QLoggingCategoryWithEnvironmentOverrideC1EPKcS1_',
-            self._bytesOf(category), self._bytesOf(env)))
+            self._bytesOf(category), self._bytesOf(env),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

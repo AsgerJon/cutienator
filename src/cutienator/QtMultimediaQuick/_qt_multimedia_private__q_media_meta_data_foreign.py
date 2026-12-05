@@ -143,7 +143,8 @@ class QMediaMetaDataForeign(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::QMediaMetaDataForeign::QMediaMetaDataForeign()
     self._noteCreation(QMediaMetaDataForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
-        'ritual_ZN19QtMultimediaPrivate21QMediaMetaDataForeignC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate21QMediaMetaDataForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMediaMetaDataForeign) -> None:
@@ -168,7 +169,8 @@ class QMediaMetaDataForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMediaMetaDataForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate21QMediaMetaDataForeignC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

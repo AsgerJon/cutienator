@@ -142,7 +142,8 @@ class QLineSeriesPrivate(QXYSeriesPrivate):
     #  QLineSeriesPrivate::QLineSeriesPrivate(QLineSeries *q)
     self._noteCreation(QLineSeriesPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN18QLineSeriesPrivateC1EP11QLineSeries',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

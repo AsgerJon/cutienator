@@ -156,7 +156,9 @@ class QGeoTileRequestManager(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGeoTileRequestManager, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN22QGeoTileRequestManagerC1EP12QGeoTiledMapP29QGeoTiledMap'
-        'pingManagerEngine', self._addressOf(map), self._addressOf(engine)))
+        'pingManagerEngine',
+        self._addressOf(map), self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

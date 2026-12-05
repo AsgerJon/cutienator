@@ -235,8 +235,9 @@ class QImageTextureGlyphCache(QTextureGlyphCache):
     self._noteCreation(QImageTextureGlyphCache, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN23QImageTextureGlyphCacheC1EN11QFontEngine11GlyphFormatER'
-        'K10QTransformRK6QColor', format.value, self._valueOf(matrix),
-        self._valueOf(color)))
+        'K10QTransformRK6QColor',
+        format.value, self._valueOf(matrix), self._valueOf(color),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QImageTextureGlyphCache) -> None:
@@ -259,7 +260,8 @@ class QImageTextureGlyphCache(QTextureGlyphCache):
     #      QImageTextureGlyphCache &other)
     self._noteCreation(QImageTextureGlyphCache, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN23QImageTextureGlyphCacheC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

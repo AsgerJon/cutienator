@@ -436,7 +436,8 @@ class QStyleOptionTabWidgetFrame(QQC2.QStyleOption):
     #  QQC2::QStyleOptionTabWidgetFrame::QStyleOptionTabWidgetFrame()
     self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
-        'ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1Ev'))
+        'ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTabWidgetFrame) -> None:
@@ -460,7 +461,8 @@ class QStyleOptionTabWidgetFrame(QQC2.QStyleOption):
     self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -482,7 +484,9 @@ class QStyleOptionTabWidgetFrame(QQC2.QStyleOption):
     #      version)
     self._noteCreation(QStyleOptionTabWidgetFrame, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
-        'ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1Ei', version))
+        'ritual_ZN4QQC226QStyleOptionTabWidgetFrameC1Ei',
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

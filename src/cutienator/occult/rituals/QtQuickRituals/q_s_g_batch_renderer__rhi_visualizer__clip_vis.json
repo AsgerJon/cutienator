@@ -47,6 +47,9 @@
     ],
     "ritual_set_16QSGBatchRenderer13RhiVisualizer7ClipVis3srb": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVisD1Ev": [
+      "nothing", "address"
     ]
   }
 }

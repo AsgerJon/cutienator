@@ -262,7 +262,8 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlInstantiationInterrupt::QQmlInstantiationInterrupt()
     self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN26QQmlInstantiationInterruptC1Ev'))
+        'QtQml', 'ritual_ZN26QQmlInstantiationInterruptC1Ev',
+    ))
 
   @overload(QDeadlineTimer)
   def __init__(self, deadline: QDeadlineTimer) -> None:
@@ -285,7 +286,8 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
     #      deadline)
     self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN26QQmlInstantiationInterruptC1E14QDeadlineTimer',
-        self._valueOf(deadline)))
+        self._valueOf(deadline),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlInstantiationInterrupt) -> None:
@@ -308,7 +310,8 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
     #      QQmlInstantiationInterrupt &other)
     self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN26QQmlInstantiationInterruptC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int, QDeadlineTimer)
   @overload(NoneType, QDeadlineTimer)
@@ -342,7 +345,9 @@ class QQmlInstantiationInterrupt(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlInstantiationInterrupt, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN26QQmlInstantiationInterruptC1EPSt6atomicIbE14QDeadlineTi'
-        'mer', runWhile, self._valueOf(deadline)))
+        'mer',
+        runWhile, self._valueOf(deadline),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QAbstractDynamicMetaObject, QList
+from ..QtCore import QAbstractDynamicMetaObject, QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,8 +54,8 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   'parentModelIndex', 'modelIndex', 'canFetchMore', 'fetchMore'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's VDMAbstractItemModelDataType that Python
-  can read are attributes, 7 in all: 'prototype', 'propertyRoles',
-  'watchedRoleIds', 'watchedRoles', 'model', 'propertyOffset',
+  can read are attributes, 8 in all: 'prototype', 'propertyRoles',
+  'watchedRoleIds', 'watchedRoles', 'roleNames', 'model', 'propertyOffset',
   'signalOffset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -125,6 +125,7 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   propertyRoles = Field()
   watchedRoleIds = Field()
   watchedRoles = Field()
+  roleNames = Field()
   model = Field()
   propertyOffset = Field()
   signalOffset = Field()
@@ -199,6 +200,23 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
     )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteInside(address, self)
+
+  @roleNames.GET
+  def _getRoleNames(self) -> QHash[QByteArray, int]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, int>
+    VDMAbstractItemModelDataType::roleNames' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    VDMAbstractItemModelDataType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QByteArray, int>
+    #      VDMAbstractItemModelDataType::roleNames
+    address = self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType9roleNames',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, int]._cuteInside(address, self)
 
   @model.GET
   def _getModel(self) -> Optional[QQmlAdaptorModel]:
@@ -446,6 +464,25 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
     #      VDMAbstractItemModelDataType::watchedRoles
     self.uglySide.call(
         'ritual_set_28VDMAbstractItemModelDataType12watchedRoles',
+        self._valueOf(value),
+    )
+
+  @roleNames.SET
+  def _setRoleNames(self, value: QHash[QByteArray, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, int>
+    VDMAbstractItemModelDataType::roleNames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, int](value)
+    if not isinstance(value, QHash[QByteArray, int]):
+      raise TypeException('roleNames', value, QHash[QByteArray, int])
+    #  writes the data member QHash<QByteArray, int>
+    #      VDMAbstractItemModelDataType::roleNames
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType9roleNames',
         self._valueOf(value),
     )
 

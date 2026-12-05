@@ -126,7 +126,8 @@ class QDebugMessageService(QQmlDebugService):
     #  QString QDebugMessageService::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN20QDebugMessageService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,8 +234,9 @@ class QDebugMessageService(QQmlDebugService):
     #  QDebugMessageService::QDebugMessageService(float version, QObject
     #      *parent)
     self._noteCreation(QDebugMessageService, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QDebugMessageServiceC1EfP7QObject', version,
-        self._addressOf(parent, 'QObject')))
+        'QtQml', 'ritual_ZN20QDebugMessageServiceC1EfP7QObject',
+        version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

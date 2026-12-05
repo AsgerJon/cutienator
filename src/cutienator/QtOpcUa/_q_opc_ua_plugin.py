@@ -13,7 +13,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QMap, QMultiHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -121,7 +121,8 @@ class QOpcUaPlugin(QObject):
     #  QString QOpcUaPlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN12QOpcUaPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,7 +146,7 @@ class QOpcUaPlugin(QObject):
           ('_ZN12QOpcUaPlugin12createClientERK4QMapI7QString8QVariantE',
            ('address', 'address', 'QtOpcUa:QOpcUaClient'),
            (
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
   }
@@ -216,7 +217,8 @@ class QOpcUaPlugin(QObject):
     #  QOpcUaPlugin::QOpcUaPlugin(QObject *parent)
     self._noteCreation(QOpcUaPlugin, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN12QOpcUaPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,3 +269,19 @@ class QOpcUaPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
+
+
+#  Qt's 'QMultiHash<QString, QOpcUaPlugin *>', which 'QMultiHash[str,
+#  QOpcUaPlugin]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+QMultiHash.createSpecialization(
+    str, QOpcUaPlugin, 'address',
+    make='ritual_map_make_QMultiHash_QString_QOpcUaPlugin_ptr',
+    put='ritual_map_put_QMultiHash_QString_QOpcUaPlugin_ptr',
+    size='ritual_map_size_QMultiHash_QString_QOpcUaPlugin_ptr',
+    key='ritual_map_key_QMultiHash_QString_QOpcUaPlugin_ptr',
+    value='ritual_map_value_QMultiHash_QString_QOpcUaPlugin_ptr',
+    has='ritual_map_has_QMultiHash_QString_QOpcUaPlugin_ptr',
+    get='ritual_map_get_QMultiHash_QString_QOpcUaPlugin_ptr',
+    drop='ritual_map_drop_QMultiHash_QString_QOpcUaPlugin_ptr',
+)

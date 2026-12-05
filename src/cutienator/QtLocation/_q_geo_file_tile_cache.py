@@ -162,7 +162,8 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     #  QString QGeoFileTileCache::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QGeoFileTileCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QGeoCachedTileDisk)
@@ -186,7 +187,9 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QGeoFileTileCache18evictFromDiskCacheEP18QGeoCachedTile'
-        'Disk', CuteMixin._addressOf(td))
+        'Disk',
+        CuteMixin._addressOf(td),
+    )
 
   @staticmethod
   @overload(int)
@@ -211,7 +214,9 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QGeoFileTileCache20evictFromMemoryCacheEP20QGeoCachedTi'
-        'leMemory', tm)
+        'leMemory',
+        tm,
+    )
 
   @staticmethod
   @overload(QGeoTileSpec, str, str)
@@ -252,7 +257,9 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QGeoFileTileCache25tileSpecToFilenameDefaultERK12QGeoTi'
-        'leSpecRK7QStringS5_', CuteMixin._valueOf(spec), format, directory)
+        'leSpecRK7QStringS5_',
+        CuteMixin._valueOf(spec), format, directory,
+    )
 
   @staticmethod
   @overload(str)
@@ -281,7 +288,8 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN17QGeoFileTileCache25filenameToTileSpecDefaultERK7QString',
-        filename)
+        filename,
+    )
     from . import QGeoTileSpec
     return QGeoTileSpec._cuteOwning(address)
 
@@ -1089,7 +1097,8 @@ class QGeoFileTileCache(QAbstractGeoTileCache):
     #      *parent)
     self._noteCreation(QGeoFileTileCache, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QGeoFileTileCacheC1ERK7QStringP7QObject',
-        directory, self._addressOf(parent, 'QObject')))
+        directory, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

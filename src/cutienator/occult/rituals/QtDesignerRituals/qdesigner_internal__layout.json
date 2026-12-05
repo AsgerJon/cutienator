@@ -132,6 +132,12 @@
     "ritual_get_18qdesigner_internal6Layout9m_isBreak": ["bool", "address"],
     "ritual_own_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal6Layout12m_geometries": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal6Layout12m_geometries": [
+      "nothing", "address", "address"
     ]
   }
 }

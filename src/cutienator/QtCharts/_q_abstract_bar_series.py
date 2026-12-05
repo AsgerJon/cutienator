@@ -149,7 +149,8 @@ class QAbstractBarSeries(QAbstractSeries):
     #  QString QAbstractBarSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN18QAbstractBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,7 +483,9 @@ class QAbstractBarSeries(QAbstractSeries):
     self._noteCreation(QAbstractBarSeries, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN18QAbstractBarSeriesC1ER25QAbstractBarSeriesPrivateP7QObj'
-        'ect', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

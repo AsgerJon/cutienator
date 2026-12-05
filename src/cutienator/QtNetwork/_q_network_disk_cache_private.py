@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QAbstractNetworkCachePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,9 +56,9 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   Python can call so far, 6 names in all: 'uniqueFileName', 'cacheFileName',
   'removeFile', 'storeItem', 'prepareLayout', 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QNetworkDiskCachePrivate that Python can read are attributes, 4 in all:
-  'cacheDirectory', 'dataDirectory', 'maximumCacheSize', 'currentCacheSize';
-  see the section 'NAMESPACE'.
+  QNetworkDiskCachePrivate that Python can read are attributes, 5 in all:
+  'cacheDirectory', 'dataDirectory', 'maximumCacheSize', 'currentCacheSize',
+  'inserting'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,7 +119,8 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN24QNetworkDiskCachePrivate14uniqueFileNameERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +149,7 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   dataDirectory = Field()
   maximumCacheSize = Field()
   currentCacheSize = Field()
+  inserting = Field()
 
   #  Virtual Variables
 
@@ -198,6 +201,22 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
     return self.uglySide.call(
         'ritual_get_24QNetworkDiskCachePrivate16currentCacheSize',
     )
+
+  @inserting.GET
+  def _getInserting(self) -> QHash[QIODevice, QCacheItem]:
+    """
+    Reads Qt's data member 'QHash<QIODevice *, QCacheItem *>
+    QNetworkDiskCachePrivate::inserting' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QNetworkDiskCachePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QIODevice *, QCacheItem *>
+    #      QNetworkDiskCachePrivate::inserting
+    address = self.uglySide.call(
+        'ritual_get_24QNetworkDiskCachePrivate9inserting',
+    )
+    from . import QCacheItem
+    return QHash[QIODevice, QCacheItem]._cuteInside(address, self)
 
   @overload(QUrl)
   def cacheFileName(self, url: QUrl) -> str:
@@ -289,6 +308,25 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
         'ritual_set_24QNetworkDiskCachePrivate16currentCacheSize', value,
     )
 
+  @inserting.SET
+  def _setInserting(self, value: QHash[QIODevice, QCacheItem]) -> None:
+    """
+    Writes Qt's data member 'QHash<QIODevice *, QCacheItem *>
+    QNetworkDiskCachePrivate::inserting'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QCacheItem
+    if isinstance(value, (list, tuple)):
+      value = QHash[QIODevice, QCacheItem](value)
+    if not isinstance(value, QHash[QIODevice, QCacheItem]):
+      raise TypeException('inserting', value, QHash[QIODevice, QCacheItem])
+    #  writes the data member QHash<QIODevice *, QCacheItem *>
+    #      QNetworkDiskCachePrivate::inserting
+    self.uglySide.call(
+        'ritual_set_24QNetworkDiskCachePrivate9inserting',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,7 +351,8 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
     """
     #  QNetworkDiskCachePrivate::QNetworkDiskCachePrivate()
     self._noteCreation(QNetworkDiskCachePrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN24QNetworkDiskCachePrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN24QNetworkDiskCachePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

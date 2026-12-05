@@ -136,8 +136,9 @@ class QQuickPaddedRectangle(QQuickRectangle):
     #  QString QQuickPaddedRectangle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Impl',
-        'ritual_ZN21QQuickPaddedRectangle2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN21QQuickPaddedRectangle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -694,7 +695,8 @@ class QQuickPaddedRectangle(QQuickRectangle):
     self._noteCreation(QQuickPaddedRectangle, lambda: Rituals.callFrom(
         'QtQuickControls2Impl',
         'ritual_ZN21QQuickPaddedRectangleC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

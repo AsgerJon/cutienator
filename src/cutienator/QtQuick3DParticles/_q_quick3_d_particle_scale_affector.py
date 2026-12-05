@@ -158,7 +158,8 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN29QQuick3DParticleScaleAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,7 +578,8 @@ class QQuick3DParticleScaleAffector(QQuick3DParticleAffector):
         QQuick3DParticleScaleAffector, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN29QQuick3DParticleScaleAffectorC1EP12QQuick3DNode',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

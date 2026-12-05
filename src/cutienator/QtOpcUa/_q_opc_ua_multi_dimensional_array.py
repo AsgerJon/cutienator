@@ -367,7 +367,8 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray()
     self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1Ev'))
+        'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaMultiDimensionalArray) -> None:
@@ -390,7 +391,8 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     #      QOpcUaMultiDimensionalArray &other)
     self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QList[QVariant], QList['quint32'])
   def __init__(
@@ -425,7 +427,9 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListI8QVariantERKS0_I'
-        'jE', self._valueOf(valueArray), self._valueOf(arrayDimensions)))
+        'jE',
+        self._valueOf(valueArray), self._valueOf(arrayDimensions),
+    ))
 
   @overload(QList['quint32'])
   def __init__(self, arrayDimensions: QList['quint32']) -> None:
@@ -449,7 +453,8 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     #      QList<quint32> &arrayDimensions)
     self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListIjE',
-        self._valueOf(arrayDimensions)))
+        self._valueOf(arrayDimensions),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

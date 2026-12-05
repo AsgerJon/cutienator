@@ -71,6 +71,14 @@
     "ritual_get_9QCContext17customMatrixValid": ["bool", "address"],
     "ritual_set_9QCContext17customMatrixValid": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_9QCContext15cachedFillPaths": ["address", "address"],
+    "ritual_set_9QCContext15cachedFillPaths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QCContext17cachedStrokePaths": ["address", "address"],
+    "ritual_set_9QCContext17cachedStrokePaths": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -98,7 +98,8 @@ class KeyboardDeviceManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::KeyboardDeviceManager::KeyboardDeviceManager()
     self._noteCreation(KeyboardDeviceManager, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input21KeyboardDeviceManagerC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input21KeyboardDeviceManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -144,7 +144,8 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
     #  QString QQuickPropertyAction::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickPropertyAction2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,7 +390,8 @@ class QQuickPropertyAction(QQuickAbstractAnimation):
     #  QQuickPropertyAction::QQuickPropertyAction(QObject *parent)
     self._noteCreation(QQuickPropertyAction, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickPropertyActionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -259,7 +259,8 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QHostInfoPrivate::QHostInfoPrivate()
     self._noteCreation(QHostInfoPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN16QHostInfoPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN16QHostInfoPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHostInfoPrivate) -> None:
@@ -280,7 +281,8 @@ class QHostInfoPrivate(CuteMixin, metaclass=MetaCute):
     #  QHostInfoPrivate::QHostInfoPrivate(const QHostInfoPrivate &other)
     self._noteCreation(QHostInfoPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN16QHostInfoPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

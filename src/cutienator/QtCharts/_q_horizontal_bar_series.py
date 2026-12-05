@@ -120,7 +120,8 @@ class QHorizontalBarSeries(QAbstractBarSeries):
     #  QString QHorizontalBarSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QHorizontalBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +228,8 @@ class QHorizontalBarSeries(QAbstractBarSeries):
     #  QHorizontalBarSeries::QHorizontalBarSeries(QObject *parent)
     self._noteCreation(QHorizontalBarSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QHorizontalBarSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

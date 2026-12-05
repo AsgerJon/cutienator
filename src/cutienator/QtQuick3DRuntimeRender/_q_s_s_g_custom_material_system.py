@@ -302,7 +302,8 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGCustomMaterialSystem::QSSGCustomMaterialSystem()
     self._noteCreation(QSSGCustomMaterialSystem, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGCustomMaterialSystemC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGCustomMaterialSystemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -70,3 +70,45 @@ void ritual_set_22QSSGBakedLightingModel11renderables(
     const QList<QSSGRenderableObjectHandle> *value) {
   self->renderables = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSSGBakedLightingModel>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGBakedLightingModel> *ritual_list_make_QSSGBakedLightingModel() {
+  return new QList<QSSGBakedLightingModel>();
+}
+
+//  void QList<QSSGBakedLightingModel>::append(const QSSGBakedLightingModel
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGBakedLightingModel(
+    QList<QSSGBakedLightingModel> *self,
+    const QSSGBakedLightingModel *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGBakedLightingModel>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGBakedLightingModel(
+    const QList<QSSGBakedLightingModel> *self) {
+  return self->size();
+}
+
+//  const QSSGBakedLightingModel &QList<QSSGBakedLightingModel>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QSSGBakedLightingModel *ritual_list_at_QSSGBakedLightingModel(
+    const QList<QSSGBakedLightingModel> *self,
+    long long index) {
+  return new QSSGBakedLightingModel(self->at(index));
+}
+
+//  QList<QSSGBakedLightingModel>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGBakedLightingModel(
+    QList<QSSGBakedLightingModel> *self) {
+  delete self;
+}

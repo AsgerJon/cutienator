@@ -97,7 +97,8 @@ class QmlContext(QV4.ExecutionContext):
     """
     #  const QV4::VTable *QV4::QmlContext::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV410QmlContext12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV410QmlContext12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -132,7 +133,8 @@ class QmlContext(QV4.ExecutionContext):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410QmlContext20defaultInternalClassEPNS_10EngineBaseE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

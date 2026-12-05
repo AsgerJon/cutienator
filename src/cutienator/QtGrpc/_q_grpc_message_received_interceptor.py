@@ -132,7 +132,8 @@ class QGrpcMessageReceivedInterceptor(CuteMixin, metaclass=MetaCute):
     #  QGrpcMessageReceivedInterceptor::QGrpcMessageReceivedInterceptor()
     self._noteCreation(
         QGrpcMessageReceivedInterceptor, lambda: Rituals.callFrom(
-            'QtGrpc', 'ritual_ZN31QGrpcMessageReceivedInterceptorC1Ev'))
+            'QtGrpc', 'ritual_ZN31QGrpcMessageReceivedInterceptorC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

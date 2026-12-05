@@ -517,3 +517,26 @@ void ritual_set_18qdesigner_internal20QDesignerFormBuilder12m_mainWidget(
     bool value) {
   self->m_mainWidget = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+
+//  reads the data member WidgetSet
+//      qdesigner_internal::QDesignerFormBuilder::m_customWidgetsWithScript
+extern "C" Q_DECL_EXPORT
+QSet<QWidget *> *ritual_get_18qdesigner_internal20QDesignerFormBuilder25m_customWidgetsWithScript(
+    qdesigner_internal::QDesignerFormBuilder *self) {
+  return &self->m_customWidgetsWithScript;
+}
+
+//  writes the data member WidgetSet
+//      qdesigner_internal::QDesignerFormBuilder::m_customWidgetsWithScript
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20QDesignerFormBuilder25m_customWidgetsWithScript(
+    qdesigner_internal::QDesignerFormBuilder *self,
+    const QSet<QWidget *> *value) {
+  self->m_customWidgetsWithScript = *value;
+}

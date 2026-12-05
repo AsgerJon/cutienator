@@ -202,7 +202,8 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTileRules, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC210QTileRulesC1EN2Qt8TileRuleES2_',
-        horizontalRule.value, verticalRule.value))
+        horizontalRule.value, verticalRule.value,
+    ))
 
   @overload()
   @overload(Qt.TileRule)
@@ -223,7 +224,8 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
     #  QQC2::QTileRules::QTileRules(Qt::TileRule rule)
     self._noteCreation(QTileRules, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC210QTileRulesC1EN2Qt8TileRuleE',
-        rule.value))
+        rule.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTileRules) -> None:
@@ -243,7 +245,8 @@ class QTileRules(CuteMixin, metaclass=MetaCute):
     #  QQC2::QTileRules::QTileRules(const QQC2::QTileRules &other)
     self._noteCreation(QTileRules, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC210QTileRulesC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

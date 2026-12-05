@@ -90,7 +90,7 @@ class QWebEnginePage(QObject):
   -----------
 
   Every function of Qt's QWebEnginePage that has a ritual and that Python can
-  call so far, 104 names in all: 'metaObject', 'tr', 'history',
+  call so far, 105 names in all: 'metaObject', 'tr', 'history',
   'hasSelection', 'selectedText', 'profile', 'action', 'triggerAction',
   'replaceMisspelledWord', 'event', 'setFeaturePermission', 'isLoading',
   'load', 'download', 'setHtml', 'setContent', 'title', 'setUrl', 'url',
@@ -119,8 +119,8 @@ class QWebEnginePage(QObject):
   'recommendedStateChanged', 'findTextFinished', '_q_aboutToDelete',
   'webAuthUxRequested', 'createWindow', 'chooseFiles', 'javaScriptAlert',
   'javaScriptConfirm', 'javaScriptPrompt', 'javaScriptConsoleMessage',
-  'acceptNavigationRequest', 'd_func', 'runJavaScriptImpl'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'acceptNavigationRequest', 'd_func', 'runJavaScriptImpl', 'printToPdfImpl'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,17 +141,21 @@ class QWebEnginePage(QObject):
   - Qt's 'void QWebEnginePage::toPlainText(const std::function<void (const
     QString &)> &resultCallback) const': names 'std::function<void (const
     QString &)>', which has no cute class yet.
-  - Qt's 'void QWebEnginePage::printToPdf(const std::function<void (const
-    QByteArray &)> &resultCallback, const QPageLayout &layout, const
-    QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
-    which has no cute class yet.
+  - Qt's 'void QWebEnginePage::runJavaScript(const QString &script,
+    std::nullptr_t a1)': takes in Python what 'void
+    QWebEnginePage::runJavaScript(const QString &scriptSource, quint32
+    worldId)' takes.
+  - Qt's 'void QWebEnginePage::runJavaScript(const QString &script, quint32
+    worldId, std::nullptr_t a2)': takes in Python what 'void
+    QWebEnginePage::runJavaScript(const QString &scriptSource, quint32
+    worldId)' takes.
   - Qt's 'const QWebEnginePagePrivate *QWebEnginePage::d_func() const': takes
     in Python what 'QWebEnginePagePrivate *QWebEnginePage::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  6 of the 121 functions Qt declares: 2 not a gap; 2 a template; 2 forbidden.
+  7 of the 125 functions Qt declares: 3 a template; 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -382,7 +386,8 @@ class QWebEnginePage(QObject):
     #  QString QWebEnginePage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN14QWebEnginePage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1319,7 +1324,8 @@ class QWebEnginePage(QObject):
     self._noteCreation(QWebEnginePage, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN14QWebEnginePageC1EP17QWebEngineProfileP7QObject',
-        self._addressOf(profile), self._addressOf(parent, 'QObject')))
+        self._addressOf(profile), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -1341,7 +1347,8 @@ class QWebEnginePage(QObject):
     #  QWebEnginePage::QWebEnginePage(QObject *parent)
     self._noteCreation(QWebEnginePage, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN14QWebEnginePageC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1607,6 +1614,42 @@ class QWebEnginePage(QObject):
         'ritual_ZN14QWebEnginePage10printToPdfERK7QStringRK11QPageLayoutRK1'
         '1QPageRanges',
         filePath, self._valueOf(layout), self._valueOf(ranges),
+    )
+
+  @overload(QPageLayout)
+  @overload(QPageLayout, QPageRanges)
+  def printToPdf(
+      self,
+      layout: QPageLayout,
+      ranges: Optional[QPageRanges] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QWebEnginePage::printToPdf(std::nullptr_t a0, const
+    QPageLayout &layout, const QPageRanges &ranges)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#printToPdf
+
+    Parameters
+    ----------
+
+    layout : QPageLayout
+      Passed on as a value: Qt reads the C++ QPageLayout, which stays
+      Python's own.
+
+    ranges : Optional[QPageRanges]
+      Passed on as a value: Qt reads the C++ QPageRanges, which stays
+      Python's own. May be left out, as in Qt: a new 'QPageRanges()' is then
+      passed on.
+    """
+    #  void QWebEnginePage::printToPdf(std::nullptr_t a0, const QPageLayout
+    #      &layout, const QPageRanges &ranges)
+    if ranges is None:
+      from ..QtGui import QPageRanges
+      ranges = QPageRanges()
+    self.uglySide.call(
+        'ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRa'
+        'nges',
+        self._valueOf(layout), self._valueOf(ranges),
     )
 
   def mainFrame(self) -> QWebEngineFrame:
@@ -2921,6 +2964,45 @@ class QWebEnginePage(QObject):
         'te15QSlotObjectBaseE',
         scriptSource, worldId, self._addressOf(callback,
         'QtPrivate::QSlotObjectBase'),
+    )
+
+  @overload(WAIT['QtPrivate.QSlotObjectBase'], QPageLayout, QPageRanges)
+  @overload(NoneType, QPageLayout, QPageRanges)
+  def printToPdfImpl(
+      self,
+      callback: Optional[QtPrivate.QSlotObjectBase],
+      layout: QPageLayout,
+      ranges: QPageRanges,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QWebEnginePage::printToPdfImpl(QtPrivate::QSlotObjectBase *callback,
+    const QPageLayout &layout, const QPageRanges &ranges)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebenginepage.html#printToPdfImpl
+
+    Parameters
+    ----------
+
+    callback : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    layout : QPageLayout
+      Passed on as a value: Qt reads the C++ QPageLayout, which stays
+      Python's own.
+
+    ranges : QPageRanges
+      Passed on as a value: Qt reads the C++ QPageRanges, which stays
+      Python's own.
+    """
+    #  void QWebEnginePage::printToPdfImpl(QtPrivate::QSlotObjectBase
+    #      *callback, const QPageLayout &layout, const QPageRanges &ranges)
+    self.uglySide.call(
+        'ritual_ZN14QWebEnginePage14printToPdfImplEPN9QtPrivate15QSlotObjec'
+        'tBaseERK11QPageLayoutRK11QPageRanges',
+        self._addressOf(callback, 'QtPrivate::QSlotObjectBase'),
+        self._valueOf(layout), self._valueOf(ranges),
     )
 
   @staticmethod

@@ -105,7 +105,8 @@ class RegExpObject(QV4.Object):
     """
     #  const QV4::VTable *QV4::RegExpObject::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412RegExpObject12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV412RegExpObject12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -140,7 +141,9 @@ class RegExpObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412RegExpObject20defaultInternalClassEPNS_10EngineBase'
-        'E', CuteMixin._addressOf(e))
+        'E',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -175,7 +178,9 @@ class RegExpObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412RegExpObject16defaultPrototypeEPNS_15ExecutionEngin'
-        'eE', CuteMixin._addressOf(e))
+        'eE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

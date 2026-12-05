@@ -311,7 +311,8 @@ class ArgumentList(QQmlJS.AST.Node):
     self._noteCreation(ArgumentList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12ArgumentListC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e)))
+        self._addressOf(pool), self._addressOf(e),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.ExpressionNode'],
@@ -359,8 +360,8 @@ class ArgumentList(QQmlJS.AST.Node):
     self._noteCreation(ArgumentList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12ArgumentListC1EPS1_PNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(e)))
+        self._addressOf(pool), self._addressOf(previous), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

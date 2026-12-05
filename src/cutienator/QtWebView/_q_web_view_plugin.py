@@ -127,7 +127,8 @@ class QWebViewPlugin(QObject):
     #  QString QWebViewPlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebView', 'ritual_ZN14QWebViewPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,7 +270,8 @@ class QWebViewPlugin(QObject):
     #  QWebViewPlugin::QWebViewPlugin(QObject *parent)
     self._noteCreation(QWebViewPlugin, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN14QWebViewPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

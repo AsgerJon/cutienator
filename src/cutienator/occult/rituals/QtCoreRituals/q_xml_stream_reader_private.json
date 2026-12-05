@@ -461,6 +461,15 @@
     ],
     "ritual_ZN23QXmlStreamReaderPrivate15fastScanNMTOKENEv": [
       "long long", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate22appendDataWithEncodingERK10QByteArrayN16QStringConverter8EncodingE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate12fastScanNameEPNS_5ValueE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate7setTypeEN16QXmlStreamReader9TokenTypeE": [
+      "nothing", "address", "address"
     ]
   }
 }

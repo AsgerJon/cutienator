@@ -633,7 +633,8 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiColorAttachment::QRhiColorAttachment()
     self._noteCreation(QRhiColorAttachment, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QRhiColorAttachmentC1Ev'))
+        'QtGui', 'ritual_ZN19QRhiColorAttachmentC1Ev',
+    ))
 
   @overload(QRhiTexture)
   @overload(NoneType)
@@ -656,7 +657,8 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     #  QRhiColorAttachment::QRhiColorAttachment(QRhiTexture *texture)
     self._noteCreation(QRhiColorAttachment, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRhiColorAttachmentC1EP11QRhiTexture',
-        self._addressOf(texture)))
+        self._addressOf(texture),
+    ))
 
   @overload(QRhiRenderBuffer)
   def __init__(self, renderBuffer: Optional[QRhiRenderBuffer]) -> None:
@@ -679,7 +681,8 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     #      *renderBuffer)
     self._noteCreation(QRhiColorAttachment, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRhiColorAttachmentC1EP16QRhiRenderBuffer',
-        self._addressOf(renderBuffer)))
+        self._addressOf(renderBuffer),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiColorAttachment) -> None:
@@ -702,7 +705,8 @@ class QRhiColorAttachment(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QRhiColorAttachment, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRhiColorAttachmentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -409,7 +409,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
             lambda: Rituals.callFrom(
                 'QtQuick3DRuntimeRender',
                 'ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndices12Im'
-                'ageIndicesC1Ev'))
+                'ageIndicesC1Ev',
+            ))
 
       @overload(THIS)
       def __init__(
@@ -443,7 +444,9 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
             lambda: Rituals.callFrom(
                 'QtQuick3DRuntimeRender',
                 'ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndices12Im'
-                'ageIndicesC1ERKS1_', self._valueOf(other)))
+                'ageIndicesC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2054,7 +2057,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
           QSSGRhiShaderPipeline.CommonUniformIndices,
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndicesC1Ev'))
+              'ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndicesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -2086,7 +2090,9 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndicesC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2381,7 +2387,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGRhiShaderPipeline.InstanceLocations, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN21QSSGRhiShaderPipeline17InstanceLocationsC1Ev'))
+              'ritual_ZN21QSSGRhiShaderPipeline17InstanceLocationsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -2410,7 +2417,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
           QSSGRhiShaderPipeline.InstanceLocations, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN21QSSGRhiShaderPipeline17InstanceLocationsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3972,7 +3980,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRhiShaderPipeline, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRhiShaderPipelineC1ER14QSSGRhiContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

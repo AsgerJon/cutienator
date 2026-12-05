@@ -148,6 +148,9 @@
     ],
     "ritual_own_ZN23ScatterItemModelHandler17handleDataChangedERK11QModelIndexS2_RK5QListIiE": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN23ScatterItemModelHandler21modelPosToScatterItemEiiR16QScatterDataItem": [
+      "nothing", "address", "int", "int", "address"
     ]
   }
 }

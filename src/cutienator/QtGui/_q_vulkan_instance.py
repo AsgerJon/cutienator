@@ -431,7 +431,8 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
     """
     #  QVulkanInstance::QVulkanInstance()
     self._noteCreation(QVulkanInstance, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QVulkanInstanceC1Ev'))
+        'QtGui', 'ritual_ZN15QVulkanInstanceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

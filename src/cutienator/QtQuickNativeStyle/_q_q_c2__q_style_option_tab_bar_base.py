@@ -305,7 +305,8 @@ class QStyleOptionTabBarBase(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionTabBarBase::QStyleOptionTabBarBase()
     self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC222QStyleOptionTabBarBaseC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC222QStyleOptionTabBarBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTabBarBase) -> None:
@@ -329,7 +330,8 @@ class QStyleOptionTabBarBase(QQC2.QStyleOption):
     self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC222QStyleOptionTabBarBaseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -350,7 +352,8 @@ class QStyleOptionTabBarBase(QQC2.QStyleOption):
     #  QQC2::QStyleOptionTabBarBase::QStyleOptionTabBarBase(int version)
     self._noteCreation(QStyleOptionTabBarBase, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC222QStyleOptionTabBarBaseC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

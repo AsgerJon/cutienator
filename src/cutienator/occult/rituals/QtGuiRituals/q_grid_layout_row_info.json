@@ -17,6 +17,9 @@
     "ritual_get_18QGridLayoutRowInfo5boxes": ["address", "address"],
     "ritual_set_18QGridLayoutRowInfo5boxes": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18QGridLayoutRowInfo18insertOrRemoveRowsEii": [
+      "nothing", "address", "int", "int"
     ]
   }
 }

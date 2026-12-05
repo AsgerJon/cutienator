@@ -244,7 +244,8 @@ class ShaderManagerShader(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::ShaderManagerShader::ShaderManagerShader()
     self._noteCreation(ShaderManagerShader, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ShaderManagerShader) -> None:
@@ -269,7 +270,8 @@ class ShaderManagerShader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ShaderManagerShader, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN16QSGBatchRenderer19ShaderManagerShaderC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,6 +130,8 @@
     ],
     "ritual_own_ZN12QQmlDataBlob18dependencyCompleteERK14QQmlRefPointerIS_E": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_12QQmlDataBlob6m_data": ["address", "address"],
+    "ritual_set_12QQmlDataBlob6m_data": ["nothing", "address", "address"]
   }
 }

@@ -428,3 +428,79 @@ void ritual_set_21QGnomePortalInterface9m_version(
 
 #endif  // QT_CONFIG(dbus)
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(dbus)
+
+//  reads the data member std::optional<Qt::ColorScheme>
+//      QGnomePortalInterface::m_colorScheme
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_21QGnomePortalInterface13m_colorScheme(
+    QGnomePortalInterface *self) {
+  static thread_local long long held;
+  return [](const std::optional<Qt::ColorScheme> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_colorScheme);
+}
+
+//  writes the data member std::optional<Qt::ColorScheme>
+//      QGnomePortalInterface::m_colorScheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGnomePortalInterface13m_colorScheme(
+    QGnomePortalInterface *self,
+    const long long *value) {
+  self->m_colorScheme = value ? std::optional<Qt::ColorScheme>(static_cast<Qt::ColorScheme>(*value)) : std::optional<Qt::ColorScheme>();
+}
+
+//  reads the data member std::optional<Qt::ContrastPreference>
+//      QGnomePortalInterface::m_contrast
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_21QGnomePortalInterface10m_contrast(
+    QGnomePortalInterface *self) {
+  static thread_local long long held;
+  return [](const std::optional<Qt::ContrastPreference> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_contrast);
+}
+
+//  writes the data member std::optional<Qt::ContrastPreference>
+//      QGnomePortalInterface::m_contrast
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGnomePortalInterface10m_contrast(
+    QGnomePortalInterface *self,
+    const long long *value) {
+  self->m_contrast = value ? std::optional<Qt::ContrastPreference>(static_cast<Qt::ContrastPreference>(*value)) : std::optional<Qt::ContrastPreference>();
+}
+
+//  reads the data member std::optional<Qt::MotionPreference>
+//      QGnomePortalInterface::m_motion
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_21QGnomePortalInterface8m_motion(
+    QGnomePortalInterface *self) {
+  static thread_local long long held;
+  return [](const std::optional<Qt::MotionPreference> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_motion);
+}
+
+//  writes the data member std::optional<Qt::MotionPreference>
+//      QGnomePortalInterface::m_motion
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGnomePortalInterface8m_motion(
+    QGnomePortalInterface *self,
+    const long long *value) {
+  self->m_motion = value ? std::optional<Qt::MotionPreference>(static_cast<Qt::MotionPreference>(*value)) : std::optional<Qt::MotionPreference>();
+}
+
+#endif  // QT_CONFIG(dbus)
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

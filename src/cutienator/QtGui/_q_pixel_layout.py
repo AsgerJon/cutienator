@@ -309,7 +309,8 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QPixelLayout::QPixelLayout()
     self._noteCreation(QPixelLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixelLayoutC1Ev'))
+        'QtGui', 'ritual_ZN12QPixelLayoutC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPixelLayout) -> None:
@@ -328,7 +329,8 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QPixelLayout::QPixelLayout(const QPixelLayout &other)
     self._noteCreation(QPixelLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixelLayoutC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QPixelLayoutC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

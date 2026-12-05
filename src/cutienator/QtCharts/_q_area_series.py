@@ -140,7 +140,8 @@ class QAreaSeries(QAbstractSeries):
     #  QString QAreaSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN11QAreaSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -690,7 +691,8 @@ class QAreaSeries(QAbstractSeries):
     #      *lowerSeries)
     self._noteCreation(QAreaSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN11QAreaSeriesC1EP11QLineSeriesS1_',
-        self._addressOf(upperSeries), self._addressOf(lowerSeries)))
+        self._addressOf(upperSeries), self._addressOf(lowerSeries),
+    ))
 
   @overload()
   @overload(QObject)
@@ -712,7 +714,8 @@ class QAreaSeries(QAbstractSeries):
     #  QAreaSeries::QAreaSeries(QObject *parent)
     self._noteCreation(QAreaSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN11QAreaSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -90,7 +90,8 @@ class QRenderPluginFactory(CuteMixin, metaclass=MetaCute):
     #  QStringList Qt3DRender::Render::QRenderPluginFactory::keys()
     address = Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20QRenderPluginFactory4keysEv')
+        'ritual_ZN10Qt3DRender6Render20QRenderPluginFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -130,7 +131,9 @@ class QRenderPluginFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render20QRenderPluginFactory6createERK7QStri'
-        'ngRK5QListIS2_E', name, CuteMixin._valueOf(args))
+        'ngRK5QListIS2_E',
+        name, CuteMixin._valueOf(args),
+    )
     return Qt3DRender.Render.QRenderPlugin._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,7 +204,8 @@ class QRenderPluginFactory(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::QRenderPluginFactory::QRenderPluginFactory()
     self._noteCreation(QRenderPluginFactory, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1Ev'))
+        'ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRenderPluginFactory) -> None:
@@ -226,7 +230,8 @@ class QRenderPluginFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRenderPluginFactory, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,7 +143,8 @@ class QQuickTransform(QObject):
     #  QString QQuickTransform::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickTransform2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +240,8 @@ class QQuickTransform(QObject):
     #  QQuickTransform::QQuickTransform(QObject *parent)
     self._noteCreation(QQuickTransform, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickTransformC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQuickTransformPrivate, QObject)
   @overload(QQuickTransformPrivate, NoneType)
@@ -272,7 +274,8 @@ class QQuickTransform(QObject):
     self._noteCreation(QQuickTransform, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN15QQuickTransformC1ER22QQuickTransformPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,7 +390,7 @@ class QQuickTransform(QObject):
 #  Qt's 'QList<QQuickTransform *>': the list of QQuickTransform, which
 #  'QList[QQuickTransform]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickTransform.
-QList.createKind(
+QList.createSpecialization(
     QQuickTransform, 'address',
     make='ritual_list_make_QQuickTransform_ptr',
     add='ritual_list_add_QQuickTransform_ptr',

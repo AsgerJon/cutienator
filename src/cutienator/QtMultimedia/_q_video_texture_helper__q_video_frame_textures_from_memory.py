@@ -205,8 +205,9 @@ class QVideoFrameTexturesFromMemory(QVideoTextureHelper.QVideoFrameTexturesFromR
     self._noteCreation(
         QVideoFrameTexturesFromMemory, lambda: Rituals.callFrom(
             'QtMultimedia',
-            'ritual_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemoryC1'
-            'Ev'))
+            'ritual_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemoryC'
+            '1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

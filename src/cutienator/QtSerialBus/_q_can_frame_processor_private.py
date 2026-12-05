@@ -124,7 +124,8 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN25QCanFrameProcessorPrivate3getERK18QCanFrameProcessor',
-        CuteMixin._addressOf(processor))
+        CuteMixin._addressOf(processor),
+    )
     return QCanFrameProcessorPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,7 +343,8 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QCanFrameProcessorPrivate::QCanFrameProcessorPrivate()
     self._noteCreation(QCanFrameProcessorPrivate, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN25QCanFrameProcessorPrivateC1Ev'))
+        'QtSerialBus', 'ritual_ZN25QCanFrameProcessorPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCanFrameProcessorPrivate) -> None:
@@ -365,7 +367,8 @@ class QCanFrameProcessorPrivate(CuteMixin, metaclass=MetaCute):
     #      QCanFrameProcessorPrivate &other)
     self._noteCreation(QCanFrameProcessorPrivate, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN25QCanFrameProcessorPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

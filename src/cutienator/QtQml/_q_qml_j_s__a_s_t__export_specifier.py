@@ -317,7 +317,8 @@ class ExportSpecifier(QQmlJS.AST.Node):
     #  QQmlJS::AST::ExportSpecifier::ExportSpecifier(QStringView identifier)
     self._noteCreation(ExportSpecifier, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST15ExportSpecifierC1E11QStringView',
-        self._addressOf(pool), identifier))
+        self._addressOf(pool), identifier,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], str, str)
   @overload(NoneType, str, str)
@@ -352,7 +353,8 @@ class ExportSpecifier(QQmlJS.AST.Node):
     #      QStringView exportedIdentifier)
     self._noteCreation(ExportSpecifier, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST15ExportSpecifierC1E11QStringViewS2_',
-        self._addressOf(pool), identifier, exportedIdentifier))
+        self._addressOf(pool), identifier, exportedIdentifier,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

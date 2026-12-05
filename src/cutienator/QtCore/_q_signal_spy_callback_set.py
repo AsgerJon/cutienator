@@ -202,7 +202,8 @@ class QSignalSpyCallbackSet(CuteMixin, metaclass=MetaCute):
     """
     #  QSignalSpyCallbackSet::QSignalSpyCallbackSet()
     self._noteCreation(QSignalSpyCallbackSet, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QSignalSpyCallbackSetC1Ev'))
+        'QtCore', 'ritual_ZN21QSignalSpyCallbackSetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSignalSpyCallbackSet) -> None:
@@ -225,7 +226,8 @@ class QSignalSpyCallbackSet(CuteMixin, metaclass=MetaCute):
     #      QSignalSpyCallbackSet &other)
     self._noteCreation(QSignalSpyCallbackSet, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QSignalSpyCallbackSetC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

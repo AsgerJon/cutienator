@@ -170,8 +170,9 @@ class QNullBuffer(QRhiBuffer):
     self._noteCreation(QNullBuffer, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QNullBufferC1EP18QRhiImplementationN10QRhiBuffer4TypeE6'
-        'QFlagsINS2_9UsageFlagEEj', self._addressOf(rhi), type.value,
-        usage.value, size))
+        'QFlagsINS2_9UsageFlagEEj',
+        self._addressOf(rhi), type.value, usage.value, size,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

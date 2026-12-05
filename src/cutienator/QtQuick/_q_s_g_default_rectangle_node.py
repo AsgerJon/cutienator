@@ -232,7 +232,8 @@ class QSGDefaultRectangleNode(QSGRectangleNode):
     """
     #  QSGDefaultRectangleNode::QSGDefaultRectangleNode()
     self._noteCreation(QSGDefaultRectangleNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN23QSGDefaultRectangleNodeC1Ev'))
+        'QtQuick', 'ritual_ZN23QSGDefaultRectangleNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

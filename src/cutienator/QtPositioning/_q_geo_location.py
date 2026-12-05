@@ -101,7 +101,8 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN12QGeoLocation6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,7 +334,8 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QGeoLocation &lhs, const QGeoLocation &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZeqRK12QGeoLocationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -362,7 +364,8 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QGeoLocation &lhs, const QGeoLocation &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZneRK12QGeoLocationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -387,7 +390,8 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoLocation::QGeoLocation()
     self._noteCreation(QGeoLocation, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN12QGeoLocationC1Ev'))
+        'QtPositioning', 'ritual_ZN12QGeoLocationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoLocation) -> None:
@@ -407,7 +411,8 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
     #  QGeoLocation::QGeoLocation(const QGeoLocation &other)
     self._noteCreation(QGeoLocation, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN12QGeoLocationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,7 +457,7 @@ class QGeoLocation(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGeoLocation>': the list of QGeoLocation, which
 #  'QList[QGeoLocation]' gives. It is made here, so that there is one as soon
 #  as there can be a QGeoLocation.
-QList.createKind(
+QList.createSpecialization(
     QGeoLocation, 'value',
     make='ritual_list_make_QGeoLocation',
     add='ritual_list_add_QGeoLocation',

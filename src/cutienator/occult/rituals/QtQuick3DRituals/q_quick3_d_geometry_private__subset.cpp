@@ -113,3 +113,47 @@ void ritual_set_23QQuick3DGeometryPrivate6Subset5count(
     quint32 value) {
   self->count = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DGeometryPrivate::Subset>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DGeometryPrivate::Subset> *ritual_list_make_QQuick3DGeometryPrivate__Subset() {
+  return new QList<QQuick3DGeometryPrivate::Subset>();
+}
+
+//  void QList<QQuick3DGeometryPrivate::Subset>::append(const
+//      QQuick3DGeometryPrivate::Subset &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DGeometryPrivate__Subset(
+    QList<QQuick3DGeometryPrivate::Subset> *self,
+    const QQuick3DGeometryPrivate::Subset *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DGeometryPrivate::Subset>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DGeometryPrivate__Subset(
+    const QList<QQuick3DGeometryPrivate::Subset> *self) {
+  return self->size();
+}
+
+//  const QQuick3DGeometryPrivate::Subset
+//      &QList<QQuick3DGeometryPrivate::Subset>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometryPrivate::Subset *ritual_list_at_QQuick3DGeometryPrivate__Subset(
+    const QList<QQuick3DGeometryPrivate::Subset> *self,
+    long long index) {
+  return new QQuick3DGeometryPrivate::Subset(self->at(index));
+}
+
+//  QList<QQuick3DGeometryPrivate::Subset>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DGeometryPrivate__Subset(
+    QList<QQuick3DGeometryPrivate::Subset> *self) {
+  delete self;
+}

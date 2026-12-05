@@ -136,7 +136,8 @@ class QDesignerAbstractPropertySheetFactory(QExtensionFactory):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN37QDesignerAbstractPropertySheetFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +330,9 @@ class QDesignerAbstractPropertySheetFactory(QExtensionFactory):
         QDesignerAbstractPropertySheetFactory, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN37QDesignerAbstractPropertySheetFactoryC1EP17QExtensi'
-            'onManager', self._addressOf(parent)))
+            'onManager',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

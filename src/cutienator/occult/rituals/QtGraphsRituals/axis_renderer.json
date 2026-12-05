@@ -152,6 +152,14 @@
     "ritual_get_12AxisRenderer13m_dragHandler": ["address", "address"],
     "ritual_set_12AxisRenderer13m_dragHandler": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12AxisRenderer7m_axes1": ["address", "address"],
+    "ritual_set_12AxisRenderer7m_axes1": ["nothing", "address", "address"],
+    "ritual_get_12AxisRenderer7m_axes2": ["address", "address"],
+    "ritual_set_12AxisRenderer7m_axes2": ["nothing", "address", "address"],
+    "ritual_get_12AxisRenderer11m_dragState": ["address", "address"],
+    "ritual_set_12AxisRenderer11m_dragState": [
+      "nothing", "address", "address"
     ]
   }
 }

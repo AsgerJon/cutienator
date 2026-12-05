@@ -510,3 +510,36 @@ void ritual_list_drop_QQmlSorterBase_ptr(QList<QQmlSorterBase *> *self) {
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  void *QQmlSorterBase::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN14QQmlSorterBase11qt_metacastEPKc(
+    QQmlSorterBase *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QQmlSorterBase::qt_metacall(QMetaObject::Call a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN14QQmlSorterBase11qt_metacallEN11QMetaObject4CallEiPPv(
+    QQmlSorterBase *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  void QQmlSorterBase::qt_qmlMarker_uncreatable()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQmlSorterBase24qt_qmlMarker_uncreatableEv(
+    QQmlSorterBase *self) {
+  self->qt_qmlMarker_uncreatable();
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

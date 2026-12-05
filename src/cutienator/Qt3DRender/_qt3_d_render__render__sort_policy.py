@@ -181,7 +181,8 @@ class SortPolicy(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::SortPolicy::SortPolicy()
     self._noteCreation(SortPolicy, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10SortPolicyC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10SortPolicyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,6 +118,30 @@
     ],
     "ritual_set_33QOpcUaGenericStructHandlerPrivate13m_initialized": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZNK33QOpcUaGenericStructHandlerPrivate6decodeERK21QOpcUaExtensionObjectRb": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN33QOpcUaGenericStructHandlerPrivate6encodeERK24QOpcUaGenericStructValueR21QOpcUaExtensionObject": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZNK33QOpcUaGenericStructHandlerPrivate20decodeStructInternalER24QOpcUaBinaryDataEncodingRK7QStringRbi": [
+      "address", "address", "address", "text", "address", "int"
+    ],
+    "ritual_ZNK33QOpcUaGenericStructHandlerPrivate24decodeKnownTypesInternalER24QOpcUaBinaryDataEncodingRK7QStringiRbi": [
+      "address", "address", "address", "text", "int", "address", "int"
+    ],
+    "ritual_ZN33QOpcUaGenericStructHandlerPrivate20encodeStructInternalER24QOpcUaBinaryDataEncodingRK24QOpcUaGenericStructValue": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN33QOpcUaGenericStructHandlerPrivate24encodeKnownTypesInternalER24QOpcUaBinaryDataEncodingRK8QVariantiRK7QString": [
+      "bool", "address", "address", "address", "int", "text"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate17m_abstractTypeIds": [
+      "address", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate17m_abstractTypeIds": [
+      "nothing", "address", "address"
     ]
   }
 }

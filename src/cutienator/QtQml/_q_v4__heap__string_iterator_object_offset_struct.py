@@ -177,7 +177,8 @@ class StringIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         StringIteratorObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV44Heap32StringIteratorObjectOffsetStructC1Ev'))
+            'ritual_ZN3QV44Heap32StringIteratorObjectOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: StringIteratorObjectOffsetStruct) -> None:
@@ -205,7 +206,9 @@ class StringIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
         StringIteratorObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap32StringIteratorObjectOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::StringIteratorObjectOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::StringIteratorObjectOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

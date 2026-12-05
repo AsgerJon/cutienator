@@ -155,7 +155,8 @@ class QQuickWebEngineClientCertificateOption(QObject):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN38QQuickWebEngineClientCertificateOption2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,7 +418,8 @@ class QQuickWebEngineClientCertificateOption(QObject):
             'QtWebEngineQuick',
             'ritual_ZN38QQuickWebEngineClientCertificateOptionC1EP41QQuickW'
             'ebEngineClientCertificateSelectioni',
-            self._addressOf(selection), index))
+            self._addressOf(selection), index,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,7 +459,7 @@ class QQuickWebEngineClientCertificateOption(QObject):
 #  'QList[QQuickWebEngineClientCertificateOption]' gives. It is made here, so
 #  that there is one as soon as there can be a
 #  QQuickWebEngineClientCertificateOption.
-QList.createKind(
+QList.createSpecialization(
     QQuickWebEngineClientCertificateOption, 'address',
     make='ritual_list_make_QQuickWebEngineClientCertificateOption_ptr',
     add='ritual_list_add_QQuickWebEngineClientCertificateOption_ptr',

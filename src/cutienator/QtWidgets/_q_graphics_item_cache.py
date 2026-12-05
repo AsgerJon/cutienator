@@ -285,7 +285,8 @@ class QGraphicsItemCache(CuteMixin, metaclass=MetaCute):
       #  QGraphicsItemCache::DeviceData::DeviceData()
       self._noteCreation(
           QGraphicsItemCache.DeviceData, lambda: Rituals.callFrom(
-              'QtWidgets', 'ritual_ZN18QGraphicsItemCache10DeviceDataC1Ev'))
+              'QtWidgets', 'ritual_ZN18QGraphicsItemCache10DeviceDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGraphicsItemCache.DeviceData) -> None:
@@ -311,7 +312,8 @@ class QGraphicsItemCache(CuteMixin, metaclass=MetaCute):
           QGraphicsItemCache.DeviceData, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN18QGraphicsItemCache10DeviceDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -542,7 +544,8 @@ class QGraphicsItemCache(CuteMixin, metaclass=MetaCute):
     """
     #  QGraphicsItemCache::QGraphicsItemCache()
     self._noteCreation(QGraphicsItemCache, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QGraphicsItemCacheC1Ev'))
+        'QtWidgets', 'ritual_ZN18QGraphicsItemCacheC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGraphicsItemCache) -> None:
@@ -565,7 +568,8 @@ class QGraphicsItemCache(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QGraphicsItemCache, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QGraphicsItemCacheC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

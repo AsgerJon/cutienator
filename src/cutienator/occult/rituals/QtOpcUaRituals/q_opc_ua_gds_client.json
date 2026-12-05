@@ -94,6 +94,9 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QOpcUaGdsClient": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QOpcUaGdsClient": ["address"]
+    "ritual_method_list_QOpcUaGdsClient": ["address"],
+    "ritual_ZN15QOpcUaGdsClient11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

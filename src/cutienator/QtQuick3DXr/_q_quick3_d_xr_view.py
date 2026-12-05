@@ -593,7 +593,8 @@ class QQuick3DXrView(QQuick3DNode):
       """
       #  QQuick3DXrView::TouchState::TouchState()
       self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.callFrom(
-          'QtQuick3DXr', 'ritual_ZN14QQuick3DXrView10TouchStateC1Ev'))
+          'QtQuick3DXr', 'ritual_ZN14QQuick3DXrView10TouchStateC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DXrView.TouchState) -> None:
@@ -616,7 +617,8 @@ class QQuick3DXrView(QQuick3DNode):
       #      QQuick3DXrView::TouchState &other)
       self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.callFrom(
           'QtQuick3DXr', 'ritual_ZN14QQuick3DXrView10TouchStateC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -682,7 +684,8 @@ class QQuick3DXrView(QQuick3DNode):
     #  QString QQuick3DXrView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DXr', 'ritual_ZN14QQuick3DXrView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1477,7 +1480,8 @@ class QQuick3DXrView(QQuick3DNode):
     """
     #  QQuick3DXrView::QQuick3DXrView()
     self._noteCreation(QQuick3DXrView, lambda: Rituals.callFrom(
-        'QtQuick3DXr', 'ritual_ZN14QQuick3DXrViewC1Ev'))
+        'QtQuick3DXr', 'ritual_ZN14QQuick3DXrViewC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

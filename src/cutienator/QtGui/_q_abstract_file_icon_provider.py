@@ -327,7 +327,8 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractFileIconProvider::QAbstractFileIconProvider()
     self._noteCreation(QAbstractFileIconProvider, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QAbstractFileIconProviderC1Ev'))
+        'QtGui', 'ritual_ZN25QAbstractFileIconProviderC1Ev',
+    ))
 
   @overload(QAbstractFileIconProviderPrivate)
   def __init__(self, dd: QAbstractFileIconProviderPrivate) -> None:
@@ -351,7 +352,9 @@ class QAbstractFileIconProvider(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAbstractFileIconProvider, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN25QAbstractFileIconProviderC1ER32QAbstractFileIconProvide'
-        'rPrivate', self._addressOf(dd)))
+        'rPrivate',
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

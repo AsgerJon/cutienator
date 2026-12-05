@@ -200,7 +200,8 @@ class ModelInfo(CuteMixin, metaclass=MetaCute):
     """
     #  ModelInfo::ModelInfo()
     self._noteCreation(ModelInfo, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN9ModelInfoC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN9ModelInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ModelInfo) -> None:
@@ -220,7 +221,8 @@ class ModelInfo(CuteMixin, metaclass=MetaCute):
     #  ModelInfo::ModelInfo(const ModelInfo &other)
     self._noteCreation(ModelInfo, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN9ModelInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,7 +248,7 @@ class ModelInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<ModelInfo>': the list of ModelInfo, which 'QList[ModelInfo]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  ModelInfo.
-QList.createKind(
+QList.createSpecialization(
     ModelInfo, 'value',
     make='ritual_list_make_ModelInfo',
     add='ritual_list_add_ModelInfo',

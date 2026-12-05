@@ -175,7 +175,8 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN30QBluetoothDeviceDiscoveryAgent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def supportedDiscoveryMethods() -> DiscoveryMethods:
@@ -197,7 +198,8 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     return QBluetoothDeviceDiscoveryAgent.DiscoveryMethods(Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN30QBluetoothDeviceDiscoveryAgent25supportedDiscoveryMetho'
-        'dsEv'))
+        'dsEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,7 +421,8 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
         QBluetoothDeviceDiscoveryAgent, lambda: Rituals.callFrom(
             'QtBluetooth',
             'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(QBluetoothAddress)
   @overload(QBluetoothAddress, QObject)
@@ -454,9 +457,10 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
     self._noteCreation(
         QBluetoothDeviceDiscoveryAgent, lambda: Rituals.callFrom(
             'QtBluetooth',
-            'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1ERK17QBluetoothAddre'
-            'ssP' '7QObject', self._valueOf(deviceAdapter),
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN30QBluetoothDeviceDiscoveryAgentC1ERK17QBluetoothAddr'
+            'essP7QObject',
+            self._valueOf(deviceAdapter), self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -90,3 +90,18 @@ void ritual_list_drop_QInputMethodQueryEvent__QueryPair(
 }
 
 #endif  // !defined(QT_NO_INPUTMETHOD)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_INPUTMETHOD)
+
+//  QInputMethodQueryEvent::QueryPair::~QueryPair()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QInputMethodQueryEvent9QueryPairD1Ev(
+    QInputMethodQueryEvent::QueryPair *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_INPUTMETHOD)

@@ -55,6 +55,36 @@
     "ritual_get_14QTextOdfWriter15m_createArchive": ["bool", "address"],
     "ritual_set_14QTextOdfWriter15m_createArchive": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZNK14QTextOdfWriter16writeBlockFormatER16QXmlStreamWriterRK16QTextBlockFormati": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_ZNK14QTextOdfWriter20writeCharacterFormatER16QXmlStreamWriterRK15QTextCharFormati": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_ZNK14QTextOdfWriter15writeListFormatER16QXmlStreamWriterRK15QTextListFormati": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_ZNK14QTextOdfWriter16writeFrameFormatER16QXmlStreamWriterRK16QTextFrameFormati": [
+      "nothing", "address", "address", "address", "int"
+    ],
+    "ritual_ZNK14QTextOdfWriter20writeInlineCharacterER16QXmlStreamWriterRK13QTextFragment": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZNK14QTextOdfWriter21tableCellStyleElementER16QXmlStreamWriteriRK20QTextTableCellFormatb": [
+      "nothing", "address", "address", "int", "address", "bool"
+    ],
+    "ritual_get_14QTextOdfWriter25m_tableFormatsWithBorders": [
+      "address", "address"
+    ],
+    "ritual_set_14QTextOdfWriter25m_tableFormatsWithBorders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QTextOdfWriter37m_tableFormatsWithColWidthConstraints": [
+      "address", "address"
+    ],
+    "ritual_set_14QTextOdfWriter37m_tableFormatsWithColWidthConstraints": [
+      "nothing", "address", "address"
     ]
   }
 }

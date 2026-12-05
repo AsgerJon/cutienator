@@ -185,7 +185,8 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QGridLayout)
@@ -211,7 +212,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16createEmptyCellsEP1'
-        '1QGridLayout', CuteMixin._addressOf(gridLayout))
+        '1QGridLayout',
+        CuteMixin._addressOf(gridLayout),
+    )
 
   @staticmethod
   @overload(QFormLayout)
@@ -236,7 +239,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16createEmptyCellsEP1'
-        '1QFormLayout', CuteMixin._addressOf(formLayout))
+        '1QFormLayout',
+        CuteMixin._addressOf(formLayout),
+    )
 
   @staticmethod
   @overload(QGridLayout, QRect)
@@ -268,8 +273,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16removeEmptyCellsEP1'
-        '1QGridLayoutRK5QRect', CuteMixin._addressOf(gridLayout),
-        CuteMixin._valueOf(area))
+        '1QGridLayoutRK5QRect',
+        CuteMixin._addressOf(gridLayout), CuteMixin._valueOf(area),
+    )
 
   @staticmethod
   @overload(QFormLayout, QRect)
@@ -300,8 +306,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport16removeEmptyCellsEP1'
-        '1QFormLayoutRK5QRect', CuteMixin._addressOf(formLayout),
-        CuteMixin._valueOf(area))
+        '1QFormLayoutRK5QRect',
+        CuteMixin._addressOf(formLayout), CuteMixin._valueOf(area),
+    )
 
   @staticmethod
   @overload(QGridLayout)
@@ -327,7 +334,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport21canSimplifyQuickChe'
-        'ckEPK11QGridLayout', CuteMixin._addressOf(a0))
+        'ckEPK11QGridLayout',
+        CuteMixin._addressOf(a0),
+    )
 
   @staticmethod
   @overload(QFormLayout)
@@ -352,7 +361,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport21canSimplifyQuickChe'
-        'ckEPK11QFormLayout', CuteMixin._addressOf(fl))
+        'ckEPK11QFormLayout',
+        CuteMixin._addressOf(fl),
+    )
 
   @staticmethod
   @overload(QDesignerFormWindowInterface, QWidget)
@@ -412,7 +423,8 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
         'ritual_ZN18qdesigner_internal14QLayoutSupport19createLayoutSupport'
         'EP28QDesignerFormWindowInterfaceP7QWidgetP7QObject',
         CuteMixin._addressOf(formWindow), CuteMixin._addressOf(widget),
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(parent, 'QObject'),
+    )
     return QLayoutSupport._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -727,7 +739,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14QLayoutSupport10findItemAtEP11QGrid'
-        'Layoutii', CuteMixin._addressOf(gridLayout), row, column)
+        'Layoutii',
+        CuteMixin._addressOf(gridLayout), row, column,
+    )
 
   @overload(QWidget)
   @overload(NoneType)
@@ -1217,7 +1231,8 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
         'ritual_ZN18qdesigner_internal14QLayoutSupportC1EP28QDesignerFormWi'
         'ndowInterfaceP7QWidgetPNS_12LayoutHelperEP7QObject',
         self._addressOf(formWindow), self._addressOf(widget),
-        self._addressOf(helper), self._addressOf(parent, 'QObject')))
+        self._addressOf(helper), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

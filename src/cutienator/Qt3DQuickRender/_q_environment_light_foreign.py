@@ -133,7 +133,8 @@ class QEnvironmentLightForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QEnvironmentLightForeign::QEnvironmentLightForeign()
     self._noteCreation(QEnvironmentLightForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN24QEnvironmentLightForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN24QEnvironmentLightForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QEnvironmentLightForeign) -> None:
@@ -156,7 +157,8 @@ class QEnvironmentLightForeign(CuteMixin, metaclass=MetaCute):
     #      QEnvironmentLightForeign &other)
     self._noteCreation(QEnvironmentLightForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN24QEnvironmentLightForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

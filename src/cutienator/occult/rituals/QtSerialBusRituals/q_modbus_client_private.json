@@ -60,6 +60,30 @@
     ],
     "ritual_set_20QModbusClientPrivate25m_responseTimeoutDuration": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN20QModbusClientPrivate33processReadDiscreteInputsResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate35processReadHoldingRegistersResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate33processReadInputRegistersResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate30processWriteSingleCoilResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate34processWriteSingleRegisterResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate33processWriteMultipleCoilsResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate37processWriteMultipleRegistersResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN20QModbusClientPrivate41processReadWriteMultipleRegistersResponseERK15QModbusResponseP15QModbusDataUnit": [
+      "bool", "address", "address", "address"
     ]
   }
 }

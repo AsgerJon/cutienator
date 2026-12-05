@@ -121,7 +121,8 @@ class DeclarativePolarChart(DeclarativeChart):
     #  QString DeclarativePolarChart::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN21DeclarativePolarChart2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,7 +215,8 @@ class DeclarativePolarChart(DeclarativeChart):
     #  DeclarativePolarChart::DeclarativePolarChart(QQuickItem *parent)
     self._noteCreation(DeclarativePolarChart, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN21DeclarativePolarChartC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

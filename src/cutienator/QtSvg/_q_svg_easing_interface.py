@@ -145,7 +145,8 @@ class QSvgEasingInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgEasingInterface::QSvgEasingInterface()
     self._noteCreation(QSvgEasingInterface, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN19QSvgEasingInterfaceC1Ev'))
+        'QtSvg', 'ritual_ZN19QSvgEasingInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

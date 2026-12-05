@@ -201,7 +201,8 @@ class CatmullRomInterpolator(CuteMixin, metaclass=MetaCute):
           CatmullRomInterpolator.ResampleResult, lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN20QAudioHelperInternal22CatmullRomInterpolator14Res'
-              'ampleResultC1Ev'))
+              'ampleResultC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: CatmullRomInterpolator.ResampleResult) -> None:
@@ -231,7 +232,9 @@ class CatmullRomInterpolator(CuteMixin, metaclass=MetaCute):
           CatmullRomInterpolator.ResampleResult, lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN20QAudioHelperInternal22CatmullRomInterpolator14Res'
-              'ampleResultC1ERKS1_', self._valueOf(other)))
+              'ampleResultC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,7 +487,8 @@ class CatmullRomInterpolator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CatmullRomInterpolator, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN20QAudioHelperInternal22CatmullRomInterpolatorC1Eiii',
-        nChannels, inputRate, outputRate))
+        nChannels, inputRate, outputRate,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

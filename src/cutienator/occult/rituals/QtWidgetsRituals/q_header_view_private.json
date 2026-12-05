@@ -414,6 +414,21 @@
     "ritual_set_18QHeaderViewPrivate30layoutChangePersistentSections": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN18QHeaderViewPrivateC1Ev": ["address"]
+    "ritual_ZN18QHeaderViewPrivateC1Ev": ["address"],
+    "ritual_ZN18QHeaderViewPrivate17flipSortIndicatorEi": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QHeaderViewPrivate17hiddenSectionSize": [
+      "address", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate17hiddenSectionSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QHeaderViewPrivate20cascadingSectionSize": [
+      "address", "address"
+    ],
+    "ritual_set_18QHeaderViewPrivate20cascadingSectionSize": [
+      "nothing", "address", "address"
+    ]
   }
 }

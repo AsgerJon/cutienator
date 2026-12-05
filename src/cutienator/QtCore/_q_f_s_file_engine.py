@@ -123,7 +123,8 @@ class QFSFileEngine(QAbstractFileEngine):
     #  bool QFSFileEngine::setCurrentPath(const QString &path)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN13QFSFileEngine14setCurrentPathERK7QString',
-        path)
+        path,
+    )
 
   @staticmethod
   @overload()
@@ -149,7 +150,8 @@ class QFSFileEngine(QAbstractFileEngine):
     """
     #  QString QFSFileEngine::currentPath(const QString &path)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QFSFileEngine11currentPathERK7QString', path)
+        'QtCore', 'ritual_ZN13QFSFileEngine11currentPathERK7QString', path,
+    )
 
   @staticmethod
   def drives() -> QList[QFileInfo]:
@@ -675,7 +677,8 @@ class QFSFileEngine(QAbstractFileEngine):
     """
     #  QFSFileEngine::QFSFileEngine()
     self._noteCreation(QFSFileEngine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QFSFileEngineC1Ev'))
+        'QtCore', 'ritual_ZN13QFSFileEngineC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, file: str) -> None:
@@ -693,7 +696,8 @@ class QFSFileEngine(QAbstractFileEngine):
     """
     #  QFSFileEngine::QFSFileEngine(const QString &file)
     self._noteCreation(QFSFileEngine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QFSFileEngineC1ERK7QString', file))
+        'QtCore', 'ritual_ZN13QFSFileEngineC1ERK7QString', file,
+    ))
 
   @overload(QFSFileEnginePrivate)
   def __init__(self, dd: QFSFileEnginePrivate) -> None:
@@ -714,7 +718,8 @@ class QFSFileEngine(QAbstractFileEngine):
     #  QFSFileEngine::QFSFileEngine(QFSFileEnginePrivate &dd)
     self._noteCreation(QFSFileEngine, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QFSFileEngineC1ER20QFSFileEnginePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

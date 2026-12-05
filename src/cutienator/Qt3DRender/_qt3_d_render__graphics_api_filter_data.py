@@ -428,7 +428,8 @@ class GraphicsApiFilterData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::GraphicsApiFilterData::GraphicsApiFilterData()
     self._noteCreation(GraphicsApiFilterData, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender21GraphicsApiFilterDataC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender21GraphicsApiFilterDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GraphicsApiFilterData) -> None:
@@ -452,7 +453,8 @@ class GraphicsApiFilterData(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::GraphicsApiFilterData &other)
     self._noteCreation(GraphicsApiFilterData, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender21GraphicsApiFilterDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

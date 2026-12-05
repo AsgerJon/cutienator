@@ -132,7 +132,8 @@ class MeshLoader(CuteMixin, metaclass=MetaCute):
     """
     #  MeshLoader::MeshLoader()
     self._noteCreation(MeshLoader, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN10MeshLoaderC1Ev'))
+        'QtDataVisualization', 'ritual_ZN10MeshLoaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MeshLoader) -> None:
@@ -152,7 +153,8 @@ class MeshLoader(CuteMixin, metaclass=MetaCute):
     #  MeshLoader::MeshLoader(const MeshLoader &other)
     self._noteCreation(MeshLoader, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN10MeshLoaderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

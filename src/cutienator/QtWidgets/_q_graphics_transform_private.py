@@ -102,7 +102,8 @@ class QGraphicsTransformPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN25QGraphicsTransformPrivate10updateItemEP13QGraphicsItem',
-        CuteMixin._addressOf(item, 'QGraphicsItem'))
+        CuteMixin._addressOf(item, 'QGraphicsItem'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,7 +215,8 @@ class QGraphicsTransformPrivate(QObjectPrivate):
     """
     #  QGraphicsTransformPrivate::QGraphicsTransformPrivate()
     self._noteCreation(QGraphicsTransformPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN25QGraphicsTransformPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN25QGraphicsTransformPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

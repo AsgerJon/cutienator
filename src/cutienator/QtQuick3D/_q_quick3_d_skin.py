@@ -143,7 +143,8 @@ class QQuick3DSkin(QQuick3DObject):
     #  QString QQuick3DSkin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN12QQuick3DSkin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QQuick3DNode)
@@ -178,7 +179,9 @@ class QQuick3DSkin(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN12QQuick3DSkin14qmlAppendJointEP16QQmlListPropertyI12QQui'
-        'ck3DNodeEPS1_', list, CuteMixin._addressOf(joint))
+        'ck3DNodeEPS1_',
+        list, CuteMixin._addressOf(joint),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -214,7 +217,9 @@ class QQuick3DSkin(QQuick3DObject):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN12QQuick3DSkin10qmlJointAtEP16QQmlListPropertyI12QQuick3D'
-        'NodeEx', list, index)
+        'NodeEx',
+        list, index,
+    )
     from . import QQuick3DNode
     return QQuick3DNode._cuteAt(address)
 
@@ -241,7 +246,9 @@ class QQuick3DSkin(QQuick3DObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN12QQuick3DSkin14qmlJointsCountEP16QQmlListPropertyI12QQui'
-        'ck3DNodeE', list)
+        'ck3DNodeE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -266,7 +273,9 @@ class QQuick3DSkin(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN12QQuick3DSkin14qmlClearJointsEP16QQmlListPropertyI12QQui'
-        'ck3DNodeE', list)
+        'ck3DNodeE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,7 +594,8 @@ class QQuick3DSkin(QQuick3DObject):
     #  QQuick3DSkin::QQuick3DSkin(QQuick3DObject *parent)
     self._noteCreation(QQuick3DSkin, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN12QQuick3DSkinC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

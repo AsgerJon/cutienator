@@ -34,6 +34,12 @@
     "ritual_get_18QGridLayoutRowData13hasIgnoreFlag": ["bool", "address"],
     "ritual_set_18QGridLayoutRowData13hasIgnoreFlag": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN18QGridLayoutRowData20distributeMultiCellsERK18QGridLayoutRowInfob": [
+      "nothing", "address", "address", "bool"
+    ],
+    "ritual_ZN18QGridLayoutRowData19calculateGeometriesEiidPdS0_S0_RK14QGridLayoutBoxRK18QGridLayoutRowInfob": [
+      "nothing", "address", "int", "int", "double", "address", "address", "address", "address", "address", "bool"
     ]
   }
 }

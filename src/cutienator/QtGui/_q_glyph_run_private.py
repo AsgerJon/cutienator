@@ -109,7 +109,8 @@ class QGlyphRunPrivate(QSharedData):
     #  QGlyphRunPrivate *QGlyphRunPrivate::get(const QGlyphRun &glyphRun)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN16QGlyphRunPrivate3getERK9QGlyphRun',
-        CuteMixin._valueOf(glyphRun))
+        CuteMixin._valueOf(glyphRun),
+    )
     return QGlyphRunPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,7 +517,8 @@ class QGlyphRunPrivate(QSharedData):
     """
     #  QGlyphRunPrivate::QGlyphRunPrivate()
     self._noteCreation(QGlyphRunPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QGlyphRunPrivateC1Ev'))
+        'QtGui', 'ritual_ZN16QGlyphRunPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGlyphRunPrivate) -> None:
@@ -536,7 +538,8 @@ class QGlyphRunPrivate(QSharedData):
     """
     #  QGlyphRunPrivate::QGlyphRunPrivate(const QGlyphRunPrivate &other)
     self._noteCreation(QGlyphRunPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QGlyphRunPrivateC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QGlyphRunPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

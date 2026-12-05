@@ -162,7 +162,8 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     #  QString QQuickPathAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickPathAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -586,7 +587,8 @@ class QQuickPathAnimation(QQuickAbstractAnimation):
     #  QQuickPathAnimation::QQuickPathAnimation(QObject *parent)
     self._noteCreation(QQuickPathAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickPathAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -181,7 +181,8 @@ class QSSGRenderPass(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderPass::QSSGRenderPass()
     self._noteCreation(QSSGRenderPass, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPassC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPassC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

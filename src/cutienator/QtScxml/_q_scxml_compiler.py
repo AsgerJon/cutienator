@@ -174,7 +174,8 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
       """
       #  QScxmlCompiler::Loader::Loader()
       self._noteCreation(QScxmlCompiler.Loader, lambda: Rituals.callFrom(
-          'QtScxml', 'ritual_ZN14QScxmlCompiler6LoaderC1Ev'))
+          'QtScxml', 'ritual_ZN14QScxmlCompiler6LoaderC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,7 +436,8 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     #  QScxmlCompiler::QScxmlCompiler(QXmlStreamReader *xmlReader)
     self._noteCreation(QScxmlCompiler, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN14QScxmlCompilerC1EP16QXmlStreamReader',
-        self._addressOf(xmlReader)))
+        self._addressOf(xmlReader),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScxmlCompiler) -> None:
@@ -454,7 +456,8 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlCompiler::QScxmlCompiler(const QScxmlCompiler &other)
     self._noteCreation(QScxmlCompiler, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN14QScxmlCompilerC1ERKS_', self._valueOf(other)))
+        'QtScxml', 'ritual_ZN14QScxmlCompilerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

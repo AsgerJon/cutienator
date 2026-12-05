@@ -129,7 +129,8 @@ class QQuickMenuItem(QQuickAbstractButton):
     #  QString QQuickMenuItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN14QQuickMenuItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,7 +396,8 @@ class QQuickMenuItem(QQuickAbstractButton):
     #  QQuickMenuItem::QQuickMenuItem(QQuickItem *parent)
     self._noteCreation(QQuickMenuItem, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN14QQuickMenuItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

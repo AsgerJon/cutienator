@@ -149,7 +149,8 @@ class QBarDataProxy(QAbstractDataProxy):
     #  QString QBarDataProxy::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13QBarDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -589,7 +590,8 @@ class QBarDataProxy(QAbstractDataProxy):
     self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN13QBarDataProxyC1EP20QBarDataProxyPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -611,7 +613,8 @@ class QBarDataProxy(QAbstractDataProxy):
     #  QBarDataProxy::QBarDataProxy(QObject *parent)
     self._noteCreation(QBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13QBarDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

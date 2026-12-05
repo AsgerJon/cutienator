@@ -21,6 +21,15 @@
       "address", "address"
     ],
     "ritual_take_QSGDynamicTexture": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QSGDynamicTexture": ["address"]
+    "ritual_method_list_QSGDynamicTexture": ["address"],
+    "ritual_list_make_QSGDynamicTexture_ptr": ["address"],
+    "ritual_list_add_QSGDynamicTexture_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGDynamicTexture_ptr": ["long long", "address"],
+    "ritual_list_at_QSGDynamicTexture_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGDynamicTexture_ptr": ["nothing", "address"]
   }
 }

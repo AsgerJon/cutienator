@@ -138,7 +138,9 @@ class QQuick3DAnimationController(QObject):
     return Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick27QQuick3DAnimationController2trEPKc'
-        'S3_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'S3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +260,9 @@ class QQuick3DAnimationController(QObject):
     self._noteCreation(QQuick3DAnimationController, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick27QQuick3DAnimationControllerC1EP7QO'
-        'bject', self._addressOf(parent, 'QObject')))
+        'bject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

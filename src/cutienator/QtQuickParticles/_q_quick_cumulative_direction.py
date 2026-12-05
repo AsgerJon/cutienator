@@ -137,7 +137,8 @@ class QQuickCumulativeDirection(QQuickDirection):
     return Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN25QQuickCumulativeDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,7 +260,8 @@ class QQuickCumulativeDirection(QQuickDirection):
     self._noteCreation(QQuickCumulativeDirection, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN25QQuickCumulativeDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

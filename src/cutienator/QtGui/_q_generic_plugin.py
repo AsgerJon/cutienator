@@ -115,7 +115,8 @@ class QGenericPlugin(QObject):
     #  QString QGenericPlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QGenericPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,7 +212,8 @@ class QGenericPlugin(QObject):
     #  QGenericPlugin::QGenericPlugin(QObject *parent)
     self._noteCreation(QGenericPlugin, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QGenericPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

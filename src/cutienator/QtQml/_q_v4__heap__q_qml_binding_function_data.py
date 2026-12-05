@@ -129,7 +129,8 @@ class QQmlBindingFunctionData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::QQmlBindingFunctionData::QQmlBindingFunctionData()
     self._noteCreation(QQmlBindingFunctionData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap23QQmlBindingFunctionDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap23QQmlBindingFunctionDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlBindingFunctionData) -> None:
@@ -153,7 +154,8 @@ class QQmlBindingFunctionData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::QQmlBindingFunctionData &other)
     self._noteCreation(QQmlBindingFunctionData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap23QQmlBindingFunctionDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::QQmlBindingFunctionData')))
+        self._valueOf(other, 'QV4::Heap::QQmlBindingFunctionData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

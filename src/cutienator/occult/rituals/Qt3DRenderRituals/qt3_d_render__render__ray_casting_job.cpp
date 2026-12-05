@@ -172,3 +172,26 @@ QList<Qt3DRender::QRayCasterHit> *ritual_ZN10Qt3DRender6Render13RayCastingJob4pi
     Qt3DRender::QAbstractRayCaster *rayCaster) {
   return new QList<Qt3DRender::QRayCasterHit>(self->pick(rayCaster));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool Qt3DRender::Render::RayCastingJob::pick(const QList<QPair<Entity *,
+//      RayCaster *>> &entities)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DRender6Render13RayCastingJob4pickERK5QListISt4pairIPNS0_6EntityEPNS0_9RayCasterEEE(
+    Qt3DRender::Render::RayCastingJob *self,
+    const QList<QPair<Qt3DRender::Render::Entity *, Qt3DRender::Render::RayCaster *>> *entities) {
+  return self->pick(*entities);
+}
+
+//  void Qt3DRender::Render::RayCastingJob::dispatchHits(RayCaster
+//      *rayCaster, const PickingUtils::HitList &sphereHits)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render13RayCastingJob12dispatchHitsEPNS0_9RayCasterERKSt6vectorINS_10RayCasting21QCollisionQueryResult3HitESaIS7_EE(
+    Qt3DRender::Render::RayCastingJob *self,
+    Qt3DRender::Render::RayCaster *rayCaster,
+    const Qt3DRender::Render::PickingUtils::HitList *sphereHits) {
+  self->dispatchHits(rayCaster, *sphereHits);
+}

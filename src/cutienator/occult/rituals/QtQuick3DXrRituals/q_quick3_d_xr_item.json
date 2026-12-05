@@ -41,6 +41,14 @@
     "ritual_list_add_QQuick3DXrItem_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QQuick3DXrItem_ptr": ["long long", "address"],
     "ritual_list_at_QQuick3DXrItem_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QQuick3DXrItem_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuick3DXrItem_ptr": ["nothing", "address"],
+    "ritual_ZNK14QQuick3DXrItem11contentItemEv": ["address", "address"],
+    "ritual_ZNK14QQuick3DXrItem13pixelsPerUnitEv": ["double", "address"],
+    "ritual_ZNK14QQuick3DXrItem19manualPixelsPerUnitEv": ["bool", "address"],
+    "ritual_ZNK14QQuick3DXrItem5widthEv": ["double", "address"],
+    "ritual_ZNK14QQuick3DXrItem6heightEv": ["double", "address"],
+    "ritual_ZNK14QQuick3DXrItem5colorEv": ["address", "address"],
+    "ritual_ZNK14QQuick3DXrItem15automaticHeightEv": ["bool", "address"],
+    "ritual_ZNK14QQuick3DXrItem14automaticWidthEv": ["bool", "address"]
   }
 }

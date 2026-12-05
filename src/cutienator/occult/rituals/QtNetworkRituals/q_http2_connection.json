@@ -336,6 +336,28 @@
     ],
     "ritual_set_16QHttp2Connection25m_waitingForClientPreface": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_16QHttp2Connection16m_blockedStreams": ["address", "address"],
+    "ritual_set_16QHttp2Connection16m_blockedStreams": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection17m_promisedStreams": [
+      "address", "address"
+    ],
+    "ritual_set_16QHttp2Connection17m_promisedStreams": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection19m_lastPingSignature": [
+      "address", "address"
+    ],
+    "ritual_set_16QHttp2Connection19m_lastPingSignature": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QHttp2Connection24m_lastGoAwayLastStreamID": [
+      "address", "address"
+    ],
+    "ritual_set_16QHttp2Connection24m_lastGoAwayLastStreamID": [
+      "nothing", "address", "address"
     ]
   }
 }

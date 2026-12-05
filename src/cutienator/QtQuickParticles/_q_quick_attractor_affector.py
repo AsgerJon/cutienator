@@ -162,7 +162,8 @@ class QQuickAttractorAffector(QQuickParticleAffector):
     #      n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN23QQuickAttractorAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,7 +555,8 @@ class QQuickAttractorAffector(QQuickParticleAffector):
     self._noteCreation(QQuickAttractorAffector, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN23QQuickAttractorAffectorC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

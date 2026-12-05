@@ -150,6 +150,34 @@
     "ritual_list_at_QQuick3DSceneManager_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuick3DSceneManager_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuick3DSceneManager_ptr": ["nothing", "address"],
+    "ritual_get_20QQuick3DSceneManager24dirtySecondPassResources": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager24dirtySecondPassResources": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager15cleanupNodeList": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager15cleanupNodeList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager15parentlessItems": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager15parentlessItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager9m_nodeMap": ["address", "address"],
+    "ritual_set_20QQuick3DSceneManager9m_nodeMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSceneManager15resourceLoaders": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuick3DSceneManager15resourceLoaders": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -181,7 +181,8 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QEGLContext::TypeInfo::TypeInfo()
       self._noteCreation(QEGLContext.TypeInfo, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1Ev'))
+          'QtGui', 'ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QEGLContext.TypeInfo) -> None:
@@ -206,7 +207,8 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QEGLContext.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,8 +286,9 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QNativeInterface11QEGLContext10fromNativeEPvS1_P14QOpen'
-        'GLContext', context[0], display[0],
-        CuteMixin._addressOf(shareContext))
+        'GLContext',
+        context[0], display[0], CuteMixin._addressOf(shareContext),
+    )
     from . import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
 
@@ -428,7 +431,8 @@ class QEGLContext(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeInterface::QEGLContext::QEGLContext()
     self._noteCreation(QEGLContext, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QNativeInterface11QEGLContextC1Ev'))
+        'QtGui', 'ritual_ZN16QNativeInterface11QEGLContextC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

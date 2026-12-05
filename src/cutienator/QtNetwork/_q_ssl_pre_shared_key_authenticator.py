@@ -310,7 +310,8 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     #      QSslPreSharedKeyAuthenticator &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZeqRK29QSslPreSharedKeyAuthenticatorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -341,7 +342,8 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     #      QSslPreSharedKeyAuthenticator &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZneRK29QSslPreSharedKeyAuthenticatorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -369,7 +371,8 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     #  QSslPreSharedKeyAuthenticator::QSslPreSharedKeyAuthenticator()
     self._noteCreation(
         QSslPreSharedKeyAuthenticator, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN29QSslPreSharedKeyAuthenticatorC1Ev'))
+            'QtNetwork', 'ritual_ZN29QSslPreSharedKeyAuthenticatorC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, authenticator: QSslPreSharedKeyAuthenticator) -> None:
@@ -394,7 +397,8 @@ class QSslPreSharedKeyAuthenticator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSslPreSharedKeyAuthenticator, lambda: Rituals.callFrom(
             'QtNetwork', 'ritual_ZN29QSslPreSharedKeyAuthenticatorC1ERKS_',
-            self._valueOf(authenticator)))
+            self._valueOf(authenticator),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

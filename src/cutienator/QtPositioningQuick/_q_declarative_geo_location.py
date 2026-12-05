@@ -642,7 +642,7 @@ class QDeclarativeGeoLocation(QObject):
 #  QDeclarativeGeoLocation, which 'QList[QDeclarativeGeoLocation]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QDeclarativeGeoLocation.
-QList.createKind(
+QList.createSpecialization(
     QDeclarativeGeoLocation, 'address',
     make='ritual_list_make_QDeclarativeGeoLocation_ptr',
     add='ritual_list_add_QDeclarativeGeoLocation_ptr',

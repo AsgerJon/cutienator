@@ -52,3 +52,30 @@ QQuickItem *ritual_own_ZN19QQuickMacFocusFrame16createFocusFrameEP11QQmlContext(
 }
 
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_MACOS)
+
+//  void *QQuickMacFocusFrame::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN19QQuickMacFocusFrame11qt_metacastEPKc(
+    QQuickMacFocusFrame *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QQuickMacFocusFrame::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN19QQuickMacFocusFrame11qt_metacallEN11QMetaObject4CallEiPPv(
+    QQuickMacFocusFrame *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // defined(Q_OS_MACOS)

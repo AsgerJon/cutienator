@@ -246,7 +246,8 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
     """
     #  MouseEventResponse::MouseEventResponse()
     self._noteCreation(MouseEventResponse, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN18MouseEventResponseC1Ev'))
+        'QtChartsQml', 'ritual_ZN18MouseEventResponseC1Ev',
+    ))
 
   @overload(MouseEventType, QPoint, QXYSeries)
   @overload(MouseEventType, QPoint, NoneType)
@@ -283,7 +284,9 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MouseEventResponse, lambda: Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN18MouseEventResponseC1ENS_14MouseEventTypeERK6QPointPK9QX'
-        'YSeries', t.value, self._valueOf(p), self._addressOf(s)))
+        'YSeries',
+        t.value, self._valueOf(p), self._addressOf(s),
+    ))
 
   @overload(THIS)
   def __init__(self, other: MouseEventResponse) -> None:
@@ -306,7 +309,8 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(MouseEventResponse, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN18MouseEventResponseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +336,7 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<MouseEventResponse>': the list of MouseEventResponse, which
 #  'QList[MouseEventResponse]' gives. It is made here, so that there is one
 #  as soon as there can be a MouseEventResponse.
-QList.createKind(
+QList.createSpecialization(
     MouseEventResponse, 'value',
     make='ritual_list_make_MouseEventResponse',
     add='ritual_list_add_MouseEventResponse',

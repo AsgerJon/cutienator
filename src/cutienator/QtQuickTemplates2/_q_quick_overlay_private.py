@@ -130,7 +130,8 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN20QQuickOverlayPrivate3getEP13QQuickOverlay',
-        CuteMixin._addressOf(overlay))
+        CuteMixin._addressOf(overlay),
+    )
     return QQuickOverlayPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +430,8 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
     """
     #  QQuickOverlayPrivate::QQuickOverlayPrivate()
     self._noteCreation(QQuickOverlayPrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN20QQuickOverlayPrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN20QQuickOverlayPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

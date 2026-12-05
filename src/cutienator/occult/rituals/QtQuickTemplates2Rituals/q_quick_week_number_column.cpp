@@ -399,3 +399,41 @@ void ritual_own_ZN22QQuickWeekNumberColumn13paddingChangeERK9QMarginsFS2_(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_calendar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+
+#if QT_CONFIG(quicktemplates2_calendar)
+
+//  int QQuickWeekNumberColumn::month() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK22QQuickWeekNumberColumn5monthEv(
+    const QQuickWeekNumberColumn *self) {
+  return self->month();
+}
+
+//  int QQuickWeekNumberColumn::year() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK22QQuickWeekNumberColumn4yearEv(
+    const QQuickWeekNumberColumn *self) {
+  return self->year();
+}
+
+//  QVariant QQuickWeekNumberColumn::source() const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZNK22QQuickWeekNumberColumn6sourceEv(
+    const QQuickWeekNumberColumn *self) {
+  return new QVariant(self->source());
+}
+
+//  QQmlComponent *QQuickWeekNumberColumn::delegate() const
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_ZNK22QQuickWeekNumberColumn8delegateEv(
+    const QQuickWeekNumberColumn *self) {
+  return self->delegate();
+}
+
+#endif  // QT_CONFIG(quicktemplates2_calendar)

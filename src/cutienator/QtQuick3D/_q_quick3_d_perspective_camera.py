@@ -150,7 +150,8 @@ class QQuick3DPerspectiveCamera(QQuick3DCamera):
     #      int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN25QQuick3DPerspectiveCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,7 +501,8 @@ class QQuick3DPerspectiveCamera(QQuick3DCamera):
     self._noteCreation(QQuick3DPerspectiveCamera, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN25QQuick3DPerspectiveCameraC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuick3DNodePrivate)
   @overload(QQuick3DNodePrivate, QQuick3DNode)
@@ -534,7 +536,9 @@ class QQuick3DPerspectiveCamera(QQuick3DCamera):
     self._noteCreation(QQuick3DPerspectiveCamera, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN25QQuick3DPerspectiveCameraC1ER19QQuick3DNodePrivateP12QQ'
-        'uick3DNode', self._addressOf(dd), self._addressOf(parent)))
+        'uick3DNode',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

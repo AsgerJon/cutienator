@@ -293,3 +293,25 @@ Qt3DRender::QMultiSampleAntiAliasing *ritual_ZN10Qt3DRender24QMultiSampleAntiAli
     Qt3DCore::QNode *parent) {
   return new CuteQt3DRender_QMultiSampleAntiAliasing(parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int Qt3DRender::QMultiSampleAntiAliasing::qt_metacall(QMetaObject::Call
+//      a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender24QMultiSampleAntiAliasing11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::QMultiSampleAntiAliasing *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  Qt3DRender::QMultiSampleAntiAliasing::~QMultiSampleAntiAliasing()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender24QMultiSampleAntiAliasingD1Ev(
+    Qt3DRender::QMultiSampleAntiAliasing *self) {
+  delete self;
+}

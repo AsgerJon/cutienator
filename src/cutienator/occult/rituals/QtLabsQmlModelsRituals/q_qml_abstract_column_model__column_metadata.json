@@ -18,6 +18,9 @@
     ],
     "ritual_list_drop_QQmlAbstractColumnModel__ColumnMetadata": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -249,7 +249,8 @@ class LightGatherer(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::LightGatherer::LightGatherer()
     self._noteCreation(LightGatherer, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13LightGathererC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13LightGathererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

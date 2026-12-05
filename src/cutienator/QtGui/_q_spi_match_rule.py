@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QMap, QStringList
 
 
 class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
@@ -38,8 +38,8 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSpiMatchRule yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QSpiMatchRule that Python
-  can read are attributes, 8 in all: 'states', 'stateMatchType',
-  'attributeMatchType', 'roles', 'roleMatchType', 'interfaces',
+  can read are attributes, 9 in all: 'states', 'stateMatchType',
+  'attributes', 'attributeMatchType', 'roles', 'roleMatchType', 'interfaces',
   'interfaceMatchType', 'invert'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -91,6 +91,7 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   states = Field()
   stateMatchType = Field()
+  attributes = Field()
   attributeMatchType = Field()
   roles = Field()
   roleMatchType = Field()
@@ -122,6 +123,18 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QSpiMatchRule::stateMatchType
     return self.uglySide.call('ritual_get_13QSpiMatchRule14stateMatchType')
+
+  @attributes.GET
+  def _getAttributes(self) -> QMap[str, str]:
+    """
+    Reads Qt's data member 'QSpiAttributeSet QSpiMatchRule::attributes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSpiMatchRule. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSpiAttributeSet QSpiMatchRule::attributes
+    address = self.uglySide.call('ritual_get_13QSpiMatchRule10attributes')
+    return QMap[str, str]._cuteInside(address, self)
 
   @attributeMatchType.GET
   def _getAttributeMatchType(self) -> int:
@@ -210,6 +223,21 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
       raise TypeException('stateMatchType', value, int)
     #  writes the data member int QSpiMatchRule::stateMatchType
     self.uglySide.call('ritual_set_13QSpiMatchRule14stateMatchType', value)
+
+  @attributes.SET
+  def _setAttributes(self, value: QMap[str, str]) -> None:
+    """
+    Writes Qt's data member 'QSpiAttributeSet QSpiMatchRule::attributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, str](value)
+    if not isinstance(value, QMap[str, str]):
+      raise TypeException('attributes', value, QMap[str, str])
+    #  writes the data member QSpiAttributeSet QSpiMatchRule::attributes
+    self.uglySide.call(
+        'ritual_set_13QSpiMatchRule10attributes', self._valueOf(value),
+    )
 
   @attributeMatchType.SET
   def _setAttributeMatchType(self, value: int) -> None:
@@ -322,7 +350,8 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
     """
     #  QSpiMatchRule::QSpiMatchRule()
     self._noteCreation(QSpiMatchRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QSpiMatchRuleC1Ev'))
+        'QtGui', 'ritual_ZN13QSpiMatchRuleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSpiMatchRule) -> None:
@@ -341,7 +370,8 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
     """
     #  QSpiMatchRule::QSpiMatchRule(const QSpiMatchRule &other)
     self._noteCreation(QSpiMatchRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QSpiMatchRuleC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN13QSpiMatchRuleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

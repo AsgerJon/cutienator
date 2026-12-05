@@ -172,7 +172,8 @@ class QSkeletonMappingData(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::QSkeletonMappingData::QSkeletonMappingData()
     self._noteCreation(QSkeletonMappingData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation20QSkeletonMappingDataC1Ev'))
+        'ritual_ZN13Qt3DAnimation20QSkeletonMappingDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSkeletonMappingData) -> None:
@@ -197,7 +198,8 @@ class QSkeletonMappingData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSkeletonMappingData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation20QSkeletonMappingDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

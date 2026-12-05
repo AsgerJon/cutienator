@@ -126,7 +126,8 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::QSingleTaskTreeRunner::QSingleTaskTreeRunner()
     self._noteCreation(QSingleTaskTreeRunner, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree21QSingleTaskTreeRunnerC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree21QSingleTaskTreeRunnerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

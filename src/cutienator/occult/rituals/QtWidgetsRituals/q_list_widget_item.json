@@ -125,6 +125,28 @@
     ],
     "ritual_own_ZNK15QListWidgetItem5writeER11QDataStream": [
       "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_QListWidgetItem_ptr_QString": ["address"],
+    "ritual_map_put_QHash_QListWidgetItem_ptr_QString": [
+      "nothing", "address", "address", "text"
+    ],
+    "ritual_map_size_QHash_QListWidgetItem_ptr_QString": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QListWidgetItem_ptr_QString": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QListWidgetItem_ptr_QString": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QListWidgetItem_ptr_QString": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QListWidgetItem_ptr_QString": [
+      "text", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QListWidgetItem_ptr_QString": [
+      "nothing", "address"
     ]
   }
 }

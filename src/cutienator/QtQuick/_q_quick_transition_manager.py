@@ -236,7 +236,8 @@ class QQuickTransitionManager(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickTransitionManager::QQuickTransitionManager()
     self._noteCreation(QQuickTransitionManager, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN23QQuickTransitionManagerC1Ev'))
+        'QtQuick', 'ritual_ZN23QQuickTransitionManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

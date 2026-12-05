@@ -277,7 +277,7 @@ class QQuickGraphsColor(QObject):
 #  Qt's 'QList<QQuickGraphsColor *>': the list of QQuickGraphsColor, which
 #  'QList[QQuickGraphsColor]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickGraphsColor.
-QList.createKind(
+QList.createSpecialization(
     QQuickGraphsColor, 'address',
     make='ritual_list_make_QQuickGraphsColor_ptr',
     add='ritual_list_add_QQuickGraphsColor_ptr',

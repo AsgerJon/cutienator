@@ -34,6 +34,9 @@
     "ritual_method_list_QQuickHorizontalHeaderView": ["address"],
     "ritual_ZN26QQuickHorizontalHeaderView21movableColumnsChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QQuickHorizontalHeaderView11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

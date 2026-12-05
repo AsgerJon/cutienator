@@ -46,6 +46,7 @@ __all__ = (
     'QCoapQUdpConnection',
     'QCoapClientPrivate',
     'QCoapProtocolPrivate',
+    'CoapExchangeMap',
     'QtCoap',
 )
 
@@ -82,6 +83,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_coap_q_udp_connection import QCoapQUdpConnection
   from ._q_coap_client_private import QCoapClientPrivate
   from ._q_coap_protocol_private import QCoapProtocolPrivate
+  from ._coap_exchange_data import CoapExchangeMap
   from . import QtCoap
 else:
   #  Where each class is: the file that is brought in the first
@@ -117,6 +119,7 @@ else:
       'QCoapQUdpConnection': '_q_coap_q_udp_connection',
       'QCoapClientPrivate': '_q_coap_client_private',
       'QCoapProtocolPrivate': '_q_coap_protocol_private',
+      'CoapExchangeMap': '_coap_exchange_data',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtCoap',)
@@ -125,7 +128,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtCoap import QCoapProtocolPrivate'. Python calls
+    as by 'from cutienator.QtCoap import CoapExchangeMap'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

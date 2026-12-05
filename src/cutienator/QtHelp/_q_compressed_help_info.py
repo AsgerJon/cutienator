@@ -100,7 +100,8 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtHelp',
         'ritual_ZN19QCompressedHelpInfo22fromCompressedHelpFileERK7QString',
-        documentationFileName)
+        documentationFileName,
+    )
     return QCompressedHelpInfo._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +228,8 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QCompressedHelpInfo::QCompressedHelpInfo()
     self._noteCreation(QCompressedHelpInfo, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN19QCompressedHelpInfoC1Ev'))
+        'QtHelp', 'ritual_ZN19QCompressedHelpInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCompressedHelpInfo) -> None:
@@ -250,7 +252,8 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QCompressedHelpInfo, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN19QCompressedHelpInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -36,3 +36,14 @@ void ritual_set_21QSSGPerFrameAllocator13FastAllocator4Slab4next(
     QSSGPerFrameAllocator::FastAllocator::Slab *value) {
   self->next = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSSGPerFrameAllocator::FastAllocator::Slab::~Slab()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QSSGPerFrameAllocator13FastAllocator4SlabD1Ev(
+    QSSGPerFrameAllocator::FastAllocator::Slab *self) {
+  delete self;
+}

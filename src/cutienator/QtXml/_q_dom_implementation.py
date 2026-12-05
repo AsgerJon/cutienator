@@ -111,7 +111,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     """
     #  InvalidDataPolicy QDomImplementation::invalidDataPolicy()
     return QDomImplementation.InvalidDataPolicy(Rituals.callFrom(
-        'QtXml', 'ritual_ZN18QDomImplementation17invalidDataPolicyEv'))
+        'QtXml', 'ritual_ZN18QDomImplementation17invalidDataPolicyEv',
+    ))
 
   @staticmethod
   @overload(InvalidDataPolicy)
@@ -134,7 +135,9 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtXml',
         'ritual_ZN18QDomImplementation20setInvalidDataPolicyENS_17InvalidDa'
-        'taPolicyE', policy.value)
+        'taPolicyE',
+        policy.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,7 +328,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     """
     #  QDomImplementation::QDomImplementation()
     self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN18QDomImplementationC1Ev'))
+        'QtXml', 'ritual_ZN18QDomImplementationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, implementation: QDomImplementation) -> None:
@@ -348,7 +352,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     #      &implementation)
     self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN18QDomImplementationC1ERKS_',
-        self._valueOf(implementation)))
+        self._valueOf(implementation),
+    ))
 
   @overload(QDomImplementationPrivate)
   @overload(NoneType)
@@ -372,7 +377,8 @@ class QDomImplementation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDomImplementation, lambda: Rituals.callFrom(
         'QtXml',
         'ritual_ZN18QDomImplementationC1EP25QDomImplementationPrivate',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QGeometryRendererForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGeometryRendererForeign::QGeometryRendererForeign()
     self._noteCreation(QGeometryRendererForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN24QGeometryRendererForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN24QGeometryRendererForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeometryRendererForeign) -> None:
@@ -156,7 +157,8 @@ class QGeometryRendererForeign(CuteMixin, metaclass=MetaCute):
     #      QGeometryRendererForeign &other)
     self._noteCreation(QGeometryRendererForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN24QGeometryRendererForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

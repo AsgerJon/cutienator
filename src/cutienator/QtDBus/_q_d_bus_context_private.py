@@ -121,7 +121,8 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDBus', 'ritual_ZN19QDBusContextPrivate3setEP7QObjectPS_',
         CuteMixin._addressOf(obj, 'QObject'),
-        CuteMixin._addressOf(newContext))
+        CuteMixin._addressOf(newContext),
+    )
     return QDBusContextPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,7 +253,9 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusContextPrivate, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN19QDBusContextPrivateC1ERK15QDBusConnectionRK12QDBusMessa'
-        'ge', self._valueOf(conn), self._valueOf(msg)))
+        'ge',
+        self._valueOf(conn), self._valueOf(msg),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusContextPrivate) -> None:
@@ -275,7 +278,8 @@ class QDBusContextPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QDBusContextPrivate, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN19QDBusContextPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -88,7 +88,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
     #  int QV4::CompiledData::Enum::calculateSize(int nEnumValues)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData4Enum13calculateSizeEi',
-        nEnumValues)
+        nEnumValues,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,7 +270,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Enum::Enum()
     self._noteCreation(Enum, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData4EnumC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData4EnumC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Enum) -> None:
@@ -289,7 +291,8 @@ class Enum(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::Enum::Enum(const QV4::CompiledData::Enum &other)
     self._noteCreation(Enum, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData4EnumC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

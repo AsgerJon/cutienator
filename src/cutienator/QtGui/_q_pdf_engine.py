@@ -456,7 +456,8 @@ class QPdfEngine(QPaintEngine):
     """
     #  QPdfEngine::QPdfEngine()
     self._noteCreation(QPdfEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QPdfEngineC1Ev'))
+        'QtGui', 'ritual_ZN10QPdfEngineC1Ev',
+    ))
 
   @overload(QPdfEnginePrivate)
   def __init__(self, d: QPdfEnginePrivate) -> None:
@@ -476,7 +477,8 @@ class QPdfEngine(QPaintEngine):
     #  QPdfEngine::QPdfEngine(QPdfEnginePrivate &d)
     self._noteCreation(QPdfEngine, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QPdfEngineC1ER17QPdfEnginePrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

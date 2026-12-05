@@ -546,7 +546,8 @@ class QScatter3DSeriesPrivate(QAbstract3DSeriesPrivate):
     """
     #  QScatter3DSeriesPrivate::QScatter3DSeriesPrivate()
     self._noteCreation(QScatter3DSeriesPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN23QScatter3DSeriesPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN23QScatter3DSeriesPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

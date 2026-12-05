@@ -289,3 +289,31 @@ void ritual_ZN10Qt3DRender12QTextureData17setComparisonModeENS_16QAbstractTextur
     Qt3DRender::QAbstractTexture::ComparisonMode comparisonMode) {
   self->setComparisonMode(comparisonMode);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QTextureImageDataPtr> Qt3DRender::QTextureData::imageData() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QTextureImageDataPtr> *ritual_ZNK10Qt3DRender12QTextureData9imageDataEv(
+    const Qt3DRender::QTextureData *self) {
+  return new QList<Qt3DRender::QTextureImageDataPtr>(self->imageData());
+}
+
+//  void Qt3DRender::QTextureData::addImageData(const QTextureImageDataPtr
+//      &imageData)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender12QTextureData12addImageDataERK14QSharedPointerINS_17QTextureImageDataEE(
+    Qt3DRender::QTextureData *self,
+    const Qt3DRender::QTextureImageDataPtr *imageData) {
+  self->addImageData(*imageData);
+}
+
+//  a QList<Qt3DRender::QTextureImageDataPtr> a ritual of
+//      Qt3DRender::QTextureData gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_QTextureData__QList_Qt3DRender_QTextureImageDataPtr(
+    QList<Qt3DRender::QTextureImageDataPtr> *self) {
+  delete self;
+}

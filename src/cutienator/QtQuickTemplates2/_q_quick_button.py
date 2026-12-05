@@ -130,7 +130,8 @@ class QQuickButton(QQuickAbstractButton):
     #  QString QQuickButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +282,8 @@ class QQuickButton(QQuickAbstractButton):
     #  QQuickButton::QQuickButton(QQuickItem *parent)
     self._noteCreation(QQuickButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickButtonC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickButtonPrivate, QQuickItem)
   @overload(QQuickButtonPrivate, NoneType)
@@ -313,7 +315,8 @@ class QQuickButton(QQuickAbstractButton):
     self._noteCreation(QQuickButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN12QQuickButtonC1ER19QQuickButtonPrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

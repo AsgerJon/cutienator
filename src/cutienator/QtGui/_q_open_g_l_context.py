@@ -156,7 +156,8 @@ class QOpenGLContext(QObject):
     #  QString QOpenGLContext::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QOpenGLContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def currentContext() -> Optional[QOpenGLContext]:
@@ -174,7 +175,8 @@ class QOpenGLContext(QObject):
     """
     #  QOpenGLContext *QOpenGLContext::currentContext()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QOpenGLContext14currentContextEv')
+        'QtGui', 'ritual_ZN14QOpenGLContext14currentContextEv',
+    )
     return QOpenGLContext._cuteAt(address)
 
   @staticmethod
@@ -207,7 +209,8 @@ class QOpenGLContext(QObject):
     #      *second)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QOpenGLContext10areSharingEPS_S0_',
-        CuteMixin._addressOf(first), CuteMixin._addressOf(second))
+        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
+    )
 
   @staticmethod
   def openGLModuleType() -> OpenGLModuleType:
@@ -227,7 +230,8 @@ class QOpenGLContext(QObject):
     """
     #  OpenGLModuleType QOpenGLContext::openGLModuleType()
     return QOpenGLContext.OpenGLModuleType(Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QOpenGLContext16openGLModuleTypeEv'))
+        'QtGui', 'ritual_ZN14QOpenGLContext16openGLModuleTypeEv',
+    ))
 
   @staticmethod
   def supportsThreadedOpenGL() -> bool:
@@ -239,7 +243,8 @@ class QOpenGLContext(QObject):
     """
     #  bool QOpenGLContext::supportsThreadedOpenGL()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QOpenGLContext22supportsThreadedOpenGLEv')
+        'QtGui', 'ritual_ZN14QOpenGLContext22supportsThreadedOpenGLEv',
+    )
 
   @staticmethod
   def globalShareContext() -> Optional[QOpenGLContext]:
@@ -258,7 +263,8 @@ class QOpenGLContext(QObject):
     """
     #  QOpenGLContext *QOpenGLContext::globalShareContext()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QOpenGLContext18globalShareContextEv')
+        'QtGui', 'ritual_ZN14QOpenGLContext18globalShareContextEv',
+    )
     return QOpenGLContext._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -758,7 +764,8 @@ class QOpenGLContext(QObject):
     #  QOpenGLContext::QOpenGLContext(QObject *parent)
     self._noteCreation(QOpenGLContext, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QOpenGLContextC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -906,7 +913,7 @@ class QOpenGLContext(QObject):
 #  Qt's 'QList<QOpenGLContext *>': the list of QOpenGLContext, which
 #  'QList[QOpenGLContext]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpenGLContext.
-QList.createKind(
+QList.createSpecialization(
     QOpenGLContext, 'address',
     make='ritual_list_make_QOpenGLContext_ptr',
     add='ritual_list_add_QOpenGLContext_ptr',

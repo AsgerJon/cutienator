@@ -31,6 +31,18 @@
     ],
     "ritual_drop_QRhiRenderPassDescriptor__QVector_quint32": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN24QRhiRenderPassDescriptorC1EP18QRhiImplementation": [
+      "address", "address"
+    ],
+    "ritual_list_make_QRhiRenderPassDescriptor_ptr": ["address"],
+    "ritual_list_add_QRhiRenderPassDescriptor_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRhiRenderPassDescriptor_ptr": ["long long", "address"],
+    "ritual_list_at_QRhiRenderPassDescriptor_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRhiRenderPassDescriptor_ptr": ["nothing", "address"]
   }
 }

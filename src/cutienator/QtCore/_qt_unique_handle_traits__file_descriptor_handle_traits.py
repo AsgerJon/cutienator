@@ -82,7 +82,8 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraits12inval'
-        'idValueEv')
+        'idValueEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -105,7 +106,9 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraits5closeE'
-        'i', handle)
+        'i',
+        handle,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,7 +179,8 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     #      FileDescriptorHandleTraits()
     self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.callFrom(
         'QtCore',
-        'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1Ev'))
+        'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: FileDescriptorHandleTraits) -> None:
@@ -204,7 +208,9 @@ class FileDescriptorHandleTraits(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FileDescriptorHandleTraits, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1ERKS0'
-        '_', self._valueOf(other)))
+        '_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

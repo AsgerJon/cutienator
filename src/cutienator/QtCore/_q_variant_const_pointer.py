@@ -154,7 +154,8 @@ class QVariantConstPointer(CuteMixin, metaclass=MetaCute):
     #  QVariantConstPointer::QVariantConstPointer(QVariant variant)
     self._noteCreation(QVariantConstPointer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QVariantConstPointerC1E8QVariant',
-        self._valueOf(variant)))
+        self._valueOf(variant),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

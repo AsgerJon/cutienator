@@ -210,8 +210,8 @@ class PropertySignature(CuteMixin, metaclass=MetaCute):
     #      PropertySignature()
     self._noteCreation(PropertySignature, lambda: Rituals.callFrom(
         'QtQml',
-        'ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureC1E'
-        'v'))
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertySignature) -> None:
@@ -238,7 +238,9 @@ class PropertySignature(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertySignature, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidation17PropertySignatureC1ER'
-        'KS1_', self._valueOf(other)))
+        'KS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

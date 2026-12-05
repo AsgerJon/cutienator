@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from . import Qt, QLibrary, QList
+from . import Qt, QLibrary, QList, QMultiMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -41,17 +41,15 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFactoryLoader that has a ritual and that Python can
-  call so far, 9 names in all: 'tr', 'setLoadHints', 'update', 'refreshAll',
-  'library', 'setExtraSearchPath', 'indexOf', 'metaDataKeys', 'instance'. It
-  can be made from Python, in 1 way; see '__init__'.
+  call so far, 10 names in all: 'tr', 'setLoadHints', 'update', 'refreshAll',
+  'library', 'setExtraSearchPath', 'keyMap', 'indexOf', 'metaDataKeys',
+  'instance'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFactoryLoader::~QFactoryLoader()': the destructor: Python never
     removes a C++ QFactoryLoader.
-  - Qt's 'QMultiMap<int, QString> QFactoryLoader::keyMap() const': gives a
-    type Python has no way to take yet.
   - Qt's 'MetaDataList QFactoryLoader::metaData() const': gives a list of
     'QPluginParsedMetaData', whose class has no rituals of that list, so its
     cute class makes no kind of list of it.
@@ -73,8 +71,8 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QFactoryLoader.
   - Each name of Qt's QFactoryLoader that has no cute function yet,
-    'instanceHelper_locked', 'keyMap', 'metaData', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'instanceHelper_locked', 'metaData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QFactoryLoader, each a class in here as in
@@ -348,7 +346,8 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
       """
       #  QFactoryLoader::Private::Private()
       self._noteCreation(QFactoryLoader.Private, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN14QFactoryLoader7PrivateC1Ev'))
+          'QtCore', 'ritual_ZN14QFactoryLoader7PrivateC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,7 +435,8 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN14QFactoryLoader2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   def refreshAll() -> None:
@@ -495,6 +495,22 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     )
     from . import QLibraryPrivate
     return QLibraryPrivate._cuteAt(address)
+
+  def keyMap(self) -> QMultiMap[int, str]:
+    """
+    Calls Qt's 'QMultiMap<int, QString> QFactoryLoader::keyMap() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfactoryloader.html#keyMap
+
+    Returns
+    -------
+
+    QMultiMap[int, str]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiMap<int, QString> QFactoryLoader::keyMap() const
+    address = self.uglySide.call('ritual_ZNK14QFactoryLoader6keyMapEv')
+    return QMultiMap[int, str]._cuteOwning(address)
 
   @overload(str)
   def indexOf(self, needle: str) -> int:
@@ -655,7 +671,8 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFactoryLoader, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QFactoryLoaderC1EPKcRK7QStringN2Qt15CaseSensitivityE',
-        self._bytesOf(iid), suffix, cs.value))
+        self._bytesOf(iid), suffix, cs.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -701,17 +718,6 @@ class QFactoryLoader(CuteMixin, metaclass=MetaCute):
         "'QLibraryPrivate::setLoadHints(QFlags<QLibrary::LoadHint>)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def keyMap(*__, **_) -> Never:
-    """
-    Qt's 'QMultiMap<int, QString> QFactoryLoader::keyMap() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFactoryLoader.keyMap' has no cute function yet. Qt's "
-        "'QMultiMap<int, QString> QFactoryLoader::keyMap() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def metaData(*__, **_) -> Never:

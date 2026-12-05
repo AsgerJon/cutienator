@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -140,7 +141,8 @@ class BoxWhiskersAnimation(ChartAnimation):
     #  QString BoxWhiskersAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20BoxWhiskersAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,8 +429,10 @@ class BoxWhiskersAnimation(ChartAnimation):
     self._noteCreation(BoxWhiskersAnimation, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN20BoxWhiskersAnimationC1EP11BoxWhiskersP16BoxPlotAnimatio'
-        'niR12QEasingCurve', self._addressOf(box),
-        self._addressOf(boxPlotAnimation), duration, self._addressOf(curve)))
+        'niR12QEasingCurve',
+        self._addressOf(box), self._addressOf(boxPlotAnimation), duration,
+        self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,3 +529,21 @@ class BoxWhiskersAnimation(ChartAnimation):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
+
+
+#  Qt's 'QHash<BoxWhiskers *, BoxWhiskersAnimation *>', which
+#  'QHash[BoxWhiskers, BoxWhiskersAnimation]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from . import BoxWhiskers
+QHash.createSpecialization(
+    BoxWhiskers, BoxWhiskersAnimation, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+    put='ritual_map_put_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+    size='ritual_map_size_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+    key='ritual_map_key_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+    value='ritual_map_value_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+    has='ritual_map_has_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+    get='ritual_map_get_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+    drop='ritual_map_drop_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr',
+)

@@ -387,7 +387,8 @@ class XYAnimation(ChartAnimation):
     #      &curve)
     self._noteCreation(XYAnimation, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN11XYAnimationC1EP7XYChartiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve)))
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

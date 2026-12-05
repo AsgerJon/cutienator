@@ -213,7 +213,8 @@ class QConicalGradient(QGradient):
     """
     #  QConicalGradient::QConicalGradient()
     self._noteCreation(QConicalGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QConicalGradientC1Ev'))
+        'QtGui', 'ritual_ZN16QConicalGradientC1Ev',
+    ))
 
   @overload(QPointF, float)
   def __init__(self, center: QPointF, startAngle: float) -> None:
@@ -238,7 +239,8 @@ class QConicalGradient(QGradient):
     #      startAngle)
     self._noteCreation(QConicalGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QConicalGradientC1ERK7QPointFd',
-        self._valueOf(center, 'QPointF'), startAngle))
+        self._valueOf(center, 'QPointF'), startAngle,
+    ))
 
   @overload(float, float, float)
   def __init__(self, cx: float, cy: float, startAngle: float) -> None:
@@ -264,7 +266,8 @@ class QConicalGradient(QGradient):
     #  QConicalGradient::QConicalGradient(qreal cx, qreal cy, qreal
     #      startAngle)
     self._noteCreation(QConicalGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QConicalGradientC1Eddd', cx, cy, startAngle))
+        'QtGui', 'ritual_ZN16QConicalGradientC1Eddd', cx, cy, startAngle,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QConicalGradient) -> None:
@@ -284,7 +287,8 @@ class QConicalGradient(QGradient):
     """
     #  QConicalGradient::QConicalGradient(const QConicalGradient &other)
     self._noteCreation(QConicalGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QConicalGradientC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QConicalGradientC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

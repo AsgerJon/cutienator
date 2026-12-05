@@ -198,7 +198,8 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QRangeModelDetailseqERKNS_16DroppedEntryCellES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -230,7 +231,8 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QRangeModelDetailsneERKNS_16DroppedEntryCellES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -257,7 +259,8 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     """
     #  QRangeModelDetails::DroppedEntryCell::DroppedEntryCell()
     self._noteCreation(DroppedEntryCell, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1Ev'))
+        'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1Ev',
+    ))
 
   @overload(int)
   @overload(int, int)
@@ -283,7 +286,8 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     #      column)
     self._noteCreation(DroppedEntryCell, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1Eii',
-        row, column))
+        row, column,
+    ))
 
   @overload(THIS)
   def __init__(self, other: DroppedEntryCell) -> None:
@@ -307,7 +311,8 @@ class DroppedEntryCell(CuteMixin, metaclass=MetaCute):
     #      QRangeModelDetails::DroppedEntryCell &other)
     self._noteCreation(DroppedEntryCell, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QRangeModelDetails16DroppedEntryCellC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

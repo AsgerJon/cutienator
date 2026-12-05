@@ -487,7 +487,8 @@ class QDockWidgetPrivate(QWidgetPrivate):
       #  QDockWidgetPrivate::DragState::DragState()
       self._noteCreation(
           QDockWidgetPrivate.DragState, lambda: Rituals.callFrom(
-              'QtWidgets', 'ritual_ZN18QDockWidgetPrivate9DragStateC1Ev'))
+              'QtWidgets', 'ritual_ZN18QDockWidgetPrivate9DragStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDockWidgetPrivate.DragState) -> None:
@@ -512,7 +513,8 @@ class QDockWidgetPrivate(QWidgetPrivate):
       self._noteCreation(
           QDockWidgetPrivate.DragState, lambda: Rituals.callFrom(
               'QtWidgets', 'ritual_ZN18QDockWidgetPrivate9DragStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,7 +569,9 @@ class QDockWidgetPrivate(QWidgetPrivate):
     return Qt.DockWidgetArea(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN18QDockWidgetPrivate16toDockWidgetAreaEN9QInternal12DockP'
-        'ositionE', pos.value))
+        'ositionE',
+        pos.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -915,7 +919,8 @@ class QDockWidgetPrivate(QWidgetPrivate):
     """
     #  QDockWidgetPrivate::QDockWidgetPrivate()
     self._noteCreation(QDockWidgetPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QDockWidgetPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QDockWidgetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

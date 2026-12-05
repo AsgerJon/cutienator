@@ -104,3 +104,14 @@ void ritual_set_15QQmlTypePrivate8EnumInfo6scoped(
     bool value) {
   self->scoped = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlTypePrivate::EnumInfo::~EnumInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QQmlTypePrivate8EnumInfoD1Ev(
+    QQmlTypePrivate::EnumInfo *self) {
+  delete self;
+}

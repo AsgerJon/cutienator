@@ -170,7 +170,8 @@ class QObjectPickerEvent(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QObjectPickerEvent::QObjectPickerEvent()
     self._noteCreation(QObjectPickerEvent, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QObjectPickerEventC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QObjectPickerEventC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QObjectPickerEvent) -> None:
@@ -194,7 +195,8 @@ class QObjectPickerEvent(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QObjectPickerEvent &other)
     self._noteCreation(QObjectPickerEvent, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QObjectPickerEventC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

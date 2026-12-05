@@ -46,3 +46,14 @@ void ritual_set_16QSGBatchRenderer8Renderer19PreparedRenderBatch3sms(
     QSGBatchRenderer::ShaderManager::Shader *value) {
   self->sms = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGBatchRenderer::Renderer::PreparedRenderBatch::~PreparedRenderBatch()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchD1Ev(
+    QSGBatchRenderer::Renderer::PreparedRenderBatch *self) {
+  delete self;
+}

@@ -317,8 +317,9 @@ class RenderLightFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(RenderLightFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18RenderLightFunctorC1EPNS0_16Abstract'
-        'RendererEPNS0_12NodeManagersE', self._addressOf(renderer),
-        self._addressOf(managers)))
+        'RendererEPNS0_12NodeManagersE',
+        self._addressOf(renderer), self._addressOf(managers),
+    ))
 
   @overload(THIS)
   def __init__(self, other: RenderLightFunctor) -> None:
@@ -343,7 +344,8 @@ class RenderLightFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(RenderLightFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18RenderLightFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

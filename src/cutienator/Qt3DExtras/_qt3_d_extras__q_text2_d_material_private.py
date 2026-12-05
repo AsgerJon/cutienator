@@ -748,7 +748,8 @@ class QText2DMaterialPrivate(Qt3DRender.QMaterialPrivate):
     """
     #  Qt3DExtras::QText2DMaterialPrivate::QText2DMaterialPrivate()
     self._noteCreation(QText2DMaterialPrivate, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras22QText2DMaterialPrivateC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras22QText2DMaterialPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

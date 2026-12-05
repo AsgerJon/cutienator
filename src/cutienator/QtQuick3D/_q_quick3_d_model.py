@@ -98,16 +98,17 @@ class QQuick3DModel(QQuick3DNode):
   'qmlClearMaterials', 'qmlAppendMorphTarget', 'qmlMorphTargetAt',
   'qmlMorphTargetsCount', 'qmlClearMorphTargets'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QQuick3DModel that
-  Python can read are attributes, 28 in all: 'm_source', 'm_dirtyAttributes',
-  'm_geometry', 'm_bounds', 'm_skeleton', 'm_inverseBindPoses',
-  'm_instancing', 'm_instanceRoot', 'm_geometryConnection',
-  'm_instancingConnection', 'm_depthBias', 'm_castsShadows',
-  'm_receivesShadows', 'm_pickable', 'm_receivesReflections',
-  'm_castsReflections', 'm_usedInBakedLighting', 'm_lightmapBaseResolution',
-  'm_bakedLightmap', 'm_bakedLightmapSignalConnection', 'm_skin',
-  'm_instancingLodMin', 'm_instancingLodMax', 'm_instancingLodFactor',
-  'm_levelOfDetailBias', 'm_texelsPerUnit', 'm_motionVectorEnabled',
-  'm_motionVectorScale'; see the section 'NAMESPACE'.
+  Python can read are attributes, 30 in all: 'm_source', 'm_dirtyAttributes',
+  'm_materials', 'm_morphTargets', 'm_geometry', 'm_bounds', 'm_skeleton',
+  'm_inverseBindPoses', 'm_instancing', 'm_instanceRoot',
+  'm_geometryConnection', 'm_instancingConnection', 'm_depthBias',
+  'm_castsShadows', 'm_receivesShadows', 'm_pickable',
+  'm_receivesReflections', 'm_castsReflections', 'm_usedInBakedLighting',
+  'm_lightmapBaseResolution', 'm_bakedLightmap',
+  'm_bakedLightmapSignalConnection', 'm_skin', 'm_instancingLodMin',
+  'm_instancingLodMax', 'm_instancingLodFactor', 'm_levelOfDetailBias',
+  'm_texelsPerUnit', 'm_motionVectorEnabled', 'm_motionVectorScale'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,14 +124,6 @@ class QQuick3DModel(QQuick3DNode):
   - Qt's 'QQmlListProperty<QQuick3DMorphTarget>
     QQuick3DModel::morphTargets()': gives a type Python has no way to take
     yet.
-  - Qt's 'reads the data member QVector<Material>
-    QQuick3DModel::m_materials': a list of 'QQuick3DModel::Material', whose
-    class has no rituals of that list, so its cute class makes no kind of
-    list of it.
-  - Qt's 'reads the data member QVector<QQuick3DMorphTarget *>
-    QQuick3DModel::m_morphTargets': a list of 'QQuick3DMorphTarget', whose
-    class has no rituals of that list, so its cute class makes no kind of
-    list of it.
 
   What has no ritual
   ------------------
@@ -347,7 +340,8 @@ class QQuick3DModel(QQuick3DNode):
       """
       #  QQuick3DModel::Material::Material()
       self._noteCreation(QQuick3DModel.Material, lambda: Rituals.callFrom(
-          'QtQuick3D', 'ritual_ZN13QQuick3DModel8MaterialC1Ev'))
+          'QtQuick3D', 'ritual_ZN13QQuick3DModel8MaterialC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DModel.Material) -> None:
@@ -369,7 +363,8 @@ class QQuick3DModel(QQuick3DNode):
       #      &other)
       self._noteCreation(QQuick3DModel.Material, lambda: Rituals.callFrom(
           'QtQuick3D', 'ritual_ZN13QQuick3DModel8MaterialC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,6 +385,18 @@ class QQuick3DModel(QQuick3DNode):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DModel::Material>': the list of
+  #  QQuick3DModel::Material, which 'QList[Material]' gives. It is made here,
+  #  so that there is one as soon as there can be a QQuick3DModel::Material.
+  QList.createSpecialization(
+      Material, 'value',
+      make='ritual_list_make_QQuick3DModel__Material',
+      add='ritual_list_add_QQuick3DModel__Material',
+      size='ritual_list_size_QQuick3DModel__Material',
+      at='ritual_list_at_QQuick3DModel__Material',
+      drop='ritual_list_drop_QQuick3DModel__Material',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,7 +442,8 @@ class QQuick3DModel(QQuick3DNode):
     #  QString QQuick3DModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN13QQuick3DModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QUrl, QObject)
@@ -472,8 +480,9 @@ class QQuick3DModel(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel19translateMeshSourceERK4QUrlP7QObject',
-        CuteMixin._valueOf(source),
-        CuteMixin._addressOf(contextObject, 'QObject'))
+        CuteMixin._valueOf(source), CuteMixin._addressOf(contextObject,
+        'QObject'),
+    )
 
   @staticmethod
   @overload(int, QQuick3DMaterial)
@@ -510,7 +519,9 @@ class QQuick3DModel(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel17qmlAppendMaterialEP16QQmlListPropertyI16'
-        'QQuick3DMaterialEPS1_', list, CuteMixin._addressOf(material))
+        'QQuick3DMaterialEPS1_',
+        list, CuteMixin._addressOf(material),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -550,7 +561,9 @@ class QQuick3DModel(QQuick3DNode):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel13qmlMaterialAtEP16QQmlListPropertyI16QQui'
-        'ck3DMaterialEx', list, index)
+        'ck3DMaterialEx',
+        list, index,
+    )
     from . import QQuick3DMaterial
     return QQuick3DMaterial._cuteAt(address)
 
@@ -579,7 +592,9 @@ class QQuick3DModel(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel17qmlMaterialsCountEP16QQmlListPropertyI16'
-        'QQuick3DMaterialE', list)
+        'QQuick3DMaterialE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -606,7 +621,9 @@ class QQuick3DModel(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel17qmlClearMaterialsEP16QQmlListPropertyI16'
-        'QQuick3DMaterialE', list)
+        'QQuick3DMaterialE',
+        list,
+    )
 
   @staticmethod
   @overload(int, QQuick3DMorphTarget)
@@ -643,8 +660,9 @@ class QQuick3DModel(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel20qmlAppendMorphTargetEP16QQmlListProperty'
-        'I19QQuick3DMorphTargetEPS1_', list,
-        CuteMixin._addressOf(morphTarget))
+        'I19QQuick3DMorphTargetEPS1_',
+        list, CuteMixin._addressOf(morphTarget),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -684,7 +702,9 @@ class QQuick3DModel(QQuick3DNode):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel16qmlMorphTargetAtEP16QQmlListPropertyI19Q'
-        'Quick3DMorphTargetEx', list, index)
+        'Quick3DMorphTargetEx',
+        list, index,
+    )
     from . import QQuick3DMorphTarget
     return QQuick3DMorphTarget._cuteAt(address)
 
@@ -713,7 +733,9 @@ class QQuick3DModel(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel20qmlMorphTargetsCountEP16QQmlListProperty'
-        'I19QQuick3DMorphTargetE', list)
+        'I19QQuick3DMorphTargetE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -740,7 +762,9 @@ class QQuick3DModel(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN13QQuick3DModel20qmlClearMorphTargetsEP16QQmlListProperty'
-        'I19QQuick3DMorphTargetE', list)
+        'I19QQuick3DMorphTargetE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -781,6 +805,8 @@ class QQuick3DModel(QQuick3DNode):
   #  function writing it, and writing it is refused.
   m_source = Field()
   m_dirtyAttributes = Field()
+  m_materials = Field()
+  m_morphTargets = Field()
   m_geometry = Field()
   m_bounds = Field()
   m_skeleton = Field()
@@ -835,6 +861,34 @@ class QQuick3DModel(QQuick3DNode):
     return self.uglySide.call(
         'ritual_get_13QQuick3DModel17m_dirtyAttributes',
     )
+
+  @m_materials.GET
+  def _getM_materials(self) -> QList[Material]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DModel::Material>
+    QQuick3DModel::m_materials' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuick3DModel. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QVector<Material> QQuick3DModel::m_materials
+    address = self.uglySide.call('ritual_get_13QQuick3DModel11m_materials')
+    return QList[QQuick3DModel.Material]._cuteInside(address, self)
+
+  @m_morphTargets.GET
+  def _getM_morphTargets(self) -> QList[QQuick3DMorphTarget]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DMorphTarget *>
+    QQuick3DModel::m_morphTargets' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuick3DModel.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DMorphTarget *>
+    #      QQuick3DModel::m_morphTargets
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DModel14m_morphTargets',
+    )
+    from . import QQuick3DMorphTarget
+    return QList[QQuick3DMorphTarget]._cuteInside(address, self)
 
   @m_geometry.GET
   def _getM_geometry(self) -> Optional[QQuick3DGeometry]:
@@ -1493,6 +1547,42 @@ class QQuick3DModel(QQuick3DNode):
     #  writes the data member quint32 QQuick3DModel::m_dirtyAttributes
     self.uglySide.call(
         'ritual_set_13QQuick3DModel17m_dirtyAttributes', value,
+    )
+
+  @m_materials.SET
+  def _setM_materials(self, value: QList[Material]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DModel::Material>
+    QQuick3DModel::m_materials'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DModel.Material](value)
+    if not isinstance(value, QList[QQuick3DModel.Material]):
+      raise TypeException(
+          'm_materials', value, QList[QQuick3DModel.Material])
+    #  writes the data member QVector<Material> QQuick3DModel::m_materials
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel11m_materials', self._valueOf(value),
+    )
+
+  @m_morphTargets.SET
+  def _setM_morphTargets(self, value: QList[QQuick3DMorphTarget]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DMorphTarget *>
+    QQuick3DModel::m_morphTargets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DMorphTarget
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DMorphTarget](value)
+    if not isinstance(value, QList[QQuick3DMorphTarget]):
+      raise TypeException(
+          'm_morphTargets', value, QList[QQuick3DMorphTarget])
+    #  writes the data member QVector<QQuick3DMorphTarget *>
+    #      QQuick3DModel::m_morphTargets
+    self.uglySide.call(
+        'ritual_set_13QQuick3DModel14m_morphTargets', self._valueOf(value),
     )
 
   @m_geometry.SET
@@ -2392,7 +2482,8 @@ class QQuick3DModel(QQuick3DNode):
     #  QQuick3DModel::QQuick3DModel(QQuick3DNode *parent)
     self._noteCreation(QQuick3DModel, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN13QQuick3DModelC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2876,7 +2967,7 @@ class QQuick3DModel(QQuick3DNode):
 #  Qt's 'QList<QQuick3DModel *>': the list of QQuick3DModel, which
 #  'QList[QQuick3DModel]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuick3DModel.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DModel, 'address',
     make='ritual_list_make_QQuick3DModel_ptr',
     add='ritual_list_add_QQuick3DModel_ptr',

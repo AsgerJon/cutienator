@@ -161,8 +161,10 @@ class ClassDeclaration(QQmlJS.AST.ClassExpression):
     self._noteCreation(ClassDeclaration, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST16ClassDeclarationC1E11QStringViewPNS0_14Expre'
-        'ssionNodeEPNS0_16ClassElementListE', self._addressOf(pool), n,
-        self._addressOf(heritage), self._addressOf(elements)))
+        'ssionNodeEPNS0_16ClassElementListE',
+        self._addressOf(pool), n, self._addressOf(heritage),
+        self._addressOf(elements),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

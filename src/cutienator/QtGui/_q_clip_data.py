@@ -225,7 +225,8 @@ class QClipData(CuteMixin, metaclass=MetaCute):
       """
       #  QClipData::ClipLine::ClipLine()
       self._noteCreation(QClipData.ClipLine, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN9QClipData8ClipLineC1Ev'))
+          'QtGui', 'ritual_ZN9QClipData8ClipLineC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QClipData.ClipLine) -> None:
@@ -245,7 +246,8 @@ class QClipData(CuteMixin, metaclass=MetaCute):
       #  QClipData::ClipLine::ClipLine(const QClipData::ClipLine &other)
       self._noteCreation(QClipData.ClipLine, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN9QClipData8ClipLineC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,7 +662,8 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     """
     #  QClipData::QClipData(int height)
     self._noteCreation(QClipData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QClipDataC1Ei', height))
+        'QtGui', 'ritual_ZN9QClipDataC1Ei', height,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QClipData) -> None:
@@ -679,7 +682,8 @@ class QClipData(CuteMixin, metaclass=MetaCute):
     """
     #  QClipData::QClipData(const QClipData &other)
     self._noteCreation(QClipData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QClipDataC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QClipDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

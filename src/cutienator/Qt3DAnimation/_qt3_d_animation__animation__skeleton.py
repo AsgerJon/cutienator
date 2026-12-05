@@ -26,7 +26,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QQuaternion, QVector3D
 else:
@@ -54,19 +54,13 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::Skeleton that has a ritual
-  and that Python can call so far, 10 names in all: 'cleanup',
-  'syncFromFrontEnd', 'jointCount', 'jointName', 'setJointScale',
+  and that Python can call so far, 11 names in all: 'cleanup',
+  'syncFromFrontEnd', 'joints', 'jointCount', 'jointName', 'setJointScale',
   'jointScale', 'setJointRotation', 'jointRotation', 'setJointTranslation',
   'jointTranslation'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's Qt3DAnimation::Animation::Skeleton that Python can
   read are attributes, 2 in all: 'm_jointNames', 'm_jointLocalPoses'; see the
   section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QVector<Qt3DCore::Sqt> Qt3DAnimation::Animation::Skeleton::joints()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -79,9 +73,6 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DAnimation::Animation::Skeleton.
-  - Each name of Qt's Qt3DAnimation::Animation::Skeleton that has no cute
-    function yet, 'joints', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +137,27 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
         'ritual_get_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses',
     )
     return QList[Qt3DCore.Sqt]._cuteInside(address, self)
+
+  def joints(self) -> QList[Qt3DCore.Sqt]:
+    """
+    Calls Qt's 'QVector<Qt3DCore::Sqt>
+    Qt3DAnimation::Animation::Skeleton::joints() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-skeleton.html#joints
+
+    Returns
+    -------
+
+    QList[Qt3DCore.Sqt]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<Qt3DCore::Sqt> Qt3DAnimation::Animation::Skeleton::joints()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation8Skeleton6jointsEv',
+    )
+    return QList[Qt3DCore.Sqt]._cuteOwning(address)
 
   def jointCount(self) -> int:
     """
@@ -428,7 +440,8 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
     """
     #  Qt3DAnimation::Animation::Skeleton::Skeleton()
     self._noteCreation(Skeleton, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation8SkeletonC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation8SkeletonC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,15 +510,3 @@ class Skeleton(Qt3DAnimation.Animation.BackendNode):
           'ritual_own_ZN13Qt3DAnimation9Animation8Skeleton16syncFromFrontEn'
           'dEPKN8Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
-
-  @staticmethod
-  def joints(*__, **_) -> Never:
-    """
-    Qt's 'QVector<Qt3DCore::Sqt> Qt3DAnimation::Animation::Skeleton::joints()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.Skeleton.joints' has no cute function "
-        "yet. Qt's 'QVector<Qt3DCore::Sqt> "
-        "Qt3DAnimation::Animation::Skeleton::joints() const': gives a type "
-        "Python has no way to take yet.")

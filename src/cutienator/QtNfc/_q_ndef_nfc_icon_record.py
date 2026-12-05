@@ -171,7 +171,8 @@ class QNdefNfcIconRecord(QNdefRecord):
     """
     #  QNdefNfcIconRecord::QNdefNfcIconRecord()
     self._noteCreation(QNdefNfcIconRecord, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN18QNdefNfcIconRecordC1Ev'))
+        'QtNfc', 'ritual_ZN18QNdefNfcIconRecordC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNdefNfcIconRecord) -> None:
@@ -194,7 +195,8 @@ class QNdefNfcIconRecord(QNdefRecord):
     #      &other)
     self._noteCreation(QNdefNfcIconRecord, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN18QNdefNfcIconRecordC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QNdefRecord)
   def __init__(self, other: QNdefRecord) -> None:
@@ -216,7 +218,8 @@ class QNdefNfcIconRecord(QNdefRecord):
     #  QNdefNfcIconRecord::QNdefNfcIconRecord(const QNdefRecord &other)
     self._noteCreation(QNdefNfcIconRecord, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN18QNdefNfcIconRecordC1ERK11QNdefRecord',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,7 +245,7 @@ class QNdefNfcIconRecord(QNdefRecord):
 #  Qt's 'QList<QNdefNfcIconRecord>': the list of QNdefNfcIconRecord, which
 #  'QList[QNdefNfcIconRecord]' gives. It is made here, so that there is one
 #  as soon as there can be a QNdefNfcIconRecord.
-QList.createKind(
+QList.createSpecialization(
     QNdefNfcIconRecord, 'value',
     make='ritual_list_make_QNdefNfcIconRecord',
     add='ritual_list_add_QNdefNfcIconRecord',

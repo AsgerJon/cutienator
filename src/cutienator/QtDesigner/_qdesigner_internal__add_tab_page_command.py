@@ -160,7 +160,9 @@ class AddTabPageCommand(qdesigner_internal.TabWidgetCommand):
     self._noteCreation(AddTabPageCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal17AddTabPageCommandC1EP28QDesignerFor'
-        'mWindowInterface', self._addressOf(formWindow)))
+        'mWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

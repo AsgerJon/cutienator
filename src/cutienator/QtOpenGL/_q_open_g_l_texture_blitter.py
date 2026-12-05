@@ -126,7 +126,9 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN21QOpenGLTextureBlitter15targetTransformERK6QRectFRK5QRec'
-        't', CuteMixin._valueOf(target), CuteMixin._valueOf(viewport))
+        't',
+        CuteMixin._valueOf(target), CuteMixin._valueOf(viewport),
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -253,7 +255,8 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLTextureBlitter::QOpenGLTextureBlitter()
     self._noteCreation(QOpenGLTextureBlitter, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN21QOpenGLTextureBlitterC1Ev'))
+        'QtOpenGL', 'ritual_ZN21QOpenGLTextureBlitterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

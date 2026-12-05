@@ -2009,3 +2009,30 @@ void ritual_set_18QToolBarAreaLayout7visible(
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+
+#if QT_CONFIG(draganddrop)
+//  bool QToolBarAreaLayout::restoreState(QDataStream &stream, const
+//      QList<QToolBar *> &toolBars, uchar tmarker, QInternal::CallMode
+//      callMode)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18QToolBarAreaLayout12restoreStateER11QDataStreamRK5QListIP8QToolBarEhN9QInternal8CallModeE(
+    QToolBarAreaLayout *self,
+    QDataStream *stream,
+    const QList<QToolBar *> *toolBars,
+    uchar tmarker,
+    QInternal::CallMode callMode) {
+  return self->restoreState(*stream, *toolBars, tmarker, callMode);
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

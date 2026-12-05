@@ -134,7 +134,8 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
     #  QString QQuickGridMesh::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickGridMesh2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,7 +326,8 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
     #  QQuickGridMesh::QQuickGridMesh(QObject *parent)
     self._noteCreation(QQuickGridMesh, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickGridMeshC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

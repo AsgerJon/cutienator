@@ -239,7 +239,9 @@ class TrianglesVisitor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(TrianglesVisitor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render16TrianglesVisitorC1EPNS0_12NodeManage'
-        'rsE', self._addressOf(manager)))
+        'rsE',
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

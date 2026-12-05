@@ -179,7 +179,8 @@ class QAccessibleMessageBox(QAccessibleWidgetV2):
     #  QAccessibleMessageBox::QAccessibleMessageBox(QWidget *widget)
     self._noteCreation(QAccessibleMessageBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QAccessibleMessageBoxC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

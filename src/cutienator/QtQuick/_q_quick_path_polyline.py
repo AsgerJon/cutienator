@@ -134,7 +134,8 @@ class QQuickPathPolyline(QQuickCurve):
     #  QString QQuickPathPolyline::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickPathPolyline2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,7 +335,8 @@ class QQuickPathPolyline(QQuickCurve):
     #  QQuickPathPolyline::QQuickPathPolyline(QObject *parent)
     self._noteCreation(QQuickPathPolyline, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickPathPolylineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

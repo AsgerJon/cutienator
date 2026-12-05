@@ -134,7 +134,8 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const StorageBase &first, const StorageBase &second)
     return Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTreeeqERKNS_11StorageBaseES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(second))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(second),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -164,7 +165,8 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const StorageBase &first, const StorageBase &second)
     return Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTreeneERKNS_11StorageBaseES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(second))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(second),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -199,7 +201,8 @@ class StorageBase(CuteMixin, metaclass=MetaCute):
     #  QtTaskTree::StorageBase::StorageBase(const StorageBase &other)
     self._noteCreation(StorageBase, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree11StorageBaseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

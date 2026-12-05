@@ -212,7 +212,8 @@ class QGraphicsSceneResizeEvent(QGraphicsSceneEvent):
     """
     #  QGraphicsSceneResizeEvent::QGraphicsSceneResizeEvent()
     self._noteCreation(QGraphicsSceneResizeEvent, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN25QGraphicsSceneResizeEventC1Ev'))
+        'QtWidgets', 'ritual_ZN25QGraphicsSceneResizeEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

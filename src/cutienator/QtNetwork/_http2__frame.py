@@ -321,7 +321,8 @@ class Frame(CuteMixin, metaclass=MetaCute):
     """
     #  Http2::Frame::Frame()
     self._noteCreation(Frame, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5Http25FrameC1Ev'))
+        'QtNetwork', 'ritual_ZN5Http25FrameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Frame) -> None:
@@ -340,7 +341,8 @@ class Frame(CuteMixin, metaclass=MetaCute):
     """
     #  Http2::Frame::Frame(const Http2::Frame &other)
     self._noteCreation(Frame, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5Http25FrameC1ERKS0_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN5Http25FrameC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

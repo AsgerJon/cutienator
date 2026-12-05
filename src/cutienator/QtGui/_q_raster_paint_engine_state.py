@@ -443,7 +443,8 @@ class QRasterPaintEngineState(QPainterState):
       #  QRasterPaintEngineState::Flags::Flags()
       self._noteCreation(
           QRasterPaintEngineState.Flags, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN23QRasterPaintEngineState5FlagsC1Ev'))
+              'QtGui', 'ritual_ZN23QRasterPaintEngineState5FlagsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QRasterPaintEngineState.Flags) -> None:
@@ -468,7 +469,8 @@ class QRasterPaintEngineState(QPainterState):
       self._noteCreation(
           QRasterPaintEngineState.Flags, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN23QRasterPaintEngineState5FlagsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -884,7 +886,8 @@ class QRasterPaintEngineState(QPainterState):
     #      QRasterPaintEngineState &other)
     self._noteCreation(QRasterPaintEngineState, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN23QRasterPaintEngineStateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -898,7 +901,8 @@ class QRasterPaintEngineState(QPainterState):
     """
     #  QRasterPaintEngineState::QRasterPaintEngineState()
     self._noteCreation(QRasterPaintEngineState, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN23QRasterPaintEngineStateC1Ev'))
+        'QtGui', 'ritual_ZN23QRasterPaintEngineStateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -134,8 +134,9 @@ class QSvgRenderer(QObject):
     """
     #  QString QSvgRenderer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtSvg', 'ritual_ZN12QSvgRenderer2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtSvg', 'ritual_ZN12QSvgRenderer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QtSvg.Options)
@@ -156,7 +157,9 @@ class QSvgRenderer(QObject):
     Rituals.callFrom(
         'QtSvg',
         'ritual_ZN12QSvgRenderer17setDefaultOptionsE6QFlagsIN5QtSvg6OptionE'
-        'E', flags.value)
+        'E',
+        flags.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,7 +600,8 @@ class QSvgRenderer(QObject):
     #  QSvgRenderer::QSvgRenderer(QObject *parent)
     self._noteCreation(QSvgRenderer, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN12QSvgRendererC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -625,8 +629,9 @@ class QSvgRenderer(QObject):
     """
     #  QSvgRenderer::QSvgRenderer(const QString &filename, QObject *parent)
     self._noteCreation(QSvgRenderer, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN12QSvgRendererC1ERK7QStringP7QObject', filename,
-        self._addressOf(parent, 'QObject')))
+        'QtSvg', 'ritual_ZN12QSvgRendererC1ERK7QStringP7QObject',
+        filename, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QByteArray)
   @overload(QByteArray, QObject)
@@ -658,7 +663,8 @@ class QSvgRenderer(QObject):
     #      *parent)
     self._noteCreation(QSvgRenderer, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN12QSvgRendererC1ERK10QByteArrayP7QObject',
-        self._valueOf(contents), self._addressOf(parent, 'QObject')))
+        self._valueOf(contents), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QXmlStreamReader)
   @overload(QXmlStreamReader, QObject)
@@ -692,7 +698,8 @@ class QSvgRenderer(QObject):
     #      *parent)
     self._noteCreation(QSvgRenderer, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN12QSvgRendererC1EP16QXmlStreamReaderP7QObject',
-        self._addressOf(contents), self._addressOf(parent, 'QObject')))
+        self._addressOf(contents), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

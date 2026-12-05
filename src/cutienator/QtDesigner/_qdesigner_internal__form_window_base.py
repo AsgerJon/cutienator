@@ -205,7 +205,8 @@ class FormWindowBase(QDesignerFormWindowInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormWindowBase2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def defaultDesignerGrid() -> qdesigner_internal.Grid:
@@ -227,7 +228,8 @@ class FormWindowBase(QDesignerFormWindowInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormWindowBase19defaultDesignerGrid'
-        'Ev')
+        'Ev',
+    )
     return qdesigner_internal.Grid._cuteOwning(address)
 
   @staticmethod
@@ -253,7 +255,9 @@ class FormWindowBase(QDesignerFormWindowInterface):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal14FormWindowBase22setDefaultDesignerG'
-        'ridERKNS_4GridE', CuteMixin._valueOf(grid))
+        'ridERKNS_4GridE',
+        CuteMixin._valueOf(grid),
+    )
 
   @staticmethod
   @overload(QDesignerFormWindowInterface, QObject)
@@ -306,7 +310,8 @@ class FormWindowBase(QDesignerFormWindowInterface):
         'ritual_ZN18qdesigner_internal14FormWindowBase23createExtensionTask'
         'MenuEP28QDesignerFormWindowInterfaceP7QObjectb',
         CuteMixin._addressOf(fw), CuteMixin._addressOf(o, 'QObject'),
-        trailingSeparator)
+        trailingSeparator,
+    )
     from ..QtWidgets import QMenu
     return QMenu._cuteAt(address)
 
@@ -324,6 +329,18 @@ class FormWindowBase(QDesignerFormWindowInterface):
   __take_ritual__ = 'ritual_take_qdesigner_internal_FormWindowBase'
 
   #  The functions Qt calls itself that qdesigner_internal::FormWindowBase is
+  #  the first to declare and that cannot be handed to Python yet, each as Qt
+  #  declares it. A class of a program that writes one of them anew is
+  #  refused, since Qt would never call what it wrote; see
+  #  'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'dropWidgets': (
+          'bool qdesigner_internal::FormWindowBase::dropWidgets(const '
+          'QList<QDesignerDnDItemInterface *> &, QWidget *, const QPoint &)',
+      ),
+  }
+
+  #  The functions Qt calls itself that qdesigner_internal::FormWindowBase is
   #  the first to declare. A class of a program built on it can write one
   #  anew, and Qt then calls that. For each name: the key C++ knows the
   #  function by, what it gives, and what it takes.
@@ -334,17 +351,6 @@ class FormWindowBase(QDesignerFormWindowInterface):
            ('address', 'address', 'QtWidgets:QMenu'),
            (
                ('address', 'address', 'QtWidgets:QWidget'),
-           )),
-      ),
-      'dropWidgets': (
-          ('_ZN18qdesigner_internal14FormWindowBase11dropWidgetsERK5QListIP'
-           '25QDesignerDnDItemInterfaceEP7QWidgetRK6QPoint',
-           ('bool', 'number', ''),
-           (
-               ('address', 'list',
-                'QList|QtDesigner:QDesignerDnDItemInterface'),
-               ('address', 'address', 'QtWidgets:QWidget'),
-               ('address', 'value', 'QtCore:QPoint'),
            )),
       ),
       'widgetAt': (
@@ -1230,7 +1236,6 @@ class FormWindowBase(QDesignerFormWindowInterface):
 
   @overload(QList[QDesignerDnDItemInterface], QWidget, QPoint)
   @overload(QList[QDesignerDnDItemInterface], NoneType, QPoint)
-  @abstract
   def dropWidgets(
       self,
       item_list: QList[QDesignerDnDItemInterface],
@@ -1238,11 +1243,9 @@ class FormWindowBase(QDesignerFormWindowInterface):
       global_mouse_pos: QPoint,
   ) -> bool:
     """
-    Qt's 'bool qdesigner_internal::FormWindowBase::dropWidgets(const
+    Calls Qt's 'bool qdesigner_internal::FormWindowBase::dropWidgets(const
     QList<QDesignerDnDItemInterface *> &item_list, QWidget *target, const
-    QPoint &global_mouse_pos)', an abstract method: a class built on
-    FormWindowBase writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    QPoint &global_mouse_pos)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html#dropWidgets
@@ -1263,6 +1266,15 @@ class FormWindowBase(QDesignerFormWindowInterface):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
+    #  bool qdesigner_internal::FormWindowBase::dropWidgets(const
+    #      QList<QDesignerDnDItemInterface *> &item_list, QWidget *target,
+    #      const QPoint &global_mouse_pos)
+    return self.uglySide.call(
+        'ritual_ZN18qdesigner_internal14FormWindowBase11dropWidgetsERK5QLis'
+        'tIP25QDesignerDnDItemInterfaceEP7QWidgetRK6QPoint',
+        self._valueOf(item_list), self._addressOf(target),
+        self._valueOf(global_mouse_pos),
+    )
 
   @overload(QPoint, WidgetUnderMouseMode)
   def widgetUnderMouse(

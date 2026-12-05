@@ -144,7 +144,8 @@ class QQStyleKitDebug(QObject):
         'ritual_ZN15QQStyleKitDebug5traceE14PropertyPathIdPK27QQStyleKitCon'
         'trolProperties6QFlagsIN4QQSK9StateFlagEEj',
         CuteMixin._valueOf(property), CuteMixin._addressOf(resolvedControl),
-        state.value, key)
+        state.value, key,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -172,7 +173,8 @@ class QQStyleKitDebug(QObject):
     return Rituals.callFrom(
         'QtLabsStyleKit',
         'ritual_ZN15QQStyleKitDebug10objectNameEPK7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

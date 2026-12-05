@@ -214,8 +214,9 @@ class QMqttClient(QObject):
     """
     #  QString QMqttClient::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN11QMqttClient2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtMqtt', 'ritual_ZN11QMqttClient2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -943,7 +944,8 @@ class QMqttClient(QObject):
     #  QMqttClient::QMqttClient(QObject *parent)
     self._noteCreation(QMqttClient, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN11QMqttClientC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

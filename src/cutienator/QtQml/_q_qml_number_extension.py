@@ -140,7 +140,8 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlNumberExtension::QQmlNumberExtension()
     self._noteCreation(QQmlNumberExtension, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN19QQmlNumberExtensionC1Ev'))
+        'QtQml', 'ritual_ZN19QQmlNumberExtensionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlNumberExtension) -> None:
@@ -163,7 +164,8 @@ class QQmlNumberExtension(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlNumberExtension, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlNumberExtensionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

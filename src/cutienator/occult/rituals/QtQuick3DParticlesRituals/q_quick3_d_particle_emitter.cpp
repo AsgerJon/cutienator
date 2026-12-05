@@ -1620,3 +1620,24 @@ void ritual_list_drop_QQuick3DParticleEmitter_ptr(
     QList<QQuick3DParticleEmitter *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QList<BurstEmitData>
+//      QQuick3DParticleEmitter::m_burstEmitData
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleEmitter::BurstEmitData> *ritual_get_23QQuick3DParticleEmitter15m_burstEmitData(
+    QQuick3DParticleEmitter *self) {
+  return &self->m_burstEmitData;
+}
+
+//  writes the data member QList<BurstEmitData>
+//      QQuick3DParticleEmitter::m_burstEmitData
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DParticleEmitter15m_burstEmitData(
+    QQuick3DParticleEmitter *self,
+    const QList<QQuick3DParticleEmitter::BurstEmitData> *value) {
+  self->m_burstEmitData = *value;
+}

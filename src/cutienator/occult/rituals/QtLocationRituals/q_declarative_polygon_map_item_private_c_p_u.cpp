@@ -494,3 +494,42 @@ QDeclarativePolygonMapItemPrivateCPU *ritual_ZN36QDeclarativePolygonMapItemPriva
     QDeclarativePolygonMapItem *polygon) {
   return new CuteQDeclarativePolygonMapItemPrivateCPU(*polygon);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtPositioning/QtPositioning>
+#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector2d_p.h>
+#include <QtCore/qlist.h>
+
+//  void QDeclarativePolygonMapItemPrivateCPU::regenerateCache()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN36QDeclarativePolygonMapItemPrivateCPU15regenerateCacheEv(
+    QDeclarativePolygonMapItemPrivateCPU *self) {
+  self->regenerateCache();
+}
+
+//  void QDeclarativePolygonMapItemPrivateCPU::updateCache()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN36QDeclarativePolygonMapItemPrivateCPU11updateCacheEv(
+    QDeclarativePolygonMapItemPrivateCPU *self) {
+  self->updateCache();
+}
+
+//  reads the data member QList<QList<QDoubleVector2D>>
+//      QDeclarativePolygonMapItemPrivateCPU::m_geopathProjected
+extern "C" Q_DECL_EXPORT
+QList<QList<QDoubleVector2D>> *ritual_get_36QDeclarativePolygonMapItemPrivateCPU18m_geopathProjected(
+    QDeclarativePolygonMapItemPrivateCPU *self) {
+  return &self->m_geopathProjected;
+}
+
+//  writes the data member QList<QList<QDoubleVector2D>>
+//      QDeclarativePolygonMapItemPrivateCPU::m_geopathProjected
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QDeclarativePolygonMapItemPrivateCPU18m_geopathProjected(
+    QDeclarativePolygonMapItemPrivateCPU *self,
+    const QList<QList<QDoubleVector2D>> *value) {
+  self->m_geopathProjected = *value;
+}

@@ -380,7 +380,8 @@ class QVkSwapChain(QRhiSwapChain):
       #  QVkSwapChain::FrameResources::FrameResources()
       self._noteCreation(
           QVkSwapChain.FrameResources, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN12QVkSwapChain14FrameResourcesC1Ev'))
+              'QtGui', 'ritual_ZN12QVkSwapChain14FrameResourcesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QVkSwapChain.FrameResources) -> None:
@@ -405,7 +406,8 @@ class QVkSwapChain(QRhiSwapChain):
       self._noteCreation(
           QVkSwapChain.FrameResources, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN12QVkSwapChain14FrameResourcesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -677,7 +679,8 @@ class QVkSwapChain(QRhiSwapChain):
       #  QVkSwapChain::ImageResources::ImageResources()
       self._noteCreation(
           QVkSwapChain.ImageResources, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN12QVkSwapChain14ImageResourcesC1Ev'))
+              'QtGui', 'ritual_ZN12QVkSwapChain14ImageResourcesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QVkSwapChain.ImageResources) -> None:
@@ -702,7 +705,8 @@ class QVkSwapChain(QRhiSwapChain):
       self._noteCreation(
           QVkSwapChain.ImageResources, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN12QVkSwapChain14ImageResourcesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1245,7 +1249,7 @@ class QVkSwapChain(QRhiSwapChain):
 #  Qt's 'QSet<QVkSwapChain *>': the set of QVkSwapChain, which
 #  'QSet[QVkSwapChain]' gives. It is made here, so that there is one as soon
 #  as there can be a QVkSwapChain.
-QSet.createKind(
+QSet.createSpecialization(
     QVkSwapChain, 'address',
     make='ritual_qset_make_QVkSwapChain_ptr',
     add='ritual_qset_add_QVkSwapChain_ptr',

@@ -578,3 +578,79 @@ void ritual_set_20BoxWhiskersAnimation18m_boxPlotAnimation(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: QHash<BoxWhiskers *,
+//      BoxWhiskersAnimation *>()
+extern "C" Q_DECL_EXPORT
+QHash<BoxWhiskers *, BoxWhiskersAnimation *> *ritual_map_make_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr() {
+  return new QHash<BoxWhiskers *, BoxWhiskersAnimation *>();
+}
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
+    QHash<BoxWhiskers *, BoxWhiskersAnimation *> *self,
+    BoxWhiskers *key,
+    BoxWhiskersAnimation *value) {
+  self->insert(key, value);
+}
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
+    const QHash<BoxWhiskers *, BoxWhiskersAnimation *> *self) {
+  return self->size();
+}
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: the key at a place
+extern "C" Q_DECL_EXPORT
+BoxWhiskers *ritual_map_key_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
+    const QHash<BoxWhiskers *, BoxWhiskersAnimation *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: the value at a place
+extern "C" Q_DECL_EXPORT
+BoxWhiskersAnimation *ritual_map_value_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
+    const QHash<BoxWhiskers *, BoxWhiskersAnimation *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
+    const QHash<BoxWhiskers *, BoxWhiskersAnimation *> *self,
+    BoxWhiskers *key) {
+  return self->contains(key);
+}
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+BoxWhiskersAnimation *ritual_map_get_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
+    const QHash<BoxWhiskers *, BoxWhiskersAnimation *> *self,
+    BoxWhiskers *key) {
+  return self->value(key);
+}
+
+//  QHash<BoxWhiskers *, BoxWhiskersAnimation *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
+    QHash<BoxWhiskers *, BoxWhiskersAnimation *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

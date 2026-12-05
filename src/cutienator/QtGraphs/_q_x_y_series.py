@@ -167,8 +167,9 @@ class QXYSeries(QAbstractSeries):
     """
     #  QString QXYSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN9QXYSeries2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGraphs', 'ritual_ZN9QXYSeries2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -727,7 +728,8 @@ class QXYSeries(QAbstractSeries):
     #  QXYSeries::QXYSeries(QXYSeriesPrivate &dd, QObject *parent)
     self._noteCreation(QXYSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN9QXYSeriesC1ER16QXYSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

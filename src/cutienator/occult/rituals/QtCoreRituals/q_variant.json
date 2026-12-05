@@ -271,6 +271,109 @@
     "ritual_ZN8QVariant4viewIbEET_v": ["bool", "address"],
     "ritual_ZN8QVariant4viewI7QStringEET_v": ["text", "address"],
     "ritual_get_8QVariant1d": ["address", "address"],
-    "ritual_set_8QVariant1d": ["nothing", "address", "address"]
+    "ritual_set_8QVariant1d": ["nothing", "address", "address"],
+    "ritual_list_make_QList_QVariant": ["address"],
+    "ritual_list_add_QList_QVariant": ["nothing", "address", "address"],
+    "ritual_list_size_QList_QVariant": ["long long", "address"],
+    "ritual_list_at_QList_QVariant": ["address", "address", "long long"],
+    "ritual_list_drop_QList_QVariant": ["nothing", "address"],
+    "ritual_map_make_QMultiMap_QString_QVariant": ["address"],
+    "ritual_map_put_QMultiMap_QString_QVariant": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_map_size_QMultiMap_QString_QVariant": ["long long", "address"],
+    "ritual_map_key_QMultiMap_QString_QVariant": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_value_QMultiMap_QString_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiMap_QString_QVariant": ["bool", "address", "text"],
+    "ritual_map_get_QMultiMap_QString_QVariant": [
+      "address", "address", "text"
+    ],
+    "ritual_map_drop_QMultiMap_QString_QVariant": ["nothing", "address"],
+    "ritual_map_make_QHash_QByteArray_QVariant": ["address"],
+    "ritual_map_put_QHash_QByteArray_QVariant": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QByteArray_QVariant": ["long long", "address"],
+    "ritual_map_key_QHash_QByteArray_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QByteArray_QVariant": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QByteArray_QVariant": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QByteArray_QVariant": ["nothing", "address"],
+    "ritual_map_make_QMap_QByteArray_QVariant": ["address"],
+    "ritual_map_put_QMap_QByteArray_QVariant": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMap_QByteArray_QVariant": ["long long", "address"],
+    "ritual_map_key_QMap_QByteArray_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QByteArray_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QByteArray_QVariant": ["bool", "address", "address"],
+    "ritual_map_get_QMap_QByteArray_QVariant": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMap_QByteArray_QVariant": ["nothing", "address"],
+    "ritual_map_make_QMap_quint16_QVariant": ["address"],
+    "ritual_map_put_QMap_quint16_QVariant": [
+      "nothing", "address", "unsigned short", "address"
+    ],
+    "ritual_map_size_QMap_quint16_QVariant": ["long long", "address"],
+    "ritual_map_key_QMap_quint16_QVariant": [
+      "unsigned short", "address", "long long"
+    ],
+    "ritual_map_value_QMap_quint16_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_quint16_QVariant": [
+      "bool", "address", "unsigned short"
+    ],
+    "ritual_map_get_QMap_quint16_QVariant": [
+      "address", "address", "unsigned short"
+    ],
+    "ritual_map_drop_QMap_quint16_QVariant": ["nothing", "address"],
+    "ritual_map_make_QMap_QUrl_QVariant": ["address"],
+    "ritual_map_put_QMap_QUrl_QVariant": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMap_QUrl_QVariant": ["long long", "address"],
+    "ritual_map_key_QMap_QUrl_QVariant": ["address", "address", "long long"],
+    "ritual_map_value_QMap_QUrl_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QUrl_QVariant": ["bool", "address", "address"],
+    "ritual_map_get_QMap_QUrl_QVariant": ["address", "address", "address"],
+    "ritual_map_drop_QMap_QUrl_QVariant": ["nothing", "address"],
+    "ritual_map_make_QHash_quint32_QVariant": ["address"],
+    "ritual_map_put_QHash_quint32_QVariant": [
+      "nothing", "address", "unsigned int", "address"
+    ],
+    "ritual_map_size_QHash_quint32_QVariant": ["long long", "address"],
+    "ritual_map_key_QHash_quint32_QVariant": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_quint32_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_quint32_QVariant": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_map_get_QHash_quint32_QVariant": [
+      "address", "address", "unsigned int"
+    ],
+    "ritual_map_drop_QHash_quint32_QVariant": ["nothing", "address"]
   }
 }

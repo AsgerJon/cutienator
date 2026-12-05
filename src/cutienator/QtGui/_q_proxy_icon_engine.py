@@ -216,7 +216,8 @@ class QProxyIconEngine(QIconEngine):
     """
     #  QProxyIconEngine::QProxyIconEngine()
     self._noteCreation(QProxyIconEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QProxyIconEngineC1Ev'))
+        'QtGui', 'ritual_ZN16QProxyIconEngineC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

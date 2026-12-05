@@ -580,7 +580,8 @@ class QGraphicsSceneDragDropEvent(QGraphicsSceneEvent):
     self._noteCreation(QGraphicsSceneDragDropEvent, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN27QGraphicsSceneDragDropEventC1EN6QEvent4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

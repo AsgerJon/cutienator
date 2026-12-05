@@ -290,3 +290,25 @@ Qt3DRender::QSeamlessCubemap *ritual_ZN10Qt3DRender16QSeamlessCubemapC1EPN8Qt3DC
     Qt3DCore::QNode *parent) {
   return new CuteQt3DRender_QSeamlessCubemap(parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int Qt3DRender::QSeamlessCubemap::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender16QSeamlessCubemap11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::QSeamlessCubemap *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  Qt3DRender::QSeamlessCubemap::~QSeamlessCubemap()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender16QSeamlessCubemapD1Ev(
+    Qt3DRender::QSeamlessCubemap *self) {
+  delete self;
+}

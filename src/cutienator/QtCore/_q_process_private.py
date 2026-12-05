@@ -396,7 +396,8 @@ class QProcessPrivate(QIODevicePrivate):
       """
       #  QProcessPrivate::Channel::Channel()
       self._noteCreation(QProcessPrivate.Channel, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN15QProcessPrivate7ChannelC1Ev'))
+          'QtCore', 'ritual_ZN15QProcessPrivate7ChannelC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QProcessPrivate.Channel) -> None:
@@ -418,7 +419,8 @@ class QProcessPrivate(QIODevicePrivate):
       #      &other)
       self._noteCreation(QProcessPrivate.Channel, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN15QProcessPrivate7ChannelC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -648,7 +650,8 @@ class QProcessPrivate(QIODevicePrivate):
       #  QProcessPrivate::UnixExtras::UnixExtras()
       self._noteCreation(
           QProcessPrivate.UnixExtras, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN15QProcessPrivate10UnixExtrasC1Ev'))
+              'QtCore', 'ritual_ZN15QProcessPrivate10UnixExtrasC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QProcessPrivate.UnixExtras) -> None:
@@ -672,7 +675,8 @@ class QProcessPrivate(QIODevicePrivate):
       self._noteCreation(
           QProcessPrivate.UnixExtras, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN15QProcessPrivate10UnixExtrasC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1277,7 +1281,8 @@ class QProcessPrivate(QIODevicePrivate):
     """
     #  QProcessPrivate::QProcessPrivate()
     self._noteCreation(QProcessPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QProcessPrivateC1Ev'))
+        'QtCore', 'ritual_ZN15QProcessPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QQuickPane(QQuickControl):
     #  QString QQuickPane::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN10QQuickPane2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +306,8 @@ class QQuickPane(QQuickControl):
     #  QQuickPane::QQuickPane(QQuickItem *parent)
     self._noteCreation(QQuickPane, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN10QQuickPaneC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickPanePrivate, QQuickItem)
   @overload(QQuickPanePrivate, NoneType)
@@ -335,7 +337,8 @@ class QQuickPane(QQuickControl):
     self._noteCreation(QQuickPane, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN10QQuickPaneC1ER17QQuickPanePrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QByteArrayView
   from . import QAuthenticator, QHttpHeaders
@@ -47,14 +47,14 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAuthenticatorPrivate that has a ritual and that
-  Python can call so far, 7 names in all: 'swap', 'calculateResponse',
-  'getPrivate', 'digestMd5Response', 'parseHttpResponse',
-  'updateCredentials', 'isMethodSupported'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QAuthenticatorPrivate that
-  Python can read are attributes, 13 in all: 'user', 'extractedUser',
-  'password', 'options', 'method', 'realm', 'challenge', 'hasFailed',
-  'phase', 'cnonce', 'nonceCount', 'workstation', 'userDomain'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 8 names in all: 'swap', 'calculateResponse',
+  'getPrivate', 'digestMd5Response', 'parseDigestAuthenticationChallenge',
+  'parseHttpResponse', 'updateCredentials', 'isMethodSupported'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAuthenticatorPrivate that Python can read are attributes, 13 in all:
+  'user', 'extractedUser', 'password', 'options', 'method', 'realm',
+  'challenge', 'hasFailed', 'phase', 'cnonce', 'nonceCount', 'workstation',
+  'userDomain'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +68,6 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     *QAuthenticatorPrivate::getPrivate(const QAuthenticator &auth)': takes in
     Python what 'QAuthenticatorPrivate
     *QAuthenticatorPrivate::getPrivate(QAuthenticator &auth)' takes.
-  - Qt's 'QHash<QByteArray, QByteArray>
-    QAuthenticatorPrivate::parseDigestAuthenticationChallenge(QByteArrayView
-    challenge)': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -83,9 +80,6 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAuthenticatorPrivate.
-  - Each name of Qt's QAuthenticatorPrivate that has no cute function yet,
-    'parseDigestAuthenticationChallenge', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAuthenticatorPrivate, each a class in here
@@ -148,8 +142,47 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QAuthenticatorPrivate10getPrivateER14QAuthenticator',
-        CuteMixin._addressOf(auth))
+        CuteMixin._addressOf(auth),
+    )
     return QAuthenticatorPrivate._cuteAt(address)
+
+  @staticmethod
+  @overload(QByteArrayView)
+  def parseDigestAuthenticationChallenge(
+      challenge: QByteArrayView,
+  ) -> QHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'QHash<QByteArray, QByteArray>
+    QAuthenticatorPrivate::parseDigestAuthenticationChallenge(QByteArrayView
+    challenge)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qauthenticatorprivate.html
+
+    Parameters
+    ----------
+
+    challenge : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<QByteArray, QByteArray>
+    #      QAuthenticatorPrivate::parseDigestAuthenticationChallenge(
+    #      QByteArrayView challenge)
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN21QAuthenticatorPrivate34parseDigestAuthenticationChallen'
+        'geE14QByteArrayView',
+        CuteMixin._valueOf(challenge),
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteOwning(address)
 
   @staticmethod
   @overload(QByteArrayView)
@@ -172,7 +205,9 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN21QAuthenticatorPrivate17isMethodSupportedE14QByteArrayVi'
-        'ew', CuteMixin._valueOf(method))
+        'ew',
+        CuteMixin._valueOf(method),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,7 +580,8 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QAuthenticatorPrivate::QAuthenticatorPrivate()
     self._noteCreation(QAuthenticatorPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN21QAuthenticatorPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN21QAuthenticatorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,16 +760,3 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN21QAuthenticatorPrivate17updateCredentialsEv',
     )
-
-  @staticmethod
-  def parseDigestAuthenticationChallenge(*__, **_) -> Never:
-    """
-    Qt's 'QHash<QByteArray, QByteArray>
-    QAuthenticatorPrivate::parseDigestAuthenticationChallenge(QByteArrayView
-    challenge)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAuthenticatorPrivate.parseDigestAuthenticationChallenge' has no "
-        "cute function yet. Qt's 'QHash<QByteArray, QByteArray> "
-        "QAuthenticatorPrivate::parseDigestAuthenticationChallenge(QByteArra"
-        "yView challenge)': gives a type Python has no way to take yet.")

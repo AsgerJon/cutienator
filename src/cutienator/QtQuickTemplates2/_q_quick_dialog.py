@@ -156,7 +156,8 @@ class QQuickDialog(QQuickPopup):
     #  QString QQuickDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -176,7 +177,8 @@ class QQuickDialog(QQuickPopup):
     #  const QMetaObject *QQuickDialog::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtQuickTemplates2',
-        'ritual_ZN12QQuickDialog20qmlExtendedNamespaceEv')
+        'ritual_ZN12QQuickDialog20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -593,7 +595,8 @@ class QQuickDialog(QQuickPopup):
     #  QQuickDialog::QQuickDialog(QObject *parent)
     self._noteCreation(QQuickDialog, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQuickDialogPrivate, QObject)
   @overload(QQuickDialogPrivate, NoneType)
@@ -624,7 +627,8 @@ class QQuickDialog(QQuickPopup):
     self._noteCreation(QQuickDialog, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN12QQuickDialogC1ER19QQuickDialogPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

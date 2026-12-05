@@ -46,6 +46,12 @@
     ],
     "ritual_own_ZN30QKqueueFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_": [
       "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_30QKqueueFileSystemWatcherEngine8idToPath": [
+      "address", "address"
+    ],
+    "ritual_set_30QKqueueFileSystemWatcherEngine8idToPath": [
+      "nothing", "address", "address"
     ]
   }
 }

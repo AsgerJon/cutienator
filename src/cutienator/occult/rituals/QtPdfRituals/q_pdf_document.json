@@ -62,6 +62,9 @@
     "ritual_ZN12QPdfDocument16pageModelChangedEv": ["nothing", "address"],
     "ritual_ZNK12QPdfDocument8fileNameEv": ["text", "address"],
     "ritual_take_QPdfDocument": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QPdfDocument": ["address"]
+    "ritual_method_list_QPdfDocument": ["address"],
+    "ritual_ZN12QPdfDocument6renderEi5QSize25QPdfDocumentRenderOptionsN6QImage6FormatE6QColor": [
+      "address", "address", "int", "address", "address", "int", "address"
+    ]
   }
 }

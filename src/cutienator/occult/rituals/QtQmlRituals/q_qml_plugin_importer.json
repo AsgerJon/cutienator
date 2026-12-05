@@ -26,6 +26,12 @@
     "ritual_set_18QQmlPluginImporter6errors": [
       "nothing", "address", "address"
     ],
-    "ritual_get_18QQmlPluginImporter7version": ["address", "address"]
+    "ritual_get_18QQmlPluginImporter7version": ["address", "address"],
+    "ritual_ZN18QQmlPluginImporter13resolvePluginERK7QStringS2_": [
+      "text", "address", "text", "text"
+    ],
+    "ritual_ZN18QQmlPluginImporter14finalizePluginEP7QObjectRK7QString": [
+      "nothing", "address", "address", "text"
+    ]
   }
 }

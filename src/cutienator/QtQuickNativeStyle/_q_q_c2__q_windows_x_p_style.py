@@ -136,7 +136,8 @@ class QWindowsXPStyle(QQC2.QWindowsStyle):
     #  QString QQC2::QWindowsXPStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC215QWindowsXPStyle2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -610,7 +611,8 @@ class QWindowsXPStyle(QQC2.QWindowsStyle):
     """
     #  QQC2::QWindowsXPStyle::QWindowsXPStyle()
     self._noteCreation(QWindowsXPStyle, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC215QWindowsXPStyleC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC215QWindowsXPStyleC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

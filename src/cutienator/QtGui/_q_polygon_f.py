@@ -355,7 +355,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonF::QPolygonF()
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QPolygonFC1Ev'))
+        'QtGui', 'ritual_ZN9QPolygonFC1Ev',
+    ))
 
   @overload(QList[QPointF])
   def __init__(self, v: QList[QPointF]) -> None:
@@ -376,7 +377,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     #  QPolygonF::QPolygonF(const QList<QPointF> &v)
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QPolygonFC1ERK5QListI7QPointFE',
-        self._valueOf(v)))
+        self._valueOf(v),
+    ))
 
   @overload(QRectF)
   def __init__(self, r: QRectF) -> None:
@@ -395,7 +397,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonF::QPolygonF(const QRectF &r)
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QPolygonFC1ERK6QRectF', self._valueOf(r)))
+        'QtGui', 'ritual_ZN9QPolygonFC1ERK6QRectF', self._valueOf(r),
+    ))
 
   @overload(QPolygon)
   def __init__(self, a: QPolygon) -> None:
@@ -414,7 +417,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonF::QPolygonF(const QPolygon &a)
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QPolygonFC1ERK8QPolygon', self._valueOf(a)))
+        'QtGui', 'ritual_ZN9QPolygonFC1ERK8QPolygon', self._valueOf(a),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPolygonF) -> None:
@@ -433,7 +437,8 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonF::QPolygonF(const QPolygonF &other)
     self._noteCreation(QPolygonF, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QPolygonFC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QPolygonFC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,7 +522,7 @@ class QPolygonF(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPolygonF>': the list of QPolygonF, which 'QList[QPolygonF]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QPolygonF.
-QList.createKind(
+QList.createSpecialization(
     QPolygonF, 'value',
     make='ritual_list_make_QPolygonF',
     add='ritual_list_add_QPolygonF',

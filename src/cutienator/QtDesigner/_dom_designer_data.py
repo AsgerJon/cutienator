@@ -238,7 +238,8 @@ class DomDesignerData(CuteMixin, metaclass=MetaCute):
     """
     #  DomDesignerData::DomDesignerData()
     self._noteCreation(DomDesignerData, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN15DomDesignerDataC1Ev'))
+        'QtDesigner', 'ritual_ZN15DomDesignerDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

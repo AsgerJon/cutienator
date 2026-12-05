@@ -1215,3 +1215,29 @@ void ritual_set_22QQuick3DParticleSystem17m_particleIdIndex(
     int value) {
   self->m_particleIdIndex = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMap<QQuick3DParticleAffector *,
+//      QMetaObject::Connection> QQuick3DParticleSystem::m_connections
+extern "C" Q_DECL_EXPORT
+QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *ritual_get_22QQuick3DParticleSystem13m_connections(
+    QQuick3DParticleSystem *self) {
+  return &self->m_connections;
+}
+
+//  writes the data member QMap<QQuick3DParticleAffector *,
+//      QMetaObject::Connection> QQuick3DParticleSystem::m_connections
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem13m_connections(
+    QQuick3DParticleSystem *self,
+    const QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *value) {
+  self->m_connections = *value;
+}

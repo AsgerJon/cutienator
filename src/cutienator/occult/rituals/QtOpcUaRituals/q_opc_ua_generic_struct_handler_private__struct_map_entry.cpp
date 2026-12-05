@@ -84,3 +84,14 @@ void ritual_set_33QOpcUaGenericStructHandlerPrivate14StructMapEntry19structureDe
     const QOpcUaStructureDefinition *value) {
   self->structureDefinition = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QOpcUaGenericStructHandlerPrivate::StructMapEntry::~StructMapEntry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN33QOpcUaGenericStructHandlerPrivate14StructMapEntryD1Ev(
+    QOpcUaGenericStructHandlerPrivate::StructMapEntry *self) {
+  delete self;
+}

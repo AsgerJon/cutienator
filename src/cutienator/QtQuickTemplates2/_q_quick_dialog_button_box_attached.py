@@ -130,7 +130,8 @@ class QQuickDialogButtonBoxAttached(QObject):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN29QQuickDialogButtonBoxAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,7 +288,8 @@ class QQuickDialogButtonBoxAttached(QObject):
         QQuickDialogButtonBoxAttached, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
             'ritual_ZN29QQuickDialogButtonBoxAttachedC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

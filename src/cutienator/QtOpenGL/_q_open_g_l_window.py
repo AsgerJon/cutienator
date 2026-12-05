@@ -144,7 +144,8 @@ class QOpenGLWindow(QPaintDeviceWindow):
     #  QString QOpenGLWindow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN13QOpenGLWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,7 +404,8 @@ class QOpenGLWindow(QPaintDeviceWindow):
     self._noteCreation(QOpenGLWindow, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN13QOpenGLWindowC1ENS_14UpdateBehaviorEP7QWindow',
-        updateBehavior.value, self._addressOf(parent)))
+        updateBehavior.value, self._addressOf(parent),
+    ))
 
   @overload(QOpenGLContext)
   @overload(NoneType)
@@ -447,8 +449,10 @@ class QOpenGLWindow(QPaintDeviceWindow):
     self._noteCreation(QOpenGLWindow, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN13QOpenGLWindowC1EP14QOpenGLContextNS_14UpdateBehaviorEP7'
-        'QWindow', self._addressOf(shareContext), updateBehavior.value,
-        self._addressOf(parent)))
+        'QWindow',
+        self._addressOf(shareContext), updateBehavior.value,
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

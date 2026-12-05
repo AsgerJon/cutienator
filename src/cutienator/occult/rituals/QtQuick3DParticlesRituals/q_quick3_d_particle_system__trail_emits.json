@@ -23,6 +23,19 @@
     ],
     "ritual_set_22QQuick3DParticleSystem10TrailEmits6amount": [
       "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuick3DParticleSystem__TrailEmits": ["address"],
+    "ritual_list_add_QQuick3DParticleSystem__TrailEmits": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DParticleSystem__TrailEmits": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DParticleSystem__TrailEmits": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleSystem__TrailEmits": [
+      "nothing", "address"
     ]
   }
 }

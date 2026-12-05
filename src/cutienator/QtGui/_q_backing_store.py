@@ -231,7 +231,8 @@ class QBackingStore(CuteMixin, metaclass=MetaCute):
     #  QBackingStore::QBackingStore(QWindow *window)
     self._noteCreation(QBackingStore, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QBackingStoreC1EP7QWindow',
-        self._addressOf(window)))
+        self._addressOf(window),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

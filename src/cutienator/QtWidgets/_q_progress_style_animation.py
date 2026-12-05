@@ -125,7 +125,8 @@ class QProgressStyleAnimation(QStyleAnimation):
     #      n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QProgressStyleAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,7 +328,8 @@ class QProgressStyleAnimation(QStyleAnimation):
     #      *target)
     self._noteCreation(QProgressStyleAnimation, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QProgressStyleAnimationC1EiP7QObject',
-        speed, self._addressOf(target, 'QObject')))
+        speed, self._addressOf(target, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,7 +131,8 @@ class QQuickPathSvg(QQuickCurve):
     #  QString QQuickPathSvg::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QQuickPathSvg2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,8 @@ class QQuickPathSvg(QQuickCurve):
     #  QQuickPathSvg::QQuickPathSvg(QObject *parent)
     self._noteCreation(QQuickPathSvg, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN13QQuickPathSvgC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

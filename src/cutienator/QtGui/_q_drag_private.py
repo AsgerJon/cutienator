@@ -323,7 +323,8 @@ class QDragPrivate(QObjectPrivate):
     """
     #  QDragPrivate::QDragPrivate()
     self._noteCreation(QDragPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QDragPrivateC1Ev'))
+        'QtGui', 'ritual_ZN12QDragPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,7 +127,8 @@ class QQuickToolSeparator(QQuickControl):
     #  QString QQuickToolSeparator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN19QQuickToolSeparator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,7 +321,8 @@ class QQuickToolSeparator(QQuickControl):
     self._noteCreation(QQuickToolSeparator, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN19QQuickToolSeparatorC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

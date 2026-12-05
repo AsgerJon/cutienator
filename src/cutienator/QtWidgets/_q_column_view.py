@@ -140,7 +140,8 @@ class QColumnView(QAbstractItemView):
     #  QString QColumnView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QColumnView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,7 +641,8 @@ class QColumnView(QAbstractItemView):
     #  QColumnView::QColumnView(QWidget *parent)
     self._noteCreation(QColumnView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QColumnViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QColumnViewPrivate)
   @overload(QColumnViewPrivate, QWidget)
@@ -672,7 +674,8 @@ class QColumnView(QAbstractItemView):
     self._noteCreation(QColumnView, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QColumnViewC1ER18QColumnViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -278,3 +278,42 @@ void ritual_set_18QSGRhiShaderLinker10m_samplers(
     const QHash<int, QVariant> *value) {
   self->m_samplers = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QHash<QByteArray, int>
+//      QSGRhiShaderLinker::m_samplerNameMap
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, int> *ritual_get_18QSGRhiShaderLinker16m_samplerNameMap(
+    QSGRhiShaderLinker *self) {
+  return &self->m_samplerNameMap;
+}
+
+//  writes the data member QHash<QByteArray, int>
+//      QSGRhiShaderLinker::m_samplerNameMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiShaderLinker16m_samplerNameMap(
+    QSGRhiShaderLinker *self,
+    const QHash<QByteArray, int> *value) {
+  self->m_samplerNameMap = *value;
+}
+
+//  reads the data member QSet<int> QSGRhiShaderLinker::m_subRectBindings
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_18QSGRhiShaderLinker17m_subRectBindings(
+    QSGRhiShaderLinker *self) {
+  return &self->m_subRectBindings;
+}
+
+//  writes the data member QSet<int> QSGRhiShaderLinker::m_subRectBindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiShaderLinker17m_subRectBindings(
+    QSGRhiShaderLinker *self,
+    const QSet<int> *value) {
+  self->m_subRectBindings = *value;
+}

@@ -129,3 +129,47 @@ void ritual_set_12QBarDataItem7m_angle(QBarDataItem *self, float value) {
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  QList<QList<QBarDataItem>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QBarDataItem>> *ritual_list_make_QList_QBarDataItem() {
+  return new QList<QList<QBarDataItem>>();
+}
+
+//  void QList<QList<QBarDataItem>>::append(const QList<QBarDataItem> &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QBarDataItem(
+    QList<QList<QBarDataItem>> *self,
+    const QList<QBarDataItem> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QBarDataItem>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QBarDataItem(
+    const QList<QList<QBarDataItem>> *self) {
+  return self->size();
+}
+
+//  const QList<QBarDataItem> &QList<QList<QBarDataItem>>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QList<QBarDataItem> *ritual_list_at_QList_QBarDataItem(
+    const QList<QList<QBarDataItem>> *self,
+    long long index) {
+  return new QList<QBarDataItem>(self->at(index));
+}
+
+//  QList<QList<QBarDataItem>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QBarDataItem(QList<QList<QBarDataItem>> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

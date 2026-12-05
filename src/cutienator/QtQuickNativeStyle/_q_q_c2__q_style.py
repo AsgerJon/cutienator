@@ -810,8 +810,10 @@ class QStyle(QObject):
     address = Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC26QStyle10visualRectEN2Qt15LayoutDirectionERK5QRectS5'
-        '_', direction.value, CuteMixin._valueOf(boundingRect),
-        CuteMixin._valueOf(logicalRect))
+        '_',
+        direction.value, CuteMixin._valueOf(boundingRect),
+        CuteMixin._valueOf(logicalRect),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -852,8 +854,10 @@ class QStyle(QObject):
     address = Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC26QStyle9visualPosEN2Qt15LayoutDirectionERK5QRectRK6Q'
-        'Point', direction.value, CuteMixin._valueOf(boundingRect),
-        CuteMixin._valueOf(logicalPos))
+        'Point',
+        direction.value, CuteMixin._valueOf(boundingRect),
+        CuteMixin._valueOf(logicalPos),
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -896,8 +900,9 @@ class QStyle(QObject):
     #      int space, bool upsideDown)
     return Rituals.callFrom(
         'QtQuickNativeStyle',
-        'ritual_ZN4QQC26QStyle23sliderPositionFromValueEiiiib', min, max,
-        val, space, upsideDown)
+        'ritual_ZN4QQC26QStyle23sliderPositionFromValueEiiiib',
+        min, max, val, space, upsideDown,
+    )
 
   @staticmethod
   @overload(int, int, int, int)
@@ -938,8 +943,9 @@ class QStyle(QObject):
     #      int space, bool upsideDown)
     return Rituals.callFrom(
         'QtQuickNativeStyle',
-        'ritual_ZN4QQC26QStyle23sliderValueFromPositionEiiiib', min, max,
-        pos, space, upsideDown)
+        'ritual_ZN4QQC26QStyle23sliderValueFromPositionEiiiib',
+        min, max, pos, space, upsideDown,
+    )
 
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment)
@@ -974,7 +980,9 @@ class QStyle(QObject):
     return Qt.Alignment(Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC26QStyle15visualAlignmentEN2Qt15LayoutDirectionE6QFla'
-        'gsINS1_13AlignmentFlagEE', direction.value, alignment.value))
+        'gsINS1_13AlignmentFlagEE',
+        direction.value, alignment.value,
+    ))
 
   @staticmethod
   @overload(Qt.LayoutDirection, Qt.Alignment, QSize, QRect)
@@ -1018,9 +1026,10 @@ class QStyle(QObject):
     address = Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC26QStyle11alignedRectEN2Qt15LayoutDirectionE6QFlagsIN'
-        'S1_13AlignmentFlagEERK5QSizeRK5QRect', direction.value,
-        alignment.value, CuteMixin._valueOf(size),
-        CuteMixin._valueOf(rectangle))
+        'S1_13AlignmentFlagEERK5QSizeRK5QRect',
+        direction.value, alignment.value, CuteMixin._valueOf(size),
+        CuteMixin._valueOf(rectangle),
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 

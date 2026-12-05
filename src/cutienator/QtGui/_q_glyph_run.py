@@ -654,7 +654,8 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     """
     #  QGlyphRun::QGlyphRun()
     self._noteCreation(QGlyphRun, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QGlyphRunC1Ev'))
+        'QtGui', 'ritual_ZN9QGlyphRunC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGlyphRun) -> None:
@@ -673,7 +674,8 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
     """
     #  QGlyphRun::QGlyphRun(const QGlyphRun &other)
     self._noteCreation(QGlyphRun, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QGlyphRunC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QGlyphRunC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -736,7 +738,7 @@ class QGlyphRun(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGlyphRun>': the list of QGlyphRun, which 'QList[QGlyphRun]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QGlyphRun.
-QList.createKind(
+QList.createSpecialization(
     QGlyphRun, 'value',
     make='ritual_list_make_QGlyphRun',
     add='ritual_list_add_QGlyphRun',

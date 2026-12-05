@@ -239,8 +239,8 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
     """
     #  QLottieGStroke::QLottieGStroke(const QLottieGStroke &other)
     self._noteCreation(QLottieGStroke, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN14QLottieGStrokeC1ERKS_',
-        self._valueOf(other)))
+        'QtLottie', 'ritual_ZN14QLottieGStrokeC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -263,7 +263,8 @@ class QLottieGStroke(CuteMixin, metaclass=MetaCute):
     #  QLottieGStroke::QLottieGStroke(QLottieBase *parent)
     self._noteCreation(QLottieGStroke, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN14QLottieGStrokeC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

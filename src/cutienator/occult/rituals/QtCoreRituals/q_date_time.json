@@ -168,6 +168,8 @@
       "address", "address", "address"
     ],
     "ritual_ZrsR11QDataStreamR9QDateTime": ["address", "address", "address"],
-    "ritual_Zls6QDebugRK9QDateTime": ["address", "address", "address"]
+    "ritual_Zls6QDebugRK9QDateTime": ["address", "address", "address"],
+    "ritual_get_9QDateTime1d": ["address", "address"],
+    "ritual_set_9QDateTime1d": ["nothing", "address", "address"]
   }
 }

@@ -275,7 +275,8 @@ class QFileDialogComboBox(QComboBox):
     #  QFileDialogComboBox::QFileDialogComboBox(QWidget *parent)
     self._noteCreation(QFileDialogComboBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QFileDialogComboBoxC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

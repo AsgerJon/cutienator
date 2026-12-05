@@ -634,3 +634,34 @@ QList<QString> *ritual_own_ZN30QKqueueFileSystemWatcherEngine11removePathsERK5QL
 
 #endif  // QT_CONFIG(filesystemwatcher)
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !QT_CONFIG(inotify) && (defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD) || defined(Q_OS_OPENBSD))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !QT_CONFIG(inotify) && (defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD) || defined(Q_OS_OPENBSD))
+#if QT_CONFIG(filesystemwatcher)
+
+//  reads the data member QHash<int, QString>
+//      QKqueueFileSystemWatcherEngine::idToPath
+extern "C" Q_DECL_EXPORT
+QHash<int, QString> *ritual_get_30QKqueueFileSystemWatcherEngine8idToPath(
+    QKqueueFileSystemWatcherEngine *self) {
+  return &self->idToPath;
+}
+
+//  writes the data member QHash<int, QString>
+//      QKqueueFileSystemWatcherEngine::idToPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QKqueueFileSystemWatcherEngine8idToPath(
+    QKqueueFileSystemWatcherEngine *self,
+    const QHash<int, QString> *value) {
+  self->idToPath = *value;
+}
+
+#endif  // QT_CONFIG(filesystemwatcher)
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !QT_CONFIG(inotify) && (defined(Q_OS_DARWIN) || defined(Q_OS_FREEBSD) || defined(Q_OS_NETBSD) || defined(Q_OS_OPENBSD))

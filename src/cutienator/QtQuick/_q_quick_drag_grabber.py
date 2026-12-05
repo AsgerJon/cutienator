@@ -167,7 +167,9 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtQuick',
           'ritual_ZN17QQuickDragGrabber4Item19objectDestroyedImplEP13QQmlGu'
-          'ardImpl', CuteMixin._addressOf(guard))
+          'ardImpl',
+          CuteMixin._addressOf(guard),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,7 +289,8 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
       #  QQuickDragGrabber::Item::Item(QQuickItem *item)
       self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN17QQuickDragGrabber4ItemC1EP10QQuickItem',
-          self._addressOf(item)))
+          self._addressOf(item),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuickDragGrabber.Item) -> None:
@@ -307,7 +310,8 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
       #  QQuickDragGrabber::Item::Item(const QQuickDragGrabber::Item &other)
       self._noteCreation(QQuickDragGrabber.Item, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN17QQuickDragGrabber4ItemC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -476,7 +480,8 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickDragGrabber::QQuickDragGrabber()
     self._noteCreation(QQuickDragGrabber, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QQuickDragGrabberC1Ev'))
+        'QtQuick', 'ritual_ZN17QQuickDragGrabberC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickDragGrabber) -> None:
@@ -498,7 +503,8 @@ class QQuickDragGrabber(CuteMixin, metaclass=MetaCute):
     #  QQuickDragGrabber::QQuickDragGrabber(const QQuickDragGrabber &other)
     self._noteCreation(QQuickDragGrabber, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickDragGrabberC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

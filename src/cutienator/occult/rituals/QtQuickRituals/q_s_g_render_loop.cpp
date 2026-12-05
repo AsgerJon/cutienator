@@ -799,3 +799,25 @@ extern "C" Q_DECL_EXPORT
 QSGRenderLoop *ritual_ZN13QSGRenderLoopC1Ev() {
   return new CuteQSGRenderLoop();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickwindow.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QQuickWindow *> QSGRenderLoop::m_windows
+extern "C" Q_DECL_EXPORT
+QSet<QQuickWindow *> *ritual_get_13QSGRenderLoop9m_windows(
+    QSGRenderLoop *self) {
+  return &self->m_windows;
+}
+
+//  writes the data member QSet<QQuickWindow *> QSGRenderLoop::m_windows
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSGRenderLoop9m_windows(
+    QSGRenderLoop *self,
+    const QSet<QQuickWindow *> *value) {
+  self->m_windows = *value;
+}

@@ -369,7 +369,8 @@ class JointFunctor(Qt3DCore.QBackendNodeMapper):
         'ritual_ZN10Qt3DRender6Render12JointFunctorC1EPNS0_16AbstractRender'
         'erEPNS0_12JointManagerEPNS0_15SkeletonManagerE',
         self._addressOf(renderer), self._addressOf(jointManager),
-        self._addressOf(skeletonManager)))
+        self._addressOf(skeletonManager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: JointFunctor) -> None:
@@ -393,7 +394,8 @@ class JointFunctor(Qt3DCore.QBackendNodeMapper):
     #      Qt3DRender::Render::JointFunctor &other)
     self._noteCreation(JointFunctor, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12JointFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

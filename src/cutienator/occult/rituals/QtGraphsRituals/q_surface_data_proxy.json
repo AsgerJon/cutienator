@@ -76,6 +76,24 @@
     ],
     "ritual_ZN17QSurfaceDataProxy18columnCountChangedEx": [
       "nothing", "address", "long long"
+    ],
+    "ritual_ZN17QSurfaceDataProxy11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN17QSurfaceDataProxy10resetArrayE5QListIS0_I16QSurfaceDataItemEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN17QSurfaceDataProxy7setRowsEx5QListIS0_I16QSurfaceDataItemEE": [
+      "nothing", "address", "long long", "address"
+    ],
+    "ritual_ZN17QSurfaceDataProxy7addRowsE5QListIS0_I16QSurfaceDataItemEE": [
+      "long long", "address", "address"
+    ],
+    "ritual_ZN17QSurfaceDataProxy10insertRowsEx5QListIS0_I16QSurfaceDataItemEE": [
+      "nothing", "address", "long long", "address"
+    ],
+    "ritual_ZN17QSurfaceDataProxy13seriesChangedEP16QSurface3DSeries": [
+      "nothing", "address", "address"
     ]
   }
 }

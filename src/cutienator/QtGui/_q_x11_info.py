@@ -155,7 +155,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  quint32 QX11Info::appRootWindow(int screen)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QX11Info13appRootWindowEi', screen)
+        'QtGui', 'ritual_ZN8QX11Info13appRootWindowEi', screen,
+    )
 
   @staticmethod
   def appScreen() -> int:
@@ -246,7 +247,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QX11Info::nextStartupId()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QX11Info13nextStartupIdEv')
+        'QtGui', 'ritual_ZN8QX11Info13nextStartupIdEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -268,7 +270,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     #  void QX11Info::setNextStartupId(const QByteArray &id)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN8QX11Info16setNextStartupIdERK10QByteArray',
-        CuteMixin._valueOf(id))
+        CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   def display() -> Optional[int]:
@@ -322,7 +325,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  bool QX11Info::isCompositingManagerRunning(int screen)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QX11Info27isCompositingManagerRunningEi', screen)
+        'QtGui', 'ritual_ZN8QX11Info27isCompositingManagerRunningEi', screen,
+    )
 
   @staticmethod
   def generatePeekerId() -> int:
@@ -333,7 +337,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  qint32 QX11Info::generatePeekerId()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QX11Info16generatePeekerIdEv')
+        'QtGui', 'ritual_ZN8QX11Info16generatePeekerIdEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -351,7 +356,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  bool QX11Info::removePeekerId(qint32 peekerId)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QX11Info14removePeekerIdEi', peekerId)
+        'QtGui', 'ritual_ZN8QX11Info14removePeekerIdEi', peekerId,
+    )
 
   @staticmethod
   @overload(int)
@@ -402,8 +408,9 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN8QX11Info14peekEventQueueEPFbP19xcb_generic_event_tPvES2_'
-        '6QFlagsINS_10PeekOptionEEi', peeker, peekerData[0], option.value,
-        peekerId)
+        '6QFlagsINS_10PeekOptionEEi',
+        peeker, peekerData[0], option.value, peekerId,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,7 +473,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  QX11Info::QX11Info()
     self._noteCreation(QX11Info, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QX11InfoC1Ev'))
+        'QtGui', 'ritual_ZN8QX11InfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QX11Info) -> None:
@@ -485,7 +493,8 @@ class QX11Info(CuteMixin, metaclass=MetaCute):
     """
     #  QX11Info::QX11Info(const QX11Info &other)
     self._noteCreation(QX11Info, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QX11InfoC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN8QX11InfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

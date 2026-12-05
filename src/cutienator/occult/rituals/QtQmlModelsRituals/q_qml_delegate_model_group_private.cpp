@@ -214,3 +214,32 @@ void ritual_set_29QQmlDelegateModelGroupPrivate14defaultInclude(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  void QQmlDelegateModelGroupPrivate::initPackage(int index, QQuickPackage
+//      *package)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQmlDelegateModelGroupPrivate11initPackageEiP13QQuickPackage(
+    QQmlDelegateModelGroupPrivate *self,
+    int index,
+    QQuickPackage *package) {
+  self->initPackage(index, package);
+}
+
+//  void QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage
+//      *package)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQmlDelegateModelGroupPrivate17destroyingPackageEP13QQuickPackage(
+    QQmlDelegateModelGroupPrivate *self,
+    QQuickPackage *package) {
+  self->destroyingPackage(package);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

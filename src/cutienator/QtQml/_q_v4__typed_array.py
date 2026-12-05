@@ -93,7 +93,8 @@ class TypedArray(QV4.Object):
     """
     #  const QV4::VTable *QV4::TypedArray::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV410TypedArray12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV410TypedArray12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -132,7 +133,9 @@ class TypedArray(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410TypedArray6createEPNS_15ExecutionEngineENS_14TypedA'
-        'rrayTypeE', CuteMixin._addressOf(e), t.value)
+        'rrayTypeE',
+        CuteMixin._addressOf(e), t.value,
+    )
     return QV4.Heap.TypedArray._cuteAt(address)
 
   @staticmethod
@@ -178,8 +181,10 @@ class TypedArray(QV4.Object):
     given = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410TypedArray10virtualGetEPKNS_7ManagedENS_11PropertyK'
-        'eyEPKNS_5ValueEPb', CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty))
+        'eyEPKNS_5ValueEPb',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(receiver), ctypes.addressof(hasProperty),
+    )
     return given, hasProperty.value
 
   @staticmethod
@@ -212,7 +217,9 @@ class TypedArray(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410TypedArray18virtualHasPropertyEPKNS_7ManagedENS_11P'
-        'ropertyKeyE', CuteMixin._addressOf(m), CuteMixin._valueOf(id))
+        'ropertyKeyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+    )
 
   @staticmethod
   @overload(QV4.Managed, WAIT['QV4.PropertyKey'], WAIT['QV4.Property'])
@@ -259,8 +266,10 @@ class TypedArray(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410TypedArray21virtualGetOwnPropertyEPKNS_7ManagedENS_'
-        '11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
+        '11PropertyKeyEPNS_8PropertyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(p),
+    )
     return QV4.PropertyAttributes._cuteOwning(address)
 
   @staticmethod
@@ -304,9 +313,10 @@ class TypedArray(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410TypedArray10virtualPutEPNS_7ManagedENS_11PropertyKe'
-        'yERKNS_5ValueEPS4_', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._valueOf(value),
-        CuteMixin._addressOf(receiver))
+        'yERKNS_5ValueEPS4_',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._valueOf(value), CuteMixin._addressOf(receiver),
+    )
 
   @staticmethod
   @overload(
@@ -364,7 +374,8 @@ class TypedArray(QV4.Object):
         'ritual_ZN3QV410TypedArray24virtualDefineOwnPropertyEPNS_7ManagedEN'
         'S_11PropertyKeyEPKNS_8PropertyENS_18PropertyAttributesE',
         CuteMixin._addressOf(m), CuteMixin._valueOf(id),
-        CuteMixin._addressOf(p), CuteMixin._valueOf(attrs))
+        CuteMixin._addressOf(p), CuteMixin._valueOf(attrs),
+    )
 
   @staticmethod
   @overload(QV4.Object, QV4.Value)
@@ -406,7 +417,9 @@ class TypedArray(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410TypedArray22virtualOwnPropertyKeysEPKNS_6ObjectEPNS'
-        '_5ValueE', CuteMixin._addressOf(m), CuteMixin._addressOf(target))
+        '_5ValueE',
+        CuteMixin._addressOf(m), CuteMixin._addressOf(target),
+    )
     return QV4.OwnPropertyKeyIterator._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

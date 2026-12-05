@@ -138,7 +138,8 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickShapes',
         'ritual_ZN22QQuickShapePathPrivate3getEP15QQuickShapePath',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
     return QQuickShapePathPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +279,8 @@ class QQuickShapePathPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickShapePathPrivate::QQuickShapePathPrivate()
     self._noteCreation(QQuickShapePathPrivate, lambda: Rituals.callFrom(
-        'QtQuickShapes', 'ritual_ZN22QQuickShapePathPrivateC1Ev'))
+        'QtQuickShapes', 'ritual_ZN22QQuickShapePathPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

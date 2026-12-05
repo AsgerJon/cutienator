@@ -413,7 +413,8 @@ class QSpiAccessibleCacheItem(CuteMixin, metaclass=MetaCute):
     #      QSpiAccessibleCacheItem &other)
     self._noteCreation(QSpiAccessibleCacheItem, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN23QSpiAccessibleCacheItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,7 +441,7 @@ class QSpiAccessibleCacheItem(CuteMixin, metaclass=MetaCute):
 #  QSpiAccessibleCacheItem, which 'QList[QSpiAccessibleCacheItem]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QSpiAccessibleCacheItem. Qt has a name of its own for it.
-QSpiAccessibleCacheArray = QList.createKind(
+QSpiAccessibleCacheArray = QList.createSpecialization(
     QSpiAccessibleCacheItem, 'value',
     name='QSpiAccessibleCacheArray',
     make='ritual_list_make_QSpiAccessibleCacheItem',

@@ -186,7 +186,8 @@ class QAnimationJobChangeListener(CuteMixin, metaclass=MetaCute):
     """
     #  QAnimationJobChangeListener::QAnimationJobChangeListener()
     self._noteCreation(QAnimationJobChangeListener, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN27QAnimationJobChangeListenerC1Ev'))
+        'QtQml', 'ritual_ZN27QAnimationJobChangeListenerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAnimationJobChangeListener) -> None:
@@ -209,7 +210,8 @@ class QAnimationJobChangeListener(CuteMixin, metaclass=MetaCute):
     #      QAnimationJobChangeListener &other)
     self._noteCreation(QAnimationJobChangeListener, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN27QAnimationJobChangeListenerC1ERKS_',
-        self._valueOf(other, 'QAnimationJobChangeListener')))
+        self._valueOf(other, 'QAnimationJobChangeListener'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

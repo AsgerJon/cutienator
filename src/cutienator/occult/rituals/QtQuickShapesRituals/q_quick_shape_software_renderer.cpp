@@ -658,3 +658,26 @@ void ritual_set_27QQuickShapeSoftwareRenderer10m_accDirty(
     int value) {
   self->m_accDirty = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<ShapePathGuiData>
+//      QQuickShapeSoftwareRenderer::m_sp
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *ritual_get_27QQuickShapeSoftwareRenderer4m_sp(
+    QQuickShapeSoftwareRenderer *self) {
+  return &self->m_sp;
+}
+
+//  writes the data member QList<ShapePathGuiData>
+//      QQuickShapeSoftwareRenderer::m_sp
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickShapeSoftwareRenderer4m_sp(
+    QQuickShapeSoftwareRenderer *self,
+    const QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *value) {
+  self->m_sp = *value;
+}

@@ -280,7 +280,8 @@ class ClassProperty(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectInternalTypes::ClassProperty::ClassProperty()
     self._noteCreation(ClassProperty, lambda: Rituals.callFrom(
         'QtRemoteObjects',
-        'ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1Ev'))
+        'ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ClassProperty) -> None:
@@ -305,7 +306,8 @@ class ClassProperty(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ClassProperty, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +334,7 @@ class ClassProperty(CuteMixin, metaclass=MetaCute):
 #  QRemoteObjectInternalTypes::ClassProperty, which 'QList[ClassProperty]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QRemoteObjectInternalTypes::ClassProperty.
-QList.createKind(
+QList.createSpecialization(
     ClassProperty, 'value',
     make='ritual_list_make_QRemoteObjectInternalTypes__ClassProperty',
     add='ritual_list_add_QRemoteObjectInternalTypes__ClassProperty',

@@ -167,7 +167,9 @@ class QProtobufPropertyOrderingBuilder(CuteMixin, metaclass=MetaCute):
         QProtobufPropertyOrderingBuilder, lambda: Rituals.callFrom(
             'QtProtobuf',
             'ritual_ZN17QtProtobufPrivate32QProtobufPropertyOrderingBuilder'
-            'C1E10QByteArray', self._valueOf(packageName)))
+            'C1E10QByteArray',
+            self._valueOf(packageName),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

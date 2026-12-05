@@ -199,7 +199,8 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
       #  QPalettePrivate::Data::Data(const Data &other)
       self._noteCreation(QPalettePrivate.Data, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN15QPalettePrivate4DataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -211,7 +212,8 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QPalettePrivate::Data::Data()
       self._noteCreation(QPalettePrivate.Data, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN15QPalettePrivate4DataC1Ev'))
+          'QtGui', 'ritual_ZN15QPalettePrivate4DataC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +260,9 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPalettePrivate15colorRoleOffsetEN8QPalette10ColorGroup'
-        'E', colorGroup.value)
+        'E',
+        colorGroup.value,
+    )
 
   @staticmethod
   @overload(QPalette.ColorGroup, QPalette.ColorRole)
@@ -288,7 +292,9 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPalettePrivate11bitPositionEN8QPalette10ColorGroupENS0'
-        '_9ColorRoleE', colorGroup.value, colorRole.value)
+        '_9ColorRoleE',
+        colorGroup.value, colorRole.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,7 +437,8 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPalettePrivate::QPalettePrivate()
     self._noteCreation(QPalettePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QPalettePrivateC1Ev'))
+        'QtGui', 'ritual_ZN15QPalettePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPalettePrivate) -> None:
@@ -451,7 +458,8 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPalettePrivate::QPalettePrivate(const QPalettePrivate &other)
     self._noteCreation(QPalettePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QPalettePrivateC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN15QPalettePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

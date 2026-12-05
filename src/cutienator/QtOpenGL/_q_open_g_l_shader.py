@@ -148,7 +148,8 @@ class QOpenGLShader(QObject):
     #  QString QOpenGLShader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN13QOpenGLShader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(ShaderType)
@@ -180,7 +181,9 @@ class QOpenGLShader(QObject):
     return Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN13QOpenGLShader16hasOpenGLShadersE6QFlagsINS_13ShaderType'
-        'BitEEP14QOpenGLContext', type.value, CuteMixin._addressOf(context))
+        'BitEEP14QOpenGLContext',
+        type.value, CuteMixin._addressOf(context),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +341,8 @@ class QOpenGLShader(QObject):
     self._noteCreation(QOpenGLShader, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN13QOpenGLShaderC1E6QFlagsINS_13ShaderTypeBitEEP7QObject',
-        type.value, self._addressOf(parent, 'QObject')))
+        type.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,7 +447,7 @@ class QOpenGLShader(QObject):
 #  Qt's 'QList<QOpenGLShader *>': the list of QOpenGLShader, which
 #  'QList[QOpenGLShader]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpenGLShader.
-QList.createKind(
+QList.createSpecialization(
     QOpenGLShader, 'address',
     make='ritual_list_make_QOpenGLShader_ptr',
     add='ritual_list_add_QOpenGLShader_ptr',

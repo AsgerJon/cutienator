@@ -318,3 +318,45 @@ void ritual_set_21QCanvasPainterPrivate18m_trackingDisabled(
     bool value) {
   self->m_trackingDisabled = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<quint64, QCanvasImage>
+//      QCanvasPainterPrivate::m_nativeTextureCache
+extern "C" Q_DECL_EXPORT
+QHash<unsigned long long, QCanvasImage> *ritual_get_21QCanvasPainterPrivate20m_nativeTextureCache(
+    QCanvasPainterPrivate *self) {
+  return &self->m_nativeTextureCache;
+}
+
+//  writes the data member QHash<quint64, QCanvasImage>
+//      QCanvasPainterPrivate::m_nativeTextureCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCanvasPainterPrivate20m_nativeTextureCache(
+    QCanvasPainterPrivate *self,
+    const QHash<unsigned long long, QCanvasImage> *value) {
+  self->m_nativeTextureCache = *value;
+}
+
+//  reads the data member QSet<int>
+//      QCanvasPainterPrivate::m_pendingNativeTextureDelete
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_21QCanvasPainterPrivate28m_pendingNativeTextureDelete(
+    QCanvasPainterPrivate *self) {
+  return &self->m_pendingNativeTextureDelete;
+}
+
+//  writes the data member QSet<int>
+//      QCanvasPainterPrivate::m_pendingNativeTextureDelete
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QCanvasPainterPrivate28m_pendingNativeTextureDelete(
+    QCanvasPainterPrivate *self,
+    const QSet<int> *value) {
+  self->m_pendingNativeTextureDelete = *value;
+}

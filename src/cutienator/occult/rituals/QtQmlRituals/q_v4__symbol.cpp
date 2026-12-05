@@ -91,3 +91,15 @@ QString *ritual_ZNK3QV46Symbol17descriptiveStringEv(
     const QV4::Symbol *self) {
   return new QString(self->descriptiveString());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Heap::Symbol *QV4::Symbol::create(ExecutionEngine *e, const QString &s)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Symbol *ritual_ZN3QV46Symbol6createEPNS_15ExecutionEngineERK7QString(
+    QV4::ExecutionEngine *e,
+    const QString *s) {
+  return QV4::Symbol::create(e, *s);
+}

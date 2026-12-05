@@ -112,7 +112,8 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN25QStandardItemModelPrivate28_qt_property_sortRole_offset'
-        'Ev')
+        'Ev',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,7 +368,8 @@ class QStandardItemModelPrivate(QAbstractItemModelPrivate):
     """
     #  QStandardItemModelPrivate::QStandardItemModelPrivate()
     self._noteCreation(QStandardItemModelPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QStandardItemModelPrivateC1Ev'))
+        'QtGui', 'ritual_ZN25QStandardItemModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

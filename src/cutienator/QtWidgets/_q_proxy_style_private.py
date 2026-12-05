@@ -111,7 +111,8 @@ class QProxyStylePrivate(QCommonStylePrivate):
     """
     #  QProxyStylePrivate::QProxyStylePrivate()
     self._noteCreation(QProxyStylePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QProxyStylePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QProxyStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

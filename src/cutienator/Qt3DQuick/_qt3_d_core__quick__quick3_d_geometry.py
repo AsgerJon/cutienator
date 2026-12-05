@@ -133,7 +133,8 @@ class Quick3DGeometry(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick15Quick3DGeometry2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +282,8 @@ class Quick3DGeometry(QObject):
     #  Qt3DCore::Quick::Quick3DGeometry::Quick3DGeometry(QObject *parent)
     self._noteCreation(Quick3DGeometry, lambda: Rituals.callFrom(
         'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick15Quick3DGeometryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

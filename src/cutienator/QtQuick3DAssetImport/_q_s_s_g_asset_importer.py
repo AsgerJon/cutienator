@@ -18,7 +18,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject, QStringList
+from ..QtCore import QList, QMap, QObject, QStringList
 from ..QtQuick3DAssetUtils import QSSGSceneDesc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -128,7 +128,8 @@ class QSSGAssetImporter(QObject):
     #  QString QSSGAssetImporter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DAssetImport', 'ritual_ZN17QSSGAssetImporter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +357,8 @@ class QSSGAssetImporter(QObject):
     """
     #  QSSGAssetImporter::QSSGAssetImporter()
     self._noteCreation(QSSGAssetImporter, lambda: Rituals.callFrom(
-        'QtQuick3DAssetImport', 'ritual_ZN17QSSGAssetImporterC1Ev'))
+        'QtQuick3DAssetImport', 'ritual_ZN17QSSGAssetImporterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,10 +462,23 @@ class QSSGAssetImporter(QObject):
     """
 
 
-#  Qt's 'QMap<QString, QSSGAssetImporter *>': the QMap from text to
-#  QSSGAssetImporter, which 'QMap[str, QSSGAssetImporter]' gives. It is
-#  completed here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QList<QSSGAssetImporter *>': the list of QSSGAssetImporter, which
+#  'QList[QSSGAssetImporter]' gives. It is made here, so that there is one as
+#  soon as there can be a QSSGAssetImporter.
+QList.createSpecialization(
+    QSSGAssetImporter, 'address',
+    make='ritual_list_make_QSSGAssetImporter_ptr',
+    add='ritual_list_add_QSSGAssetImporter_ptr',
+    size='ritual_list_size_QSSGAssetImporter_ptr',
+    at='ritual_list_at_QSSGAssetImporter_ptr',
+    drop='ritual_list_drop_QSSGAssetImporter_ptr',
+)
+
+
+#  Qt's 'QMap<QString, QSSGAssetImporter *>', which 'QMap[str,
+#  QSSGAssetImporter]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QMap.createSpecialization(
     str, QSSGAssetImporter, 'address',
     make='ritual_map_make_QMap_QString_QSSGAssetImporter_ptr',
     put='ritual_map_put_QMap_QString_QSSGAssetImporter_ptr',

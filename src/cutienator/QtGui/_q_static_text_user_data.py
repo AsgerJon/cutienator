@@ -212,7 +212,8 @@ class QStaticTextUserData(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticTextUserData::QStaticTextUserData(Type t)
     self._noteCreation(QStaticTextUserData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QStaticTextUserDataC1ENS_4TypeE', t.value))
+        'QtGui', 'ritual_ZN19QStaticTextUserDataC1ENS_4TypeE', t.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStaticTextUserData) -> None:
@@ -235,7 +236,8 @@ class QStaticTextUserData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QStaticTextUserData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QStaticTextUserDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

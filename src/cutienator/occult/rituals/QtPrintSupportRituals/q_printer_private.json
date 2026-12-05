@@ -87,6 +87,12 @@
     ],
     "ritual_set_15QPrinterPrivate20hasCustomPageMargins": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPrinterPrivate10pdfVersion": ["int", "address"],
+    "ritual_set_15QPrinterPrivate10pdfVersion": ["nothing", "address", "int"],
+    "ritual_get_15QPrinterPrivate12m_properties": ["address", "address"],
+    "ritual_set_15QPrinterPrivate12m_properties": [
+      "nothing", "address", "address"
     ]
   }
 }

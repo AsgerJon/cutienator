@@ -166,8 +166,9 @@ class QQuickGrid(QQuickBasePositioner):
     """
     #  QString QQuickGrid::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QQuickGrid2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQuick', 'ritual_ZN10QQuickGrid2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -739,7 +740,8 @@ class QQuickGrid(QQuickBasePositioner):
     #  QQuickGrid::QQuickGrid(QQuickItem *parent)
     self._noteCreation(QQuickGrid, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN10QQuickGridC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

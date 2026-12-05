@@ -143,7 +143,8 @@ class PlainTextEditorDialog(QDialog):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal21PlainTextEditorDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,8 +384,9 @@ class PlainTextEditorDialog(QDialog):
     self._noteCreation(PlainTextEditorDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal21PlainTextEditorDialogC1EP28QDesigne'
-        'rFormEditorInterfaceP7QWidget', self._addressOf(core),
-        self._addressOf(parent)))
+        'rFormEditorInterfaceP7QWidget',
+        self._addressOf(core), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -376,7 +376,8 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           ExtrudedTextGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
-              'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1Ev'))
+              'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: ExtrudedTextGeometry.GeometryData) -> None:
@@ -402,7 +403,8 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
           ExtrudedTextGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
               'ritual_ZN20ExtrudedTextGeometry12GeometryDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,7 +470,8 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     #  QString ExtrudedTextGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN20ExtrudedTextGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str, QFont, float, float)
@@ -514,7 +517,9 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN20ExtrudedTextGeometry28generateExtrudedTextGeometryERK7Q'
-        'StringRK5QFontff', text, CuteMixin._valueOf(font), depth, scale)
+        'StringRK5QFontff',
+        text, CuteMixin._valueOf(font), depth, scale,
+    )
     return ExtrudedTextGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -979,7 +984,8 @@ class ExtrudedTextGeometry(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ExtrudedTextGeometry, lambda: Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN20ExtrudedTextGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

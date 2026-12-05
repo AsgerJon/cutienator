@@ -170,7 +170,8 @@ class ImportEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::ImportEntry::ImportEntry()
     self._noteCreation(ImportEntry, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData11ImportEntryC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData11ImportEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ImportEntry) -> None:
@@ -194,7 +195,8 @@ class ImportEntry(CuteMixin, metaclass=MetaCute):
     #      QV4::CompiledData::ImportEntry &other)
     self._noteCreation(ImportEntry, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData11ImportEntryC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,7 +155,8 @@ class QConicalGradientData(CuteMixin, metaclass=MetaCute):
     """
     #  QConicalGradientData::QConicalGradientData()
     self._noteCreation(QConicalGradientData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QConicalGradientDataC1Ev'))
+        'QtGui', 'ritual_ZN20QConicalGradientDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QConicalGradientData) -> None:
@@ -178,7 +179,8 @@ class QConicalGradientData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QConicalGradientData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20QConicalGradientDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

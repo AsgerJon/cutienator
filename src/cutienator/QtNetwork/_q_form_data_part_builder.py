@@ -366,7 +366,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QFormDataPartBuilder::QFormDataPartBuilder()
     self._noteCreation(QFormDataPartBuilder, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN20QFormDataPartBuilderC1Ev'))
+        'QtNetwork', 'ritual_ZN20QFormDataPartBuilderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFormDataPartBuilder) -> None:
@@ -389,7 +390,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QFormDataPartBuilder, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN20QFormDataPartBuilderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int, int)
   @overload(NoneType, int)
@@ -418,7 +420,8 @@ class QFormDataPartBuilder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFormDataPartBuilder, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN20QFormDataPartBuilderC1EP23QFormDataBuilderPrivatex',
-        qfdb, idx))
+        qfdb, idx,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

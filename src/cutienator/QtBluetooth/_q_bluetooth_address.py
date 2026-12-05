@@ -109,7 +109,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN17QBluetoothAddress17streamingOperatorE6QDebugRKS_',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(address))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(address),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -238,7 +239,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QBluetoothAddress &a, const QBluetoothAddress &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZltRK17QBluetoothAddressS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -268,7 +270,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     #      &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK17QBluetoothAddressS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -298,7 +301,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     #      &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK17QBluetoothAddressS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -332,7 +336,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug d, const QBluetoothAddress &a)
     address = Rituals.callFrom(
         'QtBluetooth', 'ritual_Zls6QDebugRK17QBluetoothAddress',
-        CuteMixin._valueOf(d), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(d), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -360,7 +365,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothAddress::QBluetoothAddress()
     self._noteCreation(QBluetoothAddress, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN17QBluetoothAddressC1Ev'))
+        'QtBluetooth', 'ritual_ZN17QBluetoothAddressC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, address: int) -> None:
@@ -380,7 +386,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothAddress::QBluetoothAddress(quint64 address)
     self._noteCreation(QBluetoothAddress, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN17QBluetoothAddressC1Ey', address))
+        'QtBluetooth', 'ritual_ZN17QBluetoothAddressC1Ey', address,
+    ))
 
   @overload(str)
   def __init__(self, address: str) -> None:
@@ -400,7 +407,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothAddress::QBluetoothAddress(const QString &address)
     self._noteCreation(QBluetoothAddress, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN17QBluetoothAddressC1ERK7QString', address))
+        'QtBluetooth', 'ritual_ZN17QBluetoothAddressC1ERK7QString', address,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothAddress) -> None:
@@ -422,7 +430,8 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
     #  QBluetoothAddress::QBluetoothAddress(const QBluetoothAddress &other)
     self._noteCreation(QBluetoothAddress, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN17QBluetoothAddressC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,7 +466,7 @@ class QBluetoothAddress(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QBluetoothAddress>': the list of QBluetoothAddress, which
 #  'QList[QBluetoothAddress]' gives. It is made here, so that there is one as
 #  soon as there can be a QBluetoothAddress.
-QList.createKind(
+QList.createSpecialization(
     QBluetoothAddress, 'value',
     make='ritual_list_make_QBluetoothAddress',
     add='ritual_list_add_QBluetoothAddress',

@@ -20,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObject
+from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,9 +54,10 @@ class QtBluezPeripheralApplication(QObject):
   'remoteDeviceAccessEvent', 'characteristicValueUpdatedByRemote',
   'descriptorValueUpdatedByRemote'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QtBluezPeripheralApplication that Python can read are attributes, 4 in
-  all: 'm_objectPath', 'm_objectManager', 'm_gattManager',
-  'm_applicationRegistered'; see the section 'NAMESPACE'.
+  Qt's QtBluezPeripheralApplication that Python can read are attributes, 7 in
+  all: 'm_services', 'm_characteristics', 'm_descriptors', 'm_objectPath',
+  'm_objectManager', 'm_gattManager', 'm_applicationRegistered'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,6 +144,9 @@ class QtBluezPeripheralApplication(QObject):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_services = Field()
+  m_characteristics = Field()
+  m_descriptors = Field()
   m_objectPath = Field()
   m_objectManager = Field()
   m_gattManager = Field()
@@ -153,6 +157,65 @@ class QtBluezPeripheralApplication(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_services.GET
+  def _getM_services(self) -> QMap['quint16', QtBluezPeripheralService]:
+    """
+    Reads Qt's data member 'QMap<QLowEnergyHandle, QtBluezPeripheralService
+    *> QtBluezPeripheralApplication::m_services' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtBluezPeripheralApplication. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<QLowEnergyHandle, QtBluezPeripheralService
+    #      *> QtBluezPeripheralApplication::m_services
+    address = self.uglySide.call(
+        'ritual_get_28QtBluezPeripheralApplication10m_services',
+    )
+    from . import QtBluezPeripheralService
+    return QMap['quint16', QtBluezPeripheralService]._cuteInside(address, self)
+
+  @m_characteristics.GET
+  def _getM_characteristics(
+      self,
+  ) -> QMap['quint16', QtBluezPeripheralCharacteristic]:
+    """
+    Reads Qt's data member 'QMap<QLowEnergyHandle,
+    QtBluezPeripheralCharacteristic *>
+    QtBluezPeripheralApplication::m_characteristics' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtBluezPeripheralApplication. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<QLowEnergyHandle,
+    #      QtBluezPeripheralCharacteristic *>
+    #      QtBluezPeripheralApplication::m_characteristics
+    address = self.uglySide.call(
+        'ritual_get_28QtBluezPeripheralApplication17m_characteristics',
+    )
+    from . import QtBluezPeripheralCharacteristic
+    return QMap['quint16', QtBluezPeripheralCharacteristic]._cuteInside(address, self)
+
+  @m_descriptors.GET
+  def _getM_descriptors(
+      self,
+  ) -> QMap['quint16', QtBluezPeripheralDescriptor]:
+    """
+    Reads Qt's data member 'QMap<QLowEnergyHandle,
+    QtBluezPeripheralDescriptor *>
+    QtBluezPeripheralApplication::m_descriptors' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtBluezPeripheralApplication. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<QLowEnergyHandle,
+    #      QtBluezPeripheralDescriptor *>
+    #      QtBluezPeripheralApplication::m_descriptors
+    address = self.uglySide.call(
+        'ritual_get_28QtBluezPeripheralApplication13m_descriptors',
+    )
+    from . import QtBluezPeripheralDescriptor
+    return QMap['quint16', QtBluezPeripheralDescriptor]._cuteInside(address, self)
 
   @m_objectPath.GET
   def _getM_objectPath(self) -> str:
@@ -236,6 +299,79 @@ class QtBluezPeripheralApplication(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_services.SET
+  def _setM_services(
+      self,
+      value: QMap['quint16', QtBluezPeripheralService],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QLowEnergyHandle, QtBluezPeripheralService
+    *> QtBluezPeripheralApplication::m_services'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QtBluezPeripheralService
+    if isinstance(value, (list, tuple)):
+      value = QMap['quint16', QtBluezPeripheralService](value)
+    if not isinstance(value, QMap['quint16', QtBluezPeripheralService]):
+      raise TypeException(
+          'm_services', value, QMap['quint16', QtBluezPeripheralService])
+    #  writes the data member QMap<QLowEnergyHandle, QtBluezPeripheralService
+    #      *> QtBluezPeripheralApplication::m_services
+    self.uglySide.call(
+        'ritual_set_28QtBluezPeripheralApplication10m_services',
+        self._valueOf(value),
+    )
+
+  @m_characteristics.SET
+  def _setM_characteristics(
+      self,
+      value: QMap['quint16', QtBluezPeripheralCharacteristic],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QLowEnergyHandle,
+    QtBluezPeripheralCharacteristic *>
+    QtBluezPeripheralApplication::m_characteristics'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QtBluezPeripheralCharacteristic
+    if isinstance(value, (list, tuple)):
+      value = QMap['quint16', QtBluezPeripheralCharacteristic](value)
+    if not isinstance(value, QMap['quint16', QtBluezPeripheralCharacteristic]):
+      raise TypeException(
+          'm_characteristics', value, QMap['quint16', QtBluezPeripheralCharacteristic])
+    #  writes the data member QMap<QLowEnergyHandle,
+    #      QtBluezPeripheralCharacteristic *>
+    #      QtBluezPeripheralApplication::m_characteristics
+    self.uglySide.call(
+        'ritual_set_28QtBluezPeripheralApplication17m_characteristics',
+        self._valueOf(value),
+    )
+
+  @m_descriptors.SET
+  def _setM_descriptors(
+      self,
+      value: QMap['quint16', QtBluezPeripheralDescriptor],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QLowEnergyHandle,
+    QtBluezPeripheralDescriptor *>
+    QtBluezPeripheralApplication::m_descriptors'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QtBluezPeripheralDescriptor
+    if isinstance(value, (list, tuple)):
+      value = QMap['quint16', QtBluezPeripheralDescriptor](value)
+    if not isinstance(value, QMap['quint16', QtBluezPeripheralDescriptor]):
+      raise TypeException(
+          'm_descriptors', value, QMap['quint16', QtBluezPeripheralDescriptor])
+    #  writes the data member QMap<QLowEnergyHandle,
+    #      QtBluezPeripheralDescriptor *>
+    #      QtBluezPeripheralApplication::m_descriptors
+    self.uglySide.call(
+        'ritual_set_28QtBluezPeripheralApplication13m_descriptors',
+        self._valueOf(value),
+    )
 
   @m_objectPath.SET
   def _setM_objectPath(self, value: str) -> None:

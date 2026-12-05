@@ -255,8 +255,9 @@ class QWaylandKeymapPrivate(QObjectPrivate):
     #      &model, const QString &rules)
     self._noteCreation(QWaylandKeymapPrivate, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN21QWaylandKeymapPrivateC1ERK7QStringS2_S2_S2_S2_', layout,
-        variant, options, model, rules))
+        'ritual_ZN21QWaylandKeymapPrivateC1ERK7QStringS2_S2_S2_S2_',
+        layout, variant, options, model, rules,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

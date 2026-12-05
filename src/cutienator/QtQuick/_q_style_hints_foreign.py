@@ -147,7 +147,8 @@ class QStyleHintsForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QStyleHintsForeign::QStyleHintsForeign()
     self._noteCreation(QStyleHintsForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QStyleHintsForeignC1Ev'))
+        'QtQuick', 'ritual_ZN18QStyleHintsForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleHintsForeign) -> None:
@@ -170,7 +171,8 @@ class QStyleHintsForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QStyleHintsForeign, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QStyleHintsForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

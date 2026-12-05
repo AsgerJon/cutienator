@@ -155,8 +155,9 @@ class QPieSlice(QObject):
     """
     #  QString QPieSlice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN9QPieSlice2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCharts', 'ritual_ZN9QPieSlice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -712,7 +713,8 @@ class QPieSlice(QObject):
     #  QPieSlice::QPieSlice(QObject *parent)
     self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN9QPieSliceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, float)
   @overload(str, float, QObject)
@@ -744,8 +746,9 @@ class QPieSlice(QObject):
     """
     #  QPieSlice::QPieSlice(QString label, qreal value, QObject *parent)
     self._noteCreation(QPieSlice, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN9QPieSliceC1E7QStringdP7QObject', label, value,
-        self._addressOf(parent, 'QObject')))
+        'QtCharts', 'ritual_ZN9QPieSliceC1E7QStringdP7QObject',
+        label, value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1046,7 +1049,7 @@ class QPieSlice(QObject):
 #  Qt's 'QList<QPieSlice *>': the list of QPieSlice, which 'QList[QPieSlice]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QPieSlice.
-QList.createKind(
+QList.createSpecialization(
     QPieSlice, 'address',
     make='ritual_list_make_QPieSlice_ptr',
     add='ritual_list_add_QPieSlice_ptr',

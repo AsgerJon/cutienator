@@ -193,7 +193,8 @@ class QBluetoothHostInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothHostInfoPrivate::QBluetoothHostInfoPrivate()
     self._noteCreation(QBluetoothHostInfoPrivate, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN25QBluetoothHostInfoPrivateC1Ev'))
+        'QtBluetooth', 'ritual_ZN25QBluetoothHostInfoPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothHostInfoPrivate) -> None:
@@ -216,7 +217,8 @@ class QBluetoothHostInfoPrivate(CuteMixin, metaclass=MetaCute):
     #      QBluetoothHostInfoPrivate &other)
     self._noteCreation(QBluetoothHostInfoPrivate, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN25QBluetoothHostInfoPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

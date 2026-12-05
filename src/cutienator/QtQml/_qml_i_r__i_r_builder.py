@@ -157,7 +157,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN5QmlIR9IRBuilder2trEPKcS2_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   @overload(WAIT['QQmlJS.AST.UiQualifiedId'])
@@ -186,7 +187,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN5QmlIR9IRBuilder8asStringEPN6QQmlJS3AST13UiQualifiedIdE',
-        CuteMixin._addressOf(node))
+        CuteMixin._addressOf(node),
+    )
 
   @staticmethod
   @overload(str)
@@ -213,7 +215,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
     #  QTypeRevision QmlIR::IRBuilder::extractVersion(QStringView string)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN5QmlIR9IRBuilder14extractVersionE11QStringView',
-        string)
+        string,
+    )
     from ..QtCore import QTypeRevision
     return QTypeRevision._cuteOwning(address)
 
@@ -243,7 +246,9 @@ class IRBuilder(QQmlJS.AST.Visitor):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN5QmlIR9IRBuilder21isStatementNodeScriptEPN6QQmlJS3AST9Sta'
-        'tementE', CuteMixin._addressOf(statement))
+        'tementE',
+        CuteMixin._addressOf(statement),
+    )
 
   @staticmethod
   @overload(WAIT['QmlIR.Property'], WAIT['QQmlJS.AST.Statement'])
@@ -280,7 +285,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
         'QtQml',
         'ritual_ZN5QmlIR9IRBuilder48isRedundantNullInitializerForPropertyDe'
         'clarationEPNS_8PropertyEPN6QQmlJS3AST9StatementE',
-        CuteMixin._addressOf(property), CuteMixin._addressOf(statement))
+        CuteMixin._addressOf(property), CuteMixin._addressOf(statement),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -909,7 +915,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
     """
     #  QmlIR::IRBuilder::IRBuilder()
     self._noteCreation(IRBuilder, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR9IRBuilderC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR9IRBuilderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: IRBuilder) -> None:
@@ -928,7 +935,8 @@ class IRBuilder(QQmlJS.AST.Visitor):
     """
     #  QmlIR::IRBuilder::IRBuilder(const QmlIR::IRBuilder &other)
     self._noteCreation(IRBuilder, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR9IRBuilderC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR9IRBuilderC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

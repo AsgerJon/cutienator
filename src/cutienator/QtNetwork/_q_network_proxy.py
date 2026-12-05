@@ -139,7 +139,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     #  void QNetworkProxy::setApplicationProxy(const QNetworkProxy &proxy)
     Rituals.callFrom(
         'QtNetwork', 'ritual_ZN13QNetworkProxy19setApplicationProxyERKS_',
-        CuteMixin._valueOf(proxy))
+        CuteMixin._valueOf(proxy),
+    )
 
   @staticmethod
   def applicationProxy() -> QNetworkProxy:
@@ -157,7 +158,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkProxy QNetworkProxy::applicationProxy()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN13QNetworkProxy16applicationProxyEv')
+        'QtNetwork', 'ritual_ZN13QNetworkProxy16applicationProxyEv',
+    )
     return QNetworkProxy._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -697,7 +699,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkProxy::QNetworkProxy()
     self._noteCreation(QNetworkProxy, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN13QNetworkProxyC1Ev'))
+        'QtNetwork', 'ritual_ZN13QNetworkProxyC1Ev',
+    ))
 
   @overload(ProxyType)
   @overload(ProxyType, str)
@@ -745,7 +748,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkProxy, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN13QNetworkProxyC1ENS_9ProxyTypeERK7QStringtS3_S3_',
-        type.value, hostName, port, user, password))
+        type.value, hostName, port, user, password,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkProxy) -> None:
@@ -764,8 +768,8 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkProxy::QNetworkProxy(const QNetworkProxy &other)
     self._noteCreation(QNetworkProxy, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN13QNetworkProxyC1ERKS_',
-        self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN13QNetworkProxyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -810,7 +814,7 @@ class QNetworkProxy(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QNetworkProxy>': the list of QNetworkProxy, which
 #  'QList[QNetworkProxy]' gives. It is made here, so that there is one as
 #  soon as there can be a QNetworkProxy.
-QList.createKind(
+QList.createSpecialization(
     QNetworkProxy, 'value',
     make='ritual_list_make_QNetworkProxy',
     add='ritual_list_add_QNetworkProxy',

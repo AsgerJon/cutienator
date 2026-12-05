@@ -840,7 +840,7 @@ class QAbstractAnimation(QObject):
 #  Qt's 'QList<QAbstractAnimation *>': the list of QAbstractAnimation, which
 #  'QList[QAbstractAnimation]' gives. It is made here, so that there is one
 #  as soon as there can be a QAbstractAnimation.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAnimation, 'address',
     make='ritual_list_make_QAbstractAnimation_ptr',
     add='ritual_list_add_QAbstractAnimation_ptr',

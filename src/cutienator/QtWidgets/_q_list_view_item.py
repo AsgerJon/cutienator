@@ -366,7 +366,8 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
     """
     #  QListViewItem::QListViewItem()
     self._noteCreation(QListViewItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QListViewItemC1Ev'))
+        'QtWidgets', 'ritual_ZN13QListViewItemC1Ev',
+    ))
 
   @overload(QRect, int)
   def __init__(self, r: QRect, i: int) -> None:
@@ -387,8 +388,9 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
     """
     #  QListViewItem::QListViewItem(QRect r, int i)
     self._noteCreation(QListViewItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QListViewItemC1E5QRecti', self._valueOf(r),
-        i))
+        'QtWidgets', 'ritual_ZN13QListViewItemC1E5QRecti',
+        self._valueOf(r), i,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QListViewItem) -> None:
@@ -407,8 +409,8 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
     """
     #  QListViewItem::QListViewItem(const QListViewItem &other)
     self._noteCreation(QListViewItem, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QListViewItemC1ERKS_',
-        self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN13QListViewItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +482,7 @@ class QListViewItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QListViewItem>': the list of QListViewItem, which
 #  'QList[QListViewItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QListViewItem.
-QList.createKind(
+QList.createSpecialization(
     QListViewItem, 'value',
     make='ritual_list_make_QListViewItem',
     add='ritual_list_add_QListViewItem',

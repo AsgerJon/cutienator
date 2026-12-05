@@ -400,7 +400,8 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     """
     #  QUtiMimeConverter::QUtiMimeConverter()
     self._noteCreation(QUtiMimeConverter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QUtiMimeConverterC1Ev'))
+        'QtGui', 'ritual_ZN17QUtiMimeConverterC1Ev',
+    ))
 
   @overload(HandlerScope)
   def __init__(self, scope: HandlerScope) -> None:
@@ -422,7 +423,8 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUtiMimeConverter, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QUtiMimeConverterC1E6QFlagsINS_16HandlerScopeFlagEE',
-        scope.value))
+        scope.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -139,7 +139,8 @@ class QWebEngineLoadingInfoDerived(QWebEngineLoadingInfo):
     self._noteCreation(
         QWebEngineLoadingInfoDerived, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN28QWebEngineLoadingInfoDerivedC1Ev'))
+            'ritual_ZN28QWebEngineLoadingInfoDerivedC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineLoadingInfoDerived) -> None:
@@ -164,7 +165,8 @@ class QWebEngineLoadingInfoDerived(QWebEngineLoadingInfo):
         QWebEngineLoadingInfoDerived, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN28QWebEngineLoadingInfoDerivedC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

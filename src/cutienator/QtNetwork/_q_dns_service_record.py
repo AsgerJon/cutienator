@@ -193,7 +193,8 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsServiceRecord::QDnsServiceRecord()
     self._noteCreation(QDnsServiceRecord, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QDnsServiceRecordC1Ev'))
+        'QtNetwork', 'ritual_ZN17QDnsServiceRecordC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDnsServiceRecord) -> None:
@@ -215,7 +216,8 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
     #  QDnsServiceRecord::QDnsServiceRecord(const QDnsServiceRecord &other)
     self._noteCreation(QDnsServiceRecord, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QDnsServiceRecordC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,7 +262,7 @@ class QDnsServiceRecord(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDnsServiceRecord>': the list of QDnsServiceRecord, which
 #  'QList[QDnsServiceRecord]' gives. It is made here, so that there is one as
 #  soon as there can be a QDnsServiceRecord.
-QList.createKind(
+QList.createSpecialization(
     QDnsServiceRecord, 'value',
     make='ritual_list_make_QDnsServiceRecord',
     add='ritual_list_add_QDnsServiceRecord',

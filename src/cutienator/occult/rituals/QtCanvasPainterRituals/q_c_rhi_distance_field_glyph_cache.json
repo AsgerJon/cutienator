@@ -144,6 +144,39 @@
     ],
     "ritual_set_28QCRhiDistanceFieldGlyphCache24m_solidTileUploadPending": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache15ensureSolidTileEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache18m_populatingGlyphs": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache18m_populatingGlyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache14m_unusedGlyphs": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache14m_unusedGlyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache21m_referencedThisFrame": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache21m_referencedThisFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache21m_referencedPrevFrame": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache21m_referencedPrevFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache22m_currentReferenceFont": [
+      "address", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache22m_currentReferenceFont": [
+      "nothing", "address", "address"
     ]
   }
 }

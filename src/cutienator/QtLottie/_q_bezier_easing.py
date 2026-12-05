@@ -220,7 +220,8 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
     """
     #  QBezierEasing::QBezierEasing()
     self._noteCreation(QBezierEasing, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN13QBezierEasingC1Ev'))
+        'QtLottie', 'ritual_ZN13QBezierEasingC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBezierEasing) -> None:
@@ -239,7 +240,8 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
     """
     #  QBezierEasing::QBezierEasing(const QBezierEasing &other)
     self._noteCreation(QBezierEasing, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN13QBezierEasingC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN13QBezierEasingC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

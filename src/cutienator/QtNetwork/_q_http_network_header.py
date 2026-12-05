@@ -351,7 +351,8 @@ class QHttpNetworkHeader(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpNetworkHeader::QHttpNetworkHeader()
     self._noteCreation(QHttpNetworkHeader, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN18QHttpNetworkHeaderC1Ev'))
+        'QtNetwork', 'ritual_ZN18QHttpNetworkHeaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

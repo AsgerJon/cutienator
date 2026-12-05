@@ -134,7 +134,8 @@ class values_tag(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::views::impl::values_tag::values_tag()
     self._noteCreation(values_tag, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN19QtMultimediaPrivate5views4impl10values_tagC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate5views4impl10values_tagC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: values_tag) -> None:
@@ -159,7 +160,8 @@ class values_tag(CuteMixin, metaclass=MetaCute):
     self._noteCreation(values_tag, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate5views4impl10values_tagC1ERKS2_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

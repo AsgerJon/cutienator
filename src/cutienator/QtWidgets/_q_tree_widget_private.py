@@ -183,7 +183,8 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
     """
     #  QTreeWidgetPrivate::QTreeWidgetPrivate()
     self._noteCreation(QTreeWidgetPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QTreeWidgetPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QTreeWidgetPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

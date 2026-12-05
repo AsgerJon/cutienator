@@ -135,7 +135,8 @@ class QAbstractHttpServer(QObject):
     #  QString QAbstractHttpServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN19QAbstractHttpServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +405,8 @@ class QAbstractHttpServer(QObject):
     #  QAbstractHttpServer::QAbstractHttpServer(QObject *parent)
     self._noteCreation(QAbstractHttpServer, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN19QAbstractHttpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractHttpServerPrivate)
   @overload(QAbstractHttpServerPrivate, QObject)
@@ -438,7 +440,9 @@ class QAbstractHttpServer(QObject):
     self._noteCreation(QAbstractHttpServer, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN19QAbstractHttpServerC1ER26QAbstractHttpServerPrivateP7QO'
-        'bject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

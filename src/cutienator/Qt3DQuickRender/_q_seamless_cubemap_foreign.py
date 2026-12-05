@@ -133,7 +133,8 @@ class QSeamlessCubemapForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSeamlessCubemapForeign::QSeamlessCubemapForeign()
     self._noteCreation(QSeamlessCubemapForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN23QSeamlessCubemapForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN23QSeamlessCubemapForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSeamlessCubemapForeign) -> None:
@@ -156,7 +157,8 @@ class QSeamlessCubemapForeign(CuteMixin, metaclass=MetaCute):
     #      QSeamlessCubemapForeign &other)
     self._noteCreation(QSeamlessCubemapForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN23QSeamlessCubemapForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

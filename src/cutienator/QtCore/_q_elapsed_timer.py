@@ -95,7 +95,8 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  ClockType QElapsedTimer::clockType()
     return QElapsedTimer.ClockType(Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QElapsedTimer9clockTypeEv'))
+        'QtCore', 'ritual_ZN13QElapsedTimer9clockTypeEv',
+    ))
 
   @staticmethod
   def isMonotonic() -> bool:
@@ -106,7 +107,8 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  bool QElapsedTimer::isMonotonic()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QElapsedTimer11isMonotonicEv')
+        'QtCore', 'ritual_ZN13QElapsedTimer11isMonotonicEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,8 +360,9 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK13QElapsedTimerS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK13QElapsedTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -387,8 +390,9 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK13QElapsedTimerS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK13QElapsedTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -416,8 +420,9 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK13QElapsedTimerS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK13QElapsedTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -445,8 +450,9 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK13QElapsedTimerS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK13QElapsedTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -474,8 +480,9 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK13QElapsedTimerS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK13QElapsedTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -503,8 +510,9 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QElapsedTimer &lhs, const QElapsedTimer &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK13QElapsedTimerS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK13QElapsedTimerS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -529,7 +537,8 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  QElapsedTimer::QElapsedTimer()
     self._noteCreation(QElapsedTimer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QElapsedTimerC1Ev'))
+        'QtCore', 'ritual_ZN13QElapsedTimerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QElapsedTimer) -> None:
@@ -548,7 +557,8 @@ class QElapsedTimer(CuteMixin, metaclass=MetaCute):
     """
     #  QElapsedTimer::QElapsedTimer(const QElapsedTimer &other)
     self._noteCreation(QElapsedTimer, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QElapsedTimerC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QElapsedTimerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

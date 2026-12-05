@@ -426,7 +426,8 @@ class QQuick3DParticleEmitter(QQuick3DNode):
       self._noteCreation(
           QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.callFrom(
               'QtQuick3DParticles',
-              'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1Ev'))
+              'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DParticleEmitter.BurstEmitData) -> None:
@@ -452,7 +453,8 @@ class QQuick3DParticleEmitter(QQuick3DNode):
           QQuick3DParticleEmitter.BurstEmitData, lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,7 +480,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   #  QQuick3DParticleEmitter::BurstEmitData, which 'QList[BurstEmitData]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQuick3DParticleEmitter::BurstEmitData.
-  QList.createKind(
+  QList.createSpecialization(
       BurstEmitData, 'value',
       make='ritual_list_make_QQuick3DParticleEmitter__BurstEmitData',
       add='ritual_list_add_QQuick3DParticleEmitter__BurstEmitData',
@@ -533,7 +535,8 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1348,7 +1351,9 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter14emitBurstCountEP16QQmlListProp'
-        'ertyI25QQuick3DParticleEmitBurstE', list)
+        'ertyI25QQuick3DParticleEmitBurstE',
+        list,
+    )
 
   @overload(int)
   def emitBurst(self, index: int) -> Optional[QQuick3DParticleEmitBurst]:
@@ -1418,7 +1423,9 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     address = Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter9emitBurstEP16QQmlListPropertyI2'
-        '5QQuick3DParticleEmitBurstEx', list, i)
+        '5QQuick3DParticleEmitBurstEx',
+        list, i,
+    )
     from . import QQuick3DParticleEmitBurst
     return QQuick3DParticleEmitBurst._cuteAt(address)
 
@@ -2310,7 +2317,8 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     self._noteCreation(QQuick3DParticleEmitter, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitterC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2980,8 +2988,9 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter15appendEmitBurstEP16QQmlListPro'
-        'pertyI25QQuick3DParticleEmitBurstEPS1_', list,
-        CuteMixin._addressOf(p))
+        'pertyI25QQuick3DParticleEmitBurstEPS1_',
+        list, CuteMixin._addressOf(p),
+    )
 
   @overload()
   def clearEmitBursts(self) -> None:
@@ -3020,7 +3029,9 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter15clearEmitBurstsEP16QQmlListPro'
-        'pertyI25QQuick3DParticleEmitBurstE', list)
+        'pertyI25QQuick3DParticleEmitBurstE',
+        list,
+    )
 
   @overload(int, QQuick3DParticleEmitBurst)
   @overload(int, NoneType)
@@ -3093,8 +3104,9 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter16replaceEmitBurstEP16QQmlListPr'
-        'opertyI25QQuick3DParticleEmitBurstExPS1_', list, i,
-        CuteMixin._addressOf(p))
+        'opertyI25QQuick3DParticleEmitBurstExPS1_',
+        list, i, CuteMixin._addressOf(p),
+    )
 
   @overload()
   def removeLastEmitBurst(self) -> None:
@@ -3133,7 +3145,9 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN23QQuick3DParticleEmitter19removeLastEmitBurstEP16QQmlLis'
-        'tPropertyI25QQuick3DParticleEmitBurstE', list)
+        'tPropertyI25QQuick3DParticleEmitBurstE',
+        list,
+    )
 
   @staticmethod
   def emitBursts(*__, **_) -> Never:
@@ -3153,7 +3167,7 @@ class QQuick3DParticleEmitter(QQuick3DNode):
 #  QQuick3DParticleEmitter, which 'QList[QQuick3DParticleEmitter]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QQuick3DParticleEmitter.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DParticleEmitter, 'address',
     make='ritual_list_make_QQuick3DParticleEmitter_ptr',
     add='ritual_list_add_QQuick3DParticleEmitter_ptr',

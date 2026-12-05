@@ -19,12 +19,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMultiHash
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from . import QQmlJSMetaMethod
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlJSMetaMethod = WAIT['QQmlJSMetaMethod']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,8 +52,8 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::MethodsPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's
+  Python can call so far, 2 names in all: 'q_func', 'createMethods'. It can
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
   QQmlSA::MethodsPrivate that Python can read are attributes, 1 in all:
   'q_ptr'; see the section 'NAMESPACE'.
 
@@ -70,9 +78,6 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     'QMultiHash<QString, QQmlSA::Method>::const_iterator', which has no cute
     class: '__iter__' goes through the elements where the class has 'at' and
     'size'.
-  - Qt's 'QQmlSA::Method::Methods QQmlSA::MethodsPrivate::createMethods(const
-    QMultiHash<QString, QQmlJSMetaMethod> &a0)': names 'QMultiHash<QString,
-    QQmlJSMetaMethod>', which has no cute class yet.
 
   What to expect
   --------------
@@ -87,13 +92,51 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlSA::MethodsPrivate back gives a copy the ritual
     made for Python, in a new cute QQmlSA::MethodsPrivate.
   - Each name of Qt's QQmlSA::MethodsPrivate that has no cute function yet,
-    'constBegin', 'constEnd', 'createMethods', holds a function that raises
+    'constBegin', 'constEnd', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QMultiHash[str, QQmlJSMetaMethod])
+  def createMethods(
+      hash: QMultiHash[str, QQmlJSMetaMethod],
+  ) -> QQmlSA.Method.Methods:
+    """
+    Calls Qt's 'QQmlSA::Method::Methods
+    QQmlSA::MethodsPrivate::createMethods(const QMultiHash<QString,
+    QQmlJSMetaMethod> &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-methodsprivate.html#createMethods
+
+    Parameters
+    ----------
+
+    hash : QMultiHash[str, QQmlJSMetaMethod]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    QQmlSA.Method.Methods
+      A new cute QQmlSA::Method::Methods around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQmlSA::Method::Methods QQmlSA::MethodsPrivate::createMethods(const
+    #      QMultiHash<QString, QQmlJSMetaMethod> &a0)
+    address = Rituals.callFrom(
+        'QtQmlCompiler',
+        'ritual_ZN6QQmlSA14MethodsPrivate13createMethodsERK10QMultiHashI7QS'
+        'tring16QQmlJSMetaMethodE',
+        CuteMixin._valueOf(hash),
+    )
+    return QQmlSA.Method.Methods._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,7 +245,8 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MethodsPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA14MethodsPrivateC1EPNS_6Method7MethodsE',
-        self._addressOf(iface)))
+        self._addressOf(iface),
+    ))
 
   @overload(QQmlSA.Method.Methods, THIS)
   @overload(NoneType, THIS)
@@ -235,7 +279,8 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MethodsPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA14MethodsPrivateC1EPNS_6Method7MethodsERKS0_',
-        self._addressOf(iface), self._valueOf(other)))
+        self._addressOf(iface), self._valueOf(other),
+    ))
 
   @overload(THIS)
   def __init__(self, other: MethodsPrivate) -> None:
@@ -258,7 +303,8 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(MethodsPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA14MethodsPrivateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,17 +376,3 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
         "C++, 'QMultiHash<QString, QQmlSA::Method>::const_iterator', which "
         "has no cute class: '__iter__' goes through the elements where the "
         "class has 'at' and 'size'.")
-
-  @staticmethod
-  def createMethods(*__, **_) -> Never:
-    """
-    Qt's 'QQmlSA::Method::Methods QQmlSA::MethodsPrivate::createMethods(const
-    QMultiHash<QString, QQmlJSMetaMethod> &a0)': names 'QMultiHash<QString,
-    QQmlJSMetaMethod>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.MethodsPrivate.createMethods' has no cute function yet. "
-        "Qt's 'QQmlSA::Method::Methods "
-        "QQmlSA::MethodsPrivate::createMethods(const QMultiHash<QString, "
-        "QQmlJSMetaMethod> &a0)': names 'QMultiHash<QString, "
-        "QQmlJSMetaMethod>', which has no cute class yet.")

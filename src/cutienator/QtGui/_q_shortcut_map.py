@@ -272,7 +272,8 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
     """
     #  QShortcutMap::QShortcutMap()
     self._noteCreation(QShortcutMap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QShortcutMapC1Ev'))
+        'QtGui', 'ritual_ZN12QShortcutMapC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

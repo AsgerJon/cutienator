@@ -309,8 +309,9 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivateeqERKNS_52QRegularExpressionMatchIteratorRangeB'
-        'asedForIteratorES2_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'asedForIteratorES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(
       WAIT['QtPrivate.QRegularExpressionMatchIteratorRangeBasedForIteratorSentinel'],
@@ -342,8 +343,9 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
         'QtCore',
         'ritual_ZN9QtPrivateeqERKNS_52QRegularExpressionMatchIteratorRangeB'
         'asedForIteratorERKNS_60QRegularExpressionMatchIteratorRangeBasedFo'
-        'rIteratorSentinelE', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'rIteratorSentinelE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -381,8 +383,9 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivateneERKNS_52QRegularExpressionMatchIteratorRangeB'
-        'asedForIteratorES2_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'asedForIteratorES2_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(
       WAIT['QtPrivate.QRegularExpressionMatchIteratorRangeBasedForIteratorSentinel'],
@@ -414,8 +417,9 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
         'QtCore',
         'ritual_ZN9QtPrivateneERKNS_52QRegularExpressionMatchIteratorRangeB'
         'asedForIteratorERKNS_60QRegularExpressionMatchIteratorRangeBasedFo'
-        'rIteratorSentinelE', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'rIteratorSentinelE',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -448,7 +452,8 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
         lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBased'
-            'ForIteratorC1Ev'))
+            'ForIteratorC1Ev',
+        ))
 
   @overload(QRegularExpressionMatchIterator)
   def __init__(self, iterator: QRegularExpressionMatchIterator) -> None:
@@ -478,7 +483,8 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
             'QtCore',
             'ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBased'
             'ForIteratorC1ERK31QRegularExpressionMatchIterator',
-            self._valueOf(iterator)))
+            self._valueOf(iterator),
+        ))
 
   @overload(THIS)
   def __init__(
@@ -512,7 +518,9 @@ class QRegularExpressionMatchIteratorRangeBasedForIterator(CuteMixin, metaclass=
         lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBased'
-            'ForIteratorC1ERKS0_', self._valueOf(other)))
+            'ForIteratorC1ERKS0_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

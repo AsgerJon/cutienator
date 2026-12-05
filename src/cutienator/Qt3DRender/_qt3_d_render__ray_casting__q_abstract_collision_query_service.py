@@ -169,7 +169,9 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting30QAbstractCollisionQueryService2'
-        'trEPKcS3_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'trEPKcS3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +180,19 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::RayCasting::QAbstractCollisionQueryService'
+
+  #  The functions Qt calls itself that
+  #  Qt3DRender::RayCasting::QAbstractCollisionQueryService is the first to
+  #  declare and that cannot be handed to Python yet, each as Qt declares it.
+  #  A class of a program that writes one of them anew is refused, since Qt
+  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'fetchAllResults': (
+          'QList<QCollisionQueryResult> '
+          'Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAll'
+          'Results() const',
+      ),
+  }
 
   #  The functions Qt calls itself that
   #  Qt3DRender::RayCasting::QAbstractCollisionQueryService is the first to
@@ -216,13 +231,6 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
            (
                ('int', 'number', ''),
            )),
-      ),
-      'fetchAllResults': (
-          ('_ZNK10Qt3DRender10RayCasting30QAbstractCollisionQueryService15f'
-           'etchAllResultsEv',
-           ('address', 'list',
-            'QList|Qt3DRender:Qt3DRender.RayCasting.QCollisionQueryResult'),
-           ()),
       ),
   }
 
@@ -264,17 +272,13 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
   def fetchAllResults(
       self,
   ) -> QList[Qt3DRender.RayCasting.QCollisionQueryResult]:
     """
-    Qt's 'QList<QCollisionQueryResult>
+    Calls Qt's 'QList<QCollisionQueryResult>
     Qt3DRender::RayCasting::QAbstractCollisionQueryService::fetchAllResults()
-    const', an abstract method: a class built on
-    QAbstractCollisionQueryService writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    const'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qabstractcollisionqueryservice.html
@@ -285,6 +289,14 @@ class QAbstractCollisionQueryService(Qt3DCore.QAbstractServiceProvider):
     QList[Qt3DRender.RayCasting.QCollisionQueryResult]
       A new cute list around the copy Qt gave back. Python owns it.
     """
+    #  QList<QCollisionQueryResult>
+    #      Qt3DRender::RayCasting::QAbstractCollisionQueryService::
+    #      fetchAllResults() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender10RayCasting30QAbstractCollisionQueryService'
+        '15fetchAllResultsEv',
+    )
+    return QList[Qt3DRender.RayCasting.QCollisionQueryResult]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

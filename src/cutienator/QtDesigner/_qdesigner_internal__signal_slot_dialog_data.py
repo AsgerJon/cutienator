@@ -221,7 +221,8 @@ class SignalSlotDialogData(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::SignalSlotDialogData::SignalSlotDialogData()
     self._noteCreation(SignalSlotDialogData, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal20SignalSlotDialogDataC1Ev'))
+        'ritual_ZN18qdesigner_internal20SignalSlotDialogDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SignalSlotDialogData) -> None:
@@ -246,7 +247,8 @@ class SignalSlotDialogData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SignalSlotDialogData, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20SignalSlotDialogDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

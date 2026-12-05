@@ -283,7 +283,8 @@ class QQuickContents(CuteMixin, metaclass=MetaCute):
     #  QQuickContents::QQuickContents(QQuickItem *item)
     self._noteCreation(QQuickContents, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickContentsC1EP10QQuickItem',
-        self._addressOf(item)))
+        self._addressOf(item),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

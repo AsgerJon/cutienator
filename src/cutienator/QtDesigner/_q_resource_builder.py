@@ -117,7 +117,8 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  const QStringList &QResourceBuilder::themeIconNames()
     address = Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN16QResourceBuilder14themeIconNamesEv')
+        'QtDesigner', 'ritual_ZN16QResourceBuilder14themeIconNamesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -138,7 +139,9 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     #  int QResourceBuilder::themeIconIndex(QStringView name)
     return Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN16QResourceBuilder14themeIconIndexE11QStringView', name)
+        'ritual_ZN16QResourceBuilder14themeIconIndexE11QStringView',
+        name,
+    )
 
   @staticmethod
   @overload(int)
@@ -165,7 +168,9 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     #  QString QResourceBuilder::fullyQualifiedThemeIconName(int i)
     return Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN16QResourceBuilder27fullyQualifiedThemeIconNameEi', i)
+        'ritual_ZN16QResourceBuilder27fullyQualifiedThemeIconNameEi',
+        i,
+    )
 
   @staticmethod
   @overload(DomResourceIcon)
@@ -189,7 +194,8 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN16QResourceBuilder14iconStateFlagsEPK15DomResourceIcon',
-        CuteMixin._addressOf(resIcon))
+        CuteMixin._addressOf(resIcon),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,7 +473,8 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QResourceBuilder::QResourceBuilder()
     self._noteCreation(QResourceBuilder, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN16QResourceBuilderC1Ev'))
+        'QtDesigner', 'ritual_ZN16QResourceBuilderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QResourceBuilder) -> None:
@@ -488,7 +495,8 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     #  QResourceBuilder::QResourceBuilder(const QResourceBuilder &other)
     self._noteCreation(QResourceBuilder, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN16QResourceBuilderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

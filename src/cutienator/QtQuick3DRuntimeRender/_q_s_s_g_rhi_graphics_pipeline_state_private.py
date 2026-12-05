@@ -115,7 +115,8 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
         'QtQuick3DRuntimeRender',
         'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivate17setShaderPipelineE'
         'R28QSSGRhiGraphicsPipelineStatePK21QSSGRhiShaderPipeline',
-        CuteMixin._addressOf(ps), CuteMixin._addressOf(pipeline))
+        CuteMixin._addressOf(ps), CuteMixin._addressOf(pipeline),
+    )
 
   @staticmethod
   @overload(QSSGRhiGraphicsPipelineState)
@@ -150,7 +151,9 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivate17getShaderPipelineE'
-        'RK28QSSGRhiGraphicsPipelineState', CuteMixin._valueOf(ps))
+        'RK28QSSGRhiGraphicsPipelineState',
+        CuteMixin._valueOf(ps),
+    )
     from . import QSSGRhiShaderPipeline
     return QSSGRhiShaderPipeline._cuteAt(address)
 
@@ -221,7 +224,8 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1Ev'))
+            'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiGraphicsPipelineStatePrivate) -> None:
@@ -248,7 +252,8 @@ class QSSGRhiGraphicsPipelineStatePrivate(CuteMixin, metaclass=MetaCute):
         QSSGRhiGraphicsPipelineStatePrivate, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

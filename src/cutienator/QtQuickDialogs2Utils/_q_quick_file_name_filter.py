@@ -133,7 +133,8 @@ class QQuickFileNameFilter(QObject):
     #  QString QQuickFileNameFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickDialogs2Utils', 'ritual_ZN20QQuickFileNameFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,7 +444,8 @@ class QQuickFileNameFilter(QObject):
     self._noteCreation(QQuickFileNameFilter, lambda: Rituals.callFrom(
         'QtQuickDialogs2Utils',
         'ritual_ZN20QQuickFileNameFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

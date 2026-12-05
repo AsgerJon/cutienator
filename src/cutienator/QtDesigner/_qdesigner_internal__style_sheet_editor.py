@@ -125,7 +125,8 @@ class StyleSheetEditor(QTextEdit):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16StyleSheetEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,7 +223,8 @@ class StyleSheetEditor(QTextEdit):
     self._noteCreation(StyleSheetEditor, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16StyleSheetEditorC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -108,7 +108,9 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleShapeDataUtils9readValueER17QCborStream'
-        'ReaderN9QMetaType4TypeE', CuteMixin._addressOf(reader), type.value)
+        'ReaderN9QMetaType4TypeE',
+        CuteMixin._addressOf(reader), type.value,
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -140,7 +142,9 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleShapeDataUtils10readStringER17QCborStre'
-        'amReader', CuteMixin._addressOf(reader))
+        'amReader',
+        CuteMixin._addressOf(reader),
+    )
 
   @staticmethod
   @overload(QCborStreamReader)
@@ -164,7 +168,9 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleShapeDataUtils8readRealER17QCborStreamR'
-        'eader', CuteMixin._addressOf(reader))
+        'eader',
+        CuteMixin._addressOf(reader),
+    )
 
   @staticmethod
   @overload(QCborStreamReader)
@@ -189,7 +195,9 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleShapeDataUtils15readShapeHeaderER17QCbo'
-        'rStreamReader', CuteMixin._addressOf(reader))
+        'rStreamReader',
+        CuteMixin._addressOf(reader),
+    )
 
   @staticmethod
   @overload(QCborStreamWriter)
@@ -219,7 +227,9 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleShapeDataUtils16writeShapeHeaderER17QCb'
-        'orStreamWriteri', CuteMixin._addressOf(writer), version)
+        'orStreamWriteri',
+        CuteMixin._addressOf(writer), version,
+    )
 
   @staticmethod
   @overload(QCborStreamWriter, QVariant)
@@ -248,8 +258,9 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN30QQuick3DParticleShapeDataUtils10writeValueER17QCborStre'
-        'amWriterRK8QVariant', CuteMixin._addressOf(writer),
-        CuteMixin._valueOf(value))
+        'amWriterRK8QVariant',
+        CuteMixin._addressOf(writer), CuteMixin._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,7 +329,8 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuick3DParticleShapeDataUtils, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
-            'ritual_ZN30QQuick3DParticleShapeDataUtilsC1Ev'))
+            'ritual_ZN30QQuick3DParticleShapeDataUtilsC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DParticleShapeDataUtils) -> None:
@@ -344,7 +356,8 @@ class QQuick3DParticleShapeDataUtils(CuteMixin, metaclass=MetaCute):
         QQuick3DParticleShapeDataUtils, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN30QQuick3DParticleShapeDataUtilsC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

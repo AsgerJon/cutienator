@@ -106,6 +106,12 @@
     "ritual_get_20CandlestickChartItem11m_animation": ["address", "address"],
     "ritual_set_20CandlestickChartItem11m_animation": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20CandlestickChartItem14m_candlesticks": [
+      "address", "address"
+    ],
+    "ritual_set_20CandlestickChartItem14m_candlesticks": [
+      "nothing", "address", "address"
     ]
   }
 }

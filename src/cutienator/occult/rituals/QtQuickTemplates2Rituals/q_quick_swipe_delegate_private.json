@@ -44,6 +44,18 @@
     ],
     "ritual_own_ZN26QQuickSwipeDelegatePrivate13resizeContentEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QQuickSwipeDelegatePrivate21handleMousePressEventEP10QQuickItemP11QMouseEvent": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN26QQuickSwipeDelegatePrivate20handleMouseMoveEventEP10QQuickItemP11QMouseEvent": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN26QQuickSwipeDelegatePrivate23handleMouseReleaseEventEP10QQuickItemP11QMouseEvent": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN26QQuickSwipeDelegatePrivate25attachedObjectsSetPressedEP10QQuickItem7QPointFbb": [
+      "bool", "address", "address", "address", "bool", "bool"
     ]
   }
 }

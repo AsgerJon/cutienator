@@ -5279,3 +5279,224 @@ QRhiShadingRateMap *ritual_own_ZN10QRhiVulkan20createShadingRateMapEv(
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(vulkan)
+
+//  QRhi::FrameOpResult QRhiVulkan::beginFrame(QRhiSwapChain *swapChain,
+//      QRhi::BeginFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN10QRhiVulkan10beginFrameEP13QRhiSwapChain6QFlagsIN4QRhi14BeginFrameFlagEE(
+    QRhiVulkan *self,
+    QRhiSwapChain *swapChain,
+    int flags) {
+  return self->beginFrame(
+      swapChain,
+      QFlags<QRhi::BeginFrameFlag>::fromInt(flags));
+}
+
+//  QRhi::FrameOpResult QRhiVulkan::beginOffscreenFrame(QRhiCommandBuffer
+//      **cb, QRhi::BeginFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN10QRhiVulkan19beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE(
+    QRhiVulkan *self,
+    QRhiCommandBuffer **cb,
+    int flags) {
+  return self->beginOffscreenFrame(
+      cb,
+      QFlags<QRhi::BeginFrameFlag>::fromInt(flags));
+}
+
+//  void QRhiVulkan::setShaderResources(QRhiCommandBuffer *cb,
+//      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+//      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan18setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb,
+    int dynamicOffsetCount,
+    const QRhiCommandBuffer::DynamicOffset *dynamicOffsets) {
+  self->setShaderResources(cb, srb, dynamicOffsetCount, dynamicOffsets);
+}
+
+//  void QRhiVulkan::setVertexInput(QRhiCommandBuffer *cb, int startBinding,
+//      int bindingCount, const QRhiCommandBuffer::VertexInput *bindings,
+//      QRhiBuffer *indexBuf, quint32 indexOffset,
+//      QRhiCommandBuffer::IndexFormat indexFormat)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE(
+    QRhiVulkan *self,
+    QRhiCommandBuffer *cb,
+    int startBinding,
+    int bindingCount,
+    const QRhiCommandBuffer::VertexInput *bindings,
+    QRhiBuffer *indexBuf,
+    quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat) {
+  self->setVertexInput(
+      cb,
+      startBinding,
+      bindingCount,
+      bindings,
+      indexBuf,
+      indexOffset,
+      indexFormat);
+}
+
+//  VkDeviceSize QRhiVulkan::subresUploadByteSize(const
+//      QRhiTextureSubresourceUploadDescription &subresDesc) const
+extern "C" Q_DECL_EXPORT
+VkDeviceSize *ritual_ZNK10QRhiVulkan20subresUploadByteSizeERK39QRhiTextureSubresourceUploadDescription(
+    const QRhiVulkan *self,
+    const QRhiTextureSubresourceUploadDescription *subresDesc) {
+  return new VkDeviceSize(self->subresUploadByteSize(*subresDesc));
+}
+
+//  void QRhiVulkan::prepareUploadSubres(QVkTexture *texD, int layer, int
+//      level, const QRhiTextureSubresourceUploadDescription &subresDesc,
+//      size_t *curOfs, void *mp, BufferImageCopyList *copyInfos)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan19prepareUploadSubresEP10QVkTextureiiRK39QRhiTextureSubresourceUploadDescriptionPmPvP15QVarLengthArrayI17VkBufferImageCopyLx16EE(
+    QRhiVulkan *self,
+    QVkTexture *texD,
+    int layer,
+    int level,
+    const QRhiTextureSubresourceUploadDescription *subresDesc,
+    size_t *curOfs,
+    void *mp,
+    QRhiVulkan::BufferImageCopyList *copyInfos) {
+  self->prepareUploadSubres(
+      texD,
+      layer,
+      level,
+      *subresDesc,
+      curOfs,
+      mp,
+      copyInfos);
+}
+
+//  void QRhiVulkan::setObjectName(uint64_t object, VkObjectType type, const
+//      QByteArray &name, int slot)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan13setObjectNameEm12VkObjectTypeRK10QByteArrayi(
+    QRhiVulkan *self,
+    unsigned long long object,
+    const VkObjectType *type,
+    const QByteArray *name,
+    int slot) {
+  self->setObjectName(object, *type, *name, slot);
+}
+
+//  void QRhiVulkan::trackedImageBarrier(QVkCommandBuffer *cbD, QVkTexture
+//      *texD, VkImageLayout layout, VkAccessFlags access,
+//      VkPipelineStageFlags stage)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan19trackedImageBarrierEP16QVkCommandBufferP10QVkTexture13VkImageLayoutjj(
+    QRhiVulkan *self,
+    QVkCommandBuffer *cbD,
+    QVkTexture *texD,
+    const VkImageLayout *layout,
+    VkAccessFlags access,
+    VkPipelineStageFlags stage) {
+  self->trackedImageBarrier(cbD, texD, *layout, access, stage);
+}
+
+//  void QRhiVulkan::subresourceBarrier(QVkCommandBuffer *cbD, VkImage image,
+//      VkImageLayout oldLayout, VkImageLayout newLayout, VkAccessFlags
+//      srcAccess, VkAccessFlags dstAccess, VkPipelineStageFlags srcStage,
+//      VkPipelineStageFlags dstStage, int startLayer, int layerCount, int
+//      startLevel, int levelCount)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan18subresourceBarrierEP16QVkCommandBufferP9VkImage_T13VkImageLayoutS4_jjjjiiii(
+    QRhiVulkan *self,
+    QVkCommandBuffer *cbD,
+    VkImage image,
+    const VkImageLayout *oldLayout,
+    const VkImageLayout *newLayout,
+    VkAccessFlags srcAccess,
+    VkAccessFlags dstAccess,
+    VkPipelineStageFlags srcStage,
+    VkPipelineStageFlags dstStage,
+    int startLayer,
+    int layerCount,
+    int startLevel,
+    int levelCount) {
+  self->subresourceBarrier(
+      cbD,
+      image,
+      *oldLayout,
+      *newLayout,
+      srcAccess,
+      dstAccess,
+      srcStage,
+      dstStage,
+      startLayer,
+      layerCount,
+      startLevel,
+      levelCount);
+}
+
+//  void QRhiVulkan::printExtraErrorInfo(VkResult err)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QRhiVulkan19printExtraErrorInfoE8VkResult(
+    QRhiVulkan *self,
+    const VkResult *err) {
+  self->printExtraErrorInfo(*err);
+}
+
+//  reads the data member QSet<QVkSwapChain *> QRhiVulkan::swapchains
+extern "C" Q_DECL_EXPORT
+QSet<QVkSwapChain *> *ritual_get_10QRhiVulkan10swapchains(QRhiVulkan *self) {
+  return &self->swapchains;
+}
+
+//  writes the data member QSet<QVkSwapChain *> QRhiVulkan::swapchains
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan10swapchains(
+    QRhiVulkan *self,
+    const QSet<QVkSwapChain *> *value) {
+  self->swapchains = *value;
+}
+
+//  a VkResult a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkResult(VkResult *self) {
+  delete self;
+}
+
+//  a VkFormat a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkFormat(VkFormat *self) {
+  delete self;
+}
+
+//  a VkSampleCountFlagBits a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkSampleCountFlagBits(
+    VkSampleCountFlagBits *self) {
+  delete self;
+}
+
+//  a VkShaderModule a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkShaderModule(VkShaderModule *self) {
+  delete self;
+}
+
+//  a VkCommandBuffer a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkCommandBuffer(VkCommandBuffer *self) {
+  delete self;
+}
+
+//  a VkDeviceSize a ritual of QRhiVulkan gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QRhiVulkan__VkDeviceSize(VkDeviceSize *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

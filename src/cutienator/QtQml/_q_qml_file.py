@@ -107,7 +107,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlFile::isSynchronous(const QString &url)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlFile13isSynchronousERK7QString', url)
+        'QtQml', 'ritual_ZN8QQmlFile13isSynchronousERK7QString', url,
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -126,7 +127,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  bool QQmlFile::isSynchronous(const QUrl &url)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlFile13isSynchronousERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(str)
@@ -144,7 +146,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlFile::isLocalFile(const QString &url)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlFile11isLocalFileERK7QString', url)
+        'QtQml', 'ritual_ZN8QQmlFile11isLocalFileERK7QString', url,
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -163,7 +166,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  bool QQmlFile::isLocalFile(const QUrl &url)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlFile11isLocalFileERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(str)
@@ -187,7 +191,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlFile::urlToLocalFileOrQrc(const QString &a0)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK7QString', url)
+        'QtQml', 'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK7QString', url,
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -212,7 +217,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  QString QQmlFile::urlToLocalFileOrQrc(const QUrl &a0)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlFile19urlToLocalFileOrQrcERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,7 +408,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlFile::QQmlFile()
     self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlFileC1Ev'))
+        'QtQml', 'ritual_ZN8QQmlFileC1Ev',
+    ))
 
   @overload(QQmlEngine, QUrl)
   @overload(NoneType, QUrl)
@@ -426,7 +433,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  QQmlFile::QQmlFile(QQmlEngine *engine, const QUrl &url)
     self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK4QUrl',
-        self._addressOf(engine), self._valueOf(url)))
+        self._addressOf(engine), self._valueOf(url),
+    ))
 
   @overload(QQmlEngine, str)
   @overload(NoneType, str)
@@ -450,7 +458,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
     #  QQmlFile::QQmlFile(QQmlEngine *engine, const QString &url)
     self._noteCreation(QQmlFile, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlFileC1EP10QQmlEngineRK7QString',
-        self._addressOf(engine), url))
+        self._addressOf(engine), url,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -205,7 +205,9 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FrameGraphVisitor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17FrameGraphVisitorC1EPKNS0_17FrameGra'
-        'phManagerE', self._addressOf(nodeManager)))
+        'phManagerE',
+        self._addressOf(nodeManager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: FrameGraphVisitor) -> None:
@@ -230,7 +232,8 @@ class FrameGraphVisitor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FrameGraphVisitor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render17FrameGraphVisitorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

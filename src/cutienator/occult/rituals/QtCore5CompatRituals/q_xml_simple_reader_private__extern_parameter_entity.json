@@ -22,6 +22,9 @@
     ],
     "ritual_set_23QXmlSimpleReaderPrivate21ExternParameterEntity8systemId": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -114,7 +114,8 @@ class QQuickTreeViewPrivate(QQuickTableViewPrivate):
     #  QQuickTreeViewPrivate *QQuickTreeViewPrivate::get(QQuickTreeView *q)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickTreeViewPrivate3getEP14QQuickTreeView',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QQuickTreeViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,7 +252,8 @@ class QQuickTreeViewPrivate(QQuickTableViewPrivate):
     """
     #  QQuickTreeViewPrivate::QQuickTreeViewPrivate()
     self._noteCreation(QQuickTreeViewPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickTreeViewPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN21QQuickTreeViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

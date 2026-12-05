@@ -1296,3 +1296,74 @@ void ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_nodes(
     const QList<Qt3DAnimation::Animation::GLTFImporter::Node> *value) {
   self->m_nodes = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::load(QIODevice *ioDev)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4loadEP9QIODevice(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    QIODevice *ioDev) {
+  return self->load(ioDev);
+}
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::parse()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter5parseEv(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return self->parse();
+}
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::parseGLTF2()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10parseGLTF2Ev(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return self->parseGLTF2();
+}
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::processJSONBufferView(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter21processJSONBufferViewERK11QJsonObject(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QJsonObject *json) {
+  return self->processJSONBufferView(*json);
+}
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::processJSONAccessor(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter19processJSONAccessorERK11QJsonObject(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QJsonObject *json) {
+  return self->processJSONAccessor(*json);
+}
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::processJSONSkin(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter15processJSONSkinERK11QJsonObject(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QJsonObject *json) {
+  return self->processJSONSkin(*json);
+}
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::processJSONAnimation(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter20processJSONAnimationERK11QJsonObject(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QJsonObject *json) {
+  return self->processJSONAnimation(*json);
+}
+
+//  bool Qt3DAnimation::Animation::GLTFImporter::processJSONNode(const
+//      QJsonObject &json)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter15processJSONNodeERK11QJsonObject(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QJsonObject *json) {
+  return self->processJSONNode(*json);
+}

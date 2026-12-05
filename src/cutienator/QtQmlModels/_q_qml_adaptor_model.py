@@ -193,6 +193,12 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
             'QQmlAdaptorModel &, const QList<QQmlDelegateModelItem *> &, '
             'int, int, const QList<int> &) const',
         ),
+        'replaceWatchedRoles': (
+            'void '
+            'QQmlAdaptorModel::Accessors::replaceWatchedRoles(QQmlAdaptorMo'
+            'del &, const QList<QByteArray> &, const QList<QByteArray> &) '
+            'const',
+        ),
         'parentModelIndex': (
             'QVariant QQmlAdaptorModel::Accessors::parentModelIndex(const '
             'QQmlAdaptorModel &) const',
@@ -217,16 +223,6 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
              ('nothing', 'nothing', ''),
              (
                  ('address', 'address', 'QtQmlModels:QQmlAdaptorModel'),
-             )),
-        ),
-        'replaceWatchedRoles': (
-            ('_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRolesERS_RK5Q'
-             'ListI10QByteArrayES6_',
-             ('nothing', 'nothing', ''),
-             (
-                 ('address', 'address', 'QtQmlModels:QQmlAdaptorModel'),
-                 ('address', 'list', 'QList|QtCore:QByteArray'),
-                 ('address', 'list', 'QList|QtCore:QByteArray'),
              )),
         ),
         'fetchMore': (
@@ -411,15 +407,10 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       #  bool QQmlAdaptorModel::Accessors::notify(const QQmlAdaptorModel &a0,
       #      const QList<QQmlDelegateModelItem *> &a1, int a2, int a3, const
       #      QList<int> &a4) const
-      ritual = (
-          'ritual_ZNK16QQmlAdaptorModel9Accessors6notifyERKS_RK5QListIP21QQ'
-          'mlDelegateModelItemEiiRKS3_IiE')
-      if self.uglySide.isOurs():
-        ritual = (
-            'ritual_own_ZNK16QQmlAdaptorModel9Accessors6notifyERKS_RK5QList'
-            'IP21QQmlDelegateModelItemEiiRKS3_IiE')
       return self._callAs(
-          'QQmlAdaptorModel::Accessors', ritual,
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors6notifyERKS_RK5QListIP21QQ'
+          'mlDelegateModelItemEiiRKS3_IiE',
           self._addressOf(a0), self._valueOf(a1), a2, a3, self._valueOf(a4),
       )
 
@@ -570,7 +561,8 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       #  QQmlAdaptorModel::Accessors::Accessors()
       self._noteCreation(
           QQmlAdaptorModel.Accessors, lambda: Rituals.callFrom(
-              'QtQmlModels', 'ritual_ZN16QQmlAdaptorModel9AccessorsC1Ev'))
+              'QtQmlModels', 'ritual_ZN16QQmlAdaptorModel9AccessorsC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,15 +644,10 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       #  void QQmlAdaptorModel::Accessors::replaceWatchedRoles(
       #      QQmlAdaptorModel &a0, const QList<QByteArray> &a1, const
       #      QList<QByteArray> &a2) const
-      ritual = (
-          'ritual_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRolesERS_R'
-          'K5QListI10QByteArrayES6_')
-      if self.uglySide.isOurs():
-        ritual = (
-            'ritual_own_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRole'
-            'sERS_RK5QListI10QByteArrayES6_')
       self._callAs(
-          'QQmlAdaptorModel::Accessors', ritual,
+          'QQmlAdaptorModel::Accessors',
+          'ritual_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRolesERS_R'
+          'K5QListI10QByteArrayES6_',
           self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
       )
 
@@ -733,7 +720,8 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN16QQmlAdaptorModel19objectDestroyedImplEP13QQmlGuardImpl',
-        CuteMixin._addressOf(guard))
+        CuteMixin._addressOf(guard),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1247,7 +1235,8 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlAdaptorModel::QQmlAdaptorModel()
     self._noteCreation(QQmlAdaptorModel, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN16QQmlAdaptorModelC1Ev'))
+        'QtQmlModels', 'ritual_ZN16QQmlAdaptorModelC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

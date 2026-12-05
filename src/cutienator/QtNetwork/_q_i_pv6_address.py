@@ -139,7 +139,8 @@ class QIPv6Address(CuteMixin, metaclass=MetaCute):
     """
     #  QIPv6Address::QIPv6Address()
     self._noteCreation(QIPv6Address, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QIPv6AddressC1Ev'))
+        'QtNetwork', 'ritual_ZN12QIPv6AddressC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIPv6Address) -> None:
@@ -158,7 +159,8 @@ class QIPv6Address(CuteMixin, metaclass=MetaCute):
     """
     #  QIPv6Address::QIPv6Address(const QIPv6Address &other)
     self._noteCreation(QIPv6Address, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QIPv6AddressC1ERKS_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN12QIPv6AddressC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

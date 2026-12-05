@@ -751,7 +751,8 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusArgument::QDBusArgument()
     self._noteCreation(QDBusArgument, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN13QDBusArgumentC1Ev'))
+        'QtDBus', 'ritual_ZN13QDBusArgumentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusArgument) -> None:
@@ -770,7 +771,8 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusArgument::QDBusArgument(const QDBusArgument &other)
     self._noteCreation(QDBusArgument, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN13QDBusArgumentC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN13QDBusArgumentC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QDBusArgumentPrivate)
   @overload(NoneType)
@@ -792,7 +794,8 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
     #  QDBusArgument::QDBusArgument(QDBusArgumentPrivate *d)
     self._noteCreation(QDBusArgument, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN13QDBusArgumentC1EP20QDBusArgumentPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

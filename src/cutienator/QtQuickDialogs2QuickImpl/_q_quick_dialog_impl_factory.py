@@ -136,8 +136,8 @@ class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickDialogImplFactory::QQuickDialogImplFactory()
     self._noteCreation(QQuickDialogImplFactory, lambda: Rituals.callFrom(
-        'QtQuickDialogs2QuickImpl',
-        'ritual_ZN23QQuickDialogImplFactoryC1Ev'))
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN23QQuickDialogImplFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickDialogImplFactory) -> None:
@@ -160,7 +160,9 @@ class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
     #      QQuickDialogImplFactory &other)
     self._noteCreation(QQuickDialogImplFactory, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
-        'ritual_ZN23QQuickDialogImplFactoryC1ERKS_', self._valueOf(other)))
+        'ritual_ZN23QQuickDialogImplFactoryC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -67,3 +67,20 @@ void ritual_set_18QWidgetLineControl13MaskInputData8caseMode(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+
+//  QWidgetLineControl::MaskInputData::~MaskInputData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QWidgetLineControl13MaskInputDataD1Ev(
+    QWidgetLineControl::MaskInputData *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

@@ -578,3 +578,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_QString_QSSGAssetImporter_ptr(QMap<QString, QSSGAssetImporter *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSSGAssetImporter *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGAssetImporter *> *ritual_list_make_QSSGAssetImporter_ptr() {
+  return new QList<QSSGAssetImporter *>();
+}
+
+//  void QList<QSSGAssetImporter *>::append(const QSSGAssetImporter * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGAssetImporter_ptr(
+    QList<QSSGAssetImporter *> *self,
+    QSSGAssetImporter *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSSGAssetImporter *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGAssetImporter_ptr(
+    const QList<QSSGAssetImporter *> *self) {
+  return self->size();
+}
+
+//  const QSSGAssetImporter * &QList<QSSGAssetImporter *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSSGAssetImporter *ritual_list_at_QSSGAssetImporter_ptr(
+    const QList<QSSGAssetImporter *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSSGAssetImporter *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGAssetImporter_ptr(
+    QList<QSSGAssetImporter *> *self) {
+  delete self;
+}

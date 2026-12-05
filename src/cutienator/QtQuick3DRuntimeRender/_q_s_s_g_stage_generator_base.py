@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSet
+from ..QtCore import QList, QMap, QSet
 from . import QSSGShaderGeneratorStage, QSSGShaderGeneratorStageFlags
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,19 +55,21 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGStageGeneratorBase that has a ritual and that
-  Python can call so far, 24 names in all: 'begin', 'addIncoming',
+  Python can call so far, 25 names in all: 'begin', 'addIncoming',
   'addOutgoing', 'addFlatIncoming', 'addFlatOutgoing', 'addUniform',
   'addUniformArray', 'addConstantBuffer', 'addConstantBufferParam',
   '__lshift__', 'append', 'stage', 'addShaderPass2Marker',
-  'addShaderIncomingMap', 'addShaderUniformMap', 'addShaderOutgoingMap',
-  'appendShaderCode', 'addInclude', 'buildShaderSourcePass1',
-  'buildShaderSourcePass2', 'addFunction', 'addDefinition',
-  'addTypeDeclaration', 'addPrefix'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QSSGStageGeneratorBase that Python
-  can read are attributes, 10 in all: 'm_outgoing', 'm_flatOutgoing',
-  'm_includes', 'm_prefixes', 'm_codeBuilder', 'm_finalBuilder', 'm_stage',
-  'm_enabledStages', 'm_addedFunctions', 'm_mergeContext'; see the section
-  'NAMESPACE'.
+  'addShaderItemMap', 'addShaderIncomingMap', 'addShaderUniformMap',
+  'addShaderOutgoingMap', 'appendShaderCode', 'addInclude',
+  'buildShaderSourcePass1', 'buildShaderSourcePass2', 'addFunction',
+  'addDefinition', 'addTypeDeclaration', 'addPrefix'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGStageGeneratorBase that Python can read are attributes, 16 in all:
+  'm_incoming', 'm_outgoing', 'm_flatIncoming', 'm_flatOutgoing',
+  'm_includes', 'm_prefixes', 'm_uniforms', 'm_constantBuffers',
+  'm_codeBuilder', 'm_finalBuilder', 'm_stage', 'm_enabledStages',
+  'm_addedFunctions', 'm_addedTypeDeclarations', 'm_addedDefinitions',
+  'm_mergeContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,14 +77,10 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGStageGeneratorBase::~QSSGStageGeneratorBase()': the destructor:
     Python removes its C++ QSSGStageGeneratorBase by it, and has no other use
     for it.
-  - Qt's 'void QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType
-    itemType, const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)':
-    names 'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class
-    yet.
   - Qt's 'void QSSGStageGeneratorBase::addShaderConstantBufferItemMap(const
     QByteArray &itemType, const TStrTableStrMap &cbMap,
-    TConstantBufferParamArray cbParamsArray)': names
-    'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class yet.
+    TConstantBufferParamArray cbParamsArray)': takes a type Python has no way
+    to hand over yet.
   - Qt's 'writes the data member TStrTableStrMap *
     QSSGStageGeneratorBase::m_outgoing': a data member of a type Python has
     no way to hand over yet.
@@ -103,8 +101,8 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGStageGeneratorBase back gives a copy the ritual
     made for Python, in a new cute QSSGStageGeneratorBase.
   - Each name of Qt's QSSGStageGeneratorBase that has no cute function yet,
-    'addShaderConstantBufferItemMap', 'addShaderItemMap', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'addShaderConstantBufferItemMap', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGStageGeneratorBase, each a class in here
@@ -286,15 +284,21 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_incoming = Field()
   m_outgoing = Field()
+  m_flatIncoming = Field()
   m_flatOutgoing = Field()
   m_includes = Field()
   m_prefixes = Field()
+  m_uniforms = Field()
+  m_constantBuffers = Field()
   m_codeBuilder = Field()
   m_finalBuilder = Field()
   m_stage = Field()
   m_enabledStages = Field()
   m_addedFunctions = Field()
+  m_addedTypeDeclarations = Field()
+  m_addedDefinitions = Field()
   m_mergeContext = Field()
 
   #  Virtual Variables
@@ -302,6 +306,22 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_incoming.GET
+  def _getM_incoming(self) -> QMap[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_incoming' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_incoming
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase10m_incoming',
+    )
+    from ..QtCore import QByteArray
+    return QMap[QByteArray, QByteArray]._cuteInside(address, self)
 
   @m_outgoing.GET
   def _getM_outgoing(self) -> Optional[int]:
@@ -314,6 +334,22 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_22QSSGStageGeneratorBase10m_outgoing',
     )
+
+  @m_flatIncoming.GET
+  def _getM_flatIncoming(self) -> QMap[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_flatIncoming' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_flatIncoming
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase14m_flatIncoming',
+    )
+    from ..QtCore import QByteArray
+    return QMap[QByteArray, QByteArray]._cuteInside(address, self)
 
   @m_flatOutgoing.GET
   def _getM_flatOutgoing(self) -> Optional[int]:
@@ -358,6 +394,38 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteInside(address, self)
+
+  @m_uniforms.GET
+  def _getM_uniforms(self) -> QMap[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_uniforms' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_uniforms
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase10m_uniforms',
+    )
+    from ..QtCore import QByteArray
+    return QMap[QByteArray, QByteArray]._cuteInside(address, self)
+
+  @m_constantBuffers.GET
+  def _getM_constantBuffers(self) -> QMap[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_constantBuffers' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_constantBuffers
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase17m_constantBuffers',
+    )
+    from ..QtCore import QByteArray
+    return QMap[QByteArray, QByteArray]._cuteInside(address, self)
 
   @m_codeBuilder.GET
   def _getM_codeBuilder(self) -> QByteArray:
@@ -430,6 +498,38 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteInside(address, self)
 
+  @m_addedTypeDeclarations.GET
+  def _getM_addedTypeDeclarations(self) -> QMap[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_addedTypeDeclarations' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_addedTypeDeclarations
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase23m_addedTypeDeclarations',
+    )
+    from ..QtCore import QByteArray
+    return QMap[QByteArray, QByteArray]._cuteInside(address, self)
+
+  @m_addedDefinitions.GET
+  def _getM_addedDefinitions(self) -> QMap[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_addedDefinitions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGStageGeneratorBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_addedDefinitions
+    address = self.uglySide.call(
+        'ritual_get_22QSSGStageGeneratorBase18m_addedDefinitions',
+    )
+    from ..QtCore import QByteArray
+    return QMap[QByteArray, QByteArray]._cuteInside(address, self)
+
   @m_mergeContext.GET
   def _getM_mergeContext(self) -> Optional[QSSGShaderResourceMergeContext]:
     """
@@ -468,6 +568,45 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_incoming.SET
+  def _setM_incoming(self, value: QMap[QByteArray, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_incoming'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, QByteArray](value)
+    if not isinstance(value, QMap[QByteArray, QByteArray]):
+      raise TypeException('m_incoming', value, QMap[QByteArray, QByteArray])
+    #  writes the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_incoming
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase10m_incoming',
+        self._valueOf(value),
+    )
+
+  @m_flatIncoming.SET
+  def _setM_flatIncoming(self, value: QMap[QByteArray, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_flatIncoming'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, QByteArray](value)
+    if not isinstance(value, QMap[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_flatIncoming', value, QMap[QByteArray, QByteArray])
+    #  writes the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_flatIncoming
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase14m_flatIncoming',
+        self._valueOf(value),
+    )
+
   @m_includes.SET
   def _setM_includes(self, value: QSet[QByteArray]) -> None:
     """
@@ -503,6 +642,48 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     #      QSSGStageGeneratorBase::m_prefixes
     self.uglySide.call(
         'ritual_set_22QSSGStageGeneratorBase10m_prefixes',
+        self._valueOf(value),
+    )
+
+  @m_uniforms.SET
+  def _setM_uniforms(self, value: QMap[QByteArray, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_uniforms'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, QByteArray](value)
+    if not isinstance(value, QMap[QByteArray, QByteArray]):
+      raise TypeException('m_uniforms', value, QMap[QByteArray, QByteArray])
+    #  writes the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_uniforms
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase10m_uniforms',
+        self._valueOf(value),
+    )
+
+  @m_constantBuffers.SET
+  def _setM_constantBuffers(
+      self,
+      value: QMap[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_constantBuffers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, QByteArray](value)
+    if not isinstance(value, QMap[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_constantBuffers', value, QMap[QByteArray, QByteArray])
+    #  writes the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_constantBuffers
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase17m_constantBuffers',
         self._valueOf(value),
     )
 
@@ -590,6 +771,52 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     #      QSSGStageGeneratorBase::m_addedFunctions
     self.uglySide.call(
         'ritual_set_22QSSGStageGeneratorBase16m_addedFunctions',
+        self._valueOf(value),
+    )
+
+  @m_addedTypeDeclarations.SET
+  def _setM_addedTypeDeclarations(
+      self,
+      value: QMap[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_addedTypeDeclarations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, QByteArray](value)
+    if not isinstance(value, QMap[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_addedTypeDeclarations', value, QMap[QByteArray, QByteArray])
+    #  writes the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_addedTypeDeclarations
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase23m_addedTypeDeclarations',
+        self._valueOf(value),
+    )
+
+  @m_addedDefinitions.SET
+  def _setM_addedDefinitions(
+      self,
+      value: QMap[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGStageGeneratorBase::TStrTableStrMap
+    QSSGStageGeneratorBase::m_addedDefinitions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, QByteArray](value)
+    if not isinstance(value, QMap[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_addedDefinitions', value, QMap[QByteArray, QByteArray])
+    #  writes the data member TStrTableStrMap
+    #      QSSGStageGeneratorBase::m_addedDefinitions
+    self.uglySide.call(
+        'ritual_set_22QSSGStageGeneratorBase18m_addedDefinitions',
         self._valueOf(value),
     )
 
@@ -699,7 +926,8 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGStageGeneratorBase, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN22QSSGStageGeneratorBaseC1E24QSSGShaderGeneratorStage',
-        inStage.value))
+        inStage.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGStageGeneratorBase) -> None:
@@ -722,7 +950,8 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     #      QSSGStageGeneratorBase &other)
     self._noteCreation(QSSGStageGeneratorBase, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGStageGeneratorBaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1081,6 +1310,44 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
         itemType.value,
     )
 
+  @overload(ShaderItemType, QMap[QByteArray, QByteArray])
+  @overload(ShaderItemType, QMap[QByteArray, QByteArray], ShaderItemMapFlags)
+  def addShaderItemMap(
+      self,
+      itemType: ShaderItemType,
+      itemMap: QMap[QByteArray, QByteArray],
+      flags: ShaderItemMapFlags = ShaderItemMapFlags(),
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType
+    itemType, const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgstagegeneratorbase.html#addShaderItemMap
+
+    Parameters
+    ----------
+
+    itemType : ShaderItemType
+      Passed on as its number.
+
+    itemMap : QMap[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    flags : ShaderItemMapFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      ShaderItemMapFlags().
+    """
+    #  void QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType itemType,
+    #      const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)
+    self.uglySide.call(
+        'ritual_ZN22QSSGStageGeneratorBase16addShaderItemMapENS_14ShaderIte'
+        'mTypeERK4QMapI10QByteArrayS2_E6QFlagsINS_17ShaderItemMapFlagEE',
+        itemType.value, self._valueOf(itemMap), flags.value,
+    )
+
   def addShaderIncomingMap(self) -> None:
     """
     Calls Qt's 'void QSSGStageGeneratorBase::addShaderIncomingMap()'.
@@ -1329,30 +1596,13 @@ class QSSGStageGeneratorBase(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QSSGStageGeneratorBase::addShaderConstantBufferItemMap(const
     QByteArray &itemType, const TStrTableStrMap &cbMap,
-    TConstantBufferParamArray cbParamsArray)': names
-    'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class yet.
+    TConstantBufferParamArray cbParamsArray)': takes a type Python has no way
+    to hand over yet.
     """
     raise NotImplementedError(
         "'QSSGStageGeneratorBase.addShaderConstantBufferItemMap' has no "
         "cute function yet. Qt's 'void "
         "QSSGStageGeneratorBase::addShaderConstantBufferItemMap(const "
         "QByteArray &itemType, const TStrTableStrMap &cbMap, "
-        "TConstantBufferParamArray cbParamsArray)': names "
-        "'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def addShaderItemMap(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType
-    itemType, const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)':
-    names 'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGStageGeneratorBase.addShaderItemMap' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGStageGeneratorBase::addShaderItemMap(ShaderItemType itemType, "
-        "const TStrTableStrMap &itemMap, ShaderItemMapFlags flags)': names "
-        "'QSSGStageGeneratorBase::TStrTableStrMap', which has no cute class "
-        "yet.")
+        "TConstantBufferParamArray cbParamsArray)': takes a type Python has "
+        "no way to hand over yet.")

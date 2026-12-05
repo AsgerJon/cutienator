@@ -773,3 +773,71 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QSGTexture_ptr(QSet<QSGTexture *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QHash<QObject *, QSGTexture *>: QHash<QObject *, QSGTexture *>()
+extern "C" Q_DECL_EXPORT
+QHash<QObject *, QSGTexture *> *ritual_map_make_QHash_QObject_ptr_QSGTexture_ptr() {
+  return new QHash<QObject *, QSGTexture *>();
+}
+
+//  QHash<QObject *, QSGTexture *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QObject_ptr_QSGTexture_ptr(
+    QHash<QObject *, QSGTexture *> *self,
+    QObject *key,
+    QSGTexture *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QObject *, QSGTexture *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QObject_ptr_QSGTexture_ptr(
+    const QHash<QObject *, QSGTexture *> *self) {
+  return self->size();
+}
+
+//  QHash<QObject *, QSGTexture *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QObject *ritual_map_key_QHash_QObject_ptr_QSGTexture_ptr(
+    const QHash<QObject *, QSGTexture *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QObject *, QSGTexture *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_map_value_QHash_QObject_ptr_QSGTexture_ptr(
+    const QHash<QObject *, QSGTexture *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QObject *, QSGTexture *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QObject_ptr_QSGTexture_ptr(
+    const QHash<QObject *, QSGTexture *> *self,
+    QObject *key) {
+  return self->contains(key);
+}
+
+//  QHash<QObject *, QSGTexture *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_map_get_QHash_QObject_ptr_QSGTexture_ptr(
+    const QHash<QObject *, QSGTexture *> *self,
+    QObject *key) {
+  return self->value(key);
+}
+
+//  QHash<QObject *, QSGTexture *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QObject_ptr_QSGTexture_ptr(
+    QHash<QObject *, QSGTexture *> *self) {
+  delete self;
+}

@@ -336,7 +336,8 @@ class QSvgAbstractAnimator(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgAbstractAnimator::QSvgAbstractAnimator()
     self._noteCreation(QSvgAbstractAnimator, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN20QSvgAbstractAnimatorC1Ev'))
+        'QtSvg', 'ritual_ZN20QSvgAbstractAnimatorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

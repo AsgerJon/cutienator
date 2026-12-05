@@ -55,6 +55,9 @@
     ],
     "ritual_set_16QSGBatchRenderer8Renderer17RenderPassContext15timeUploadAlpha": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -370,7 +370,8 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           SphereGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
-              'ritual_ZN14SphereGeometry12GeometryDataC1Ev'))
+              'ritual_ZN14SphereGeometry12GeometryDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: SphereGeometry.GeometryData) -> None:
@@ -396,7 +397,8 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
           SphereGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
               'ritual_ZN14SphereGeometry12GeometryDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,7 +464,8 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     #  QString SphereGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN14SphereGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(float, int, int)
@@ -503,8 +506,9 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     #      int segments)
     address = Rituals.callFrom(
         'QtQuick3DHelpers',
-        'ritual_ZN14SphereGeometry22generateSphereGeometryEfii', radius,
-        rings, segments)
+        'ritual_ZN14SphereGeometry22generateSphereGeometryEfii',
+        radius, rings, segments,
+    )
     return SphereGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,7 +876,8 @@ class SphereGeometry(CuteMixin, metaclass=MetaCute):
     #  SphereGeometry::SphereGeometry(QQuick3DObject *parent)
     self._noteCreation(SphereGeometry, lambda: Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN14SphereGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

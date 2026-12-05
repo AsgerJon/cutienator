@@ -825,7 +825,8 @@ class QSSGRenderLight(QSSGRenderNode):
     self._noteCreation(QSSGRenderLight, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN15QSSGRenderLightC1EN21QSSGRenderGraphObject4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -521,3 +521,74 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLegendMarker_ptr(QList<QLegendMarker *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: QHash<QGraphicsItem *,
+//      QLegendMarker *>()
+extern "C" Q_DECL_EXPORT
+QHash<QGraphicsItem *, QLegendMarker *> *ritual_map_make_QHash_QGraphicsItem_ptr_QLegendMarker_ptr() {
+  return new QHash<QGraphicsItem *, QLegendMarker *>();
+}
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QGraphicsItem_ptr_QLegendMarker_ptr(
+    QHash<QGraphicsItem *, QLegendMarker *> *self,
+    QGraphicsItem *key,
+    QLegendMarker *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QGraphicsItem_ptr_QLegendMarker_ptr(
+    const QHash<QGraphicsItem *, QLegendMarker *> *self) {
+  return self->size();
+}
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_map_key_QHash_QGraphicsItem_ptr_QLegendMarker_ptr(
+    const QHash<QGraphicsItem *, QLegendMarker *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QLegendMarker *ritual_map_value_QHash_QGraphicsItem_ptr_QLegendMarker_ptr(
+    const QHash<QGraphicsItem *, QLegendMarker *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QGraphicsItem_ptr_QLegendMarker_ptr(
+    const QHash<QGraphicsItem *, QLegendMarker *> *self,
+    QGraphicsItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QLegendMarker *ritual_map_get_QHash_QGraphicsItem_ptr_QLegendMarker_ptr(
+    const QHash<QGraphicsItem *, QLegendMarker *> *self,
+    QGraphicsItem *key) {
+  return self->value(key);
+}
+
+//  QHash<QGraphicsItem *, QLegendMarker *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QGraphicsItem_ptr_QLegendMarker_ptr(
+    QHash<QGraphicsItem *, QLegendMarker *> *self) {
+  delete self;
+}

@@ -105,7 +105,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     #  float QVector4D::dotProduct(QVector4D v1, QVector4D v2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector4D10dotProductES_S_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,8 +574,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QVector4D v1, QVector4D v2)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zeq9QVector4DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zeq9QVector4DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -601,8 +603,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(QVector4D v1, QVector4D v2)
     return Rituals.callFrom(
-        'QtGui', 'ritual_Zne9QVector4DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zne9QVector4DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -635,8 +638,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator+(QVector4D v1, QVector4D v2)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zpl9QVector4DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zpl9QVector4DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QVector4D._cuteOwning(address)
 
   @overload.fallback
@@ -670,8 +674,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator-(QVector4D v1, QVector4D v2)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zmi9QVector4DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zmi9QVector4DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QVector4D._cuteOwning(address)
 
   @overload.fallback
@@ -704,7 +709,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator*(float factor, QVector4D vector)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zmlf9QVector4D', factor, CuteMixin._valueOf(self))
+        'QtGui', 'ritual_Zmlf9QVector4D', factor, CuteMixin._valueOf(self),
+    )
     return QVector4D._cuteOwning(address)
 
   @overload.fallback
@@ -737,7 +743,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator*(QVector4D vector, float factor)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zml9QVector4Df', CuteMixin._valueOf(self), factor)
+        'QtGui', 'ritual_Zml9QVector4Df', CuteMixin._valueOf(self), factor,
+    )
     return QVector4D._cuteOwning(address)
 
   @overload(THIS)
@@ -762,8 +769,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator*(QVector4D v1, QVector4D v2)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zml9QVector4DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(v2))
+        'QtGui', 'ritual_Zml9QVector4DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(v2),
+    )
     return QVector4D._cuteOwning(address)
 
   @overload(QMatrix4x4)
@@ -790,7 +798,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     #  QVector4D operator*(const QVector4D &vector, const QMatrix4x4 &matrix)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZmlRK9QVector4DRK10QMatrix4x4',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(matrix))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(matrix),
+    )
     return QVector4D._cuteOwning(address)
 
   @overload.fallback
@@ -816,7 +825,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator-(QVector4D vector)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zng9QVector4D', CuteMixin._valueOf(self))
+        'QtGui', 'ritual_Zng9QVector4D', CuteMixin._valueOf(self),
+    )
     return QVector4D._cuteOwning(address)
 
   @overload(float)
@@ -840,7 +850,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator/(QVector4D vector, float divisor)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zdv9QVector4Df', CuteMixin._valueOf(self), divisor)
+        'QtGui', 'ritual_Zdv9QVector4Df', CuteMixin._valueOf(self), divisor,
+    )
     return QVector4D._cuteOwning(address)
 
   @overload(THIS)
@@ -865,8 +876,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D operator/(QVector4D vector, QVector4D divisor)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zdv9QVector4DS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(divisor))
+        'QtGui', 'ritual_Zdv9QVector4DS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(divisor),
+    )
     return QVector4D._cuteOwning(address)
 
   @overload.fallback
@@ -892,7 +904,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D()
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1Ev'))
+        'QtGui', 'ritual_ZN9QVector4DC1Ev',
+    ))
 
   @overload(Qt.Initialization)
   def __init__(self, a0: Qt.Initialization) -> None:
@@ -910,7 +923,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(Qt::Initialization a0)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1EN2Qt14InitializationE', a0.value))
+        'QtGui', 'ritual_ZN9QVector4DC1EN2Qt14InitializationE', a0.value,
+    ))
 
   @overload(float, float, float, float)
   def __init__(
@@ -943,7 +957,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(float xpos, float ypos, float zpos, float wpos)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1Effff', xpos, ypos, zpos, wpos))
+        'QtGui', 'ritual_ZN9QVector4DC1Effff', xpos, ypos, zpos, wpos,
+    ))
 
   @overload(QPoint)
   def __init__(self, point: QPoint) -> None:
@@ -962,7 +977,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(QPoint point)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1E6QPoint', self._valueOf(point)))
+        'QtGui', 'ritual_ZN9QVector4DC1E6QPoint', self._valueOf(point),
+    ))
 
   @overload(QPointF)
   def __init__(self, point: QPointF) -> None:
@@ -982,7 +998,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     #  QVector4D::QVector4D(QPointF point)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QVector4DC1E7QPointF',
-        self._valueOf(point, 'QPointF')))
+        self._valueOf(point, 'QPointF'),
+    ))
 
   @overload(QVector2D)
   def __init__(self, vector: QVector2D) -> None:
@@ -1001,7 +1018,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(QVector2D vector)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1E9QVector2D', self._valueOf(vector)))
+        'QtGui', 'ritual_ZN9QVector4DC1E9QVector2D', self._valueOf(vector),
+    ))
 
   @overload(QVector2D, float, float)
   def __init__(self, vector: QVector2D, zpos: float, wpos: float) -> None:
@@ -1026,8 +1044,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(QVector2D vector, float zpos, float wpos)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1E9QVector2Dff', self._valueOf(vector),
-        zpos, wpos))
+        'QtGui', 'ritual_ZN9QVector4DC1E9QVector2Dff',
+        self._valueOf(vector), zpos, wpos,
+    ))
 
   @overload(QVector3D)
   def __init__(self, vector: QVector3D) -> None:
@@ -1046,7 +1065,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(QVector3D vector)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1E9QVector3D', self._valueOf(vector)))
+        'QtGui', 'ritual_ZN9QVector4DC1E9QVector3D', self._valueOf(vector),
+    ))
 
   @overload(QVector3D, float)
   def __init__(self, vector: QVector3D, wpos: float) -> None:
@@ -1068,8 +1088,9 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(QVector3D vector, float wpos)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1E9QVector3Df', self._valueOf(vector),
-        wpos))
+        'QtGui', 'ritual_ZN9QVector4DC1E9QVector3Df',
+        self._valueOf(vector), wpos,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVector4D) -> None:
@@ -1088,7 +1109,8 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
     """
     #  QVector4D::QVector4D(const QVector4D &other)
     self._noteCreation(QVector4D, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QVector4DC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN9QVector4DC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1123,7 +1145,7 @@ class QVector4D(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QVector4D>': the list of QVector4D, which 'QList[QVector4D]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QVector4D.
-QList.createKind(
+QList.createSpecialization(
     QVector4D, 'value',
     make='ritual_list_make_QVector4D',
     add='ritual_list_add_QVector4D',

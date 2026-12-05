@@ -578,7 +578,8 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
       self._noteCreation(
           QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.callFrom(
               'QtCanvasPainter',
-              'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1Ev'))
+              'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -607,7 +608,8 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
           QCanvasCustomBrushPrivate.CommonUniforms, lambda: Rituals.callFrom(
               'QtCanvasPainter',
               'ritual_ZN25QCanvasCustomBrushPrivate14CommonUniformsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -664,7 +666,8 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN25QCanvasCustomBrushPrivate3getEP18QCanvasCustomBrush',
-        CuteMixin._addressOf(brush))
+        CuteMixin._addressOf(brush),
+    )
     return QCanvasCustomBrushPrivate._cuteAt(address)
 
   @staticmethod
@@ -696,7 +699,8 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     #      QCanvasCustomBrushPrivate::create(QCanvasCustomBrushPrivate *p)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN25QCanvasCustomBrushPrivate6createEPS_',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
     from . import QCanvasCustomBrush
     return QCanvasCustomBrush._cuteOwning(address)
 
@@ -730,7 +734,9 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN25QCanvasCustomBrushPrivate18getFromCanvasBrushERK12QCanv'
-        'asBrush', CuteMixin._valueOf(brush))
+        'asBrush',
+        CuteMixin._valueOf(brush),
+    )
     from . import QCanvasCustomBrush
     return QCanvasCustomBrush._cuteOwning(address)
 
@@ -982,7 +988,8 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasCustomBrushPrivate::QCanvasCustomBrushPrivate()
     self._noteCreation(QCanvasCustomBrushPrivate, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN25QCanvasCustomBrushPrivateC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN25QCanvasCustomBrushPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasCustomBrushPrivate) -> None:
@@ -1005,7 +1012,8 @@ class QCanvasCustomBrushPrivate(QCanvasBrushPrivate):
     #      QCanvasCustomBrushPrivate &a0)
     self._noteCreation(QCanvasCustomBrushPrivate, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN25QCanvasCustomBrushPrivateC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

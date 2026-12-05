@@ -247,7 +247,8 @@ class QQuickLayoutPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickLayoutPrivate::QQuickLayoutPrivate()
     self._noteCreation(QQuickLayoutPrivate, lambda: Rituals.callFrom(
-        'QtQuickLayouts', 'ritual_ZN19QQuickLayoutPrivateC1Ev'))
+        'QtQuickLayouts', 'ritual_ZN19QQuickLayoutPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

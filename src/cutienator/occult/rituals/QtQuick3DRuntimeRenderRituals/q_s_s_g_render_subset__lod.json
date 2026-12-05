@@ -19,6 +19,15 @@
     "ritual_get_16QSSGRenderSubset3Lod8distance": ["float", "address"],
     "ritual_set_16QSSGRenderSubset3Lod8distance": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_list_make_QSSGRenderSubset__Lod": ["address"],
+    "ritual_list_add_QSSGRenderSubset__Lod": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGRenderSubset__Lod": ["long long", "address"],
+    "ritual_list_at_QSSGRenderSubset__Lod": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGRenderSubset__Lod": ["nothing", "address"]
   }
 }

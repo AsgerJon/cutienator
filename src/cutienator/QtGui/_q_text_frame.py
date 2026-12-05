@@ -479,7 +479,8 @@ class QTextFrame(QTextObject):
       #      begin, int end)
       self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QTextFrame8iteratorC1EPS_iii',
-          self._addressOf(frame), block, begin, end))
+          self._addressOf(frame), block, begin, end,
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -492,7 +493,8 @@ class QTextFrame(QTextObject):
       """
       #  QTextFrame::iterator::iterator()
       self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN10QTextFrame8iteratorC1Ev'))
+          'QtGui', 'ritual_ZN10QTextFrame8iteratorC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextFrame.iterator) -> None:
@@ -513,7 +515,8 @@ class QTextFrame(QTextObject):
       #  QTextFrame::iterator::iterator(const QTextFrame::iterator &other)
       self._noteCreation(QTextFrame.iterator, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QTextFrame8iteratorC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,8 +580,9 @@ class QTextFrame(QTextObject):
     """
     #  QString QTextFrame::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QTextFrame2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN10QTextFrame2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -860,7 +864,8 @@ class QTextFrame(QTextObject):
     #  QTextFrame::QTextFrame(QTextDocument *doc)
     self._noteCreation(QTextFrame, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QTextFrameC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   @overload(QTextFramePrivate, QTextDocument)
   @overload(QTextFramePrivate, NoneType)
@@ -890,7 +895,8 @@ class QTextFrame(QTextObject):
     self._noteCreation(QTextFrame, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN10QTextFrameC1ER17QTextFramePrivateP13QTextDocument',
-        self._addressOf(p), self._addressOf(doc)))
+        self._addressOf(p), self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -934,7 +940,7 @@ class QTextFrame(QTextObject):
 #  Qt's 'QList<QTextFrame *>': the list of QTextFrame, which
 #  'QList[QTextFrame]' gives. It is made here, so that there is one as soon
 #  as there can be a QTextFrame.
-QList.createKind(
+QList.createSpecialization(
     QTextFrame, 'address',
     make='ritual_list_make_QTextFrame_ptr',
     add='ritual_list_add_QTextFrame_ptr',

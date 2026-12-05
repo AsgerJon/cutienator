@@ -698,7 +698,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     """
     #  QCborStreamReader::QCborStreamReader()
     self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QCborStreamReaderC1Ev'))
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1Ev',
+    ))
 
   @overload(bytes)
   def __init__(self, data: bytes) -> None:
@@ -719,7 +720,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     """
     #  QCborStreamReader::QCborStreamReader(const char *data, qsizetype len)
     self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKcx', data, len(data)))
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKcx', data, len(data),
+    ))
 
   @overload(QByteArray)
   def __init__(self, data: QByteArray) -> None:
@@ -741,7 +743,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     #  QCborStreamReader::QCborStreamReader(const QByteArray &data)
     self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QCborStreamReaderC1ERK10QByteArray',
-        self._valueOf(data)))
+        self._valueOf(data),
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -764,7 +767,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     #  QCborStreamReader::QCborStreamReader(QIODevice *device)
     self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QCborStreamReaderC1EP9QIODevice',
-        self._addressOf(device)))
+        self._addressOf(device),
+    ))
 
   @overload(object, int)
   def __init__(self, data: object, len: int) -> None:
@@ -793,7 +797,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     #      len)
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     self._noteCreation(QCborStreamReader, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKhx', data[0], len))
+        'QtCore', 'ritual_ZN17QCborStreamReaderC1EPKhx', data[0], len,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

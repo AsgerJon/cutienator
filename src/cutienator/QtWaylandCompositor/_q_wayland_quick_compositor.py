@@ -127,7 +127,8 @@ class QWaylandQuickCompositor(QWaylandCompositor):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN23QWaylandQuickCompositor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +222,8 @@ class QWaylandQuickCompositor(QWaylandCompositor):
     self._noteCreation(QWaylandQuickCompositor, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN23QWaylandQuickCompositorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

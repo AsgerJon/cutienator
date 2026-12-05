@@ -204,7 +204,8 @@ class QAxisSettingPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DInput::QAxisSettingPrivate::QAxisSettingPrivate()
     self._noteCreation(QAxisSettingPrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput19QAxisSettingPrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput19QAxisSettingPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

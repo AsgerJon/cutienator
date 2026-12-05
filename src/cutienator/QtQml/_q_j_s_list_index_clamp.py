@@ -81,7 +81,8 @@ class QJSListIndexClamp(CuteMixin, metaclass=MetaCute):
     #  qsizetype QJSListIndexClamp::clamp(qsizetype start, qsizetype max,
     #      qsizetype min)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSListIndexClamp5clampExxx', start, max, min)
+        'QtQml', 'ritual_ZN17QJSListIndexClamp5clampExxx', start, max, min,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,7 +148,8 @@ class QJSListIndexClamp(CuteMixin, metaclass=MetaCute):
     """
     #  QJSListIndexClamp::QJSListIndexClamp()
     self._noteCreation(QJSListIndexClamp, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSListIndexClampC1Ev'))
+        'QtQml', 'ritual_ZN17QJSListIndexClampC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJSListIndexClamp) -> None:
@@ -168,8 +170,8 @@ class QJSListIndexClamp(CuteMixin, metaclass=MetaCute):
     """
     #  QJSListIndexClamp::QJSListIndexClamp(const QJSListIndexClamp &other)
     self._noteCreation(QJSListIndexClamp, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSListIndexClampC1ERKS_',
-        self._valueOf(other)))
+        'QtQml', 'ritual_ZN17QJSListIndexClampC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

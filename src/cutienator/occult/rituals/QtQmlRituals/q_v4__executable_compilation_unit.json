@@ -189,6 +189,9 @@
     ],
     "ritual_set_3QV425ExecutableCompilationUnit15m_valueOrModule": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV425ExecutableCompilationUnit24namedObjectsPerComponentEi": [
+      "address", "address", "int"
     ]
   }
 }

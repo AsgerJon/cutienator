@@ -395,7 +395,8 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     """
     #  QModbusPdu::QModbusPdu()
     self._noteCreation(QModbusPdu, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN10QModbusPduC1Ev'))
+        'QtSerialBus', 'ritual_ZN10QModbusPduC1Ev',
+    ))
 
   @overload(FunctionCode, QByteArray)
   def __init__(self, code: FunctionCode, newData: QByteArray) -> None:
@@ -419,7 +420,8 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModbusPdu, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN10QModbusPduC1ENS_12FunctionCodeERK10QByteArray',
-        code.value, self._valueOf(newData)))
+        code.value, self._valueOf(newData),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QModbusPdu) -> None:
@@ -438,7 +440,8 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     """
     #  QModbusPdu::QModbusPdu(const QModbusPdu &a0)
     self._noteCreation(QModbusPdu, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN10QModbusPduC1ERKS_', self._valueOf(a0)))
+        'QtSerialBus', 'ritual_ZN10QModbusPduC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -396,7 +396,8 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickLabsPlatformIcon::QQuickLabsPlatformIcon()
     self._noteCreation(QQuickLabsPlatformIcon, lambda: Rituals.callFrom(
-        'QtLabsPlatform', 'ritual_ZN22QQuickLabsPlatformIconC1Ev'))
+        'QtLabsPlatform', 'ritual_ZN22QQuickLabsPlatformIconC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickLabsPlatformIcon) -> None:
@@ -419,7 +420,8 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
     #      QQuickLabsPlatformIcon &other)
     self._noteCreation(QQuickLabsPlatformIcon, lambda: Rituals.callFrom(
         'QtLabsPlatform', 'ritual_ZN22QQuickLabsPlatformIconC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

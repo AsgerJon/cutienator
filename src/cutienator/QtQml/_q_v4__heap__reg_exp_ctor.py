@@ -101,7 +101,9 @@ class RegExpCtor(QV4.Heap.FunctionObject, QV4.Heap.RegExpCtorData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap10RegExpCtor11markObjectsEPNS0_4BaseEPNS_9MarkSt'
-        'ackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'ackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

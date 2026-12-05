@@ -129,7 +129,8 @@ class ScrollTicker(QObject):
     #  QString ScrollTicker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN12ScrollTicker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,8 +248,9 @@ class ScrollTicker(QObject):
     #  ScrollTicker::ScrollTicker(Scroller *scroller, QObject *parent)
     self._noteCreation(ScrollTicker, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN12ScrollTickerC1EP8ScrollerP7QObject',
-        self._addressOf(scroller, 'Scroller'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(scroller, 'Scroller'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

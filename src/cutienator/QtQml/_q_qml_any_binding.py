@@ -20,6 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -165,7 +166,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     #  QQmlAnyBinding QQmlAnyBinding::ofProperty(const QQmlProperty &prop)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlAnyBinding10ofPropertyERK12QQmlProperty',
-        CuteMixin._valueOf(prop))
+        CuteMixin._valueOf(prop),
+    )
     return QQmlAnyBinding._cuteOwning(address)
 
   @staticmethod
@@ -203,7 +205,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN14QQmlAnyBinding10ofPropertyEP7QObject17QQmlPropertyIndex',
-        CuteMixin._addressOf(object, 'QObject'), CuteMixin._valueOf(index))
+        CuteMixin._addressOf(object, 'QObject'), CuteMixin._valueOf(index),
+    )
     return QQmlAnyBinding._cuteOwning(address)
 
   @staticmethod
@@ -231,7 +234,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     #  QQmlAnyBinding QQmlAnyBinding::takeFrom(const QQmlProperty &prop)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlAnyBinding8takeFromERK12QQmlProperty',
-        CuteMixin._valueOf(prop))
+        CuteMixin._valueOf(prop),
+    )
     return QQmlAnyBinding._cuteOwning(address)
 
   @staticmethod
@@ -286,7 +290,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QQmlAnyBinding22createFromScriptStringERK12QQmlProperty'
         'RK16QQmlScriptStringP7QObjectP11QQmlContext',
         CuteMixin._valueOf(prop), CuteMixin._valueOf(script),
-        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._addressOf(ctxt))
+        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._addressOf(ctxt),
+    )
     return QQmlAnyBinding._cuteOwning(address)
 
   @staticmethod
@@ -310,7 +315,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN14QQmlAnyBinding17removeBindingFromERK12QQmlProperty',
-        CuteMixin._valueOf(prop))
+        CuteMixin._valueOf(prop),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -482,8 +488,9 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QQmlAnyBinding &p1, const QQmlAnyBinding &p2)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZeqRK14QQmlAnyBindingS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(p2))
+        'QtQml', 'ritual_ZeqRK14QQmlAnyBindingS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -511,8 +518,9 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QQmlAnyBinding &p1, const QQmlAnyBinding &p2)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZneRK14QQmlAnyBindingS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(p2))
+        'QtQml', 'ritual_ZneRK14QQmlAnyBindingS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -537,7 +545,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlAnyBinding::QQmlAnyBinding()
     self._noteCreation(QQmlAnyBinding, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlAnyBindingC1Ev'))
+        'QtQml', 'ritual_ZN14QQmlAnyBindingC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlAnyBinding) -> None:
@@ -556,7 +565,8 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlAnyBinding::QQmlAnyBinding(const QQmlAnyBinding &other)
     self._noteCreation(QQmlAnyBinding, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlAnyBindingC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN14QQmlAnyBindingC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -709,3 +719,21 @@ class QQmlAnyBinding(CuteMixin, metaclass=MetaCute):
         "QQmlRefPointer<QQmlContextData> context)': names "
         "'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no "
         "cute class yet.")
+
+
+#  Qt's 'QHash<QByteArray, QQmlAnyBinding>', which 'QHash[QByteArray,
+#  QQmlAnyBinding]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+from ..QtCore import QByteArray
+QHash.createSpecialization(
+    QByteArray, QQmlAnyBinding, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QByteArray_QQmlAnyBinding',
+    put='ritual_map_put_QHash_QByteArray_QQmlAnyBinding',
+    size='ritual_map_size_QHash_QByteArray_QQmlAnyBinding',
+    key='ritual_map_key_QHash_QByteArray_QQmlAnyBinding',
+    value='ritual_map_value_QHash_QByteArray_QQmlAnyBinding',
+    has='ritual_map_has_QHash_QByteArray_QQmlAnyBinding',
+    get='ritual_map_get_QHash_QByteArray_QQmlAnyBinding',
+    drop='ritual_map_drop_QHash_QByteArray_QQmlAnyBinding',
+)

@@ -120,7 +120,8 @@ class QAction(Qt3DCore.QNode):
     #  QString Qt3DInput::QAction::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput7QAction2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,7 +234,8 @@ class QAction(Qt3DCore.QNode):
     #  Qt3DInput::QAction::QAction(Qt3DCore::QNode *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput7QActionC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,7 +348,7 @@ class QAction(Qt3DCore.QNode):
 #  Qt's 'QList<Qt3DInput::QAction *>': the list of Qt3DInput::QAction, which
 #  'QList[QAction]' gives. It is made here, so that there is one as soon as
 #  there can be a Qt3DInput::QAction.
-QList.createKind(
+QList.createSpecialization(
     QAction, 'address',
     make='ritual_list_make_Qt3DInput__QAction_ptr',
     add='ritual_list_add_Qt3DInput__QAction_ptr',

@@ -213,6 +213,12 @@
     "ritual_get_5QmlIR9IRBuilder21insideInlineComponent": ["bool", "address"],
     "ritual_set_5QmlIR9IRBuilder21insideInlineComponent": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_5QmlIR9IRBuilder21inlineComponentsNames": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR9IRBuilder21inlineComponentsNames": [
+      "nothing", "address", "address"
     ]
   }
 }

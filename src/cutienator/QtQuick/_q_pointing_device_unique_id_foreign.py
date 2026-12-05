@@ -152,7 +152,8 @@ class QPointingDeviceUniqueIdForeign(CuteMixin, metaclass=MetaCute):
     #  QPointingDeviceUniqueIdForeign::QPointingDeviceUniqueIdForeign()
     self._noteCreation(
         QPointingDeviceUniqueIdForeign, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN30QPointingDeviceUniqueIdForeignC1Ev'))
+            'QtQuick', 'ritual_ZN30QPointingDeviceUniqueIdForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QPointingDeviceUniqueIdForeign) -> None:
@@ -177,7 +178,8 @@ class QPointingDeviceUniqueIdForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QPointingDeviceUniqueIdForeign, lambda: Rituals.callFrom(
             'QtQuick', 'ritual_ZN30QPointingDeviceUniqueIdForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

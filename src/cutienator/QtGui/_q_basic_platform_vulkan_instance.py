@@ -564,7 +564,8 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
     #  QBasicPlatformVulkanInstance::QBasicPlatformVulkanInstance()
     self._noteCreation(
         QBasicPlatformVulkanInstance, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN28QBasicPlatformVulkanInstanceC1Ev'))
+            'QtGui', 'ritual_ZN28QBasicPlatformVulkanInstanceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

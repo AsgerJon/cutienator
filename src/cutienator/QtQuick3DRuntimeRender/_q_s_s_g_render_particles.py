@@ -555,7 +555,8 @@ class QSSGRenderParticles(QSSGRenderNode):
     """
     #  QSSGRenderParticles::QSSGRenderParticles()
     self._noteCreation(QSSGRenderParticles, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRenderParticlesC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRenderParticlesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

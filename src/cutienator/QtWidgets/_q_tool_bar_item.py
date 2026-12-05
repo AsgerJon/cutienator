@@ -200,7 +200,8 @@ class QToolBarItem(QWidgetItem):
     #  QToolBarItem::QToolBarItem(QWidget *widget)
     self._noteCreation(QToolBarItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QToolBarItemC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +227,7 @@ class QToolBarItem(QWidgetItem):
 #  Qt's 'QList<QToolBarItem *>': the list of QToolBarItem, which
 #  'QList[QToolBarItem]' gives. It is made here, so that there is one as soon
 #  as there can be a QToolBarItem.
-QList.createKind(
+QList.createSpecialization(
     QToolBarItem, 'address',
     make='ritual_list_make_QToolBarItem_ptr',
     add='ritual_list_add_QToolBarItem_ptr',

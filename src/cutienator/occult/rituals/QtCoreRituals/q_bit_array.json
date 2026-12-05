@@ -72,6 +72,11 @@
     "ritual_ZN9QBitArrayD1Ev": ["nothing", "address"],
     "ritual_ZNO9QBitArray16inverted_inplaceEv": ["address", "address"],
     "ritual_get_9QBitArray1d": ["address", "address"],
-    "ritual_set_9QBitArray1d": ["nothing", "address", "address"]
+    "ritual_set_9QBitArray1d": ["nothing", "address", "address"],
+    "ritual_list_make_QBitArray": ["address"],
+    "ritual_list_add_QBitArray": ["nothing", "address", "address"],
+    "ritual_list_size_QBitArray": ["long long", "address"],
+    "ritual_list_at_QBitArray": ["address", "address", "long long"],
+    "ritual_list_drop_QBitArray": ["nothing", "address"]
   }
 }

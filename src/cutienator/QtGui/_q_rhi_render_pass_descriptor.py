@@ -12,12 +12,20 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
 
+from ..cute import WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QRhiNativeHandles
+  from . import QRhiImplementation, QRhiNativeHandles
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiImplementation = WAIT['QRhiImplementation']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -36,22 +44,9 @@ class QRhiRenderPassDescriptor(QRhiResource):
   -----------
 
   Every function of Qt's QRhiRenderPassDescriptor that has a ritual and that
-  Python can call so far, 4 names in all: 'resourceType', 'isCompatible',
-  'nativeHandles', 'newCompatibleRenderPassDescriptor'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QVector<quint32> QRhiRenderPassDescriptor::serializedFormat()
-    const': gives a type Python has no way to take yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 6 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
+  Python can call so far, 5 names in all: 'resourceType', 'isCompatible',
+  'nativeHandles', 'newCompatibleRenderPassDescriptor', 'serializedFormat'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -64,9 +59,6 @@ class QRhiRenderPassDescriptor(QRhiResource):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRhiRenderPassDescriptor.
-  - Each name of Qt's QRhiRenderPassDescriptor that has no cute function yet,
-    '__init__', 'serializedFormat', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,21 +73,16 @@ class QRhiRenderPassDescriptor(QRhiResource):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiRenderPassDescriptor'
 
+  #  What C++ makes a QRhiRenderPassDescriptor of, unasked, where a
+  #  QRhiRenderPassDescriptor is taken: the one argument of each constructor
+  #  Qt does not declare 'explicit'. A call given one of these where a
+  #  QRhiRenderPassDescriptor is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QRhiImplementation',)
+
   #  A C++ QRhiRenderPassDescriptor Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiRenderPassDescriptor'
-
-  #  The functions Qt calls itself that QRhiRenderPassDescriptor is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'serializedFormat': (
-          'QVector<quint32> QRhiRenderPassDescriptor::serializedFormat() '
-          'const',
-      ),
-  }
 
   #  The functions Qt calls itself that QRhiRenderPassDescriptor is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -118,6 +105,11 @@ class QRhiRenderPassDescriptor(QRhiResource):
           ('_ZNK24QRhiRenderPassDescriptor33newCompatibleRenderPassDescript'
            'orEv',
            ('address', 'address', 'QtGui:QRhiRenderPassDescriptor'),
+           ()),
+      ),
+      'serializedFormat': (
+          ('_ZNK24QRhiRenderPassDescriptor16serializedFormatEv',
+           ('address', 'list', 'QList|number:quint32'),
            ()),
       ),
   }
@@ -200,6 +192,24 @@ class QRhiRenderPassDescriptor(QRhiResource):
       no object.
     """
 
+  @abstract
+  def serializedFormat(self) -> QList['quint32']:
+    """
+    Qt's 'QVector<quint32> QRhiRenderPassDescriptor::serializedFormat()
+    const', an abstract method: a class built on QRhiRenderPassDescriptor
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhirenderpassdescriptor.html#serializedFormat
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,19 +226,31 @@ class QRhiRenderPassDescriptor(QRhiResource):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QRhiImplementation)
+  @overload(NoneType)
+  def __init__(self, rhi: Optional[QRhiImplementation]) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QRhiRenderPassDescriptor::QRhiRenderPassDescriptor(QRhiImplementation
-    *rhi)': the class is abstract, so C++ cannot make one, and the Cute++
-    class does not fill in every function it leaves open.
+    *rhi)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhirenderpassdescriptor.html
+
+    Parameters
+    ----------
+
+    rhi : Optional[QRhiImplementation]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QRhiRenderPassDescriptor.__init__' has no cute function yet. Qt's "
-        "'QRhiRenderPassDescriptor::QRhiRenderPassDescriptor(QRhiImplementat"
-        "ion *rhi)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open.")
+    #  QRhiRenderPassDescriptor::QRhiRenderPassDescriptor(QRhiImplementation
+    #      *rhi)
+    self._noteCreation(QRhiRenderPassDescriptor, lambda: Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN24QRhiRenderPassDescriptorC1EP18QRhiImplementation',
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,14 +295,16 @@ class QRhiRenderPassDescriptor(QRhiResource):
     from . import QRhiNativeHandles
     return QRhiNativeHandles._cuteAt(address)
 
-  @staticmethod
-  def serializedFormat(*__, **_) -> Never:
-    """
-    Qt's 'QVector<quint32> QRhiRenderPassDescriptor::serializedFormat()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRhiRenderPassDescriptor.serializedFormat' has no cute function "
-        "yet. Qt's 'QVector<quint32> "
-        "QRhiRenderPassDescriptor::serializedFormat() const': gives a type "
-        "Python has no way to take yet.")
+
+#  Qt's 'QList<QRhiRenderPassDescriptor *>': the list of
+#  QRhiRenderPassDescriptor, which 'QList[QRhiRenderPassDescriptor]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  QRhiRenderPassDescriptor.
+QList.createSpecialization(
+    QRhiRenderPassDescriptor, 'address',
+    make='ritual_list_make_QRhiRenderPassDescriptor_ptr',
+    add='ritual_list_add_QRhiRenderPassDescriptor_ptr',
+    size='ritual_list_size_QRhiRenderPassDescriptor_ptr',
+    at='ritual_list_at_QRhiRenderPassDescriptor_ptr',
+    drop='ritual_list_drop_QRhiRenderPassDescriptor_ptr',
+)

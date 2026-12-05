@@ -128,7 +128,8 @@ class QQnxNativeServer(QObject):
     #  QString QQnxNativeServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN16QQnxNativeServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,7 +253,8 @@ class QQnxNativeServer(QObject):
     #  QQnxNativeServer::QQnxNativeServer(QObject *parent)
     self._noteCreation(QQnxNativeServer, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN16QQnxNativeServerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

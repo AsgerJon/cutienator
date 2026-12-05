@@ -471,7 +471,8 @@ class QQuick3DParticleData(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DParticleData::QQuick3DParticleData()
     self._noteCreation(QQuick3DParticleData, lambda: Rituals.callFrom(
-        'QtQuick3DParticles', 'ritual_ZN20QQuick3DParticleDataC1Ev'))
+        'QtQuick3DParticles', 'ritual_ZN20QQuick3DParticleDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DParticleData) -> None:
@@ -494,7 +495,8 @@ class QQuick3DParticleData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuick3DParticleData, lambda: Rituals.callFrom(
         'QtQuick3DParticles', 'ritual_ZN20QQuick3DParticleDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,7 +522,7 @@ class QQuick3DParticleData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuick3DParticleData>': the list of QQuick3DParticleData,
 #  which 'QList[QQuick3DParticleData]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuick3DParticleData.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DParticleData, 'value',
     make='ritual_list_make_QQuick3DParticleData',
     add='ritual_list_add_QQuick3DParticleData',

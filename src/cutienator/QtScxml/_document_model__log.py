@@ -175,7 +175,8 @@ class Log(DocumentModel.Instruction):
     #  DocumentModel::Log::Log(const XmlLocation &xmlLocation)
     self._noteCreation(Log, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel3LogC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

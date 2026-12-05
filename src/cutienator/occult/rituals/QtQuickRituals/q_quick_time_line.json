@@ -90,6 +90,10 @@
     ],
     "ritual_get_14QQuickTimeLine1d": ["address", "address"],
     "ritual_set_14QQuickTimeLine1d": ["nothing", "address", "address"],
-    "ritual_ZN14QQuickTimeLine9completedEv": ["nothing", "address"]
+    "ritual_ZN14QQuickTimeLine9completedEv": ["nothing", "address"],
+    "ritual_ZN14QQuickTimeLine11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN14QQuickTimeLine4syncEv": ["nothing", "address"]
   }
 }

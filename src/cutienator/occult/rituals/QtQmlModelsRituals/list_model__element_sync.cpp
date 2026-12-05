@@ -95,3 +95,19 @@ void ritual_set_9ListModel11ElementSync12changedRoles(
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  ListModel::ElementSync::~ElementSync()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9ListModel11ElementSyncD1Ev(ListModel::ElementSync *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

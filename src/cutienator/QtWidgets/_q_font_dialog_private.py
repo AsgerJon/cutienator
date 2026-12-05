@@ -159,9 +159,10 @@ class QFontDialogPrivate(QDialogPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN18QFontDialogPrivate7getFontEPbRK5QFontP7QWidgetRK7QStrin'
-        'g6QFlagsIN11QFontDialog16FontDialogOptionEE', ctypes.addressof(ok),
-        CuteMixin._valueOf(initial), CuteMixin._addressOf(parent), title,
-        options.value)
+        'g6QFlagsIN11QFontDialog16FontDialogOptionEE',
+        ctypes.addressof(ok), CuteMixin._valueOf(initial),
+        CuteMixin._addressOf(parent), title, options.value,
+    )
     from ..QtGui import QFont
     given = QFont._cuteOwning(address)
     return given, ok.value
@@ -1025,7 +1026,8 @@ class QFontDialogPrivate(QDialogPrivate):
     """
     #  QFontDialogPrivate::QFontDialogPrivate()
     self._noteCreation(QFontDialogPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QFontDialogPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QFontDialogPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

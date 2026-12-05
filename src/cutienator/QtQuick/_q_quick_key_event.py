@@ -147,7 +147,8 @@ class QQuickKeyEvent(QObject):
     #  QString QQuickKeyEvent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickKeyEvent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +481,8 @@ class QQuickKeyEvent(QObject):
     """
     #  QQuickKeyEvent::QQuickKeyEvent()
     self._noteCreation(QQuickKeyEvent, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickKeyEventC1Ev'))
+        'QtQuick', 'ritual_ZN14QQuickKeyEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

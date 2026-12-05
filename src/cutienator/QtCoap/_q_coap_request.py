@@ -273,7 +273,8 @@ class QCoapRequest(QCoapMessage):
     self._noteCreation(QCoapRequest, lambda: Rituals.callFrom(
         'QtCoap',
         'ritual_ZN12QCoapRequestC1ERK4QUrlN12QCoapMessage4TypeES2_',
-        self._valueOf(url), type.value, self._valueOf(proxyUrl)))
+        self._valueOf(url), type.value, self._valueOf(proxyUrl),
+    ))
 
   @overload(str)
   @overload(NoneType)
@@ -303,7 +304,8 @@ class QCoapRequest(QCoapMessage):
     #  QCoapRequest::QCoapRequest(const char *url, Type type)
     self._noteCreation(QCoapRequest, lambda: Rituals.callFrom(
         'QtCoap', 'ritual_ZN12QCoapRequestC1EPKcN12QCoapMessage4TypeE',
-        self._bytesOf(url), type.value))
+        self._bytesOf(url), type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCoapRequest) -> None:
@@ -322,7 +324,8 @@ class QCoapRequest(QCoapMessage):
     """
     #  QCoapRequest::QCoapRequest(const QCoapRequest &other)
     self._noteCreation(QCoapRequest, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN12QCoapRequestC1ERKS_', self._valueOf(other)))
+        'QtCoap', 'ritual_ZN12QCoapRequestC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

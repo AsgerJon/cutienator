@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtQuick import QSGTransformNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class QGeoTiledMapTileContainerNode(QSGTransformNode):
 
   Every function of Qt's QGeoTiledMapTileContainerNode that has a ritual and
   that Python can call so far, 1 name in all: 'addChild'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoTiledMapTileContainerNode that Python can read are attributes, 1 in
+  all: 'tiles'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -89,6 +94,12 @@ class QGeoTiledMapTileContainerNode(QSGTransformNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTiledMapTileContainerNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  tiles = Field()
 
   #  Virtual Variables
 
@@ -96,9 +107,45 @@ class QGeoTiledMapTileContainerNode(QSGTransformNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tiles.GET
+  def _getTiles(self) -> QHash[QGeoTileSpec, QSGImageNode]:
+    """
+    Reads Qt's data member 'QHash<QGeoTileSpec, QSGImageNode *>
+    QGeoTiledMapTileContainerNode::tiles' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoTiledMapTileContainerNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QGeoTileSpec, QSGImageNode *>
+    #      QGeoTiledMapTileContainerNode::tiles
+    address = self.uglySide.call(
+        'ritual_get_29QGeoTiledMapTileContainerNode5tiles',
+    )
+    from ..QtQuick import QSGImageNode
+    return QHash[QGeoTileSpec, QSGImageNode]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tiles.SET
+  def _setTiles(self, value: QHash[QGeoTileSpec, QSGImageNode]) -> None:
+    """
+    Writes Qt's data member 'QHash<QGeoTileSpec, QSGImageNode *>
+    QGeoTiledMapTileContainerNode::tiles'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGImageNode
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGeoTileSpec, QSGImageNode](value)
+    if not isinstance(value, QHash[QGeoTileSpec, QSGImageNode]):
+      raise TypeException('tiles', value, QHash[QGeoTileSpec, QSGImageNode])
+    #  writes the data member QHash<QGeoTileSpec, QSGImageNode *>
+    #      QGeoTiledMapTileContainerNode::tiles
+    self.uglySide.call(
+        'ritual_set_29QGeoTiledMapTileContainerNode5tiles',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,7 +172,8 @@ class QGeoTiledMapTileContainerNode(QSGTransformNode):
     #  QGeoTiledMapTileContainerNode::QGeoTiledMapTileContainerNode()
     self._noteCreation(
         QGeoTiledMapTileContainerNode, lambda: Rituals.callFrom(
-            'QtLocation', 'ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev'))
+            'QtLocation', 'ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

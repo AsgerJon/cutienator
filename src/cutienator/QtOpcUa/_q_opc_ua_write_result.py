@@ -276,7 +276,8 @@ class QOpcUaWriteResult(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaWriteResult::QOpcUaWriteResult()
     self._noteCreation(QOpcUaWriteResult, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN17QOpcUaWriteResultC1Ev'))
+        'QtOpcUa', 'ritual_ZN17QOpcUaWriteResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaWriteResult) -> None:
@@ -298,7 +299,8 @@ class QOpcUaWriteResult(CuteMixin, metaclass=MetaCute):
     #  QOpcUaWriteResult::QOpcUaWriteResult(const QOpcUaWriteResult &other)
     self._noteCreation(QOpcUaWriteResult, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN17QOpcUaWriteResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,7 +326,7 @@ class QOpcUaWriteResult(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaWriteResult>': the list of QOpcUaWriteResult, which
 #  'QList[QOpcUaWriteResult]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpcUaWriteResult.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaWriteResult, 'value',
     make='ritual_list_make_QOpcUaWriteResult',
     add='ritual_list_add_QOpcUaWriteResult',

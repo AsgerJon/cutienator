@@ -75,3 +75,14 @@ void ritual_set_14SphereGeometry12GeometryData9boundsMax(
     const QVector3D *value) {
   self->boundsMax = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  SphereGeometry::GeometryData::~GeometryData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14SphereGeometry12GeometryDataD1Ev(
+    SphereGeometry::GeometryData *self) {
+  delete self;
+}

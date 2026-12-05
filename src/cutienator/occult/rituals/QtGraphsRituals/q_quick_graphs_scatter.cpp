@@ -3594,3 +3594,45 @@ void ritual_set_19QQuickGraphsScatter21m_selectedSeriesColor(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  reads the data member QList<InsertRemoveRecord>
+//      QQuickGraphsScatter::m_insertRemoveRecords
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsScatter::InsertRemoveRecord> *ritual_get_19QQuickGraphsScatter21m_insertRemoveRecords(
+    QQuickGraphsScatter *self) {
+  return &self->m_insertRemoveRecords;
+}
+
+//  writes the data member QList<InsertRemoveRecord>
+//      QQuickGraphsScatter::m_insertRemoveRecords
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsScatter21m_insertRemoveRecords(
+    QQuickGraphsScatter *self,
+    const QList<QQuickGraphsScatter::InsertRemoveRecord> *value) {
+  self->m_insertRemoveRecords = *value;
+}
+
+//  reads the data member QList<ScatterModel *>
+//      QQuickGraphsScatter::m_scatterGraphs
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsScatter::ScatterModel *> *ritual_get_19QQuickGraphsScatter15m_scatterGraphs(
+    QQuickGraphsScatter *self) {
+  return &self->m_scatterGraphs;
+}
+
+//  writes the data member QList<ScatterModel *>
+//      QQuickGraphsScatter::m_scatterGraphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsScatter15m_scatterGraphs(
+    QQuickGraphsScatter *self,
+    const QList<QQuickGraphsScatter::ScatterModel *> *value) {
+  self->m_scatterGraphs = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

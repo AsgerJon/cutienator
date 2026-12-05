@@ -135,7 +135,8 @@ class QQuick3DSpotLight(QQuick3DAbstractLight):
     #  QString QQuick3DSpotLight::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN17QQuick3DSpotLight2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -494,7 +495,8 @@ class QQuick3DSpotLight(QQuick3DAbstractLight):
     #  QQuick3DSpotLight::QQuick3DSpotLight(QQuick3DNode *parent)
     self._noteCreation(QQuick3DSpotLight, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN17QQuick3DSpotLightC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

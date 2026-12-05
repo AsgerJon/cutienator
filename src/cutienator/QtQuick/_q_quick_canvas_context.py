@@ -129,7 +129,7 @@ class QQuickCanvasContext(QObject):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtQuick:QQuickCanvasItem'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'prepare': (

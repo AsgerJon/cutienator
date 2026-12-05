@@ -132,7 +132,8 @@ class QGeoPolygonForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoPolygonForeign::QGeoPolygonForeign()
     self._noteCreation(QGeoPolygonForeign, lambda: Rituals.callFrom(
-        'QtPositioningQuick', 'ritual_ZN18QGeoPolygonForeignC1Ev'))
+        'QtPositioningQuick', 'ritual_ZN18QGeoPolygonForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoPolygonForeign) -> None:
@@ -155,7 +156,8 @@ class QGeoPolygonForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QGeoPolygonForeign, lambda: Rituals.callFrom(
         'QtPositioningQuick', 'ritual_ZN18QGeoPolygonForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

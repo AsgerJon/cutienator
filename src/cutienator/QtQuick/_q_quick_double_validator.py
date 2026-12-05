@@ -120,7 +120,8 @@ class QQuickDoubleValidator(QDoubleValidator):
     #  QString QQuickDoubleValidator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickDoubleValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QQuickDoubleValidator(QDoubleValidator):
     #  QQuickDoubleValidator::QQuickDoubleValidator(QObject *parent)
     self._noteCreation(QQuickDoubleValidator, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickDoubleValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

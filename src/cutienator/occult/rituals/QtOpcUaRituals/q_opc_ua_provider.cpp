@@ -303,3 +303,26 @@ extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QOpcUaProvider() {
   return &QOpcUaProvider::staticMetaObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtOpcUa/qopcuaplugin.h>
+
+//  reads the data member QMultiHash<QString, QOpcUaPlugin *>
+//      QOpcUaProvider::m_plugins
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QOpcUaPlugin *> *ritual_get_14QOpcUaProvider9m_plugins(
+    QOpcUaProvider *self) {
+  return &self->m_plugins;
+}
+
+//  writes the data member QMultiHash<QString, QOpcUaPlugin *>
+//      QOpcUaProvider::m_plugins
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QOpcUaProvider9m_plugins(
+    QOpcUaProvider *self,
+    const QMultiHash<QString, QOpcUaPlugin *> *value) {
+  self->m_plugins = *value;
+}

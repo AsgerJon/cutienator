@@ -124,7 +124,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      self_)
     return QJsonValue.Type(Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRef12concreteTypeES_',
-        CuteMixin._valueOf(self_)))
+        CuteMixin._valueOf(self_),
+    ))
 
   @staticmethod
   @overload(THIS, bool)
@@ -150,7 +151,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      defaultValue)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRef12concreteBoolES_b',
-        CuteMixin._valueOf(self_), defaultValue)
+        CuteMixin._valueOf(self_), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS, int, bool)
@@ -183,7 +185,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      qint64 defaultValue, bool clamp)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRef11concreteIntES_xb',
-        CuteMixin._valueOf(self_), defaultValue, clamp)
+        CuteMixin._valueOf(self_), defaultValue, clamp,
+    )
 
   @staticmethod
   @overload(THIS, float)
@@ -212,7 +215,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      double defaultValue)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRef14concreteDoubleES_d',
-        CuteMixin._valueOf(self_), defaultValue)
+        CuteMixin._valueOf(self_), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS, str)
@@ -245,7 +249,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QJsonValueConstRef14concreteStringES_RK7QString',
-        CuteMixin._valueOf(self_), defaultValue)
+        CuteMixin._valueOf(self_), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS, str)
@@ -283,7 +288,9 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QJsonValueConstRef18concreteStringViewES_14QAnyStringVi'
-        'ew', CuteMixin._valueOf(self_), defaultValue)
+        'ew',
+        CuteMixin._valueOf(self_), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS)
@@ -310,7 +317,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #  QJsonValue QJsonValueConstRef::concrete(QJsonValueConstRef self_)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRef8concreteES_',
-        CuteMixin._valueOf(self_))
+        CuteMixin._valueOf(self_),
+    )
     return QJsonValue._cuteOwning(address)
 
   @staticmethod
@@ -338,7 +346,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #  QString QJsonValueConstRef::objectKey(QJsonValueConstRef self_)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRef9objectKeyES_',
-        CuteMixin._valueOf(self_))
+        CuteMixin._valueOf(self_),
+    )
 
   @overload()
   def objectKey(self) -> str:
@@ -383,7 +392,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      self_)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRef13objectKeyViewES_',
-        CuteMixin._valueOf(self_))
+        CuteMixin._valueOf(self_),
+    )
 
   @overload()
   def objectKeyView(self) -> str:
@@ -870,7 +880,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      QJsonValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK18QJsonValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QJsonValue)
   def __eq__(self, rhs: QJsonValue) -> bool:
@@ -890,7 +901,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QJsonValueConstRef &lhs, const QJsonValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK18QJsonValueConstRefRK10QJsonValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -920,7 +932,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      QJsonValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK18QJsonValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QJsonValue)
   def __ne__(self, rhs: QJsonValue) -> bool:
@@ -940,7 +953,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QJsonValueConstRef &lhs, const QJsonValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK18QJsonValueConstRefRK10QJsonValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -974,7 +988,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValueConstRef::QJsonValueConstRef(const QJsonValueConstRef &a0)
     self._noteCreation(QJsonValueConstRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QJsonValueConstRefC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN18QJsonValueConstRefC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QJsonArray, int)
   @overload(NoneType, int)
@@ -1001,7 +1016,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      idx)
     self._noteCreation(QJsonValueConstRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRefC1EP10QJsonArrayx',
-        self._addressOf(array), idx))
+        self._addressOf(array), idx,
+    ))
 
   @overload(QJsonObject, int)
   def __init__(self, object: Optional[QJsonObject], idx: int) -> None:
@@ -1027,7 +1043,8 @@ class QJsonValueConstRef(CuteMixin, metaclass=MetaCute):
     #      idx)
     self._noteCreation(QJsonValueConstRef, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QJsonValueConstRefC1EP11QJsonObjectx',
-        self._addressOf(object), idx))
+        self._addressOf(object), idx,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

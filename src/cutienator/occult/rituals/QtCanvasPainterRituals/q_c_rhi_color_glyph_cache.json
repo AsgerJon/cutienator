@@ -63,6 +63,30 @@
     "ritual_get_20QCRhiColorGlyphCache12m_atlasImage": ["address", "address"],
     "ritual_set_20QCRhiColorGlyphCache12m_atlasImage": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20QCRhiColorGlyphCache11ensureGlyphERKNS_8GlyphKeyEP11QFontEngine6QColorRK10QTransform": [
+      "address", "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache21m_referencedThisFrame": [
+      "address", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache21m_referencedThisFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache21m_referencedPrevFrame": [
+      "address", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache21m_referencedPrevFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache14m_unusedGlyphs": [
+      "address", "address"
+    ],
+    "ritual_set_20QCRhiColorGlyphCache14m_unusedGlyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCRhiColorGlyphCache14m_invalidGlyph": [
+      "address", "address"
     ]
   }
 }

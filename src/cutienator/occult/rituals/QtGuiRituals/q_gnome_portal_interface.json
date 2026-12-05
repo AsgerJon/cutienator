@@ -64,6 +64,20 @@
     ],
     "ritual_set_21QGnomePortalInterface9m_version": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QGnomePortalInterface13m_colorScheme": [
+      "address", "address"
+    ],
+    "ritual_set_21QGnomePortalInterface13m_colorScheme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGnomePortalInterface10m_contrast": ["address", "address"],
+    "ritual_set_21QGnomePortalInterface10m_contrast": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGnomePortalInterface8m_motion": ["address", "address"],
+    "ritual_set_21QGnomePortalInterface8m_motion": [
+      "nothing", "address", "address"
     ]
   }
 }

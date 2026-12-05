@@ -46,3 +46,14 @@ void ritual_set_25QQmlJSMetaPropertyBinding7Content11ValueSource8typeName(
     const QString *value) {
   self->typeName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSMetaPropertyBinding::Content::ValueSource::~ValueSource()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QQmlJSMetaPropertyBinding7Content11ValueSourceD1Ev(
+    QQmlJSMetaPropertyBinding::Content::ValueSource *self) {
+  delete self;
+}

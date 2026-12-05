@@ -147,7 +147,8 @@ class QQmlPendingGroupPropertyBindings(CuteMixin, metaclass=MetaCute):
     #  QQmlPendingGroupPropertyBindings::QQmlPendingGroupPropertyBindings()
     self._noteCreation(
         QQmlPendingGroupPropertyBindings, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN32QQmlPendingGroupPropertyBindingsC1Ev'))
+            'QtQml', 'ritual_ZN32QQmlPendingGroupPropertyBindingsC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlPendingGroupPropertyBindings) -> None:
@@ -173,7 +174,8 @@ class QQmlPendingGroupPropertyBindings(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlPendingGroupPropertyBindings, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN32QQmlPendingGroupPropertyBindingsC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -240,7 +240,8 @@ class UpdateTreeEnabledJob(Qt3DCore.QAspectJob):
     #  Qt3DRender::Render::UpdateTreeEnabledJob::UpdateTreeEnabledJob()
     self._noteCreation(UpdateTreeEnabledJob, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20UpdateTreeEnabledJobC1Ev'))
+        'ritual_ZN10Qt3DRender6Render20UpdateTreeEnabledJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

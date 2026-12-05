@@ -81,3 +81,29 @@ void ritual_set_22QGeoTileFetcherPrivate8enabled_(
     bool value) {
   self->enabled_ = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLocation/6.12.0/QtLocation/private/qgeotiledmapreply_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QGeoTileSpec, QGeoTiledMapReply *>
+//      QGeoTileFetcherPrivate::invmap_
+extern "C" Q_DECL_EXPORT
+QHash<QGeoTileSpec, QGeoTiledMapReply *> *ritual_get_22QGeoTileFetcherPrivate7invmap_(
+    QGeoTileFetcherPrivate *self) {
+  return &self->invmap_;
+}
+
+//  writes the data member QHash<QGeoTileSpec, QGeoTiledMapReply *>
+//      QGeoTileFetcherPrivate::invmap_
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoTileFetcherPrivate7invmap_(
+    QGeoTileFetcherPrivate *self,
+    const QHash<QGeoTileSpec, QGeoTiledMapReply *> *value) {
+  self->invmap_ = *value;
+}

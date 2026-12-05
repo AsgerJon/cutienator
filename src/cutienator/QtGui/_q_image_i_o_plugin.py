@@ -138,7 +138,8 @@ class QImageIOPlugin(QObject):
     #  QString QImageIOPlugin::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QImageIOPlugin2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,7 +312,8 @@ class QImageIOPlugin(QObject):
     #  QImageIOPlugin::QImageIOPlugin(QObject *parent)
     self._noteCreation(QImageIOPlugin, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QImageIOPluginC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

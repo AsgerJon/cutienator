@@ -159,7 +159,8 @@ class QQuickIconLabel(QQuickItem):
     #  QString QQuickIconLabel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN15QQuickIconLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -661,7 +662,8 @@ class QQuickIconLabel(QQuickItem):
     #  QQuickIconLabel::QQuickIconLabel(QQuickItem *parent)
     self._noteCreation(QQuickIconLabel, lambda: Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN15QQuickIconLabelC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickIconLabelPrivate, QQuickItem)
   @overload(QQuickIconLabelPrivate, NoneType)
@@ -694,7 +696,9 @@ class QQuickIconLabel(QQuickItem):
     self._noteCreation(QQuickIconLabel, lambda: Rituals.callFrom(
         'QtQuickControls2Impl',
         'ritual_ZN15QQuickIconLabelC1ER22QQuickIconLabelPrivateP10QQuickIte'
-        'm', self._addressOf(dd), self._addressOf(parent)))
+        'm',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,7 +135,8 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     #  QString QDesignerIntegration::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN20QDesignerIntegration2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface)
@@ -163,7 +164,9 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN20QDesignerIntegration17initializePluginsEP28QDesignerFor'
-        'mEditorInterface', CuteMixin._addressOf(formEditor))
+        'mEditorInterface',
+        CuteMixin._addressOf(formEditor),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,8 +498,9 @@ class QDesignerIntegration(QDesignerIntegrationInterface):
     self._noteCreation(QDesignerIntegration, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN20QDesignerIntegrationC1EP28QDesignerFormEditorInterfaceP'
-        '7QObject', self._addressOf(core),
-        self._addressOf(parent, 'QObject')))
+        '7QObject',
+        self._addressOf(core), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -187,7 +187,8 @@ class FileSelectedType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::FileSelectedType::FileSelectedType()
     self._noteCreation(FileSelectedType, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlJS16FileSelectedTypeC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS16FileSelectedTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: FileSelectedType) -> None:
@@ -210,7 +211,8 @@ class FileSelectedType(CuteMixin, metaclass=MetaCute):
     #      QQmlJS::FileSelectedType &other)
     self._noteCreation(FileSelectedType, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJS16FileSelectedTypeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,7 +239,7 @@ class FileSelectedType(CuteMixin, metaclass=MetaCute):
 #  QQmlJS::FileSelectedType, which 'QList[FileSelectedType]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QQmlJS::FileSelectedType.
-QList.createKind(
+QList.createSpecialization(
     FileSelectedType, 'value',
     make='ritual_list_make_QQmlJS__FileSelectedType',
     add='ritual_list_add_QQmlJS__FileSelectedType',

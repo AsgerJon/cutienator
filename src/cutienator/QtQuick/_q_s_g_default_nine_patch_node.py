@@ -333,7 +333,8 @@ class QSGDefaultNinePatchNode(QSGNinePatchNode):
     """
     #  QSGDefaultNinePatchNode::QSGDefaultNinePatchNode()
     self._noteCreation(QSGDefaultNinePatchNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN23QSGDefaultNinePatchNodeC1Ev'))
+        'QtQuick', 'ritual_ZN23QSGDefaultNinePatchNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

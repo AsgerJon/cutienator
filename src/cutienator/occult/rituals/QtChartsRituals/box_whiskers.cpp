@@ -1626,3 +1626,76 @@ void ritual_list_drop_BoxWhiskers_ptr(QList<BoxWhiskers *> *self) {
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  QHash<QBoxSet *, BoxWhiskers *>: QHash<QBoxSet *, BoxWhiskers *>()
+extern "C" Q_DECL_EXPORT
+QHash<QBoxSet *, BoxWhiskers *> *ritual_map_make_QHash_QBoxSet_ptr_BoxWhiskers_ptr() {
+  return new QHash<QBoxSet *, BoxWhiskers *>();
+}
+
+//  QHash<QBoxSet *, BoxWhiskers *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QBoxSet_ptr_BoxWhiskers_ptr(
+    QHash<QBoxSet *, BoxWhiskers *> *self,
+    QBoxSet *key,
+    BoxWhiskers *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QBoxSet *, BoxWhiskers *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QBoxSet_ptr_BoxWhiskers_ptr(
+    const QHash<QBoxSet *, BoxWhiskers *> *self) {
+  return self->size();
+}
+
+//  QHash<QBoxSet *, BoxWhiskers *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QBoxSet *ritual_map_key_QHash_QBoxSet_ptr_BoxWhiskers_ptr(
+    const QHash<QBoxSet *, BoxWhiskers *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QBoxSet *, BoxWhiskers *>: the value at a place
+extern "C" Q_DECL_EXPORT
+BoxWhiskers *ritual_map_value_QHash_QBoxSet_ptr_BoxWhiskers_ptr(
+    const QHash<QBoxSet *, BoxWhiskers *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QBoxSet *, BoxWhiskers *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QBoxSet_ptr_BoxWhiskers_ptr(
+    const QHash<QBoxSet *, BoxWhiskers *> *self,
+    QBoxSet *key) {
+  return self->contains(key);
+}
+
+//  QHash<QBoxSet *, BoxWhiskers *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+BoxWhiskers *ritual_map_get_QHash_QBoxSet_ptr_BoxWhiskers_ptr(
+    const QHash<QBoxSet *, BoxWhiskers *> *self,
+    QBoxSet *key) {
+  return self->value(key);
+}
+
+//  QHash<QBoxSet *, BoxWhiskers *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QBoxSet_ptr_BoxWhiskers_ptr(
+    QHash<QBoxSet *, BoxWhiskers *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

@@ -65,3 +65,24 @@ void ritual_set_26QQuickImageProviderPrivate21isProviderWithOptions(
     bool value) {
   self->isProviderWithOptions = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QQuickImageProvider::ImageType
+//      QQuickImageProviderPrivate::type
+extern "C" Q_DECL_EXPORT
+QQuickImageProvider::ImageType ritual_get_26QQuickImageProviderPrivate4type(
+    QQuickImageProviderPrivate *self) {
+  return self->type;
+}
+
+//  writes the data member QQuickImageProvider::ImageType
+//      QQuickImageProviderPrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickImageProviderPrivate4type(
+    QQuickImageProviderPrivate *self,
+    QQuickImageProvider::ImageType value) {
+  self->type = value;
+}

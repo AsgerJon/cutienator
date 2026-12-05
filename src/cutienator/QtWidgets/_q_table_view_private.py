@@ -1308,7 +1308,8 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
     """
     #  QTableViewPrivate::QTableViewPrivate()
     self._noteCreation(QTableViewPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN17QTableViewPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN17QTableViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

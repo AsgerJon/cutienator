@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -294,7 +295,8 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGShadowMapEntry.AtlasEntry, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN18QSSGShadowMapEntry10AtlasEntryC1Ev'))
+              'ritual_ZN18QSSGShadowMapEntry10AtlasEntryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGShadowMapEntry.AtlasEntry) -> None:
@@ -320,7 +322,8 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
           QSSGShadowMapEntry.AtlasEntry, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN18QSSGShadowMapEntry10AtlasEntryC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,6 +344,19 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSSGShadowMapEntry::AtlasEntry>': the list of
+  #  QSSGShadowMapEntry::AtlasEntry, which 'QList[AtlasEntry]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QSSGShadowMapEntry::AtlasEntry.
+  QList.createSpecialization(
+      AtlasEntry, 'value',
+      make='ritual_list_make_QSSGShadowMapEntry__AtlasEntry',
+      add='ritual_list_add_QSSGShadowMapEntry__AtlasEntry',
+      size='ritual_list_size_QSSGShadowMapEntry__AtlasEntry',
+      at='ritual_list_at_QSSGShadowMapEntry__AtlasEntry',
+      drop='ritual_list_drop_QSSGShadowMapEntry__AtlasEntry',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,7 +387,9 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
     #  QSSGShadowMapEntry QSSGShadowMapEntry::withAtlas(quint32 lightIdx)
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN18QSSGShadowMapEntry9withAtlasEj', lightIdx)
+        'ritual_ZN18QSSGShadowMapEntry9withAtlasEj',
+        lightIdx,
+    )
     return QSSGShadowMapEntry._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,7 +764,8 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShadowMapEntry::QSSGShadowMapEntry()
     self._noteCreation(QSSGShadowMapEntry, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShadowMapEntryC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShadowMapEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShadowMapEntry) -> None:
@@ -769,7 +788,8 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGShadowMapEntry, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGShadowMapEntryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -802,3 +822,16 @@ class QSSGShadowMapEntry(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QSSGShadowMapEntry19destroyRhiResourcesEv',
     )
+
+
+#  Qt's 'QList<QSSGShadowMapEntry>': the list of QSSGShadowMapEntry, which
+#  'QList[QSSGShadowMapEntry]' gives. It is made here, so that there is one
+#  as soon as there can be a QSSGShadowMapEntry.
+QList.createSpecialization(
+    QSSGShadowMapEntry, 'value',
+    make='ritual_list_make_QSSGShadowMapEntry',
+    add='ritual_list_add_QSSGShadowMapEntry',
+    size='ritual_list_size_QSSGShadowMapEntry',
+    at='ritual_list_at_QSSGShadowMapEntry',
+    drop='ritual_list_drop_QSSGShadowMapEntry',
+)

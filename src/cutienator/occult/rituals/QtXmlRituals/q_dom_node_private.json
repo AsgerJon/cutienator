@@ -147,6 +147,28 @@
     ],
     "ritual_own_ZNK15QDomNodePrivate9afterSaveER11QTextStreamii": [
       "nothing", "address", "address", "int", "int"
+    ],
+    "ritual_map_make_QMultiHash_QString_QDomNodePrivate_ptr": ["address"],
+    "ritual_map_put_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_map_size_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "bool", "address", "text"
+    ],
+    "ritual_map_get_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "address", "address", "text"
+    ],
+    "ritual_map_drop_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "nothing", "address"
     ]
   }
 }

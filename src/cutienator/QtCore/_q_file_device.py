@@ -211,8 +211,9 @@ class QFileDevice(QIODevice):
     """
     #  QString QFileDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QFileDevice2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN11QFileDevice2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,7 +507,8 @@ class QFileDevice(QIODevice):
     """
     #  QFileDevice::QFileDevice()
     self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QFileDeviceC1Ev'))
+        'QtCore', 'ritual_ZN11QFileDeviceC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -527,7 +529,8 @@ class QFileDevice(QIODevice):
     #  QFileDevice::QFileDevice(QObject *parent)
     self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QFileDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QFileDevicePrivate)
   @overload(QFileDevicePrivate, QObject)
@@ -558,7 +561,8 @@ class QFileDevice(QIODevice):
     #  QFileDevice::QFileDevice(QFileDevicePrivate &dd, QObject *parent)
     self._noteCreation(QFileDevice, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QFileDeviceC1ER18QFileDevicePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -104,7 +104,8 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtScxml',
         'ritual_ZN18QScxmlEventPrivate11debugStringEP11QScxmlEvent',
-        CuteMixin._addressOf(event))
+        CuteMixin._addressOf(event),
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -358,7 +359,8 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlEventPrivate::QScxmlEventPrivate()
     self._noteCreation(QScxmlEventPrivate, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN18QScxmlEventPrivateC1Ev'))
+        'QtScxml', 'ritual_ZN18QScxmlEventPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScxmlEventPrivate) -> None:
@@ -381,7 +383,8 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QScxmlEventPrivate, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN18QScxmlEventPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -201,7 +201,8 @@ class PropertyIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PropertyIndex::PropertyIndex()
     self._noteCreation(PropertyIndex, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV413PropertyIndexC1Ev'))
+        'QtQml', 'ritual_ZN3QV413PropertyIndexC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertyIndex) -> None:
@@ -222,7 +223,8 @@ class PropertyIndex(CuteMixin, metaclass=MetaCute):
     #  QV4::PropertyIndex::PropertyIndex(const QV4::PropertyIndex &other)
     self._noteCreation(PropertyIndex, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV413PropertyIndexC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

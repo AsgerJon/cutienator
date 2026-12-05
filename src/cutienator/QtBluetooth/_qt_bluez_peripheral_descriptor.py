@@ -20,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QStringList
+from ..QtCore import QMap, QStringList
 from . import QtBluezPeripheralGattObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -470,3 +470,19 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
         "&value)': Qt's library has no name for it, and its code in Qt's "
         "source does not compile apart from its file: use of undeclared "
         "identifier 'QT_BT_BLUEZ'.")
+
+
+#  Qt's 'QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>', which
+#  'QMap['quint16', QtBluezPeripheralDescriptor]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
+    'quint16', QtBluezPeripheralDescriptor, 'address',
+    make='ritual_map_make_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+    put='ritual_map_put_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+    size='ritual_map_size_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+    key='ritual_map_key_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+    value='ritual_map_value_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+    has='ritual_map_has_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+    get='ritual_map_get_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+    drop='ritual_map_drop_QMap_quint16_QtBluezPeripheralDescriptor_ptr',
+)

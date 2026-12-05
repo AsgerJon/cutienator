@@ -162,7 +162,8 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtCore',
           'ritual_ZN9QtPrivate15QSlotObjectBase7Deleter7cleanupEPS0_',
-          CuteMixin._addressOf(p, 'QtPrivate::QSlotObjectBase'))
+          CuteMixin._addressOf(p, 'QtPrivate::QSlotObjectBase'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
       """
       #  QtPrivate::QSlotObjectBase::Deleter::Deleter()
       self._noteCreation(QSlotObjectBase.Deleter, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1Ev'))
+          'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSlotObjectBase.Deleter) -> None:
@@ -278,7 +280,8 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
       #      QtPrivate::QSlotObjectBase::Deleter &other)
       self._noteCreation(QSlotObjectBase.Deleter, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -426,7 +429,8 @@ class QSlotObjectBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSlotObjectBase, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate15QSlotObjectBaseC1EPFviPS0_P7QObjectPPvPbE',
-        fn))
+        fn,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

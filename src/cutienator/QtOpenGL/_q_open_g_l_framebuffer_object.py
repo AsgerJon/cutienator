@@ -120,7 +120,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool QOpenGLFramebufferObject::bindDefault()
     return Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN24QOpenGLFramebufferObject11bindDefaultEv')
+        'QtOpenGL', 'ritual_ZN24QOpenGLFramebufferObject11bindDefaultEv',
+    )
 
   @staticmethod
   def hasOpenGLFramebufferObjects() -> bool:
@@ -134,7 +135,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     #  bool QOpenGLFramebufferObject::hasOpenGLFramebufferObjects()
     return Rituals.callFrom(
         'QtOpenGL',
-        'ritual_ZN24QOpenGLFramebufferObject27hasOpenGLFramebufferObjectsEv')
+        'ritual_ZN24QOpenGLFramebufferObject27hasOpenGLFramebufferObjectsEv',
+    )
 
   @staticmethod
   def hasOpenGLFramebufferBlit() -> bool:
@@ -147,7 +149,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     #  bool QOpenGLFramebufferObject::hasOpenGLFramebufferBlit()
     return Rituals.callFrom(
         'QtOpenGL',
-        'ritual_ZN24QOpenGLFramebufferObject24hasOpenGLFramebufferBlitEv')
+        'ritual_ZN24QOpenGLFramebufferObject24hasOpenGLFramebufferBlitEv',
+    )
 
   @staticmethod
   @overload(
@@ -232,7 +235,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(target), CuteMixin._valueOf(targetRect),
         CuteMixin._addressOf(source), CuteMixin._valueOf(sourceRect),
         buffers, filter, readColorAttachmentIndex, drawColorAttachmentIndex,
-        restorePolicy.value)
+        restorePolicy.value,
+    )
 
   @staticmethod
   @overload(THIS, QRect, THIS, QRect, int, int, int, int)
@@ -297,10 +301,11 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN24QOpenGLFramebufferObject15blitFramebufferEPS_RK5QRectS0'
-        '_S3_jjii', CuteMixin._addressOf(target),
-        CuteMixin._valueOf(targetRect), CuteMixin._addressOf(source),
-        CuteMixin._valueOf(sourceRect), buffers, filter,
-        readColorAttachmentIndex, drawColorAttachmentIndex)
+        '_S3_jjii',
+        CuteMixin._addressOf(target), CuteMixin._valueOf(targetRect),
+        CuteMixin._addressOf(source), CuteMixin._valueOf(sourceRect),
+        buffers, filter, readColorAttachmentIndex, drawColorAttachmentIndex,
+    )
 
   @staticmethod
   @overload(THIS, QRect, THIS, QRect)
@@ -363,9 +368,11 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN24QOpenGLFramebufferObject15blitFramebufferEPS_RK5QRectS0'
-        '_S3_jj', CuteMixin._addressOf(target),
-        CuteMixin._valueOf(targetRect), CuteMixin._addressOf(source),
-        CuteMixin._valueOf(sourceRect), buffers, filter)
+        '_S3_jj',
+        CuteMixin._addressOf(target), CuteMixin._valueOf(targetRect),
+        CuteMixin._addressOf(source), CuteMixin._valueOf(sourceRect),
+        buffers, filter,
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -420,7 +427,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
         'QtOpenGL',
         'ritual_ZN24QOpenGLFramebufferObject15blitFramebufferEPS_S0_jj',
         CuteMixin._addressOf(target), CuteMixin._addressOf(source), buffers,
-        filter)
+        filter,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -737,7 +745,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     #      GLenum target)
     self._noteCreation(QOpenGLFramebufferObject, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN24QOpenGLFramebufferObjectC1ERK5QSizej',
-        self._valueOf(size), target))
+        self._valueOf(size), target,
+    ))
 
   @overload(int, int)
   @overload(int, int, int)
@@ -765,8 +774,9 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     #  QOpenGLFramebufferObject::QOpenGLFramebufferObject(int width, int
     #      height, GLenum target)
     self._noteCreation(QOpenGLFramebufferObject, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN24QOpenGLFramebufferObjectC1Eiij', width,
-        height, target))
+        'QtOpenGL', 'ritual_ZN24QOpenGLFramebufferObjectC1Eiij',
+        width, height, target,
+    ))
 
   @overload(QSize, Attachment)
   @overload(QSize, Attachment, int)
@@ -807,7 +817,8 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLFramebufferObject, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN24QOpenGLFramebufferObjectC1ERK5QSizeNS_10AttachmentEjj',
-        self._valueOf(size), attachment.value, target, internalFormat))
+        self._valueOf(size), attachment.value, target, internalFormat,
+    ))
 
   @overload(int, int, Attachment)
   @overload(int, int, Attachment, int)
@@ -852,8 +863,9 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     #      internalFormat)
     self._noteCreation(QOpenGLFramebufferObject, lambda: Rituals.callFrom(
         'QtOpenGL',
-        'ritual_ZN24QOpenGLFramebufferObjectC1EiiNS_10AttachmentEjj', width,
-        height, attachment.value, target, internalFormat))
+        'ritual_ZN24QOpenGLFramebufferObjectC1EiiNS_10AttachmentEjj',
+        width, height, attachment.value, target, internalFormat,
+    ))
 
   @overload(QSize, QOpenGLFramebufferObjectFormat)
   def __init__(
@@ -885,7 +897,9 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLFramebufferObject, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN24QOpenGLFramebufferObjectC1ERK5QSizeRK30QOpenGLFramebuff'
-        'erObjectFormat', self._valueOf(size), self._valueOf(format)))
+        'erObjectFormat',
+        self._valueOf(size), self._valueOf(format),
+    ))
 
   @overload(int, int, QOpenGLFramebufferObjectFormat)
   def __init__(
@@ -921,7 +935,9 @@ class QOpenGLFramebufferObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLFramebufferObject, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN24QOpenGLFramebufferObjectC1EiiRK30QOpenGLFramebufferObje'
-        'ctFormat', width, height, self._valueOf(format)))
+        'ctFormat',
+        width, height, self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

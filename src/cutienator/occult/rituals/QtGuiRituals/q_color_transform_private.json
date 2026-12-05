@@ -20,6 +20,13 @@
     ],
     "ritual_set_22QColorTransformPrivate11colorMatrix": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK22QColorTransformPrivate10isIdentityEv": ["bool", "address"],
+    "ritual_ZNK22QColorTransformPrivate3mapE12QColorVector": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK22QColorTransformPrivate11mapExtendedE12QColorVector": [
+      "address", "address", "address"
     ]
   }
 }

@@ -296,7 +296,8 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
     #  QV4::ScopedPropertyKey::ScopedPropertyKey(const Scope &scope)
     self._noteCreation(ScopedPropertyKey, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV417ScopedPropertyKeyC1ERKNS_5ScopeE',
-        self._addressOf(scope)))
+        self._addressOf(scope),
+    ))
 
   @overload(WAIT['QV4.Scope'], WAIT['QV4.PropertyKey'])
   def __init__(self, scope: QV4.Scope, v: QV4.PropertyKey) -> None:
@@ -324,7 +325,8 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ScopedPropertyKey, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417ScopedPropertyKeyC1ERKNS_5ScopeERKNS_11PropertyKeyE',
-        self._addressOf(scope), self._valueOf(v)))
+        self._addressOf(scope), self._valueOf(v),
+    ))
 
   @overload(THIS)
   def __init__(self, other: ScopedPropertyKey) -> None:
@@ -347,7 +349,8 @@ class ScopedPropertyKey(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(ScopedPropertyKey, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV417ScopedPropertyKeyC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

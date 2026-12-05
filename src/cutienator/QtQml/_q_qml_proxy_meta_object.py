@@ -315,7 +315,8 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
       #  QQmlProxyMetaObject::ProxyData::ProxyData()
       self._noteCreation(
           QQmlProxyMetaObject.ProxyData, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN19QQmlProxyMetaObject9ProxyDataC1Ev'))
+              'QtQml', 'ritual_ZN19QQmlProxyMetaObject9ProxyDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlProxyMetaObject.ProxyData) -> None:
@@ -340,7 +341,8 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
       self._noteCreation(
           QQmlProxyMetaObject.ProxyData, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN19QQmlProxyMetaObject9ProxyDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,7 +368,7 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
   #  QQmlProxyMetaObject::ProxyData, which 'QList[ProxyData]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQmlProxyMetaObject::ProxyData.
-  QList.createKind(
+  QList.createSpecialization(
       ProxyData, 'value',
       make='ritual_list_make_QQmlProxyMetaObject__ProxyData',
       add='ritual_list_add_QQmlProxyMetaObject__ProxyData',
@@ -396,7 +398,8 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     """
     #  int QQmlProxyMetaObject::extensionObjectId(int id)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN19QQmlProxyMetaObject17extensionObjectIdEi', id)
+        'QtQml', 'ritual_ZN19QQmlProxyMetaObject17extensionObjectIdEi', id,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -584,7 +587,8 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     #      &other)
     self._noteCreation(QQmlProxyMetaObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlProxyMetaObjectC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QObject, int)
   @overload(QObject, NoneType)
@@ -616,7 +620,8 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     self._noteCreation(QQmlProxyMetaObject, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN19QQmlProxyMetaObjectC1EP7QObjectPK5QListINS_9ProxyDataEE',
-        self._addressOf(obj, 'QObject'), mList))
+        self._addressOf(obj, 'QObject'), mList,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

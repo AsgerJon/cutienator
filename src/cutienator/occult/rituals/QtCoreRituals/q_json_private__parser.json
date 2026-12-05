@@ -24,6 +24,8 @@
     "ritual_get_12QJsonPrivate6Parser9lastError": ["int", "address"],
     "ritual_set_12QJsonPrivate6Parser9lastError": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN12QJsonPrivate6Parser8eatSpaceEv": ["bool", "address"],
+    "ritual_ZN12QJsonPrivate6Parser9nextTokenEv": ["char", "address"]
   }
 }

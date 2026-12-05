@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMultiHash
 from . import QBluetoothDeviceInfo
 
 
@@ -41,10 +41,11 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QBluetoothDeviceInfoPrivate yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QBluetoothDeviceInfoPrivate that Python can read are attributes, 11 in all:
+  QBluetoothDeviceInfoPrivate that Python can read are attributes, 13 in all:
   'valid', 'cached', 'rssi', 'minorDeviceClass', 'address', 'name',
-  'majorDeviceClass', 'serviceClasses', 'serviceUuids',
-  'deviceCoreConfiguration', 'deviceUuid'; see the section 'NAMESPACE'.
+  'majorDeviceClass', 'serviceClasses', 'serviceUuids', 'manufacturerData',
+  'serviceData', 'deviceCoreConfiguration', 'deviceUuid'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,6 +104,8 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
   majorDeviceClass = Field()
   serviceClasses = Field()
   serviceUuids = Field()
+  manufacturerData = Field()
+  serviceData = Field()
   deviceCoreConfiguration = Field()
   deviceUuid = Field()
 
@@ -219,6 +222,38 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QBluetoothUuid
     return QList[QBluetoothUuid]._cuteInside(address, self)
+
+  @manufacturerData.GET
+  def _getManufacturerData(self) -> QMultiHash['quint16', QByteArray]:
+    """
+    Reads Qt's data member 'QMultiHash<quint16, QByteArray>
+    QBluetoothDeviceInfoPrivate::manufacturerData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QBluetoothDeviceInfoPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<quint16, QByteArray>
+    #      QBluetoothDeviceInfoPrivate::manufacturerData
+    address = self.uglySide.call(
+        'ritual_get_27QBluetoothDeviceInfoPrivate16manufacturerData',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash['quint16', QByteArray]._cuteInside(address, self)
+
+  @serviceData.GET
+  def _getServiceData(self) -> QMultiHash[QBluetoothUuid, QByteArray]:
+    """
+    Reads Qt's data member 'QMultiHash<QBluetoothUuid, QByteArray>
+    QBluetoothDeviceInfoPrivate::serviceData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QBluetoothDeviceInfoPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QBluetoothUuid, QByteArray>
+    #      QBluetoothDeviceInfoPrivate::serviceData
+    address = self.uglySide.call(
+        'ritual_get_27QBluetoothDeviceInfoPrivate11serviceData',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QBluetoothUuid, QByteArray]._cuteInside(address, self)
 
   @deviceCoreConfiguration.GET
   def _getDeviceCoreConfiguration(
@@ -397,6 +432,52 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
+  @manufacturerData.SET
+  def _setManufacturerData(
+      self,
+      value: QMultiHash['quint16', QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<quint16, QByteArray>
+    QBluetoothDeviceInfoPrivate::manufacturerData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash['quint16', QByteArray](value)
+    if not isinstance(value, QMultiHash['quint16', QByteArray]):
+      raise TypeException(
+          'manufacturerData', value, QMultiHash['quint16', QByteArray])
+    #  writes the data member QMultiHash<quint16, QByteArray>
+    #      QBluetoothDeviceInfoPrivate::manufacturerData
+    self.uglySide.call(
+        'ritual_set_27QBluetoothDeviceInfoPrivate16manufacturerData',
+        self._valueOf(value),
+    )
+
+  @serviceData.SET
+  def _setServiceData(
+      self,
+      value: QMultiHash[QBluetoothUuid, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QBluetoothUuid, QByteArray>
+    QBluetoothDeviceInfoPrivate::serviceData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QBluetoothUuid, QByteArray](value)
+    if not isinstance(value, QMultiHash[QBluetoothUuid, QByteArray]):
+      raise TypeException(
+          'serviceData', value, QMultiHash[QBluetoothUuid, QByteArray])
+    #  writes the data member QMultiHash<QBluetoothUuid, QByteArray>
+    #      QBluetoothDeviceInfoPrivate::serviceData
+    self.uglySide.call(
+        'ritual_set_27QBluetoothDeviceInfoPrivate11serviceData',
+        self._valueOf(value),
+    )
+
   @deviceCoreConfiguration.SET
   def _setDeviceCoreConfiguration(
       self,
@@ -470,7 +551,8 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothDeviceInfoPrivate::QBluetoothDeviceInfoPrivate()
     self._noteCreation(QBluetoothDeviceInfoPrivate, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN27QBluetoothDeviceInfoPrivateC1Ev'))
+        'QtBluetooth', 'ritual_ZN27QBluetoothDeviceInfoPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothDeviceInfoPrivate) -> None:
@@ -493,7 +575,8 @@ class QBluetoothDeviceInfoPrivate(CuteMixin, metaclass=MetaCute):
     #      QBluetoothDeviceInfoPrivate &other)
     self._noteCreation(QBluetoothDeviceInfoPrivate, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN27QBluetoothDeviceInfoPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

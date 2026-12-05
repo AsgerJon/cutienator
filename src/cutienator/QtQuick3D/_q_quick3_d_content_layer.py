@@ -180,7 +180,8 @@ class QQuick3DContentLayer(QObject):
     #  QString QQuick3DContentLayer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN20QQuick3DContentLayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,7 +267,8 @@ class QQuick3DContentLayer(QObject):
     #  QQuick3DContentLayer::QQuick3DContentLayer(QObject *parent)
     self._noteCreation(QQuick3DContentLayer, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN20QQuick3DContentLayerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

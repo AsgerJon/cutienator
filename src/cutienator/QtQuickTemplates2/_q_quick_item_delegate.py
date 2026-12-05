@@ -131,7 +131,8 @@ class QQuickItemDelegate(QQuickAbstractButton):
     #  QString QQuickItemDelegate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN18QQuickItemDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +289,8 @@ class QQuickItemDelegate(QQuickAbstractButton):
     #  QQuickItemDelegate::QQuickItemDelegate(QQuickItem *parent)
     self._noteCreation(QQuickItemDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN18QQuickItemDelegateC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickItemDelegatePrivate, QQuickItem)
   @overload(QQuickItemDelegatePrivate, NoneType)
@@ -321,7 +323,9 @@ class QQuickItemDelegate(QQuickAbstractButton):
     self._noteCreation(QQuickItemDelegate, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN18QQuickItemDelegateC1ER25QQuickItemDelegatePrivateP10QQu'
-        'ickItem', self._addressOf(dd), self._addressOf(parent)))
+        'ickItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

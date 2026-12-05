@@ -165,7 +165,8 @@ class NewFormWidgetFormBuilder(qdesigner_internal.QDesignerFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24NewFormWidgetFormBuilderC1EP28QDesi'
         'gnerFormEditorInterfaceRKNS_13DeviceProfileE',
-        self._addressOf(core), self._valueOf(deviceProfile)))
+        self._addressOf(core), self._valueOf(deviceProfile),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

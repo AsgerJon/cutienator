@@ -15,11 +15,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 from . import QSsl, QSslCertificate, QSslSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QVariant
   from . import QSslCipher, QSslConfigurationPrivate
@@ -56,7 +56,7 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSslConfiguration that has a ritual and that Python
-  can call so far, 60 names in all: 'swap', '__eq__', '__ne__', 'isNull',
+  can call so far, 62 names in all: 'swap', '__eq__', '__ne__', 'isNull',
   'protocol', 'setProtocol', 'peerVerifyMode', 'setPeerVerifyMode',
   'peerVerifyDepth', 'setPeerVerifyDepth', 'localCertificateChain',
   'setLocalCertificateChain', 'localCertificate', 'setLocalCertificate',
@@ -68,7 +68,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   'sessionTicketLifeTimeHint', 'ephemeralServerKey', 'ellipticCurves',
   'setEllipticCurves', 'supportedEllipticCurves', 'preSharedKeyIdentityHint',
   'setPreSharedKeyIdentityHint', 'diffieHellmanParameters',
-  'setDiffieHellmanParameters', 'setBackendConfigurationOption',
+  'setDiffieHellmanParameters', 'backendConfiguration',
+  'setBackendConfigurationOption', 'setBackendConfiguration',
   'defaultConfiguration', 'setDefaultConfiguration',
   'dtlsCookieVerificationEnabled', 'setDtlsCookieVerificationEnabled',
   'defaultDtlsConfiguration', 'setDefaultDtlsConfiguration',
@@ -89,12 +90,6 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSslConfiguration &QSslConfiguration::operator=(const
     QSslConfiguration &other)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'QMap<QByteArray, QVariant>
-    QSslConfiguration::backendConfiguration() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'void QSslConfiguration::setBackendConfiguration(const
-    QMap<QByteArray, QVariant> &backendConfiguration)': names
-    'QMap<QByteArray, QVariant>', which has no cute class yet.
 
   What to expect
   --------------
@@ -108,9 +103,6 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSslConfiguration back gives a copy the ritual made
     for Python, in a new cute QSslConfiguration.
-  - Each name of Qt's QSslConfiguration that has no cute function yet,
-    'backendConfiguration', 'setBackendConfiguration', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSslConfiguration, each a class in here as in
@@ -146,7 +138,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSslCipher> QSslConfiguration::supportedCiphers()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QSslConfiguration16supportedCiphersEv')
+        'QtNetwork', 'ritual_ZN17QSslConfiguration16supportedCiphersEv',
+    )
     from . import QSslCipher
     return QList[QSslCipher]._cuteOwning(address)
 
@@ -167,7 +160,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSslCertificate> QSslConfiguration::systemCaCertificates()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QSslConfiguration20systemCaCertificatesEv')
+        'QtNetwork', 'ritual_ZN17QSslConfiguration20systemCaCertificatesEv',
+    )
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -188,7 +182,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     #  QList<QSslEllipticCurve> QSslConfiguration::supportedEllipticCurves()
     address = Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN17QSslConfiguration23supportedEllipticCurvesEv')
+        'ritual_ZN17QSslConfiguration23supportedEllipticCurvesEv',
+    )
     from . import QSslEllipticCurve
     return QList[QSslEllipticCurve]._cuteOwning(address)
 
@@ -209,7 +204,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QSslConfiguration QSslConfiguration::defaultConfiguration()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QSslConfiguration20defaultConfigurationEv')
+        'QtNetwork', 'ritual_ZN17QSslConfiguration20defaultConfigurationEv',
+    )
     return QSslConfiguration._cuteOwning(address)
 
   @staticmethod
@@ -234,7 +230,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN17QSslConfiguration23setDefaultConfigurationERKS_',
-        CuteMixin._valueOf(configuration))
+        CuteMixin._valueOf(configuration),
+    )
 
   @staticmethod
   def defaultDtlsConfiguration() -> QSslConfiguration:
@@ -255,7 +252,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     #  QSslConfiguration QSslConfiguration::defaultDtlsConfiguration()
     address = Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN17QSslConfiguration24defaultDtlsConfigurationEv')
+        'ritual_ZN17QSslConfiguration24defaultDtlsConfigurationEv',
+    )
     return QSslConfiguration._cuteOwning(address)
 
   @staticmethod
@@ -280,7 +278,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN17QSslConfiguration27setDefaultDtlsConfigurationERKS_',
-        CuteMixin._valueOf(configuration))
+        CuteMixin._valueOf(configuration),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -689,6 +688,28 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     )
     from . import QSslDiffieHellmanParameters
     return QSslDiffieHellmanParameters._cuteOwning(address)
+
+  def backendConfiguration(self) -> QMap[QByteArray, QVariant]:
+    """
+    Calls Qt's 'QMap<QByteArray, QVariant>
+    QSslConfiguration::backendConfiguration() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslconfiguration.html#backendConfiguration
+
+    Returns
+    -------
+
+    QMap[QByteArray, QVariant]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMap<QByteArray, QVariant> QSslConfiguration::backendConfiguration()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK17QSslConfiguration20backendConfigurationEv',
+    )
+    from ..QtCore import QVariant
+    return QMap[QByteArray, QVariant]._cuteOwning(address)
 
   def dtlsCookieVerificationEnabled(self) -> bool:
     """
@@ -1164,6 +1185,39 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
         self._valueOf(name), self._valueOf(value),
     )
 
+  @overload()
+  @overload(QMap[QByteArray, QVariant])
+  def setBackendConfiguration(
+      self,
+      backendConfiguration: Optional[QMap[QByteArray, QVariant]] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QSslConfiguration::setBackendConfiguration(const
+    QMap<QByteArray, QVariant> &backendConfiguration)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslconfiguration.html#setBackendConfiguration
+
+    Parameters
+    ----------
+
+    backendConfiguration : Optional[QMap[QByteArray, QVariant]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new
+      'QMap[QByteArray, QVariant]()' is then passed on.
+    """
+    #  void QSslConfiguration::setBackendConfiguration(const QMap<QByteArray,
+    #      QVariant> &backendConfiguration)
+    if backendConfiguration is None:
+      from ..QtCore import QVariant
+      backendConfiguration = QMap[QByteArray, QVariant]()
+    self.uglySide.call(
+        'ritual_ZN17QSslConfiguration23setBackendConfigurationERK4QMapI10QB'
+        'yteArray8QVariantE',
+        self._valueOf(backendConfiguration),
+    )
+
   @overload(bool)
   def setDtlsCookieVerificationEnabled(self, enable: bool) -> None:
     """
@@ -1396,7 +1450,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QSslConfiguration::QSslConfiguration()
     self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QSslConfigurationC1Ev'))
+        'QtNetwork', 'ritual_ZN17QSslConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslConfiguration) -> None:
@@ -1418,7 +1473,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     #  QSslConfiguration::QSslConfiguration(const QSslConfiguration &other)
     self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN17QSslConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QSslConfigurationPrivate)
   @overload(NoneType)
@@ -1442,7 +1498,8 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslConfiguration, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN17QSslConfigurationC1EP24QSslConfigurationPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1633,29 +1690,3 @@ class QSslConfiguration(CuteMixin, metaclass=MetaCute):
       return None
     from . import QSslKeyingMaterial
     return QSslKeyingMaterial._cuteOwning(address)
-
-  @staticmethod
-  def backendConfiguration(*__, **_) -> Never:
-    """
-    Qt's 'QMap<QByteArray, QVariant>
-    QSslConfiguration::backendConfiguration() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSslConfiguration.backendConfiguration' has no cute function yet. "
-        "Qt's 'QMap<QByteArray, QVariant> "
-        "QSslConfiguration::backendConfiguration() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setBackendConfiguration(*__, **_) -> Never:
-    """
-    Qt's 'void QSslConfiguration::setBackendConfiguration(const
-    QMap<QByteArray, QVariant> &backendConfiguration)': names
-    'QMap<QByteArray, QVariant>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSslConfiguration.setBackendConfiguration' has no cute function "
-        "yet. Qt's 'void QSslConfiguration::setBackendConfiguration(const "
-        "QMap<QByteArray, QVariant> &backendConfiguration)': names "
-        "'QMap<QByteArray, QVariant>', which has no cute class yet.")

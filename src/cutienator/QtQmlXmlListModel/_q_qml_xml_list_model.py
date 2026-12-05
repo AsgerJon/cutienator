@@ -168,7 +168,8 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     #  QString QQmlXmlListModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlXmlListModel', 'ritual_ZN16QQmlXmlListModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -846,7 +847,8 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     #  QQmlXmlListModel::QQmlXmlListModel(QObject *parent)
     self._noteCreation(QQmlXmlListModel, lambda: Rituals.callFrom(
         'QtQmlXmlListModel', 'ritual_ZN16QQmlXmlListModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -923,7 +925,9 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     Rituals.callFrom(
         'QtQmlXmlListModel',
         'ritual_ZN16QQmlXmlListModel10appendRoleEP16QQmlListPropertyI20QQml'
-        'XmlListModelRoleEPS1_', list, CuteMixin._addressOf(role))
+        'XmlListModelRoleEPS1_',
+        list, CuteMixin._addressOf(role),
+    )
 
   @overload()
   def clearRole(self) -> None:
@@ -959,7 +963,9 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
     Rituals.callFrom(
         'QtQmlXmlListModel',
         'ritual_ZN16QQmlXmlListModel9clearRoleEP16QQmlListPropertyI20QQmlXm'
-        'lListModelRoleE', list)
+        'lListModelRoleE',
+        list,
+    )
 
   def classBegin(self) -> None:
     """

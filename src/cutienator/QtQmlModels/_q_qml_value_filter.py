@@ -133,7 +133,8 @@ class QQmlValueFilter(QQmlRoleFilter):
     #  QString QQmlValueFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlValueFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,7 +299,8 @@ class QQmlValueFilter(QQmlRoleFilter):
     #  QQmlValueFilter::QQmlValueFilter(QObject *parent)
     self._noteCreation(QQmlValueFilter, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlValueFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

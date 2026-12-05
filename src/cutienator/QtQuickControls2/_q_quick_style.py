@@ -71,7 +71,8 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQuickStyle::name()
     return Rituals.callFrom(
-        'QtQuickControls2', 'ritual_ZN11QQuickStyle4nameEv')
+        'QtQuickControls2', 'ritual_ZN11QQuickStyle4nameEv',
+    )
 
   @staticmethod
   @overload(str)
@@ -90,7 +91,8 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
     #  void QQuickStyle::setStyle(const QString &style)
     Rituals.callFrom(
         'QtQuickControls2', 'ritual_ZN11QQuickStyle8setStyleERK7QString',
-        style)
+        style,
+    )
 
   @staticmethod
   @overload(str)
@@ -109,7 +111,9 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
     #  void QQuickStyle::setFallbackStyle(const QString &style)
     Rituals.callFrom(
         'QtQuickControls2',
-        'ritual_ZN11QQuickStyle16setFallbackStyleERK7QString', style)
+        'ritual_ZN11QQuickStyle16setFallbackStyleERK7QString',
+        style,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,7 +176,8 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStyle::QQuickStyle()
     self._noteCreation(QQuickStyle, lambda: Rituals.callFrom(
-        'QtQuickControls2', 'ritual_ZN11QQuickStyleC1Ev'))
+        'QtQuickControls2', 'ritual_ZN11QQuickStyleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickStyle) -> None:
@@ -192,7 +197,8 @@ class QQuickStyle(CuteMixin, metaclass=MetaCute):
     #  QQuickStyle::QQuickStyle(const QQuickStyle &other)
     self._noteCreation(QQuickStyle, lambda: Rituals.callFrom(
         'QtQuickControls2', 'ritual_ZN11QQuickStyleC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

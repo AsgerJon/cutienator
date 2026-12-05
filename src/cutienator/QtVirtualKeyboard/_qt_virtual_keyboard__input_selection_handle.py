@@ -141,7 +141,8 @@ class InputSelectionHandle(QRasterWindow):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard20InputSelectionHandle2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,8 +311,9 @@ class InputSelectionHandle(QRasterWindow):
     self._noteCreation(InputSelectionHandle, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard20InputSelectionHandleC1EPNS_28Desktop'
-        'InputSelectionControlEP7QWindow', self._addressOf(control),
-        self._addressOf(eventWindow)))
+        'InputSelectionControlEP7QWindow',
+        self._addressOf(control), self._addressOf(eventWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

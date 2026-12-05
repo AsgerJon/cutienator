@@ -1059,3 +1059,18 @@ qint32 ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi(
   return QSerialPortPrivate::settingFromBaudRate(baudRate);
 }
 #endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))
+//  qint64 QSerialPortPrivate::readFromPort(char *data, qint64 maxSize)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_ZN18QSerialPortPrivate12readFromPortEPcx(
+    QSerialPortPrivate *self,
+    char *data,
+    qint64 maxSize) {
+  return self->readFromPort(data, maxSize);
+}
+#endif  // (!(defined(Q_OS_WIN32))) && (defined(Q_OS_UNIX))

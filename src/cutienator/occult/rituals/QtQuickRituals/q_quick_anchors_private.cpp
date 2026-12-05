@@ -1578,3 +1578,107 @@ void ritual_own_ZN20QQuickAnchorsPrivate19itemGeometryChangedEP10QQuickItem20QQu
     const QRectF *a2) {
   self->QQuickAnchorsPrivate::itemGeometryChanged(a0, *a1, *a2);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickGeometryChange QQuickAnchorsPrivate::calculateDependency(QQuickItem
+//      *a0) const
+extern "C" Q_DECL_EXPORT
+QQuickGeometryChange *ritual_ZNK20QQuickAnchorsPrivate19calculateDependencyEP10QQuickItem(
+    const QQuickAnchorsPrivate *self,
+    QQuickItem *a0) {
+  return new QQuickGeometryChange(self->calculateDependency(a0));
+}
+
+//  void QQuickAnchorsPrivate::update()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQuickAnchorsPrivate6updateEv(QQuickAnchorsPrivate *self) {
+  self->update();
+}
+
+//  void QQuickAnchorsPrivate::updateOnComplete()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQuickAnchorsPrivate16updateOnCompleteEv(
+    QQuickAnchorsPrivate *self) {
+  self->updateOnComplete();
+}
+
+//  void QQuickAnchorsPrivate::updateMe()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQuickAnchorsPrivate8updateMeEv(QQuickAnchorsPrivate *self) {
+  self->updateMe();
+}
+
+//  bool QQuickAnchorsPrivate::checkHAnchorValid(QQuickAnchorLine anchor)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK20QQuickAnchorsPrivate17checkHAnchorValidE16QQuickAnchorLine(
+    const QQuickAnchorsPrivate *self,
+    const QQuickAnchorLine *anchor) {
+  return self->checkHAnchorValid(*anchor);
+}
+
+//  bool QQuickAnchorsPrivate::checkVAnchorValid(QQuickAnchorLine anchor)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK20QQuickAnchorsPrivate17checkVAnchorValidE16QQuickAnchorLine(
+    const QQuickAnchorsPrivate *self,
+    const QQuickAnchorLine *anchor) {
+  return self->checkVAnchorValid(*anchor);
+}
+
+//  bool QQuickAnchorsPrivate::calcStretch(QQuickItem *edge1Item,
+//      QQuickAnchors::Anchor edge1Line, QQuickItem *edge2Item,
+//      QQuickAnchors::Anchor edge2Line, qreal offset1, qreal offset2,
+//      QQuickAnchors::Anchor line, qreal &stretch) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK20QQuickAnchorsPrivate11calcStretchEP10QQuickItemN13QQuickAnchors6AnchorES1_S3_ddS3_Rd(
+    const QQuickAnchorsPrivate *self,
+    QQuickItem *edge1Item,
+    QQuickAnchors::Anchor edge1Line,
+    QQuickItem *edge2Item,
+    QQuickAnchors::Anchor edge2Line,
+    qreal offset1,
+    qreal offset2,
+    QQuickAnchors::Anchor line,
+    qreal *stretch) {
+  return self->calcStretch(
+      edge1Item,
+      edge1Line,
+      edge2Item,
+      edge2Line,
+      offset1,
+      offset2,
+      line,
+      *stretch);
+}
+
+//  void QQuickAnchorsPrivate::updateHorizontalAnchors()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQuickAnchorsPrivate23updateHorizontalAnchorsEv(
+    QQuickAnchorsPrivate *self) {
+  self->updateHorizontalAnchors();
+}
+
+//  void QQuickAnchorsPrivate::updateVerticalAnchors()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQuickAnchorsPrivate21updateVerticalAnchorsEv(
+    QQuickAnchorsPrivate *self) {
+  self->updateVerticalAnchors();
+}
+
+//  void QQuickAnchorsPrivate::fillChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQuickAnchorsPrivate11fillChangedEv(
+    QQuickAnchorsPrivate *self) {
+  self->fillChanged();
+}
+
+//  void QQuickAnchorsPrivate::centerInChanged()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QQuickAnchorsPrivate15centerInChangedEv(
+    QQuickAnchorsPrivate *self) {
+  self->centerInChanged();
+}

@@ -45,6 +45,9 @@
     ],
     "ritual_list_drop_QQuickTextNodeEngine__TextDecoration": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQuickTextNodeEngine14TextDecorationD1Ev": [
+      "nothing", "address"
     ]
   }
 }

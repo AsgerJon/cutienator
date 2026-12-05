@@ -987,3 +987,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QQStyleKitReader11fontChangedEv(QQStyleKitReader *self) {
   self->fontChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  int QQStyleKitReader::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN16QQStyleKitReader11qt_metacallEN11QMetaObject4CallEiPPv(
+    QQStyleKitReader *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  reads the data member QQStyleKitPropertyStorage
+//      QQStyleKitReader::m_storage
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QVariant> *ritual_get_16QQStyleKitReader9m_storage(
+    QQStyleKitReader *self) {
+  return &self->m_storage;
+}
+
+//  writes the data member QQStyleKitPropertyStorage
+//      QQStyleKitReader::m_storage
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader9m_storage(
+    QQStyleKitReader *self,
+    const QHash<unsigned int, QVariant> *value) {
+  self->m_storage = *value;
+}

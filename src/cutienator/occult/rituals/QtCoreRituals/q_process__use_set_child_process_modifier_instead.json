@@ -6,6 +6,9 @@
   "sigils": {
     "ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1Ev": [
       "address"
+    ],
+    "ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadD1Ev": [
+      "nothing", "address"
     ]
   }
 }

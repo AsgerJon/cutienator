@@ -370,7 +370,8 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     #  QDockAreaLayoutItem::QDockAreaLayoutItem(QLayoutItem *_widgetItem)
     self._noteCreation(QDockAreaLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QDockAreaLayoutItemC1EP11QLayoutItem',
-        self._addressOf(_widgetItem, 'QLayoutItem')))
+        self._addressOf(_widgetItem, 'QLayoutItem'),
+    ))
 
   @overload(QDockAreaLayoutInfo)
   def __init__(self, _subinfo: Optional[QDockAreaLayoutInfo]) -> None:
@@ -394,7 +395,8 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDockAreaLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QDockAreaLayoutItemC1EP19QDockAreaLayoutInfo',
-        self._addressOf(_subinfo)))
+        self._addressOf(_subinfo),
+    ))
 
   @overload(QPlaceHolderItem)
   def __init__(self, _placeHolderItem: Optional[QPlaceHolderItem]) -> None:
@@ -417,7 +419,8 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     #      *_placeHolderItem)
     self._noteCreation(QDockAreaLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QDockAreaLayoutItemC1EP16QPlaceHolderItem',
-        self._addressOf(_placeHolderItem)))
+        self._addressOf(_placeHolderItem),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDockAreaLayoutItem) -> None:
@@ -440,7 +443,8 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QDockAreaLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QDockAreaLayoutItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,7 +527,7 @@ class QDockAreaLayoutItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDockAreaLayoutItem>': the list of QDockAreaLayoutItem, which
 #  'QList[QDockAreaLayoutItem]' gives. It is made here, so that there is one
 #  as soon as there can be a QDockAreaLayoutItem.
-QList.createKind(
+QList.createSpecialization(
     QDockAreaLayoutItem, 'value',
     make='ritual_list_make_QDockAreaLayoutItem',
     add='ritual_list_add_QDockAreaLayoutItem',

@@ -100,7 +100,8 @@ class MemberData(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410MemberData20defaultInternalClassEPNS_10EngineBaseE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -148,8 +149,9 @@ class MemberData(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410MemberData8allocateEPNS_15ExecutionEngineEjPNS_4Hea'
-        'p10MemberDataE', CuteMixin._addressOf(e), n,
-        CuteMixin._addressOf(old))
+        'p10MemberDataE',
+        CuteMixin._addressOf(e), n, CuteMixin._addressOf(old),
+    )
     return QV4.Heap.MemberData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

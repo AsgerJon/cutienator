@@ -640,7 +640,8 @@ class QTextBlockFormat(QTextFormat):
     #  QDataStream &operator<<(QDataStream &a0, const QTextBlockFormat &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK16QTextBlockFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -668,7 +669,8 @@ class QTextBlockFormat(QTextFormat):
     """
     #  QTextBlockFormat::QTextBlockFormat()
     self._noteCreation(QTextBlockFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QTextBlockFormatC1Ev'))
+        'QtGui', 'ritual_ZN16QTextBlockFormatC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextBlockFormat) -> None:
@@ -688,7 +690,8 @@ class QTextBlockFormat(QTextFormat):
     """
     #  QTextBlockFormat::QTextBlockFormat(const QTextBlockFormat &other)
     self._noteCreation(QTextBlockFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QTextBlockFormatC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QTextBlockFormatC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QTextFormat)
   def __init__(self, fmt: QTextFormat) -> None:
@@ -709,7 +712,8 @@ class QTextBlockFormat(QTextFormat):
     #  QTextBlockFormat::QTextBlockFormat(const QTextFormat &fmt)
     self._noteCreation(QTextBlockFormat, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QTextBlockFormatC1ERK11QTextFormat',
-        self._valueOf(fmt)))
+        self._valueOf(fmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

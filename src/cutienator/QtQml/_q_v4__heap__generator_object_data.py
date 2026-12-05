@@ -204,7 +204,8 @@ class GeneratorObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::GeneratorObjectData::GeneratorObjectData()
     self._noteCreation(GeneratorObjectData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap19GeneratorObjectDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap19GeneratorObjectDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GeneratorObjectData) -> None:
@@ -228,7 +229,8 @@ class GeneratorObjectData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::GeneratorObjectData &other)
     self._noteCreation(GeneratorObjectData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap19GeneratorObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::GeneratorObjectData')))
+        self._valueOf(other, 'QV4::Heap::GeneratorObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

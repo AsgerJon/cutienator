@@ -157,7 +157,8 @@ class QDockWidgetLayout(QLayout):
     #  QString QDockWidgetLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QDockWidgetLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def wmSupportsNativeWindowDeco() -> bool:
@@ -170,7 +171,8 @@ class QDockWidgetLayout(QLayout):
     #  bool QDockWidgetLayout::wmSupportsNativeWindowDeco()
     return Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN17QDockWidgetLayout26wmSupportsNativeWindowDecoEv')
+        'ritual_ZN17QDockWidgetLayout26wmSupportsNativeWindowDecoEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,7 +668,8 @@ class QDockWidgetLayout(QLayout):
     #  QDockWidgetLayout::QDockWidgetLayout(QWidget *parent)
     self._noteCreation(QDockWidgetLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QDockWidgetLayoutC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

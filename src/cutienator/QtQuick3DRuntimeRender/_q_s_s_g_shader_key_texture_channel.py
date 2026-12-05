@@ -180,7 +180,8 @@ class QSSGShaderKeyTextureChannel(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderKeyTextureChannel, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGShaderKeyTextureChannelC1EPKc',
-        self._bytesOf(inName)))
+        self._bytesOf(inName),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyTextureChannel) -> None:
@@ -204,7 +205,8 @@ class QSSGShaderKeyTextureChannel(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderKeyTextureChannel, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGShaderKeyTextureChannelC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

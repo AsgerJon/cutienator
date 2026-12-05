@@ -258,7 +258,8 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
     #  QQmlPropertyValueInterceptor::QQmlPropertyValueInterceptor()
     self._noteCreation(
         QQmlPropertyValueInterceptor, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN28QQmlPropertyValueInterceptorC1Ev'))
+            'QtQml', 'ritual_ZN28QQmlPropertyValueInterceptorC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

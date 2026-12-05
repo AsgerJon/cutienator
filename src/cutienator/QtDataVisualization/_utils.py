@@ -122,7 +122,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     #  GLuint Utils::getNearestPowerOfTwo(GLuint value)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN5Utils20getNearestPowerOfTwoEj',
-        value)
+        value,
+    )
 
   @staticmethod
   @overload(QColor)
@@ -148,7 +149,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     #  QVector4D Utils::vectorFromColor(const QColor &color)
     address = Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN5Utils15vectorFromColorERK6QColor',
-        CuteMixin._valueOf(color))
+        CuteMixin._valueOf(color),
+    )
     from ..QtGui import QVector4D
     return QVector4D._cuteOwning(address)
 
@@ -177,7 +179,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN5Utils15colorFromVectorERK9QVector3D',
-        CuteMixin._valueOf(colorVector))
+        CuteMixin._valueOf(colorVector),
+    )
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -206,7 +209,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN5Utils15colorFromVectorERK9QVector4D',
-        CuteMixin._valueOf(colorVector))
+        CuteMixin._valueOf(colorVector),
+    )
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -237,7 +241,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     #  QVector4D Utils::getSelection(QPoint mousepos, int height)
     address = Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN5Utils12getSelectionE6QPointi',
-        CuteMixin._valueOf(mousepos), height)
+        CuteMixin._valueOf(mousepos), height,
+    )
     from ..QtGui import QVector4D
     return QVector4D._cuteOwning(address)
 
@@ -266,7 +271,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN5Utils16getGradientImageER15QLinearGradient',
-        CuteMixin._addressOf(gradient))
+        CuteMixin._addressOf(gradient),
+    )
     from ..QtGui import QImage
     return QImage._cuteOwning(address)
 
@@ -307,7 +313,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN5Utils18formatLabelSprintfERK10QByteArrayNS_9ParamTypeEd',
-        CuteMixin._valueOf(format), paramType.value, value)
+        CuteMixin._valueOf(format), paramType.value, value,
+    )
 
   @staticmethod
   @overload(ParamType, float, QLocale, str, str, int, str, QByteArray)
@@ -371,9 +378,10 @@ class Utils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN5Utils20formatLabelLocalizedENS_9ParamTypeEdRK7QLocaleRK7'
-        'QStringS6_icRK10QByteArray', paramType.value, value,
-        CuteMixin._valueOf(locale), preStr, postStr, precision,
-        formatSpec.encode('latin-1'), CuteMixin._valueOf(format))
+        'QStringS6_icRK10QByteArray',
+        paramType.value, value, CuteMixin._valueOf(locale), preStr, postStr,
+        precision, formatSpec.encode('latin-1'), CuteMixin._valueOf(format),
+    )
 
   @staticmethod
   def defaultLabelFormat() -> str:
@@ -390,7 +398,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     """
     #  QString Utils::defaultLabelFormat()
     return Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN5Utils18defaultLabelFormatEv')
+        'QtDataVisualization', 'ritual_ZN5Utils18defaultLabelFormatEv',
+    )
 
   @staticmethod
   @overload(float, float, float)
@@ -414,8 +423,9 @@ class Utils(CuteMixin, metaclass=MetaCute):
     """
     #  float Utils::wrapValue(float value, float min, float max)
     return Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN5Utils9wrapValueEfff', value, min,
-        max)
+        'QtDataVisualization', 'ritual_ZN5Utils9wrapValueEfff',
+        value, min, max,
+    )
 
   @staticmethod
   @overload(QVector3D)
@@ -443,7 +453,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN5Utils17calculateRotationERK9QVector3D',
-        CuteMixin._valueOf(xyzRotations))
+        CuteMixin._valueOf(xyzRotations),
+    )
     from ..QtGui import QQuaternion
     return QQuaternion._cuteOwning(address)
 
@@ -473,7 +484,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     #  ParamType Utils::mapFormatCharToParamType(char formatSpec)
     return Utils.ParamType(Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN5Utils24mapFormatCharToParamTypeEc',
-        formatSpec.encode('latin-1')))
+        formatSpec.encode('latin-1'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,7 +548,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     """
     #  Utils::Utils()
     self._noteCreation(Utils, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN5UtilsC1Ev'))
+        'QtDataVisualization', 'ritual_ZN5UtilsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Utils) -> None:
@@ -555,7 +568,8 @@ class Utils(CuteMixin, metaclass=MetaCute):
     #  Utils::Utils(const Utils &other)
     self._noteCreation(Utils, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN5UtilsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

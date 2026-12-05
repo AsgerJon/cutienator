@@ -129,7 +129,9 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
     address = Rituals.callFrom(
         'QtCoap',
         'ritual_ZN19QCoapRequestPrivate13createRequestERK12QCoapRequestN6Qt'
-        'Coap6MethodEb', CuteMixin._valueOf(other), method.value, isSecure)
+        'Coap6MethodEb',
+        CuteMixin._valueOf(other), method.value, isSecure,
+    )
     from . import QCoapRequest
     return QCoapRequest._cuteOwning(address)
 
@@ -161,7 +163,8 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
     #  QUrl QCoapRequestPrivate::adjustedUrl(const QUrl &url, bool secure)
     address = Rituals.callFrom(
         'QtCoap', 'ritual_ZN19QCoapRequestPrivate11adjustedUrlERK4QUrlb',
-        CuteMixin._valueOf(url), secure)
+        CuteMixin._valueOf(url), secure,
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -183,7 +186,8 @@ class QCoapRequestPrivate(QCoapMessagePrivate):
     #  bool QCoapRequestPrivate::isUrlValid(const QUrl &url)
     return Rituals.callFrom(
         'QtCoap', 'ritual_ZN19QCoapRequestPrivate10isUrlValidERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

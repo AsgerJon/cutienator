@@ -215,7 +215,8 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickRevertAction::QQuickRevertAction()
     self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickRevertActionC1Ev'))
+        'QtQuick', 'ritual_ZN18QQuickRevertActionC1Ev',
+    ))
 
   @overload(QQmlProperty)
   def __init__(self, prop: QQmlProperty) -> None:
@@ -237,7 +238,8 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
     #  QQuickRevertAction::QQuickRevertAction(const QQmlProperty &prop)
     self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickRevertActionC1ERK12QQmlProperty',
-        self._valueOf(prop)))
+        self._valueOf(prop),
+    ))
 
   @overload(QQuickStateActionEvent)
   @overload(NoneType)
@@ -261,7 +263,8 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN18QQuickRevertActionC1EP22QQuickStateActionEvent',
-        self._addressOf(e, 'QQuickStateActionEvent')))
+        self._addressOf(e, 'QQuickStateActionEvent'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickRevertAction) -> None:
@@ -284,7 +287,8 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickRevertAction, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickRevertActionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,7 +314,7 @@ class QQuickRevertAction(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickRevertAction>': the list of QQuickRevertAction, which
 #  'QList[QQuickRevertAction]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuickRevertAction.
-QList.createKind(
+QList.createSpecialization(
     QQuickRevertAction, 'value',
     make='ritual_list_make_QQuickRevertAction',
     add='ritual_list_add_QQuickRevertAction',

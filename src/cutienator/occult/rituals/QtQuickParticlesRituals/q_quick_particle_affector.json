@@ -155,6 +155,10 @@
     ],
     "ritual_set_22QQuickParticleAffector19m_whenCollidingWith": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickParticleAffector10m_groupIds": ["address", "address"],
+    "ritual_set_22QQuickParticleAffector10m_groupIds": [
+      "nothing", "address", "address"
     ]
   }
 }

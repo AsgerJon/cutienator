@@ -15,11 +15,12 @@ typedef int (*CuteQRhiRenderPassDescriptorCall0)(const void *, int *);
 typedef bool (*CuteQRhiRenderPassDescriptorCall1)(const void *, const QRhiRenderPassDescriptor *, int *);
 typedef void * (*CuteQRhiRenderPassDescriptorCall2)(const void *, int *);
 typedef void * (*CuteQRhiRenderPassDescriptorCall3)(const void *, int *);
-typedef void (*CuteQRhiRenderPassDescriptorCall4)(const void *, int *);
+typedef const QList<quint32> * (*CuteQRhiRenderPassDescriptorCall4)(const void *, int *);
+typedef void (*CuteQRhiRenderPassDescriptorCall5)(const void *, int *);
 class CuteQRhiRenderPassDescriptor : public QRhiRenderPassDescriptor {
 public:
   using QRhiRenderPassDescriptor::QRhiRenderPassDescriptor;
-  void *taken[5] = {};
+  void *taken[6] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
@@ -38,8 +39,12 @@ public:
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QRhiResource7destroyEv")) {
+    if (!std::strcmp(key, "_ZNK24QRhiRenderPassDescriptor16serializedFormatEv")) {
       taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN12QRhiResource7destroyEv")) {
+      taken[5] = call;
       return true;
     }
     return false;
@@ -48,10 +53,10 @@ public:
   //  QRhiResource::Type QRhiRenderPassDescriptor::resourceType() const
   QRhiResource::Type resourceType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQRhiRenderPassDescriptorCall0 call = reinterpret_cast<CuteQRhiRenderPassDescriptorCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QRhiResource::Type>(given);
+      int cuteHandled = 0;
+      CuteQRhiRenderPassDescriptorCall0 cuteCall = reinterpret_cast<CuteQRhiRenderPassDescriptorCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRhiResource::Type>(cuteGiven);
     }
     return QRhiRenderPassDescriptor::resourceType();
   }
@@ -60,21 +65,21 @@ public:
   //      QRhiRenderPassDescriptor *other) const
   bool isCompatible(const QRhiRenderPassDescriptor *other) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQRhiRenderPassDescriptorCall1 call = reinterpret_cast<CuteQRhiRenderPassDescriptorCall1>(taken[1]);
-      bool given = call(this, other, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRhiRenderPassDescriptorCall1 cuteCall = reinterpret_cast<CuteQRhiRenderPassDescriptorCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  const QRhiNativeHandles *QRhiRenderPassDescriptor::nativeHandles()
   const QRhiNativeHandles *nativeHandles() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQRhiRenderPassDescriptorCall2 call = reinterpret_cast<CuteQRhiRenderPassDescriptorCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const QRhiNativeHandles *>(given);
+      int cuteHandled = 0;
+      CuteQRhiRenderPassDescriptorCall2 cuteCall = reinterpret_cast<CuteQRhiRenderPassDescriptorCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const QRhiNativeHandles *>(cuteGiven);
     }
     return QRhiRenderPassDescriptor::nativeHandles();
   }
@@ -84,21 +89,32 @@ public:
   //      const
   QRhiRenderPassDescriptor *newCompatibleRenderPassDescriptor() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQRhiRenderPassDescriptorCall3 call = reinterpret_cast<CuteQRhiRenderPassDescriptorCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QRhiRenderPassDescriptor *>(given);
+      int cuteHandled = 0;
+      CuteQRhiRenderPassDescriptorCall3 cuteCall = reinterpret_cast<CuteQRhiRenderPassDescriptorCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRhiRenderPassDescriptor *>(cuteGiven);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  QVector<quint32> QRhiRenderPassDescriptor::serializedFormat() const
+  QVector<quint32> serializedFormat() const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQRhiRenderPassDescriptorCall4 cuteCall = reinterpret_cast<CuteQRhiRenderPassDescriptorCall4>(taken[4]);
+      const QList<quint32> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QVector<quint32>();
   }
 
   //  void QRhiResource::destroy()
   void destroy() override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQRhiRenderPassDescriptorCall4 call = reinterpret_cast<CuteQRhiRenderPassDescriptorCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQRhiRenderPassDescriptorCall5 cuteCall = reinterpret_cast<CuteQRhiRenderPassDescriptorCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -169,5 +185,57 @@ const QRhiNativeHandles *ritual_own_ZN24QRhiRenderPassDescriptor13nativeHandlesE
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QRhiRenderPassDescriptor__QVector_quint32(
     QVector<quint32> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QRhiRenderPassDescriptor::QRhiRenderPassDescriptor(QRhiImplementation
+//      *rhi)
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_ZN24QRhiRenderPassDescriptorC1EP18QRhiImplementation(
+    QRhiImplementation *rhi) {
+  return new CuteQRhiRenderPassDescriptor(rhi);
+}
+
+//  QList<QRhiRenderPassDescriptor *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiRenderPassDescriptor *> *ritual_list_make_QRhiRenderPassDescriptor_ptr() {
+  return new QList<QRhiRenderPassDescriptor *>();
+}
+
+//  void QList<QRhiRenderPassDescriptor *>::append(const
+//      QRhiRenderPassDescriptor * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiRenderPassDescriptor_ptr(
+    QList<QRhiRenderPassDescriptor *> *self,
+    QRhiRenderPassDescriptor *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QRhiRenderPassDescriptor *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiRenderPassDescriptor_ptr(
+    const QList<QRhiRenderPassDescriptor *> *self) {
+  return self->size();
+}
+
+//  const QRhiRenderPassDescriptor * &QList<QRhiRenderPassDescriptor
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_list_at_QRhiRenderPassDescriptor_ptr(
+    const QList<QRhiRenderPassDescriptor *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QRhiRenderPassDescriptor *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiRenderPassDescriptor_ptr(
+    QList<QRhiRenderPassDescriptor *> *self) {
   delete self;
 }

@@ -133,7 +133,9 @@ class QAbstractCollisionQueryServicePrivate(Qt3DCore.QAbstractServiceProviderPri
         QAbstractCollisionQueryServicePrivate, lambda: Rituals.callFrom(
             'Qt3DRender',
             'ritual_ZN10Qt3DRender10RayCasting37QAbstractCollisionQueryServ'
-            'icePrivateC1ERK7QString', description))
+            'icePrivateC1ERK7QString',
+            description,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

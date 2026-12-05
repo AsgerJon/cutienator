@@ -146,7 +146,8 @@ class QQuickApplication(QQmlApplication):
     #  QString QQuickApplication::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickApplication2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +352,8 @@ class QQuickApplication(QQmlApplication):
     #  QQuickApplication::QQuickApplication(QObject *parent)
     self._noteCreation(QQuickApplication, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickApplicationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

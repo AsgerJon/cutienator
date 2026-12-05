@@ -138,7 +138,8 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
     #      *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN31QQuick3DShaderUtilsTextureInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,7 +373,8 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
         QQuick3DShaderUtilsTextureInput, lambda: Rituals.callFrom(
             'QtQuick3D',
             'ritual_ZN31QQuick3DShaderUtilsTextureInputC1EP14QQuick3DObject',
-            self._addressOf(p)))
+            self._addressOf(p),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,7 +425,7 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
 #  QQuick3DShaderUtilsTextureInput, which
 #  'QSet[QQuick3DShaderUtilsTextureInput]' gives. It is made here, so that
 #  there is one as soon as there can be a QQuick3DShaderUtilsTextureInput.
-QSet.createKind(
+QSet.createSpecialization(
     QQuick3DShaderUtilsTextureInput, 'address',
     make='ritual_qset_make_QQuick3DShaderUtilsTextureInput_ptr',
     add='ritual_qset_add_QQuick3DShaderUtilsTextureInput_ptr',

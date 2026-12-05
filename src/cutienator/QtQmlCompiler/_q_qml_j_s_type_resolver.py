@@ -21,15 +21,16 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QHash, QList, QStringList
 from ..QtQml import QQmlJS, QSOperator
 from . import QQmlJSScopesByIdOptions, QQmlJSImporter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQmlJSImportVisitor, QQmlJSLogger, QQmlJSRegisterContent
-  from . import QQmlJSRegisterContentPool, QQmlJSScopesById
+  from . import QQmlJSImportVisitor, QQmlJSLogger, QQmlJSMetaSignalHandler
+  from . import QQmlJSRegisterContent, QQmlJSRegisterContentPool
+  from . import QQmlJSScopesById
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -51,21 +52,21 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSTypeResolver that has a ritual and that Python
-  can call so far, 37 names in all: 'init', 'registerContentPool', 'logger',
+  can call so far, 38 names in all: 'init', 'registerContentPool', 'logger',
   'setParentMode', 'parentMode', 'setCloneMode', 'cloneMode',
   'jsGlobalObjectContent', 'isPrefix', 'seenModuleQualifiers', 'objectsById',
-  'canCallJSFunctions', 'canAddressValueTypes', 'isPrimitive', 'isNumeric',
-  'isIntegral', 'canHoldUndefined', 'isOptionalType', 'canConvertFromTo',
-  'original', 'shadowed', 'extractNonVoidFromOptionalType',
-  'typeForBinaryOperation', 'typeForArithmeticUnaryOperation', 'merge',
-  'clearMergeCache', 'scopedType', 'memberType', 'elementType',
-  'iteratorPointer', 'convert', 'adjustTrackedType', 'generalizeType',
-  'memberEnumType', 'checkEnums', 'lengthProperty', 'registerContentForName'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQmlJSTypeResolver that Python can read are attributes, 7 in all:
-  'm_jsGlobalObjectContent', 'm_objectsById', 'm_imports',
-  'm_seenModuleQualifiers', 'm_parentMode', 'm_cloneMode', 'm_logger'; see
-  the section 'NAMESPACE'.
+  'canCallJSFunctions', 'canAddressValueTypes', 'signalHandlers',
+  'isPrimitive', 'isNumeric', 'isIntegral', 'canHoldUndefined',
+  'isOptionalType', 'canConvertFromTo', 'original', 'shadowed',
+  'extractNonVoidFromOptionalType', 'typeForBinaryOperation',
+  'typeForArithmeticUnaryOperation', 'merge', 'clearMergeCache',
+  'scopedType', 'memberType', 'elementType', 'iteratorPointer', 'convert',
+  'adjustTrackedType', 'generalizeType', 'memberEnumType', 'checkEnums',
+  'lengthProperty', 'registerContentForName'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's QQmlJSTypeResolver that
+  Python can read are attributes, 8 in all: 'm_jsGlobalObjectContent',
+  'm_objectsById', 'm_imports', 'm_signalHandlers', 'm_seenModuleQualifiers',
+  'm_parentMode', 'm_cloneMode', 'm_logger'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,10 +182,6 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     QQmlJSScope::ConstPtr &scope, const QString &name,
     QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
     which has no cute class yet.
-  - Qt's 'const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
-    &QQmlJSTypeResolver::signalHandlers() const': gives
-    'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>', which has no
-    cute class yet.
   - Qt's 'bool QQmlJSTypeResolver::isPrimitive(const QQmlJSScope::ConstPtr
     &type) const': names 'QQmlJSScope::ConstPtr', which has no cute class
     yet.
@@ -308,13 +305,12 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     'operationType', 'originalContainedType', 'parentScope',
     'qObjectListType', 'qObjectType', 'qQmlScriptStringType',
     'qmlPropertyMapType', 'realType', 'regexpType', 'resolveParentProperty',
-    'returnType', 'scopeForLocation', 'selectConstructor', 'signalHandlers',
-    'sizeType', 'storedType', 'stringListType', 'stringType',
-    'syntheticType', 'timeType', 'typeForConst', 'typeForId', 'typeForName',
-    'typeFromAST', 'uint16Type', 'uint32Type', 'uint64Type', 'uint8Type',
-    'urlType', 'varType', 'variantListType', 'variantMapType', 'voidType',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'returnType', 'scopeForLocation', 'selectConstructor', 'sizeType',
+    'storedType', 'stringListType', 'stringType', 'syntheticType',
+    'timeType', 'typeForConst', 'typeForId', 'typeForName', 'typeFromAST',
+    'uint16Type', 'uint32Type', 'uint64Type', 'uint8Type', 'urlType',
+    'varType', 'variantListType', 'variantMapType', 'voidType', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJSTypeResolver, each a class in here as
@@ -393,6 +389,7 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   m_jsGlobalObjectContent = Field()
   m_objectsById = Field()
   m_imports = Field()
+  m_signalHandlers = Field()
   m_seenModuleQualifiers = Field()
   m_parentMode = Field()
   m_cloneMode = Field()
@@ -448,6 +445,25 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     #      QQmlJSTypeResolver::m_imports
     address = self.uglySide.call('ritual_get_18QQmlJSTypeResolver9m_imports')
     return QQmlJSImporter.ImportedTypes._cuteInside(address, self)
+
+  @m_signalHandlers.GET
+  def _getM_signalHandlers(
+      self,
+  ) -> QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]:
+    """
+    Reads Qt's data member 'QHash<QQmlJS::SourceLocation,
+    QQmlJSMetaSignalHandler> QQmlJSTypeResolver::m_signalHandlers' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlJSTypeResolver. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QQmlJS::SourceLocation,
+    #      QQmlJSMetaSignalHandler> QQmlJSTypeResolver::m_signalHandlers
+    address = self.uglySide.call(
+        'ritual_get_18QQmlJSTypeResolver16m_signalHandlers',
+    )
+    from . import QQmlJSMetaSignalHandler
+    return QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]._cuteInside(address, self)
 
   @m_seenModuleQualifiers.GET
   def _getM_seenModuleQualifiers(self) -> QStringList:
@@ -681,6 +697,30 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK18QQmlJSTypeResolver20canAddressValueTypesEv',
     )
+
+  def signalHandlers(
+      self,
+  ) -> QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]:
+    """
+    Calls Qt's 'const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
+    &QQmlJSTypeResolver::signalHandlers() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljstyperesolver.html#signalHandlers
+
+    Returns
+    -------
+
+    QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
+    #      &QQmlJSTypeResolver::signalHandlers() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QQmlJSTypeResolver14signalHandlersEv',
+    )
+    from . import QQmlJSMetaSignalHandler
+    return QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]._cuteOwning(address)
 
   @overload(QQmlJSRegisterContent)
   def isPrimitive(self, type: QQmlJSRegisterContent) -> bool:
@@ -1615,6 +1655,29 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
         'ritual_set_18QQmlJSTypeResolver9m_imports', self._valueOf(value),
     )
 
+  @m_signalHandlers.SET
+  def _setM_signalHandlers(
+      self,
+      value: QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQmlJS::SourceLocation,
+    QQmlJSMetaSignalHandler> QQmlJSTypeResolver::m_signalHandlers'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaSignalHandler
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler](value)
+    if not isinstance(value, QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler]):
+      raise TypeException(
+          'm_signalHandlers', value, QHash[QQmlJS.SourceLocation, QQmlJSMetaSignalHandler])
+    #  writes the data member QHash<QQmlJS::SourceLocation,
+    #      QQmlJSMetaSignalHandler> QQmlJSTypeResolver::m_signalHandlers
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver16m_signalHandlers',
+        self._valueOf(value),
+    )
+
   @m_seenModuleQualifiers.SET
   def _setM_seenModuleQualifiers(self, value: QStringList) -> None:
     """
@@ -1749,7 +1812,8 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     #  QQmlJSTypeResolver::QQmlJSTypeResolver(QQmlJSImporter *importer)
     self._noteCreation(QQmlJSTypeResolver, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN18QQmlJSTypeResolverC1EP14QQmlJSImporter',
-        self._addressOf(importer)))
+        self._addressOf(importer),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2504,21 +2568,6 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
         "QQmlJSScope::ConstPtr &type, const QQmlJSScope::ConstPtr "
         "&argument, bool *isExtension) const': names "
         "'QQmlJSScope::ConstPtr', which has no cute class yet.")
-
-  @staticmethod
-  def signalHandlers(*__, **_) -> Never:
-    """
-    Qt's 'const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>
-    &QQmlJSTypeResolver::signalHandlers() const': gives
-    'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSTypeResolver.signalHandlers' has no cute function yet. Qt's "
-        "'const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> "
-        "&QQmlJSTypeResolver::signalHandlers() const': gives "
-        "'QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>', which "
-        "has no cute class yet.")
 
   @staticmethod
   def sizeType(*__, **_) -> Never:

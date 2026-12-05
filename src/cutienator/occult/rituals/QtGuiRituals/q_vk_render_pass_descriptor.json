@@ -80,6 +80,12 @@
     ],
     "ritual_own_ZNK23QVkRenderPassDescriptor12isCompatibleEPK24QRhiRenderPassDescriptor": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZNK23QVkRenderPassDescriptor16serializedFormatEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK23QVkRenderPassDescriptor16serializedFormatEv": [
+      "address", "address"
     ]
   }
 }

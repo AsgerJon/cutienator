@@ -126,7 +126,8 @@ class QQmlFileSelector(QObject):
     #  QString QQmlFileSelector::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN16QQmlFileSelector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQmlEngine)
@@ -154,7 +155,8 @@ class QQmlFileSelector(QObject):
     #  QQmlFileSelector *QQmlFileSelector::get(QQmlEngine *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN16QQmlFileSelector3getEP10QQmlEngine',
-        CuteMixin._addressOf(engine))
+        CuteMixin._addressOf(engine),
+    )
     return QQmlFileSelector._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,7 +316,8 @@ class QQmlFileSelector(QObject):
     #      *parent)
     self._noteCreation(QQmlFileSelector, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN16QQmlFileSelectorC1EP10QQmlEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject')))
+        self._addressOf(engine), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

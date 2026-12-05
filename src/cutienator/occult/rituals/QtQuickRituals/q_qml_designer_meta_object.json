@@ -37,6 +37,12 @@
     ],
     "ritual_drop_QQmlDesignerMetaObject__QQmlPropertyCache_Ptr": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QQmlDesignerMetaObject12openMetaCallEP7QObjectN11QMetaObject4CallEiPPv": [
+      "int", "address", "address", "int", "int", "address"
+    ],
+    "ritual_ZN22QQmlDesignerMetaObject8setValueEiRK8QVariant": [
+      "nothing", "address", "int", "address"
     ]
   }
 }

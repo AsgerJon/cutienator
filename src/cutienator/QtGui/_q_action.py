@@ -1424,7 +1424,7 @@ class QAction(QObject):
 #  Qt's 'QList<QAction *>': the list of QAction, which 'QList[QAction]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QAction.
-QList.createKind(
+QList.createSpecialization(
     QAction, 'address',
     make='ritual_list_make_QAction_ptr',
     add='ritual_list_add_QAction_ptr',
@@ -1437,7 +1437,7 @@ QList.createKind(
 #  Qt's 'QHash<QString, QAction *>': the QHash from text to QAction, which
 #  'QHash[str, QAction]' gives. It is completed here, in the file of the
 #  class of its values.
-QHash.createKind(
+QHash.createSpecialization(
     str, QAction, 'address',
     make='ritual_map_make_QHash_QString_QAction_ptr',
     put='ritual_map_put_QHash_QString_QAction_ptr',

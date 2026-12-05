@@ -125,7 +125,8 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN24QWaylandQuickItemPrivate3getEPK17QWaylandQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     return QWaylandQuickItemPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,7 +725,8 @@ class QWaylandQuickItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandQuickItemPrivate::QWaylandQuickItemPrivate()
     self._noteCreation(QWaylandQuickItemPrivate, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN24QWaylandQuickItemPrivateC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN24QWaylandQuickItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

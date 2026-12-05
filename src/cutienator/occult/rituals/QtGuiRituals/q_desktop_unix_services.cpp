@@ -756,3 +756,72 @@ void ritual_set_20QDesktopUnixServices37m_hasScreenshotPortalWithColorPicking(
 }
 
 #endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+#if QT_CONFIG(multiprocess)
+//  bool QDesktopUnixServices::launchProcess(LaunchType type, const QUrl
+//      &url, const QString &xdgActivationToken)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QDesktopUnixServices13launchProcessENS_10LaunchTypeERK4QUrlRK7QString(
+    QDesktopUnixServices *self,
+    QDesktopUnixServices::LaunchType type,
+    const QUrl *url,
+    const QString *xdgActivationToken) {
+  return self->launchProcess(type, *url, *xdgActivationToken);
+}
+#endif  // QT_CONFIG(multiprocess)
+
+#if QT_CONFIG(multiprocess)
+//  bool QDesktopUnixServices::openDocumentWithoutPortal(const QUrl &url,
+//      const QString &xdgActivationToken)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QDesktopUnixServices25openDocumentWithoutPortalERK4QUrlRK7QString(
+    QDesktopUnixServices *self,
+    const QUrl *url,
+    const QString *xdgActivationToken) {
+  return self->openDocumentWithoutPortal(*url, *xdgActivationToken);
+}
+#endif  // QT_CONFIG(multiprocess)
+
+#if QT_CONFIG(multiprocess)
+//  bool QDesktopUnixServices::openDocumentWithPortal(const QUrl &url, const
+//      QString &xdgActivationToken)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QDesktopUnixServices22openDocumentWithPortalERK4QUrlRK7QString(
+    QDesktopUnixServices *self,
+    const QUrl *url,
+    const QString *xdgActivationToken) {
+  return self->openDocumentWithPortal(*url, *xdgActivationToken);
+}
+#endif  // QT_CONFIG(multiprocess)
+
+#if QT_CONFIG(multiprocess)
+//  bool QDesktopUnixServices::openUrlWithoutPortal(const QUrl &url, const
+//      QString &xdgActivationToken)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QDesktopUnixServices20openUrlWithoutPortalERK4QUrlRK7QString(
+    QDesktopUnixServices *self,
+    const QUrl *url,
+    const QString *xdgActivationToken) {
+  return self->openUrlWithoutPortal(*url, *xdgActivationToken);
+}
+#endif  // QT_CONFIG(multiprocess)
+
+#if QT_CONFIG(multiprocess)
+//  bool QDesktopUnixServices::openUrlWithPortal(const QUrl &url, const
+//      QString &xdgActivationToken)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QDesktopUnixServices17openUrlWithPortalERK4QUrlRK7QString(
+    QDesktopUnixServices *self,
+    const QUrl *url,
+    const QString *xdgActivationToken) {
+  return self->openUrlWithPortal(*url, *xdgActivationToken);
+}
+#endif  // QT_CONFIG(multiprocess)
+
+#endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

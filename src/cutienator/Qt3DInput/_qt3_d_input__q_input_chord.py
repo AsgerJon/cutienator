@@ -123,7 +123,8 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
     #      n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput11QInputChord2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,7 +261,8 @@ class QInputChord(Qt3DInput.QAbstractActionInput):
     #  Qt3DInput::QInputChord::QInputChord(Qt3DCore::QNode *parent)
     self._noteCreation(QInputChord, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput11QInputChordC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

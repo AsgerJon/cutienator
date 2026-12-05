@@ -150,7 +150,8 @@ class QQuickShaderEffectMesh(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QQuickShaderEffectMesh2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

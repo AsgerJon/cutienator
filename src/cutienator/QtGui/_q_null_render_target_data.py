@@ -243,7 +243,8 @@ class QNullRenderTargetData(CuteMixin, metaclass=MetaCute):
     #  QNullRenderTargetData::QNullRenderTargetData(QRhiImplementation *a0)
     self._noteCreation(QNullRenderTargetData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QNullRenderTargetDataC1EP18QRhiImplementation',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNullRenderTargetData) -> None:
@@ -266,7 +267,8 @@ class QNullRenderTargetData(CuteMixin, metaclass=MetaCute):
     #      QNullRenderTargetData &other)
     self._noteCreation(QNullRenderTargetData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QNullRenderTargetDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -326,7 +326,9 @@ class QZipWriter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QZipWriter, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QZipWriterC1ERK7QString6QFlagsIN13QIODeviceBase12OpenMo'
-        'deFlagEE', fileName, mode.value))
+        'deFlagEE',
+        fileName, mode.value,
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -347,7 +349,8 @@ class QZipWriter(CuteMixin, metaclass=MetaCute):
     #  QZipWriter::QZipWriter(QIODevice *device)
     self._noteCreation(QZipWriter, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QZipWriterC1EP9QIODevice',
-        self._addressOf(device)))
+        self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

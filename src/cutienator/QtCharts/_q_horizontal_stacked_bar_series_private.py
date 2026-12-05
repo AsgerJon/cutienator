@@ -150,7 +150,9 @@ class QHorizontalStackedBarSeriesPrivate(QAbstractBarSeriesPrivate):
         QHorizontalStackedBarSeriesPrivate, lambda: Rituals.callFrom(
             'QtCharts',
             'ritual_ZN34QHorizontalStackedBarSeriesPrivateC1EP27QHorizontal'
-            'StackedBarSeries', self._addressOf(q)))
+            'StackedBarSeries',
+            self._addressOf(q),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

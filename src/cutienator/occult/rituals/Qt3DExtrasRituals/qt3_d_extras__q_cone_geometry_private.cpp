@@ -675,3 +675,30 @@ void ritual_set_10Qt3DExtras20QConeGeometryPrivate13m_indexBuffer(
     Qt3DCore::QBuffer *value) {
   self->m_indexBuffer = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+
+//  void Qt3DExtras::QConeGeometryPrivate::init()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DExtras20QConeGeometryPrivate4initEv(
+    Qt3DExtras::QConeGeometryPrivate *self) {
+  self->init();
+}
+
+//  QByteArray Qt3DExtras::QConeGeometryPrivate::generateVertexData() const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZNK10Qt3DExtras20QConeGeometryPrivate18generateVertexDataEv(
+    const Qt3DExtras::QConeGeometryPrivate *self) {
+  return new QByteArray(self->generateVertexData());
+}
+
+//  QByteArray Qt3DExtras::QConeGeometryPrivate::generateIndexData() const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZNK10Qt3DExtras20QConeGeometryPrivate17generateIndexDataEv(
+    const Qt3DExtras::QConeGeometryPrivate *self) {
+  return new QByteArray(self->generateIndexData());
+}

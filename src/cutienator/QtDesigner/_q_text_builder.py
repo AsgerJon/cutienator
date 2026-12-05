@@ -260,7 +260,8 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBuilder::QTextBuilder()
     self._noteCreation(QTextBuilder, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN12QTextBuilderC1Ev'))
+        'QtDesigner', 'ritual_ZN12QTextBuilderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextBuilder) -> None:
@@ -279,8 +280,8 @@ class QTextBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBuilder::QTextBuilder(const QTextBuilder &other)
     self._noteCreation(QTextBuilder, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN12QTextBuilderC1ERKS_',
-        self._valueOf(other)))
+        'QtDesigner', 'ritual_ZN12QTextBuilderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

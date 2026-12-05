@@ -74,6 +74,14 @@
     "ritual_get_19QNfcTagType4NdefFsm10m_ndefData": ["address", "address"],
     "ritual_set_19QNfcTagType4NdefFsm10m_ndefData": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm14m_currentState": ["int", "address"],
+    "ritual_set_19QNfcTagType4NdefFsm14m_currentState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QNfcTagType4NdefFsm13m_targetState": ["int", "address"],
+    "ritual_set_19QNfcTagType4NdefFsm13m_targetState": [
+      "nothing", "address", "int"
     ]
   }
 }

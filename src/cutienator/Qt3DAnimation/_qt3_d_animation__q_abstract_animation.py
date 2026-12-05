@@ -141,7 +141,8 @@ class QAbstractAnimation(QObject):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAbstractAnimation2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,8 +372,9 @@ class QAbstractAnimation(QObject):
     self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAbstractAnimationC1ERNS_25QAbstractAnim'
-        'ationPrivateEP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'ationPrivateEP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,7 +490,7 @@ class QAbstractAnimation(QObject):
 #  Qt3DAnimation::QAbstractAnimation, which 'QList[QAbstractAnimation]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Qt3DAnimation::QAbstractAnimation.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAnimation, 'address',
     make='ritual_list_make_Qt3DAnimation__QAbstractAnimation_ptr',
     add='ritual_list_add_Qt3DAnimation__QAbstractAnimation_ptr',

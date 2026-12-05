@@ -128,7 +128,8 @@ class SkeletonManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::SkeletonManager::SkeletonManager()
     self._noteCreation(SkeletonManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15SkeletonManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15SkeletonManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,7 +127,8 @@ class QEventFilterService(Qt3DCore.QAbstractServiceProvider):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore19QEventFilterService2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,7 +205,8 @@ class QEventFilterService(Qt3DCore.QAbstractServiceProvider):
     """
     #  Qt3DCore::QEventFilterService::QEventFilterService()
     self._noteCreation(QEventFilterService, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore19QEventFilterServiceC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore19QEventFilterServiceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

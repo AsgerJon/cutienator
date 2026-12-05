@@ -308,7 +308,8 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
     """
     #  BarItemHolder::BarItemHolder()
     self._noteCreation(BarItemHolder, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN13BarItemHolderC1Ev'))
+        'QtGraphs', 'ritual_ZN13BarItemHolderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BarItemHolder) -> None:
@@ -327,7 +328,8 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
     """
     #  BarItemHolder::BarItemHolder(const BarItemHolder &other)
     self._noteCreation(BarItemHolder, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN13BarItemHolderC1ERKS_', self._valueOf(other)))
+        'QtGraphs', 'ritual_ZN13BarItemHolderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +355,7 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<BarItemHolder *>': the list of BarItemHolder, which
 #  'QList[BarItemHolder]' gives. It is made here, so that there is one as
 #  soon as there can be a BarItemHolder.
-QList.createKind(
+QList.createSpecialization(
     BarItemHolder, 'address',
     make='ritual_list_make_BarItemHolder_ptr',
     add='ritual_list_add_BarItemHolder_ptr',

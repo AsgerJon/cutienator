@@ -239,7 +239,8 @@ class DeclarativeChart(QQuickItem):
     #  QString DeclarativeChart::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN16DeclarativeChart2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QAbstractAxis)
@@ -275,7 +276,9 @@ class DeclarativeChart(QQuickItem):
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN16DeclarativeChart14axesAppendFuncEP16QQmlListPropertyI13'
-        'QAbstractAxisEPS1_', list, CuteMixin._addressOf(element))
+        'QAbstractAxisEPS1_',
+        list, CuteMixin._addressOf(element),
+    )
 
   @staticmethod
   @overload(int)
@@ -302,7 +305,9 @@ class DeclarativeChart(QQuickItem):
     return Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN16DeclarativeChart13axesCountFuncEP16QQmlListPropertyI13Q'
-        'AbstractAxisE', list)
+        'AbstractAxisE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -339,7 +344,9 @@ class DeclarativeChart(QQuickItem):
     address = Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN16DeclarativeChart10axesAtFuncEP16QQmlListPropertyI13QAbs'
-        'tractAxisEx', list, index)
+        'tractAxisEx',
+        list, index,
+    )
     from ..QtCharts import QAbstractAxis
     return QAbstractAxis._cuteAt(address)
 
@@ -367,7 +374,9 @@ class DeclarativeChart(QQuickItem):
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN16DeclarativeChart13axesClearFuncEP16QQmlListPropertyI13Q'
-        'AbstractAxisE', list)
+        'AbstractAxisE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1454,7 +1463,8 @@ class DeclarativeChart(QQuickItem):
     #  DeclarativeChart::DeclarativeChart(QQuickItem *parent)
     self._noteCreation(DeclarativeChart, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN16DeclarativeChartC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QChart.ChartType, QQuickItem)
   @overload(QChart.ChartType, NoneType)
@@ -1486,7 +1496,8 @@ class DeclarativeChart(QQuickItem):
     self._noteCreation(DeclarativeChart, lambda: Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN16DeclarativeChartC1EN6QChart9ChartTypeEP10QQuickItem',
-        type.value, self._addressOf(parent)))
+        type.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -103,7 +103,8 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QGraphicsLayout31setInstantInvalidatePropagationEb',
-        enable)
+        enable,
+    )
 
   @staticmethod
   def instantInvalidatePropagation() -> bool:
@@ -116,7 +117,8 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     #  bool QGraphicsLayout::instantInvalidatePropagation()
     return Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN15QGraphicsLayout28instantInvalidatePropagationEv')
+        'ritual_ZN15QGraphicsLayout28instantInvalidatePropagationEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,7 +308,8 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     #  QGraphicsLayout::QGraphicsLayout(QGraphicsLayoutItem *parent)
     self._noteCreation(QGraphicsLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QGraphicsLayoutC1EP19QGraphicsLayoutItem',
-        self._addressOf(parent, 'QGraphicsLayoutItem')))
+        self._addressOf(parent, 'QGraphicsLayoutItem'),
+    ))
 
   @overload(QGraphicsLayoutPrivate, QGraphicsLayoutItem)
   @overload(QGraphicsLayoutPrivate, NoneType)
@@ -339,8 +342,9 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     self._noteCreation(QGraphicsLayout, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QGraphicsLayoutC1ER22QGraphicsLayoutPrivateP19QGraphics'
-        'LayoutItem', self._addressOf(dd),
-        self._addressOf(parent, 'QGraphicsLayoutItem')))
+        'LayoutItem',
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsLayoutItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

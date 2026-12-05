@@ -484,9 +484,10 @@ class QSvgPattern(QSvgStructureNode):
     self._noteCreation(QSvgPattern, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN11QSvgPatternC1EP8QSvgNode9QSvgRectF6QRectFN5QtSvg9UnitTy'
-        'pesE10QTransform', self._addressOf(parent), self._valueOf(bounds),
-        self._valueOf(viewBox), contentUnits.value,
-        self._valueOf(transform)))
+        'pesE10QTransform',
+        self._addressOf(parent), self._valueOf(bounds),
+        self._valueOf(viewBox), contentUnits.value, self._valueOf(transform),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

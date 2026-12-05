@@ -58,8 +58,8 @@ class QSSGAssetImportManager(QObject):
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'importFile',
   'getOptionsForFile', 'getImporterPluginInfos'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QSSGAssetImportManager
-  that Python can read are attributes, 1 in all: 'm_extensionsMap'; see the
-  section 'NAMESPACE'.
+  that Python can read are attributes, 2 in all: 'm_assetImporters',
+  'm_extensionsMap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,15 +71,11 @@ class QSSGAssetImportManager(QObject):
   - Qt's 'QSSGAssetImportManager::~QSSGAssetImportManager()': the destructor:
     Python never removes a C++ QSSGAssetImportManager.
   - Qt's 'PluginOptionMaps QSSGAssetImportManager::getAllOptions() const':
-    gives a map to 'QJsonObject', whose class has no rituals of that map, so
-    its cute class makes no kind of map of it.
+    gives a map of 'QHash<QString, QJsonObject>', whose class has no rituals
+    of that map, so its cute class makes no kind of map of it.
   - Qt's 'QHash<QString, QStringList>
     QSSGAssetImportManager::getSupportedExtensions() const': gives a type
     Python has no way to take yet.
-  - Qt's 'reads the data member QVector<QSSGAssetImporter *>
-    QSSGAssetImportManager::m_assetImporters': a list of 'QSSGAssetImporter',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
 
   What has no ritual
   ------------------
@@ -165,7 +161,8 @@ class QSSGAssetImportManager(QObject):
     return Rituals.callFrom(
         'QtQuick3DAssetImport',
         'ritual_ZN22QSSGAssetImportManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +187,7 @@ class QSSGAssetImportManager(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_assetImporters = Field()
   m_extensionsMap = Field()
 
   #  Virtual Variables
@@ -197,6 +195,22 @@ class QSSGAssetImportManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_assetImporters.GET
+  def _getM_assetImporters(self) -> QList[QSSGAssetImporter]:
+    """
+    Reads Qt's data member 'QVector<QSSGAssetImporter *>
+    QSSGAssetImportManager::m_assetImporters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGAssetImportManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGAssetImporter *>
+    #      QSSGAssetImportManager::m_assetImporters
+    address = self.uglySide.call(
+        'ritual_get_22QSSGAssetImportManager16m_assetImporters',
+    )
+    from . import QSSGAssetImporter
+    return QList[QSSGAssetImporter]._cuteInside(address, self)
 
   @m_extensionsMap.GET
   def _getM_extensionsMap(self) -> QMap[str, QSSGAssetImporter]:
@@ -262,6 +276,26 @@ class QSSGAssetImportManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_assetImporters.SET
+  def _setM_assetImporters(self, value: QList[QSSGAssetImporter]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGAssetImporter *>
+    QSSGAssetImportManager::m_assetImporters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGAssetImporter
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGAssetImporter](value)
+    if not isinstance(value, QList[QSSGAssetImporter]):
+      raise TypeException(
+          'm_assetImporters', value, QList[QSSGAssetImporter])
+    #  writes the data member QVector<QSSGAssetImporter *>
+    #      QSSGAssetImportManager::m_assetImporters
+    self.uglySide.call(
+        'ritual_set_22QSSGAssetImportManager16m_assetImporters',
+        self._valueOf(value),
+    )
+
   @m_extensionsMap.SET
   def _setM_extensionsMap(self, value: QMap[str, QSSGAssetImporter]) -> None:
     """
@@ -317,7 +351,8 @@ class QSSGAssetImportManager(QObject):
     self._noteCreation(QSSGAssetImportManager, lambda: Rituals.callFrom(
         'QtQuick3DAssetImport',
         'ritual_ZN22QSSGAssetImportManagerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -579,14 +614,15 @@ class QSSGAssetImportManager(QObject):
   def getAllOptions(*__, **_) -> Never:
     """
     Qt's 'PluginOptionMaps QSSGAssetImportManager::getAllOptions() const':
-    gives a map to 'QJsonObject', whose class has no rituals of that map, so
-    its cute class makes no kind of map of it.
+    gives a map of 'QHash<QString, QJsonObject>', whose class has no rituals
+    of that map, so its cute class makes no kind of map of it.
     """
     raise NotImplementedError(
         "'QSSGAssetImportManager.getAllOptions' has no cute function yet. "
         "Qt's 'PluginOptionMaps QSSGAssetImportManager::getAllOptions() "
-        "const': gives a map to 'QJsonObject', whose class has no rituals "
-        "of that map, so its cute class makes no kind of map of it.")
+        "const': gives a map of 'QHash<QString, QJsonObject>', whose class "
+        "has no rituals of that map, so its cute class makes no kind of map "
+        "of it.")
 
   @staticmethod
   def getSupportedExtensions(*__, **_) -> Never:

@@ -160,3 +160,27 @@ void ritual_set_14QSvgStyleState16offsetRotateType(
     QtSvg::OffsetRotateType value) {
   self->offsetRotateType = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qpainterpath.h>
+
+//  reads the data member std::optional<QPainterPath>
+//      QSvgStyleState::offsetPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_14QSvgStyleState10offsetPath(QSvgStyleState *self) {
+  return [](std::optional<QPainterPath> given) -> QPainterPath * {
+    return given ? new QPainterPath(std::move(*given)) : nullptr;
+  }(self->offsetPath);
+}
+
+//  writes the data member std::optional<QPainterPath>
+//      QSvgStyleState::offsetPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSvgStyleState10offsetPath(
+    QSvgStyleState *self,
+    const QPainterPath *value) {
+  self->offsetPath = value ? std::optional<QPainterPath>(*value) : std::optional<QPainterPath>();
+}

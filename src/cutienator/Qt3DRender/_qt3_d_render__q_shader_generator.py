@@ -250,7 +250,8 @@ class QShaderGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderGenerator::QShaderGenerator()
     self._noteCreation(QShaderGenerator, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender16QShaderGeneratorC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QShaderGeneratorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderGenerator) -> None:
@@ -273,7 +274,8 @@ class QShaderGenerator(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QShaderGenerator &other)
     self._noteCreation(QShaderGenerator, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender16QShaderGeneratorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

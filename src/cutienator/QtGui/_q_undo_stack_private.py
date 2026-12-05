@@ -246,7 +246,8 @@ class QUndoStackPrivate(QObjectPrivate):
       #  bool operator==(const ActionState &lhs, const ActionState &rhs)
       return Rituals.callFrom(
           'QtGui', 'ritual_ZeqRKN17QUndoStackPrivate11ActionStateES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -276,7 +277,8 @@ class QUndoStackPrivate(QObjectPrivate):
       #  bool operator!=(const ActionState &lhs, const ActionState &rhs)
       return Rituals.callFrom(
           'QtGui', 'ritual_ZneRKN17QUndoStackPrivate11ActionStateES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -304,7 +306,8 @@ class QUndoStackPrivate(QObjectPrivate):
       #  QUndoStackPrivate::ActionState::ActionState()
       self._noteCreation(
           QUndoStackPrivate.ActionState, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN17QUndoStackPrivate11ActionStateC1Ev'))
+              'QtGui', 'ritual_ZN17QUndoStackPrivate11ActionStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QUndoStackPrivate.ActionState) -> None:
@@ -329,7 +332,8 @@ class QUndoStackPrivate(QObjectPrivate):
       self._noteCreation(
           QUndoStackPrivate.ActionState, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN17QUndoStackPrivate11ActionStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,7 +396,9 @@ class QUndoStackPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QUndoStackPrivate15setPrefixedTextEP7QActionRK7QStringS'
-        '4_S4_', CuteMixin._addressOf(action), prefix, defaultText, text)
+        '4_S4_',
+        CuteMixin._addressOf(action), prefix, defaultText, text,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -689,7 +695,8 @@ class QUndoStackPrivate(QObjectPrivate):
     """
     #  QUndoStackPrivate::QUndoStackPrivate()
     self._noteCreation(QUndoStackPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QUndoStackPrivateC1Ev'))
+        'QtGui', 'ritual_ZN17QUndoStackPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

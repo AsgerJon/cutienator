@@ -308,7 +308,8 @@ class QPlaceSearchResultPrivate(QSharedData):
     """
     #  QPlaceSearchResultPrivate::QPlaceSearchResultPrivate()
     self._noteCreation(QPlaceSearchResultPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN25QPlaceSearchResultPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN25QPlaceSearchResultPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceSearchResultPrivate) -> None:
@@ -331,7 +332,8 @@ class QPlaceSearchResultPrivate(QSharedData):
     #      QPlaceSearchResultPrivate &other)
     self._noteCreation(QPlaceSearchResultPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN25QPlaceSearchResultPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

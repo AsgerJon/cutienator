@@ -19,19 +19,13 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QHash, QSharedData
+from . import QGeoPositionInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QGeoPositionInfo
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QGeoPositionInfo = WAIT['QGeoPositionInfo']
 
 
 class QGeoPositionInfoPrivate(QSharedData):
@@ -52,8 +46,8 @@ class QGeoPositionInfoPrivate(QSharedData):
   Every function of Qt's QGeoPositionInfoPrivate that has a ritual and that
   Python can call so far, 2 names in all: '__eq__', 'get'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGeoPositionInfoPrivate that Python can read are attributes, 2 in all:
-  'timestamp', 'coord'; see the section 'NAMESPACE'.
+  QGeoPositionInfoPrivate that Python can read are attributes, 3 in all:
+  'timestamp', 'coord', 'doubleAttribs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,7 +102,8 @@ class QGeoPositionInfoPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN23QGeoPositionInfoPrivate3getERK16QGeoPositionInfo',
-        CuteMixin._valueOf(info))
+        CuteMixin._valueOf(info),
+    )
     return QGeoPositionInfoPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +131,7 @@ class QGeoPositionInfoPrivate(QSharedData):
   #  changed has no function writing it, and writing it is refused.
   timestamp = Field()
   coord = Field()
+  doubleAttribs = Field()
 
   #  Virtual Variables
 
@@ -173,6 +169,21 @@ class QGeoPositionInfoPrivate(QSharedData):
     from . import QGeoCoordinate
     return QGeoCoordinate._cuteInside(address, self)
 
+  @doubleAttribs.GET
+  def _getDoubleAttribs(self) -> QHash[QGeoPositionInfo.Attribute, float]:
+    """
+    Reads Qt's data member 'QHash<QGeoPositionInfo::Attribute, qreal>
+    QGeoPositionInfoPrivate::doubleAttribs' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoPositionInfoPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGeoPositionInfo::Attribute, qreal>
+    #      QGeoPositionInfoPrivate::doubleAttribs
+    address = self.uglySide.call(
+        'ritual_get_23QGeoPositionInfoPrivate13doubleAttribs',
+    )
+    return QHash[QGeoPositionInfo.Attribute, float]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,6 +215,28 @@ class QGeoPositionInfoPrivate(QSharedData):
     #  writes the data member QGeoCoordinate QGeoPositionInfoPrivate::coord
     self.uglySide.call(
         'ritual_set_23QGeoPositionInfoPrivate5coord', self._valueOf(value),
+    )
+
+  @doubleAttribs.SET
+  def _setDoubleAttribs(
+      self,
+      value: QHash[QGeoPositionInfo.Attribute, float],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGeoPositionInfo::Attribute, qreal>
+    QGeoPositionInfoPrivate::doubleAttribs'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGeoPositionInfo.Attribute, float](value)
+    if not isinstance(value, QHash[QGeoPositionInfo.Attribute, float]):
+      raise TypeException(
+          'doubleAttribs', value, QHash[QGeoPositionInfo.Attribute, float])
+    #  writes the data member QHash<QGeoPositionInfo::Attribute, qreal>
+    #      QGeoPositionInfoPrivate::doubleAttribs
+    self.uglySide.call(
+        'ritual_set_23QGeoPositionInfoPrivate13doubleAttribs',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,7 +306,8 @@ class QGeoPositionInfoPrivate(QSharedData):
     """
     #  QGeoPositionInfoPrivate::QGeoPositionInfoPrivate()
     self._noteCreation(QGeoPositionInfoPrivate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN23QGeoPositionInfoPrivateC1Ev'))
+        'QtPositioning', 'ritual_ZN23QGeoPositionInfoPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoPositionInfoPrivate) -> None:
@@ -296,7 +330,8 @@ class QGeoPositionInfoPrivate(QSharedData):
     #      QGeoPositionInfoPrivate &other)
     self._noteCreation(QGeoPositionInfoPrivate, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN23QGeoPositionInfoPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

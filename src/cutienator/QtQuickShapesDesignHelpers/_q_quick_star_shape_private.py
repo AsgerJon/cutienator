@@ -224,7 +224,8 @@ class QQuickStarShapePrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickStarShapePrivate::QQuickStarShapePrivate()
     self._noteCreation(QQuickStarShapePrivate, lambda: Rituals.callFrom(
         'QtQuickShapesDesignHelpers',
-        'ritual_ZN22QQuickStarShapePrivateC1Ev'))
+        'ritual_ZN22QQuickStarShapePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

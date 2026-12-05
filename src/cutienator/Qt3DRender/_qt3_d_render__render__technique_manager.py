@@ -112,7 +112,8 @@ class TechniqueManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::TechniqueManager::TechniqueManager()
     self._noteCreation(TechniqueManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16TechniqueManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16TechniqueManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

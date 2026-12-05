@@ -317,8 +317,9 @@ class KeyboardDeviceFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(KeyboardDeviceFunctor, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input21KeyboardDeviceFunctorC1EPNS_12QInputAsp'
-        'ectEPNS0_12InputHandlerE', self._addressOf(inputaspect),
-        self._addressOf(handler)))
+        'ectEPNS0_12InputHandlerE',
+        self._addressOf(inputaspect), self._addressOf(handler),
+    ))
 
   @overload(THIS)
   def __init__(self, other: KeyboardDeviceFunctor) -> None:
@@ -343,7 +344,8 @@ class KeyboardDeviceFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(KeyboardDeviceFunctor, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input21KeyboardDeviceFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

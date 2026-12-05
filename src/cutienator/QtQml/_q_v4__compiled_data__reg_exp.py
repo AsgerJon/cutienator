@@ -168,7 +168,8 @@ class RegExp(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::RegExp::RegExp()
     self._noteCreation(RegExp, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData6RegExpC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData6RegExpC1Ev',
+    ))
 
   @overload(int, int)
   def __init__(self, flags: int, stringIndex: int) -> None:
@@ -190,8 +191,9 @@ class RegExp(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::RegExp::RegExp(quint32 flags, quint32 stringIndex)
     self._noteCreation(RegExp, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData6RegExpC1Ejj', flags,
-        stringIndex))
+        'QtQml', 'ritual_ZN3QV412CompiledData6RegExpC1Ejj',
+        flags, stringIndex,
+    ))
 
   @overload(THIS)
   def __init__(self, other: RegExp) -> None:
@@ -213,7 +215,8 @@ class RegExp(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(RegExp, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData6RegExpC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +242,7 @@ class RegExp(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QV4::CompiledData::RegExp>': the list of
 #  QV4::CompiledData::RegExp, which 'QList[RegExp]' gives. It is made here,
 #  so that there is one as soon as there can be a QV4::CompiledData::RegExp.
-QList.createKind(
+QList.createSpecialization(
     RegExp, 'value',
     make='ritual_list_make_QV4__CompiledData__RegExp',
     add='ritual_list_add_QV4__CompiledData__RegExp',

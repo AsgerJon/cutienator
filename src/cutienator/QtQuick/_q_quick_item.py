@@ -4742,7 +4742,7 @@ class QQuickItem(QObject, QQmlParserStatus):
 #  Qt's 'QList<QQuickItem *>': the list of QQuickItem, which
 #  'QList[QQuickItem]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuickItem.
-QList.createKind(
+QList.createSpecialization(
     QQuickItem, 'address',
     make='ritual_list_make_QQuickItem_ptr',
     add='ritual_list_add_QQuickItem_ptr',
@@ -4755,7 +4755,7 @@ QList.createKind(
 #  Qt's 'QSet<QQuickItem *>': the set of QQuickItem, which 'QSet[QQuickItem]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QQuickItem.
-QSet.createKind(
+QSet.createSpecialization(
     QQuickItem, 'address',
     make='ritual_qset_make_QQuickItem_ptr',
     add='ritual_qset_add_QQuickItem_ptr',

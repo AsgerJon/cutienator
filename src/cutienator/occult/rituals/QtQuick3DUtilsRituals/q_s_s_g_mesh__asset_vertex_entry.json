@@ -33,6 +33,15 @@
     ],
     "ritual_set_8QSSGMesh16AssetVertexEntry13morphTargetId": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_list_make_QSSGMesh__AssetVertexEntry": ["address"],
+    "ritual_list_add_QSSGMesh__AssetVertexEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGMesh__AssetVertexEntry": ["long long", "address"],
+    "ritual_list_at_QSSGMesh__AssetVertexEntry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGMesh__AssetVertexEntry": ["nothing", "address"]
   }
 }

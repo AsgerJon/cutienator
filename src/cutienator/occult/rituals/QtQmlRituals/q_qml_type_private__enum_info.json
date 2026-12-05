@@ -33,6 +33,7 @@
     "ritual_get_15QQmlTypePrivate8EnumInfo6scoped": ["bool", "address"],
     "ritual_set_15QQmlTypePrivate8EnumInfo6scoped": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN15QQmlTypePrivate8EnumInfoD1Ev": ["nothing", "address"]
   }
 }

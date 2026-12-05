@@ -228,7 +228,8 @@ class QAnimationClipLoaderPrivate(Qt3DAnimation.QAbstractAnimationClipPrivate):
     #      QAnimationClipLoaderPrivate()
     self._noteCreation(QAnimationClipLoaderPrivate, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation27QAnimationClipLoaderPrivateC1Ev'))
+        'ritual_ZN13Qt3DAnimation27QAnimationClipLoaderPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -64,3 +64,30 @@ QOpenGLExtensionMatcher *ritual_ZN23QOpenGLExtensionMatcherC1ERKS_(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QSet<QByteArray>
+//      QOpenGLExtensionMatcher::m_extensions
+extern "C" Q_DECL_EXPORT
+QSet<QByteArray> *ritual_get_23QOpenGLExtensionMatcher12m_extensions(
+    QOpenGLExtensionMatcher *self) {
+  return &self->m_extensions;
+}
+
+//  writes the data member QSet<QByteArray>
+//      QOpenGLExtensionMatcher::m_extensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QOpenGLExtensionMatcher12m_extensions(
+    QOpenGLExtensionMatcher *self,
+    const QSet<QByteArray> *value) {
+  self->m_extensions = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

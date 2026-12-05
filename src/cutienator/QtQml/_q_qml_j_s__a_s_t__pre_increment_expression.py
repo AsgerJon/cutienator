@@ -264,7 +264,9 @@ class PreIncrementExpression(QQmlJS.AST.ExpressionNode):
     self._noteCreation(PreIncrementExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST22PreIncrementExpressionC1EPNS0_14ExpressionNo'
-        'deE', self._addressOf(pool), self._addressOf(e)))
+        'deE',
+        self._addressOf(pool), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

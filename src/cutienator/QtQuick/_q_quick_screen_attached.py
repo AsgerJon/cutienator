@@ -147,7 +147,8 @@ class QQuickScreenAttached(QQuickScreenInfo):
     #  QString QQuickScreenAttached::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickScreenAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +294,8 @@ class QQuickScreenAttached(QQuickScreenInfo):
     #  QQuickScreenAttached::QQuickScreenAttached(QObject *attachee)
     self._noteCreation(QQuickScreenAttached, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickScreenAttachedC1EP7QObject',
-        self._addressOf(attachee, 'QObject')))
+        self._addressOf(attachee, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

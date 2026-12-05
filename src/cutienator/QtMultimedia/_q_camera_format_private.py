@@ -112,7 +112,8 @@ class QCameraFormatPrivate(QSharedData):
     return QVideoFrameFormat.ColorRange(Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN20QCameraFormatPrivate13getColorRangeERK13QCameraFormat',
-        CuteMixin._valueOf(format)))
+        CuteMixin._valueOf(format),
+    ))
 
   @staticmethod
   @overload(QCameraFormat)
@@ -144,7 +145,8 @@ class QCameraFormatPrivate(QSharedData):
     return QVideoFrameFormat.ColorSpace(Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN20QCameraFormatPrivate13getColorSpaceERK13QCameraFormat',
-        CuteMixin._valueOf(format)))
+        CuteMixin._valueOf(format),
+    ))
 
   @staticmethod
   @overload(QCameraFormat)
@@ -174,7 +176,8 @@ class QCameraFormatPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN20QCameraFormatPrivate6handleERK13QCameraFormat',
-        CuteMixin._valueOf(format))
+        CuteMixin._valueOf(format),
+    )
     return QCameraFormatPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,7 +414,8 @@ class QCameraFormatPrivate(QSharedData):
     """
     #  QCameraFormatPrivate::QCameraFormatPrivate()
     self._noteCreation(QCameraFormatPrivate, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN20QCameraFormatPrivateC1Ev'))
+        'QtMultimedia', 'ritual_ZN20QCameraFormatPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCameraFormatPrivate) -> None:
@@ -434,7 +438,8 @@ class QCameraFormatPrivate(QSharedData):
     #      &other)
     self._noteCreation(QCameraFormatPrivate, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN20QCameraFormatPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

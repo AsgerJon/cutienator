@@ -208,7 +208,8 @@ class QBinaryJsonObject(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonObject::QBinaryJsonObject()
     self._noteCreation(QBinaryJsonObject, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN17QBinaryJsonObjectC1Ev'))
+        'QtCore5Compat', 'ritual_ZN17QBinaryJsonObjectC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

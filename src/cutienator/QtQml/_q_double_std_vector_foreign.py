@@ -159,7 +159,8 @@ class QDoubleStdVectorForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QDoubleStdVectorForeign::QDoubleStdVectorForeign()
     self._noteCreation(QDoubleStdVectorForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QDoubleStdVectorForeignC1Ev'))
+        'QtQml', 'ritual_ZN23QDoubleStdVectorForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDoubleStdVectorForeign) -> None:
@@ -182,7 +183,8 @@ class QDoubleStdVectorForeign(CuteMixin, metaclass=MetaCute):
     #      QDoubleStdVectorForeign &other)
     self._noteCreation(QDoubleStdVectorForeign, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN23QDoubleStdVectorForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

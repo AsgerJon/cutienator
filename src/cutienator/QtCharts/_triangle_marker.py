@@ -105,7 +105,8 @@ class TriangleMarker(CuteMixin, metaclass=MetaCute):
     """
     #  QPolygonF TriangleMarker::polygon(qreal x, qreal y, qreal w, qreal h)
     address = Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14TriangleMarker7polygonEdddd', x, y, w, h)
+        'QtCharts', 'ritual_ZN14TriangleMarker7polygonEdddd', x, y, w, h,
+    )
     from ..QtGui import QPolygonF
     return QPolygonF._cuteOwning(address)
 
@@ -184,8 +185,9 @@ class TriangleMarker(CuteMixin, metaclass=MetaCute):
     #  TriangleMarker::TriangleMarker(qreal x, qreal y, qreal w, qreal h,
     #      ScatterChartItem *parent)
     self._noteCreation(TriangleMarker, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14TriangleMarkerC1EddddP16ScatterChartItem', x,
-        y, w, h, self._addressOf(parent)))
+        'QtCharts', 'ritual_ZN14TriangleMarkerC1EddddP16ScatterChartItem',
+        x, y, w, h, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

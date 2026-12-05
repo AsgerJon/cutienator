@@ -91,7 +91,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QSysInfo::buildCpuArchitecture()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfo20buildCpuArchitectureEv')
+        'QtCore', 'ritual_ZN8QSysInfo20buildCpuArchitectureEv',
+    )
 
   @staticmethod
   def currentCpuArchitecture() -> str:
@@ -109,7 +110,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QSysInfo::currentCpuArchitecture()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfo22currentCpuArchitectureEv')
+        'QtCore', 'ritual_ZN8QSysInfo22currentCpuArchitectureEv',
+    )
 
   @staticmethod
   def buildAbi() -> str:
@@ -206,7 +208,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QSysInfo::prettyProductName()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfo17prettyProductNameEv')
+        'QtCore', 'ritual_ZN8QSysInfo17prettyProductNameEv',
+    )
 
   @staticmethod
   def machineHostName() -> str:
@@ -223,7 +226,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QSysInfo::machineHostName()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfo15machineHostNameEv')
+        'QtCore', 'ritual_ZN8QSysInfo15machineHostNameEv',
+    )
 
   @staticmethod
   def machineUniqueId() -> QByteArray:
@@ -240,7 +244,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QSysInfo::machineUniqueId()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfo15machineUniqueIdEv')
+        'QtCore', 'ritual_ZN8QSysInfo15machineUniqueIdEv',
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -259,7 +264,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QSysInfo::bootUniqueId()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfo12bootUniqueIdEv')
+        'QtCore', 'ritual_ZN8QSysInfo12bootUniqueIdEv',
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -324,7 +330,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QSysInfo::QSysInfo()
     self._noteCreation(QSysInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfoC1Ev'))
+        'QtCore', 'ritual_ZN8QSysInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSysInfo) -> None:
@@ -343,7 +350,8 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QSysInfo::QSysInfo(const QSysInfo &other)
     self._noteCreation(QSysInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QSysInfoC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN8QSysInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

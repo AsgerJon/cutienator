@@ -257,7 +257,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlJSUtils.AliasResolutionVisitor, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN11QQmlJSUtils22AliasResolutionVisitorC1Ev'))
+              'ritual_ZN11QQmlJSUtils22AliasResolutionVisitorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSUtils.AliasResolutionVisitor) -> None:
@@ -283,7 +284,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
           QQmlJSUtils.AliasResolutionVisitor, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN11QQmlJSUtils22AliasResolutionVisitorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,7 +459,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlJSUtils::ResolvedAlias::ResolvedAlias()
       self._noteCreation(QQmlJSUtils.ResolvedAlias, lambda: Rituals.callFrom(
-          'QtQmlCompiler', 'ritual_ZN11QQmlJSUtils13ResolvedAliasC1Ev'))
+          'QtQmlCompiler', 'ritual_ZN11QQmlJSUtils13ResolvedAliasC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSUtils.ResolvedAlias) -> None:
@@ -480,7 +483,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
       #      QQmlJSUtils::ResolvedAlias &other)
       self._noteCreation(QQmlJSUtils.ResolvedAlias, lambda: Rituals.callFrom(
           'QtQmlCompiler', 'ritual_ZN11QQmlJSUtils13ResolvedAliasC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -529,7 +533,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     #  QString QQmlJSUtils::constRefify(QString type)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN11QQmlJSUtils11constRefifyE7QString',
-        type)
+        type,
+    )
 
   @staticmethod
   @overload(QQmlJSMetaProperty, PropertyAccessor)
@@ -559,8 +564,9 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN11QQmlJSUtils34bindablePropertyHasDefaultAccessorERK18QQm'
-        'lJSMetaPropertyNS_16PropertyAccessorE', CuteMixin._valueOf(p),
-        accessor.value)
+        'lJSMetaPropertyNS_16PropertyAccessorE',
+        CuteMixin._valueOf(p), accessor.value,
+    )
 
   @staticmethod
   @overload(str, QStringList, str, WAIT['QQmlJS.SourceLocation'])
@@ -608,8 +614,10 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN11QQmlJSUtils10didYouMeanERK7QString5QListIS0_ES2_RKN6QQm'
-        'lJS14SourceLocationE', userInput, CuteMixin._valueOf(candidates),
-        filename, CuteMixin._valueOf(location))
+        'lJS14SourceLocationE',
+        userInput, CuteMixin._valueOf(candidates), filename,
+        CuteMixin._valueOf(location),
+    )
     if address is None:
       return None
     from . import QQmlJSFixSuggestion
@@ -646,7 +654,9 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN11QQmlJSUtils29resourceFilesFromBuildFoldersERK5QListI7QS'
-        'tringE', CuteMixin._valueOf(buildFolders))
+        'tringE',
+        CuteMixin._valueOf(buildFolders),
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -685,8 +695,9 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN11QQmlJSUtils26qmlSourcePathFromBuildPathEPK24QQmlJSResou'
-        'rceFileMapperRK7QString', CuteMixin._addressOf(mapper),
-        pathInBuildFolder)
+        'rceFileMapperRK7QString',
+        CuteMixin._addressOf(mapper), pathInBuildFolder,
+    )
 
   @staticmethod
   @overload(QQmlJSResourceFileMapper, str)
@@ -724,8 +735,9 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN11QQmlJSUtils26qmlBuildPathFromSourcePathEPK24QQmlJSResou'
-        'rceFileMapperRK7QString', CuteMixin._addressOf(mapper),
-        pathInBuildFolder)
+        'rceFileMapperRK7QString',
+        CuteMixin._addressOf(mapper), pathInBuildFolder,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -788,7 +800,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSUtils::QQmlJSUtils()
     self._noteCreation(QQmlJSUtils, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN11QQmlJSUtilsC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN11QQmlJSUtilsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSUtils) -> None:
@@ -808,7 +821,8 @@ class QQmlJSUtils(CuteMixin, metaclass=MetaCute):
     #  QQmlJSUtils::QQmlJSUtils(const QQmlJSUtils &other)
     self._noteCreation(QQmlJSUtils, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN11QQmlJSUtilsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

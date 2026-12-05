@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -149,7 +149,8 @@ class QAbstractSeries(QObject):
     #  QString QAbstractSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QAbstractSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,7 +413,8 @@ class QAbstractSeries(QObject):
     self._noteCreation(QAbstractSeries, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN15QAbstractSeriesC1ER22QAbstractSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -556,11 +558,28 @@ class QAbstractSeries(QObject):
 #  Qt's 'QList<QAbstractSeries *>': the list of QAbstractSeries, which
 #  'QList[QAbstractSeries]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstractSeries.
-QList.createKind(
+QList.createSpecialization(
     QAbstractSeries, 'address',
     make='ritual_list_make_QAbstractSeries_ptr',
     add='ritual_list_add_QAbstractSeries_ptr',
     size='ritual_list_size_QAbstractSeries_ptr',
     at='ritual_list_at_QAbstractSeries_ptr',
     drop='ritual_list_drop_QAbstractSeries_ptr',
+)
+
+
+#  Qt's 'QHash<QAbstractSeries *, int>', which 'QHash[QAbstractSeries, int]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
+    QAbstractSeries, int, 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QAbstractSeries_ptr_int',
+    put='ritual_map_put_QHash_QAbstractSeries_ptr_int',
+    size='ritual_map_size_QHash_QAbstractSeries_ptr_int',
+    key='ritual_map_key_QHash_QAbstractSeries_ptr_int',
+    value='ritual_map_value_QHash_QAbstractSeries_ptr_int',
+    has='ritual_map_has_QHash_QAbstractSeries_ptr_int',
+    get='ritual_map_get_QHash_QAbstractSeries_ptr_int',
+    drop='ritual_map_drop_QHash_QAbstractSeries_ptr_int',
 )

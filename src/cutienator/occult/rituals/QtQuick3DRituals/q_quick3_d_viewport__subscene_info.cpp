@@ -29,3 +29,14 @@ void ritual_set_16QQuick3DViewport12SubsceneInfo3obj(
     QQuick3DObject *value) {
   self->obj = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuick3DViewport::SubsceneInfo::~SubsceneInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuick3DViewport12SubsceneInfoD1Ev(
+    QQuick3DViewport::SubsceneInfo *self) {
+  delete self;
+}

@@ -136,7 +136,8 @@ class QQuickMessageDialogImplAttached(QObject):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN31QQuickMessageDialogImplAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,7 +326,8 @@ class QQuickMessageDialogImplAttached(QObject):
         QQuickMessageDialogImplAttached, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
             'ritual_ZN31QQuickMessageDialogImplAttachedC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

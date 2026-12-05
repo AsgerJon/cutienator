@@ -461,7 +461,8 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     #      QRhiVertexInputAttribute &b)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK24QRhiVertexInputAttributeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -492,7 +493,8 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     #      QRhiVertexInputAttribute &b)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK24QRhiVertexInputAttributeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -519,7 +521,8 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiVertexInputAttribute::QRhiVertexInputAttribute()
     self._noteCreation(QRhiVertexInputAttribute, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QRhiVertexInputAttributeC1Ev'))
+        'QtGui', 'ritual_ZN24QRhiVertexInputAttributeC1Ev',
+    ))
 
   @overload(int, int, Format, int)
   @overload(int, int, Format, int, int)
@@ -562,7 +565,8 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     #      location, Format format, quint32 offset, int matrixSlice)
     self._noteCreation(QRhiVertexInputAttribute, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QRhiVertexInputAttributeC1EiiNS_6FormatEji',
-        binding, location, format.value, offset, matrixSlice))
+        binding, location, format.value, offset, matrixSlice,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiVertexInputAttribute) -> None:
@@ -585,7 +589,8 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     #      QRhiVertexInputAttribute &other)
     self._noteCreation(QRhiVertexInputAttribute, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QRhiVertexInputAttributeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

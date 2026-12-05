@@ -236,7 +236,8 @@ class QApplicationStateChangeEvent(QEvent):
     self._noteCreation(
         QApplicationStateChangeEvent, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN28QApplicationStateChangeEventC1ERKS_',
-            self._valueOf(applicationState)))
+            self._valueOf(applicationState),
+        ))
 
   @overload(Qt.ApplicationState)
   def __init__(self, state: Qt.ApplicationState) -> None:
@@ -259,8 +260,10 @@ class QApplicationStateChangeEvent(QEvent):
     self._noteCreation(
         QApplicationStateChangeEvent, lambda: Rituals.callFrom(
             'QtGui',
-            'ritual_ZN28QApplicationStateChangeEventC1EN2Qt16ApplicationStat'
-            'eE', state.value))
+            'ritual_ZN28QApplicationStateChangeEventC1EN2Qt16ApplicationSta'
+            'teE',
+            state.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

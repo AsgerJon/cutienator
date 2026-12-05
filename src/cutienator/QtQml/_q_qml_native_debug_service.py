@@ -122,7 +122,8 @@ class QQmlNativeDebugService(QQmlDebugService):
     #      n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN22QQmlNativeDebugService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,8 +217,9 @@ class QQmlNativeDebugService(QQmlDebugService):
     #  QQmlNativeDebugService::QQmlNativeDebugService(float version, QObject
     #      *parent)
     self._noteCreation(QQmlNativeDebugService, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN22QQmlNativeDebugServiceC1EfP7QObject', version,
-        self._addressOf(parent, 'QObject')))
+        'QtQml', 'ritual_ZN22QQmlNativeDebugServiceC1EfP7QObject',
+        version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

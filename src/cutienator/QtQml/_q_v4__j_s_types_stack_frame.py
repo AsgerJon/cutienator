@@ -100,7 +100,8 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417JSTypesStackFrame24requiredJSStackFrameSizeEj',
-        nRegisters)
+        nRegisters,
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Function'])
@@ -125,7 +126,9 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV417JSTypesStackFrame24requiredJSStackFrameSizeEPNS_8Fu'
-        'nctionE', CuteMixin._addressOf(v4Function))
+        'nctionE',
+        CuteMixin._addressOf(v4Function),
+    )
 
   @overload()
   def requiredJSStackFrameSize(self) -> int:
@@ -465,7 +468,8 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     """
     #  QV4::JSTypesStackFrame::JSTypesStackFrame()
     self._noteCreation(JSTypesStackFrame, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV417JSTypesStackFrameC1Ev'))
+        'QtQml', 'ritual_ZN3QV417JSTypesStackFrameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: JSTypesStackFrame) -> None:
@@ -488,7 +492,8 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     #      &other)
     self._noteCreation(JSTypesStackFrame, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV417JSTypesStackFrameC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

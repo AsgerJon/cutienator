@@ -139,7 +139,8 @@ class Q3DBars(QAbstract3DGraph):
     #  QString Q3DBars::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN7Q3DBars2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -645,7 +646,8 @@ class Q3DBars(QAbstract3DGraph):
     self._noteCreation(Q3DBars, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN7Q3DBarsC1EPK14QSurfaceFormatP7QWindow',
-        self._addressOf(format), self._addressOf(parent)))
+        self._addressOf(format), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

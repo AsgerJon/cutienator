@@ -388,3 +388,27 @@ const QQmlPropertyCacheVector *ritual_get_21SignalHandlerResolver14propertyCache
     SignalHandlerResolver *self) {
   return self->propertyCaches;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
+
+//  bool SignalHandlerResolver::resolveSignalHandlerExpressions(const
+//      QmlIR::Object *obj, const QString &typeName, const
+//      QQmlPropertyCache::ConstPtr &propertyCache,
+//      QQmlPropertyResolver::RevisionCheck revisionCheck)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN21SignalHandlerResolver31resolveSignalHandlerExpressionsEPKN5QmlIR6ObjectERK7QStringRKN17QQmlPropertyCache8ConstPtrEN20QQmlPropertyResolver13RevisionCheckE(
+    SignalHandlerResolver *self,
+    const QmlIR::Object *obj,
+    const QString *typeName,
+    const QQmlPropertyCache::ConstPtr *propertyCache,
+    QQmlPropertyResolver::RevisionCheck revisionCheck) {
+  return self->resolveSignalHandlerExpressions(
+      obj,
+      *typeName,
+      *propertyCache,
+      revisionCheck);
+}

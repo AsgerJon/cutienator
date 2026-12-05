@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuick3DObject, QQuick3DPropertyChangedTracker
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -78,10 +78,11 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   'qmlCommandAt', 'qmlCommandCount', 'qmlCommandClear', 'updateSceneManager',
   'markDirty', 'clearDirty'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuick3DRenderPass that Python can
-  read are attributes, 10 in all: 'm_dirtyAttributes', 'm_clearColor',
-  'm_materialMode', 'm_overrideMaterial', 'm_overrideMaterialRefed',
-  'm_augmentShader', 'm_passMode', 'm_depthClearValue',
-  'm_stencilClearValue', 'm_renderTargetFlags'; see the section 'NAMESPACE'.
+  read are attributes, 11 in all: 'm_dirtyAttributes', 'm_commands',
+  'm_clearColor', 'm_materialMode', 'm_overrideMaterial',
+  'm_overrideMaterialRefed', 'm_augmentShader', 'm_passMode',
+  'm_depthClearValue', 'm_stencilClearValue', 'm_renderTargetFlags'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,10 +94,6 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   - Qt's 'QQmlListProperty<QQuick3DShaderUtilsRenderCommand>
     QQuick3DRenderPass::commands()': gives a type Python has no way to take
     yet.
-  - Qt's 'reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
-    QQuick3DRenderPass::m_commands': a list of
-    'QQuick3DShaderUtilsRenderCommand', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -219,7 +216,8 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  QString QQuick3DRenderPass::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN18QQuick3DRenderPass2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QQuick3DShaderUtilsRenderCommand)
@@ -256,8 +254,9 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass16qmlAppendCommandEP16QQmlListPropert'
-        'yI32QQuick3DShaderUtilsRenderCommandEPS1_', list,
-        CuteMixin._addressOf(command))
+        'yI32QQuick3DShaderUtilsRenderCommandEPS1_',
+        list, CuteMixin._addressOf(command),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -299,7 +298,9 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass12qmlCommandAtEP16QQmlListPropertyI32'
-        'QQuick3DShaderUtilsRenderCommandEx', list, index)
+        'QQuick3DShaderUtilsRenderCommandEx',
+        list, index,
+    )
     from . import QQuick3DShaderUtilsRenderCommand
     return QQuick3DShaderUtilsRenderCommand._cuteAt(address)
 
@@ -327,7 +328,9 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass15qmlCommandCountEP16QQmlListProperty'
-        'I32QQuick3DShaderUtilsRenderCommandE', list)
+        'I32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -353,7 +356,9 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN18QQuick3DRenderPass15qmlCommandClearEP16QQmlListProperty'
-        'I32QQuick3DShaderUtilsRenderCommandE', list)
+        'I32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,6 +396,7 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_dirtyAttributes = Field()
+  m_commands = Field()
   m_clearColor = Field()
   m_materialMode = Field()
   m_overrideMaterial = Field()
@@ -416,6 +422,22 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     return self.uglySide.call(
         'ritual_get_18QQuick3DRenderPass17m_dirtyAttributes',
     )
+
+  @m_commands.GET
+  def _getM_commands(self) -> QList[QQuick3DShaderUtilsRenderCommand]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DRenderPass::m_commands' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DRenderPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DRenderPass::m_commands
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass10m_commands',
+    )
+    from . import QQuick3DShaderUtilsRenderCommand
+    return QList[QQuick3DShaderUtilsRenderCommand]._cuteInside(address, self)
 
   @m_clearColor.GET
   def _getM_clearColor(self) -> QColor:
@@ -703,6 +725,28 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  writes the data member quint32 QQuick3DRenderPass::m_dirtyAttributes
     self.uglySide.call(
         'ritual_set_18QQuick3DRenderPass17m_dirtyAttributes', value,
+    )
+
+  @m_commands.SET
+  def _setM_commands(
+      self,
+      value: QList[QQuick3DShaderUtilsRenderCommand],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DRenderPass::m_commands'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsRenderCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DShaderUtilsRenderCommand](value)
+    if not isinstance(value, QList[QQuick3DShaderUtilsRenderCommand]):
+      raise TypeException(
+          'm_commands', value, QList[QQuick3DShaderUtilsRenderCommand])
+    #  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DRenderPass::m_commands
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass10m_commands', self._valueOf(value),
     )
 
   @m_clearColor.SET
@@ -1059,7 +1103,8 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  QQuick3DRenderPass::QQuick3DRenderPass(QQuick3DObject *parent)
     self._noteCreation(QQuick3DRenderPass, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN18QQuick3DRenderPassC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

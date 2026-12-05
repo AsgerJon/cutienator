@@ -149,7 +149,8 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QDeclarativeGeoMapQuickItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -728,7 +729,8 @@ class QDeclarativeGeoMapQuickItem(QDeclarativeGeoMapItemBase):
     self._noteCreation(QDeclarativeGeoMapQuickItem, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN27QDeclarativeGeoMapQuickItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

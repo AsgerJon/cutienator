@@ -350,7 +350,9 @@ class QGeoShapePrivate(QSharedData):
     #  QGeoShapePrivate::QGeoShapePrivate(QGeoShape::ShapeType type)
     self._noteCreation(QGeoShapePrivate, lambda: Rituals.callFrom(
         'QtPositioning',
-        'ritual_ZN16QGeoShapePrivateC1EN9QGeoShape9ShapeTypeE', type.value))
+        'ritual_ZN16QGeoShapePrivateC1EN9QGeoShape9ShapeTypeE',
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

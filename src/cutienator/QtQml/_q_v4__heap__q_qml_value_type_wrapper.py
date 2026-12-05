@@ -127,8 +127,9 @@ class QQmlValueTypeWrapper(QV4.Heap.ReferenceObject, QV4.Heap.QQmlValueTypeWrapp
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap20QQmlValueTypeWrapper11markObjectsEPNS0_4BaseEP'
-        'NS_9MarkStackE', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(stack))
+        'NS_9MarkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

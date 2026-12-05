@@ -127,7 +127,8 @@ class QPrintDialog(QAbstractPrintDialog):
     #  QString QPrintDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN12QPrintDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,7 +335,8 @@ class QPrintDialog(QAbstractPrintDialog):
     #  QPrintDialog::QPrintDialog(QPrinter *printer, QWidget *parent)
     self._noteCreation(QPrintDialog, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN12QPrintDialogC1EP8QPrinterP7QWidget',
-        self._addressOf(printer), self._addressOf(parent)))
+        self._addressOf(printer), self._addressOf(parent),
+    ))
 
   @overload()
   @overload(QWidget)
@@ -355,7 +357,8 @@ class QPrintDialog(QAbstractPrintDialog):
     #  QPrintDialog::QPrintDialog(QWidget *parent)
     self._noteCreation(QPrintDialog, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN12QPrintDialogC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

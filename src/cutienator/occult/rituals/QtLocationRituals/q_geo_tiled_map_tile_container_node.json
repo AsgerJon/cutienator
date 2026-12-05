@@ -11,6 +11,12 @@
     "ritual_take_QGeoTiledMapTileContainerNode": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev": ["address"]
+    "ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev": ["address"],
+    "ritual_get_29QGeoTiledMapTileContainerNode5tiles": [
+      "address", "address"
+    ],
+    "ritual_set_29QGeoTiledMapTileContainerNode5tiles": [
+      "nothing", "address", "address"
+    ]
   }
 }

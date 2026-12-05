@@ -21,6 +21,9 @@
     ],
     "ritual_set_5HPack14HuffmanDecoder13minCodeLength": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN5HPack14HuffmanDecoder12decodeStreamERNS_10BitIStreamER10QByteArray": [
+      "bool", "address", "address", "address"
     ]
   }
 }

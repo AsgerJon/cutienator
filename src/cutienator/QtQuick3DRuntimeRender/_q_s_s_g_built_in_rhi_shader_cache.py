@@ -334,7 +334,8 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGBuiltInRhiShaderCache.BuiltinShader, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderC1Ev'))
+              'ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -363,7 +364,8 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
           QSSGBuiltInRhiShaderCache.BuiltinShader, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,7 +486,8 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGBuiltInRhiShaderCache, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGBuiltInRhiShaderCacheC1ER15QSSGShaderCache',
-        self._addressOf(shaderCache)))
+        self._addressOf(shaderCache),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGBuiltInRhiShaderCache) -> None:
@@ -507,7 +510,9 @@ class QSSGBuiltInRhiShaderCache(CuteMixin, metaclass=MetaCute):
     #      QSSGBuiltInRhiShaderCache &other)
     self._noteCreation(QSSGBuiltInRhiShaderCache, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGBuiltInRhiShaderCacheC1ERKS_', self._valueOf(other)))
+        'ritual_ZN25QSSGBuiltInRhiShaderCacheC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

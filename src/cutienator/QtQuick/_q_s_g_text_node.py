@@ -645,7 +645,8 @@ class QSGTextNode(QSGTransformNode):
     """
     #  QSGTextNode::QSGTextNode()
     self._noteCreation(QSGTextNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN11QSGTextNodeC1Ev'))
+        'QtQuick', 'ritual_ZN11QSGTextNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -241,7 +241,8 @@ class Scene(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Scene::Scene()
     self._noteCreation(Scene, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5SceneC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5SceneC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

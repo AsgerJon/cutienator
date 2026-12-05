@@ -148,7 +148,8 @@ class CppQAbstractBarSeries(CuteMixin, metaclass=MetaCute):
     """
     #  CppQAbstractBarSeries::CppQAbstractBarSeries()
     self._noteCreation(CppQAbstractBarSeries, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN21CppQAbstractBarSeriesC1Ev'))
+        'QtChartsQml', 'ritual_ZN21CppQAbstractBarSeriesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQAbstractBarSeries) -> None:
@@ -171,7 +172,8 @@ class CppQAbstractBarSeries(CuteMixin, metaclass=MetaCute):
     #      CppQAbstractBarSeries &other)
     self._noteCreation(CppQAbstractBarSeries, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN21CppQAbstractBarSeriesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

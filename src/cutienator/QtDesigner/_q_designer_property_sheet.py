@@ -222,7 +222,8 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     #      n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN22QDesignerPropertySheet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def internalDynamicPropertiesEnabled() -> bool:
@@ -237,7 +238,8 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPropertySheet32internalDynamicPropertiesEnable'
-        'dEv')
+        'dEv',
+    )
 
   @staticmethod
   @overload(bool)
@@ -260,7 +262,9 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPropertySheet35setInternalDynamicPropertiesEna'
-        'bledEb', v)
+        'bledEb',
+        v,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -294,7 +298,8 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPropertySheet19formEditorForObjectEP7QObject',
-        CuteMixin._addressOf(o, 'QObject'))
+        CuteMixin._addressOf(o, 'QObject'),
+    )
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
 
@@ -329,7 +334,8 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     return QDesignerPropertySheet.ObjectType(Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPropertySheet20objectTypeFromObjectEPK7QObject',
-        CuteMixin._addressOf(o, 'QObject')))
+        CuteMixin._addressOf(o, 'QObject'),
+    ))
 
   @staticmethod
   @overload(QObject)
@@ -360,7 +366,9 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     return QDesignerPropertySheet.ObjectFlags(Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPropertySheet21objectFlagsFromObjectEPK7QObjec'
-        't', CuteMixin._addressOf(o, 'QObject')))
+        't',
+        CuteMixin._addressOf(o, 'QObject'),
+    ))
 
   @staticmethod
   @overload(str)
@@ -391,7 +399,8 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     return QDesignerPropertySheet.PropertyType(Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPropertySheet20propertyTypeFromNameERK7QString',
-        name))
+        name,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1370,8 +1379,9 @@ class QDesignerPropertySheet(QObject, QDesignerPropertySheetExtension, QDesigner
     #      QObject *parent)
     self._noteCreation(QDesignerPropertySheet, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN22QDesignerPropertySheetC1EP7QObjectS1_',
-        self._addressOf(object, 'QObject'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(object, 'QObject'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

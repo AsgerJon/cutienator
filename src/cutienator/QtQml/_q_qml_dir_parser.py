@@ -349,7 +349,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Component::Component()
       self._noteCreation(QQmlDirParser.Component, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN13QQmlDirParser9ComponentC1Ev'))
+          'QtQml', 'ritual_ZN13QQmlDirParser9ComponentC1Ev',
+      ))
 
     @overload(str, str, QTypeRevision)
     def __init__(
@@ -385,7 +386,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QQmlDirParser.Component, lambda: Rituals.callFrom(
           'QtQml',
           'ritual_ZN13QQmlDirParser9ComponentC1ERK7QStringS3_13QTypeRevisio'
-          'n', typeName, fileName, self._valueOf(version)))
+          'n',
+          typeName, fileName, self._valueOf(version),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Component) -> None:
@@ -408,7 +411,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QQmlDirParser.Component, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN13QQmlDirParser9ComponentC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -644,7 +648,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const Import &lhs, const Import &rhs)
       return Rituals.callFrom(
           'QtQml', 'ritual_ZeqRKN13QQmlDirParser6ImportES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -673,7 +678,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const Import &lhs, const Import &rhs)
       return Rituals.callFrom(
           'QtQml', 'ritual_ZneRKN13QQmlDirParser6ImportES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -698,7 +704,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Import::Import()
       self._noteCreation(QQmlDirParser.Import, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN13QQmlDirParser6ImportC1Ev'))
+          'QtQml', 'ritual_ZN13QQmlDirParser6ImportC1Ev',
+      ))
 
     @overload(str, QTypeRevision, Flags)
     def __init__(
@@ -732,7 +739,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QQmlDirParser.Import, lambda: Rituals.callFrom(
           'QtQml',
           'ritual_ZN13QQmlDirParser6ImportC1E7QString13QTypeRevision6QFlags'
-          'INS0_4FlagEE', module, self._valueOf(version), flags.value))
+          'INS0_4FlagEE',
+          module, self._valueOf(version), flags.value,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Import) -> None:
@@ -752,7 +761,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       #  QQmlDirParser::Import::Import(const QQmlDirParser::Import &other)
       self._noteCreation(QQmlDirParser.Import, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN13QQmlDirParser6ImportC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -778,7 +788,7 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   #  which 'QList[Import]' gives. It is made here, so that there is one as
   #  soon as there can be a QQmlDirParser::Import. Qt has a name of its own
   #  for it.
-  QQmlDirImports = QList.createKind(
+  QQmlDirImports = QList.createSpecialization(
       Import, 'value',
       name='QQmlDirImports',
       make='ritual_list_make_QQmlDirParser__Import',
@@ -957,7 +967,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Plugin::Plugin()
       self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1Ev'))
+          'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1Ev',
+      ))
 
     @overload(str, str, bool)
     def __init__(self, name: str, path: str, optional: bool) -> None:
@@ -983,8 +994,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       #  QQmlDirParser::Plugin::Plugin(const QString &name, const QString
       #      &path, bool optional)
       self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1ERK7QStringS3_b', name,
-          path, optional))
+          'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1ERK7QStringS3_b',
+          name, path, optional,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Plugin) -> None:
@@ -1004,7 +1016,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       #  QQmlDirParser::Plugin::Plugin(const QQmlDirParser::Plugin &other)
       self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN13QQmlDirParser6PluginC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1030,7 +1043,7 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   #  which 'QList[Plugin]' gives. It is made here, so that there is one as
   #  soon as there can be a QQmlDirParser::Plugin. Qt has a name of its own
   #  for it.
-  QQmlDirPlugins = QList.createKind(
+  QQmlDirPlugins = QList.createSpecialization(
       Plugin, 'value',
       name='QQmlDirPlugins',
       make='ritual_list_make_QQmlDirParser__Plugin',
@@ -1229,7 +1242,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlDirParser::Script::Script()
       self._noteCreation(QQmlDirParser.Script, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN13QQmlDirParser6ScriptC1Ev'))
+          'QtQml', 'ritual_ZN13QQmlDirParser6ScriptC1Ev',
+      ))
 
     @overload(str, str, QTypeRevision)
     def __init__(
@@ -1263,7 +1277,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QQmlDirParser.Script, lambda: Rituals.callFrom(
           'QtQml',
           'ritual_ZN13QQmlDirParser6ScriptC1ERK7QStringS3_13QTypeRevision',
-          nameSpace, fileName, self._valueOf(version)))
+          nameSpace, fileName, self._valueOf(version),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlDirParser.Script) -> None:
@@ -1283,7 +1298,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
       #  QQmlDirParser::Script::Script(const QQmlDirParser::Script &other)
       self._noteCreation(QQmlDirParser.Script, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN13QQmlDirParser6ScriptC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1309,7 +1325,7 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   #  which 'QList[Script]' gives. It is made here, so that there is one as
   #  soon as there can be a QQmlDirParser::Script. Qt has a name of its own
   #  for it.
-  QQmlDirScripts = QList.createKind(
+  QQmlDirScripts = QList.createSpecialization(
       Script, 'value',
       name='QQmlDirScripts',
       make='ritual_list_make_QQmlDirParser__Script',
@@ -1355,7 +1371,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN13QQmlDirParser16checkNonRelativeEPKcRK7QStringS4_',
-        CuteMixin._bytesOf(item), typeName, fileName)
+        CuteMixin._bytesOf(item), typeName, fileName,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2009,7 +2026,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDirParser::QQmlDirParser()
     self._noteCreation(QQmlDirParser, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlDirParserC1Ev'))
+        'QtQml', 'ritual_ZN13QQmlDirParserC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlDirParser) -> None:
@@ -2028,7 +2046,8 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDirParser::QQmlDirParser(const QQmlDirParser &other)
     self._noteCreation(QQmlDirParser, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlDirParserC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN13QQmlDirParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

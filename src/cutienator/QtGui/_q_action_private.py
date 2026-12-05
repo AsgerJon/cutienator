@@ -124,7 +124,8 @@ class QActionPrivate(QObjectPrivate):
     #  QActionPrivate *QActionPrivate::get(QAction *q)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN14QActionPrivate3getEP7QAction',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QActionPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -938,7 +939,8 @@ class QActionPrivate(QObjectPrivate):
     """
     #  QActionPrivate::QActionPrivate()
     self._noteCreation(QActionPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QActionPrivateC1Ev'))
+        'QtGui', 'ritual_ZN14QActionPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

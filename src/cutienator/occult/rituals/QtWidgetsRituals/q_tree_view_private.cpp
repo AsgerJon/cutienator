@@ -2553,3 +2553,64 @@ QList<QItemViewPaintPair> *ritual_own_ZNK16QTreeViewPrivate19draggablePaintPairs
 
 #endif  // QT_CONFIG(treeview)
 #endif  // QT_CONFIG(treeview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(treeview)
+#if QT_CONFIG(treeview)
+
+//  reads the data member QSet<QPersistentModelIndex>
+//      QTreeViewPrivate::expandedIndexes
+extern "C" Q_DECL_EXPORT
+QSet<QPersistentModelIndex> *ritual_get_16QTreeViewPrivate15expandedIndexes(
+    QTreeViewPrivate *self) {
+  return &self->expandedIndexes;
+}
+
+//  writes the data member QSet<QPersistentModelIndex>
+//      QTreeViewPrivate::expandedIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate15expandedIndexes(
+    QTreeViewPrivate *self,
+    const QSet<QPersistentModelIndex> *value) {
+  self->expandedIndexes = *value;
+}
+
+//  reads the data member QSet<QPersistentModelIndex>
+//      QTreeViewPrivate::hiddenIndexes
+extern "C" Q_DECL_EXPORT
+QSet<QPersistentModelIndex> *ritual_get_16QTreeViewPrivate13hiddenIndexes(
+    QTreeViewPrivate *self) {
+  return &self->hiddenIndexes;
+}
+
+//  writes the data member QSet<QPersistentModelIndex>
+//      QTreeViewPrivate::hiddenIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate13hiddenIndexes(
+    QTreeViewPrivate *self,
+    const QSet<QPersistentModelIndex> *value) {
+  self->hiddenIndexes = *value;
+}
+
+//  reads the data member QSet<QPersistentModelIndex>
+//      QTreeViewPrivate::spanningIndexes
+extern "C" Q_DECL_EXPORT
+QSet<QPersistentModelIndex> *ritual_get_16QTreeViewPrivate15spanningIndexes(
+    QTreeViewPrivate *self) {
+  return &self->spanningIndexes;
+}
+
+//  writes the data member QSet<QPersistentModelIndex>
+//      QTreeViewPrivate::spanningIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate15spanningIndexes(
+    QTreeViewPrivate *self,
+    const QSet<QPersistentModelIndex> *value) {
+  self->spanningIndexes = *value;
+}
+
+#endif  // QT_CONFIG(treeview)
+#endif  // QT_CONFIG(treeview)

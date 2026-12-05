@@ -158,7 +158,8 @@ class QSSGShaderKeyAlphaMode(CuteMixin, metaclass=MetaCute):
     #  QSSGShaderKeyAlphaMode::QSSGShaderKeyAlphaMode(const char *inName)
     self._noteCreation(QSSGShaderKeyAlphaMode, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGShaderKeyAlphaModeC1EPKc',
-        self._bytesOf(inName)))
+        self._bytesOf(inName),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyAlphaMode) -> None:
@@ -181,7 +182,8 @@ class QSSGShaderKeyAlphaMode(CuteMixin, metaclass=MetaCute):
     #      QSSGShaderKeyAlphaMode &other)
     self._noteCreation(QSSGShaderKeyAlphaMode, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGShaderKeyAlphaModeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

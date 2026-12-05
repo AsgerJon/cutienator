@@ -421,7 +421,8 @@ class QRhiComputePipeline(QRhiResource):
     #  QRhiComputePipeline::QRhiComputePipeline(QRhiImplementation *rhi)
     self._noteCreation(QRhiComputePipeline, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRhiComputePipelineC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

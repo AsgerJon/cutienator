@@ -104,7 +104,8 @@ class QHumiditySensorPrivate(QSensorPrivate):
     """
     #  QHumiditySensorPrivate::QHumiditySensorPrivate()
     self._noteCreation(QHumiditySensorPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN22QHumiditySensorPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN22QHumiditySensorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

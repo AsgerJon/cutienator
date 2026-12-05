@@ -132,7 +132,8 @@ class QPointLightForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QPointLightForeign::QPointLightForeign()
     self._noteCreation(QPointLightForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN18QPointLightForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN18QPointLightForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPointLightForeign) -> None:
@@ -155,7 +156,8 @@ class QPointLightForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPointLightForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN18QPointLightForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

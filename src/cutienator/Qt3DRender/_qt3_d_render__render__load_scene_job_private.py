@@ -210,7 +210,9 @@ class LoadSceneJobPrivate(Qt3DCore.QAspectJobPrivate):
     self._noteCreation(LoadSceneJobPrivate, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render19LoadSceneJobPrivateC1EPNS0_12LoadSce'
-        'neJobE', self._addressOf(q)))
+        'neJobE',
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

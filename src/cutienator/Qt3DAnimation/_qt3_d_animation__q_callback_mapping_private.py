@@ -260,7 +260,8 @@ class QCallbackMappingPrivate(Qt3DAnimation.QAbstractChannelMappingPrivate):
     #  Qt3DAnimation::QCallbackMappingPrivate::QCallbackMappingPrivate()
     self._noteCreation(QCallbackMappingPrivate, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation23QCallbackMappingPrivateC1Ev'))
+        'ritual_ZN13Qt3DAnimation23QCallbackMappingPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

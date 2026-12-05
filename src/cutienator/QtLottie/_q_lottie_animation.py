@@ -187,7 +187,8 @@ class QLottieAnimation(CuteMixin, metaclass=MetaCute):
     #  QString QLottieAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLottie', 'ritual_ZN16QLottieAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1053,7 +1054,8 @@ class QLottieAnimation(CuteMixin, metaclass=MetaCute):
     #  QLottieAnimation::QLottieAnimation(QQuickItem *parent)
     self._noteCreation(QLottieAnimation, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN16QLottieAnimationC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

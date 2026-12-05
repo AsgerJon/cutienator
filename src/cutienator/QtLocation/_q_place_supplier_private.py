@@ -279,7 +279,8 @@ class QPlaceSupplierPrivate(QSharedData):
     """
     #  QPlaceSupplierPrivate::QPlaceSupplierPrivate()
     self._noteCreation(QPlaceSupplierPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN21QPlaceSupplierPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN21QPlaceSupplierPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceSupplierPrivate) -> None:
@@ -302,7 +303,8 @@ class QPlaceSupplierPrivate(QSharedData):
     #      QPlaceSupplierPrivate &other)
     self._noteCreation(QPlaceSupplierPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN21QPlaceSupplierPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

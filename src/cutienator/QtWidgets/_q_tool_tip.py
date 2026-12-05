@@ -132,7 +132,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
         'QtWidgets',
         'ritual_ZN8QToolTip8showTextERK6QPointRK7QStringP7QWidgetRK5QRecti',
         CuteMixin._valueOf(pos), text, CuteMixin._addressOf(w),
-        CuteMixin._valueOf(rect), msecShowTime)
+        CuteMixin._valueOf(rect), msecShowTime,
+    )
 
   @staticmethod
   def hideText() -> None:
@@ -206,7 +207,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     #  void QToolTip::setPalette(const QPalette &a0)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QToolTip10setPaletteERK8QPalette',
-        CuteMixin._valueOf(palette))
+        CuteMixin._valueOf(palette),
+    )
 
   @staticmethod
   def font() -> QFont:
@@ -243,7 +245,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     #  void QToolTip::setFont(const QFont &a0)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QToolTip7setFontERK5QFont',
-        CuteMixin._valueOf(font))
+        CuteMixin._valueOf(font),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,7 +316,8 @@ class QToolTip(CuteMixin, metaclass=MetaCute):
     """
     #  QToolTip::QToolTip(const QToolTip &other)
     self._noteCreation(QToolTip, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QToolTipC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN8QToolTipC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

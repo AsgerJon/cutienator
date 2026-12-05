@@ -65,3 +65,94 @@ void ritual_set_24QSSGCustomShaderMetaData8features(
     const QSSGShaderFeatures *value) {
   self->features = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QSet<QByteArray>
+//      QSSGCustomShaderMetaData::customFunctions
+extern "C" Q_DECL_EXPORT
+QSet<QByteArray> *ritual_get_24QSSGCustomShaderMetaData15customFunctions(
+    QSSGCustomShaderMetaData *self) {
+  return &self->customFunctions;
+}
+
+//  writes the data member QSet<QByteArray>
+//      QSSGCustomShaderMetaData::customFunctions
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGCustomShaderMetaData15customFunctions(
+    QSSGCustomShaderMetaData *self,
+    const QSet<QByteArray> *value) {
+  self->customFunctions = *value;
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: QHash<QByteArray,
+//      QSSGCustomShaderMetaData>()
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QSSGCustomShaderMetaData> *ritual_map_make_QHash_QByteArray_QSSGCustomShaderMetaData() {
+  return new QHash<QByteArray, QSSGCustomShaderMetaData>();
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: insert(const Key &key, const
+//      T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QByteArray_QSSGCustomShaderMetaData(
+    QHash<QByteArray, QSSGCustomShaderMetaData> *self,
+    const QByteArray *key,
+    const QSSGCustomShaderMetaData *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QByteArray_QSSGCustomShaderMetaData(
+    const QHash<QByteArray, QSSGCustomShaderMetaData> *self) {
+  return self->size();
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: the key at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_key_QHash_QByteArray_QSSGCustomShaderMetaData(
+    const QHash<QByteArray, QSSGCustomShaderMetaData> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSSGCustomShaderMetaData *ritual_map_value_QHash_QByteArray_QSSGCustomShaderMetaData(
+    const QHash<QByteArray, QSSGCustomShaderMetaData> *self,
+    long long index) {
+  return new QSSGCustomShaderMetaData(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QByteArray_QSSGCustomShaderMetaData(
+    const QHash<QByteArray, QSSGCustomShaderMetaData> *self,
+    const QByteArray *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QSSGCustomShaderMetaData *ritual_map_get_QHash_QByteArray_QSSGCustomShaderMetaData(
+    const QHash<QByteArray, QSSGCustomShaderMetaData> *self,
+    const QByteArray *key) {
+  return new QSSGCustomShaderMetaData(self->value(*key));
+}
+
+//  QHash<QByteArray, QSSGCustomShaderMetaData>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QByteArray_QSSGCustomShaderMetaData(
+    QHash<QByteArray, QSSGCustomShaderMetaData> *self) {
+  delete self;
+}

@@ -90,7 +90,8 @@ class ServerBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #  QStringList QtWayland::ServerBufferIntegrationFactory::keys()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN9QtWayland30ServerBufferIntegrationFactory4keysEv')
+        'ritual_ZN9QtWayland30ServerBufferIntegrationFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -131,7 +132,9 @@ class ServerBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland30ServerBufferIntegrationFactory6createERK7QStr'
-        'ingRK5QListIS1_E', name, CuteMixin._valueOf(args))
+        'ingRK5QListIS1_E',
+        name, CuteMixin._valueOf(args),
+    )
     return QtWayland.ServerBufferIntegration._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,7 +207,8 @@ class ServerBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         ServerBufferIntegrationFactory, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN9QtWayland30ServerBufferIntegrationFactoryC1Ev'))
+            'ritual_ZN9QtWayland30ServerBufferIntegrationFactoryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ServerBufferIntegrationFactory) -> None:
@@ -232,7 +236,8 @@ class ServerBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
         ServerBufferIntegrationFactory, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN9QtWayland30ServerBufferIntegrationFactoryC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

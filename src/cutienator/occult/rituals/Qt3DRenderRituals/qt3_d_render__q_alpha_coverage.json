@@ -22,6 +22,10 @@
     "ritual_method_list_Qt3DRender_QAlphaCoverage": ["address"],
     "ritual_ZN10Qt3DRender14QAlphaCoverageC1EPN8Qt3DCore5QNodeE": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender14QAlphaCoverage11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender14QAlphaCoverageD1Ev": ["nothing", "address"]
   }
 }

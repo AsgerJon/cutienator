@@ -79,6 +79,9 @@
     "ritual_get_20QStandardItemPrivate14lastKnownIndex": ["int", "address"],
     "ritual_set_20QStandardItemPrivate14lastKnownIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN20QStandardItemPrivate12sortChildrenEiN2Qt9SortOrderE": [
+      "nothing", "address", "int", "int"
     ]
   }
 }

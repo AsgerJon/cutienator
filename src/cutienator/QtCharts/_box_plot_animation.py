@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -56,8 +56,8 @@ class BoxPlotAnimation(QObject):
   'boxAnimation', 'boxChangeAnimation', 'setAnimationStart', 'stopAll',
   'removeBoxAnimation'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's BoxPlotAnimation that Python can read are
-  attributes, 3 in all: 'm_item', 'm_animationDuration', 'm_animationCurve';
-  see the section 'NAMESPACE'.
+  attributes, 4 in all: 'm_item', 'm_animations', 'm_animationDuration',
+  'm_animationCurve'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,7 +134,8 @@ class BoxPlotAnimation(QObject):
     #  QString BoxPlotAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16BoxPlotAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +161,7 @@ class BoxPlotAnimation(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_item = Field()
+  m_animations = Field()
   m_animationDuration = Field()
   m_animationCurve = Field()
 
@@ -178,6 +180,22 @@ class BoxPlotAnimation(QObject):
     address = self.uglySide.call('ritual_get_16BoxPlotAnimation6m_item')
     from . import BoxPlotChartItem
     return BoxPlotChartItem._cuteAt(address)
+
+  @m_animations.GET
+  def _getM_animations(self) -> QHash[BoxWhiskers, BoxWhiskersAnimation]:
+    """
+    Reads Qt's data member 'QHash<BoxWhiskers *, BoxWhiskersAnimation *>
+    BoxPlotAnimation::m_animations' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    BoxPlotAnimation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<BoxWhiskers *, BoxWhiskersAnimation *>
+    #      BoxPlotAnimation::m_animations
+    address = self.uglySide.call(
+        'ritual_get_16BoxPlotAnimation12m_animations',
+    )
+    from . import BoxWhiskersAnimation
+    return QHash[BoxWhiskers, BoxWhiskersAnimation]._cuteInside(address, self)
 
   @m_animationDuration.GET
   def _getM_animationDuration(self) -> int:
@@ -240,6 +258,28 @@ class BoxPlotAnimation(QObject):
     #  writes the data member BoxPlotChartItem * BoxPlotAnimation::m_item
     self.uglySide.call(
         'ritual_set_16BoxPlotAnimation6m_item', self._addressOf(value),
+    )
+
+  @m_animations.SET
+  def _setM_animations(
+      self,
+      value: QHash[BoxWhiskers, BoxWhiskersAnimation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<BoxWhiskers *, BoxWhiskersAnimation *>
+    BoxPlotAnimation::m_animations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import BoxWhiskersAnimation
+    if isinstance(value, (list, tuple)):
+      value = QHash[BoxWhiskers, BoxWhiskersAnimation](value)
+    if not isinstance(value, QHash[BoxWhiskers, BoxWhiskersAnimation]):
+      raise TypeException(
+          'm_animations', value, QHash[BoxWhiskers, BoxWhiskersAnimation])
+    #  writes the data member QHash<BoxWhiskers *, BoxWhiskersAnimation *>
+    #      BoxPlotAnimation::m_animations
+    self.uglySide.call(
+        'ritual_set_16BoxPlotAnimation12m_animations', self._valueOf(value),
     )
 
   @m_animationDuration.SET
@@ -340,7 +380,8 @@ class BoxPlotAnimation(QObject):
     self._noteCreation(BoxPlotAnimation, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16BoxPlotAnimationC1EP16BoxPlotChartItemiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve)))
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

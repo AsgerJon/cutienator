@@ -289,7 +289,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QPluginMetaData.ElfNoteHeader, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN15QPluginMetaData13ElfNoteHeaderC1Ej',
-              payloadSize))
+              payloadSize,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QPluginMetaData.ElfNoteHeader) -> None:
@@ -314,7 +315,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QPluginMetaData.ElfNoteHeader, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN15QPluginMetaData13ElfNoteHeaderC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,7 +560,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       """
       #  QPluginMetaData::Header::Header()
       self._noteCreation(QPluginMetaData.Header, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN15QPluginMetaData6HeaderC1Ev'))
+          'QtCore', 'ritual_ZN15QPluginMetaData6HeaderC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QPluginMetaData.Header) -> None:
@@ -580,7 +583,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QPluginMetaData.Header, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN15QPluginMetaData6HeaderC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -713,7 +717,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       #  QPluginMetaData::MagicHeader::MagicHeader()
       self._noteCreation(
           QPluginMetaData.MagicHeader, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN15QPluginMetaData11MagicHeaderC1Ev'))
+              'QtCore', 'ritual_ZN15QPluginMetaData11MagicHeaderC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QPluginMetaData.MagicHeader) -> None:
@@ -738,7 +743,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QPluginMetaData.MagicHeader, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN15QPluginMetaData11MagicHeaderC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -774,7 +780,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  quint8 QPluginMetaData::archRequirements()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QPluginMetaData16archRequirementsEv')
+        'QtCore', 'ritual_ZN15QPluginMetaData16archRequirementsEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -874,7 +881,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QPluginMetaData::QPluginMetaData()
     self._noteCreation(QPluginMetaData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QPluginMetaDataC1Ev'))
+        'QtCore', 'ritual_ZN15QPluginMetaDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPluginMetaData) -> None:
@@ -894,7 +902,8 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     """
     #  QPluginMetaData::QPluginMetaData(const QPluginMetaData &other)
     self._noteCreation(QPluginMetaData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QPluginMetaDataC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN15QPluginMetaDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -32,6 +32,9 @@
       "nothing", "address", "address", "int", "bool"
     ],
     "ritual_take_QOpcUaKeyPair": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QOpcUaKeyPair": ["address"]
+    "ritual_method_list_QOpcUaKeyPair": ["address"],
+    "ritual_ZN13QOpcUaKeyPair11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

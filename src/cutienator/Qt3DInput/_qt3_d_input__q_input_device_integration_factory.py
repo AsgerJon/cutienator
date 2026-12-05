@@ -148,7 +148,8 @@ class QInputDeviceIntegrationFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QInputDeviceIntegrationFactory, lambda: Rituals.callFrom(
             'Qt3DInput',
-            'ritual_ZN9Qt3DInput30QInputDeviceIntegrationFactoryC1Ev'))
+            'ritual_ZN9Qt3DInput30QInputDeviceIntegrationFactoryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QInputDeviceIntegrationFactory) -> None:
@@ -176,7 +177,8 @@ class QInputDeviceIntegrationFactory(CuteMixin, metaclass=MetaCute):
         QInputDeviceIntegrationFactory, lambda: Rituals.callFrom(
             'Qt3DInput',
             'ritual_ZN9Qt3DInput30QInputDeviceIntegrationFactoryC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

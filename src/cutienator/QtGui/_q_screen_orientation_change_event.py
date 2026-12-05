@@ -302,7 +302,8 @@ class QScreenOrientationChangeEvent(QEvent):
     self._noteCreation(
         QScreenOrientationChangeEvent, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN29QScreenOrientationChangeEventC1ERKS_',
-            self._valueOf(a0)))
+            self._valueOf(a0),
+        ))
 
   @overload(QScreen, Qt.ScreenOrientation)
   @overload(NoneType, Qt.ScreenOrientation)
@@ -335,8 +336,10 @@ class QScreenOrientationChangeEvent(QEvent):
     self._noteCreation(
         QScreenOrientationChangeEvent, lambda: Rituals.callFrom(
             'QtGui',
-            'ritual_ZN29QScreenOrientationChangeEventC1EP7QScreenN2Qt17Scree'
-            'nOr' 'ientationE', self._addressOf(screen), orientation.value))
+            'ritual_ZN29QScreenOrientationChangeEventC1EP7QScreenN2Qt17Scre'
+            'enOrientationE',
+            self._addressOf(screen), orientation.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

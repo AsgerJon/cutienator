@@ -253,7 +253,8 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
           lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -285,7 +286,9 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
           lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterC'
-              '1ERKS0_', self._valueOf(other)))
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1088,9 +1091,10 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     self._noteCreation(
         QSoundEffectPrivateSynchronous, lambda: Rituals.callFrom(
             'QtMultimedia',
-            'ritual_ZN30QSoundEffectPrivateSynchronousC1EP12QSoundEffectRK12'
-            'QAu' 'dioDevice', self._addressOf(q),
-            self._valueOf(audioDevice)))
+            'ritual_ZN30QSoundEffectPrivateSynchronousC1EP12QSoundEffectRK1'
+            '2QAudioDevice',
+            self._addressOf(q), self._valueOf(audioDevice),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

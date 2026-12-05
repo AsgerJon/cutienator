@@ -151,7 +151,8 @@ class QSharedMemory(QObject):
     #  QString QSharedMemory::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSharedMemory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QNativeIpcKey.Type)
@@ -173,7 +174,9 @@ class QSharedMemory(QObject):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QSharedMemory18isKeyTypeSupportedEN13QNativeIpcKey4Type'
-        'E', type.value)
+        'E',
+        type.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -209,7 +212,9 @@ class QSharedMemory(QObject):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QSharedMemory15platformSafeKeyERK7QStringN13QNativeIpcK'
-        'ey4TypeE', key, type.value)
+        'ey4TypeE',
+        key, type.value,
+    )
     return QNativeIpcKey._cuteOwning(address)
 
   @staticmethod
@@ -241,7 +246,9 @@ class QSharedMemory(QObject):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QSharedMemory15legacyNativeKeyERK7QStringN13QNativeIpcK'
-        'ey4TypeE', key, type.value)
+        'ey4TypeE',
+        key, type.value,
+    )
     return QNativeIpcKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +511,8 @@ class QSharedMemory(QObject):
     #  QSharedMemory::QSharedMemory(QObject *parent)
     self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSharedMemoryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QNativeIpcKey)
   @overload(QNativeIpcKey, QObject)
@@ -535,7 +543,8 @@ class QSharedMemory(QObject):
     #      *parent)
     self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QSharedMemoryC1ERK13QNativeIpcKeyP7QObject',
-        self._valueOf(key), self._addressOf(parent, 'QObject')))
+        self._valueOf(key), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -559,8 +568,9 @@ class QSharedMemory(QObject):
     """
     #  QSharedMemory::QSharedMemory(const QString &key, QObject *parent)
     self._noteCreation(QSharedMemory, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QSharedMemoryC1ERK7QStringP7QObject', key,
-        self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN13QSharedMemoryC1ERK7QStringP7QObject',
+        key, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -159,7 +159,8 @@ class IconTiler(QMdi.Rearranger):
     """
     #  QMdi::IconTiler::IconTiler()
     self._noteCreation(IconTiler, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN4QMdi9IconTilerC1Ev'))
+        'QtWidgets', 'ritual_ZN4QMdi9IconTilerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: IconTiler) -> None:
@@ -179,7 +180,8 @@ class IconTiler(QMdi.Rearranger):
     #  QMdi::IconTiler::IconTiler(const QMdi::IconTiler &other)
     self._noteCreation(IconTiler, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN4QMdi9IconTilerC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,10 +233,8 @@ class IconTiler(QMdi.Rearranger):
     """
     #  void QMdi::IconTiler::rearrange(QList<QWidget *> &widgets, const QRect
     #      &domain) const
-    ritual = 'ritual_ZNK4QMdi9IconTiler9rearrangeER5QListIP7QWidgetERK5QRect'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK4QMdi9IconTiler9rearrangeER5QListIP7QWidgetERK5QRe'
-          'ct')
-    self.uglySide.call(ritual, self._valueOf(widgets), self._valueOf(domain))
+    self.uglySide.call(
+        'ritual_ZNK4QMdi9IconTiler9rearrangeER5QListIP7QWidgetERK5QRect',
+        self._valueOf(widgets), self._valueOf(domain),
+    )
     return widgets

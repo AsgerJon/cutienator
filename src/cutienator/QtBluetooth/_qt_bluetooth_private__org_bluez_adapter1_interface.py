@@ -123,7 +123,8 @@ class OrgBluezAdapter1Interface(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN18QtBluetoothPrivate25OrgBluezAdapter1Interface19staticIn'
-        'terfaceNameEv')
+        'terfaceNameEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

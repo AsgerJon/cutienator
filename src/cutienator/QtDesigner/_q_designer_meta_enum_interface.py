@@ -423,7 +423,8 @@ class QDesignerMetaEnumInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerMetaEnumInterface::QDesignerMetaEnumInterface()
     self._noteCreation(QDesignerMetaEnumInterface, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN26QDesignerMetaEnumInterfaceC1Ev'))
+        'QtDesigner', 'ritual_ZN26QDesignerMetaEnumInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

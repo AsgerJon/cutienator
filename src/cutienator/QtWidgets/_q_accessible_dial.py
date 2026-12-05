@@ -174,7 +174,8 @@ class QAccessibleDial(QAccessibleAbstractSlider):
     #  QAccessibleDial::QAccessibleDial(QWidget *w)
     self._noteCreation(QAccessibleDial, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QAccessibleDialC1EP7QWidget',
-        self._addressOf(w)))
+        self._addressOf(w),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

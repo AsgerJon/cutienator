@@ -128,6 +128,10 @@
     "ritual_get_19QBar3DSeriesPrivate12m_columnAxis": ["address", "address"],
     "ritual_set_19QBar3DSeriesPrivate12m_columnAxis": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate11m_dataArray": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate11m_dataArray": [
+      "nothing", "address", "address"
     ]
   }
 }

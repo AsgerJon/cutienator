@@ -31,6 +31,9 @@
     ],
     "ritual_set_16QSGBatchRenderer13RhiVisualizer13PipelineCache8Pipeline2ps": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCache8PipelineD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -21,16 +21,26 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QSSGRenderContextInterface
+  from ..QtGui import QMatrix4x4
+  from . import QSSGRenderContextInterface, QSSGRenderInstanceTable
+  from . import QSSGRenderTextureData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMatrix4x4 = WAIT['QMatrix4x4']
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
+  QSSGRenderInstanceTable = WAIT['QSSGRenderInstanceTable']
+  QSSGRenderTextureData = WAIT['QSSGRenderTextureData']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
@@ -42,7 +52,7 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderMotionVectorMap that has a ritual and that
-  Python can call so far, 4 names in all: 'endFrame',
+  Python can call so far, 5 names in all: 'endFrame', 'trackMotionData',
   'releaseCachedResources', 'cleanupStaleEntries', 'releaseEntryResources'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
   Qt's QSSGRenderMotionVectorMap that Python can read are attributes, 1 in
@@ -53,13 +63,6 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGRenderMotionVectorMap::~QSSGRenderMotionVectorMap()': the
     destructor: Python never removes a C++ QSSGRenderMotionVectorMap.
-  - Qt's 'MotionResultData QSSGRenderMotionVectorMap::trackMotionData(const
-    void *modelKey, const QMatrix4x4 &currentModelViewProjection, const
-    QMatrix4x4 &currentInstanceLocal, const QMatrix4x4
-    &currentInstanceGlobal, QSSGRenderTextureData *currentBoneTextureData,
-    QSSGRenderInstanceTable *currentInstanceTable, const QVector<float>
-    &currentMorphWeights)': names 'QVector<float>', which has no cute class
-    yet.
   - Qt's 'QSSGRenderImageTexture
     QSSGRenderMotionVectorMap::loadAndReleaseIfNeeded(const
     std::shared_ptr<QSSGRenderTextureData> &textureData, QSize lastSize)':
@@ -83,8 +86,8 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderMotionVectorMap.
   - Each name of Qt's QSSGRenderMotionVectorMap that has no cute function
-    yet, 'loadAndReleaseIfNeeded', 'trackMotionData', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, 'loadAndReleaseIfNeeded', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGRenderMotionVectorMap, each a class in
@@ -490,7 +493,8 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
           QSSGRenderMotionVectorMap.MotionResultData,
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1Ev'))
+              'ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -521,7 +525,9 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1007,7 +1013,8 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
           QSSGRenderMotionVectorMap.MotionStoreData,
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1Ev'))
+              'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1037,7 +1044,9 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1142,7 +1151,9 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRenderMotionVectorMap, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN25QSSGRenderMotionVectorMapC1ERK26QSSGRenderContextInterf'
-        'ace', self._addressOf(inContext)))
+        'ace',
+        self._addressOf(inContext),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1173,6 +1184,104 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGRenderMotionVectorMap::endFrame()
     self.uglySide.call('ritual_ZN25QSSGRenderMotionVectorMap8endFrameEv')
+
+  @overload(
+      object, QMatrix4x4, QMatrix4x4, QMatrix4x4, QSSGRenderTextureData,
+      QSSGRenderInstanceTable, QList['float'],
+  )
+  @overload(
+      object, QMatrix4x4, QMatrix4x4, QMatrix4x4, QSSGRenderTextureData,
+      NoneType, QList['float'],
+  )
+  @overload(
+      object, QMatrix4x4, QMatrix4x4, QMatrix4x4, NoneType,
+      QSSGRenderInstanceTable, QList['float'],
+  )
+  @overload(
+      object, QMatrix4x4, QMatrix4x4, QMatrix4x4, NoneType, NoneType,
+      QList['float'],
+  )
+  def trackMotionData(
+      self,
+      modelKey: object,
+      currentModelViewProjection: QMatrix4x4,
+      currentInstanceLocal: QMatrix4x4,
+      currentInstanceGlobal: QMatrix4x4,
+      currentBoneTextureData: Optional[QSSGRenderTextureData],
+      currentInstanceTable: Optional[QSSGRenderInstanceTable],
+      currentMorphWeights: QList['float'],
+  ) -> MotionResultData:
+    """
+    Calls Qt's 'MotionResultData
+    QSSGRenderMotionVectorMap::trackMotionData(const void *modelKey, const
+    QMatrix4x4 &currentModelViewProjection, const QMatrix4x4
+    &currentInstanceLocal, const QMatrix4x4 &currentInstanceGlobal,
+    QSSGRenderTextureData *currentBoneTextureData, QSSGRenderInstanceTable
+    *currentInstanceTable, const QVector<float> &currentMorphWeights)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendermotionvectormap.html#trackMotionData
+
+    Parameters
+    ----------
+
+    modelKey : object
+      Memory Qt reads: any object with the buffer protocol, as bytes, a
+      bytearray, a memoryview or an array.array. Qt is handed where it begins
+      and reads as much as it needs, as in C++. An int is taken as an address
+      and passed on as it is, and None as no address.
+
+    currentModelViewProjection : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    currentInstanceLocal : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    currentInstanceGlobal : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    currentBoneTextureData : Optional[QSSGRenderTextureData]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    currentInstanceTable : Optional[QSSGRenderInstanceTable]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    currentMorphWeights : QList['float']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    MotionResultData
+      A new cute QSSGRenderMotionVectorMap::MotionResultData around the copy
+      Qt gave back. Python owns it.
+    """
+    #  MotionResultData QSSGRenderMotionVectorMap::trackMotionData(const void
+    #      *modelKey, const QMatrix4x4 &currentModelViewProjection, const
+    #      QMatrix4x4 &currentInstanceLocal, const QMatrix4x4
+    #      &currentInstanceGlobal, QSSGRenderTextureData
+    #      *currentBoneTextureData, QSSGRenderInstanceTable
+    #      *currentInstanceTable, const QVector<float> &currentMorphWeights)
+    modelKey = self._memoryOf(modelKey, None, False)
+    address = self.uglySide.call(
+        'ritual_ZN25QSSGRenderMotionVectorMap15trackMotionDataEPKvRK10QMatr'
+        'ix4x4S4_S4_P21QSSGRenderTextureDataP23QSSGRenderInstanceTableRK5QL'
+        'istIfE',
+        modelKey[0], self._valueOf(currentModelViewProjection),
+        self._valueOf(currentInstanceLocal),
+        self._valueOf(currentInstanceGlobal),
+        self._addressOf(currentBoneTextureData),
+        self._addressOf(currentInstanceTable),
+        self._valueOf(currentMorphWeights),
+    )
+    return QSSGRenderMotionVectorMap.MotionResultData._cuteOwning(address)
 
   def releaseCachedResources(self) -> None:
     """
@@ -1239,25 +1348,3 @@ class QSSGRenderMotionVectorMap(CuteMixin, metaclass=MetaCute):
         "std::shared_ptr<QSSGRenderTextureData> &textureData, QSize "
         "lastSize)': names 'std::shared_ptr<QSSGRenderTextureData>', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def trackMotionData(*__, **_) -> Never:
-    """
-    Qt's 'MotionResultData QSSGRenderMotionVectorMap::trackMotionData(const
-    void *modelKey, const QMatrix4x4 &currentModelViewProjection, const
-    QMatrix4x4 &currentInstanceLocal, const QMatrix4x4
-    &currentInstanceGlobal, QSSGRenderTextureData *currentBoneTextureData,
-    QSSGRenderInstanceTable *currentInstanceTable, const QVector<float>
-    &currentMorphWeights)': names 'QVector<float>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderMotionVectorMap.trackMotionData' has no cute function "
-        "yet. Qt's 'MotionResultData "
-        "QSSGRenderMotionVectorMap::trackMotionData(const void *modelKey, "
-        "const QMatrix4x4 &currentModelViewProjection, const QMatrix4x4 "
-        "&currentInstanceLocal, const QMatrix4x4 &currentInstanceGlobal, "
-        "QSSGRenderTextureData *currentBoneTextureData, "
-        "QSSGRenderInstanceTable *currentInstanceTable, const "
-        "QVector<float> &currentMorphWeights)': names 'QVector<float>', "
-        "which has no cute class yet.")

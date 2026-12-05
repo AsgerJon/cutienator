@@ -129,6 +129,12 @@
     ],
     "ritual_set_27QSGAbstractSoftwareRenderer13m_nodeUpdater": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer7m_nodes": [
+      "address", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer7m_nodes": [
+      "nothing", "address", "address"
     ]
   }
 }

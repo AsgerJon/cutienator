@@ -37,6 +37,30 @@
     "ritual_get_17PieSliceAnimation14m_currentValue": ["address", "address"],
     "ritual_set_17PieSliceAnimation14m_currentValue": [
       "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "address"
+    ],
+    "ritual_map_put_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr": [
+      "nothing", "address"
     ]
   }
 }

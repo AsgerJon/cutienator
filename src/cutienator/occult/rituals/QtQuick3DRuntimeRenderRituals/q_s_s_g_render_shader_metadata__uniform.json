@@ -42,6 +42,19 @@
     ],
     "ritual_set_24QSSGRenderShaderMetadata7Uniform9multiview": [
       "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QSSGRenderShaderMetadata__Uniform": ["address"],
+    "ritual_list_add_QSSGRenderShaderMetadata__Uniform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGRenderShaderMetadata__Uniform": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSSGRenderShaderMetadata__Uniform": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGRenderShaderMetadata__Uniform": [
+      "nothing", "address"
     ]
   }
 }

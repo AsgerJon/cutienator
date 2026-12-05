@@ -124,7 +124,8 @@ class QLineSeries(QXYSeries):
     #  QString QLineSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN11QLineSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,7 +244,8 @@ class QLineSeries(QXYSeries):
     self._noteCreation(QLineSeries, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN11QLineSeriesC1ER18QLineSeriesPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -265,7 +267,8 @@ class QLineSeries(QXYSeries):
     #  QLineSeries::QLineSeries(QObject *parent)
     self._noteCreation(QLineSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN11QLineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

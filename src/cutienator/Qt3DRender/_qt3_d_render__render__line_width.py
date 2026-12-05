@@ -157,7 +157,8 @@ class LineWidth(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::LineWidth::LineWidth()
     self._noteCreation(LineWidth, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9LineWidthC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9LineWidthC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: LineWidth) -> None:
@@ -180,7 +181,8 @@ class LineWidth(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::LineWidth &other)
     self._noteCreation(LineWidth, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9LineWidthC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -154,7 +154,8 @@ class QTableView(QAbstractItemView):
     #  QString QTableView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QTableView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1092,7 +1093,8 @@ class QTableView(QAbstractItemView):
     #  QTableView::QTableView(QWidget *parent)
     self._noteCreation(QTableView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QTableViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QTableViewPrivate, QWidget)
   @overload(QTableViewPrivate, NoneType)
@@ -1121,7 +1123,8 @@ class QTableView(QAbstractItemView):
     #  QTableView::QTableView(QTableViewPrivate &a0, QWidget *parent)
     self._noteCreation(QTableView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QTableViewC1ER17QTableViewPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

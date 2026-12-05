@@ -308,7 +308,8 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
       self._noteCreation(
           QSGDistanceFieldGlyphNode.GlyphInfo, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoC1Ev'))
+              'ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGDistanceFieldGlyphNode.GlyphInfo) -> None:
@@ -334,7 +335,8 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
           QSGDistanceFieldGlyphNode.GlyphInfo, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,7 +125,8 @@ class QHBoxPlotModelMapper(QBoxPlotModelMapper):
     #  QString QHBoxPlotModelMapper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QHBoxPlotModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -425,7 +426,8 @@ class QHBoxPlotModelMapper(QBoxPlotModelMapper):
     #  QHBoxPlotModelMapper::QHBoxPlotModelMapper(QObject *parent)
     self._noteCreation(QHBoxPlotModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QHBoxPlotModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

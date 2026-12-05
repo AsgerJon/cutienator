@@ -190,8 +190,9 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
     """
     #  QBitRef::QBitRef(QBitArray &array, qsizetype idx)
     self._noteCreation(QBitRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QBitRefC1ER9QBitArrayx', self._addressOf(array),
-        idx))
+        'QtCore', 'ritual_ZN7QBitRefC1ER9QBitArrayx',
+        self._addressOf(array), idx,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBitRef) -> None:
@@ -210,7 +211,8 @@ class QBitRef(CuteMixin, metaclass=MetaCute):
     """
     #  QBitRef::QBitRef(const QBitRef &other)
     self._noteCreation(QBitRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QBitRefC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN7QBitRefC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

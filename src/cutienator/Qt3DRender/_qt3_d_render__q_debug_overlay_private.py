@@ -120,7 +120,8 @@ class QDebugOverlayPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QDebugOverlayPrivate::QDebugOverlayPrivate()
     self._noteCreation(QDebugOverlayPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender20QDebugOverlayPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender20QDebugOverlayPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

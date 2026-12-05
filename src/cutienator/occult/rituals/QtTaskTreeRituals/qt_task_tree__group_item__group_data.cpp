@@ -70,3 +70,31 @@ void ritual_set_10QtTaskTree9GroupItem9GroupData10m_iterator(
     const QtTaskTree::Iterator *value) {
   self->m_iterator = value ? std::optional<QtTaskTree::Iterator>(*value) : std::optional<QtTaskTree::Iterator>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QtTaskTree::GroupItem::GroupData::~GroupData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9GroupItem9GroupDataD1Ev(
+    QtTaskTree::GroupItem::GroupData *self) {
+  delete self;
+}
+
+//  reads the data member GroupHandler
+//      QtTaskTree::GroupItem::GroupData::m_groupHandler
+extern "C" Q_DECL_EXPORT
+QtTaskTree::GroupItem::GroupHandler *ritual_get_10QtTaskTree9GroupItem9GroupData14m_groupHandler(
+    QtTaskTree::GroupItem::GroupData *self) {
+  return &self->m_groupHandler;
+}
+
+//  writes the data member GroupHandler
+//      QtTaskTree::GroupItem::GroupData::m_groupHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QtTaskTree9GroupItem9GroupData14m_groupHandler(
+    QtTaskTree::GroupItem::GroupData *self,
+    const QtTaskTree::GroupItem::GroupHandler *value) {
+  self->m_groupHandler = *value;
+}

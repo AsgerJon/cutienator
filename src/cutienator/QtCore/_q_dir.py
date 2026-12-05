@@ -171,7 +171,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #      &searchPaths)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN4QDir14setSearchPathsERK7QStringRK5QListIS0_E',
-        prefix, CuteMixin._valueOf(searchPaths))
+        prefix, CuteMixin._valueOf(searchPaths),
+    )
 
   @staticmethod
   @overload(str, str)
@@ -193,8 +194,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  void QDir::addSearchPath(const QString &prefix, const QString &path)
     Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir13addSearchPathERK7QStringS2_', prefix,
-        path)
+        'QtCore', 'ritual_ZN4QDir13addSearchPathERK7QStringS2_',
+        prefix, path,
+    )
 
   @staticmethod
   @overload(str)
@@ -218,7 +220,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QDir::searchPaths(const QString &prefix)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir11searchPathsERK7QString', prefix)
+        'QtCore', 'ritual_ZN4QDir11searchPathsERK7QString', prefix,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -243,7 +246,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QString QDir::toNativeSeparators(const QString &pathName)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir18toNativeSeparatorsERK7QString', pathName)
+        'QtCore', 'ritual_ZN4QDir18toNativeSeparatorsERK7QString', pathName,
+    )
 
   @staticmethod
   @overload(str)
@@ -268,7 +272,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #  QString QDir::fromNativeSeparators(const QString &pathName)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN4QDir20fromNativeSeparatorsERK7QString',
-        pathName)
+        pathName,
+    )
 
   @staticmethod
   @overload(str)
@@ -294,7 +299,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #  QStringList QDir::nameFiltersFromString(const QString &nameFilter)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN4QDir21nameFiltersFromStringERK7QString',
-        nameFilter)
+        nameFilter,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -313,7 +319,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDir::isRelativePath(const QString &path)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir14isRelativePathERK7QString', path)
+        'QtCore', 'ritual_ZN4QDir14isRelativePathERK7QString', path,
+    )
 
   @staticmethod
   @overload(str)
@@ -331,7 +338,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDir::isAbsolutePath(const QString &path)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir14isAbsolutePathERK7QString', path)
+        'QtCore', 'ritual_ZN4QDir14isAbsolutePathERK7QString', path,
+    )
 
   @staticmethod
   def drives() -> QList[QFileInfo]:
@@ -403,7 +411,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDir::setCurrent(const QString &path)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir10setCurrentERK7QString', path)
+        'QtCore', 'ritual_ZN4QDir10setCurrentERK7QString', path,
+    )
 
   @staticmethod
   def current() -> QDir:
@@ -560,7 +569,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     #  bool QDir::match(const QStringList &filters, const QString &fileName)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN4QDir5matchERK5QListI7QStringERKS1_',
-        CuteMixin._valueOf(filters), fileName)
+        CuteMixin._valueOf(filters), fileName,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -582,7 +592,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDir::match(const QString &filter, const QString &fileName)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir5matchERK7QStringS2_', filter, fileName)
+        'QtCore', 'ritual_ZN4QDir5matchERK7QStringS2_', filter, fileName,
+    )
 
   @staticmethod
   @overload(str)
@@ -606,7 +617,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QString QDir::cleanPath(const QString &path)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDir9cleanPathERK7QString', path)
+        'QtCore', 'ritual_ZN4QDir9cleanPathERK7QString', path,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1370,8 +1382,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QDir &lhs, const QDir &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK4QDirS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK4QDirS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1397,8 +1410,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QDir &lhs, const QDir &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK4QDirS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK4QDirS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1429,7 +1443,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QDir::QDir(const QDir &a0)
     self._noteCreation(QDir, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDirC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN4QDirC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload()
   @overload(str)
@@ -1449,7 +1464,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QDir::QDir(const QString &path)
     self._noteCreation(QDir, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDirC1ERK7QString', path))
+        'QtCore', 'ritual_ZN4QDirC1ERK7QString', path,
+    ))
 
   @overload(str, str)
   @overload(str, str, SortFlags)
@@ -1490,7 +1506,9 @@ class QDir(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDir, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QDirC1ERK7QStringS2_6QFlagsINS_8SortFlagEES3_INS_6Filter'
-        'EE', path, nameFilter, sort.value, filter.value))
+        'EE',
+        path, nameFilter, sort.value, filter.value,
+    ))
 
   @overload(QDirPrivate)
   def __init__(self, d: QDirPrivate) -> None:
@@ -1509,7 +1527,8 @@ class QDir(CuteMixin, metaclass=MetaCute):
     """
     #  QDir::QDir(QDirPrivate &d)
     self._noteCreation(QDir, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QDirC1ER11QDirPrivate', self._addressOf(d)))
+        'QtCore', 'ritual_ZN4QDirC1ER11QDirPrivate', self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

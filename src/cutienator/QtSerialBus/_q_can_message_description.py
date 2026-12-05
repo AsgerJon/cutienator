@@ -128,7 +128,8 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN22QCanMessageDescription14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(msg))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(msg),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -436,7 +437,8 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug dbg, const QCanMessageDescription &msg)
     address = Rituals.callFrom(
         'QtSerialBus', 'ritual_Zls6QDebugRK22QCanMessageDescription',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -465,7 +467,8 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QCanMessageDescription::QCanMessageDescription()
     self._noteCreation(QCanMessageDescription, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN22QCanMessageDescriptionC1Ev'))
+        'QtSerialBus', 'ritual_ZN22QCanMessageDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCanMessageDescription) -> None:
@@ -488,7 +491,8 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
     #      QCanMessageDescription &other)
     self._noteCreation(QCanMessageDescription, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN22QCanMessageDescriptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,7 +598,7 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCanMessageDescription>': the list of QCanMessageDescription,
 #  which 'QList[QCanMessageDescription]' gives. It is made here, so that
 #  there is one as soon as there can be a QCanMessageDescription.
-QList.createKind(
+QList.createSpecialization(
     QCanMessageDescription, 'value',
     make='ritual_list_make_QCanMessageDescription',
     add='ritual_list_add_QCanMessageDescription',

@@ -81,3 +81,78 @@ void ritual_set_27QSSGComputePipelineStateKey20srbLayoutDescription(
     const QList<unsigned int> *value) {
   self->srbLayoutDescription = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>:
+//      QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *ritual_map_make_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr() {
+  return new QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>();
+}
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>: insert(const
+//      Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr(
+    QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *self,
+    const QSSGComputePipelineStateKey *key,
+    QRhiComputePipeline *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr(
+    const QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QSSGComputePipelineStateKey *ritual_map_key_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr(
+    const QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *self,
+    long long index) {
+  return new QSSGComputePipelineStateKey(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QRhiComputePipeline *ritual_map_value_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr(
+    const QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>: contains(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr(
+    const QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *self,
+    const QSSGComputePipelineStateKey *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>: value(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+QRhiComputePipeline *ritual_map_get_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr(
+    const QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *self,
+    const QSSGComputePipelineStateKey *key) {
+  return self->value(*key);
+}
+
+//  QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGComputePipelineStateKey_QRhiComputePipeline_ptr(
+    QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *self) {
+  delete self;
+}

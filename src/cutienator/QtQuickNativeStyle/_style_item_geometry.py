@@ -309,7 +309,8 @@ class StyleItemGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  StyleItemGeometry::StyleItemGeometry()
     self._noteCreation(StyleItemGeometry, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN17StyleItemGeometryC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN17StyleItemGeometryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: StyleItemGeometry) -> None:
@@ -331,7 +332,8 @@ class StyleItemGeometry(CuteMixin, metaclass=MetaCute):
     #  StyleItemGeometry::StyleItemGeometry(const StyleItemGeometry &other)
     self._noteCreation(StyleItemGeometry, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN17StyleItemGeometryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

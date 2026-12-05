@@ -130,8 +130,9 @@ class QQmlTimer(QObject, QQmlParserStatus):
     """
     #  QString QQmlTimer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQmlMeta', 'ritual_ZN9QQmlTimer2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQmlMeta', 'ritual_ZN9QQmlTimer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +330,8 @@ class QQmlTimer(QObject, QQmlParserStatus):
     #  QQmlTimer::QQmlTimer(QObject *parent)
     self._noteCreation(QQmlTimer, lambda: Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN9QQmlTimerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

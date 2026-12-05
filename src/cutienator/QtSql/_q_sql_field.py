@@ -701,8 +701,9 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
       from ..QtCore import QMetaType
       type = QMetaType()
     self._noteCreation(QSqlField, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlFieldC1ERK7QString9QMetaTypeS2_', fieldName,
-        self._valueOf(type), tableName))
+        'QtSql', 'ritual_ZN9QSqlFieldC1ERK7QString9QMetaTypeS2_',
+        fieldName, self._valueOf(type), tableName,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSqlField) -> None:
@@ -721,7 +722,8 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
     """
     #  QSqlField::QSqlField(const QSqlField &other)
     self._noteCreation(QSqlField, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlFieldC1ERKS_', self._valueOf(other)))
+        'QtSql', 'ritual_ZN9QSqlFieldC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str, QVariant.Type)
   @overload(str, QVariant.Type, str)
@@ -755,7 +757,8 @@ class QSqlField(CuteMixin, metaclass=MetaCute):
     #      const QString &tableName)
     self._noteCreation(QSqlField, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN9QSqlFieldC1ERK7QStringN8QVariant4TypeES2_',
-        fieldName, type.value, tableName))
+        fieldName, type.value, tableName,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

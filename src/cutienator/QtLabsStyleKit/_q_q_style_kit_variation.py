@@ -123,7 +123,9 @@ class QQStyleKitVariation(QQStyleKitControls):
     Rituals.callFrom(
         'QtLabsStyleKit',
         'ritual_ZN19QQStyleKitVariation23resetVariationsForStyleEP15QQStyle'
-        'KitStyle', CuteMixin._addressOf(style))
+        'KitStyle',
+        CuteMixin._addressOf(style),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,7 +315,7 @@ class QQStyleKitVariation(QQStyleKitControls):
 #  Qt's 'QList<QQStyleKitVariation *>': the list of QQStyleKitVariation,
 #  which 'QList[QQStyleKitVariation]' gives. It is made here, so that there
 #  is one as soon as there can be a QQStyleKitVariation.
-QList.createKind(
+QList.createSpecialization(
     QQStyleKitVariation, 'address',
     make='ritual_list_make_QQStyleKitVariation_ptr',
     add='ritual_list_add_QQStyleKitVariation_ptr',

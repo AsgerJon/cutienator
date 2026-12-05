@@ -311,3 +311,33 @@ void ritual_set_26QQuickPathAnimationPrivate11easingCurve(
 }
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickitem.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QHash<QQuickItem *, QQuickPathAnimationAnimator *>
+//      QQuickPathAnimationPrivate::activeAnimations
+extern "C" Q_DECL_EXPORT
+QHash<QQuickItem *, QQuickPathAnimationAnimator *> *ritual_get_26QQuickPathAnimationPrivate16activeAnimations(
+    QQuickPathAnimationPrivate *self) {
+  return &self->activeAnimations;
+}
+
+//  writes the data member QHash<QQuickItem *, QQuickPathAnimationAnimator *>
+//      QQuickPathAnimationPrivate::activeAnimations
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationPrivate16activeAnimations(
+    QQuickPathAnimationPrivate *self,
+    const QHash<QQuickItem *, QQuickPathAnimationAnimator *> *value) {
+  self->activeAnimations = *value;
+}
+
+#endif  // QT_CONFIG(quick_path)

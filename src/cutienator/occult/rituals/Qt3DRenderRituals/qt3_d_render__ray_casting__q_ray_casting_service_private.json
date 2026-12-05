@@ -19,6 +19,12 @@
     ],
     "ritual_set_10Qt3DRender10RayCasting25QRayCastingServicePrivate14m_handlesCount": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8collidesERKNS0_6QRay3DEPNS0_23QBoundingVolumeProviderENS0_30QAbstractCollisionQueryService9QueryModeERKi": [
+      "address", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8collidesERKNS0_6QRay3DEPKNS0_15QBoundingVolumeE": [
+      "address", "address", "address", "address"
     ]
   }
 }

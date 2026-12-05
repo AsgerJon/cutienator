@@ -138,8 +138,9 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap24VariantAssociationObject11markObjectsEPNS0_4Ba'
-        'seEPNS_9MarkStackE', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(stack))
+        'seEPNS_9MarkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

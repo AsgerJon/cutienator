@@ -1235,7 +1235,8 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
     """
     #  DomWidget::DomWidget()
     self._noteCreation(DomWidget, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN9DomWidgetC1Ev'))
+        'QtDesigner', 'ritual_ZN9DomWidgetC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1336,7 +1337,7 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomWidget *>': the list of DomWidget, which 'QList[DomWidget]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  DomWidget.
-QList.createKind(
+QList.createSpecialization(
     DomWidget, 'address',
     make='ritual_list_make_DomWidget_ptr',
     add='ritual_list_add_DomWidget_ptr',

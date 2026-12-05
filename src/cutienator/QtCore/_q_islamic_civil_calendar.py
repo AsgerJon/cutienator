@@ -73,7 +73,8 @@ class QIslamicCivilCalendar(QHijriCalendar):
     """
     #  QStringList QIslamicCivilCalendar::nameList()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QIslamicCivilCalendar8nameListEv')
+        'QtCore', 'ritual_ZN21QIslamicCivilCalendar8nameListEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,7 +239,8 @@ class QIslamicCivilCalendar(QHijriCalendar):
     """
     #  QIslamicCivilCalendar::QIslamicCivilCalendar()
     self._noteCreation(QIslamicCivilCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QIslamicCivilCalendarC1Ev'))
+        'QtCore', 'ritual_ZN21QIslamicCivilCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

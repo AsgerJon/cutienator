@@ -143,7 +143,8 @@ class QDateTimeAxisPrivate(QAbstractAxisPrivate):
     #  QString QDateTimeAxisPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QDateTimeAxisPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,7 +414,8 @@ class QDateTimeAxisPrivate(QAbstractAxisPrivate):
     #  QDateTimeAxisPrivate::QDateTimeAxisPrivate(QDateTimeAxis *q)
     self._noteCreation(QDateTimeAxisPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QDateTimeAxisPrivateC1EP13QDateTimeAxis',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

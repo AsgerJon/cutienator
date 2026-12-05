@@ -13,6 +13,8 @@
     "ritual_ZN14QMetaClassInfoD1Ev": ["nothing", "address"],
     "ritual_ZN14QMetaClassInfoC1ERKS_": ["address", "address"],
     "ritual_get_14QMetaClassInfo4mobj": ["address", "address"],
-    "ritual_set_14QMetaClassInfo4mobj": ["nothing", "address", "address"]
+    "ritual_set_14QMetaClassInfo4mobj": ["nothing", "address", "address"],
+    "ritual_get_14QMetaClassInfo4data": ["address", "address"],
+    "ritual_set_14QMetaClassInfo4data": ["nothing", "address", "address"]
   }
 }

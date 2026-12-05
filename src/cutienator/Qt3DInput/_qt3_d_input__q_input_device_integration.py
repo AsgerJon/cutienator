@@ -145,7 +145,8 @@ class QInputDeviceIntegration(QObject):
     return Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput23QInputDeviceIntegration2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +166,10 @@ class QInputDeviceIntegration(QObject):
           'std::vector<Qt3DCore::QAspectJobPtr> '
           'Qt3DInput::QInputDeviceIntegration::jobsToExecute(qint64)',
       ),
+      'physicalDevices': (
+          'QList<Qt3DCore::QNodeId> '
+          'Qt3DInput::QInputDeviceIntegration::physicalDevices() const',
+      ),
   }
 
   #  The functions Qt calls itself that Qt3DInput::QInputDeviceIntegration is
@@ -180,11 +185,6 @@ class QInputDeviceIntegration(QObject):
            (
                ('address', 'text', ''),
            )),
-      ),
-      'physicalDevices': (
-          ('_ZNK9Qt3DInput23QInputDeviceIntegration15physicalDevicesEv',
-           ('address', 'list', 'QList|Qt3DCore:Qt3DCore.QNodeId'),
-           ()),
       ),
       'physicalDevice': (
           ('_ZNK9Qt3DInput23QInputDeviceIntegration14physicalDeviceEN8Qt3DC'
@@ -242,14 +242,10 @@ class QInputDeviceIntegration(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
-  @abstract
   def physicalDevices(self) -> QList[Qt3DCore.QNodeId]:
     """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DInput::QInputDeviceIntegration::physicalDevices() const', an abstract
-    method: a class built on QInputDeviceIntegration writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QInputDeviceIntegration::physicalDevices() const'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html
@@ -260,6 +256,12 @@ class QInputDeviceIntegration(QObject):
     QList[Qt3DCore.QNodeId]
       A new cute list around the copy Qt gave back. Python owns it.
     """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QInputDeviceIntegration::physicalDevices() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput23QInputDeviceIntegration15physicalDevicesEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   @abstract
@@ -520,7 +522,7 @@ class QInputDeviceIntegration(QObject):
 #  Qt3DInput::QInputDeviceIntegration, which 'QList[QInputDeviceIntegration]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Qt3DInput::QInputDeviceIntegration.
-QList.createKind(
+QList.createSpecialization(
     QInputDeviceIntegration, 'address',
     make='ritual_list_make_Qt3DInput__QInputDeviceIntegration_ptr',
     add='ritual_list_add_Qt3DInput__QInputDeviceIntegration_ptr',

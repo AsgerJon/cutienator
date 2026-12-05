@@ -32,6 +32,18 @@
     ],
     "ritual_ZNK28QBluetoothSocketPrivateBluez9localNameEv": [
       "text", "address"
+    ],
+    "ritual_ZNK28QBluetoothSocketPrivateBluez12localAddressEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK28QBluetoothSocketPrivateBluez9localPortEv": [
+      "unsigned short", "address"
+    ],
+    "ritual_ZNK28QBluetoothSocketPrivateBluez11peerAddressEv": [
+      "address", "address"
+    ],
+    "ritual_ZNK28QBluetoothSocketPrivateBluez8peerPortEv": [
+      "unsigned short", "address"
     ]
   }
 }

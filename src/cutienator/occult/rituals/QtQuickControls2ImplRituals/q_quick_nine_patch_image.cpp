@@ -659,3 +659,63 @@ const QQuickNinePatchImagePrivate *ritual_ZNK20QQuickNinePatchImage6d_funcEv(
     const QQuickNinePatchImage *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  qreal QQuickNinePatchImage::topPadding() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage10topPaddingEv(
+    const QQuickNinePatchImage *self) {
+  return self->topPadding();
+}
+
+//  qreal QQuickNinePatchImage::leftPadding() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage11leftPaddingEv(
+    const QQuickNinePatchImage *self) {
+  return self->leftPadding();
+}
+
+//  qreal QQuickNinePatchImage::rightPadding() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage12rightPaddingEv(
+    const QQuickNinePatchImage *self) {
+  return self->rightPadding();
+}
+
+//  qreal QQuickNinePatchImage::bottomPadding() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage13bottomPaddingEv(
+    const QQuickNinePatchImage *self) {
+  return self->bottomPadding();
+}
+
+//  qreal QQuickNinePatchImage::topInset() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage8topInsetEv(
+    const QQuickNinePatchImage *self) {
+  return self->topInset();
+}
+
+//  qreal QQuickNinePatchImage::leftInset() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage9leftInsetEv(
+    const QQuickNinePatchImage *self) {
+  return self->leftInset();
+}
+
+//  qreal QQuickNinePatchImage::rightInset() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage10rightInsetEv(
+    const QQuickNinePatchImage *self) {
+  return self->rightInset();
+}
+
+//  qreal QQuickNinePatchImage::bottomInset() const
+extern "C" Q_DECL_EXPORT
+qreal ritual_ZNK20QQuickNinePatchImage11bottomInsetEv(
+    const QQuickNinePatchImage *self) {
+  return self->bottomInset();
+}

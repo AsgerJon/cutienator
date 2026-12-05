@@ -627,7 +627,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNode::QSGNode()
     self._noteCreation(QSGNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN7QSGNodeC1Ev'))
+        'QtQuick', 'ritual_ZN7QSGNodeC1Ev',
+    ))
 
   @overload(NodeType)
   def __init__(self, type: NodeType) -> None:
@@ -645,7 +646,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     """
     #  QSGNode::QSGNode(NodeType type)
     self._noteCreation(QSGNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN7QSGNodeC1ENS_8NodeTypeE', type.value))
+        'QtQuick', 'ritual_ZN7QSGNodeC1ENS_8NodeTypeE', type.value,
+    ))
 
   @overload(QSGNodePrivate, NodeType)
   def __init__(self, dd: QSGNodePrivate, type: NodeType) -> None:
@@ -668,7 +670,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     #  QSGNode::QSGNode(QSGNodePrivate &dd, NodeType type)
     self._noteCreation(QSGNode, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN7QSGNodeC1ER14QSGNodePrivateNS_8NodeTypeE',
-        self._addressOf(dd), type.value))
+        self._addressOf(dd), type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -909,7 +912,7 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QSet<QSGNode *>': the set of QSGNode, which 'QSet[QSGNode]' gives.
 #  It is made here, so that there is one as soon as there can be a QSGNode.
-QSet.createKind(
+QSet.createSpecialization(
     QSGNode, 'address',
     make='ritual_qset_make_QSGNode_ptr',
     add='ritual_qset_add_QSGNode_ptr',
@@ -922,7 +925,7 @@ QSet.createKind(
 #  Qt's 'QList<QSGNode *>': the list of QSGNode, which 'QList[QSGNode]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSGNode.
-QList.createKind(
+QList.createSpecialization(
     QSGNode, 'address',
     make='ritual_list_make_QSGNode_ptr',
     add='ritual_list_add_QSGNode_ptr',

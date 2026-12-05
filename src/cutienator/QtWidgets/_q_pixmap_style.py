@@ -234,7 +234,8 @@ class QPixmapStyle(QCommonStyle):
     #  QString QPixmapStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QPixmapStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1044,7 +1045,8 @@ class QPixmapStyle(QCommonStyle):
     """
     #  QPixmapStyle::QPixmapStyle()
     self._noteCreation(QPixmapStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QPixmapStyleC1Ev'))
+        'QtWidgets', 'ritual_ZN12QPixmapStyleC1Ev',
+    ))
 
   @overload(QPixmapStylePrivate)
   def __init__(self, dd: QPixmapStylePrivate) -> None:
@@ -1065,7 +1067,8 @@ class QPixmapStyle(QCommonStyle):
     #  QPixmapStyle::QPixmapStyle(QPixmapStylePrivate &dd)
     self._noteCreation(QPixmapStyle, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QPixmapStyleC1ER19QPixmapStylePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QSet
+from ..QtCore import Qt, QHash, QList, QSet
 from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,13 +57,13 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QXYSeriesPrivate that has a ritual and that Python
-  can call so far, 17 names in all: 'metaObject', 'tr', 'initializeDomain',
+  can call so far, 18 names in all: 'metaObject', 'tr', 'initializeDomain',
   'initializeAxes', 'initializeAnimations', 'createLegendMarkers',
   'defaultAxisType', 'createDefaultAxis', 'drawPointLabels',
-  'drawBestFitLine', 'setPointSelected', 'isPointSelected',
-  'isMarkerSizeDefault', 'setMarkerSize', 'colorByData', 'seriesUpdated',
-  'q_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
+  'drawSeriesPointLabels', 'drawBestFitLine', 'setPointSelected',
+  'isPointSelected', 'isMarkerSizeDefault', 'setMarkerSize', 'colorByData',
+  'seriesUpdated', 'q_func'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
   QXYSeriesPrivate that Python can read are attributes, 18 in all:
   'm_points', 'm_selectedPoints', 'm_pen', 'm_selectedColor', 'm_brush',
   'm_pointsVisible', 'm_pointLabelsFormat', 'm_pointLabelsVisible',
@@ -79,10 +79,6 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     own inner workings.
   - Qt's 'int QXYSeriesPrivate::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QXYSeriesPrivate::drawSeriesPointLabels(QPainter *painter,
-    const QList<QPointF> &points, const int offset, const QHash<int, int>
-    &offsets, const QList<int> &indexesToSkip, const QHash<int, QString>
-    &customLabels)': names 'QHash<int, int>', which has no cute class yet.
   - Qt's 'QPair<qreal, qreal> QXYSeriesPrivate::bestFitLineEquation(bool &ok)
     const': gives a type Python has no way to take yet.
   - Qt's 'bool QXYSeriesPrivate::setPointConfiguration(const int index, const
@@ -113,9 +109,8 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QXYSeriesPrivate that has no cute function yet,
-    '__init__', 'bestFitLineEquation', 'drawSeriesPointLabels',
-    'setPointConfiguration', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'bestFitLineEquation', 'setPointConfiguration', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,7 +157,8 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     #  QString QXYSeriesPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16QXYSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1053,6 +1049,91 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
         self._addressOf(painter), self._valueOf(allPoints), offset,
     )
 
+  @overload(QPainter, QList[QPointF])
+  @overload(NoneType, QList[QPointF])
+  @overload(QPainter, QList[QPointF], int)
+  @overload(NoneType, QList[QPointF], int)
+  @overload(QPainter, QList[QPointF], int, QHash[int, int])
+  @overload(NoneType, QList[QPointF], int, QHash[int, int])
+  @overload(QPainter, QList[QPointF], int, QHash[int, int], QList[int])
+  @overload(NoneType, QList[QPointF], int, QHash[int, int], QList[int])
+  @overload(
+      QPainter, QList[QPointF], int, QHash[int, int], QList[int], QHash[int,
+      str],
+  )
+  @overload(
+      NoneType, QList[QPointF], int, QHash[int, int], QList[int], QHash[int,
+      str],
+  )
+  def drawSeriesPointLabels(
+      self,
+      painter: Optional[QPainter],
+      points: QList[QPointF],
+      offset: int = 0,
+      offsets: Optional[QHash[int, int]] = None,
+      indexesToSkip: Optional[QList[int]] = None,
+      customLabels: Optional[QHash[int, str]] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QXYSeriesPrivate::drawSeriesPointLabels(QPainter
+    *painter, const QList<QPointF> &points, const int offset, const
+    QHash<int, int> &offsets, const QList<int> &indexesToSkip, const
+    QHash<int, QString> &customLabels)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxyseriesprivate.html#drawSeriesPointLabels
+
+    Parameters
+    ----------
+
+    painter : Optional[QPainter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    offset : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    offsets : Optional[QHash[int, int]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new 'QHash[int,
+      int]()' is then passed on.
+
+    indexesToSkip : Optional[QList[int]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit. May be left out, as in Qt: a new
+      'QList[int]()' is then passed on.
+
+    customLabels : Optional[QHash[int, str]]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit. May be left out, as in Qt: a new 'QHash[int,
+      str]()' is then passed on.
+    """
+    #  void QXYSeriesPrivate::drawSeriesPointLabels(QPainter *painter, const
+    #      QList<QPointF> &points, const int offset, const QHash<int, int>
+    #      &offsets, const QList<int> &indexesToSkip, const QHash<int,
+    #      QString> &customLabels)
+    if offsets is None:
+      offsets = QHash[int, int]()
+    if indexesToSkip is None:
+      indexesToSkip = QList[int]()
+    if customLabels is None:
+      customLabels = QHash[int, str]()
+    self.uglySide.call(
+        'ritual_ZN16QXYSeriesPrivate21drawSeriesPointLabelsEP8QPainterRK5QL'
+        'istI7QPointFEiRK5QHashIiiERKS2_IiERKS7_Ii7QStringE',
+        self._addressOf(painter), self._valueOf(points), offset,
+        self._valueOf(offsets), self._valueOf(indexesToSkip),
+        self._valueOf(customLabels),
+    )
+
   @overload(QPainter, QRectF)
   @overload(NoneType, QRectF)
   def drawBestFitLine(
@@ -1155,22 +1236,6 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
         "Qt's 'QPair<qreal, qreal> "
         "QXYSeriesPrivate::bestFitLineEquation(bool &ok) const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def drawSeriesPointLabels(*__, **_) -> Never:
-    """
-    Qt's 'void QXYSeriesPrivate::drawSeriesPointLabels(QPainter *painter,
-    const QList<QPointF> &points, const int offset, const QHash<int, int>
-    &offsets, const QList<int> &indexesToSkip, const QHash<int, QString>
-    &customLabels)': names 'QHash<int, int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeriesPrivate.drawSeriesPointLabels' has no cute function yet. "
-        "Qt's 'void QXYSeriesPrivate::drawSeriesPointLabels(QPainter "
-        "*painter, const QList<QPointF> &points, const int offset, const "
-        "QHash<int, int> &offsets, const QList<int> &indexesToSkip, const "
-        "QHash<int, QString> &customLabels)': names 'QHash<int, int>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def setPointConfiguration(*__, **_) -> Never:

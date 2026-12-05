@@ -135,7 +135,9 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN14QQmlTypeModule8findTypeEPK5QListIP15QQmlTypePrivateE13Q'
-        'TypeRevision', types[0], CuteMixin._valueOf(version))
+        'TypeRevision',
+        types[0], CuteMixin._valueOf(version),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -455,7 +457,8 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTypeModule::QQmlTypeModule()
     self._noteCreation(QQmlTypeModule, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlTypeModuleC1Ev'))
+        'QtQml', 'ritual_ZN14QQmlTypeModuleC1Ev',
+    ))
 
   @overload(str, int)
   def __init__(self, uri: str, majorVersion: int) -> None:
@@ -477,8 +480,9 @@ class QQmlTypeModule(CuteMixin, metaclass=MetaCute):
     #  QQmlTypeModule::QQmlTypeModule(const QString &uri, quint8
     #      majorVersion)
     self._noteCreation(QQmlTypeModule, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlTypeModuleC1ERK7QStringh', uri,
-        majorVersion))
+        'QtQml', 'ritual_ZN14QQmlTypeModuleC1ERK7QStringh',
+        uri, majorVersion,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

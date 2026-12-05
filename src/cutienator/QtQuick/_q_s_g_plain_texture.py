@@ -146,7 +146,8 @@ class QSGPlainTexture(QSGTexture):
     #  QString QSGPlainTexture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QSGPlainTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QImage)
@@ -174,7 +175,8 @@ class QSGPlainTexture(QSGTexture):
     #  QSGPlainTexture *QSGPlainTexture::fromImage(const QImage &image)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QSGPlainTexture9fromImageERK6QImage',
-        CuteMixin._valueOf(image))
+        CuteMixin._valueOf(image),
+    )
     return QSGPlainTexture._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,7 +777,8 @@ class QSGPlainTexture(QSGTexture):
     """
     #  QSGPlainTexture::QSGPlainTexture()
     self._noteCreation(QSGPlainTexture, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN15QSGPlainTextureC1Ev'))
+        'QtQuick', 'ritual_ZN15QSGPlainTextureC1Ev',
+    ))
 
   @overload(QSGPlainTexturePrivate)
   def __init__(self, dd: QSGPlainTexturePrivate) -> None:
@@ -797,7 +800,8 @@ class QSGPlainTexture(QSGTexture):
     #  QSGPlainTexture::QSGPlainTexture(QSGPlainTexturePrivate &dd)
     self._noteCreation(QSGPlainTexture, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QSGPlainTextureC1ER22QSGPlainTexturePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -898,7 +902,7 @@ class QSGPlainTexture(QSGTexture):
 #  Qt's 'QList<QSGPlainTexture *>': the list of QSGPlainTexture, which
 #  'QList[QSGPlainTexture]' gives. It is made here, so that there is one as
 #  soon as there can be a QSGPlainTexture.
-QList.createKind(
+QList.createSpecialization(
     QSGPlainTexture, 'address',
     make='ritual_list_make_QSGPlainTexture_ptr',
     add='ritual_list_add_QSGPlainTexture_ptr',

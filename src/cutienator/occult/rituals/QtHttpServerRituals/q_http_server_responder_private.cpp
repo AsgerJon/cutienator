@@ -237,3 +237,86 @@ void ritual_set_27QHttpServerResponderPrivate10m_streamId(
     quint32 value) {
   self->m_streamId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if !(defined(QT_DEBUG))
+//  reads the data member QHttpServerStream *const
+//      QHttpServerResponderPrivate::stream
+extern "C" Q_DECL_EXPORT
+QHttpServerStream *ritual_get_27QHttpServerResponderPrivate6stream(
+    QHttpServerResponderPrivate *self) {
+  return self->stream;
+}
+#endif  // !(defined(QT_DEBUG))
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: QHash<quint32,
+//      QHttpServerResponderPrivate *>()
+extern "C" Q_DECL_EXPORT
+QHash<quint32, QHttpServerResponderPrivate *> *ritual_map_make_QHash_quint32_QHttpServerResponderPrivate_ptr() {
+  return new QHash<quint32, QHttpServerResponderPrivate *>();
+}
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint32_QHttpServerResponderPrivate_ptr(
+    QHash<quint32, QHttpServerResponderPrivate *> *self,
+    quint32 key,
+    QHttpServerResponderPrivate *value) {
+  self->insert(key, value);
+}
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint32_QHttpServerResponderPrivate_ptr(
+    const QHash<quint32, QHttpServerResponderPrivate *> *self) {
+  return self->size();
+}
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: the key at a place
+extern "C" Q_DECL_EXPORT
+quint32 ritual_map_key_QHash_quint32_QHttpServerResponderPrivate_ptr(
+    const QHash<quint32, QHttpServerResponderPrivate *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QHttpServerResponderPrivate *ritual_map_value_QHash_quint32_QHttpServerResponderPrivate_ptr(
+    const QHash<quint32, QHttpServerResponderPrivate *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint32_QHttpServerResponderPrivate_ptr(
+    const QHash<quint32, QHttpServerResponderPrivate *> *self,
+    quint32 key) {
+  return self->contains(key);
+}
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QHttpServerResponderPrivate *ritual_map_get_QHash_quint32_QHttpServerResponderPrivate_ptr(
+    const QHash<quint32, QHttpServerResponderPrivate *> *self,
+    quint32 key) {
+  return self->value(key);
+}
+
+//  QHash<quint32, QHttpServerResponderPrivate *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint32_QHttpServerResponderPrivate_ptr(
+    QHash<quint32, QHttpServerResponderPrivate *> *self) {
+  delete self;
+}

@@ -83,7 +83,8 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QSSGAssetImporterFactory::keys()
     address = Rituals.callFrom(
-        'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactory4keysEv')
+        'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -119,7 +120,8 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DAssetImport',
         'ritual_ZN24QSSGAssetImporterFactory6createERK7QStringRK5QListIS0_E',
-        name, CuteMixin._valueOf(args))
+        name, CuteMixin._valueOf(args),
+    )
     from . import QSSGAssetImporter
     return QSSGAssetImporter._cuteAt(address)
 
@@ -188,7 +190,8 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGAssetImporterFactory::QSSGAssetImporterFactory()
     self._noteCreation(QSSGAssetImporterFactory, lambda: Rituals.callFrom(
-        'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactoryC1Ev'))
+        'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGAssetImporterFactory) -> None:
@@ -211,7 +214,8 @@ class QSSGAssetImporterFactory(CuteMixin, metaclass=MetaCute):
     #      QSSGAssetImporterFactory &other)
     self._noteCreation(QSSGAssetImporterFactory, lambda: Rituals.callFrom(
         'QtQuick3DAssetImport', 'ritual_ZN24QSSGAssetImporterFactoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

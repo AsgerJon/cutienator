@@ -162,7 +162,8 @@ class QPixmap(QPaintDevice):
     #  QTransform QPixmap::trueMatrix(const QTransform &m, int w, int h)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmap10trueMatrixERK10QTransformii',
-        CuteMixin._valueOf(m), w, h)
+        CuteMixin._valueOf(m), w, h,
+    )
     from . import QTransform
     return QTransform._cuteOwning(address)
 
@@ -201,7 +202,9 @@ class QPixmap(QPaintDevice):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN7QPixmap9fromImageERK6QImage6QFlagsIN2Qt19ImageConversion'
-        'FlagEE', CuteMixin._valueOf(image), flags.value)
+        'FlagEE',
+        CuteMixin._valueOf(image), flags.value,
+    )
     return QPixmap._cuteOwning(address)
 
   @staticmethod
@@ -241,8 +244,9 @@ class QPixmap(QPaintDevice):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN7QPixmap15fromImageReaderEP12QImageReader6QFlagsIN2Qt19Im'
-        'ageConversionFlagEE', CuteMixin._addressOf(imageReader),
-        flags.value)
+        'ageConversionFlagEE',
+        CuteMixin._addressOf(imageReader), flags.value,
+    )
     return QPixmap._cuteOwning(address)
 
   @staticmethod
@@ -280,7 +284,9 @@ class QPixmap(QPaintDevice):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN7QPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageCon'
-        'versionFlagEE', CuteMixin._addressOf(image), flags.value)
+        'versionFlagEE',
+        CuteMixin._addressOf(image), flags.value,
+    )
     return QPixmap._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1082,7 +1088,8 @@ class QPixmap(QPaintDevice):
     """
     #  QPixmap::QPixmap()
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1Ev'))
+        'QtGui', 'ritual_ZN7QPixmapC1Ev',
+    ))
 
   @overload(QPlatformPixmap)
   @overload(NoneType)
@@ -1103,7 +1110,8 @@ class QPixmap(QPaintDevice):
     #  QPixmap::QPixmap(QPlatformPixmap *data)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QPixmapC1EP15QPlatformPixmap',
-        self._addressOf(data)))
+        self._addressOf(data),
+    ))
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -1124,7 +1132,8 @@ class QPixmap(QPaintDevice):
     """
     #  QPixmap::QPixmap(int w, int h)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1Eii', w, h))
+        'QtGui', 'ritual_ZN7QPixmapC1Eii', w, h,
+    ))
 
   @overload(QSize)
   def __init__(self, a0: QSize) -> None:
@@ -1142,7 +1151,8 @@ class QPixmap(QPaintDevice):
     """
     #  QPixmap::QPixmap(const QSize &a0)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1ERK5QSize', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN7QPixmapC1ERK5QSize', self._valueOf(a0),
+    ))
 
   @overload(str)
   @overload(str, str)
@@ -1181,7 +1191,9 @@ class QPixmap(QPaintDevice):
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN7QPixmapC1ERK7QStringPKc6QFlagsIN2Qt19ImageConversionFlag'
-        'EE', fileName, self._bytesOf(format), flags.value))
+        'EE',
+        fileName, self._bytesOf(format), flags.value,
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QPixmap) -> None:
@@ -1200,7 +1212,8 @@ class QPixmap(QPaintDevice):
     """
     #  QPixmap::QPixmap(const QPixmap &a0)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN7QPixmapC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QSize, int)
   def __init__(self, s: QSize, type: int) -> None:
@@ -1221,7 +1234,8 @@ class QPixmap(QPaintDevice):
     """
     #  QPixmap::QPixmap(const QSize &s, int type)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1ERK5QSizei', self._valueOf(s), type))
+        'QtGui', 'ritual_ZN7QPixmapC1ERK5QSizei', self._valueOf(s), type,
+    ))
 
   @overload(object)
   def __init__(self, xpm: object) -> None:
@@ -1245,7 +1259,8 @@ class QPixmap(QPaintDevice):
     #  QPixmap::QPixmap(const char *const *xpm)
     xpm = self._memoryOf(xpm, ctypes.c_char_p, False)
     self._noteCreation(QPixmap, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QPixmapC1EPKPKc', xpm[0]))
+        'QtGui', 'ritual_ZN7QPixmapC1EPKPKc', xpm[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1604,7 +1619,7 @@ class QPixmap(QPaintDevice):
 
 #  Qt's 'QList<QPixmap>': the list of QPixmap, which 'QList[QPixmap]' gives.
 #  It is made here, so that there is one as soon as there can be a QPixmap.
-QList.createKind(
+QList.createSpecialization(
     QPixmap, 'value',
     make='ritual_list_make_QPixmap',
     add='ritual_list_add_QPixmap',

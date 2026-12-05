@@ -92,6 +92,12 @@
     "ritual_drop_QQuickDesignerSupport__std_pair_QString_QObject": [
       "nothing", "address"
     ],
-    "ritual_ZN21QQuickDesignerSupportC1ERKS_": ["address", "address"]
+    "ritual_ZN21QQuickDesignerSupportC1ERKS_": ["address", "address"],
+    "ritual_get_21QQuickDesignerSupport17m_itemTextureHash": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickDesignerSupport17m_itemTextureHash": [
+      "nothing", "address", "address"
+    ]
   }
 }

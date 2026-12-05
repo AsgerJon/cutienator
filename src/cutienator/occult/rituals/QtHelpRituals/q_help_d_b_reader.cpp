@@ -1119,3 +1119,21 @@ void ritual_set_13QHelpDBReader11m_namespace(
     const QString *value) {
   self->m_namespace = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  IndexTable QHelpDBReader::indexTable() const
+extern "C" Q_DECL_EXPORT
+QHelpDBReader::IndexTable *ritual_ZNK13QHelpDBReader10indexTableEv(
+    const QHelpDBReader *self) {
+  return new QHelpDBReader::IndexTable(self->indexTable());
+}
+
+//  QString QHelpDBReader::qtVersionHeuristic() const
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK13QHelpDBReader18qtVersionHeuristicEv(
+    const QHelpDBReader *self) {
+  return new QString(self->qtVersionHeuristic());
+}

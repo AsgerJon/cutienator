@@ -2800,3 +2800,27 @@ void ritual_set_3QV48Compiler7Codegen10_interface(
     QV4::Compiler::CodegenWarningInterface *value) {
   self->_interface = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/6.12.0/QtQml/private/qqmljsast_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QQmlJS::AST::Node *>
+//      QV4::Compiler::Codegen::m_seenOptionalChainNodes
+extern "C" Q_DECL_EXPORT
+QSet<QQmlJS::AST::Node *> *ritual_get_3QV48Compiler7Codegen24m_seenOptionalChainNodes(
+    QV4::Compiler::Codegen *self) {
+  return &self->m_seenOptionalChainNodes;
+}
+
+//  writes the data member QSet<QQmlJS::AST::Node *>
+//      QV4::Compiler::Codegen::m_seenOptionalChainNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler7Codegen24m_seenOptionalChainNodes(
+    QV4::Compiler::Codegen *self,
+    const QSet<QQmlJS::AST::Node *> *value) {
+  self->m_seenOptionalChainNodes = *value;
+}

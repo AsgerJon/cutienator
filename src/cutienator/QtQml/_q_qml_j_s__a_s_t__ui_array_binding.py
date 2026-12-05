@@ -372,8 +372,10 @@ class UiArrayBinding(QQmlJS.AST.UiObjectMember):
     self._noteCreation(UiArrayBinding, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST14UiArrayBindingC1EPNS0_13UiQualifiedIdEPNS0_1'
-        '7UiArrayMemberListE', self._addressOf(pool),
-        self._addressOf(qualifiedId), self._addressOf(members)))
+        '7UiArrayMemberListE',
+        self._addressOf(pool), self._addressOf(qualifiedId),
+        self._addressOf(members),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -97,7 +97,8 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QByteArray> QSGTextureReader::supportedFileFormats()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGTextureReader20supportedFileFormatsEv')
+        'QtQuick', 'ritual_ZN16QSGTextureReader20supportedFileFormatsEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -223,7 +224,8 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
     #      &fileName)
     self._noteCreation(QSGTextureReader, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGTextureReaderC1EP9QIODeviceRK7QString',
-        self._addressOf(device), fileName))
+        self._addressOf(device), fileName,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGTextureReader) -> None:
@@ -244,7 +246,8 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
     #  QSGTextureReader::QSGTextureReader(const QSGTextureReader &other)
     self._noteCreation(QSGTextureReader, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGTextureReaderC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

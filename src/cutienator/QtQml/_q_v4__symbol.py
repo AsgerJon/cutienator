@@ -100,7 +100,8 @@ class Symbol(QV4.StringOrSymbol):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV46Symbol20defaultInternalClassEPNS_10EngineBaseE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -122,7 +123,8 @@ class Symbol(QV4.StringOrSymbol):
     #  void QV4::Symbol::virtualDestroy(QV4::Heap::Base *b)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV46Symbol14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'], str)
@@ -159,7 +161,8 @@ class Symbol(QV4.StringOrSymbol):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV46Symbol6createEPNS_15ExecutionEngineERK7QString',
-        CuteMixin._addressOf(e), s)
+        CuteMixin._addressOf(e), s,
+    )
     return QV4.Heap.Symbol._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -37,6 +37,7 @@
     ],
     "ritual_set_14QQmlJSImporter14AvailableTypes15hasSystemModule": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_ZN14QQmlJSImporter14AvailableTypesD1Ev": ["nothing", "address"]
   }
 }

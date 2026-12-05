@@ -74,3 +74,14 @@ void ritual_set_20QCRhiColorGlyphCache9GlyphData3ref(
     quint32 value) {
   self->ref = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QCRhiColorGlyphCache::GlyphData::~GlyphData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QCRhiColorGlyphCache9GlyphDataD1Ev(
+    QCRhiColorGlyphCache::GlyphData *self) {
+  delete self;
+}

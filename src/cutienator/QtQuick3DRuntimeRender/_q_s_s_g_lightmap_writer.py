@@ -160,7 +160,8 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGLightmapWriter::QSSGLightmapWriter()
     self._noteCreation(QSSGLightmapWriter, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGLightmapWriterC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGLightmapWriterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

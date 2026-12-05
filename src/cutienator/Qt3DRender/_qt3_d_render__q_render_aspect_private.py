@@ -148,7 +148,9 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivate11findPrivateEPN8Qt3DCo'
-        're13QAspectEngineE', CuteMixin._addressOf(engine))
+        're13QAspectEngineE',
+        CuteMixin._addressOf(engine),
+    )
     return QRenderAspectPrivate._cuteAt(address)
 
   @staticmethod
@@ -183,7 +185,9 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivate3getEPNS_13QRenderAspec'
-        'tE', CuteMixin._addressOf(q))
+        'tE',
+        CuteMixin._addressOf(q),
+    )
     return QRenderAspectPrivate._cuteAt(address)
 
   @staticmethod
@@ -207,7 +211,9 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivate15configurePluginERK7QS'
-        'tring', plugin)
+        'tring',
+        plugin,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -641,7 +647,9 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
     self._noteCreation(QRenderAspectPrivate, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender20QRenderAspectPrivateC1ENS_13QRenderAspect14'
-        'SubmissionTypeE', submissionType.value))
+        'SubmissionTypeE',
+        submissionType.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

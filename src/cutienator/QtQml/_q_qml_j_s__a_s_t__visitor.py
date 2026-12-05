@@ -125,7 +125,8 @@ class Visitor(QQmlJS.AST.BaseVisitor):
     """
     #  QQmlJS::AST::Visitor::Visitor(quint16 parentRecursionDepth)
     self._noteCreation(Visitor, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS3AST7VisitorC1Et', parentRecursionDepth))
+        'QtQml', 'ritual_ZN6QQmlJS3AST7VisitorC1Et', parentRecursionDepth,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

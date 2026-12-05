@@ -1589,3 +1589,73 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QQuickWindow_ptr(QSet<QQuickWindow *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QHash<QQuickWindow *, QBackingStore *>: QHash<QQuickWindow *,
+//      QBackingStore *>()
+extern "C" Q_DECL_EXPORT
+QHash<QQuickWindow *, QBackingStore *> *ritual_map_make_QHash_QQuickWindow_ptr_QBackingStore_ptr() {
+  return new QHash<QQuickWindow *, QBackingStore *>();
+}
+
+//  QHash<QQuickWindow *, QBackingStore *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQuickWindow_ptr_QBackingStore_ptr(
+    QHash<QQuickWindow *, QBackingStore *> *self,
+    QQuickWindow *key,
+    QBackingStore *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QQuickWindow *, QBackingStore *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQuickWindow_ptr_QBackingStore_ptr(
+    const QHash<QQuickWindow *, QBackingStore *> *self) {
+  return self->size();
+}
+
+//  QHash<QQuickWindow *, QBackingStore *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_map_key_QHash_QQuickWindow_ptr_QBackingStore_ptr(
+    const QHash<QQuickWindow *, QBackingStore *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QQuickWindow *, QBackingStore *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QBackingStore *ritual_map_value_QHash_QQuickWindow_ptr_QBackingStore_ptr(
+    const QHash<QQuickWindow *, QBackingStore *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QQuickWindow *, QBackingStore *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQuickWindow_ptr_QBackingStore_ptr(
+    const QHash<QQuickWindow *, QBackingStore *> *self,
+    QQuickWindow *key) {
+  return self->contains(key);
+}
+
+//  QHash<QQuickWindow *, QBackingStore *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QBackingStore *ritual_map_get_QHash_QQuickWindow_ptr_QBackingStore_ptr(
+    const QHash<QQuickWindow *, QBackingStore *> *self,
+    QQuickWindow *key) {
+  return self->value(key);
+}
+
+//  QHash<QQuickWindow *, QBackingStore *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQuickWindow_ptr_QBackingStore_ptr(
+    QHash<QQuickWindow *, QBackingStore *> *self) {
+  delete self;
+}

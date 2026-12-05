@@ -113,7 +113,8 @@ class DateObject(QV4.ReferenceObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410DateObject16defaultPrototypeEPNS_15ExecutionEngineE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -141,7 +142,8 @@ class DateObject(QV4.ReferenceObject):
     #  QDate QV4::DateObject::dateTimeToDate(const QDateTime &dateTime)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV410DateObject14dateTimeToDateERK9QDateTime',
-        CuteMixin._valueOf(dateTime))
+        CuteMixin._valueOf(dateTime),
+    )
     from ..QtCore import QDate
     return QDate._cuteOwning(address)
 
@@ -176,7 +178,8 @@ class DateObject(QV4.ReferenceObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410DateObject19timestampToDateTimeEd9QTimeZone',
-        timestamp, CuteMixin._valueOf(zone))
+        timestamp, CuteMixin._valueOf(zone),
+    )
     from ..QtCore import QDateTime
     return QDateTime._cuteOwning(address)
 
@@ -238,8 +241,9 @@ class DateObject(QV4.ReferenceObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410DateObject21componentsToTimestampEdddddddPNS_15Exec'
-        'utionEngineE', year, month, day, hours, mins, secs, ms,
-        CuteMixin._addressOf(v4))
+        'utionEngineE',
+        year, month, day, hours, mins, secs, ms, CuteMixin._addressOf(v4),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

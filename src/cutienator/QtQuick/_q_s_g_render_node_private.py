@@ -107,7 +107,8 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
     #  QSGRenderNodePrivate *QSGRenderNodePrivate::get(QSGRenderNode *node)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QSGRenderNodePrivate3getEP13QSGRenderNode',
-        CuteMixin._addressOf(node))
+        CuteMixin._addressOf(node),
+    )
     return QSGRenderNodePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,7 +323,8 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRenderNodePrivate::QSGRenderNodePrivate()
     self._noteCreation(QSGRenderNodePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QSGRenderNodePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN20QSGRenderNodePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGRenderNodePrivate) -> None:
@@ -345,7 +347,8 @@ class QSGRenderNodePrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSGRenderNodePrivate, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QSGRenderNodePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

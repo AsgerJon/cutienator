@@ -108,7 +108,8 @@ class ScopedRTSanDisabler(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ScopedRTSanDisabler::ScopedRTSanDisabler()
     self._noteCreation(ScopedRTSanDisabler, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN9QtPrivate19ScopedRTSanDisablerC1Ev'))
+        'QtMultimedia', 'ritual_ZN9QtPrivate19ScopedRTSanDisablerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

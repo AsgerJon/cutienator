@@ -154,7 +154,8 @@ class Qt3DQuickWindow(QWindow):
     return Rituals.callFrom(
         'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindow2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,7 +377,8 @@ class Qt3DQuickWindow(QWindow):
     self._noteCreation(Qt3DQuickWindow, lambda: Rituals.callFrom(
         'Qt3DQuickExtras',
         'ritual_ZN10Qt3DExtras5Quick15Qt3DQuickWindowC1EP7QWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

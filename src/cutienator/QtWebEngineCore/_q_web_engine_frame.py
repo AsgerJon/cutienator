@@ -47,11 +47,12 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineFrame that has a ritual and that Python
-  can call so far, 12 names in all: 'isValid', 'name', 'htmlName',
+  can call so far, 13 names in all: 'isValid', 'name', 'htmlName',
   'children', 'url', 'size', 'isMainFrame', 'runJavaScript', 'printToPdf',
-  '__eq__', '__ne__', 'runJavaScriptImpl'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QWebEngineFrame that Python
-  can read are attributes, 1 in all: 'm_id'; see the section 'NAMESPACE'.
+  '__eq__', '__ne__', 'runJavaScriptImpl', 'printToPdfImpl'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebEngineFrame that Python can read are attributes, 1 in all: 'm_id'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +65,10 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QWebEngineFrame::~QWebEngineFrame()': the destructor: Python
     removes its C++ QWebEngineFrame by it, and has no other use for it.
-  - Qt's 'void QWebEngineFrame::printToPdf(const std::function<void (const
-    QByteArray &)> &callback)': names 'std::function<void (const QByteArray
-    &)>', which has no cute class yet.
+  - Qt's 'void QWebEngineFrame::runJavaScript(const QString &script, quint32
+    worldId)': takes in Python what 'void
+    QWebEngineFrame::runJavaScript(const QString &script, quint32 worldId,
+    std::nullptr_t a2)' takes.
   - Qt's 'QWebEngineFrame::QWebEngineFrame(QWeakPointer<QtWebEngineCore::
     WebContentsAdapter> adapter, quint64 id)': takes a type Python has no way
     to hand over yet.
@@ -74,7 +76,7 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 28 functions Qt declares: 3 not a gap; 2 a template.
+  6 of the 32 functions Qt declares: 3 not a gap; 3 a template.
 
   What to expect
   --------------
@@ -285,7 +287,8 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZeqRK15QWebEngineFrameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -315,7 +318,8 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZneRK15QWebEngineFrameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -341,7 +345,8 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineFrame::QWebEngineFrame()
     self._noteCreation(QWebEngineFrame, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN15QWebEngineFrameC1Ev'))
+        'QtWebEngineCore', 'ritual_ZN15QWebEngineFrameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineFrame) -> None:
@@ -362,7 +367,8 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
     #  QWebEngineFrame::QWebEngineFrame(const QWebEngineFrame &other)
     self._noteCreation(QWebEngineFrame, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN15QWebEngineFrameC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,11 +391,30 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
-  @overload(str, int)
-  def runJavaScript(self, script: str, worldId: int = 0) -> None:
+  def runJavaScript(self, script: str) -> None:
     """
     Calls Qt's 'void QWebEngineFrame::runJavaScript(const QString &script,
-    quint32 worldId)'.
+    std::nullptr_t a1)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebengineframe.html#runJavaScript
+
+    Parameters
+    ----------
+
+    script : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QWebEngineFrame::runJavaScript(const QString &script,
+    #      std::nullptr_t a1)
+    self.uglySide.call(
+        'ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringDn', script,
+    )
+
+  @overload(str, int)
+  def runJavaScript(self, script: str, worldId: int) -> None:
+    """
+    Calls Qt's 'void QWebEngineFrame::runJavaScript(const QString &script,
+    quint32 worldId, std::nullptr_t a2)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qwebengineframe.html#runJavaScript
 
@@ -400,12 +425,12 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     worldId : int
-      Passed on as it is. May be left out, as in Qt: it is then 0.
+      Passed on as it is.
     """
     #  void QWebEngineFrame::runJavaScript(const QString &script, quint32
-    #      worldId)
+    #      worldId, std::nullptr_t a2)
     self.uglySide.call(
-        'ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringj',
+        'ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringjDn',
         script, worldId,
     )
 
@@ -485,6 +510,16 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QWebEngineFrame10printToPdfERK7QString', filePath,
     )
 
+  @overload()
+  def printToPdf(self) -> None:
+    """
+    Calls Qt's 'void QWebEngineFrame::printToPdf(std::nullptr_t a0)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebengineframe.html#printToPdf
+    """
+    #  void QWebEngineFrame::printToPdf(std::nullptr_t a0)
+    self.uglySide.call('ritual_ZN15QWebEngineFrame10printToPdfEDn')
+
   @overload(QJSValue)
   def printToPdf(self, callback: QJSValue) -> None:
     """
@@ -542,11 +577,39 @@ class QWebEngineFrame(CuteMixin, metaclass=MetaCute):
         'QtPrivate::QSlotObjectBase'),
     )
 
+  @overload(WAIT['QtPrivate.QSlotObjectBase'])
+  @overload(NoneType)
+  def printToPdfImpl(
+      self,
+      callback: Optional[QtPrivate.QSlotObjectBase],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QWebEngineFrame::printToPdfImpl(QtPrivate::QSlotObjectBase *callback)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineframe.html#printToPdfImpl
+
+    Parameters
+    ----------
+
+    callback : Optional[QtPrivate.QSlotObjectBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QWebEngineFrame::printToPdfImpl(QtPrivate::QSlotObjectBase
+    #      *callback)
+    self.uglySide.call(
+        'ritual_ZN15QWebEngineFrame14printToPdfImplEPN9QtPrivate15QSlotObje'
+        'ctBaseE',
+        self._addressOf(callback, 'QtPrivate::QSlotObjectBase'),
+    )
+
 
 #  Qt's 'QList<QWebEngineFrame>': the list of QWebEngineFrame, which
 #  'QList[QWebEngineFrame]' gives. It is made here, so that there is one as
 #  soon as there can be a QWebEngineFrame.
-QList.createKind(
+QList.createSpecialization(
     QWebEngineFrame, 'value',
     make='ritual_list_make_QWebEngineFrame',
     add='ritual_list_add_QWebEngineFrame',

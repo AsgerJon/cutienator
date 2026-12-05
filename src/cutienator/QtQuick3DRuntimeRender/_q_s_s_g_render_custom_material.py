@@ -410,7 +410,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       self._noteCreation(
           QSSGRenderCustomMaterial.Property, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1Ev'))
+              'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1Ev',
+          ))
 
     @overload(QByteArray, QVariant, QSSGRenderShaderValue.Type)
     @overload(QByteArray, QVariant, QSSGRenderShaderValue.Type, int)
@@ -456,7 +457,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
               'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1ERK10QByteArra'
               'yRK8QVariantN21QSSGRenderShaderValue4TypeEi',
               self._valueOf(name), self._valueOf(value),
-              shaderDataType.value, pid))
+              shaderDataType.value, pid,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderCustomMaterial.Property) -> None:
@@ -482,7 +484,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
           QSSGRenderCustomMaterial.Property, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN24QSSGRenderCustomMaterial8PropertyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1231,7 +1234,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       self._noteCreation(
           QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1Ev'))
+              'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1260,7 +1264,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
           QSSGRenderCustomMaterial.TextureProperty, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1903,7 +1908,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     """
     #  QSSGRenderCustomMaterial::QSSGRenderCustomMaterial()
     self._noteCreation(QSSGRenderCustomMaterial, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGRenderCustomMaterialC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGRenderCustomMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

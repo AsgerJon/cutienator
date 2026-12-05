@@ -144,7 +144,8 @@ class DefaultClassConstructorFunctionOffsetStruct(CuteMixin, metaclass=MetaCute)
         lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap43DefaultClassConstructorFunctionOffsetStruc'
-            'tC1Ev'))
+            'tC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(
@@ -178,7 +179,9 @@ class DefaultClassConstructorFunctionOffsetStruct(CuteMixin, metaclass=MetaCute)
             'QtQml',
             'ritual_ZN3QV44Heap43DefaultClassConstructorFunctionOffsetStruc'
             'tC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::DefaultClassConstructorFunctionOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::DefaultClassConstructorFunctionOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

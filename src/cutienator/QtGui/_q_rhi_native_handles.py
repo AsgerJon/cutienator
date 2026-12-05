@@ -119,7 +119,8 @@ class QRhiNativeHandles(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiNativeHandles::QRhiNativeHandles()
     self._noteCreation(QRhiNativeHandles, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QRhiNativeHandlesC1Ev'))
+        'QtGui', 'ritual_ZN17QRhiNativeHandlesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiNativeHandles) -> None:
@@ -140,8 +141,8 @@ class QRhiNativeHandles(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiNativeHandles::QRhiNativeHandles(const QRhiNativeHandles &other)
     self._noteCreation(QRhiNativeHandles, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QRhiNativeHandlesC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QRhiNativeHandlesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -23,7 +23,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject
   from ..QtQml import QJSValue
@@ -48,20 +48,21 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlTableModelColumn that has a ritual and that
-  Python can call so far, 47 names in all: 'metaObject', 'tr', 'display',
+  Python can call so far, 48 names in all: 'metaObject', 'tr', 'display',
   'setDisplay', 'decoration', 'setDecoration', 'edit', 'setEdit', 'toolTip',
   'setToolTip', 'statusTip', 'setStatusTip', 'whatsThis', 'setWhatsThis',
   'font', 'setFont', 'textAlignment', 'setTextAlignment', 'background',
   'setBackground', 'foreground', 'setForeground', 'checkState',
   'setCheckState', 'accessibleText', 'setAccessibleText',
   'accessibleDescription', 'setAccessibleDescription', 'sizeHint',
-  'setSizeHint', 'getterAtRole', 'getters', 'indexChanged', 'displayChanged',
-  'decorationChanged', 'editChanged', 'toolTipChanged', 'statusTipChanged',
-  'whatsThisChanged', 'fontChanged', 'textAlignmentChanged',
-  'backgroundChanged', 'foregroundChanged', 'checkStateChanged',
-  'accessibleTextChanged', 'accessibleDescriptionChanged', 'sizeHintChanged'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQmlTableModelColumn that Python can read are attributes, 1 in all:
+  'setSizeHint', 'getterAtRole', 'getters', 'supportedRoleNames',
+  'indexChanged', 'displayChanged', 'decorationChanged', 'editChanged',
+  'toolTipChanged', 'statusTipChanged', 'whatsThisChanged', 'fontChanged',
+  'textAlignmentChanged', 'backgroundChanged', 'foregroundChanged',
+  'checkStateChanged', 'accessibleTextChanged',
+  'accessibleDescriptionChanged', 'sizeHintChanged'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlTableModelColumn that Python can read are attributes, 1 in all:
   'mGetters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -73,9 +74,6 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlTableModelColumn::~QQmlTableModelColumn()': the destructor:
     Python never removes a C++ QQmlTableModelColumn.
-  - Qt's 'const QHash<int, QString>
-    QQmlTableModelColumn::supportedRoleNames()': gives a type Python has no
-    way to take yet.
 
   What has no ritual
   ------------------
@@ -96,9 +94,6 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQmlTableModelColumn. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlTableModelColumn that has no cute function yet,
-    'supportedRoleNames', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,7 +140,30 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
     #  QString QQmlTableModelColumn::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN20QQmlTableModelColumn2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
+
+  @staticmethod
+  def supportedRoleNames() -> QHash[int, str]:
+    """
+    Calls Qt's 'const QHash<int, QString>
+    QQmlTableModelColumn::supportedRoleNames()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltablemodelcolumn.html#supportedRoleNames
+
+    Returns
+    -------
+
+    QHash[int, str]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QHash<int, QString> QQmlTableModelColumn::supportedRoleNames()
+    address = Rituals.callFrom(
+        'QtLabsQmlModels',
+        'ritual_ZN20QQmlTableModelColumn18supportedRoleNamesEv',
+    )
+    return QHash[int, str]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -897,7 +915,8 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
     #  QQmlTableModelColumn::QQmlTableModelColumn(QObject *parent)
     self._noteCreation(QQmlTableModelColumn, lambda: Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN20QQmlTableModelColumnC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1111,24 +1130,11 @@ class QQmlTableModelColumn(CuteMixin, metaclass=MetaCute):
     #  void QQmlTableModelColumn::sizeHintChanged()
     self.uglySide.call('ritual_ZN20QQmlTableModelColumn15sizeHintChangedEv')
 
-  @staticmethod
-  def supportedRoleNames(*__, **_) -> Never:
-    """
-    Qt's 'const QHash<int, QString>
-    QQmlTableModelColumn::supportedRoleNames()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlTableModelColumn.supportedRoleNames' has no cute function "
-        "yet. Qt's 'const QHash<int, QString> "
-        "QQmlTableModelColumn::supportedRoleNames()': gives a type Python "
-        "has no way to take yet.")
-
 
 #  Qt's 'QList<QQmlTableModelColumn *>': the list of QQmlTableModelColumn,
 #  which 'QList[QQmlTableModelColumn]' gives. It is made here, so that there
 #  is one as soon as there can be a QQmlTableModelColumn.
-QList.createKind(
+QList.createSpecialization(
     QQmlTableModelColumn, 'address',
     make='ritual_list_make_QQmlTableModelColumn_ptr',
     add='ritual_list_add_QQmlTableModelColumn_ptr',

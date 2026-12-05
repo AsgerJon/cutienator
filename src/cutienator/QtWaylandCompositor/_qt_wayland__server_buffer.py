@@ -302,7 +302,8 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ServerBuffer, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland12ServerBufferC1ERK5QSizeNS0_6FormatE',
-        self._valueOf(size), format.value))
+        self._valueOf(size), format.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

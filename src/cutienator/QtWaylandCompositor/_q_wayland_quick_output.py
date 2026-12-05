@@ -141,7 +141,8 @@ class QWaylandQuickOutput(QWaylandOutput):
     #  QString QWaylandQuickOutput::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN19QWaylandQuickOutput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -174,7 +175,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput14appendFunctionEP16QQmlListProperty'
-        'I7QObjectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
+        'I7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -200,7 +203,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput13countFunctionEP16QQmlListPropertyI'
-        '7QObjectE', list)
+        '7QObjectE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -237,7 +242,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput10atFunctionEP16QQmlListPropertyI7QO'
-        'bjectEx', list, index)
+        'bjectEx',
+        list, index,
+    )
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -264,7 +271,9 @@ class QWaylandQuickOutput(QWaylandOutput):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutput13clearFunctionEP16QQmlListPropertyI'
-        '7QObjectE', list)
+        '7QObjectE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -460,7 +469,8 @@ class QWaylandQuickOutput(QWaylandOutput):
     """
     #  QWaylandQuickOutput::QWaylandQuickOutput()
     self._noteCreation(QWaylandQuickOutput, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN19QWaylandQuickOutputC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN19QWaylandQuickOutputC1Ev',
+    ))
 
   @overload(QWaylandCompositor, QWindow)
   @overload(QWaylandCompositor, NoneType)
@@ -495,7 +505,8 @@ class QWaylandQuickOutput(QWaylandOutput):
     self._noteCreation(QWaylandQuickOutput, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN19QWaylandQuickOutputC1EP18QWaylandCompositorP7QWindow',
-        self._addressOf(compositor), self._addressOf(window)))
+        self._addressOf(compositor), self._addressOf(window),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

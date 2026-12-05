@@ -330,3 +330,39 @@ void ritual_set_15QCAreaAllocator6m_size(
     const QSize *value) {
   self->m_size = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qpoint.h>
+
+//  bool QCAreaAllocator::allocateInNode(QSize size, QPoint &result, QRect
+//      currentRect, QCAreaAllocatorNode *node)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN15QCAreaAllocator14allocateInNodeE5QSizeR6QPoint5QRectP19QCAreaAllocatorNode(
+    QCAreaAllocator *self,
+    const QSize *size,
+    QPoint *result,
+    const QRect *currentRect,
+    QCAreaAllocatorNode *node) {
+  return self->allocateInNode(*size, *result, *currentRect, node);
+}
+
+//  bool QCAreaAllocator::deallocateInNode(QPoint pos, QCAreaAllocatorNode
+//      *node)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN15QCAreaAllocator16deallocateInNodeE6QPointP19QCAreaAllocatorNode(
+    QCAreaAllocator *self,
+    const QPoint *pos,
+    QCAreaAllocatorNode *node) {
+  return self->deallocateInNode(*pos, node);
+}
+
+//  void QCAreaAllocator::mergeNodeWithNeighbors(QCAreaAllocatorNode *node)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QCAreaAllocator22mergeNodeWithNeighborsEP19QCAreaAllocatorNode(
+    QCAreaAllocator *self,
+    QCAreaAllocatorNode *node) {
+  self->mergeNodeWithNeighbors(node);
+}

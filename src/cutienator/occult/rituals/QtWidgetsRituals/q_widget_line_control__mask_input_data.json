@@ -23,6 +23,9 @@
     ],
     "ritual_set_18QWidgetLineControl13MaskInputData8caseMode": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN18QWidgetLineControl13MaskInputDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

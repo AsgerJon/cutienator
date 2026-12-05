@@ -415,6 +415,26 @@
     "ritual_get_20QTextDocumentPrivate7baseUrl": ["address", "address"],
     "ritual_set_20QTextDocumentPrivate7baseUrl": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK20QTextDocumentPrivate4findEi": ["address", "address", "int"],
+    "ritual_ZNK20QTextDocumentPrivate5beginEv": ["address", "address"],
+    "ritual_ZNK20QTextDocumentPrivate3endEv": ["address", "address"],
+    "ritual_get_20QTextDocumentPrivate7cursors": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate7cursors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate9resources": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate9resources": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate15cachedResources": [
+      "address", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate15cachedResources": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QTextDocumentPrivate__QTextDocumentPrivate_FragmentIterator": [
+      "nothing", "address"
     ]
   }
 }

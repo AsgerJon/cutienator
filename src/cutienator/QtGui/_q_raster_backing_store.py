@@ -287,7 +287,8 @@ class QRasterBackingStore(QPlatformBackingStore):
     #  QRasterBackingStore::QRasterBackingStore(QWindow *window)
     self._noteCreation(QRasterBackingStore, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRasterBackingStoreC1EP7QWindow',
-        self._addressOf(window)))
+        self._addressOf(window),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRasterBackingStore) -> None:
@@ -310,7 +311,8 @@ class QRasterBackingStore(QPlatformBackingStore):
     #      &other)
     self._noteCreation(QRasterBackingStore, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRasterBackingStoreC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

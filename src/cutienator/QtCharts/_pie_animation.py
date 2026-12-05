@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,7 +58,7 @@ class PieAnimation(ChartAnimation):
   call so far, 6 names in all: 'metaObject', 'tr', 'updateValue', 'addSlice',
   'removeSlice', 'updateCurrentValue'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's PieAnimation that Python can read
-  are attributes, 3 in all: 'm_item', 'm_animationDuration',
+  are attributes, 4 in all: 'm_item', 'm_animations', 'm_animationDuration',
   'm_animationCurve'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -135,7 +136,8 @@ class PieAnimation(ChartAnimation):
     #  QString PieAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN12PieAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +163,7 @@ class PieAnimation(ChartAnimation):
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
   m_item = Field()
+  m_animations = Field()
   m_animationDuration = Field()
   m_animationCurve = Field()
 
@@ -179,6 +182,20 @@ class PieAnimation(ChartAnimation):
     address = self.uglySide.call('ritual_get_12PieAnimation6m_item')
     from . import PieChartItem
     return PieChartItem._cuteAt(address)
+
+  @m_animations.GET
+  def _getM_animations(self) -> QHash[PieSliceItem, PieSliceAnimation]:
+    """
+    Reads Qt's data member 'QHash<PieSliceItem *, PieSliceAnimation *>
+    PieAnimation::m_animations' in place: what it gives stands for the member
+    itself, and a change made through it changes this PieAnimation. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<PieSliceItem *, PieSliceAnimation *>
+    #      PieAnimation::m_animations
+    address = self.uglySide.call('ritual_get_12PieAnimation12m_animations')
+    from . import PieSliceAnimation
+    return QHash[PieSliceItem, PieSliceAnimation]._cuteInside(address, self)
 
   @m_animationDuration.GET
   def _getM_animationDuration(self) -> int:
@@ -239,6 +256,28 @@ class PieAnimation(ChartAnimation):
     #  writes the data member PieChartItem * PieAnimation::m_item
     self.uglySide.call(
         'ritual_set_12PieAnimation6m_item', self._addressOf(value),
+    )
+
+  @m_animations.SET
+  def _setM_animations(
+      self,
+      value: QHash[PieSliceItem, PieSliceAnimation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<PieSliceItem *, PieSliceAnimation *>
+    PieAnimation::m_animations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import PieSliceAnimation
+    if isinstance(value, (list, tuple)):
+      value = QHash[PieSliceItem, PieSliceAnimation](value)
+    if not isinstance(value, QHash[PieSliceItem, PieSliceAnimation]):
+      raise TypeException(
+          'm_animations', value, QHash[PieSliceItem, PieSliceAnimation])
+    #  writes the data member QHash<PieSliceItem *, PieSliceAnimation *>
+    #      PieAnimation::m_animations
+    self.uglySide.call(
+        'ritual_set_12PieAnimation12m_animations', self._valueOf(value),
     )
 
   @m_animationDuration.SET
@@ -314,7 +353,8 @@ class PieAnimation(ChartAnimation):
     self._noteCreation(PieAnimation, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN12PieAnimationC1EP12PieChartItemiR12QEasingCurve',
-        self._addressOf(item), duration, self._addressOf(curve)))
+        self._addressOf(item), duration, self._addressOf(curve),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

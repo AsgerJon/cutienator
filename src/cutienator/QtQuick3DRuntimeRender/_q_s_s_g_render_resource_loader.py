@@ -37,16 +37,8 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
 
   No function of Qt's QSSGRenderResourceLoader yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGRenderResourceLoader that Python can read are attributes, 2 in all:
-  'geometries', 'textures'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'reads the data member QVector<QSSGRenderPath>
-    QSSGRenderResourceLoader::meshes': a list of 'QSSGRenderPath', whose
-    class has no rituals of that list, so its cute class makes no kind of
-    list of it.
+  QSSGRenderResourceLoader that Python can read are attributes, 3 in all:
+  'geometries', 'textures', 'meshes'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +77,7 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
   #  changed has no function writing it, and writing it is refused.
   geometries = Field()
   textures = Field()
+  meshes = Field()
 
   #  Virtual Variables
 
@@ -121,6 +114,22 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
         'ritual_get_24QSSGRenderResourceLoader8textures',
     )
     return QList[QSSGRenderGraphObject]._cuteInside(address, self)
+
+  @meshes.GET
+  def _getMeshes(self) -> QList[QSSGRenderPath]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderPath>
+    QSSGRenderResourceLoader::meshes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderResourceLoader. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGRenderPath>
+    #      QSSGRenderResourceLoader::meshes
+    address = self.uglySide.call(
+        'ritual_get_24QSSGRenderResourceLoader6meshes',
+    )
+    from . import QSSGRenderPath
+    return QList[QSSGRenderPath]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,6 +171,24 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
         self._valueOf(value),
     )
 
+  @meshes.SET
+  def _setMeshes(self, value: QList[QSSGRenderPath]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderPath>
+    QSSGRenderResourceLoader::meshes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderPath
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderPath](value)
+    if not isinstance(value, QList[QSSGRenderPath]):
+      raise TypeException('meshes', value, QList[QSSGRenderPath])
+    #  writes the data member QVector<QSSGRenderPath>
+    #      QSSGRenderResourceLoader::meshes
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderResourceLoader6meshes', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,7 +213,8 @@ class QSSGRenderResourceLoader(QSSGRenderGraphObject):
     """
     #  QSSGRenderResourceLoader::QSSGRenderResourceLoader()
     self._noteCreation(QSSGRenderResourceLoader, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGRenderResourceLoaderC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN24QSSGRenderResourceLoaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

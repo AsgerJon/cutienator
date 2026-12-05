@@ -145,7 +145,8 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
     #  QString QQuickWindowQmlImpl::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickWindowQmlImpl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -179,7 +180,8 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowQmlImpl21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickWindowAttached
     return QQuickWindowAttached._cuteAt(address)
 
@@ -486,7 +488,8 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
     #  QQuickWindowQmlImpl::QQuickWindowQmlImpl(QWindow *parent)
     self._noteCreation(QQuickWindowQmlImpl, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickWindowQmlImplC1EP7QWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickWindowQmlImplPrivate, QWindow)
   @overload(QQuickWindowQmlImplPrivate, NoneType)
@@ -519,7 +522,9 @@ class QQuickWindowQmlImpl(QQuickWindow, QQmlParserStatus):
     self._noteCreation(QQuickWindowQmlImpl, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN19QQuickWindowQmlImplC1ER26QQuickWindowQmlImplPrivateP7QW'
-        'indow', self._addressOf(dd), self._addressOf(parent)))
+        'indow',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

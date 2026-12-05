@@ -309,7 +309,8 @@ class Export(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::Export::Export()
     self._noteCreation(Export, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlJS6ExportC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS6ExportC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Export) -> None:
@@ -329,7 +330,8 @@ class Export(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::Export::Export(const QQmlJS::Export &other)
     self._noteCreation(Export, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJS6ExportC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,7 +377,7 @@ class Export(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlJS::Export>': the list of QQmlJS::Export, which
 #  'QList[Export]' gives. It is made here, so that there is one as soon as
 #  there can be a QQmlJS::Export.
-QList.createKind(
+QList.createSpecialization(
     Export, 'value',
     make='ritual_list_make_QQmlJS__Export',
     add='ritual_list_add_QQmlJS__Export',

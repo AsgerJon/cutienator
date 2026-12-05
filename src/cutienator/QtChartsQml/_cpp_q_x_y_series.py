@@ -143,7 +143,8 @@ class CppQXYSeries(CuteMixin, metaclass=MetaCute):
     """
     #  CppQXYSeries::CppQXYSeries()
     self._noteCreation(CppQXYSeries, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN12CppQXYSeriesC1Ev'))
+        'QtChartsQml', 'ritual_ZN12CppQXYSeriesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQXYSeries) -> None:
@@ -163,7 +164,8 @@ class CppQXYSeries(CuteMixin, metaclass=MetaCute):
     #  CppQXYSeries::CppQXYSeries(const CppQXYSeries &other)
     self._noteCreation(CppQXYSeries, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN12CppQXYSeriesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

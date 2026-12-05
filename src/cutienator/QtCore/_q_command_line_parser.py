@@ -158,7 +158,8 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCommandLineParser2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   @overload(MessageType, str)
@@ -192,7 +193,9 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCommandLineParser18showMessageAndExitENS_11MessageType'
-        'ERK7QStringi', type.value, message, exitCode)
+        'ERK7QStringi',
+        type.value, message, exitCode,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -587,7 +590,8 @@ class QCommandLineParser(CuteMixin, metaclass=MetaCute):
     """
     #  QCommandLineParser::QCommandLineParser()
     self._noteCreation(QCommandLineParser, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QCommandLineParserC1Ev'))
+        'QtCore', 'ritual_ZN18QCommandLineParserC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

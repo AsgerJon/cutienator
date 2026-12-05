@@ -5,6 +5,14 @@
   ],
   "sigils": {
     "ritual_ZNK19QWaylandTextInputV310metaObjectEv": ["address", "address"],
-    "ritual_ZN19QWaylandTextInputV3D1Ev": ["nothing", "address"]
+    "ritual_ZN19QWaylandTextInputV3D1Ev": ["nothing", "address"],
+    "ritual_ZN19QWaylandTextInputV311qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN19QWaylandTextInputV311qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN19QWaylandTextInputV36d_funcEv": ["address", "address"],
+    "ritual_ZNK19QWaylandTextInputV36d_funcEv": ["address", "address"]
   }
 }

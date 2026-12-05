@@ -365,8 +365,9 @@ class WithStatement(QQmlJS.AST.Statement):
     self._noteCreation(WithStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST13WithStatementC1EPNS0_14ExpressionNodeEPNS0_9'
-        'StatementE', self._addressOf(pool), self._addressOf(e),
-        self._addressOf(stmt)))
+        'StatementE',
+        self._addressOf(pool), self._addressOf(e), self._addressOf(stmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

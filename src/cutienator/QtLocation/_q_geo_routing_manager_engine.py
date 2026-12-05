@@ -140,7 +140,8 @@ class QGeoRoutingManagerEngine(QObject):
     #      n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN24QGeoRoutingManagerEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -748,8 +749,9 @@ class QGeoRoutingManagerEngine(QObject):
     self._noteCreation(QGeoRoutingManagerEngine, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN24QGeoRoutingManagerEngineC1ERK4QMapI7QString8QVariantEP7'
-        'QObject', self._valueOf(parameters),
-        self._addressOf(parent, 'QObject')))
+        'QObject',
+        self._valueOf(parameters), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

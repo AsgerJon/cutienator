@@ -349,7 +349,8 @@ class QQmlPersistentModelIndexValueType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlPersistentModelIndexValueType, lambda: Rituals.callFrom(
             'QtQmlModels',
-            'ritual_ZN33QQmlPersistentModelIndexValueTypeC1Ev'))
+            'ritual_ZN33QQmlPersistentModelIndexValueTypeC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlPersistentModelIndexValueType) -> None:
@@ -376,7 +377,8 @@ class QQmlPersistentModelIndexValueType(CuteMixin, metaclass=MetaCute):
         QQmlPersistentModelIndexValueType, lambda: Rituals.callFrom(
             'QtQmlModels',
             'ritual_ZN33QQmlPersistentModelIndexValueTypeC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

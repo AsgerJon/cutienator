@@ -125,7 +125,8 @@ class DeclarativePieSlice(QPieSlice):
     #  QString DeclarativePieSlice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN19DeclarativePieSlice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,7 +310,8 @@ class DeclarativePieSlice(QPieSlice):
     #  DeclarativePieSlice::DeclarativePieSlice(QObject *parent)
     self._noteCreation(DeclarativePieSlice, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN19DeclarativePieSliceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

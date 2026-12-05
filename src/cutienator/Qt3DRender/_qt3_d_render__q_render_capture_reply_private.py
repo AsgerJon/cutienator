@@ -226,7 +226,8 @@ class QRenderCaptureReplyPrivate(QObjectPrivate):
     #  Qt3DRender::QRenderCaptureReplyPrivate::QRenderCaptureReplyPrivate()
     self._noteCreation(QRenderCaptureReplyPrivate, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender26QRenderCaptureReplyPrivateC1Ev'))
+        'ritual_ZN10Qt3DRender26QRenderCaptureReplyPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

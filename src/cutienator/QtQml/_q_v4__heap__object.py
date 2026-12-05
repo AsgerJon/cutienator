@@ -103,7 +103,8 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap6Object11markObjectsEPNS0_4BaseEPNS_9MarkStackE',
-        CuteMixin._addressOf(base), CuteMixin._addressOf(stack))
+        CuteMixin._addressOf(base), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,7 +497,7 @@ class Object(QV4.Heap.Base, QV4.Heap.ObjectData):
 #  Qt's 'QList<QV4::Heap::Object *>': the list of QV4::Heap::Object, which
 #  'QList[Object]' gives. It is made here, so that there is one as soon as
 #  there can be a QV4::Heap::Object.
-QList.createKind(
+QList.createSpecialization(
     Object, 'address',
     make='ritual_list_make_QV4__Heap__Object_ptr',
     add='ritual_list_add_QV4__Heap__Object_ptr',

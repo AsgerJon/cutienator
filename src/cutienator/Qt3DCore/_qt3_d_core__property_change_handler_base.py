@@ -125,7 +125,8 @@ class PropertyChangeHandlerBase(QObject):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25PropertyChangeHandlerBase2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,7 +223,8 @@ class PropertyChangeHandlerBase(QObject):
     self._noteCreation(PropertyChangeHandlerBase, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25PropertyChangeHandlerBaseC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

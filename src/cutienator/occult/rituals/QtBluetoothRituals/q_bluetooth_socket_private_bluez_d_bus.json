@@ -67,6 +67,12 @@
     ],
     "ritual_set_32QBluetoothSocketPrivateBluezDBus11localSocket": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK32QBluetoothSocketPrivateBluezDBus9localPortEv": [
+      "unsigned short", "address"
+    ],
+    "ritual_ZNK32QBluetoothSocketPrivateBluezDBus8peerPortEv": [
+      "unsigned short", "address"
     ]
   }
 }

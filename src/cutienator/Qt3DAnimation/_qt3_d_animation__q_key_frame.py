@@ -465,7 +465,8 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QKeyFrame &a0, const QKeyFrame &a1)
     return Rituals.callFrom(
         'Qt3DAnimation', 'ritual_ZN13Qt3DAnimationeqERKNS_9QKeyFrameES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -494,7 +495,8 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QKeyFrame &a0, const QKeyFrame &a1)
     return Rituals.callFrom(
         'Qt3DAnimation', 'ritual_ZN13Qt3DAnimationneERKNS_9QKeyFrameES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -520,7 +522,8 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QKeyFrame::QKeyFrame()
     self._noteCreation(QKeyFrame, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9QKeyFrameC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9QKeyFrameC1Ev',
+    ))
 
   @overload(QVector2D)
   def __init__(self, coords: QVector2D) -> None:
@@ -542,7 +545,8 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::QKeyFrame::QKeyFrame(QVector2D coords)
     self._noteCreation(QKeyFrame, lambda: Rituals.callFrom(
         'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9QKeyFrameC1E9QVector2D',
-        self._valueOf(coords)))
+        self._valueOf(coords),
+    ))
 
   @overload(QVector2D, QVector2D, QVector2D)
   def __init__(
@@ -579,7 +583,8 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QKeyFrame, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9QKeyFrameC1E9QVector2DS1_S1_',
-        self._valueOf(coords), self._valueOf(lh), self._valueOf(rh)))
+        self._valueOf(coords), self._valueOf(lh), self._valueOf(rh),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QKeyFrame) -> None:
@@ -601,7 +606,8 @@ class QKeyFrame(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QKeyFrame, lambda: Rituals.callFrom(
         'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9QKeyFrameC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

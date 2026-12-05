@@ -126,7 +126,8 @@ class QGraphicsTransform(QObject):
     #  QString QGraphicsTransform::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QGraphicsTransform2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +232,8 @@ class QGraphicsTransform(QObject):
     #  QGraphicsTransform::QGraphicsTransform(QObject *parent)
     self._noteCreation(QGraphicsTransform, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QGraphicsTransformC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGraphicsTransformPrivate, QObject)
   @overload(QGraphicsTransformPrivate, NoneType)
@@ -264,7 +266,9 @@ class QGraphicsTransform(QObject):
     self._noteCreation(QGraphicsTransform, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN18QGraphicsTransformC1ER25QGraphicsTransformPrivateP7QObj'
-        'ect', self._addressOf(p), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(p), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,7 +341,7 @@ class QGraphicsTransform(QObject):
 #  Qt's 'QList<QGraphicsTransform *>': the list of QGraphicsTransform, which
 #  'QList[QGraphicsTransform]' gives. It is made here, so that there is one
 #  as soon as there can be a QGraphicsTransform.
-QList.createKind(
+QList.createSpecialization(
     QGraphicsTransform, 'address',
     make='ritual_list_make_QGraphicsTransform_ptr',
     add='ritual_list_add_QGraphicsTransform_ptr',

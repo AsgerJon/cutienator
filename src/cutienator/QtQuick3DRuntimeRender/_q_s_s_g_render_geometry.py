@@ -298,7 +298,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       self._noteCreation(
           QSSGRenderGeometry.Attribute, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN18QSSGRenderGeometry9AttributeC1Ev'))
+              'ritual_ZN18QSSGRenderGeometry9AttributeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderGeometry.Attribute) -> None:
@@ -324,7 +325,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
           QSSGRenderGeometry.Attribute, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN18QSSGRenderGeometry9AttributeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,7 +525,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       self._noteCreation(
           QSSGRenderGeometry.TargetAttribute, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN18QSSGRenderGeometry15TargetAttributeC1Ev'))
+              'ritual_ZN18QSSGRenderGeometry15TargetAttributeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderGeometry.TargetAttribute) -> None:
@@ -549,7 +552,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
           QSSGRenderGeometry.TargetAttribute, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN18QSSGRenderGeometry15TargetAttributeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1042,7 +1046,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     """
     #  QSSGRenderGeometry::QSSGRenderGeometry()
     self._noteCreation(QSSGRenderGeometry, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderGeometryC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGRenderGeometryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

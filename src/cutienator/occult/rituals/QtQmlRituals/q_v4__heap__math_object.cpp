@@ -544,3 +544,15 @@ inline void Heap::MathObject::init()
 }
 }  // namespace QV4
 //  -----------------------------------------------------------------------
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_LINUX)
+//  void QV4::Heap::MathObject::init()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV44Heap10MathObject4initEv(QV4::Heap::MathObject *self) {
+  self->init();
+}
+#endif  // defined(Q_OS_LINUX)

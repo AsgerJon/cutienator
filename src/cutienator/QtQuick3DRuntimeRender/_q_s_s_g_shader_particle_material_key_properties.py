@@ -225,7 +225,8 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN39QSSGShaderParticleMaterialKeyProperties11InitVisi'
-              'torC1Ev'))
+              'torC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -257,7 +258,9 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN39QSSGShaderParticleMaterialKeyProperties11InitVisi'
-              'torC1ERKS0_', self._valueOf(other)))
+              'torC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,7 +465,8 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN39QSSGShaderParticleMaterialKeyProperties13OffsetVi'
-              'sitorC1Ev'))
+              'sitorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -494,7 +498,9 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN39QSSGShaderParticleMaterialKeyProperties13OffsetVi'
-              'sitorC1ERKS0_', self._valueOf(other)))
+              'sitorC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -699,7 +705,8 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN39QSSGShaderParticleMaterialKeyProperties17StringSi'
-              'zeVisitorC1Ev'))
+              'zeVisitorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -733,7 +740,9 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN39QSSGShaderParticleMaterialKeyProperties17StringSi'
-              'zeVisitorC1ERKS0_', self._valueOf(other)))
+              'zeVisitorC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1133,7 +1142,8 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGShaderParticleMaterialKeyProperties, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN39QSSGShaderParticleMaterialKeyPropertiesC1Ev'))
+            'ritual_ZN39QSSGShaderParticleMaterialKeyPropertiesC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderParticleMaterialKeyProperties) -> None:
@@ -1160,7 +1170,8 @@ class QSSGShaderParticleMaterialKeyProperties(CuteMixin, metaclass=MetaCute):
         QSSGShaderParticleMaterialKeyProperties, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN39QSSGShaderParticleMaterialKeyPropertiesC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

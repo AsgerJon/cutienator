@@ -294,7 +294,8 @@ class QStyleOptionButton(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionButton::QStyleOptionButton()
     self._noteCreation(QStyleOptionButton, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionButtonC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionButtonC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionButton) -> None:
@@ -317,7 +318,8 @@ class QStyleOptionButton(QQC2.QStyleOption):
     #      &other)
     self._noteCreation(QStyleOptionButton, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionButtonC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -338,7 +340,8 @@ class QStyleOptionButton(QQC2.QStyleOption):
     #  QQC2::QStyleOptionButton::QStyleOptionButton(int version)
     self._noteCreation(QStyleOptionButton, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC218QStyleOptionButtonC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

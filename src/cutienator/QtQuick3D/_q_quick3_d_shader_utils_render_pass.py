@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,7 +59,8 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   'qmlAppendShader', 'qmlShaderAt', 'qmlShaderCount', 'qmlShaderClear',
   'changed'. It can be made from Python, in 1 way; see '__init__'. The data
   members of Qt's QQuick3DShaderUtilsRenderPass that Python can read are
-  attributes, 1 in all: 'outputBuffer'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'm_commands', 'outputBuffer'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,10 +77,6 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   - Qt's 'QQmlListProperty<QQuick3DShaderUtilsShader>
     QQuick3DShaderUtilsRenderPass::shaders()': gives a type Python has no way
     to take yet.
-  - Qt's 'reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
-    QQuick3DShaderUtilsRenderPass::m_commands': a list of
-    'QQuick3DShaderUtilsRenderCommand', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -150,7 +148,8 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     #      *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN29QQuick3DShaderUtilsRenderPass2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QQuick3DShaderUtilsRenderCommand)
@@ -187,8 +186,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass16qmlAppendCommandEP16QQml'
-        'ListPropertyI32QQuick3DShaderUtilsRenderCommandEPS1_', list,
-        CuteMixin._addressOf(command))
+        'ListPropertyI32QQuick3DShaderUtilsRenderCommandEPS1_',
+        list, CuteMixin._addressOf(command),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -231,7 +231,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass12qmlCommandAtEP16QQmlList'
-        'PropertyI32QQuick3DShaderUtilsRenderCommandEx', list, index)
+        'PropertyI32QQuick3DShaderUtilsRenderCommandEx',
+        list, index,
+    )
     from . import QQuick3DShaderUtilsRenderCommand
     return QQuick3DShaderUtilsRenderCommand._cuteAt(address)
 
@@ -259,7 +261,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlCommandCountEP16QQmlL'
-        'istPropertyI32QQuick3DShaderUtilsRenderCommandE', list)
+        'istPropertyI32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -285,7 +289,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlCommandClearEP16QQmlL'
-        'istPropertyI32QQuick3DShaderUtilsRenderCommandE', list)
+        'istPropertyI32QQuick3DShaderUtilsRenderCommandE',
+        list,
+    )
 
   @staticmethod
   @overload(int, QQuick3DShaderUtilsShader)
@@ -322,8 +328,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass15qmlAppendShaderEP16QQmlL'
-        'istPropertyI25QQuick3DShaderUtilsShaderEPS1_', list,
-        CuteMixin._addressOf(shader))
+        'istPropertyI25QQuick3DShaderUtilsShaderEPS1_',
+        list, CuteMixin._addressOf(shader),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -364,7 +371,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass11qmlShaderAtEP16QQmlListP'
-        'ropertyI25QQuick3DShaderUtilsShaderEx', list, index)
+        'ropertyI25QQuick3DShaderUtilsShaderEx',
+        list, index,
+    )
     from . import QQuick3DShaderUtilsShader
     return QQuick3DShaderUtilsShader._cuteAt(address)
 
@@ -392,7 +401,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass14qmlShaderCountEP16QQmlLi'
-        'stPropertyI25QQuick3DShaderUtilsShaderE', list)
+        'stPropertyI25QQuick3DShaderUtilsShaderE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -418,7 +429,9 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN29QQuick3DShaderUtilsRenderPass14qmlShaderClearEP16QQmlLi'
-        'stPropertyI25QQuick3DShaderUtilsShaderE', list)
+        'stPropertyI25QQuick3DShaderUtilsShaderE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,6 +459,7 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_commands = Field()
   outputBuffer = Field()
 
   #  Virtual Variables
@@ -453,6 +467,23 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_commands.GET
+  def _getM_commands(self) -> QList[QQuick3DShaderUtilsRenderCommand]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DShaderUtilsRenderPass::m_commands' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DShaderUtilsRenderPass. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DShaderUtilsRenderPass::m_commands
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DShaderUtilsRenderPass10m_commands',
+    )
+    from . import QQuick3DShaderUtilsRenderCommand
+    return QList[QQuick3DShaderUtilsRenderCommand]._cuteInside(address, self)
 
   @outputBuffer.GET
   def _getOutputBuffer(self) -> Optional[QQuick3DShaderUtilsBuffer]:
@@ -493,6 +524,29 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_commands.SET
+  def _setM_commands(
+      self,
+      value: QList[QQuick3DShaderUtilsRenderCommand],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DShaderUtilsRenderPass::m_commands'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsRenderCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DShaderUtilsRenderCommand](value)
+    if not isinstance(value, QList[QQuick3DShaderUtilsRenderCommand]):
+      raise TypeException(
+          'm_commands', value, QList[QQuick3DShaderUtilsRenderCommand])
+    #  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DShaderUtilsRenderPass::m_commands
+    self.uglySide.call(
+        'ritual_set_29QQuick3DShaderUtilsRenderPass10m_commands',
+        self._valueOf(value),
+    )
 
   @outputBuffer.SET
   def _setOutputBuffer(self, value: QQuick3DShaderUtilsBuffer) -> None:
@@ -537,7 +591,8 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
     #  QQuick3DShaderUtilsRenderPass::QQuick3DShaderUtilsRenderPass()
     self._noteCreation(
         QQuick3DShaderUtilsRenderPass, lambda: Rituals.callFrom(
-            'QtQuick3D', 'ritual_ZN29QQuick3DShaderUtilsRenderPassC1Ev'))
+            'QtQuick3D', 'ritual_ZN29QQuick3DShaderUtilsRenderPassC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,3 +649,17 @@ class QQuick3DShaderUtilsRenderPass(QQuick3DObject):
         "Qt's 'QQmlListProperty<QQuick3DShaderUtilsShader> "
         "QQuick3DShaderUtilsRenderPass::shaders()': gives a type Python has "
         "no way to take yet.")
+
+
+#  Qt's 'QList<QQuick3DShaderUtilsRenderPass *>': the list of
+#  QQuick3DShaderUtilsRenderPass, which
+#  'QList[QQuick3DShaderUtilsRenderPass]' gives. It is made here, so that
+#  there is one as soon as there can be a QQuick3DShaderUtilsRenderPass.
+QList.createSpecialization(
+    QQuick3DShaderUtilsRenderPass, 'address',
+    make='ritual_list_make_QQuick3DShaderUtilsRenderPass_ptr',
+    add='ritual_list_add_QQuick3DShaderUtilsRenderPass_ptr',
+    size='ritual_list_size_QQuick3DShaderUtilsRenderPass_ptr',
+    at='ritual_list_at_QQuick3DShaderUtilsRenderPass_ptr',
+    drop='ritual_list_drop_QQuick3DShaderUtilsRenderPass_ptr',
+)

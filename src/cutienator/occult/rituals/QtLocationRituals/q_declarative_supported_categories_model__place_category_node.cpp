@@ -49,3 +49,15 @@ void ritual_set_36QDeclarativeSupportedCategoriesModel17PlaceCategoryNode8childI
     const QList<QString> *value) {
   self->childIds = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDeclarativeSupportedCategoriesModel::PlaceCategoryNode::~PlaceCategoryNo
+//      de()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN36QDeclarativeSupportedCategoriesModel17PlaceCategoryNodeD1Ev(
+    QDeclarativeSupportedCategoriesModel::PlaceCategoryNode *self) {
+  delete self;
+}

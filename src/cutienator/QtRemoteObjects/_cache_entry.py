@@ -176,7 +176,8 @@ class CacheEntry(CuteMixin, metaclass=MetaCute):
     """
     #  CacheEntry::CacheEntry()
     self._noteCreation(CacheEntry, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN10CacheEntryC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN10CacheEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CacheEntry) -> None:
@@ -196,7 +197,8 @@ class CacheEntry(CuteMixin, metaclass=MetaCute):
     #  CacheEntry::CacheEntry(const CacheEntry &other)
     self._noteCreation(CacheEntry, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN10CacheEntryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,7 +224,7 @@ class CacheEntry(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<CacheEntry>': the list of CacheEntry, which
 #  'QList[CacheEntry]' gives. It is made here, so that there is one as soon
 #  as there can be a CacheEntry. Qt has a name of its own for it.
-CachedRowEntry = QList.createKind(
+CachedRowEntry = QList.createSpecialization(
     CacheEntry, 'value',
     name='CachedRowEntry',
     make='ritual_list_make_CacheEntry',

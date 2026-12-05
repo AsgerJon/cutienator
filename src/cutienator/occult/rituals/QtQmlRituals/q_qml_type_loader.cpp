@@ -633,3 +633,118 @@ QQmlRefPointer<QQmlQmldirData> *ritual_ZN14QQmlTypeLoader12finalizeBlobI14QQmlQm
       self->finalizeBlob<QQmlQmldirData>(
           std::move(*blob), static_cast<QQmlTypeLoader::Mode>(mode)));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlRefPointer<QQmlTypeData> QQmlTypeLoader::getType(const QUrl
+//      &unNormalizedUrl, Mode mode)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQmlTypeData> *ritual_ZN14QQmlTypeLoader7getTypeERK4QUrlNS_4ModeE(
+    QQmlTypeLoader *self,
+    const QUrl *unNormalizedUrl,
+    QQmlTypeLoader::Mode mode) {
+  return new QQmlRefPointer<QQmlTypeData>(
+      self->getType(
+          *unNormalizedUrl,
+          mode));
+}
+
+//  QQmlRefPointer<QQmlTypeData> QQmlTypeLoader::getType(const QByteArray
+//      &data, const QUrl &url, Mode mode)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQmlTypeData> *ritual_ZN14QQmlTypeLoader7getTypeERK10QByteArrayRK4QUrlNS_4ModeE(
+    QQmlTypeLoader *self,
+    const QByteArray *data,
+    const QUrl *url,
+    QQmlTypeLoader::Mode mode) {
+  return new QQmlRefPointer<QQmlTypeData>(self->getType(*data, *url, mode));
+}
+
+//  QQmlRefPointer<QQmlScriptBlob> QQmlTypeLoader::getScript(const QUrl
+//      &unNormalizedUrl, Mode mode)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQmlScriptBlob> *ritual_ZN14QQmlTypeLoader9getScriptERK4QUrlNS_4ModeE(
+    QQmlTypeLoader *self,
+    const QUrl *unNormalizedUrl,
+    QQmlTypeLoader::Mode mode) {
+  return new QQmlRefPointer<QQmlScriptBlob>(
+      self->getScript(
+          *unNormalizedUrl,
+          mode));
+}
+
+//  QQmlRefPointer<QQmlScriptBlob> QQmlTypeLoader::getScript(const QUrl
+//      &unNormalizedUrl, const QUrl &relativeUrl)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQmlScriptBlob> *ritual_ZN14QQmlTypeLoader9getScriptERK4QUrlS2_(
+    QQmlTypeLoader *self,
+    const QUrl *unNormalizedUrl,
+    const QUrl *relativeUrl) {
+  return new QQmlRefPointer<QQmlScriptBlob>(
+      self->getScript(
+          *unNormalizedUrl,
+          *relativeUrl));
+}
+
+//  QQmlRefPointer<QQmlQmldirData> QQmlTypeLoader::getQmldir(const QUrl &a0)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQmlQmldirData> *ritual_ZN14QQmlTypeLoader9getQmldirERK4QUrl(
+    QQmlTypeLoader *self,
+    const QUrl *a0) {
+  return new QQmlRefPointer<QQmlQmldirData>(self->getQmldir(*a0));
+}
+
+//  void QQmlTypeLoader::setPluginInitialized(const QString &plugin)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQmlTypeLoader20setPluginInitializedERK7QString(
+    QQmlTypeLoader *self,
+    const QString *plugin) {
+  self->setPluginInitialized(*plugin);
+}
+
+//  bool QQmlTypeLoader::isPluginInitialized(const QString &plugin) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK14QQmlTypeLoader19isPluginInitializedERK7QString(
+    const QQmlTypeLoader *self,
+    const QString *plugin) {
+  return self->isPluginInitialized(*plugin);
+}
+
+//  void QQmlTypeLoader::setModulePluginProcessingDone(const QString &module)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQmlTypeLoader29setModulePluginProcessingDoneERK7QString(
+    QQmlTypeLoader *self,
+    const QString *module) {
+  self->setModulePluginProcessingDone(*module);
+}
+
+//  bool QQmlTypeLoader::isModulePluginProcessingDone(const QString &module)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN14QQmlTypeLoader28isModulePluginProcessingDoneERK7QString(
+    QQmlTypeLoader *self,
+    const QString *module) {
+  return self->isModulePluginProcessingDone(*module);
+}
+
+//  a QQmlRefPointer<QQmlTypeData> a ritual of QQmlTypeLoader gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlTypeLoader__QQmlRefPointer_QQmlTypeData(
+    QQmlRefPointer<QQmlTypeData> *self) {
+  delete self;
+}
+
+//  a QQmlRefPointer<QQmlScriptBlob> a ritual of QQmlTypeLoader gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlTypeLoader__QQmlRefPointer_QQmlScriptBlob(
+    QQmlRefPointer<QQmlScriptBlob> *self) {
+  delete self;
+}
+
+//  a QQmlRefPointer<QQmlQmldirData> a ritual of QQmlTypeLoader gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlTypeLoader__QQmlRefPointer_QQmlQmldirData(
+    QQmlRefPointer<QQmlQmldirData> *self) {
+  delete self;
+}

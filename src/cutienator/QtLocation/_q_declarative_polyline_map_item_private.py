@@ -268,7 +268,9 @@ class QDeclarativePolylineMapItemPrivate(CuteMixin, metaclass=MetaCute):
         QDeclarativePolylineMapItemPrivate, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN34QDeclarativePolylineMapItemPrivateC1ER27QDeclarativ'
-            'ePolylineMapItem', self._addressOf(poly)))
+            'ePolylineMapItem',
+            self._addressOf(poly),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

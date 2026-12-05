@@ -262,3 +262,17 @@ void ritual_set_20QQmlTypeLoaderThread19m_networkReplyProxy(
   self->m_networkReplyProxy = value;
 }
 #endif  // QT_CONFIG(qml_network)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_network)
+//  QQmlTypeLoaderNetworkReplyProxy
+//      *QQmlTypeLoaderThread::networkReplyProxy() const
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoaderNetworkReplyProxy *ritual_ZNK20QQmlTypeLoaderThread17networkReplyProxyEv(
+    const QQmlTypeLoaderThread *self) {
+  return self->networkReplyProxy();
+}
+#endif  // QT_CONFIG(qml_network)

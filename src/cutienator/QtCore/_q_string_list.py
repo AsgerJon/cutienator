@@ -59,7 +59,7 @@ QList.collect(QStringList)
 #  Qt's 'QList<QStringList>': the list of lists of text, which
 #  'QList[QStringList]' gives. Its rituals are QtCore's, written by hand
 #  ('q_list_of_lists.cpp').
-QList.createKind(
+QList.createSpecialization(
     QStringList, 'list',
     make='ritual_list_make_QList_QString',
     add='ritual_list_add_QList_QString',

@@ -505,3 +505,30 @@ void ritual_set_26QQuickPathAnimationUpdater12exitInterval(
 }
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QList<QQuickPath::AttributePoint>
+//      QQuickPathAnimationUpdater::attributePoints
+extern "C" Q_DECL_EXPORT
+QList<QQuickPath::AttributePoint> *ritual_get_26QQuickPathAnimationUpdater15attributePoints(
+    QQuickPathAnimationUpdater *self) {
+  return &self->attributePoints;
+}
+
+//  writes the data member QList<QQuickPath::AttributePoint>
+//      QQuickPathAnimationUpdater::attributePoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickPathAnimationUpdater15attributePoints(
+    QQuickPathAnimationUpdater *self,
+    const QList<QQuickPath::AttributePoint> *value) {
+  self->attributePoints = *value;
+}
+
+#endif  // QT_CONFIG(quick_path)

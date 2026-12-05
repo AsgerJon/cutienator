@@ -125,7 +125,8 @@ class QQuickSafeAreaAttachable(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickSafeAreaAttachable::QQuickSafeAreaAttachable()
     self._noteCreation(QQuickSafeAreaAttachable, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QQuickSafeAreaAttachableC1Ev'))
+        'QtQuick', 'ritual_ZN24QQuickSafeAreaAttachableC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

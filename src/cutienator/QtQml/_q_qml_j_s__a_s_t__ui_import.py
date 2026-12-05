@@ -432,7 +432,8 @@ class UiImport(QQmlJS.AST.Node):
     #  QQmlJS::AST::UiImport::UiImport(QStringView fileName)
     self._noteCreation(UiImport, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST8UiImportC1E11QStringView',
-        self._addressOf(pool), fileName))
+        self._addressOf(pool), fileName,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.UiQualifiedId'])
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
@@ -464,7 +465,8 @@ class UiImport(QQmlJS.AST.Node):
     #  QQmlJS::AST::UiImport::UiImport(UiQualifiedId *uri)
     self._noteCreation(UiImport, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST8UiImportC1EPNS0_13UiQualifiedIdE',
-        self._addressOf(pool), self._addressOf(uri)))
+        self._addressOf(pool), self._addressOf(uri),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

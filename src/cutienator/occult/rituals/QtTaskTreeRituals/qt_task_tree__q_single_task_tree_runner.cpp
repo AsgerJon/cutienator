@@ -54,3 +54,26 @@ const QtTaskTree::QSingleTaskTreeRunnerPrivate *ritual_ZNK10QtTaskTree21QSingleT
     const QtTaskTree::QSingleTaskTreeRunner *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtTaskTree/qtasktree.h>
+
+//  void QtTaskTree::QSingleTaskTreeRunner::startImpl(const Group &recipe,
+//      const TreeSetupHandler &setupHandler, const TreeDoneHandler
+//      &doneHandler, CallDone callDone)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree21QSingleTaskTreeRunner9startImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE(
+    QtTaskTree::QSingleTaskTreeRunner *self,
+    const QtTaskTree::Group *recipe,
+    const QtTaskTree::TreeSetupHandler *setupHandler,
+    const QtTaskTree::TreeDoneHandler *doneHandler,
+    int callDone) {
+  self->startImpl(
+      *recipe,
+      *setupHandler,
+      *doneHandler,
+      QFlags<QtTaskTree::CallDoneFlag>::fromInt(callDone));
+}

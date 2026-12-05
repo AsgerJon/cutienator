@@ -199,7 +199,8 @@ class QSGSmoothColorMaterial(QSGMaterial):
     """
     #  QSGSmoothColorMaterial::QSGSmoothColorMaterial()
     self._noteCreation(QSGSmoothColorMaterial, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QSGSmoothColorMaterialC1Ev'))
+        'QtQuick', 'ritual_ZN22QSGSmoothColorMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

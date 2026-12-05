@@ -200,7 +200,8 @@ class ServerBufferIntegration(CuteMixin, metaclass=MetaCute):
     #  QtWayland::ServerBufferIntegration::ServerBufferIntegration()
     self._noteCreation(ServerBufferIntegration, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN9QtWayland23ServerBufferIntegrationC1Ev'))
+        'ritual_ZN9QtWayland23ServerBufferIntegrationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

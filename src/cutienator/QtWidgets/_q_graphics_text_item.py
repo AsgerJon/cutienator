@@ -161,7 +161,8 @@ class QGraphicsTextItem(QGraphicsObject):
     #  QString QGraphicsTextItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QGraphicsTextItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -862,7 +863,8 @@ class QGraphicsTextItem(QGraphicsObject):
     #  QGraphicsTextItem::QGraphicsTextItem(QGraphicsItem *parent)
     self._noteCreation(QGraphicsTextItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QGraphicsTextItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(str)
   @overload(str, QGraphicsItem)
@@ -894,8 +896,9 @@ class QGraphicsTextItem(QGraphicsObject):
     #      QGraphicsItem *parent)
     self._noteCreation(QGraphicsTextItem, lambda: Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN17QGraphicsTextItemC1ERK7QStringP13QGraphicsItem', text,
-        self._addressOf(parent, 'QGraphicsItem')))
+        'ritual_ZN17QGraphicsTextItemC1ERK7QStringP13QGraphicsItem',
+        text, self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

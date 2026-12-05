@@ -197,7 +197,9 @@ class QPointSizePrivate(Qt3DRender.QRenderStatePrivate):
     self._noteCreation(QPointSizePrivate, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender17QPointSizePrivateC1ENS_10QPointSize8SizeMod'
-        'eEf', sizeMode.value, value))
+        'eEf',
+        sizeMode.value, value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

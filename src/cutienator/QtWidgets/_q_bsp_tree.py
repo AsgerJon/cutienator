@@ -203,7 +203,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       """
       #  QBspTree::Data::Data(int n)
       self._noteCreation(QBspTree.Data, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN8QBspTree4DataC1Ei', n))
+          'QtWidgets', 'ritual_ZN8QBspTree4DataC1Ei', n,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QBspTree.Data) -> None:
@@ -223,7 +224,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       #  QBspTree::Data::Data(const QBspTree::Data &other)
       self._noteCreation(QBspTree.Data, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN8QBspTree4DataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload(object)
     def __init__(self, p: object) -> None:
@@ -246,7 +248,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       #  QBspTree::Data::Data(void *p)
       p = self._memoryOf(p, None, True)
       self._noteCreation(QBspTree.Data, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN8QBspTree4DataC1EPv', p[0]))
+          'QtWidgets', 'ritual_ZN8QBspTree4DataC1EPv', p[0],
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,7 +435,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       """
       #  QBspTree::Node::Node()
       self._noteCreation(QBspTree.Node, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN8QBspTree4NodeC1Ev'))
+          'QtWidgets', 'ritual_ZN8QBspTree4NodeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QBspTree.Node) -> None:
@@ -452,7 +456,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
       #  QBspTree::Node::Node(const QBspTree::Node &other)
       self._noteCreation(QBspTree.Node, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN8QBspTree4NodeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -477,7 +482,7 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QBspTree::Node>': the list of QBspTree::Node, which
   #  'QList[Node]' gives. It is made here, so that there is one as soon as
   #  there can be a QBspTree::Node.
-  QList.createKind(
+  QList.createSpecialization(
       Node, 'value',
       make='ritual_list_make_QBspTree__Node',
       add='ritual_list_add_QBspTree__Node',
@@ -533,7 +538,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
         'QtWidgets',
         'ritual_ZN8QBspTree6insertER5QListIiERK5QRectjNS_4DataE',
         CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
-        CuteMixin._valueOf(data))
+        CuteMixin._valueOf(data),
+    )
     return leaf
 
   @staticmethod
@@ -579,7 +585,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
         'QtWidgets',
         'ritual_ZN8QBspTree6removeER5QListIiERK5QRectjNS_4DataE',
         CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
-        CuteMixin._valueOf(data))
+        CuteMixin._valueOf(data),
+    )
     return leaf
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -754,7 +761,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     """
     #  QBspTree::QBspTree()
     self._noteCreation(QBspTree, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QBspTreeC1Ev'))
+        'QtWidgets', 'ritual_ZN8QBspTreeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBspTree) -> None:
@@ -773,7 +781,8 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     """
     #  QBspTree::QBspTree(const QBspTree &other)
     self._noteCreation(QBspTree, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QBspTreeC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN8QBspTreeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -79,7 +79,8 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     #  bool QNetworkProxyFactory::usesSystemConfiguration()
     return Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN20QNetworkProxyFactory23usesSystemConfigurationEv')
+        'ritual_ZN20QNetworkProxyFactory23usesSystemConfigurationEv',
+    )
 
   @staticmethod
   @overload(bool)
@@ -101,7 +102,8 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory25setUseSystemConfigurationEb',
-        enable)
+        enable,
+    )
 
   @staticmethod
   @overload(THIS)
@@ -129,7 +131,8 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory26setApplicationProxyFactoryEPS_',
-        CuteMixin._addressOf(factory))
+        CuteMixin._addressOf(factory),
+    )
 
   @staticmethod
   @overload(QNetworkProxyQuery)
@@ -159,7 +162,9 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory13proxyForQueryERK18QNetworkProxyQu'
-        'ery', CuteMixin._valueOf(query))
+        'ery',
+        CuteMixin._valueOf(query),
+    )
     from . import QNetworkProxy
     return QList[QNetworkProxy]._cuteOwning(address)
 
@@ -199,7 +204,9 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN20QNetworkProxyFactory19systemProxyForQueryERK18QNetworkP'
-        'roxyQuery', CuteMixin._valueOf(query))
+        'roxyQuery',
+        CuteMixin._valueOf(query),
+    )
     from . import QNetworkProxy
     return QList[QNetworkProxy]._cuteOwning(address)
 
@@ -270,7 +277,8 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkProxyFactory::QNetworkProxyFactory()
     self._noteCreation(QNetworkProxyFactory, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN20QNetworkProxyFactoryC1Ev'))
+        'QtNetwork', 'ritual_ZN20QNetworkProxyFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

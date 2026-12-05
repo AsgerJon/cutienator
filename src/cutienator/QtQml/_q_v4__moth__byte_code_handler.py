@@ -1237,7 +1237,8 @@ class ByteCodeHandler(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::ByteCodeHandler::ByteCodeHandler()
     self._noteCreation(ByteCodeHandler, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth15ByteCodeHandlerC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Moth15ByteCodeHandlerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -265,7 +265,8 @@ class QQmlVMEVariantQObjectPtr(CuteMixin, metaclass=MetaCute):
     #      QQmlVMEVariantQObjectPtr &other)
     self._noteCreation(QQmlVMEVariantQObjectPtr, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN24QQmlVMEVariantQObjectPtrC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +308,7 @@ class QQmlVMEVariantQObjectPtr(CuteMixin, metaclass=MetaCute):
 #  QQmlVMEVariantQObjectPtr, which 'QList[QQmlVMEVariantQObjectPtr]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QQmlVMEVariantQObjectPtr.
-QList.createKind(
+QList.createSpecialization(
     QQmlVMEVariantQObjectPtr, 'address',
     make='ritual_list_make_QQmlVMEVariantQObjectPtr_ptr',
     add='ritual_list_add_QQmlVMEVariantQObjectPtr_ptr',

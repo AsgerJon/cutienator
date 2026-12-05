@@ -214,7 +214,9 @@ class ContainerWidgetCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(ContainerWidgetCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22ContainerWidgetCommandC1EP28QDesign'
-        'erFormWindowInterface', self._addressOf(formWindow)))
+        'erFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

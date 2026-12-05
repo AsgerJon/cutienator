@@ -400,7 +400,8 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     #      QOpcUaStructureField &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK20QOpcUaStructureFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -431,7 +432,8 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     #      QOpcUaStructureField &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK20QOpcUaStructureFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -465,7 +467,8 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaStructureField::QOpcUaStructureField(qint32 valueRank)
     self._noteCreation(QOpcUaStructureField, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN20QOpcUaStructureFieldC1Ei', valueRank))
+        'QtOpcUa', 'ritual_ZN20QOpcUaStructureFieldC1Ei', valueRank,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaStructureField) -> None:
@@ -488,7 +491,8 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpcUaStructureField, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN20QOpcUaStructureFieldC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,7 +538,7 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaStructureField>': the list of QOpcUaStructureField,
 #  which 'QList[QOpcUaStructureField]' gives. It is made here, so that there
 #  is one as soon as there can be a QOpcUaStructureField.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaStructureField, 'value',
     make='ritual_list_make_QOpcUaStructureField',
     add='ritual_list_add_QOpcUaStructureField',

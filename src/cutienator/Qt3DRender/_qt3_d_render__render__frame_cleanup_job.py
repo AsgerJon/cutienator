@@ -248,7 +248,8 @@ class FrameCleanupJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::FrameCleanupJob::FrameCleanupJob()
     self._noteCreation(FrameCleanupJob, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15FrameCleanupJobC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15FrameCleanupJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

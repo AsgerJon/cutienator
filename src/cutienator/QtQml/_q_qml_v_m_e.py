@@ -82,7 +82,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlVME::disableComponentComplete()
     Rituals.callFrom(
-        'QtQml', 'ritual_ZN7QQmlVME24disableComponentCompleteEv')
+        'QtQml', 'ritual_ZN7QQmlVME24disableComponentCompleteEv',
+    )
 
   @staticmethod
   def componentCompleteEnabled() -> bool:
@@ -94,7 +95,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlVME::componentCompleteEnabled()
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN7QQmlVME24componentCompleteEnabledEv')
+        'QtQml', 'ritual_ZN7QQmlVME24componentCompleteEnabledEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,7 +159,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlVME::QQmlVME()
     self._noteCreation(QQmlVME, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN7QQmlVMEC1Ev'))
+        'QtQml', 'ritual_ZN7QQmlVMEC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlVME) -> None:
@@ -176,7 +179,8 @@ class QQmlVME(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlVME::QQmlVME(const QQmlVME &other)
     self._noteCreation(QQmlVME, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN7QQmlVMEC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN7QQmlVMEC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

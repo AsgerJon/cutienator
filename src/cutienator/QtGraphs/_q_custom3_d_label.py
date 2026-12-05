@@ -134,7 +134,8 @@ class QCustom3DLabel(QCustom3DItem):
     #  QString QCustom3DLabel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN14QCustom3DLabel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -458,7 +459,8 @@ class QCustom3DLabel(QCustom3DItem):
     #  QCustom3DLabel::QCustom3DLabel(QObject *parent)
     self._noteCreation(QCustom3DLabel, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN14QCustom3DLabelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, QFont, QVector3D, QVector3D, QQuaternion)
   @overload(str, QFont, QVector3D, QVector3D, QQuaternion, QObject)
@@ -511,9 +513,11 @@ class QCustom3DLabel(QCustom3DItem):
     self._noteCreation(QCustom3DLabel, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN14QCustom3DLabelC1ERK7QStringRK5QFont9QVector3DS6_RK11QQu'
-        'aternionP7QObject', text, self._valueOf(font),
-        self._valueOf(position), self._valueOf(scaling),
-        self._valueOf(rotation), self._addressOf(parent, 'QObject')))
+        'aternionP7QObject',
+        text, self._valueOf(font), self._valueOf(position),
+        self._valueOf(scaling), self._valueOf(rotation),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

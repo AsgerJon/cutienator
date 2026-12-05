@@ -18,3 +18,18 @@ SymbolsResolver::SymbolsMarker *ritual_ZN15SymbolsResolver13SymbolsMarkerC1Ev() 
 }
 
 #endif  // (defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)) && QT_CONFIG(library)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)) && QT_CONFIG(library)
+
+//  SymbolsResolver::SymbolsMarker::~SymbolsMarker()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15SymbolsResolver13SymbolsMarkerD1Ev(
+    SymbolsResolver::SymbolsMarker *self) {
+  delete self;
+}
+
+#endif  // (defined(Q_OS_LINUX) || defined(Q_OS_ANDROID)) && QT_CONFIG(library)

@@ -114,7 +114,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN26QAccessibleActionInterface2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   def pressAction() -> str:
@@ -132,7 +133,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  const QString &QAccessibleActionInterface::pressAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface11pressActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface11pressActionEv',
+    )
 
   @staticmethod
   def increaseAction() -> str:
@@ -150,7 +152,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  const QString &QAccessibleActionInterface::increaseAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface14increaseActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14increaseActionEv',
+    )
 
   @staticmethod
   def decreaseAction() -> str:
@@ -168,7 +171,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  const QString &QAccessibleActionInterface::decreaseAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface14decreaseActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14decreaseActionEv',
+    )
 
   @staticmethod
   def showMenuAction() -> str:
@@ -186,7 +190,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  const QString &QAccessibleActionInterface::showMenuAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface14showMenuActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14showMenuActionEv',
+    )
 
   @staticmethod
   def setFocusAction() -> str:
@@ -204,7 +209,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  const QString &QAccessibleActionInterface::setFocusAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface14setFocusActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14setFocusActionEv',
+    )
 
   @staticmethod
   def showOnScreenAction() -> str:
@@ -224,7 +230,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     #  const QString &QAccessibleActionInterface::showOnScreenAction()
     return Rituals.callFrom(
         'QtGui',
-        'ritual_ZN26QAccessibleActionInterface18showOnScreenActionEv')
+        'ritual_ZN26QAccessibleActionInterface18showOnScreenActionEv',
+    )
 
   @staticmethod
   def toggleAction() -> str:
@@ -242,7 +249,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  const QString &QAccessibleActionInterface::toggleAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface12toggleActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface12toggleActionEv',
+    )
 
   @staticmethod
   def scrollLeftAction() -> str:
@@ -260,7 +268,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QString QAccessibleActionInterface::scrollLeftAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface16scrollLeftActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface16scrollLeftActionEv',
+    )
 
   @staticmethod
   def scrollRightAction() -> str:
@@ -279,7 +288,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     #  QString QAccessibleActionInterface::scrollRightAction()
     return Rituals.callFrom(
         'QtGui',
-        'ritual_ZN26QAccessibleActionInterface17scrollRightActionEv')
+        'ritual_ZN26QAccessibleActionInterface17scrollRightActionEv',
+    )
 
   @staticmethod
   def scrollUpAction() -> str:
@@ -297,7 +307,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QString QAccessibleActionInterface::scrollUpAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface14scrollUpActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14scrollUpActionEv',
+    )
 
   @staticmethod
   def scrollDownAction() -> str:
@@ -315,7 +326,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QString QAccessibleActionInterface::scrollDownAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface16scrollDownActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface16scrollDownActionEv',
+    )
 
   @staticmethod
   def nextPageAction() -> str:
@@ -333,7 +345,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QString QAccessibleActionInterface::nextPageAction()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterface14nextPageActionEv')
+        'QtGui', 'ritual_ZN26QAccessibleActionInterface14nextPageActionEv',
+    )
 
   @staticmethod
   def previousPageAction() -> str:
@@ -352,7 +365,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     #  QString QAccessibleActionInterface::previousPageAction()
     return Rituals.callFrom(
         'QtGui',
-        'ritual_ZN26QAccessibleActionInterface18previousPageActionEv')
+        'ritual_ZN26QAccessibleActionInterface18previousPageActionEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -559,7 +573,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleActionInterface::QAccessibleActionInterface()
     self._noteCreation(QAccessibleActionInterface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibleActionInterfaceC1Ev'))
+        'QtGui', 'ritual_ZN26QAccessibleActionInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

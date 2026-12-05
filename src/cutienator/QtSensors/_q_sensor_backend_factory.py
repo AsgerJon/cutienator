@@ -131,7 +131,8 @@ class QSensorBackendFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QSensorBackendFactory::QSensorBackendFactory()
     self._noteCreation(QSensorBackendFactory, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN21QSensorBackendFactoryC1Ev'))
+        'QtSensors', 'ritual_ZN21QSensorBackendFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

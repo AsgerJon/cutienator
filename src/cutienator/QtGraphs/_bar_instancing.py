@@ -131,7 +131,8 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
     #  QString BarInstancing::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13BarInstancing2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,7 +399,8 @@ class BarInstancing(CuteMixin, metaclass=MetaCute):
     """
     #  BarInstancing::BarInstancing()
     self._noteCreation(BarInstancing, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN13BarInstancingC1Ev'))
+        'QtGraphs', 'ritual_ZN13BarInstancingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

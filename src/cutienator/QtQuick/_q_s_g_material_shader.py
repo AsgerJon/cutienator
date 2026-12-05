@@ -708,7 +708,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1Ev'))
+              'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -737,7 +738,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
           QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1208,7 +1210,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       #  QSGMaterialShader::RenderState::RenderState()
       self._noteCreation(
           QSGMaterialShader.RenderState, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1Ev'))
+              'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGMaterialShader.RenderState) -> None:
@@ -1233,7 +1236,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGMaterialShader.RenderState, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1588,7 +1592,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     """
     #  QSGMaterialShader::QSGMaterialShader()
     self._noteCreation(QSGMaterialShader, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QSGMaterialShaderC1Ev'))
+        'QtQuick', 'ritual_ZN17QSGMaterialShaderC1Ev',
+    ))
 
   @overload(QSGMaterialShaderPrivate)
   def __init__(self, dd: QSGMaterialShaderPrivate) -> None:
@@ -1611,7 +1616,8 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSGMaterialShader, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN17QSGMaterialShaderC1ER24QSGMaterialShaderPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

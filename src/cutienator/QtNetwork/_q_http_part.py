@@ -305,7 +305,8 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QHttpPart &httpPart)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_Zls6QDebugRK9QHttpPart',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -332,7 +333,8 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpPart::QHttpPart()
     self._noteCreation(QHttpPart, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN9QHttpPartC1Ev'))
+        'QtNetwork', 'ritual_ZN9QHttpPartC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpPart) -> None:
@@ -351,7 +353,8 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpPart::QHttpPart(const QHttpPart &other)
     self._noteCreation(QHttpPart, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN9QHttpPartC1ERKS_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN9QHttpPartC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,7 +399,7 @@ class QHttpPart(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QHttpPart>': the list of QHttpPart, which 'QList[QHttpPart]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QHttpPart.
-QList.createKind(
+QList.createSpecialization(
     QHttpPart, 'value',
     make='ritual_list_make_QHttpPart',
     add='ritual_list_add_QHttpPart',

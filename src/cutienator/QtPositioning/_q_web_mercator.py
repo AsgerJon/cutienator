@@ -99,7 +99,8 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN12QWebMercator15coordToMercatorERK14QGeoCoordinate',
-        CuteMixin._valueOf(coord))
+        CuteMixin._valueOf(coord),
+    )
     from . import QDoubleVector2D
     return QDoubleVector2D._cuteOwning(address)
 
@@ -130,7 +131,8 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN12QWebMercator15mercatorToCoordERK15QDoubleVector2D',
-        CuteMixin._valueOf(mercator))
+        CuteMixin._valueOf(mercator),
+    )
     from . import QGeoCoordinate
     return QGeoCoordinate._cuteOwning(address)
 
@@ -173,7 +175,9 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN12QWebMercator23coordinateInterpolationERK14QGeoCoordinat'
-        'eS2_d', CuteMixin._valueOf(from_), CuteMixin._valueOf(to), progress)
+        'eS2_d',
+        CuteMixin._valueOf(from_), CuteMixin._valueOf(to), progress,
+    )
     from . import QGeoCoordinate
     return QGeoCoordinate._cuteOwning(address)
 
@@ -197,7 +201,8 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
     """
     #  double QWebMercator::realmod(const double a, const double b)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN12QWebMercator7realmodEdd', a, b)
+        'QtPositioning', 'ritual_ZN12QWebMercator7realmodEdd', a, b,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,7 +265,8 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
     """
     #  QWebMercator::QWebMercator()
     self._noteCreation(QWebMercator, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN12QWebMercatorC1Ev'))
+        'QtPositioning', 'ritual_ZN12QWebMercatorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebMercator) -> None:
@@ -280,7 +286,8 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
     #  QWebMercator::QWebMercator(const QWebMercator &other)
     self._noteCreation(QWebMercator, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN12QWebMercatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -129,7 +129,8 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     #  QString QRemoteObjectHost::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QRemoteObjectHost2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QLocalServer.SocketOptions)
@@ -153,7 +154,9 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN17QRemoteObjectHost21setLocalServerOptionsE6QFlagsIN12QLo'
-        'calServer12SocketOptionEE', options.value)
+        'calServer12SocketOptionEE',
+        options.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,7 +307,8 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     #  QRemoteObjectHost::QRemoteObjectHost(QObject *parent)
     self._noteCreation(QRemoteObjectHost, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QRemoteObjectHostC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QUrl)
   @overload(QUrl, QUrl)
@@ -354,9 +358,10 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     self._noteCreation(QRemoteObjectHost, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN17QRemoteObjectHostC1ERK4QUrlS2_N21QRemoteObjectHostBase1'
-        '4AllowedSchemasEP7QObject', self._valueOf(address),
-        self._valueOf(registryAddress), allowedSchemas.value,
-        self._addressOf(parent, 'QObject')))
+        '4AllowedSchemasEP7QObject',
+        self._valueOf(address), self._valueOf(registryAddress),
+        allowedSchemas.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QUrl, QObject)
   @overload(QUrl, NoneType)
@@ -383,7 +388,8 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     #      *parent)
     self._noteCreation(QRemoteObjectHost, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN17QRemoteObjectHostC1ERK4QUrlP7QObject',
-        self._valueOf(address), self._addressOf(parent, 'QObject')))
+        self._valueOf(address), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QRemoteObjectHostPrivate, QObject)
   @overload(QRemoteObjectHostPrivate, NoneType)
@@ -416,7 +422,9 @@ class QRemoteObjectHost(QRemoteObjectHostBase):
     self._noteCreation(QRemoteObjectHost, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN17QRemoteObjectHostC1ER24QRemoteObjectHostPrivateP7QObjec'
-        't', self._addressOf(a0), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

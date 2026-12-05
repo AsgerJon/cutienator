@@ -250,7 +250,8 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderVersion::QShaderVersion()
     self._noteCreation(QShaderVersion, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QShaderVersionC1Ev'))
+        'QtGui', 'ritual_ZN14QShaderVersionC1Ev',
+    ))
 
   @overload(int)
   @overload(int, Flags)
@@ -272,8 +273,9 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderVersion::QShaderVersion(int v, Flags f)
     self._noteCreation(QShaderVersion, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QShaderVersionC1Ei6QFlagsINS_4FlagEE', v,
-        f.value))
+        'QtGui', 'ritual_ZN14QShaderVersionC1Ei6QFlagsINS_4FlagEE',
+        v, f.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderVersion) -> None:
@@ -292,7 +294,8 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderVersion::QShaderVersion(const QShaderVersion &other)
     self._noteCreation(QShaderVersion, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QShaderVersionC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN14QShaderVersionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,7 +321,7 @@ class QShaderVersion(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QShaderVersion>': the list of QShaderVersion, which
 #  'QList[QShaderVersion]' gives. It is made here, so that there is one as
 #  soon as there can be a QShaderVersion.
-QList.createKind(
+QList.createSpecialization(
     QShaderVersion, 'value',
     make='ritual_list_make_QShaderVersion',
     add='ritual_list_add_QShaderVersion',

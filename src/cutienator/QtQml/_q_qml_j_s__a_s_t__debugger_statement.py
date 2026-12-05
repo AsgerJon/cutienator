@@ -258,7 +258,8 @@ class DebuggerStatement(QQmlJS.AST.Statement):
     #  QQmlJS::AST::DebuggerStatement::DebuggerStatement()
     self._noteCreation(DebuggerStatement, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST17DebuggerStatementC1Ev',
-        self._addressOf(pool)))
+        self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

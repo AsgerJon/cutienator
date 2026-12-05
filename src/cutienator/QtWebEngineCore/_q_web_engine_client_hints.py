@@ -126,7 +126,8 @@ class QWebEngineClientHints(QObject):
     #  QString QWebEngineClientHints::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN21QWebEngineClientHints2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -594,7 +595,9 @@ class QWebEngineClientHints(QObject):
     self._noteCreation(QWebEngineClientHints, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN21QWebEngineClientHintsC1EPN15QtWebEngineCore14ProfileAda'
-        'pterE', profileAdapter))
+        'pterE',
+        profileAdapter,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

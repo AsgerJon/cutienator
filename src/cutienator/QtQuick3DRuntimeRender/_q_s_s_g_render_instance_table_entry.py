@@ -299,7 +299,8 @@ class QSSGRenderInstanceTableEntry(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGRenderInstanceTableEntry, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN28QSSGRenderInstanceTableEntryC1Ev'))
+            'ritual_ZN28QSSGRenderInstanceTableEntryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderInstanceTableEntry) -> None:
@@ -324,7 +325,8 @@ class QSSGRenderInstanceTableEntry(CuteMixin, metaclass=MetaCute):
         QSSGRenderInstanceTableEntry, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN28QSSGRenderInstanceTableEntryC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

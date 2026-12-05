@@ -201,8 +201,9 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp13dynamicUpdat'
-          'eEP10QRhiBufferj10QByteArray', CuteMixin._addressOf(buf), offset,
-          CuteMixin._valueOf(data))
+          'eEP10QRhiBufferj10QByteArray',
+          CuteMixin._addressOf(buf), offset, CuteMixin._valueOf(data),
+      )
       return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
 
     @staticmethod
@@ -254,8 +255,9 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp13dynamicUpdat'
-          'eEP10QRhiBufferjjPKv', CuteMixin._addressOf(buf), offset, size,
-          data[0])
+          'eEP10QRhiBufferjjPKv',
+          CuteMixin._addressOf(buf), offset, size, data[0],
+      )
       return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
 
     @staticmethod
@@ -303,7 +305,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp21changeToDyna'
           'micUpdateEPS0_P10QRhiBufferj10QByteArray',
           CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset,
-          CuteMixin._valueOf(data))
+          CuteMixin._valueOf(data),
+      )
 
     @staticmethod
     @overload(THIS, QRhiBuffer, int, int, object)
@@ -357,8 +360,10 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp21changeToDyna'
-          'micUpdateEPS0_P10QRhiBufferjjPKv', CuteMixin._addressOf(op),
-          CuteMixin._addressOf(buf), offset, size, data[0])
+          'micUpdateEPS0_P10QRhiBufferjjPKv',
+          CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset, size,
+          data[0],
+      )
 
     @staticmethod
     @overload(QRhiBuffer, int, QByteArray)
@@ -402,8 +407,9 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp12staticUpload'
-          'EP10QRhiBufferj10QByteArray', CuteMixin._addressOf(buf), offset,
-          CuteMixin._valueOf(data))
+          'EP10QRhiBufferj10QByteArray',
+          CuteMixin._addressOf(buf), offset, CuteMixin._valueOf(data),
+      )
       return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
 
     @staticmethod
@@ -455,8 +461,9 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp12staticUpload'
-          'EP10QRhiBufferjjPKv', CuteMixin._addressOf(buf), offset, size,
-          data[0])
+          'EP10QRhiBufferjjPKv',
+          CuteMixin._addressOf(buf), offset, size, data[0],
+      )
       return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
 
     @staticmethod
@@ -503,7 +510,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp20changeToStat'
           'icUploadEPS0_P10QRhiBufferj10QByteArray',
           CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset,
-          CuteMixin._valueOf(data))
+          CuteMixin._valueOf(data),
+      )
 
     @staticmethod
     @overload(THIS, QRhiBuffer, int, int, object)
@@ -555,8 +563,10 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp20changeToStat'
-          'icUploadEPS0_P10QRhiBufferjjPKv', CuteMixin._addressOf(op),
-          CuteMixin._addressOf(buf), offset, size, data[0])
+          'icUploadEPS0_P10QRhiBufferjjPKv',
+          CuteMixin._addressOf(op), CuteMixin._addressOf(buf), offset, size,
+          data[0],
+      )
 
     @staticmethod
     @overload(QRhiBuffer, int, int, QRhiReadbackResult)
@@ -606,8 +616,10 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOp4readEP10QRhiB'
-          'ufferjjP18QRhiReadbackResult', CuteMixin._addressOf(buf), offset,
-          size, CuteMixin._addressOf(result))
+          'ufferjjP18QRhiReadbackResult',
+          CuteMixin._addressOf(buf), offset, size,
+          CuteMixin._addressOf(result),
+      )
       return QRhiResourceUpdateBatchPrivate.BufferOp._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,7 +884,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QRhiResourceUpdateBatchPrivate.BufferOp, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1Ev'))
+              'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -901,7 +914,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           QRhiResourceUpdateBatchPrivate.BufferOp, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1037,7 +1051,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOp6uploadEP11QR'
           'hiTextureRK28QRhiTextureUploadDescription',
-          CuteMixin._addressOf(tex), CuteMixin._valueOf(desc))
+          CuteMixin._addressOf(tex), CuteMixin._valueOf(desc),
+      )
       return QRhiResourceUpdateBatchPrivate.TextureOp._cuteOwning(address)
 
     @staticmethod
@@ -1088,7 +1103,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOp4copyEP11QRhi'
           'TextureS2_RK26QRhiTextureCopyDescription',
           CuteMixin._addressOf(dst), CuteMixin._addressOf(src),
-          CuteMixin._valueOf(desc))
+          CuteMixin._valueOf(desc),
+      )
       return QRhiResourceUpdateBatchPrivate.TextureOp._cuteOwning(address)
 
     @staticmethod
@@ -1130,7 +1146,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOp4readERK23QRh'
           'iReadbackDescriptionP18QRhiReadbackResult',
-          CuteMixin._valueOf(rb), CuteMixin._addressOf(result))
+          CuteMixin._valueOf(rb), CuteMixin._addressOf(result),
+      )
       return QRhiResourceUpdateBatchPrivate.TextureOp._cuteOwning(address)
 
     @staticmethod
@@ -1166,7 +1183,9 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtGui',
           'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOp7genMipsEP11Q'
-          'RhiTexture', CuteMixin._addressOf(tex))
+          'RhiTexture',
+          CuteMixin._addressOf(tex),
+      )
       return QRhiResourceUpdateBatchPrivate.TextureOp._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1442,7 +1461,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QRhiResourceUpdateBatchPrivate.TextureOp, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1Ev'))
+              'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1471,7 +1491,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
           QRhiResourceUpdateBatchPrivate.TextureOp, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1529,7 +1550,9 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN30QRhiResourceUpdateBatchPrivate3getEP23QRhiResourceUpdat'
-        'eBatch', CuteMixin._addressOf(b))
+        'eBatch',
+        CuteMixin._addressOf(b),
+    )
     return QRhiResourceUpdateBatchPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1762,7 +1785,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     #  QRhiResourceUpdateBatchPrivate::QRhiResourceUpdateBatchPrivate()
     self._noteCreation(
         QRhiResourceUpdateBatchPrivate, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN30QRhiResourceUpdateBatchPrivateC1Ev'))
+            'QtGui', 'ritual_ZN30QRhiResourceUpdateBatchPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QRhiResourceUpdateBatchPrivate) -> None:
@@ -1787,7 +1811,8 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QRhiResourceUpdateBatchPrivate, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN30QRhiResourceUpdateBatchPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

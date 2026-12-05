@@ -427,7 +427,8 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
     #      numBits)
     self._noteCreation(IdentifierTable, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415IdentifierTableC1EPNS_15ExecutionEngineEi',
-        self._addressOf(engine), numBits))
+        self._addressOf(engine), numBits,
+    ))
 
   @overload(THIS)
   def __init__(self, other: IdentifierTable) -> None:
@@ -450,7 +451,8 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(IdentifierTable, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV415IdentifierTableC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

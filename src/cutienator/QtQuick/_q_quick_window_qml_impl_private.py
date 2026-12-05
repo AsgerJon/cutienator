@@ -413,7 +413,8 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
     """
     #  QQuickWindowQmlImplPrivate::QQuickWindowQmlImplPrivate()
     self._noteCreation(QQuickWindowQmlImplPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QQuickWindowQmlImplPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN26QQuickWindowQmlImplPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

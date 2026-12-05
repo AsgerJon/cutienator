@@ -144,7 +144,8 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickRotationAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,7 +336,8 @@ class QQuickRotationAnimation(QQuickPropertyAnimation):
     #  QQuickRotationAnimation::QQuickRotationAnimation(QObject *parent)
     self._noteCreation(QQuickRotationAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickRotationAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

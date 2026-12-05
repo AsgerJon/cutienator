@@ -10,6 +10,9 @@
     ],
     "ritual_cast_QV4_Heap_ArgumentsObject_QV4_Heap_ArgumentsObjectData": [
       "address", "address"
+    ],
+    "ritual_ZN3QV44Heap15ArgumentsObject4initEPNS_13CppStackFrameE": [
+      "nothing", "address", "address"
     ]
   }
 }

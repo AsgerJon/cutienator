@@ -63,3 +63,14 @@ void ritual_set_34QQuick3DParticleModelBlendParticle14PerEmitterData7emitter(
     const QQuick3DParticleEmitter *value) {
   self->emitter = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuick3DParticleModelBlendParticle::PerEmitterData::~PerEmitterData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN34QQuick3DParticleModelBlendParticle14PerEmitterDataD1Ev(
+    QQuick3DParticleModelBlendParticle::PerEmitterData *self) {
+  delete self;
+}

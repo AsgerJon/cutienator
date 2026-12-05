@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtQuick import QSGClipNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,9 +57,9 @@ class QGeoTiledMapRootNode(QSGClipNode):
   Every function of Qt's QGeoTiledMapRootNode that has a ritual and that
   Python can call so far, 2 names in all: 'setClipRect', 'updateTiles'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGeoTiledMapRootNode that Python can read are attributes, 6 in all:
-  'isTextureLinear', 'clipRect', 'root', 'tiles', 'wrapLeft', 'wrapRight';
-  see the section 'NAMESPACE'.
+  QGeoTiledMapRootNode that Python can read are attributes, 7 in all:
+  'isTextureLinear', 'clipRect', 'root', 'tiles', 'wrapLeft', 'wrapRight',
+  'textures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +113,7 @@ class QGeoTiledMapRootNode(QSGClipNode):
   tiles = Field()
   wrapLeft = Field()
   wrapRight = Field()
+  textures = Field()
 
   #  Virtual Variables
 
@@ -193,6 +195,22 @@ class QGeoTiledMapRootNode(QSGClipNode):
     )
     from . import QGeoTiledMapTileContainerNode
     return QGeoTiledMapTileContainerNode._cuteAt(address)
+
+  @textures.GET
+  def _getTextures(self) -> QHash[QGeoTileSpec, QSGTexture]:
+    """
+    Reads Qt's data member 'QHash<QGeoTileSpec, QSGTexture *>
+    QGeoTiledMapRootNode::textures' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoTiledMapRootNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGeoTileSpec, QSGTexture *>
+    #      QGeoTiledMapRootNode::textures
+    address = self.uglySide.call(
+        'ritual_get_20QGeoTiledMapRootNode8textures',
+    )
+    from ..QtQuick import QSGTexture
+    return QHash[QGeoTileSpec, QSGTexture]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,6 +310,24 @@ class QGeoTiledMapRootNode(QSGClipNode):
         self._addressOf(value),
     )
 
+  @textures.SET
+  def _setTextures(self, value: QHash[QGeoTileSpec, QSGTexture]) -> None:
+    """
+    Writes Qt's data member 'QHash<QGeoTileSpec, QSGTexture *>
+    QGeoTiledMapRootNode::textures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGTexture
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGeoTileSpec, QSGTexture](value)
+    if not isinstance(value, QHash[QGeoTileSpec, QSGTexture]):
+      raise TypeException('textures', value, QHash[QGeoTileSpec, QSGTexture])
+    #  writes the data member QHash<QGeoTileSpec, QSGTexture *>
+    #      QGeoTiledMapRootNode::textures
+    self.uglySide.call(
+        'ritual_set_20QGeoTiledMapRootNode8textures', self._valueOf(value),
+    )
+
   @overload(QRect)
   def setClipRect(self, rect: QRect) -> None:
     """
@@ -336,7 +372,8 @@ class QGeoTiledMapRootNode(QSGClipNode):
     """
     #  QGeoTiledMapRootNode::QGeoTiledMapRootNode()
     self._noteCreation(QGeoTiledMapRootNode, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN20QGeoTiledMapRootNodeC1Ev'))
+        'QtLocation', 'ritual_ZN20QGeoTiledMapRootNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

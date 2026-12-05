@@ -233,7 +233,8 @@ class QCameraPrivate(QObjectPrivate):
     """
     #  QCameraPrivate::QCameraPrivate()
     self._noteCreation(QCameraPrivate, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN14QCameraPrivateC1Ev'))
+        'QtMultimedia', 'ritual_ZN14QCameraPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

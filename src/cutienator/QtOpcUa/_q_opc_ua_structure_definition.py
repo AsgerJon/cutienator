@@ -323,7 +323,8 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     #      QOpcUaStructureDefinition &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK25QOpcUaStructureDefinitionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -354,7 +355,8 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     #      QOpcUaStructureDefinition &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK25QOpcUaStructureDefinitionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -381,7 +383,8 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaStructureDefinition::QOpcUaStructureDefinition()
     self._noteCreation(QOpcUaStructureDefinition, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN25QOpcUaStructureDefinitionC1Ev'))
+        'QtOpcUa', 'ritual_ZN25QOpcUaStructureDefinitionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaStructureDefinition) -> None:
@@ -404,7 +407,8 @@ class QOpcUaStructureDefinition(CuteMixin, metaclass=MetaCute):
     #      QOpcUaStructureDefinition &a0)
     self._noteCreation(QOpcUaStructureDefinition, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN25QOpcUaStructureDefinitionC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

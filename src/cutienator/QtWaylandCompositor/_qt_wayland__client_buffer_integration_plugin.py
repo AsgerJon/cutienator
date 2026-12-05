@@ -136,7 +136,8 @@ class ClientBufferIntegrationPlugin(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland29ClientBufferIntegrationPlugin2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -176,7 +176,8 @@ class QDnsHostAddressRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsHostAddressRecord::QDnsHostAddressRecord()
     self._noteCreation(QDnsHostAddressRecord, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN21QDnsHostAddressRecordC1Ev'))
+        'QtNetwork', 'ritual_ZN21QDnsHostAddressRecordC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDnsHostAddressRecord) -> None:
@@ -199,7 +200,8 @@ class QDnsHostAddressRecord(CuteMixin, metaclass=MetaCute):
     #      QDnsHostAddressRecord &other)
     self._noteCreation(QDnsHostAddressRecord, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN21QDnsHostAddressRecordC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,7 +247,7 @@ class QDnsHostAddressRecord(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDnsHostAddressRecord>': the list of QDnsHostAddressRecord,
 #  which 'QList[QDnsHostAddressRecord]' gives. It is made here, so that there
 #  is one as soon as there can be a QDnsHostAddressRecord.
-QList.createKind(
+QList.createSpecialization(
     QDnsHostAddressRecord, 'value',
     make='ritual_list_make_QDnsHostAddressRecord',
     add='ritual_list_add_QDnsHostAddressRecord',

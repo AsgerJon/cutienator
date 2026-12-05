@@ -299,7 +299,8 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1E'
-              'v'))
+              'v',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -332,7 +333,9 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
           lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1E'
-              'RKS0_', self._valueOf(other)))
+              'RKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -630,7 +633,8 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
         'ritual_ZN17QQmlJSBasicBlocksC1EPKN3QV48Compiler7ContextEPKNS1_15JS'
         'UnitGeneratorEPK18QQmlJSTypeResolverP12QQmlJSLogger',
         self._addressOf(context), self._addressOf(unitGenerator),
-        self._addressOf(typeResolver), self._addressOf(logger)))
+        self._addressOf(typeResolver), self._addressOf(logger),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

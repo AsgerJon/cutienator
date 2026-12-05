@@ -168,7 +168,8 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  QString QQuick3DSkyMaterial::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DSkyMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -728,7 +729,8 @@ class QQuick3DSkyMaterial(QQuick3DObject, QQuick3DPropertyChangedTracker):
     #  QQuick3DSkyMaterial::QQuick3DSkyMaterial(QQuick3DObject *parent)
     self._noteCreation(QQuick3DSkyMaterial, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DSkyMaterialC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

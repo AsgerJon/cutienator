@@ -863,3 +863,22 @@ void ritual_set_20QStandardItemPrivate14lastKnownIndex(
 
 #endif  // QT_CONFIG(standarditemmodel)
 #endif  // QT_CONFIG(standarditemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+
+//  void QStandardItemPrivate::sortChildren(int column, Qt::SortOrder order)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN20QStandardItemPrivate12sortChildrenEiN2Qt9SortOrderE(
+    QStandardItemPrivate *self,
+    int column,
+    Qt::SortOrder order) {
+  self->sortChildren(column, order);
+}
+
+#endif  // QT_CONFIG(standarditemmodel)
+#endif  // QT_CONFIG(standarditemmodel)

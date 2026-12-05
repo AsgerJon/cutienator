@@ -273,7 +273,8 @@ class QSSGMeshBVHNode(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGMeshBVHNode::Handle::Handle()
       self._noteCreation(QSSGMeshBVHNode.Handle, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN15QSSGMeshBVHNode6HandleC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN15QSSGMeshBVHNode6HandleC1Ev',
+      ))
 
     @overload(QSSGMeshBVH, int)
     @overload(NoneType, int)
@@ -300,7 +301,8 @@ class QSSGMeshBVHNode(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QSSGMeshBVHNode.Handle, lambda: Rituals.callFrom(
           'QtQuick3DUtils',
           'ritual_ZN15QSSGMeshBVHNode6HandleC1EP11QSSGMeshBVHm',
-          self._addressOf(owner), idx))
+          self._addressOf(owner), idx,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSSGMeshBVHNode.Handle) -> None:
@@ -322,7 +324,8 @@ class QSSGMeshBVHNode(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QSSGMeshBVHNode.Handle, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN15QSSGMeshBVHNode6HandleC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,7 +542,8 @@ class QSSGMeshBVHNode(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGMeshBVHNode::QSSGMeshBVHNode()
     self._noteCreation(QSSGMeshBVHNode, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN15QSSGMeshBVHNodeC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN15QSSGMeshBVHNodeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGMeshBVHNode) -> None:
@@ -560,7 +564,8 @@ class QSSGMeshBVHNode(CuteMixin, metaclass=MetaCute):
     #  QSSGMeshBVHNode::QSSGMeshBVHNode(const QSSGMeshBVHNode &other)
     self._noteCreation(QSSGMeshBVHNode, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN15QSSGMeshBVHNodeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,7 +130,8 @@ class QPAEventDispatcherGlib(QEventDispatcherGlib):
     #      n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN22QPAEventDispatcherGlib2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,7 +251,8 @@ class QPAEventDispatcherGlib(QEventDispatcherGlib):
     #  QPAEventDispatcherGlib::QPAEventDispatcherGlib(QObject *parent)
     self._noteCreation(QPAEventDispatcherGlib, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QPAEventDispatcherGlibC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

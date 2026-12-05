@@ -144,7 +144,8 @@ class QColumnViewDelegate(QStyledItemDelegate):
     #  QColumnViewDelegate::QColumnViewDelegate(QObject *parent)
     self._noteCreation(QColumnViewDelegate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QColumnViewDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

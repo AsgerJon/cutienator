@@ -471,7 +471,8 @@ class DomStringPropertySpecification(CuteMixin, metaclass=MetaCute):
     #  DomStringPropertySpecification::DomStringPropertySpecification()
     self._noteCreation(
         DomStringPropertySpecification, lambda: Rituals.callFrom(
-            'QtDesigner', 'ritual_ZN30DomStringPropertySpecificationC1Ev'))
+            'QtDesigner', 'ritual_ZN30DomStringPropertySpecificationC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,7 +586,7 @@ class DomStringPropertySpecification(CuteMixin, metaclass=MetaCute):
 #  DomStringPropertySpecification, which
 #  'QList[DomStringPropertySpecification]' gives. It is made here, so that
 #  there is one as soon as there can be a DomStringPropertySpecification.
-QList.createKind(
+QList.createSpecialization(
     DomStringPropertySpecification, 'address',
     make='ritual_list_make_DomStringPropertySpecification_ptr',
     add='ritual_list_add_DomStringPropertySpecification_ptr',

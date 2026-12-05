@@ -150,7 +150,8 @@ class QQuickPopupAnchors(QObject, QQuickItemChangeListener):
     #  QString QQuickPopupAnchors::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN18QQuickPopupAnchors2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,7 +288,8 @@ class QQuickPopupAnchors(QObject, QQuickItemChangeListener):
     self._noteCreation(QQuickPopupAnchors, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN18QQuickPopupAnchorsC1EP11QQuickPopup',
-        self._addressOf(popup)))
+        self._addressOf(popup),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

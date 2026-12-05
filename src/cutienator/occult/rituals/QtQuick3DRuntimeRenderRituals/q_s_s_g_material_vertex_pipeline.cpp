@@ -1212,3 +1212,38 @@ void ritual_set_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet(
     bool value) {
   self->skipCustomFragmentSnippet = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
+
+//  void QSSGMaterialVertexPipeline::beginVertexGeneration(const
+//      QSSGShaderDefaultMaterialKey &inKey, const QSSGShaderFeatures
+//      &inFeatureSet, QSSGShaderLibraryManager &shaderLibraryManager)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QSSGMaterialVertexPipeline21beginVertexGenerationERK25QSSGShaderBaseMaterialKeyI38QSSGShaderDefaultMaterialKeyPropertiesLm25EERK18QSSGShaderFeaturesR24QSSGShaderLibraryManager(
+    QSSGMaterialVertexPipeline *self,
+    const QSSGShaderDefaultMaterialKey *inKey,
+    const QSSGShaderFeatures *inFeatureSet,
+    QSSGShaderLibraryManager *shaderLibraryManager) {
+  self->beginVertexGeneration(*inKey, *inFeatureSet, *shaderLibraryManager);
+}
+
+//  void QSSGMaterialVertexPipeline::beginFragmentGeneration(QSSGShaderLibrar
+//      yManager &shaderLibraryManager, QSSGRenderLayer::OITMethod oitMethod)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QSSGMaterialVertexPipeline23beginFragmentGenerationER24QSSGShaderLibraryManagerN15QSSGRenderLayer9OITMethodE(
+    QSSGMaterialVertexPipeline *self,
+    QSSGShaderLibraryManager *shaderLibraryManager,
+    QSSGRenderLayer::OITMethod oitMethod) {
+  self->beginFragmentGeneration(*shaderLibraryManager, oitMethod);
+}
+
+//  void QSSGMaterialVertexPipeline::endVertexGeneration()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QSSGMaterialVertexPipeline19endVertexGenerationEv(
+    QSSGMaterialVertexPipeline *self) {
+  self->endVertexGeneration();
+}

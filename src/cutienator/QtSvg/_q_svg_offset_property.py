@@ -224,7 +224,8 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgOffsetProperty::QSvgOffsetProperty()
     self._noteCreation(QSvgOffsetProperty, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN18QSvgOffsetPropertyC1Ev'))
+        'QtSvg', 'ritual_ZN18QSvgOffsetPropertyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgOffsetProperty) -> None:
@@ -247,7 +248,8 @@ class QSvgOffsetProperty(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSvgOffsetProperty, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN18QSvgOffsetPropertyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

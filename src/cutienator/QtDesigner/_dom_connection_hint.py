@@ -363,7 +363,8 @@ class DomConnectionHint(CuteMixin, metaclass=MetaCute):
     """
     #  DomConnectionHint::DomConnectionHint()
     self._noteCreation(DomConnectionHint, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN17DomConnectionHintC1Ev'))
+        'QtDesigner', 'ritual_ZN17DomConnectionHintC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,7 +467,7 @@ class DomConnectionHint(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomConnectionHint *>': the list of DomConnectionHint, which
 #  'QList[DomConnectionHint]' gives. It is made here, so that there is one as
 #  soon as there can be a DomConnectionHint.
-QList.createKind(
+QList.createSpecialization(
     DomConnectionHint, 'address',
     make='ritual_list_make_DomConnectionHint_ptr',
     add='ritual_list_add_DomConnectionHint_ptr',

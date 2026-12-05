@@ -41,6 +41,24 @@
     ],
     "ritual_own_ZN16QEventTransition5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN16QEventTransition11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN16QEventTransition11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN16QEventTransition19bindableEventSourceEv": [
+      "address", "address"
+    ],
+    "ritual_ZN16QEventTransition17bindableEventTypeEv": [
+      "address", "address"
+    ],
+    "ritual_ZN16QEventTransition6d_funcEv": ["address", "address"],
+    "ritual_ZNK16QEventTransition6d_funcEv": ["address", "address"],
+    "ritual_drop_QEventTransition__QBindable_QObject": ["nothing", "address"],
+    "ritual_drop_QEventTransition__QBindable_QEvent_Type": [
+      "nothing", "address"
     ]
   }
 }

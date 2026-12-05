@@ -606,7 +606,8 @@ class QRhiTextureCopyDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiTextureCopyDescription::QRhiTextureCopyDescription()
     self._noteCreation(QRhiTextureCopyDescription, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QRhiTextureCopyDescriptionC1Ev'))
+        'QtGui', 'ritual_ZN26QRhiTextureCopyDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiTextureCopyDescription) -> None:
@@ -629,7 +630,8 @@ class QRhiTextureCopyDescription(CuteMixin, metaclass=MetaCute):
     #      QRhiTextureCopyDescription &other)
     self._noteCreation(QRhiTextureCopyDescription, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN26QRhiTextureCopyDescriptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -209,7 +209,9 @@ class QGles2ShaderResourceBindings(QRhiShaderResourceBindings):
         QGles2ShaderResourceBindings, lambda: Rituals.callFrom(
             'QtGui',
             'ritual_ZN28QGles2ShaderResourceBindingsC1EP18QRhiImplementatio'
-            'n', self._addressOf(rhi)))
+            'n',
+            self._addressOf(rhi),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -248,7 +248,8 @@ class QXmlNamespaceSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlNamespaceSupport::QXmlNamespaceSupport()
     self._noteCreation(QXmlNamespaceSupport, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN20QXmlNamespaceSupportC1Ev'))
+        'QtCore5Compat', 'ritual_ZN20QXmlNamespaceSupportC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

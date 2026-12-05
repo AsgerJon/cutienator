@@ -104,7 +104,8 @@ class QQmlContactsPermission(QObject):
     #  const QMetaObject *QQmlContactsPermission::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtQmlCore',
-        'ritual_ZN22QQmlContactsPermission20qmlExtendedNamespaceEv')
+        'ritual_ZN22QQmlContactsPermission20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

@@ -110,7 +110,8 @@ class QVideoFramePrivate(QSharedData):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate6handleER11QVideoFrame',
-        CuteMixin._addressOf(frame))
+        CuteMixin._addressOf(frame),
+    )
     return QVideoFramePrivate._cuteAt(address)
 
   @staticmethod
@@ -140,7 +141,8 @@ class QVideoFramePrivate(QSharedData):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate8hwBufferERK11QVideoFrame',
-        CuteMixin._valueOf(frame))
+        CuteMixin._valueOf(frame),
+    )
     from . import QHwVideoBuffer
     return QHwVideoBuffer._cuteAt(address)
 
@@ -164,7 +166,8 @@ class QVideoFramePrivate(QSharedData):
     return Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate9hasDmaBufERK11QVideoFrame',
-        CuteMixin._valueOf(frame))
+        CuteMixin._valueOf(frame),
+    )
 
   @staticmethod
   @overload(QVideoFrame)
@@ -194,7 +197,8 @@ class QVideoFramePrivate(QSharedData):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN18QVideoFramePrivate6bufferERK11QVideoFrame',
-        CuteMixin._valueOf(frame))
+        CuteMixin._valueOf(frame),
+    )
     return QAbstractVideoBuffer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,7 +520,8 @@ class QVideoFramePrivate(QSharedData):
     """
     #  QVideoFramePrivate::QVideoFramePrivate()
     self._noteCreation(QVideoFramePrivate, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN18QVideoFramePrivateC1Ev'))
+        'QtMultimedia', 'ritual_ZN18QVideoFramePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

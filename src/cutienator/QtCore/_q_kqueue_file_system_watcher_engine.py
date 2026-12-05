@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from . import QFileSystemWatcherEngine, QObject, QStringList
+from . import QFileSystemWatcherEngine, QHash, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,8 +49,8 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
   that Python can call so far, 6 names in all: 'metaObject', 'tr', 'create',
   'addPaths', 'removePaths', 'readFromKqueue'. It can be made from Python, in
   1 way; see '__init__'. The data members of Qt's
-  QKqueueFileSystemWatcherEngine that Python can read are attributes, 1 in
-  all: 'kqfd'; see the section 'NAMESPACE'.
+  QKqueueFileSystemWatcherEngine that Python can read are attributes, 2 in
+  all: 'kqfd', 'idToPath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,7 +130,8 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
     #      *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN30QKqueueFileSystemWatcherEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -164,7 +165,8 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN30QKqueueFileSystemWatcherEngine6createEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(parent, 'QObject'),
+    )
     return QKqueueFileSystemWatcherEngine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +193,7 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   kqfd = Field()
+  idToPath = Field()
 
   #  Virtual Variables
 
@@ -207,6 +210,22 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
     return self.uglySide.call(
         'ritual_get_30QKqueueFileSystemWatcherEngine4kqfd',
     )
+
+  @idToPath.GET
+  def _getIdToPath(self) -> QHash[int, str]:
+    """
+    Reads Qt's data member 'QHash<int, QString>
+    QKqueueFileSystemWatcherEngine::idToPath' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QKqueueFileSystemWatcherEngine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<int, QString>
+    #      QKqueueFileSystemWatcherEngine::idToPath
+    address = self.uglySide.call(
+        'ritual_get_30QKqueueFileSystemWatcherEngine8idToPath',
+    )
+    return QHash[int, str]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -247,6 +266,24 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
         'ritual_set_30QKqueueFileSystemWatcherEngine4kqfd', value,
     )
 
+  @idToPath.SET
+  def _setIdToPath(self, value: QHash[int, str]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QString>
+    QKqueueFileSystemWatcherEngine::idToPath'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, str](value)
+    if not isinstance(value, QHash[int, str]):
+      raise TypeException('idToPath', value, QHash[int, str])
+    #  writes the data member QHash<int, QString>
+    #      QKqueueFileSystemWatcherEngine::idToPath
+    self.uglySide.call(
+        'ritual_set_30QKqueueFileSystemWatcherEngine8idToPath',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,8 +322,9 @@ class QKqueueFileSystemWatcherEngine(QFileSystemWatcherEngine):
     self._noteCreation(
         QKqueueFileSystemWatcherEngine, lambda: Rituals.callFrom(
             'QtCore',
-            'ritual_ZN30QKqueueFileSystemWatcherEngineC1EiP7QObject', kqfd,
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN30QKqueueFileSystemWatcherEngineC1EiP7QObject',
+            kqfd, self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

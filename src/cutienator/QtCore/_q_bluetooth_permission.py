@@ -206,7 +206,8 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
       #  QBluetoothPermission::ShortData::ShortData()
       self._noteCreation(
           QBluetoothPermission.ShortData, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN20QBluetoothPermission9ShortDataC1Ev'))
+              'QtCore', 'ritual_ZN20QBluetoothPermission9ShortDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QBluetoothPermission.ShortData) -> None:
@@ -231,7 +232,8 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QBluetoothPermission.ShortData, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN20QBluetoothPermission9ShortDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,7 +385,8 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
       """
       #  QBluetoothPermission::U::U()
       self._noteCreation(QBluetoothPermission.U, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN20QBluetoothPermission1UC1Ev'))
+          'QtCore', 'ritual_ZN20QBluetoothPermission1UC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QBluetoothPermission.U) -> None:
@@ -403,7 +406,8 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
       #  QBluetoothPermission::U::U(const QBluetoothPermission::U &other)
       self._noteCreation(QBluetoothPermission.U, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN20QBluetoothPermission1UC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload(int)
     @overload(NoneType)
@@ -427,7 +431,9 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QBluetoothPermission.U, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN20QBluetoothPermission1UC1EP27QBluetoothPermissionPriva'
-          'te', _d))
+          'te',
+          _d,
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,7 +566,8 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothPermission::QBluetoothPermission()
     self._noteCreation(QBluetoothPermission, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QBluetoothPermissionC1Ev'))
+        'QtCore', 'ritual_ZN20QBluetoothPermissionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothPermission) -> None:
@@ -583,7 +590,8 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QBluetoothPermission, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QBluetoothPermissionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

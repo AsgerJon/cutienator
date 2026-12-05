@@ -298,7 +298,8 @@ class QDmaBufVideoBuffer(QHwVideoBuffer):
     self._noteCreation(QDmaBufVideoBuffer, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate18QDmaBufVideoBufferC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -124,3 +124,14 @@ extern "C" Q_DECL_EXPORT
 QSGBatchRenderer::RhiVisualizer::PipelineCache *ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCacheC1Ev() {
   return new QSGBatchRenderer::RhiVisualizer::PipelineCache();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGBatchRenderer::RhiVisualizer::PipelineCache::~PipelineCache()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QSGBatchRenderer13RhiVisualizer13PipelineCacheD1Ev(
+    QSGBatchRenderer::RhiVisualizer::PipelineCache *self) {
+  delete self;
+}

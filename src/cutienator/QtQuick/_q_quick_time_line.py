@@ -156,7 +156,8 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
     #  QString QQuickTimeLine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickTimeLine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,7 +362,8 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
     #  QQuickTimeLine::QQuickTimeLine(QObject *parent)
     self._noteCreation(QQuickTimeLine, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickTimeLineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

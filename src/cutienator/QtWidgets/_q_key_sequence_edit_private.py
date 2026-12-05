@@ -304,7 +304,8 @@ class QKeySequenceEditPrivate(QWidgetPrivate):
     """
     #  QKeySequenceEditPrivate::QKeySequenceEditPrivate()
     self._noteCreation(QKeySequenceEditPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN23QKeySequenceEditPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN23QKeySequenceEditPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

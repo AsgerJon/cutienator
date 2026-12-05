@@ -623,3 +623,23 @@ void ritual_set_16QLoggingRegistry14categoryFilter(
     void *value) {
   self->categoryFilter = reinterpret_cast<QLoggingCategory::CategoryFilter>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qstring.h>
+
+//  void QLoggingRegistry::initializeRules()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QLoggingRegistry15initializeRulesEv(QLoggingRegistry *self) {
+  self->initializeRules();
+}
+
+//  void QLoggingRegistry::setApiRules(const QString &content)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QLoggingRegistry11setApiRulesERK7QString(
+    QLoggingRegistry *self,
+    const QString *content) {
+  self->setApiRules(*content);
+}

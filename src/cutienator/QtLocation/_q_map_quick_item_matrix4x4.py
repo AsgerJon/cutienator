@@ -201,7 +201,8 @@ class QMapQuickItemMatrix4x4(QQuickTransform):
     #  QMapQuickItemMatrix4x4::QMapQuickItemMatrix4x4(QObject *parent)
     self._noteCreation(QMapQuickItemMatrix4x4, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN22QMapQuickItemMatrix4x4C1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

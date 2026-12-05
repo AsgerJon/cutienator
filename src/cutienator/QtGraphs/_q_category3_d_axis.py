@@ -121,7 +121,8 @@ class QCategory3DAxis(QAbstract3DAxis):
     #  QString QCategory3DAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QCategory3DAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,7 +246,8 @@ class QCategory3DAxis(QAbstract3DAxis):
     #  QCategory3DAxis::QCategory3DAxis(QObject *parent)
     self._noteCreation(QCategory3DAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN15QCategory3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -240,7 +240,9 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
           BaseVisitor.RecursionDepthCheck, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN6QQmlJS3AST11BaseVisitor19RecursionDepthCheckC1EPS1'
-              '_', self._addressOf(visitor)))
+              '_',
+              self._addressOf(visitor),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1629,7 +1631,8 @@ class BaseVisitor(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::AST::BaseVisitor::BaseVisitor(quint16 parentRecursionDepth)
     self._noteCreation(BaseVisitor, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST11BaseVisitorC1Et',
-        parentRecursionDepth))
+        parentRecursionDepth,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

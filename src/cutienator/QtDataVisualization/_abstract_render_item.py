@@ -290,7 +290,8 @@ class AbstractRenderItem(CuteMixin, metaclass=MetaCute):
     """
     #  AbstractRenderItem::AbstractRenderItem()
     self._noteCreation(AbstractRenderItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN18AbstractRenderItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN18AbstractRenderItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AbstractRenderItem) -> None:
@@ -313,7 +314,8 @@ class AbstractRenderItem(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(AbstractRenderItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN18AbstractRenderItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

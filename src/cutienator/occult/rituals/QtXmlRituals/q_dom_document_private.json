@@ -39,6 +39,12 @@
     "ritual_ZN19QDomDocumentPrivateC1ERKS_": ["address", "address"],
     "ritual_own_ZN19QDomDocumentPrivate9cloneNodeEb": [
       "address", "address", "bool"
+    ],
+    "ritual_ZN19QDomDocumentPrivate22createDocumentFragmentEv": [
+      "address", "address"
+    ],
+    "ritual_ZN19QDomDocumentPrivate10importNodeEP15QDomNodePrivateb": [
+      "address", "address", "address", "bool"
     ]
   }
 }

@@ -4085,3 +4085,68 @@ QList<QItemViewPaintPair> *ritual_own_ZNK24QAbstractItemViewPrivate19draggablePa
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  reads the data member QEditorIndexHash
+//      QAbstractItemViewPrivate::editorIndexHash
+extern "C" Q_DECL_EXPORT
+QHash<QWidget *, QPersistentModelIndex> *ritual_get_24QAbstractItemViewPrivate15editorIndexHash(
+    QAbstractItemViewPrivate *self) {
+  return &self->editorIndexHash;
+}
+
+//  writes the data member QEditorIndexHash
+//      QAbstractItemViewPrivate::editorIndexHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15editorIndexHash(
+    QAbstractItemViewPrivate *self,
+    const QHash<QWidget *, QPersistentModelIndex> *value) {
+  self->editorIndexHash = *value;
+}
+
+//  reads the data member QIndexEditorHash
+//      QAbstractItemViewPrivate::indexEditorHash
+extern "C" Q_DECL_EXPORT
+QHash<QPersistentModelIndex, QEditorInfo> *ritual_get_24QAbstractItemViewPrivate15indexEditorHash(
+    QAbstractItemViewPrivate *self) {
+  return &self->indexEditorHash;
+}
+
+//  writes the data member QIndexEditorHash
+//      QAbstractItemViewPrivate::indexEditorHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15indexEditorHash(
+    QAbstractItemViewPrivate *self,
+    const QHash<QPersistentModelIndex, QEditorInfo> *value) {
+  self->indexEditorHash = *value;
+}
+
+//  reads the data member QSet<QWidget *>
+//      QAbstractItemViewPrivate::persistent
+extern "C" Q_DECL_EXPORT
+QSet<QWidget *> *ritual_get_24QAbstractItemViewPrivate10persistent(
+    QAbstractItemViewPrivate *self) {
+  return &self->persistent;
+}
+
+//  writes the data member QSet<QWidget *>
+//      QAbstractItemViewPrivate::persistent
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate10persistent(
+    QAbstractItemViewPrivate *self,
+    const QSet<QWidget *> *value) {
+  self->persistent = *value;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

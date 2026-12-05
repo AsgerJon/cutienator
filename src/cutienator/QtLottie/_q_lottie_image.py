@@ -322,7 +322,8 @@ class QLottieImage(QLottieBase):
     """
     #  QLottieImage::QLottieImage(const QLottieImage &other)
     self._noteCreation(QLottieImage, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN12QLottieImageC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN12QLottieImageC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -344,7 +345,8 @@ class QLottieImage(QLottieBase):
     #  QLottieImage::QLottieImage(QLottieBase *parent)
     self._noteCreation(QLottieImage, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN12QLottieImageC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -327,7 +327,8 @@ class Import(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const Import &a, const Import &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJSeqERKNS_6ImportES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -352,7 +353,8 @@ class Import(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::Import::Import()
     self._noteCreation(Import, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlJS6ImportC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS6ImportC1Ev',
+    ))
 
   @overload(str, str, QTypeRevision, bool, bool)
   def __init__(
@@ -393,8 +395,9 @@ class Import(CuteMixin, metaclass=MetaCute):
     #      version, bool isFile, bool isDependency)
     self._noteCreation(Import, lambda: Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN6QQmlJS6ImportC1E7QStringS1_13QTypeRevisionbb', prefix,
-        name, self._valueOf(version), isFile, isDependency))
+        'ritual_ZN6QQmlJS6ImportC1E7QStringS1_13QTypeRevisionbb',
+        prefix, name, self._valueOf(version), isFile, isDependency,
+    ))
 
   @overload(THIS)
   def __init__(self, other: Import) -> None:
@@ -414,7 +417,8 @@ class Import(CuteMixin, metaclass=MetaCute):
     #  QQmlJS::Import::Import(const QQmlJS::Import &other)
     self._noteCreation(Import, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJS6ImportC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

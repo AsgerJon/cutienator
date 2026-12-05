@@ -140,7 +140,8 @@ class Method(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Method::Method()
     self._noteCreation(Method, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData6MethodC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData6MethodC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Method) -> None:
@@ -162,7 +163,8 @@ class Method(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Method, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData6MethodC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

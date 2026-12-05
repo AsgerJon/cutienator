@@ -1008,3 +1008,15 @@ void ritual_set_11QWingedEdge13m_splitPoints(
     const QList<double> *value) {
   self->m_splitPoints = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qpainterpath.h>
+
+//  QPainterPath QWingedEdge::toPath() const
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_ZNK11QWingedEdge6toPathEv(const QWingedEdge *self) {
+  return new QPainterPath(self->toPath());
+}

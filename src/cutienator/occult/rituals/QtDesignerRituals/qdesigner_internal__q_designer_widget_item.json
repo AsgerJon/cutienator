@@ -97,6 +97,12 @@
     ],
     "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem6expandEP5QSize": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19QDesignerWidgetItem11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal19QDesignerWidgetItem16subjectToStretchEv": [
+      "bool", "address"
     ]
   }
 }

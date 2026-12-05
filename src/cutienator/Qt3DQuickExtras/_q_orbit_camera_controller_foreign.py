@@ -137,7 +137,8 @@ class QOrbitCameraControllerForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOrbitCameraControllerForeign, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
-            'ritual_ZN29QOrbitCameraControllerForeignC1Ev'))
+            'ritual_ZN29QOrbitCameraControllerForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOrbitCameraControllerForeign) -> None:
@@ -162,7 +163,8 @@ class QOrbitCameraControllerForeign(CuteMixin, metaclass=MetaCute):
         QOrbitCameraControllerForeign, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
             'ritual_ZN29QOrbitCameraControllerForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

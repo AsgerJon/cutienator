@@ -160,7 +160,8 @@ class RegularTiler(QMdi.Rearranger):
     """
     #  QMdi::RegularTiler::RegularTiler()
     self._noteCreation(RegularTiler, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN4QMdi12RegularTilerC1Ev'))
+        'QtWidgets', 'ritual_ZN4QMdi12RegularTilerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RegularTiler) -> None:
@@ -181,7 +182,8 @@ class RegularTiler(QMdi.Rearranger):
     #  QMdi::RegularTiler::RegularTiler(const QMdi::RegularTiler &other)
     self._noteCreation(RegularTiler, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN4QMdi12RegularTilerC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,11 +235,8 @@ class RegularTiler(QMdi.Rearranger):
     """
     #  void QMdi::RegularTiler::rearrange(QList<QWidget *> &widgets, const
     #      QRect &domain) const
-    ritual = (
-        'ritual_ZNK4QMdi12RegularTiler9rearrangeER5QListIP7QWidgetERK5QRect')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK4QMdi12RegularTiler9rearrangeER5QListIP7QWidgetERK'
-          '5QRect')
-    self.uglySide.call(ritual, self._valueOf(widgets), self._valueOf(domain))
+    self.uglySide.call(
+        'ritual_ZNK4QMdi12RegularTiler9rearrangeER5QListIP7QWidgetERK5QRect',
+        self._valueOf(widgets), self._valueOf(domain),
+    )
     return widgets

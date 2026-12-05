@@ -287,7 +287,8 @@ class QSGCompressedTextureFactory(QQuickTextureFactory):
     self._noteCreation(QSGCompressedTextureFactory, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QSGCompressedTextureFactoryC1ERK16QTextureFileData',
-        self._valueOf(texData)))
+        self._valueOf(texData),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

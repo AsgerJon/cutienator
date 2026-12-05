@@ -137,7 +137,8 @@ class QWebEnginePermissionDerived(QWebEnginePermission):
     """
     #  QWebEnginePermissionDerived::QWebEnginePermissionDerived()
     self._noteCreation(QWebEnginePermissionDerived, lambda: Rituals.callFrom(
-        'QtWebEngineQuick', 'ritual_ZN27QWebEnginePermissionDerivedC1Ev'))
+        'QtWebEngineQuick', 'ritual_ZN27QWebEnginePermissionDerivedC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebEnginePermissionDerived) -> None:
@@ -160,7 +161,8 @@ class QWebEnginePermissionDerived(QWebEnginePermission):
     #      QWebEnginePermissionDerived &other)
     self._noteCreation(QWebEnginePermissionDerived, lambda: Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN27QWebEnginePermissionDerivedC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

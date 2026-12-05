@@ -134,7 +134,8 @@ class QQuickIconImage(QQuickImage):
     #  QString QQuickIconImage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN15QQuickIconImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,7 +303,8 @@ class QQuickIconImage(QQuickImage):
     #  QQuickIconImage::QQuickIconImage(QQuickItem *parent)
     self._noteCreation(QQuickIconImage, lambda: Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN15QQuickIconImageC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -384,3 +384,29 @@ bool ritual_ZN10QtTaskTree17QTcpSocketWrapper5eventEP6QEvent(
 }
 
 #endif  // QT_CONFIG(network)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(network)
+
+//  int QtTaskTree::QTcpSocketWrapper::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10QtTaskTree17QTcpSocketWrapper11qt_metacallEN11QMetaObject4CallEiPPv(
+    QtTaskTree::QTcpSocketWrapper *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QtTaskTree::QTcpSocketWrapper::~QTcpSocketWrapper()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree17QTcpSocketWrapperD1Ev(
+    QtTaskTree::QTcpSocketWrapper *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(network)

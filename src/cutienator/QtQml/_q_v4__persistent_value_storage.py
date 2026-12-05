@@ -323,7 +323,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     #  void QV4::PersistentValueStorage::free(Value *v)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV422PersistentValueStorage4freeEPNS_5ValueE',
-        CuteMixin._addressOf(v))
+        CuteMixin._addressOf(v),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.Value'])
@@ -355,7 +356,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV422PersistentValueStorage9getEngineEPKNS_5ValueE',
-        CuteMixin._addressOf(v))
+        CuteMixin._addressOf(v),
+    )
     return QV4.ExecutionEngine._cuteAt(address)
 
   @staticmethod
@@ -379,7 +381,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV422PersistentValueStorage13freeUncheckedEPNS_5ValueE',
-        CuteMixin._addressOf(v))
+        CuteMixin._addressOf(v),
+    )
 
   @staticmethod
   @overload(object)
@@ -404,7 +407,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     page = CuteMixin._memoryOf(page, None, True)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV422PersistentValueStorage8freePageEPv',
-        page[0])
+        page[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,7 +551,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PersistentValueStorage, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV422PersistentValueStorageC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   @overload(THIS)
   def __init__(self, other: PersistentValueStorage) -> None:
@@ -570,7 +575,8 @@ class PersistentValueStorage(CuteMixin, metaclass=MetaCute):
     #      QV4::PersistentValueStorage &other)
     self._noteCreation(PersistentValueStorage, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV422PersistentValueStorageC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

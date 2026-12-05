@@ -78,7 +78,8 @@ class QFormBuilderStrings(CuteMixin, metaclass=MetaCute):
     """
     #  const QFormBuilderStrings &QFormBuilderStrings::instance()
     address = Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN19QFormBuilderStrings8instanceEv')
+        'QtDesigner', 'ritual_ZN19QFormBuilderStrings8instanceEv',
+    )
     return QFormBuilderStrings._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,7 +147,8 @@ class QFormBuilderStrings(CuteMixin, metaclass=MetaCute):
     """
     #  QFormBuilderStrings::QFormBuilderStrings()
     self._noteCreation(QFormBuilderStrings, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN19QFormBuilderStringsC1Ev'))
+        'QtDesigner', 'ritual_ZN19QFormBuilderStringsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFormBuilderStrings) -> None:
@@ -169,7 +171,8 @@ class QFormBuilderStrings(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QFormBuilderStrings, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN19QFormBuilderStringsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

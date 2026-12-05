@@ -416,7 +416,8 @@ class QMqttPublishPropertiesData(QSharedData):
     """
     #  QMqttPublishPropertiesData::QMqttPublishPropertiesData()
     self._noteCreation(QMqttPublishPropertiesData, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN26QMqttPublishPropertiesDataC1Ev'))
+        'QtMqtt', 'ritual_ZN26QMqttPublishPropertiesDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMqttPublishPropertiesData) -> None:
@@ -439,7 +440,8 @@ class QMqttPublishPropertiesData(QSharedData):
     #      QMqttPublishPropertiesData &other)
     self._noteCreation(QMqttPublishPropertiesData, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN26QMqttPublishPropertiesDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

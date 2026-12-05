@@ -195,7 +195,8 @@ class Assign(DocumentModel.Instruction):
     #  DocumentModel::Assign::Assign(const XmlLocation &xmlLocation)
     self._noteCreation(Assign, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel6AssignC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

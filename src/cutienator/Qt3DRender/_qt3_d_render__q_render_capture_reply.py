@@ -123,7 +123,8 @@ class QRenderCaptureReply(QObject):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderCaptureReply2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +283,8 @@ class QRenderCaptureReply(QObject):
     self._noteCreation(QRenderCaptureReply, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender19QRenderCaptureReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,7 +344,7 @@ class QRenderCaptureReply(QObject):
 #  Qt3DRender::QRenderCaptureReply, which 'QList[QRenderCaptureReply]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  Qt3DRender::QRenderCaptureReply.
-QList.createKind(
+QList.createSpecialization(
     QRenderCaptureReply, 'address',
     make='ritual_list_make_Qt3DRender__QRenderCaptureReply_ptr',
     add='ritual_list_add_Qt3DRender__QRenderCaptureReply_ptr',

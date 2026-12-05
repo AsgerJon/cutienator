@@ -380,7 +380,8 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
     #  QQmlIncubator::QQmlIncubator(IncubationMode a0)
     self._noteCreation(QQmlIncubator, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlIncubatorC1ENS_14IncubationModeE',
-        mode.value))
+        mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -443,7 +444,7 @@ class QQmlIncubator(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlIncubator *>': the list of QQmlIncubator, which
 #  'QList[QQmlIncubator]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlIncubator.
-QList.createKind(
+QList.createSpecialization(
     QQmlIncubator, 'address',
     make='ritual_list_make_QQmlIncubator_ptr',
     add='ritual_list_add_QQmlIncubator_ptr',

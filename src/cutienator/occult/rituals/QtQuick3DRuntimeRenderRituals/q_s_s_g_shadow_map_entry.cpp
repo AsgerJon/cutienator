@@ -252,3 +252,45 @@ void ritual_set_18QSSGShadowMapEntry14m_shadowMapFar(
     float value) {
   self->m_shadowMapFar = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGShadowMapEntry>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGShadowMapEntry> *ritual_list_make_QSSGShadowMapEntry() {
+  return new QList<QSSGShadowMapEntry>();
+}
+
+//  void QList<QSSGShadowMapEntry>::append(const QSSGShadowMapEntry &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGShadowMapEntry(
+    QList<QSSGShadowMapEntry> *self,
+    const QSSGShadowMapEntry *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGShadowMapEntry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGShadowMapEntry(
+    const QList<QSSGShadowMapEntry> *self) {
+  return self->size();
+}
+
+//  const QSSGShadowMapEntry &QList<QSSGShadowMapEntry>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSSGShadowMapEntry *ritual_list_at_QSSGShadowMapEntry(
+    const QList<QSSGShadowMapEntry> *self,
+    long long index) {
+  return new QSSGShadowMapEntry(self->at(index));
+}
+
+//  QList<QSSGShadowMapEntry>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGShadowMapEntry(QList<QSSGShadowMapEntry> *self) {
+  delete self;
+}

@@ -119,7 +119,8 @@ class QJSPrimitiveNull(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveNull::QJSPrimitiveNull()
     self._noteCreation(QJSPrimitiveNull, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QJSPrimitiveNullC1Ev'))
+        'QtQml', 'ritual_ZN16QJSPrimitiveNullC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJSPrimitiveNull) -> None:
@@ -139,7 +140,8 @@ class QJSPrimitiveNull(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveNull::QJSPrimitiveNull(const QJSPrimitiveNull &other)
     self._noteCreation(QJSPrimitiveNull, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QJSPrimitiveNullC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN16QJSPrimitiveNullC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

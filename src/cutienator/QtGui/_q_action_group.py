@@ -143,8 +143,9 @@ class QActionGroup(QObject):
     """
     #  QString QActionGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QActionGroup2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN12QActionGroup2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,7 +394,8 @@ class QActionGroup(QObject):
     #  QActionGroup::QActionGroup(QObject *parent)
     self._noteCreation(QActionGroup, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QActionGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QActionGroupPrivate, QObject)
   @overload(QActionGroupPrivate, NoneType)
@@ -423,7 +425,8 @@ class QActionGroup(QObject):
     #  QActionGroup::QActionGroup(QActionGroupPrivate &dd, QObject *parent)
     self._noteCreation(QActionGroup, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,10 +645,10 @@ class QActionGroup(QObject):
     self.uglySide.call('ritual_ZN12QActionGroup16_q_actionChangedEv')
 
 
-#  Qt's 'QHash<QString, QActionGroup *>': the QHash from text to
-#  QActionGroup, which 'QHash[str, QActionGroup]' gives. It is completed
-#  here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QActionGroup *>', which 'QHash[str, QActionGroup]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
     str, QActionGroup, 'address',
     make='ritual_map_make_QHash_QString_QActionGroup_ptr',
     put='ritual_map_put_QHash_QString_QActionGroup_ptr',

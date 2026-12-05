@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -354,7 +354,8 @@ class QSSGRhiDrawCallData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiDrawCallData::QSSGRhiDrawCallData()
     self._noteCreation(QSSGRhiDrawCallData, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiDrawCallDataC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiDrawCallDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiDrawCallData) -> None:
@@ -377,7 +378,8 @@ class QSSGRhiDrawCallData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGRhiDrawCallData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiDrawCallDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,3 +409,21 @@ class QSSGRhiDrawCallData(CuteMixin, metaclass=MetaCute):
     """
     #  void QSSGRhiDrawCallData::reset()
     self.uglySide.call('ritual_ZN19QSSGRhiDrawCallData5resetEv')
+
+
+#  Qt's 'QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>', which
+#  'QHash[QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from . import QSSGRhiDrawCallDataKey
+QHash.createSpecialization(
+    QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData, 'value',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+    put='ritual_map_put_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+    size='ritual_map_size_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+    key='ritual_map_key_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+    value='ritual_map_value_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+    has='ritual_map_has_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+    get='ritual_map_get_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+    drop='ritual_map_drop_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData',
+)

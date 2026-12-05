@@ -319,7 +319,7 @@ class QQStyleKitCustomTheme(QObject):
 #  Qt's 'QList<QQStyleKitCustomTheme *>': the list of QQStyleKitCustomTheme,
 #  which 'QList[QQStyleKitCustomTheme]' gives. It is made here, so that there
 #  is one as soon as there can be a QQStyleKitCustomTheme.
-QList.createKind(
+QList.createSpecialization(
     QQStyleKitCustomTheme, 'address',
     make='ritual_list_make_QQStyleKitCustomTheme_ptr',
     add='ritual_list_add_QQStyleKitCustomTheme_ptr',

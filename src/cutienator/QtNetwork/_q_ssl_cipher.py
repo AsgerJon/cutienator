@@ -304,7 +304,8 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     """
     #  QSslCipher::QSslCipher()
     self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN10QSslCipherC1Ev'))
+        'QtNetwork', 'ritual_ZN10QSslCipherC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -322,7 +323,8 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     """
     #  QSslCipher::QSslCipher(const QString &name)
     self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN10QSslCipherC1ERK7QString', name))
+        'QtNetwork', 'ritual_ZN10QSslCipherC1ERK7QString', name,
+    ))
 
   @overload(str, QSsl.SslProtocol)
   def __init__(self, name: str, protocol: QSsl.SslProtocol) -> None:
@@ -345,8 +347,9 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     #      protocol)
     self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN10QSslCipherC1ERK7QStringN4QSsl11SslProtocolE', name,
-        protocol.value))
+        'ritual_ZN10QSslCipherC1ERK7QStringN4QSsl11SslProtocolE',
+        name, protocol.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslCipher) -> None:
@@ -365,7 +368,8 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
     """
     #  QSslCipher::QSslCipher(const QSslCipher &other)
     self._noteCreation(QSslCipher, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN10QSslCipherC1ERKS_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN10QSslCipherC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,7 +414,7 @@ class QSslCipher(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSslCipher>': the list of QSslCipher, which
 #  'QList[QSslCipher]' gives. It is made here, so that there is one as soon
 #  as there can be a QSslCipher.
-QList.createKind(
+QList.createSpecialization(
     QSslCipher, 'value',
     make='ritual_list_make_QSslCipher',
     add='ritual_list_add_QSslCipher',

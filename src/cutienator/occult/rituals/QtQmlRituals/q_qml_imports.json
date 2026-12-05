@@ -106,6 +106,9 @@
     "ritual_get_11QQmlImports16m_unqualifiedset": ["address", "address"],
     "ritual_set_11QQmlImports16m_unqualifiedset": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN11QQmlImports17addImplicitImportEP14QQmlTypeLoaderP7QStringP5QListI9QQmlErrorE": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

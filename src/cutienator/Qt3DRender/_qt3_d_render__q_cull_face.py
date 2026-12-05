@@ -136,7 +136,8 @@ class QCullFace(Qt3DRender.QRenderState):
     #  QString Qt3DRender::QCullFace::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QCullFace2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,7 +265,8 @@ class QCullFace(Qt3DRender.QRenderState):
     #  Qt3DRender::QCullFace::QCullFace(Qt3DCore::QNode *parent)
     self._noteCreation(QCullFace, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender9QCullFaceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

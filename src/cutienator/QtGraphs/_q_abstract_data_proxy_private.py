@@ -279,7 +279,9 @@ class QAbstractDataProxyPrivate(QObjectPrivate):
     self._noteCreation(QAbstractDataProxyPrivate, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN25QAbstractDataProxyPrivateC1EN18QAbstractDataProxy8DataT'
-        'ypeE', type.value))
+        'ypeE',
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

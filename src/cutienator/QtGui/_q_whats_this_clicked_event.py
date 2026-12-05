@@ -215,7 +215,8 @@ class QWhatsThisClickedEvent(QEvent):
     #      QWhatsThisClickedEvent &a0)
     self._noteCreation(QWhatsThisClickedEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QWhatsThisClickedEventC1ERKS_',
-        self._valueOf(href)))
+        self._valueOf(href),
+    ))
 
   @overload(str)
   def __init__(self, href: str) -> None:
@@ -235,7 +236,8 @@ class QWhatsThisClickedEvent(QEvent):
     """
     #  QWhatsThisClickedEvent::QWhatsThisClickedEvent(const QString &href)
     self._noteCreation(QWhatsThisClickedEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QWhatsThisClickedEventC1ERK7QString', href))
+        'QtGui', 'ritual_ZN22QWhatsThisClickedEventC1ERK7QString', href,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

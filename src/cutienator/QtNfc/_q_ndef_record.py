@@ -372,7 +372,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefRecord::QNdefRecord()
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN11QNdefRecordC1Ev'))
+        'QtNfc', 'ritual_ZN11QNdefRecordC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNdefRecord) -> None:
@@ -391,7 +392,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefRecord::QNdefRecord(const QNdefRecord &other)
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_', self._valueOf(other)))
+        'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(THIS, TypeNameFormat, QByteArray)
   def __init__(
@@ -426,7 +428,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
         'QtNfc',
         'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatERK10QByteArray',
-        self._valueOf(other), typeNameFormat.value, self._valueOf(type)))
+        self._valueOf(other), typeNameFormat.value, self._valueOf(type),
+    ))
 
   @overload(THIS, TypeNameFormat)
   def __init__(
@@ -455,7 +458,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     #      typeNameFormat)
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
         'QtNfc', 'ritual_ZN11QNdefRecordC1ERKS_NS_14TypeNameFormatE',
-        self._valueOf(other), typeNameFormat.value))
+        self._valueOf(other), typeNameFormat.value,
+    ))
 
   @overload(TypeNameFormat, QByteArray)
   def __init__(
@@ -485,7 +489,8 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNdefRecord, lambda: Rituals.callFrom(
         'QtNfc',
         'ritual_ZN11QNdefRecordC1ENS_14TypeNameFormatERK10QByteArray',
-        typeNameFormat.value, self._valueOf(type)))
+        typeNameFormat.value, self._valueOf(type),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,7 +536,7 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QNdefRecord>': the list of QNdefRecord, which
 #  'QList[QNdefRecord]' gives. It is made here, so that there is one as soon
 #  as there can be a QNdefRecord.
-QList.createKind(
+QList.createSpecialization(
     QNdefRecord, 'value',
     make='ritual_list_make_QNdefRecord',
     add='ritual_list_add_QNdefRecord',

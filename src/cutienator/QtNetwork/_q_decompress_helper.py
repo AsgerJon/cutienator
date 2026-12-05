@@ -25,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QByteArrayView
   from . import QByteDataBuffer
@@ -47,12 +47,11 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDecompressHelper that has a ritual and that Python
-  can call so far, 21 names in all: 'setEncoding', 'isCountingBytes',
+  can call so far, 17 names in all: 'setEncoding', 'isCountingBytes',
   'setCountingBytesEnabled', 'uncompressedSize', 'hasData', 'feed', 'read',
   'isValid', 'clear', 'setDecompressedSafetyCheckThreshold',
   'isSupportedEncoding', 'acceptedEncoding', 'errorString',
-  'isPotentialArchiveBomb', 'hasDataInternal', 'readInternal',
-  'countInternal', 'encodedBytesAvailable', 'readZLib', 'readBrotli',
+  'isPotentialArchiveBomb', 'hasDataInternal', 'encodedBytesAvailable',
   'readZstandard'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QDecompressHelper that Python can read are attributes,
   14 in all: 'compressedDataBuffer', 'decompressedDataBuffer',
@@ -77,6 +76,13 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     QDecompressHelper::brotliUnconsumedDataPtr': a data member of a type
     Python has no way to hand over yet.
 
+  What has no ritual
+  ------------------
+
+  7 of the 29 functions Qt declares: 4 leans on 'QDecompressHelper; 3 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
+
   What to expect
   --------------
 
@@ -88,6 +94,9 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDecompressHelper.
+  - Each name of Qt's QDecompressHelper that has no cute function yet,
+    'countInternal', 'readBrotli', 'readInternal', 'readZLib', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDecompressHelper, each a class in here as in
@@ -130,7 +139,8 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN17QDecompressHelper19isSupportedEncodingE14QByteArrayView',
-        CuteMixin._valueOf(encoding))
+        CuteMixin._valueOf(encoding),
+    )
 
   @staticmethod
   def acceptedEncoding() -> QList[QByteArray]:
@@ -148,7 +158,8 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArrayList QDecompressHelper::acceptedEncoding()
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QDecompressHelper16acceptedEncodingEv')
+        'QtNetwork', 'ritual_ZN17QDecompressHelper16acceptedEncodingEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -627,25 +638,6 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
         self._valueOf(contentEncoding),
     )
 
-  @overload(ContentEncoding)
-  def setEncoding(self, ce: ContentEncoding) -> bool:
-    """
-    Calls Qt's 'bool QDecompressHelper::setEncoding(ContentEncoding ce)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdecompresshelper.html#setEncoding
-
-    Parameters
-    ----------
-
-    ce : ContentEncoding
-      Passed on as its number.
-    """
-    #  bool QDecompressHelper::setEncoding(ContentEncoding ce)
-    return self.uglySide.call(
-        'ritual_ZN17QDecompressHelper11setEncodingENS_15ContentEncodingE',
-        ce.value,
-    )
-
   @overload(bool)
   def setCountingBytesEnabled(self, shouldCount: bool) -> None:
     """
@@ -714,7 +706,8 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     """
     #  QDecompressHelper::QDecompressHelper()
     self._noteCreation(QDecompressHelper, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN17QDecompressHelperC1Ev'))
+        'QtNetwork', 'ritual_ZN17QDecompressHelperC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -813,146 +806,6 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN17QDecompressHelper5clearEv')
 
   @overload(object, int)
-  def readInternal(self, data: object, maxSize: int) -> int:
-    """
-    Calls Qt's 'qsizetype QDecompressHelper::readInternal(char *data,
-    qsizetype maxSize)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdecompresshelper.html#readInternal
-
-    Parameters
-    ----------
-
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    maxSize : int
-      Passed on as it is.
-    """
-    #  qsizetype QDecompressHelper::readInternal(char *data, qsizetype
-    #      maxSize)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN17QDecompressHelper12readInternalEPcx', data[0], maxSize,
-    )
-
-  @overload()
-  def countInternal(self) -> bool:
-    """
-    Calls Qt's 'bool QDecompressHelper::countInternal()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdecompresshelper.html#countInternal
-    """
-    #  bool QDecompressHelper::countInternal()
-    return self.uglySide.call(
-        'ritual_ZN17QDecompressHelper13countInternalEv',
-    )
-
-  @overload(QByteArray)
-  def countInternal(self, data: QByteArray) -> bool:
-    """
-    Calls Qt's 'bool QDecompressHelper::countInternal(const QByteArray
-    &data)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdecompresshelper.html#countInternal
-
-    Parameters
-    ----------
-
-    data : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
-    """
-    #  bool QDecompressHelper::countInternal(const QByteArray &data)
-    return self.uglySide.call(
-        'ritual_ZN17QDecompressHelper13countInternalERK10QByteArray',
-        self._valueOf(data),
-    )
-
-  @overload(QByteDataBuffer)
-  def countInternal(self, buffer: QByteDataBuffer) -> bool:
-    """
-    Calls Qt's 'bool QDecompressHelper::countInternal(const QByteDataBuffer
-    &buffer)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdecompresshelper.html#countInternal
-
-    Parameters
-    ----------
-
-    buffer : QByteDataBuffer
-      Passed on as a value: Qt reads the C++ QByteDataBuffer, which stays
-      Python's own.
-    """
-    #  bool QDecompressHelper::countInternal(const QByteDataBuffer &buffer)
-    return self.uglySide.call(
-        'ritual_ZN17QDecompressHelper13countInternalERK15QByteDataBuffer',
-        self._valueOf(buffer),
-    )
-
-  @overload(object, int)
-  def readZLib(self, data: object, maxSize: int) -> int:
-    """
-    Calls Qt's 'qsizetype QDecompressHelper::readZLib(char *data, qsizetype
-    maxSize)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdecompresshelper.html#readZLib
-
-    Parameters
-    ----------
-
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    maxSize : int
-      Passed on as it is.
-    """
-    #  qsizetype QDecompressHelper::readZLib(char *data, qsizetype maxSize)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN17QDecompressHelper8readZLibEPcx', data[0], maxSize,
-    )
-
-  @overload(object, int)
-  def readBrotli(self, data: object, maxSize: int) -> int:
-    """
-    Calls Qt's 'qsizetype QDecompressHelper::readBrotli(char *data, qsizetype
-    maxSize)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdecompresshelper.html#readBrotli
-
-    Parameters
-    ----------
-
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
-
-    maxSize : int
-      Passed on as it is.
-    """
-    #  qsizetype QDecompressHelper::readBrotli(char *data, qsizetype maxSize)
-    data = self._memoryOf(data, ctypes.c_char, True)
-    return self.uglySide.call(
-        'ritual_ZN17QDecompressHelper10readBrotliEPcx', data[0], maxSize,
-    )
-
-  @overload(object, int)
   def readZstandard(self, data: object, maxSize: int) -> int:
     """
     Calls Qt's 'qsizetype QDecompressHelper::readZstandard(char *data,
@@ -980,3 +833,78 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN17QDecompressHelper13readZstandardEPcx', data[0], maxSize,
     )
+
+  @staticmethod
+  def countInternal(*__, **_) -> Never:
+    """
+    - Qt's 'bool QDecompressHelper::countInternal()': leans on
+      'QDecompressHelper::readBrotli(char*, long long)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'bool QDecompressHelper::countInternal(const QByteArray &data)':
+      leans on 'QDecompressHelper::readBrotli(char*, long long)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's 'bool QDecompressHelper::countInternal(const QByteDataBuffer
+      &buffer)': leans on 'QDecompressHelper::readBrotli(char*, long long)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QDecompressHelper.countInternal' has no cute function yet. Qt's "
+        "'bool QDecompressHelper::countInternal()': leans on "
+        "'QDecompressHelper::readBrotli(char*, long long)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken. Qt's 'bool "
+        "QDecompressHelper::countInternal(const QByteArray &data)': leans "
+        "on 'QDecompressHelper::readBrotli(char*, long long)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken. Qt's 'bool "
+        "QDecompressHelper::countInternal(const QByteDataBuffer &buffer)': "
+        "leans on 'QDecompressHelper::readBrotli(char*, long long)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
+
+  @staticmethod
+  def readBrotli(*__, **_) -> Never:
+    """
+    Qt's 'qsizetype QDecompressHelper::readBrotli(char *data, qsizetype
+    maxSize)': Qt's library has no name for it, and its code in Qt's source
+    does not compile apart from its file: unknown type name
+    'BrotliDecoderState'.
+    """
+    raise NotImplementedError(
+        "'QDecompressHelper.readBrotli' has no cute function yet. Qt's "
+        "'qsizetype QDecompressHelper::readBrotli(char *data, qsizetype "
+        "maxSize)': Qt's library has no name for it, and its code in Qt's "
+        "source does not compile apart from its file: unknown type name "
+        "'BrotliDecoderState'.")
+
+  @staticmethod
+  def readInternal(*__, **_) -> Never:
+    """
+    Qt's 'qsizetype QDecompressHelper::readInternal(char *data, qsizetype
+    maxSize)': leans on 'QDecompressHelper::readBrotli(char*, long long)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QDecompressHelper.readInternal' has no cute function yet. Qt's "
+        "'qsizetype QDecompressHelper::readInternal(char *data, qsizetype "
+        "maxSize)': leans on 'QDecompressHelper::readBrotli(char*, long "
+        "long)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
+
+  @staticmethod
+  def readZLib(*__, **_) -> Never:
+    """
+    Qt's 'qsizetype QDecompressHelper::readZLib(char *data, qsizetype
+    maxSize)': Qt's library has no name for it, and its code in Qt's source
+    does not compile apart from its file: unknown type name 'z_stream'.
+    """
+    raise NotImplementedError(
+        "'QDecompressHelper.readZLib' has no cute function yet. Qt's "
+        "'qsizetype QDecompressHelper::readZLib(char *data, qsizetype "
+        "maxSize)': Qt's library has no name for it, and its code in Qt's "
+        "source does not compile apart from its file: unknown type name "
+        "'z_stream'.")

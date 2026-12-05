@@ -131,7 +131,8 @@ class QScrollArea(QAbstractScrollArea):
     #  QString QScrollArea::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QScrollArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,7 +361,8 @@ class QScrollArea(QAbstractScrollArea):
     #  QScrollArea::QScrollArea(QWidget *parent)
     self._noteCreation(QScrollArea, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QScrollAreaC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QScrollAreaPrivate)
   @overload(QScrollAreaPrivate, QWidget)
@@ -392,7 +394,8 @@ class QScrollArea(QAbstractScrollArea):
     self._noteCreation(QScrollArea, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QScrollAreaC1ER18QScrollAreaPrivateP7QWidget',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

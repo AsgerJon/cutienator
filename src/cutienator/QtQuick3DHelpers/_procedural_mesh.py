@@ -165,7 +165,8 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     #  QString ProceduralMesh::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN14ProceduralMesh2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, ProceduralMeshSubset)
@@ -202,8 +203,9 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN14ProceduralMesh29qmlAppendProceduralMeshSubsetEP16QQmlLi'
-        'stPropertyI20ProceduralMeshSubsetEPS1_', list,
-        CuteMixin._addressOf(subset))
+        'stPropertyI20ProceduralMeshSubsetEPS1_',
+        list, CuteMixin._addressOf(subset),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -243,7 +245,9 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN14ProceduralMesh25qmlProceduralMeshSubsetAtEP16QQmlListPr'
-        'opertyI20ProceduralMeshSubsetEx', list, index)
+        'opertyI20ProceduralMeshSubsetEx',
+        list, index,
+    )
     from . import ProceduralMeshSubset
     return ProceduralMeshSubset._cuteAt(address)
 
@@ -271,7 +275,9 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN14ProceduralMesh28qmlProceduralMeshSubsetCountEP16QQmlLis'
-        'tPropertyI20ProceduralMeshSubsetE', list)
+        'tPropertyI20ProceduralMeshSubsetE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -297,7 +303,9 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN14ProceduralMesh28qmlClearProceduralMeshSubsetEP16QQmlLis'
-        'tPropertyI20ProceduralMeshSubsetE', list)
+        'tPropertyI20ProceduralMeshSubsetE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1200,7 +1208,8 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     """
     #  ProceduralMesh::ProceduralMesh()
     self._noteCreation(ProceduralMesh, lambda: Rituals.callFrom(
-        'QtQuick3DHelpers', 'ritual_ZN14ProceduralMeshC1Ev'))
+        'QtQuick3DHelpers', 'ritual_ZN14ProceduralMeshC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

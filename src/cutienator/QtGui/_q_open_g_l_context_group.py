@@ -120,7 +120,8 @@ class QOpenGLContextGroup(QObject):
     #  QString QOpenGLContextGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN19QOpenGLContextGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def currentContextGroup() -> Optional[QOpenGLContextGroup]:
@@ -140,7 +141,8 @@ class QOpenGLContextGroup(QObject):
     """
     #  QOpenGLContextGroup *QOpenGLContextGroup::currentContextGroup()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QOpenGLContextGroup19currentContextGroupEv')
+        'QtGui', 'ritual_ZN19QOpenGLContextGroup19currentContextGroupEv',
+    )
     return QOpenGLContextGroup._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,7 +236,8 @@ class QOpenGLContextGroup(QObject):
     """
     #  QOpenGLContextGroup::QOpenGLContextGroup()
     self._noteCreation(QOpenGLContextGroup, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QOpenGLContextGroupC1Ev'))
+        'QtGui', 'ritual_ZN19QOpenGLContextGroupC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,7 +281,7 @@ class QOpenGLContextGroup(QObject):
 #  Qt's 'QList<QOpenGLContextGroup *>': the list of QOpenGLContextGroup,
 #  which 'QList[QOpenGLContextGroup]' gives. It is made here, so that there
 #  is one as soon as there can be a QOpenGLContextGroup.
-QList.createKind(
+QList.createSpecialization(
     QOpenGLContextGroup, 'address',
     make='ritual_list_make_QOpenGLContextGroup_ptr',
     add='ritual_list_add_QOpenGLContextGroup_ptr',

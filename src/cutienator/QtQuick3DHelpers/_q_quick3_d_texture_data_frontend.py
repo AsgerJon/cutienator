@@ -131,7 +131,8 @@ class QQuick3DTextureDataFrontend(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN27QQuick3DTextureDataFrontend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,7 +408,8 @@ class QQuick3DTextureDataFrontend(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3DTextureDataFrontend::QQuick3DTextureDataFrontend()
     self._noteCreation(QQuick3DTextureDataFrontend, lambda: Rituals.callFrom(
-        'QtQuick3DHelpers', 'ritual_ZN27QQuick3DTextureDataFrontendC1Ev'))
+        'QtQuick3DHelpers', 'ritual_ZN27QQuick3DTextureDataFrontendC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

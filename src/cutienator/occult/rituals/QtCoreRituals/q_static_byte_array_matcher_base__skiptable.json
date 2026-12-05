@@ -4,6 +4,9 @@
     "QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QStaticByteArrayMatcherBase9SkiptableC1Ev": ["address"]
+    "ritual_ZN27QStaticByteArrayMatcherBase9SkiptableC1Ev": ["address"],
+    "ritual_ZN27QStaticByteArrayMatcherBase9SkiptableD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

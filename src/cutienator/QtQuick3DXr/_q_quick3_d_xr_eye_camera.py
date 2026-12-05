@@ -153,7 +153,8 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
     #  QString QQuick3DXrEyeCamera::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DXr', 'ritual_ZN19QQuick3DXrEyeCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,7 +640,8 @@ class QQuick3DXrEyeCamera(QQuick3DCamera):
     self._noteCreation(QQuick3DXrEyeCamera, lambda: Rituals.callFrom(
         'QtQuick3DXr',
         'ritual_ZN19QQuick3DXrEyeCameraC1EP16QQuick3DXrOrigin',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

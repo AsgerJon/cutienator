@@ -178,7 +178,8 @@ class QTapReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QTapReadingPrivate::QTapReadingPrivate()
     self._noteCreation(QTapReadingPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN18QTapReadingPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN18QTapReadingPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTapReadingPrivate) -> None:
@@ -201,7 +202,8 @@ class QTapReadingPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTapReadingPrivate, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN18QTapReadingPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

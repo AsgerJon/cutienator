@@ -740,3 +740,28 @@ bool ritual_own_ZN18qdesigner_internal6Layout13prepareLayoutERbS1_(
       *needMove,
       *needReparent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QWidget *, QRect>
+//      qdesigner_internal::Layout::m_geometries
+extern "C" Q_DECL_EXPORT
+QHash<QWidget *, QRect> *ritual_get_18qdesigner_internal6Layout12m_geometries(
+    qdesigner_internal::Layout *self) {
+  return &self->m_geometries;
+}
+
+//  writes the data member QHash<QWidget *, QRect>
+//      qdesigner_internal::Layout::m_geometries
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal6Layout12m_geometries(
+    qdesigner_internal::Layout *self,
+    const QHash<QWidget *, QRect> *value) {
+  self->m_geometries = *value;
+}

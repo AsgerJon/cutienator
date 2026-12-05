@@ -138,7 +138,8 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QFutureCallOutInterface::QFutureCallOutInterface()
     self._noteCreation(QFutureCallOutInterface, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QFutureCallOutInterfaceC1Ev'))
+        'QtCore', 'ritual_ZN23QFutureCallOutInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,7 +198,7 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
 #  QFutureCallOutInterface, which 'QList[QFutureCallOutInterface]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QFutureCallOutInterface.
-QList.createKind(
+QList.createSpecialization(
     QFutureCallOutInterface, 'address',
     make='ritual_list_make_QFutureCallOutInterface_ptr',
     add='ritual_list_add_QFutureCallOutInterface_ptr',

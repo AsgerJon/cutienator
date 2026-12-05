@@ -906,7 +906,8 @@ class QPainterState(QPaintEngineState):
     """
     #  QPainterState::QPainterState()
     self._noteCreation(QPainterState, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QPainterStateC1Ev'))
+        'QtGui', 'ritual_ZN13QPainterStateC1Ev',
+    ))
 
   @overload(THIS)
   @overload(NoneType)
@@ -926,7 +927,8 @@ class QPainterState(QPaintEngineState):
     """
     #  QPainterState::QPainterState(const QPainterState *s)
     self._noteCreation(QPainterState, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QPainterStateC1EPKS_', self._addressOf(s)))
+        'QtGui', 'ritual_ZN13QPainterStateC1EPKS_', self._addressOf(s),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

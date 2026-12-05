@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,10 +62,10 @@ class Layout(QObject):
   'setReparentLayoutWidget', 'finishLayout', 'prepareLayout', 'setWidgets',
   'reparentToLayoutBase', 'widgetDestroyed'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's qdesigner_internal::Layout
-  that Python can read are attributes, 9 in all: 'm_widgets',
-  'm_parentWidget', 'm_layoutBase', 'm_formWindow', 'm_layoutType',
-  'm_startPoint', 'm_oldGeometry', 'm_reparentLayoutWidget', 'm_isBreak'; see
-  the section 'NAMESPACE'.
+  that Python can read are attributes, 10 in all: 'm_widgets',
+  'm_parentWidget', 'm_geometries', 'm_layoutBase', 'm_formWindow',
+  'm_layoutType', 'm_startPoint', 'm_oldGeometry', 'm_reparentLayoutWidget',
+  'm_isBreak'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,7 +143,8 @@ class Layout(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal6Layout2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(
@@ -232,7 +233,8 @@ class Layout(QObject):
         'getES3_P28QDesignerFormWindowInterfaceS3_NS_10LayoutInfo4TypeE',
         CuteMixin._valueOf(widgets), CuteMixin._addressOf(parentWidget),
         CuteMixin._addressOf(fw), CuteMixin._addressOf(layoutBase),
-        layoutType.value)
+        layoutType.value,
+    )
     return Layout._cuteAt(address)
 
   @overload(int)
@@ -336,6 +338,7 @@ class Layout(QObject):
   #  be changed has no function writing it, and writing it is refused.
   m_widgets = Field()
   m_parentWidget = Field()
+  m_geometries = Field()
   m_layoutBase = Field()
   m_formWindow = Field()
   m_layoutType = Field()
@@ -379,6 +382,22 @@ class Layout(QObject):
     )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
+
+  @m_geometries.GET
+  def _getM_geometries(self) -> QHash[QWidget, QRect]:
+    """
+    Reads Qt's data member 'QHash<QWidget *, QRect>
+    qdesigner_internal::Layout::m_geometries' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    qdesigner_internal::Layout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QWidget *, QRect>
+    #      qdesigner_internal::Layout::m_geometries
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout12m_geometries',
+    )
+    from ..QtCore import QRect
+    return QHash[QWidget, QRect]._cuteInside(address, self)
 
   @m_layoutBase.GET
   def _getM_layoutBase(self) -> Optional[QWidget]:
@@ -611,6 +630,25 @@ class Layout(QObject):
         self._addressOf(value),
     )
 
+  @m_geometries.SET
+  def _setM_geometries(self, value: QHash[QWidget, QRect]) -> None:
+    """
+    Writes Qt's data member 'QHash<QWidget *, QRect>
+    qdesigner_internal::Layout::m_geometries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if isinstance(value, (list, tuple)):
+      value = QHash[QWidget, QRect](value)
+    if not isinstance(value, QHash[QWidget, QRect]):
+      raise TypeException('m_geometries', value, QHash[QWidget, QRect])
+    #  writes the data member QHash<QWidget *, QRect>
+    #      qdesigner_internal::Layout::m_geometries
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout12m_geometries',
+        self._valueOf(value),
+    )
+
   @m_layoutBase.SET
   def _setM_layoutBase(self, value: QWidget) -> None:
     """
@@ -830,7 +868,8 @@ class Layout(QObject):
         'ritual_ZN18qdesigner_internal6LayoutC1ERK5QListIP7QWidgetES3_P28QD'
         'esignerFormWindowInterfaceS3_NS_10LayoutInfo4TypeE',
         self._valueOf(wl), self._addressOf(p), self._addressOf(fw),
-        self._addressOf(lb), layoutType.value))
+        self._addressOf(lb), layoutType.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

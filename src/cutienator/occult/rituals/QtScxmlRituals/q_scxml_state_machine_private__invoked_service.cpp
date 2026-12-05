@@ -64,3 +64,14 @@ void ritual_set_25QScxmlStateMachinePrivate14InvokedService11serviceName(
     const QString *value) {
   self->serviceName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QScxmlStateMachinePrivate::InvokedService::~InvokedService()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceD1Ev(
+    QScxmlStateMachinePrivate::InvokedService *self) {
+  delete self;
+}

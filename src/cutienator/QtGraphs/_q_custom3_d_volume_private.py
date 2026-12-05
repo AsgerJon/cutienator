@@ -673,7 +673,8 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
     """
     #  QCustom3DVolumePrivate::QCustom3DVolumePrivate()
     self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN22QCustom3DVolumePrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN22QCustom3DVolumePrivateC1Ev',
+    ))
 
   @overload(
       QVector3D, QVector3D, QQuaternion, int, int, int, int, QImage.Format,
@@ -749,10 +750,11 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
     self._noteCreation(QCustom3DVolumePrivate, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN22QCustom3DVolumePrivateC1E9QVector3DS0_RK11QQuaternionii'
-        'iP5QListIhEN6QImage6FormatERKS4_IjE', self._valueOf(position),
-        self._valueOf(scaling), self._valueOf(rotation), textureWidth,
-        textureHeight, textureDepth, textureData, textureFormat.value,
-        self._valueOf(colorTable)))
+        'iP5QListIhEN6QImage6FormatERKS4_IjE',
+        self._valueOf(position), self._valueOf(scaling),
+        self._valueOf(rotation), textureWidth, textureHeight, textureDepth,
+        textureData, textureFormat.value, self._valueOf(colorTable),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

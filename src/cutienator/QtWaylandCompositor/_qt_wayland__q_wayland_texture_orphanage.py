@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMultiHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -55,7 +57,9 @@ class QWaylandTextureOrphanage(QObject):
   ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'instance', 'admitTexture', 'deleteTextures',
   'onContextAboutToBeDestroyed', 'deleteTexturesByContext'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QtWayland::QWaylandTextureOrphanage that Python can read are attributes, 1
+  in all: 'm_orphanedTextures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,7 +141,8 @@ class QWaylandTextureOrphanage(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland24QWaylandTextureOrphanage2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QWaylandTextureOrphanage]:
@@ -159,7 +164,8 @@ class QWaylandTextureOrphanage(QObject):
     #      *QtWayland::QWaylandTextureOrphanage::instance()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN9QtWayland24QWaylandTextureOrphanage8instanceEv')
+        'ritual_ZN9QtWayland24QWaylandTextureOrphanage8instanceEv',
+    )
     return QWaylandTextureOrphanage._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,12 +186,38 @@ class QWaylandTextureOrphanage(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWayland::QWaylandTextureOrphanage, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_orphanedTextures = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orphanedTextures.GET
+  def _getM_orphanedTextures(
+      self,
+  ) -> QMultiHash[QOpenGLContext, QOpenGLTexture]:
+    """
+    Reads Qt's data member 'QMultiHash<QOpenGLContext *, QOpenGLTexture *>
+    QtWayland::QWaylandTextureOrphanage::m_orphanedTextures' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QtWayland::QWaylandTextureOrphanage. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMultiHash<QOpenGLContext *, QOpenGLTexture *>
+    #      QtWayland::QWaylandTextureOrphanage::m_orphanedTextures
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland24QWaylandTextureOrphanage18m_orphanedTexture'
+        's',
+    )
+    from ..QtOpenGL import QOpenGLTexture
+    return QMultiHash[QOpenGLContext, QOpenGLTexture]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,6 +246,30 @@ class QWaylandTextureOrphanage(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_orphanedTextures.SET
+  def _setM_orphanedTextures(
+      self,
+      value: QMultiHash[QOpenGLContext, QOpenGLTexture],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QOpenGLContext *, QOpenGLTexture *>
+    QtWayland::QWaylandTextureOrphanage::m_orphanedTextures'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtOpenGL import QOpenGLTexture
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QOpenGLContext, QOpenGLTexture](value)
+    if not isinstance(value, QMultiHash[QOpenGLContext, QOpenGLTexture]):
+      raise TypeException(
+          'm_orphanedTextures', value, QMultiHash[QOpenGLContext, QOpenGLTexture])
+    #  writes the data member QMultiHash<QOpenGLContext *, QOpenGLTexture *>
+    #      QtWayland::QWaylandTextureOrphanage::m_orphanedTextures
+    self.uglySide.call(
+        'ritual_set_9QtWayland24QWaylandTextureOrphanage18m_orphanedTexture'
+        's',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +295,8 @@ class QWaylandTextureOrphanage(QObject):
     #  QtWayland::QWaylandTextureOrphanage::QWaylandTextureOrphanage()
     self._noteCreation(QWaylandTextureOrphanage, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN9QtWayland24QWaylandTextureOrphanageC1Ev'))
+        'ritual_ZN9QtWayland24QWaylandTextureOrphanageC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

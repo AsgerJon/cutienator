@@ -137,7 +137,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     #  QString QWaylandXdgSurface::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN18QWaylandXdgSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -170,7 +171,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface14appendFunctionEP16QQmlListPropertyI'
-        '7QObjectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
+        '7QObjectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -196,7 +199,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface13countFunctionEP16QQmlListPropertyI7'
-        'QObjectE', list)
+        'QObjectE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -232,7 +237,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface10atFunctionEP16QQmlListPropertyI7QOb'
-        'jectEx', list, index)
+        'jectEx',
+        list, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -260,7 +267,9 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface13clearFunctionEP16QQmlListPropertyI7'
-        'QObjectE', list)
+        'QObjectE',
+        list,
+    )
 
   @staticmethod
   def interface() -> Optional[int]:
@@ -278,7 +287,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     """
     #  const struct wl_interface *QWaylandXdgSurface::interface()
     return Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN18QWaylandXdgSurface9interfaceEv')
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandXdgSurface9interfaceEv',
+    )
 
   @staticmethod
   def interfaceName() -> QByteArray:
@@ -297,7 +307,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     #  QByteArray QWaylandXdgSurface::interfaceName()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN18QWaylandXdgSurface13interfaceNameEv')
+        'ritual_ZN18QWaylandXdgSurface13interfaceNameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -331,7 +342,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurface12fromResourceEP11wl_resource',
-        resource)
+        resource,
+    )
     return QWaylandXdgSurface._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,7 +597,8 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     """
     #  QWaylandXdgSurface::QWaylandXdgSurface()
     self._noteCreation(QWaylandXdgSurface, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN18QWaylandXdgSurfaceC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN18QWaylandXdgSurfaceC1Ev',
+    ))
 
   @overload(QWaylandXdgShell, QWaylandSurface, QWaylandResource)
   @overload(QWaylandXdgShell, NoneType, QWaylandResource)
@@ -626,8 +639,10 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWaylandXdgSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN18QWaylandXdgSurfaceC1EP16QWaylandXdgShellP15QWaylandSurf'
-        'aceRK16QWaylandResource', self._addressOf(xdgShell),
-        self._addressOf(surface), self._valueOf(resource)))
+        'aceRK16QWaylandResource',
+        self._addressOf(xdgShell), self._addressOf(surface),
+        self._valueOf(resource),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

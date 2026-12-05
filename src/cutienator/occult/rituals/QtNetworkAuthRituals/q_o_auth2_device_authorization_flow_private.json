@@ -88,6 +88,15 @@
     ],
     "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17restAccessManager": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate26authorizationReplyFinishedER10QRestReply": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate17startTokenPollingEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivate5resetEv": [
+      "nothing", "address"
     ]
   }
 }

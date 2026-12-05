@@ -130,6 +130,15 @@
     "ritual_ZN13PointRenderer13paintSnapshotERK5QListINS_14PointPaintDataEEP14QCanvasPainter": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK13PointRenderer13paintSnapshotEv": ["address", "address"]
+    "ritual_ZNK13PointRenderer13paintSnapshotEv": ["address", "address"],
+    "ritual_ZN13PointRenderer11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN13PointRenderer14getSeriesStyleEPNS_10PointGroupE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN13PointRenderer19updatePointDelegateEP9QXYSeriesPNS_10PointGroupExdd": [
+      "nothing", "address", "address", "address", "long long", "double", "double"
+    ]
   }
 }

@@ -29,6 +29,9 @@
     ],
     "ritual_set_25QQmlJSMetaPropertyBinding7Content6Script9valueType": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN25QQmlJSMetaPropertyBinding7Content6ScriptD1Ev": [
+      "nothing", "address"
     ]
   }
 }

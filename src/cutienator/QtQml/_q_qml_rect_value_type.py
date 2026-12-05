@@ -319,7 +319,8 @@ class QQmlRectValueType(QRect):
     """
     #  QQmlRectValueType::QQmlRectValueType()
     self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1Ev'))
+        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlRectValueType) -> None:
@@ -340,8 +341,8 @@ class QQmlRectValueType(QRect):
     """
     #  QQmlRectValueType::QQmlRectValueType(const QQmlRectValueType &other)
     self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1ERKS_',
-        self._valueOf(other)))
+        'QtQml', 'ritual_ZN17QQmlRectValueTypeC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QRect)
   def __init__(self, rect: QRect) -> None:
@@ -362,7 +363,8 @@ class QQmlRectValueType(QRect):
     #  QQmlRectValueType::QQmlRectValueType(const QRect &rect)
     self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlRectValueTypeC1ERK5QRect',
-        self._valueOf(rect)))
+        self._valueOf(rect),
+    ))
 
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
@@ -384,7 +386,8 @@ class QQmlRectValueType(QRect):
     #  QQmlRectValueType::QQmlRectValueType(const QRectF &rect)
     self._noteCreation(QQmlRectValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlRectValueTypeC1ERK6QRectF',
-        self._valueOf(rect)))
+        self._valueOf(rect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

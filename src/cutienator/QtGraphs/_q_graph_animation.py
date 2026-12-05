@@ -451,7 +451,7 @@ class QGraphAnimation(QVariantAnimation):
 #  Qt's 'QList<QGraphAnimation *>': the list of QGraphAnimation, which
 #  'QList[QGraphAnimation]' gives. It is made here, so that there is one as
 #  soon as there can be a QGraphAnimation.
-QList.createKind(
+QList.createSpecialization(
     QGraphAnimation, 'address',
     make='ritual_list_make_QGraphAnimation_ptr',
     add='ritual_list_add_QGraphAnimation_ptr',

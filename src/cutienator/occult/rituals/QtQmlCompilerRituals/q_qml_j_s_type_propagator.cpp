@@ -5356,3 +5356,22 @@ void ritual_own_ZN20QQmlJSTypePropagator13propagateCallERK5QListI16QQmlJSMetaMet
       argv,
       *scope);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member PassState QQmlJSTypePropagator::m_state
+extern "C" Q_DECL_EXPORT
+QQmlJSTypePropagator::PassState *ritual_get_20QQmlJSTypePropagator7m_state(
+    QQmlJSTypePropagator *self) {
+  return &self->m_state;
+}
+
+//  writes the data member PassState QQmlJSTypePropagator::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlJSTypePropagator7m_state(
+    QQmlJSTypePropagator *self,
+    const QQmlJSTypePropagator::PassState *value) {
+  self->m_state = *value;
+}

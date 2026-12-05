@@ -95,7 +95,8 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmap QPlatformDrag::defaultPixmap()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QPlatformDrag13defaultPixmapEv')
+        'QtGui', 'ritual_ZN13QPlatformDrag13defaultPixmapEv',
+    )
     from . import QPixmap
     return QPixmap._cuteOwning(address)
 
@@ -269,7 +270,8 @@ class QPlatformDrag(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformDrag::QPlatformDrag()
     self._noteCreation(QPlatformDrag, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QPlatformDragC1Ev'))
+        'QtGui', 'ritual_ZN13QPlatformDragC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -833,3 +833,45 @@ void ritual_set_16QCosmeticStroker15lastAxisAligned(
     bool value) {
   self->lastAxisAligned = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QCosmeticStroker::drawLine(const QPointF &p1, const QPointF &p2)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QCosmeticStroker8drawLineERK7QPointFS2_(
+    QCosmeticStroker *self,
+    const QPointF *p1,
+    const QPointF *p2) {
+  self->drawLine(*p1, *p2);
+}
+
+//  void QCosmeticStroker::drawPath(const QVectorPath &path)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QCosmeticStroker8drawPathERK11QVectorPath(
+    QCosmeticStroker *self,
+    const QVectorPath *path) {
+  self->drawPath(*path);
+}
+
+//  void QCosmeticStroker::drawPoints(const QPointF *points, int num)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QCosmeticStroker10drawPointsEPK7QPointFi(
+    QCosmeticStroker *self,
+    const QPointF *points,
+    int num) {
+  self->drawPoints(points, num);
+}
+
+//  void QCosmeticStroker::calculateLastPoint(qreal rx1, qreal ry1, qreal
+//      rx2, qreal ry2)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QCosmeticStroker18calculateLastPointEdddd(
+    QCosmeticStroker *self,
+    qreal rx1,
+    qreal ry1,
+    qreal rx2,
+    qreal ry2) {
+  self->calculateLastPoint(rx1, ry1, rx2, ry2);
+}

@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -155,7 +155,7 @@ class QShader(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QShader::Variant>': the list of QShader::Variant, which
   #  'QList[Variant]' gives. It is made here, so that there is one as soon as
   #  there can be a QShader::Variant.
-  QList.createKind(
+  QList.createSpecialization(
       Variant, 'enum',
       make='ritual_list_make_QShader__Variant',
       add='ritual_list_add_QShader__Variant',
@@ -304,7 +304,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
       """
       #  QShader::NativeShaderInfo::NativeShaderInfo()
       self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN7QShader16NativeShaderInfoC1Ev'))
+          'QtGui', 'ritual_ZN7QShader16NativeShaderInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QShader.NativeShaderInfo) -> None:
@@ -327,7 +328,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
       #      QShader::NativeShaderInfo &other)
       self._noteCreation(QShader.NativeShaderInfo, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN7QShader16NativeShaderInfoC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,8 +578,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
           QShader.SeparateToCombinedImageSamplerMapping,
           lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1E'
-              'v'))
+              'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -610,7 +612,9 @@ class QShader(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN7QShader37SeparateToCombinedImageSamplerMappingC1ER'
-              'KS0_', self._valueOf(other)))
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,7 +664,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
     #  QShader QShader::fromSerialized(const QByteArray &data)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN7QShader14fromSerializedERK10QByteArray',
-        CuteMixin._valueOf(data))
+        CuteMixin._valueOf(data),
+    )
     return QShader._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -998,8 +1003,9 @@ class QShader(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QShader &a0, const QShader &a1)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZeqRK7QShaderS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(a1))
+        'QtGui', 'ritual_ZeqRK7QShaderS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1032,8 +1038,9 @@ class QShader(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug operator<<(QDebug a0, const QShader &a1)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_Zls6QDebugRK7QShader', CuteMixin._valueOf(a0),
-        CuteMixin._valueOf(self))
+        'QtGui', 'ritual_Zls6QDebugRK7QShader',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1060,7 +1067,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
     """
     #  QShader::QShader()
     self._noteCreation(QShader, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QShaderC1Ev'))
+        'QtGui', 'ritual_ZN7QShaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShader) -> None:
@@ -1079,7 +1087,8 @@ class QShader(CuteMixin, metaclass=MetaCute):
     """
     #  QShader::QShader(const QShader &other)
     self._noteCreation(QShader, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QShaderC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN7QShaderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1278,3 +1287,20 @@ class QShader(CuteMixin, metaclass=MetaCute):
         "'QShader::SeparateToCombinedImageSamplerMapping', whose class has "
         "no rituals of that list, so its cute class makes no kind of list "
         "of it.")
+
+
+#  Qt's 'QHash<QShader::Stage, QString>', which 'QHash[QShader.Stage, str]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
+    QShader.Stage, str, 'text',
+    keyCrossing='enum',
+    make='ritual_map_make_QHash_QShader__Stage_QString',
+    put='ritual_map_put_QHash_QShader__Stage_QString',
+    size='ritual_map_size_QHash_QShader__Stage_QString',
+    key='ritual_map_key_QHash_QShader__Stage_QString',
+    value='ritual_map_value_QHash_QShader__Stage_QString',
+    has='ritual_map_has_QHash_QShader__Stage_QString',
+    get='ritual_map_get_QHash_QShader__Stage_QString',
+    drop='ritual_map_drop_QHash_QShader__Stage_QString',
+)

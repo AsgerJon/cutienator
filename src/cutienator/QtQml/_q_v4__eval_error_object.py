@@ -104,7 +104,9 @@ class EvalErrorObject(QV4.ErrorObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415EvalErrorObject16defaultPrototypeEPNS_15ExecutionEn'
-        'gineE', CuteMixin._addressOf(e))
+        'gineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

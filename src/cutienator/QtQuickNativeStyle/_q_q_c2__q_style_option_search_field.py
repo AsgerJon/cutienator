@@ -317,7 +317,8 @@ class QStyleOptionSearchField(QQC2.QStyleOptionComplex):
     """
     #  QQC2::QStyleOptionSearchField::QStyleOptionSearchField()
     self._noteCreation(QStyleOptionSearchField, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC223QStyleOptionSearchFieldC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC223QStyleOptionSearchFieldC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionSearchField) -> None:
@@ -341,7 +342,8 @@ class QStyleOptionSearchField(QQC2.QStyleOptionComplex):
     self._noteCreation(QStyleOptionSearchField, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC223QStyleOptionSearchFieldC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -362,7 +364,8 @@ class QStyleOptionSearchField(QQC2.QStyleOptionComplex):
     #  QQC2::QStyleOptionSearchField::QStyleOptionSearchField(int version)
     self._noteCreation(QStyleOptionSearchField, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC223QStyleOptionSearchFieldC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -105,7 +105,8 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
     #  QString QQuickWebEngineTouchHandleProvider::identifier()
     return Rituals.callFrom(
         'QtWebEngineQuick',
-        'ritual_ZN34QQuickWebEngineTouchHandleProvider10identifierEv')
+        'ritual_ZN34QQuickWebEngineTouchHandleProvider10identifierEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -132,7 +133,9 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
     #  QUrl QQuickWebEngineTouchHandleProvider::url(int orientation)
     address = Rituals.callFrom(
         'QtWebEngineQuick',
-        'ritual_ZN34QQuickWebEngineTouchHandleProvider3urlEi', orientation)
+        'ritual_ZN34QQuickWebEngineTouchHandleProvider3urlEi',
+        orientation,
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -234,7 +237,8 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
     self._noteCreation(
         QQuickWebEngineTouchHandleProvider, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN34QQuickWebEngineTouchHandleProviderC1Ev'))
+            'ritual_ZN34QQuickWebEngineTouchHandleProviderC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

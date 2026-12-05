@@ -127,7 +127,8 @@ class QOpenGLTimeMonitor(QObject):
     #  QString QOpenGLTimeMonitor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN18QOpenGLTimeMonitor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +283,8 @@ class QOpenGLTimeMonitor(QObject):
     #  QOpenGLTimeMonitor::QOpenGLTimeMonitor(QObject *parent)
     self._noteCreation(QOpenGLTimeMonitor, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN18QOpenGLTimeMonitorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

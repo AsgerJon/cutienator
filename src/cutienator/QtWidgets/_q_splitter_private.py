@@ -674,7 +674,8 @@ class QSplitterPrivate(QFramePrivate):
     """
     #  QSplitterPrivate::QSplitterPrivate()
     self._noteCreation(QSplitterPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN16QSplitterPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN16QSplitterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

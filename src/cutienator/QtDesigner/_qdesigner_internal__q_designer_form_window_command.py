@@ -113,7 +113,8 @@ class QDesignerFormWindowCommand(QUndoCommand):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal26QDesignerFormWindowCommand13updateB'
         'uddiesEP28QDesignerFormWindowInterfaceRK7QStringS5_',
-        CuteMixin._addressOf(form), old_name, new_name)
+        CuteMixin._addressOf(form), old_name, new_name,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,8 +281,9 @@ class QDesignerFormWindowCommand(QUndoCommand):
     self._noteCreation(QDesignerFormWindowCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal26QDesignerFormWindowCommandC1ERK7QSt'
-        'ringP28QDesignerFormWindowInterfaceP12QUndoCommand', description,
-        self._addressOf(formWindow), self._addressOf(parent)))
+        'ringP28QDesignerFormWindowInterfaceP12QUndoCommand',
+        description, self._addressOf(formWindow), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

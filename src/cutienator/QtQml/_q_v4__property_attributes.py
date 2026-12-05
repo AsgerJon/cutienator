@@ -442,7 +442,8 @@ class PropertyAttributes(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PropertyAttributes::PropertyAttributes()
     self._noteCreation(PropertyAttributes, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV418PropertyAttributesC1Ev'))
+        'QtQml', 'ritual_ZN3QV418PropertyAttributesC1Ev',
+    ))
 
   @overload(QV4.PropertyFlag)
   def __init__(self, f: QV4.PropertyFlag) -> None:
@@ -463,7 +464,8 @@ class PropertyAttributes(CuteMixin, metaclass=MetaCute):
     #  QV4::PropertyAttributes::PropertyAttributes(PropertyFlag f)
     self._noteCreation(PropertyAttributes, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV418PropertyAttributesC1ENS_12PropertyFlagE',
-        f.value))
+        f.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertyAttributes) -> None:
@@ -486,7 +488,8 @@ class PropertyAttributes(CuteMixin, metaclass=MetaCute):
     #      QV4::PropertyAttributes &other)
     self._noteCreation(PropertyAttributes, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV418PropertyAttributesC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

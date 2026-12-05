@@ -55,6 +55,42 @@
     "ritual_list_add_QPlaceContent__DataTag": ["nothing", "address", "int"],
     "ritual_list_size_QPlaceContent__DataTag": ["long long", "address"],
     "ritual_list_at_QPlaceContent__DataTag": ["int", "address", "long long"],
-    "ritual_list_drop_QPlaceContent__DataTag": ["nothing", "address"]
+    "ritual_list_drop_QPlaceContent__DataTag": ["nothing", "address"],
+    "ritual_map_make_QMap_QPlaceContent__DataTag_QVariant": ["address"],
+    "ritual_map_put_QMap_QPlaceContent__DataTag_QVariant": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QMap_QPlaceContent__DataTag_QVariant": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMap_QPlaceContent__DataTag_QVariant": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QPlaceContent__DataTag_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QPlaceContent__DataTag_QVariant": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QMap_QPlaceContent__DataTag_QVariant": [
+      "address", "address", "int"
+    ],
+    "ritual_map_drop_QMap_QPlaceContent__DataTag_QVariant": [
+      "nothing", "address"
+    ],
+    "ritual_map_make_QMap_QPlaceContent__Type_int": ["address"],
+    "ritual_map_put_QMap_QPlaceContent__Type_int": [
+      "nothing", "address", "int", "int"
+    ],
+    "ritual_map_size_QMap_QPlaceContent__Type_int": ["long long", "address"],
+    "ritual_map_key_QMap_QPlaceContent__Type_int": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QPlaceContent__Type_int": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QPlaceContent__Type_int": ["bool", "address", "int"],
+    "ritual_map_get_QMap_QPlaceContent__Type_int": ["int", "address", "int"],
+    "ritual_map_drop_QMap_QPlaceContent__Type_int": ["nothing", "address"]
   }
 }

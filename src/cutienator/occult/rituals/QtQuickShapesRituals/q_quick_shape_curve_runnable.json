@@ -41,6 +41,10 @@
     "ritual_get_24QQuickShapeCurveRunnable8orphaned": ["bool", "address"],
     "ritual_set_24QQuickShapeCurveRunnable8orphaned": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickShapeCurveRunnable8pathData": ["address", "address"],
+    "ritual_set_24QQuickShapeCurveRunnable8pathData": [
+      "nothing", "address", "address"
     ]
   }
 }

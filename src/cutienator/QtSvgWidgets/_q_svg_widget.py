@@ -125,7 +125,8 @@ class QSvgWidget(QWidget):
     #  QString QSvgWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSvgWidgets', 'ritual_ZN10QSvgWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,7 +287,8 @@ class QSvgWidget(QWidget):
     #  QSvgWidget::QSvgWidget(QWidget *parent)
     self._noteCreation(QSvgWidget, lambda: Rituals.callFrom(
         'QtSvgWidgets', 'ritual_ZN10QSvgWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -310,8 +312,9 @@ class QSvgWidget(QWidget):
     """
     #  QSvgWidget::QSvgWidget(const QString &file, QWidget *parent)
     self._noteCreation(QSvgWidget, lambda: Rituals.callFrom(
-        'QtSvgWidgets', 'ritual_ZN10QSvgWidgetC1ERK7QStringP7QWidget', file,
-        self._addressOf(parent)))
+        'QtSvgWidgets', 'ritual_ZN10QSvgWidgetC1ERK7QStringP7QWidget',
+        file, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

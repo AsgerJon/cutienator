@@ -142,7 +142,8 @@ class CppQLegend(CuteMixin, metaclass=MetaCute):
     """
     #  CppQLegend::CppQLegend()
     self._noteCreation(CppQLegend, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN10CppQLegendC1Ev'))
+        'QtChartsQml', 'ritual_ZN10CppQLegendC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQLegend) -> None:
@@ -161,7 +162,8 @@ class CppQLegend(CuteMixin, metaclass=MetaCute):
     """
     #  CppQLegend::CppQLegend(const CppQLegend &other)
     self._noteCreation(CppQLegend, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN10CppQLegendC1ERKS_', self._valueOf(other)))
+        'QtChartsQml', 'ritual_ZN10CppQLegendC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

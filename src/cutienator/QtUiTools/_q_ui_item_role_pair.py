@@ -173,7 +173,8 @@ class QUiItemRolePair(CuteMixin, metaclass=MetaCute):
     """
     #  QUiItemRolePair::QUiItemRolePair()
     self._noteCreation(QUiItemRolePair, lambda: Rituals.callFrom(
-        'QtUiTools', 'ritual_ZN15QUiItemRolePairC1Ev'))
+        'QtUiTools', 'ritual_ZN15QUiItemRolePairC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUiItemRolePair) -> None:
@@ -194,7 +195,8 @@ class QUiItemRolePair(CuteMixin, metaclass=MetaCute):
     #  QUiItemRolePair::QUiItemRolePair(const QUiItemRolePair &other)
     self._noteCreation(QUiItemRolePair, lambda: Rituals.callFrom(
         'QtUiTools', 'ritual_ZN15QUiItemRolePairC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

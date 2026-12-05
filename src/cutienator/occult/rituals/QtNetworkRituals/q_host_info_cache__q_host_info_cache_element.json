@@ -17,6 +17,9 @@
     ],
     "ritual_set_14QHostInfoCache21QHostInfoCacheElement3age": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN14QHostInfoCache21QHostInfoCacheElementD1Ev": [
+      "nothing", "address"
     ]
   }
 }

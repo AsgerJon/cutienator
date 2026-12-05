@@ -22,6 +22,12 @@
     ],
     "ritual_ZN10Qt3DRender6Render15LoadSkeletonJob21processJointHierarchyEN8Qt3DCore7QNodeIdEiRNS0_12SkeletonDataE": [
       "nothing", "address", "address", "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15LoadSkeletonJob12loadSkeletonEPNS0_8SkeletonE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15LoadSkeletonJob19loadSkeletonFromUrlEPNS0_8SkeletonE": [
+      "nothing", "address", "address"
     ]
   }
 }

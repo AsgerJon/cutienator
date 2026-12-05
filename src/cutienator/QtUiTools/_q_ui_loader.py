@@ -128,8 +128,9 @@ class QUiLoader(QObject):
     """
     #  QString QUiLoader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtUiTools', 'ritual_ZN9QUiLoader2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtUiTools', 'ritual_ZN9QUiLoader2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,7 +411,8 @@ class QUiLoader(QObject):
     #  QUiLoader::QUiLoader(QObject *parent)
     self._noteCreation(QUiLoader, lambda: Rituals.callFrom(
         'QtUiTools', 'ritual_ZN9QUiLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

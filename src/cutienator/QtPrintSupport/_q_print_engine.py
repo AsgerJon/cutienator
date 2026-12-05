@@ -105,7 +105,7 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
   #  QPrintEngine::PrintEnginePropertyKey, which
   #  'QSet[PrintEnginePropertyKey]' gives. It is made here, so that there is
   #  one as soon as there can be a QPrintEngine::PrintEnginePropertyKey.
-  QSet.createKind(
+  QSet.createSpecialization(
       PrintEnginePropertyKey, 'enum',
       make='ritual_qset_make_QPrintEngine__PrintEnginePropertyKey',
       add='ritual_qset_add_QPrintEngine__PrintEnginePropertyKey',
@@ -303,7 +303,8 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QPrintEngine::QPrintEngine()
     self._noteCreation(QPrintEngine, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrintEngineC1Ev'))
+        'QtPrintSupport', 'ritual_ZN12QPrintEngineC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

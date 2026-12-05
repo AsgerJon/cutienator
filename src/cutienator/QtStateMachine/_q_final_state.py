@@ -126,7 +126,8 @@ class QFinalState(QAbstractState):
     #  QString QFinalState::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN11QFinalState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,7 +214,8 @@ class QFinalState(QAbstractState):
     #  QFinalState::QFinalState(QState *parent)
     self._noteCreation(QFinalState, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN11QFinalStateC1EP6QState',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

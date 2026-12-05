@@ -29,6 +29,18 @@
     "ritual_get_18QSGRhiShaderLinker10m_samplers": ["address", "address"],
     "ritual_set_18QSGRhiShaderLinker10m_samplers": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiShaderLinker16m_samplerNameMap": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiShaderLinker16m_samplerNameMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiShaderLinker17m_subRectBindings": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiShaderLinker17m_subRectBindings": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -114,7 +114,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  PropertyKey QV4::PropertyKey::invalid()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV411PropertyKey7invalidEv')
+        'QtQml', 'ritual_ZN3QV411PropertyKey7invalidEv',
+    )
     return PropertyKey._cuteOwning(address)
 
   @staticmethod
@@ -141,7 +142,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  PropertyKey QV4::PropertyKey::fromArrayIndex(uint idx)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV411PropertyKey14fromArrayIndexEj', idx)
+        'QtQml', 'ritual_ZN3QV411PropertyKey14fromArrayIndexEj', idx,
+    )
     return PropertyKey._cuteOwning(address)
 
   @staticmethod
@@ -167,7 +169,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  PropertyKey QV4::PropertyKey::fromId(quint64 id)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV411PropertyKey6fromIdEy', id)
+        'QtQml', 'ritual_ZN3QV411PropertyKey6fromIdEy', id,
+    )
     return PropertyKey._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +507,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PropertyKey::PropertyKey()
     self._noteCreation(PropertyKey, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV411PropertyKeyC1Ev'))
+        'QtQml', 'ritual_ZN3QV411PropertyKeyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertyKey) -> None:
@@ -523,7 +527,8 @@ class PropertyKey(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PropertyKey::PropertyKey(const QV4::PropertyKey &other)
     self._noteCreation(PropertyKey, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV411PropertyKeyC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV411PropertyKeyC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

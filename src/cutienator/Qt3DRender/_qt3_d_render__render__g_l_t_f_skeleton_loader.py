@@ -420,7 +420,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
           GLTFSkeletonLoader.AccessorData, lambda: Rituals.callFrom(
               'Qt3DRender',
               'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader12AccessorDa'
-              'taC1Ev'))
+              'taC1Ev',
+          ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -445,7 +446,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
           GLTFSkeletonLoader.AccessorData, lambda: Rituals.callFrom(
               'Qt3DRender',
               'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader12AccessorDa'
-              'taC1ERK11QJsonObject', self._valueOf(json)))
+              'taC1ERK11QJsonObject',
+              self._valueOf(json),
+          ))
 
     @overload(THIS)
     def __init__(self, other: GLTFSkeletonLoader.AccessorData) -> None:
@@ -473,7 +476,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
           GLTFSkeletonLoader.AccessorData, lambda: Rituals.callFrom(
               'Qt3DRender',
               'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader12AccessorDa'
-              'taC1ERKS2_', self._valueOf(other)))
+              'taC1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -726,8 +731,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.BufferData, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferDataC'
-              '1Ev'))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferData'
+              'C1Ev',
+          ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -751,8 +757,10 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.BufferData, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferDataC'
-              '1ER' 'K11QJsonObject', self._valueOf(json)))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferData'
+              'C1ERK11QJsonObject',
+              self._valueOf(json),
+          ))
 
     @overload(THIS)
     def __init__(self, other: GLTFSkeletonLoader.BufferData) -> None:
@@ -778,8 +786,10 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.BufferData, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferDataC'
-              '1ER' 'KS2_', self._valueOf(other)))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferData'
+              'C1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1057,8 +1067,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.BufferView, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferViewC'
-              '1Ev'))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferView'
+              'C1Ev',
+          ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -1082,8 +1093,10 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.BufferView, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferViewC'
-              '1ER' 'K11QJsonObject', self._valueOf(json)))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferView'
+              'C1ERK11QJsonObject',
+              self._valueOf(json),
+          ))
 
     @overload(THIS)
     def __init__(self, other: GLTFSkeletonLoader.BufferView) -> None:
@@ -1109,8 +1122,10 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.BufferView, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferViewC'
-              '1ER' 'KS2_', self._valueOf(other)))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferView'
+              'C1ERKS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1447,7 +1462,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       #  Qt3DRender::Render::GLTFSkeletonLoader::Node::Node()
       self._noteCreation(GLTFSkeletonLoader.Node, lambda: Rituals.callFrom(
           'Qt3DRender',
-          'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeC1Ev'))
+          'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -1471,7 +1487,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFSkeletonLoader.Node, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeC1ERK11QJso'
-          'nObject', self._valueOf(json)))
+          'nObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFSkeletonLoader.Node) -> None:
@@ -1497,7 +1515,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFSkeletonLoader.Node, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1704,8 +1723,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.RawData, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader7RawDataC1E'
-              'v'))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader7RawDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: GLTFSkeletonLoader.RawData) -> None:
@@ -1731,8 +1750,10 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           GLTFSkeletonLoader.RawData, lambda: Rituals.callFrom(
               'Qt3DRender',
-              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader7RawDataC1ERK'
-              'S2_', self._valueOf(other)))
+              'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader7RawDataC1ER'
+              'KS2_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1943,7 +1964,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       #  Qt3DRender::Render::GLTFSkeletonLoader::Skin::Skin()
       self._noteCreation(GLTFSkeletonLoader.Skin, lambda: Rituals.callFrom(
           'Qt3DRender',
-          'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4SkinC1Ev'))
+          'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4SkinC1Ev',
+      ))
 
     @overload(QJsonObject)
     def __init__(self, json: QJsonObject) -> None:
@@ -1967,7 +1989,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFSkeletonLoader.Skin, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4SkinC1ERK11QJso'
-          'nObject', self._valueOf(json)))
+          'nObject',
+          self._valueOf(json),
+      ))
 
     @overload(THIS)
     def __init__(self, other: GLTFSkeletonLoader.Skin) -> None:
@@ -1993,7 +2017,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(GLTFSkeletonLoader.Skin, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4SkinC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2052,7 +2077,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
     return Qt3DCore.QAttribute.VertexBaseType(Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader20accessorTypeFrom'
-        'JSONEi', componentType))
+        'JSONEi',
+        componentType,
+    ))
 
   @staticmethod
   @overload(Qt3DCore.QAttribute.VertexBaseType)
@@ -2078,7 +2105,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader16accessorTypeSize'
-        'EN8Qt3DCore10QAttribute14VertexBaseTypeE', componentType.value)
+        'EN8Qt3DCore10QAttribute14VertexBaseTypeE',
+        componentType.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -2102,7 +2131,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader24accessorDataSize'
-        'FromJsonERK7QString', type)
+        'FromJsonERK7QString',
+        type,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2429,8 +2460,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::GLTFSkeletonLoader::GLTFSkeletonLoader()
     self._noteCreation(GLTFSkeletonLoader, lambda: Rituals.callFrom(
-        'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoaderC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GLTFSkeletonLoader) -> None:
@@ -2455,7 +2486,8 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GLTFSkeletonLoader, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoaderC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,7 +135,8 @@ class QWaylandPointer(QWaylandObject):
     #  QString QWaylandPointer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN15QWaylandPointer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(Qt.MouseButton)
@@ -157,7 +158,8 @@ class QWaylandPointer(QWaylandObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN15QWaylandPointer15toWaylandButtonEN2Qt11MouseButtonE',
-        button.value)
+        button.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,7 +467,8 @@ class QWaylandPointer(QWaylandObject):
     self._noteCreation(QWaylandPointer, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN15QWaylandPointerC1EP12QWaylandSeatP7QObject',
-        self._addressOf(seat), self._addressOf(parent, 'QObject')))
+        self._addressOf(seat), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

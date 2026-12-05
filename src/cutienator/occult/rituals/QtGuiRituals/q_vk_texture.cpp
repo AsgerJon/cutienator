@@ -571,3 +571,17 @@ bool ritual_ZN10QVkTexture6createEv(QVkTexture *self) {
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(vulkan)
+
+//  a VkImageView a ritual of QVkTexture gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QVkTexture__VkImageView(VkImageView *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

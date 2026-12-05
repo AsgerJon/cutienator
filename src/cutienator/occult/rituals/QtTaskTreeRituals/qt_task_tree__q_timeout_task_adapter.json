@@ -8,6 +8,12 @@
     "ritual_ZN10QtTaskTree19QTimeoutTaskAdapterD1Ev": ["nothing", "address"],
     "ritual_ZN10QtTaskTree19QTimeoutTaskAdapterclEPNSt6chrono8durationIlSt5ratioILl1ELl1000EEEEPNS_14QTaskInterfaceE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_10QtTaskTree19QTimeoutTaskAdapter9m_timerId": [
+      "address", "address"
+    ],
+    "ritual_set_10QtTaskTree19QTimeoutTaskAdapter9m_timerId": [
+      "nothing", "address", "address"
     ]
   }
 }

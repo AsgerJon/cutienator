@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11PlayCommandC1Ev": [
       "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11PlayCommandD1Ev": [
+      "nothing", "address"
     ]
   }
 }

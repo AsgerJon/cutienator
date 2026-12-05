@@ -208,7 +208,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QMqttTopicName &lhs, const QMqttTopicName &rhs)
     return Rituals.callFrom(
         'QtMqtt', 'ritual_ZeqRK14QMqttTopicNameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -237,7 +238,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QMqttTopicName &lhs, const QMqttTopicName &rhs)
     return Rituals.callFrom(
         'QtMqtt', 'ritual_ZneRK14QMqttTopicNameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -266,7 +268,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QMqttTopicName &lhs, const QMqttTopicName &rhs)
     return Rituals.callFrom(
         'QtMqtt', 'ritual_ZltRK14QMqttTopicNameS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -299,7 +302,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttTopicName::QMqttTopicName(const QString &name)
     self._noteCreation(QMqttTopicName, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERK7QString', name))
+        'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERK7QString', name,
+    ))
 
   @overload(QLatin1String)
   def __init__(self, name: QLatin1String) -> None:
@@ -319,7 +323,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     #  QMqttTopicName::QMqttTopicName(const QLatin1String &name)
     self._noteCreation(QMqttTopicName, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERK13QLatin1String',
-        self._valueOf(name)))
+        self._valueOf(name),
+    ))
 
   @overload(THIS)
   def __init__(self, name: QMqttTopicName) -> None:
@@ -338,7 +343,8 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttTopicName::QMqttTopicName(const QMqttTopicName &name)
     self._noteCreation(QMqttTopicName, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERKS_', self._valueOf(name)))
+        'QtMqtt', 'ritual_ZN14QMqttTopicNameC1ERKS_', self._valueOf(name),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,7 +389,7 @@ class QMqttTopicName(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QMqttTopicName>': the list of QMqttTopicName, which
 #  'QList[QMqttTopicName]' gives. It is made here, so that there is one as
 #  soon as there can be a QMqttTopicName.
-QList.createKind(
+QList.createSpecialization(
     QMqttTopicName, 'value',
     make='ritual_list_make_QMqttTopicName',
     add='ritual_list_add_QMqttTopicName',

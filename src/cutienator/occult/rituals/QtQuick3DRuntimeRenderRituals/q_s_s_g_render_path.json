@@ -21,6 +21,11 @@
       "nothing", "address", "text"
     ],
     "ritual_get_14QSSGRenderPath5m_key": ["size_t", "address"],
-    "ritual_set_14QSSGRenderPath5m_key": ["nothing", "address", "size_t"]
+    "ritual_set_14QSSGRenderPath5m_key": ["nothing", "address", "size_t"],
+    "ritual_list_make_QSSGRenderPath": ["address"],
+    "ritual_list_add_QSSGRenderPath": ["nothing", "address", "address"],
+    "ritual_list_size_QSSGRenderPath": ["long long", "address"],
+    "ritual_list_at_QSSGRenderPath": ["address", "address", "long long"],
+    "ritual_list_drop_QSSGRenderPath": ["nothing", "address"]
   }
 }

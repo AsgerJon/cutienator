@@ -144,7 +144,8 @@ class ForeginWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         ForeginWebEngineFileSystemAccessRequest, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN39ForeginWebEngineFileSystemAccessRequestC1Ev'))
+            'ritual_ZN39ForeginWebEngineFileSystemAccessRequestC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ForeginWebEngineFileSystemAccessRequest) -> None:
@@ -171,7 +172,8 @@ class ForeginWebEngineFileSystemAccessRequest(CuteMixin, metaclass=MetaCute):
         ForeginWebEngineFileSystemAccessRequest, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN39ForeginWebEngineFileSystemAccessRequestC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

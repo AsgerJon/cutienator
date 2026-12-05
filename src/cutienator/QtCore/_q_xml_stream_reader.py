@@ -253,7 +253,8 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QXmlStreamReader.PrivateConstructorTag, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1Ev'))
+              'ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -282,7 +283,8 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
           QXmlStreamReader.PrivateConstructorTag, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1041,7 +1043,8 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamReader::QXmlStreamReader()
     self._noteCreation(QXmlStreamReader, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QXmlStreamReaderC1Ev'))
+        'QtCore', 'ritual_ZN16QXmlStreamReaderC1Ev',
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -1064,7 +1067,8 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamReader::QXmlStreamReader(QIODevice *device)
     self._noteCreation(QXmlStreamReader, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QXmlStreamReaderC1EP9QIODevice',
-        self._addressOf(device)))
+        self._addressOf(device),
+    ))
 
   @overload(str)
   def __init__(self, data: str) -> None:
@@ -1084,7 +1088,8 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamReader::QXmlStreamReader(QAnyStringView data)
     self._noteCreation(QXmlStreamReader, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QXmlStreamReaderC1E14QAnyStringView', data))
+        'QtCore', 'ritual_ZN16QXmlStreamReaderC1E14QAnyStringView', data,
+    ))
 
   @overload(QByteArray, PrivateConstructorTag)
   def __init__(self, data: QByteArray, a1: PrivateConstructorTag) -> None:
@@ -1112,7 +1117,9 @@ class QXmlStreamReader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QXmlStreamReader, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QXmlStreamReaderC1ERK10QByteArrayNS_21PrivateConstructo'
-        'rTagE', self._valueOf(data), self._valueOf(a1)))
+        'rTagE',
+        self._valueOf(data), self._valueOf(a1),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

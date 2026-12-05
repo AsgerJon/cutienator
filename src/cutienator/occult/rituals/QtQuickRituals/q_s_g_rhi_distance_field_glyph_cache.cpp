@@ -493,3 +493,77 @@ void ritual_own_ZN29QSGRhiDistanceFieldGlyphCache11storeGlyphsERK5QListI14QDista
     const QList<QDistanceField> *glyphs) {
   self->QSGRhiDistanceFieldGlyphCache::storeGlyphs(*glyphs);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+
+//  reads the data member QList<TextureInfo>
+//      QSGRhiDistanceFieldGlyphCache::m_textures
+extern "C" Q_DECL_EXPORT
+QList<QSGRhiDistanceFieldGlyphCache::TextureInfo> *ritual_get_29QSGRhiDistanceFieldGlyphCache10m_textures(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member QList<TextureInfo>
+//      QSGRhiDistanceFieldGlyphCache::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache10m_textures(
+    QSGRhiDistanceFieldGlyphCache *self,
+    const QList<QSGRhiDistanceFieldGlyphCache::TextureInfo> *value) {
+  self->m_textures = *value;
+}
+
+//  reads the data member QSet<glyph_t>
+//      QSGRhiDistanceFieldGlyphCache::m_unusedGlyphs
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_29QSGRhiDistanceFieldGlyphCache14m_unusedGlyphs(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return &self->m_unusedGlyphs;
+}
+
+//  writes the data member QSet<glyph_t>
+//      QSGRhiDistanceFieldGlyphCache::m_unusedGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache14m_unusedGlyphs(
+    QSGRhiDistanceFieldGlyphCache *self,
+    const QSet<unsigned int> *value) {
+  self->m_unusedGlyphs = *value;
+}
+
+//  reads the data member QSet<glyph_t>
+//      QSGRhiDistanceFieldGlyphCache::m_referencedGlyphs
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_29QSGRhiDistanceFieldGlyphCache18m_referencedGlyphs(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return &self->m_referencedGlyphs;
+}
+
+//  writes the data member QSet<glyph_t>
+//      QSGRhiDistanceFieldGlyphCache::m_referencedGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache18m_referencedGlyphs(
+    QSGRhiDistanceFieldGlyphCache *self,
+    const QSet<unsigned int> *value) {
+  self->m_referencedGlyphs = *value;
+}
+
+//  reads the data member QSet<QRhiTexture *>
+//      QSGRhiDistanceFieldGlyphCache::m_pendingDispose
+extern "C" Q_DECL_EXPORT
+QSet<QRhiTexture *> *ritual_get_29QSGRhiDistanceFieldGlyphCache16m_pendingDispose(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return &self->m_pendingDispose;
+}
+
+//  writes the data member QSet<QRhiTexture *>
+//      QSGRhiDistanceFieldGlyphCache::m_pendingDispose
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache16m_pendingDispose(
+    QSGRhiDistanceFieldGlyphCache *self,
+    const QSet<QRhiTexture *> *value) {
+  self->m_pendingDispose = *value;
+}

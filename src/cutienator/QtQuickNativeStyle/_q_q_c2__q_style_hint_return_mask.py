@@ -194,7 +194,8 @@ class QStyleHintReturnMask(QQC2.QStyleHintReturn):
     """
     #  QQC2::QStyleHintReturnMask::QStyleHintReturnMask()
     self._noteCreation(QStyleHintReturnMask, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleHintReturnMaskC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleHintReturnMaskC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleHintReturnMask) -> None:
@@ -217,7 +218,8 @@ class QStyleHintReturnMask(QQC2.QStyleHintReturn):
     #      QQC2::QStyleHintReturnMask &other)
     self._noteCreation(QStyleHintReturnMask, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC220QStyleHintReturnMaskC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

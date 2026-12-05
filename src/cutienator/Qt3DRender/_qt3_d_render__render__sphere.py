@@ -22,11 +22,12 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QMatrix4x4, QVector3D
 else:
@@ -59,24 +60,17 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Sphere that has a ritual and
-  that Python can call so far, 12 names in all: 'setCenter', 'center',
-  'isNull', 'setRadius', 'radius', 'clear', 'expandToContain', 'transformed',
-  'transform', 'id', 'intersects', 'type'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's Qt3DRender::Render::Sphere
-  that Python can read are attributes, 3 in all: 'm_center', 'm_radius',
-  'm_id'; see the section 'NAMESPACE'.
+  that Python can call so far, 14 names in all: 'setCenter', 'center',
+  'isNull', 'setRadius', 'radius', 'clear', 'initializeFromPoints',
+  'expandToContain', 'transformed', 'transform', 'id', 'intersects', 'type',
+  'fromPoints'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's Qt3DRender::Render::Sphere that Python can read are
+  attributes, 3 in all: 'm_center', 'm_radius', 'm_id'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void Qt3DRender::Render::Sphere::initializeFromPoints(const
-    QList<Vector3D> &points)': names 'QList<Vector3D>', which has no cute
-    class yet.
-  - Qt's 'void Qt3DRender::Render::Sphere::expandToContain(const
-    QList<Vector3D> &points)': names 'QList<Vector3D>', which has no cute
-    class yet.
-  - Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const QList<Vector3D>
-    &points)': names 'QList<Vector3D>', which has no cute class yet.
   - Qt's 'Qt3DRender::Render::Sphere::~Sphere()': the destructor: Python
     removes its C++ Qt3DRender::Render::Sphere by it, and has no other use
     for it.
@@ -93,14 +87,46 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     is as in C++.
   - A function giving a Qt3DRender::Render::Sphere back gives a copy the
     ritual made for Python, in a new cute Qt3DRender::Render::Sphere.
-  - Each name of Qt's Qt3DRender::Render::Sphere that has no cute function
-    yet, 'fromPoints', 'initializeFromPoints', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QList[QVector3D])
+  def fromPoints(points: QList[QVector3D]) -> Sphere:
+    """
+    Calls Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const
+    QList<Vector3D> &points)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-sphere.html#fromPoints
+
+    Parameters
+    ----------
+
+    points : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Sphere
+      A new cute Qt3DRender::Render::Sphere around the copy Qt gave back.
+      Python owns it.
+    """
+    #  Sphere Qt3DRender::Render::Sphere::fromPoints(const QList<Vector3D>
+    #      &points)
+    address = Rituals.callFrom(
+        'Qt3DRender',
+        'ritual_ZN10Qt3DRender6Render6Sphere10fromPointsERK5QListI9QVector3'
+        'DE',
+        CuteMixin._valueOf(points),
+    )
+    return Sphere._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,7 +496,8 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     self._noteCreation(Sphere, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render6SphereC1EN8Qt3DCore7QNodeIdE',
-        self._valueOf(i)))
+        self._valueOf(i),
+    ))
 
   @overload(QVector3D, float)
   @overload(QVector3D, float, WAIT['Qt3DCore.QNodeId'])
@@ -510,7 +537,9 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     self._noteCreation(Sphere, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render6SphereC1ERK9QVector3DfN8Qt3DCore7QNod'
-        'eIdE', self._valueOf(c), r, self._valueOf(i)))
+        'eIdE',
+        self._valueOf(c), r, self._valueOf(i),
+    ))
 
   @overload(THIS)
   def __init__(self, other: Sphere) -> None:
@@ -532,7 +561,8 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     #      &other)
     self._noteCreation(Sphere, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render6SphereC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -564,6 +594,31 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     #  void Qt3DRender::Render::Sphere::clear()
     self.uglySide.call('ritual_ZN10Qt3DRender6Render6Sphere5clearEv')
 
+  @overload(QList[QVector3D])
+  def initializeFromPoints(self, points: QList[QVector3D]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::Render::Sphere::initializeFromPoints(const
+    QList<Vector3D> &points)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-sphere.html#initializeFromPoints
+
+    Parameters
+    ----------
+
+    points : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::Render::Sphere::initializeFromPoints(const
+    #      QList<Vector3D> &points)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render6Sphere20initializeFromPointsERK5QList'
+        'I9QVector3DE',
+        self._valueOf(points),
+    )
+
   @overload(QVector3D)
   def expandToContain(self, point: QVector3D) -> None:
     """
@@ -585,6 +640,31 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
     self.uglySide.call(
         'ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERK9QVector3D',
         self._valueOf(point),
+    )
+
+  @overload(QList[QVector3D])
+  def expandToContain(self, points: QList[QVector3D]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::Render::Sphere::expandToContain(const
+    QList<Vector3D> &points)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-sphere.html#expandToContain
+
+    Parameters
+    ----------
+
+    points : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::Render::Sphere::expandToContain(const QList<Vector3D>
+    #      &points)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERK5QListI9QVe'
+        'ctor3DE',
+        self._valueOf(points),
     )
 
   @overload(THIS)
@@ -638,29 +718,3 @@ class Sphere(Qt3DRender.RayCasting.BoundingSphere):
         self._valueOf(mat),
     )
     return Sphere._cuteAt(address)
-
-  @staticmethod
-  def fromPoints(*__, **_) -> Never:
-    """
-    Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const QList<Vector3D>
-    &points)': names 'QList<Vector3D>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Sphere.fromPoints' has no cute function yet. "
-        "Qt's 'Sphere Qt3DRender::Render::Sphere::fromPoints(const "
-        "QList<Vector3D> &points)': names 'QList<Vector3D>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def initializeFromPoints(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::Render::Sphere::initializeFromPoints(const
-    QList<Vector3D> &points)': names 'QList<Vector3D>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Sphere.initializeFromPoints' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Render::Sphere::initializeFromPoints(const "
-        "QList<Vector3D> &points)': names 'QList<Vector3D>', which has no "
-        "cute class yet.")

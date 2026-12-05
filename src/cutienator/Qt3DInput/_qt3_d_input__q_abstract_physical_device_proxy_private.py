@@ -312,7 +312,9 @@ class QAbstractPhysicalDeviceProxyPrivate(Qt3DInput.QAbstractPhysicalDevicePriva
         QAbstractPhysicalDeviceProxyPrivate, lambda: Rituals.callFrom(
             'Qt3DInput',
             'ritual_ZN9Qt3DInput35QAbstractPhysicalDeviceProxyPrivateC1ERK7'
-            'QString', deviceName))
+            'QString',
+            deviceName,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

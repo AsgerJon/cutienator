@@ -1240,3 +1240,29 @@ void ritual_set_18QQmlJSTypeResolver8m_logger(
     QQmlJSLogger *value) {
   self->m_logger = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QQmlJS::SourceLocation,
+//      QQmlJSMetaSignalHandler> QQmlJSTypeResolver::m_signalHandlers
+extern "C" Q_DECL_EXPORT
+QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *ritual_get_18QQmlJSTypeResolver16m_signalHandlers(
+    QQmlJSTypeResolver *self) {
+  return &self->m_signalHandlers;
+}
+
+//  writes the data member QHash<QQmlJS::SourceLocation,
+//      QQmlJSMetaSignalHandler> QQmlJSTypeResolver::m_signalHandlers
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSTypeResolver16m_signalHandlers(
+    QQmlJSTypeResolver *self,
+    const QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *value) {
+  self->m_signalHandlers = *value;
+}

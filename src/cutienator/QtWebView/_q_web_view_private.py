@@ -506,7 +506,8 @@ class QWebViewPrivate(QObject):
     #  QWebViewPrivate::QWebViewPrivate(QWebView *view)
     self._noteCreation(QWebViewPrivate, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN15QWebViewPrivateC1EP8QWebView',
-        self._addressOf(view)))
+        self._addressOf(view),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

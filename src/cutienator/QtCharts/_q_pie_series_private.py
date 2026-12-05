@@ -147,7 +147,8 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
     #  QString QPieSeriesPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QPieSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QPieSeries)
@@ -178,7 +179,8 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
     #  QPieSeriesPrivate *QPieSeriesPrivate::fromSeries(QPieSeries *series)
     address = Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QPieSeriesPrivate10fromSeriesEP10QPieSeries',
-        CuteMixin._addressOf(series))
+        CuteMixin._addressOf(series),
+    )
     return QPieSeriesPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,7 +576,8 @@ class QPieSeriesPrivate(QAbstractSeriesPrivate):
     #  QPieSeriesPrivate::QPieSeriesPrivate(QPieSeries *parent)
     self._noteCreation(QPieSeriesPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17QPieSeriesPrivateC1EP10QPieSeries',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

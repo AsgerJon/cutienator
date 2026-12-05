@@ -15,9 +15,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QUrl
   from . import QWebEngineUrlRequestInfoPrivate
@@ -43,17 +44,15 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWebEngineUrlRequestInfo that has a ritual and that
-  Python can call so far, 14 names in all: 'resourceType', 'navigationType',
+  Python can call so far, 15 names in all: 'resourceType', 'navigationType',
   'requestUrl', 'firstPartyUrl', 'initiator', 'requestMethod', 'requestBody',
-  'changed', 'isDownload', 'block', 'redirect', 'setHttpHeader', 'd_func',
-  'resetChanged'. It can be made from Python, in 2 ways; see '__init__'.
+  'changed', 'isDownload', 'block', 'redirect', 'setHttpHeader',
+  'httpHeaders', 'd_func', 'resetChanged'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QHash<QByteArray, QByteArray>
-    QWebEngineUrlRequestInfo::httpHeaders() const': gives a type Python has
-    no way to take yet.
   - Qt's 'const QWebEngineUrlRequestInfoPrivate
     *QWebEngineUrlRequestInfo::d_func() const': takes in Python what
     'QWebEngineUrlRequestInfoPrivate *QWebEngineUrlRequestInfo::d_func()'
@@ -83,9 +82,6 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWebEngineUrlRequestInfo.
-  - Each name of Qt's QWebEngineUrlRequestInfo that has no cute function yet,
-    'httpHeaders', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEngineUrlRequestInfo, each a class in
@@ -333,6 +329,28 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK24QWebEngineUrlRequestInfo10isDownloadEv',
     )
 
+  def httpHeaders(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'QHash<QByteArray, QByteArray>
+    QWebEngineUrlRequestInfo::httpHeaders() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineurlrequestinfo.html#httpHeaders
+
+    Returns
+    -------
+
+    QHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<QByteArray, QByteArray> QWebEngineUrlRequestInfo::httpHeaders()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK24QWebEngineUrlRequestInfo11httpHeadersEv',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,7 +407,8 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineUrlRequestInfo::QWebEngineUrlRequestInfo()
     self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN24QWebEngineUrlRequestInfoC1Ev'))
+        'QtWebEngineCore', 'ritual_ZN24QWebEngineUrlRequestInfoC1Ev',
+    ))
 
   @overload(QWebEngineUrlRequestInfoPrivate)
   @overload(NoneType)
@@ -414,7 +433,9 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineUrlRequestInfo, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN24QWebEngineUrlRequestInfoC1EP31QWebEngineUrlRequestInfoP'
-        'rivate', self._addressOf(p)))
+        'rivate',
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,16 +527,3 @@ class QWebEngineUrlRequestInfo(CuteMixin, metaclass=MetaCute):
     """
     #  void QWebEngineUrlRequestInfo::resetChanged()
     self.uglySide.call('ritual_ZN24QWebEngineUrlRequestInfo12resetChangedEv')
-
-  @staticmethod
-  def httpHeaders(*__, **_) -> Never:
-    """
-    Qt's 'QHash<QByteArray, QByteArray>
-    QWebEngineUrlRequestInfo::httpHeaders() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineUrlRequestInfo.httpHeaders' has no cute function yet. "
-        "Qt's 'QHash<QByteArray, QByteArray> "
-        "QWebEngineUrlRequestInfo::httpHeaders() const': gives a type "
-        "Python has no way to take yet.")

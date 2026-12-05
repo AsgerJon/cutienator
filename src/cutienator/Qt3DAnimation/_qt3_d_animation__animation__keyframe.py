@@ -302,7 +302,8 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::Animation::Keyframe::Keyframe()
     self._noteCreation(Keyframe, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Keyframe) -> None:
@@ -327,7 +328,8 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Keyframe, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation8KeyframeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,7 +356,7 @@ class Keyframe(CuteMixin, metaclass=MetaCute):
 #  Qt3DAnimation::Animation::Keyframe, which 'QList[Keyframe]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DAnimation::Animation::Keyframe.
-QList.createKind(
+QList.createSpecialization(
     Keyframe, 'value',
     make='ritual_list_make_Qt3DAnimation__Animation__Keyframe',
     add='ritual_list_add_Qt3DAnimation__Animation__Keyframe',

@@ -118,7 +118,8 @@ class QConvexMeshShape(QMeshShape):
     #  QString QConvexMeshShape::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN16QConvexMeshShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,7 +221,8 @@ class QConvexMeshShape(QMeshShape):
     """
     #  QConvexMeshShape::QConvexMeshShape()
     self._noteCreation(QConvexMeshShape, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN16QConvexMeshShapeC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN16QConvexMeshShapeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -240,7 +241,8 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::JointInfo::JointInfo()
     self._noteCreation(JointInfo, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9JointInfoC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9JointInfoC1Ev',
+    ))
 
   @overload(WAIT['Qt3DRender.Render.Joint'], int)
   @overload(NoneType, int)
@@ -272,7 +274,8 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(JointInfo, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render9JointInfoC1EPNS0_5JointEi',
-        self._addressOf(joint), parentJointIndex))
+        self._addressOf(joint), parentJointIndex,
+    ))
 
   @overload(THIS)
   def __init__(self, other: JointInfo) -> None:
@@ -295,7 +298,8 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::JointInfo &other)
     self._noteCreation(JointInfo, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9JointInfoC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,3 +320,17 @@ class JointInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DRender::Render::JointInfo>': the list of
+#  Qt3DRender::Render::JointInfo, which 'QList[JointInfo]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DRender::Render::JointInfo.
+QList.createSpecialization(
+    JointInfo, 'value',
+    make='ritual_list_make_Qt3DRender__Render__JointInfo',
+    add='ritual_list_add_Qt3DRender__Render__JointInfo',
+    size='ritual_list_size_Qt3DRender__Render__JointInfo',
+    at='ritual_list_at_Qt3DRender__Render__JointInfo',
+    drop='ritual_list_drop_Qt3DRender__Render__JointInfo',
+)

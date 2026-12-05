@@ -113,7 +113,9 @@ class QDBusAbstractAdaptorPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtDBus',
         'ritual_ZN27QDBusAbstractAdaptorPrivate24retrieveIntrospectionXmlEP'
-        '20QDBusAbstractAdaptor', CuteMixin._addressOf(adaptor))
+        '20QDBusAbstractAdaptor',
+        CuteMixin._addressOf(adaptor),
+    )
 
   @staticmethod
   @overload(QDBusAbstractAdaptor, str)
@@ -145,7 +147,9 @@ class QDBusAbstractAdaptorPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtDBus',
         'ritual_ZN27QDBusAbstractAdaptorPrivate20saveIntrospectionXmlEP20QD'
-        'BusAbstractAdaptorRK7QString', CuteMixin._addressOf(adaptor), xml)
+        'BusAbstractAdaptorRK7QString',
+        CuteMixin._addressOf(adaptor), xml,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,7 +257,8 @@ class QDBusAbstractAdaptorPrivate(QObjectPrivate):
     """
     #  QDBusAbstractAdaptorPrivate::QDBusAbstractAdaptorPrivate()
     self._noteCreation(QDBusAbstractAdaptorPrivate, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN27QDBusAbstractAdaptorPrivateC1Ev'))
+        'QtDBus', 'ritual_ZN27QDBusAbstractAdaptorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

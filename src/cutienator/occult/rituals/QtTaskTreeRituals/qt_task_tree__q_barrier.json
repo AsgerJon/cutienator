@@ -37,6 +37,11 @@
     ],
     "ritual_ZN10QtTaskTree8QBarrier5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZN10QtTaskTree8QBarrier11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10QtTaskTree8QBarrierD1Ev": ["nothing", "address"],
+    "ritual_ZNK10QtTaskTree8QBarrier6resultEv": ["address", "address"]
   }
 }

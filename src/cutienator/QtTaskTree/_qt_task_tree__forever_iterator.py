@@ -126,7 +126,8 @@ class ForeverIterator(QtTaskTree.Iterator):
     """
     #  QtTaskTree::ForeverIterator::ForeverIterator()
     self._noteCreation(ForeverIterator, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree15ForeverIteratorC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree15ForeverIteratorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ForeverIterator) -> None:
@@ -149,7 +150,8 @@ class ForeverIterator(QtTaskTree.Iterator):
     #      QtTaskTree::ForeverIterator &other)
     self._noteCreation(ForeverIterator, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree15ForeverIteratorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

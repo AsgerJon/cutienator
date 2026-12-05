@@ -108,7 +108,8 @@ class ExecutionContext(QV4.Managed):
     """
     #  const QV4::VTable *QV4::ExecutionContext::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV416ExecutionContext12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV416ExecutionContext12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -143,7 +144,9 @@ class ExecutionContext(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416ExecutionContext20defaultInternalClassEPNS_10Engine'
-        'BaseE', CuteMixin._addressOf(e))
+        'BaseE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -184,7 +187,9 @@ class ExecutionContext(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416ExecutionContext15newBlockContextEPNS_13CppStackFra'
-        'meEi', CuteMixin._addressOf(frame), blockIndex)
+        'meEi',
+        CuteMixin._addressOf(frame), blockIndex,
+    )
     return QV4.Heap.CallContext._cuteAt(address)
 
   @staticmethod
@@ -228,8 +233,9 @@ class ExecutionContext(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416ExecutionContext17cloneBlockContextEPNS_15Execution'
-        'EngineEPNS_4Heap11CallContextE', CuteMixin._addressOf(engine),
-        CuteMixin._addressOf(callContext))
+        'EngineEPNS_4Heap11CallContextE',
+        CuteMixin._addressOf(engine), CuteMixin._addressOf(callContext),
+    )
     return QV4.Heap.CallContext._cuteAt(address)
 
   @staticmethod
@@ -264,7 +270,9 @@ class ExecutionContext(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416ExecutionContext14newCallContextEPNS_17JSTypesStack'
-        'FrameE', CuteMixin._addressOf(frame))
+        'FrameE',
+        CuteMixin._addressOf(frame),
+    )
     return QV4.Heap.CallContext._cuteAt(address)
 
   @staticmethod
@@ -312,8 +320,10 @@ class ExecutionContext(QV4.Managed):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416ExecutionContext15newCatchContextEPNS_13CppStackFra'
-        'meEiPNS_4Heap6StringE', CuteMixin._addressOf(frame), blockIndex,
-        CuteMixin._addressOf(exceptionVarName))
+        'meEiPNS_4Heap6StringE',
+        CuteMixin._addressOf(frame), blockIndex,
+        CuteMixin._addressOf(exceptionVarName),
+    )
     return QV4.Heap.ExecutionContext._cuteAt(address)
 
   @staticmethod
@@ -346,8 +356,9 @@ class ExecutionContext(QV4.Managed):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416ExecutionContext21virtualDeletePropertyEPNS_7Manage'
-        'dENS_11PropertyKeyE', CuteMixin._addressOf(a0),
-        CuteMixin._valueOf(id))
+        'dENS_11PropertyKeyE',
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(id),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

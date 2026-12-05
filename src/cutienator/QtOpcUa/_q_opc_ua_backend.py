@@ -158,7 +158,8 @@ class QOpcUaBackend(QObject):
     #  QString QOpcUaBackend::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN13QOpcUaBackend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def nodeAttributeEnumBits() -> int:
@@ -170,7 +171,8 @@ class QOpcUaBackend(QObject):
     """
     #  size_t QOpcUaBackend::nodeAttributeEnumBits()
     return Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN13QOpcUaBackend21nodeAttributeEnumBitsEv')
+        'QtOpcUa', 'ritual_ZN13QOpcUaBackend21nodeAttributeEnumBitsEv',
+    )
 
   @staticmethod
   @overload(QOpcUaEndpointDescription)
@@ -213,8 +215,9 @@ class QOpcUaBackend(QObject):
     return QOpcUaClient.ClientError(Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN13QOpcUaBackend25verifyEndpointDescriptionERK25QOpcUaEndp'
-        'ointDescriptionP7QString', CuteMixin._valueOf(endpoint),
-        CuteMixin._addressOf(message)))
+        'ointDescriptionP7QString',
+        CuteMixin._valueOf(endpoint), CuteMixin._addressOf(message),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,7 +303,8 @@ class QOpcUaBackend(QObject):
     """
     #  QOpcUaBackend::QOpcUaBackend()
     self._noteCreation(QOpcUaBackend, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN13QOpcUaBackendC1Ev'))
+        'QtOpcUa', 'ritual_ZN13QOpcUaBackendC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

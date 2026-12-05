@@ -143,7 +143,8 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     #      *obj)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN25QQmlInterceptorMetaObject3getEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     return QQmlInterceptorMetaObject._cuteAt(address)
 
   @staticmethod
@@ -176,7 +177,8 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
         'QtQml',
         'ritual_ZN25QQmlInterceptorMetaObject19setInterceptionModeEP7QObjec'
         'tNS_20InterceptionBehaviorE',
-        CuteMixin._addressOf(object, 'QObject'), behavior.value)
+        CuteMixin._addressOf(object, 'QObject'), behavior.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,8 +408,9 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     self._noteCreation(QQmlInterceptorMetaObject, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN25QQmlInterceptorMetaObjectC1EP7QObjectRKN17QQmlPropertyC'
-        'ache8ConstPtrE', self._addressOf(obj, 'QObject'),
-        self._valueOf(cache)))
+        'ache8ConstPtrE',
+        self._addressOf(obj, 'QObject'), self._valueOf(cache),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlInterceptorMetaObject) -> None:
@@ -430,7 +433,8 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     #      QQmlInterceptorMetaObject &other)
     self._noteCreation(QQmlInterceptorMetaObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN25QQmlInterceptorMetaObjectC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -550,3 +550,47 @@ void ritual_set_19QQuick3DMorphTarget12m_numAttribs(
     size_t value) {
   self->m_numAttribs = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DMorphTarget *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DMorphTarget *> *ritual_list_make_QQuick3DMorphTarget_ptr() {
+  return new QList<QQuick3DMorphTarget *>();
+}
+
+//  void QList<QQuick3DMorphTarget *>::append(const QQuick3DMorphTarget *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DMorphTarget_ptr(
+    QList<QQuick3DMorphTarget *> *self,
+    QQuick3DMorphTarget *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DMorphTarget *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DMorphTarget_ptr(
+    const QList<QQuick3DMorphTarget *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DMorphTarget * &QList<QQuick3DMorphTarget *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DMorphTarget *ritual_list_at_QQuick3DMorphTarget_ptr(
+    const QList<QQuick3DMorphTarget *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DMorphTarget *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DMorphTarget_ptr(
+    QList<QQuick3DMorphTarget *> *self) {
+  delete self;
+}

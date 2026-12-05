@@ -271,7 +271,9 @@ class MouseHandlerFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(MouseHandlerFunctor, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input19MouseHandlerFunctorC1EPNS0_12InputHandl'
-        'erE', self._addressOf(handler)))
+        'erE',
+        self._addressOf(handler),
+    ))
 
   @overload(THIS)
   def __init__(self, other: MouseHandlerFunctor) -> None:
@@ -296,7 +298,8 @@ class MouseHandlerFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(MouseHandlerFunctor, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input19MouseHandlerFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

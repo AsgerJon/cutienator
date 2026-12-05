@@ -113,7 +113,8 @@ class FrustumCulling(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::FrustumCulling::FrustumCulling()
     self._noteCreation(FrustumCulling, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14FrustumCullingC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14FrustumCullingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

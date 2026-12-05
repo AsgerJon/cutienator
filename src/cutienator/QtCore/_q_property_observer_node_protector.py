@@ -201,8 +201,10 @@ class QPropertyObserverNodeProtector(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QPropertyObserverNodeProtector, lambda: Rituals.callFrom(
             'QtCore',
-            'ritual_ZN30QPropertyObserverNodeProtectorC1EP17QPropertyObserve'
-            'r', self._addressOf(observer)))
+            'ritual_ZN30QPropertyObserverNodeProtectorC1EP17QPropertyObserv'
+            'er',
+            self._addressOf(observer),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

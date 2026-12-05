@@ -123,7 +123,8 @@ class unexpect_t(CuteMixin, metaclass=MetaCute):
     """
     #  q23::unexpect_t::unexpect_t()
     self._noteCreation(unexpect_t, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q2310unexpect_tC1Ev'))
+        'QtCore', 'ritual_ZN3q2310unexpect_tC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: unexpect_t) -> None:
@@ -142,7 +143,8 @@ class unexpect_t(CuteMixin, metaclass=MetaCute):
     """
     #  q23::unexpect_t::unexpect_t(const q23::unexpect_t &other)
     self._noteCreation(unexpect_t, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q2310unexpect_tC1ERKS0_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN3q2310unexpect_tC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

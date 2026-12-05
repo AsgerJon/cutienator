@@ -230,7 +230,8 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           lambda: Rituals.callFrom(
               'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharact'
-              'eristicC1Ev'))
+              'eristicC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -263,7 +264,9 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           lambda: Rituals.callFrom(
               'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharact'
-              'eristicC1ERKS0_', self._valueOf(other)))
+              'eristicC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,7 +293,7 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   #  which 'QList[GattCharacteristic]' gives. It is made here, so that there
   #  is one as soon as there can be a
   #  QLowEnergyControllerPrivateBluezDBus::GattCharacteristic.
-  QList.createKind(
+  QList.createSpecialization(
       GattCharacteristic, 'value',
       make='ritual_list_make_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic',
       add='ritual_list_add_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic',
@@ -572,7 +575,8 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           QLowEnergyControllerPrivateBluezDBus.GattJob,
           lambda: Rituals.callFrom(
               'QtBluetooth',
-              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1Ev'))
+              'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -603,7 +607,9 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           lambda: Rituals.callFrom(
               'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus7GattJobC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -629,7 +635,7 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
   #  QLowEnergyControllerPrivateBluezDBus::GattJob, which 'QList[GattJob]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QLowEnergyControllerPrivateBluezDBus::GattJob.
-  QList.createKind(
+  QList.createSpecialization(
       GattJob, 'value',
       make='ritual_list_make_QLowEnergyControllerPrivateBluezDBus__GattJob',
       add='ritual_list_add_QLowEnergyControllerPrivateBluezDBus__GattJob',
@@ -836,7 +842,8 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           lambda: Rituals.callFrom(
               'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattService'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -867,7 +874,9 @@ class QLowEnergyControllerPrivateBluezDBus(QLowEnergyControllerPrivate):
           lambda: Rituals.callFrom(
               'QtBluetooth',
               'ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattService'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

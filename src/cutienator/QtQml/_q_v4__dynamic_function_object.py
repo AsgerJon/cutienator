@@ -86,7 +86,8 @@ class DynamicFunctionObject(QV4.FunctionObject):
     """
     #  const QV4::VTable *QV4::DynamicFunctionObject::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV421DynamicFunctionObject12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV421DynamicFunctionObject12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -136,8 +137,10 @@ class DynamicFunctionObject(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421DynamicFunctionObject11virtualCallEPKNS_14FunctionO'
-        'bjectEPKNS_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'bjectEPKNS_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

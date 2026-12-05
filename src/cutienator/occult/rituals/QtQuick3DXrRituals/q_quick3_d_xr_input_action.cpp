@@ -847,3 +847,139 @@ void ritual_list_drop_QQuick3DXrInputAction__Action(
     QList<QQuick3DXrInputAction::Action> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: QMultiHash<quint32,
+//      QQuick3DXrInputAction *>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<quint32, QQuick3DXrInputAction *> *ritual_map_make_QMultiHash_quint32_QQuick3DXrInputAction_ptr() {
+  return new QMultiHash<quint32, QQuick3DXrInputAction *>();
+}
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_quint32_QQuick3DXrInputAction_ptr(
+    QMultiHash<quint32, QQuick3DXrInputAction *> *self,
+    quint32 key,
+    QQuick3DXrInputAction *value) {
+  self->insert(key, value);
+}
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_quint32_QQuick3DXrInputAction_ptr(
+    const QMultiHash<quint32, QQuick3DXrInputAction *> *self) {
+  return self->size();
+}
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: the key at a place
+extern "C" Q_DECL_EXPORT
+quint32 ritual_map_key_QMultiHash_quint32_QQuick3DXrInputAction_ptr(
+    const QMultiHash<quint32, QQuick3DXrInputAction *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputAction *ritual_map_value_QMultiHash_quint32_QQuick3DXrInputAction_ptr(
+    const QMultiHash<quint32, QQuick3DXrInputAction *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_quint32_QQuick3DXrInputAction_ptr(
+    const QMultiHash<quint32, QQuick3DXrInputAction *> *self,
+    quint32 key) {
+  return self->contains(key);
+}
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputAction *ritual_map_get_QMultiHash_quint32_QQuick3DXrInputAction_ptr(
+    const QMultiHash<quint32, QQuick3DXrInputAction *> *self,
+    quint32 key) {
+  return self->value(key);
+}
+
+//  QMultiHash<quint32, QQuick3DXrInputAction *>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_quint32_QQuick3DXrInputAction_ptr(
+    QMultiHash<quint32, QQuick3DXrInputAction *> *self) {
+  delete self;
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: QMultiHash<QString,
+//      QQuick3DXrInputAction *>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQuick3DXrInputAction *> *ritual_map_make_QMultiHash_QString_QQuick3DXrInputAction_ptr() {
+  return new QMultiHash<QString, QQuick3DXrInputAction *>();
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QString_QQuick3DXrInputAction_ptr(
+    QMultiHash<QString, QQuick3DXrInputAction *> *self,
+    const QString *key,
+    QQuick3DXrInputAction *value) {
+  self->insert(*key, value);
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QString_QQuick3DXrInputAction_ptr(
+    const QMultiHash<QString, QQuick3DXrInputAction *> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_key_QMultiHash_QString_QQuick3DXrInputAction_ptr(
+    const QMultiHash<QString, QQuick3DXrInputAction *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputAction *ritual_map_value_QMultiHash_QString_QQuick3DXrInputAction_ptr(
+    const QMultiHash<QString, QQuick3DXrInputAction *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QString_QQuick3DXrInputAction_ptr(
+    const QMultiHash<QString, QQuick3DXrInputAction *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQuick3DXrInputAction *ritual_map_get_QMultiHash_QString_QQuick3DXrInputAction_ptr(
+    const QMultiHash<QString, QQuick3DXrInputAction *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QMultiHash<QString, QQuick3DXrInputAction *>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QString_QQuick3DXrInputAction_ptr(
+    QMultiHash<QString, QQuick3DXrInputAction *> *self) {
+  delete self;
+}

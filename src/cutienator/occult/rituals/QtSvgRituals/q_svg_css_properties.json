@@ -58,6 +58,9 @@
     "ritual_get_17QSvgCssProperties14m_offsetRotate": ["text", "address"],
     "ritual_set_17QSvgCssProperties14m_offsetRotate": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN17QSvgCssProperties23shortHandtoLonghandFormE11QStringView": [
+      "nothing", "address", "text"
     ]
   }
 }

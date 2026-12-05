@@ -37,6 +37,9 @@
     ],
     "ritual_set_20QSSGRenderItem2DData9m_version": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN20QSSGRenderItem2DData16updateItem2DDataER12QSSGDataViewIP16QSSGRenderItem2DEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

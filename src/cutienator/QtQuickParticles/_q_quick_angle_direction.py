@@ -132,7 +132,8 @@ class QQuickAngleDirection(QQuickDirection):
     #  QString QQuickAngleDirection::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN20QQuickAngleDirection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,7 +436,8 @@ class QQuickAngleDirection(QQuickDirection):
     #  QQuickAngleDirection::QQuickAngleDirection(QObject *parent)
     self._noteCreation(QQuickAngleDirection, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN20QQuickAngleDirectionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

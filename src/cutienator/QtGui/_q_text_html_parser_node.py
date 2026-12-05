@@ -1295,7 +1295,8 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
     """
     #  QTextHtmlParserNode::QTextHtmlParserNode()
     self._noteCreation(QTextHtmlParserNode, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QTextHtmlParserNodeC1Ev'))
+        'QtGui', 'ritual_ZN19QTextHtmlParserNodeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextHtmlParserNode) -> None:
@@ -1318,7 +1319,8 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTextHtmlParserNode, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QTextHtmlParserNodeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1511,7 +1513,7 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTextHtmlParserNode *>': the list of QTextHtmlParserNode,
 #  which 'QList[QTextHtmlParserNode]' gives. It is made here, so that there
 #  is one as soon as there can be a QTextHtmlParserNode.
-QList.createKind(
+QList.createSpecialization(
     QTextHtmlParserNode, 'address',
     make='ritual_list_make_QTextHtmlParserNode_ptr',
     add='ritual_list_add_QTextHtmlParserNode_ptr',

@@ -52,3 +52,37 @@ void ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService17hasBatteryS
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  QLowEnergyControllerPrivateBluezDBus::GattService::~GattService()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattServiceD1Ev(
+    QLowEnergyControllerPrivateBluezDBus::GattService *self) {
+  delete self;
+}
+
+//  reads the data member QList<GattCharacteristic>
+//      QLowEnergyControllerPrivateBluezDBus::GattService::characteristics
+extern "C" Q_DECL_EXPORT
+QList<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic> *ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService15characteristics(
+    QLowEnergyControllerPrivateBluezDBus::GattService *self) {
+  return &self->characteristics;
+}
+
+//  writes the data member QList<GattCharacteristic>
+//      QLowEnergyControllerPrivateBluezDBus::GattService::characteristics
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService15characteristics(
+    QLowEnergyControllerPrivateBluezDBus::GattService *self,
+    const QList<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic> *value) {
+  self->characteristics = *value;
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

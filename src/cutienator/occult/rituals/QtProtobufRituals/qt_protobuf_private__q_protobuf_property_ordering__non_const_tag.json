@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering11NonConstTagC1Ev": [
       "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering11NonConstTagD1Ev": [
+      "nothing", "address"
     ]
   }
 }

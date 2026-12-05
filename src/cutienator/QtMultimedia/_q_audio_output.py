@@ -131,7 +131,8 @@ class QAudioOutput(QObject):
     #  QString QAudioOutput::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QAudioOutput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,7 +349,8 @@ class QAudioOutput(QObject):
     #  QAudioOutput::QAudioOutput(QObject *parent)
     self._noteCreation(QAudioOutput, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QAudioOutputC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAudioDevice)
   @overload(QAudioDevice, QObject)
@@ -381,7 +383,8 @@ class QAudioOutput(QObject):
     self._noteCreation(QAudioOutput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN12QAudioOutputC1ERK12QAudioDeviceP7QObject',
-        self._valueOf(device), self._addressOf(parent, 'QObject')))
+        self._valueOf(device), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

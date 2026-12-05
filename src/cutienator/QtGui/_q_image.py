@@ -3202,7 +3202,7 @@ class QImage(QPaintDevice):
 
 #  Qt's 'QList<QImage>': the list of QImage, which 'QList[QImage]' gives. It
 #  is made here, so that there is one as soon as there can be a QImage.
-QList.createKind(
+QList.createSpecialization(
     QImage, 'value',
     make='ritual_list_make_QImage',
     add='ritual_list_add_QImage',
@@ -3214,7 +3214,7 @@ QList.createKind(
 
 #  Qt's 'QList<QImage *>': the list of QImage, which 'QList[QImage]' gives.
 #  It is made here, so that there is one as soon as there can be a QImage.
-QList.createKind(
+QList.createSpecialization(
     QImage, 'address',
     make='ritual_list_make_QImage_ptr',
     add='ritual_list_add_QImage_ptr',
@@ -3227,7 +3227,7 @@ QList.createKind(
 #  Qt's 'QHash<int, QImage>': the QHash from a number to QImage, which
 #  'QHash[int, QImage]' gives. It is completed here, in the file of the class
 #  of its values.
-QHash.createKind(
+QHash.createSpecialization(
     int, QImage, 'value',
     make='ritual_map_make_QHash_int_QImage',
     put='ritual_map_put_QHash_int_QImage',
@@ -3243,7 +3243,7 @@ QHash.createKind(
 #  Qt's 'QMap<QString, QImage>': the QMap from text to QImage, which
 #  'QMap[str, QImage]' gives. It is completed here, in the file of the class
 #  of its values.
-QMap.createKind(
+QMap.createSpecialization(
     str, QImage, 'value',
     make='ritual_map_make_QMap_QString_QImage',
     put='ritual_map_put_QMap_QString_QImage',
@@ -3259,7 +3259,7 @@ QMap.createKind(
 #  Qt's 'QMap<int, QImage>': the QMap from a number to QImage, which
 #  'QMap[int, QImage]' gives. It is completed here, in the file of the class
 #  of its values.
-QMap.createKind(
+QMap.createSpecialization(
     int, QImage, 'value',
     make='ritual_map_make_QMap_int_QImage',
     put='ritual_map_put_QMap_int_QImage',

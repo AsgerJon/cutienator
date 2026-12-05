@@ -37,6 +37,12 @@
     "ritual_take_QtWayland_QWaylandTextureOrphanage": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QtWayland_QWaylandTextureOrphanage": ["address"]
+    "ritual_method_list_QtWayland_QWaylandTextureOrphanage": ["address"],
+    "ritual_get_9QtWayland24QWaylandTextureOrphanage18m_orphanedTextures": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland24QWaylandTextureOrphanage18m_orphanedTextures": [
+      "nothing", "address", "address"
+    ]
   }
 }

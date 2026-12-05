@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QList, QSet
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,8 +62,9 @@ class QQuick3DEffect(QQuick3DObject):
   'updateSpatialNode', 'itemChange', 'onPropertyDirty', 'onTextureDirty',
   'onPassDirty', 'setDynamicTextureMap', 'markDirty', 'updateSceneManager'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuick3DEffect that Python can read are attributes, 2 in all:
-  'm_dirtyAttributes', 'm_dynamicTextureMaps'; see the section 'NAMESPACE'.
+  Qt's QQuick3DEffect that Python can read are attributes, 3 in all:
+  'm_dirtyAttributes', 'm_passes', 'm_dynamicTextureMaps'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +75,6 @@ class QQuick3DEffect(QQuick3DObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlListProperty<QQuick3DShaderUtilsRenderPass>
     QQuick3DEffect::passes()': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QVector<QQuick3DShaderUtilsRenderPass *>
-    QQuick3DEffect::m_passes': a list of 'QQuick3DShaderUtilsRenderPass',
-    whose class has no rituals of that list, so its cute class makes no kind
-    of list of it.
 
   What has no ritual
   ------------------
@@ -159,7 +156,8 @@ class QQuick3DEffect(QQuick3DObject):
     #  QString QQuick3DEffect::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN14QQuick3DEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QQuick3DShaderUtilsRenderPass)
@@ -195,7 +193,9 @@ class QQuick3DEffect(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN14QQuick3DEffect13qmlAppendPassEP16QQmlListPropertyI29QQu'
-        'ick3DShaderUtilsRenderPassEPS1_', list, CuteMixin._addressOf(pass_))
+        'ick3DShaderUtilsRenderPassEPS1_',
+        list, CuteMixin._addressOf(pass_),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -234,7 +234,9 @@ class QQuick3DEffect(QQuick3DObject):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN14QQuick3DEffect9qmlPassAtEP16QQmlListPropertyI29QQuick3D'
-        'ShaderUtilsRenderPassEx', list, index)
+        'ShaderUtilsRenderPassEx',
+        list, index,
+    )
     from . import QQuick3DShaderUtilsRenderPass
     return QQuick3DShaderUtilsRenderPass._cuteAt(address)
 
@@ -261,7 +263,9 @@ class QQuick3DEffect(QQuick3DObject):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN14QQuick3DEffect12qmlPassCountEP16QQmlListPropertyI29QQui'
-        'ck3DShaderUtilsRenderPassE', list)
+        'ck3DShaderUtilsRenderPassE',
+        list,
+    )
 
   @staticmethod
   @overload(int)
@@ -286,7 +290,9 @@ class QQuick3DEffect(QQuick3DObject):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN14QQuick3DEffect12qmlPassClearEP16QQmlListPropertyI29QQui'
-        'ck3DShaderUtilsRenderPassE', list)
+        'ck3DShaderUtilsRenderPassE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,6 +313,7 @@ class QQuick3DEffect(QQuick3DObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_dirtyAttributes = Field()
+  m_passes = Field()
   m_dynamicTextureMaps = Field()
 
   #  Virtual Variables
@@ -324,6 +331,20 @@ class QQuick3DEffect(QQuick3DObject):
     return self.uglySide.call(
         'ritual_get_14QQuick3DEffect17m_dirtyAttributes',
     )
+
+  @m_passes.GET
+  def _getM_passes(self) -> QList[QQuick3DShaderUtilsRenderPass]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderPass *>
+    QQuick3DEffect::m_passes' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuick3DEffect. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DShaderUtilsRenderPass *>
+    #      QQuick3DEffect::m_passes
+    address = self.uglySide.call('ritual_get_14QQuick3DEffect8m_passes')
+    from . import QQuick3DShaderUtilsRenderPass
+    return QList[QQuick3DShaderUtilsRenderPass]._cuteInside(address, self)
 
   @m_dynamicTextureMaps.GET
   def _getM_dynamicTextureMaps(
@@ -376,6 +397,28 @@ class QQuick3DEffect(QQuick3DObject):
     #  writes the data member quint32 QQuick3DEffect::m_dirtyAttributes
     self.uglySide.call(
         'ritual_set_14QQuick3DEffect17m_dirtyAttributes', value,
+    )
+
+  @m_passes.SET
+  def _setM_passes(
+      self,
+      value: QList[QQuick3DShaderUtilsRenderPass],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderPass *>
+    QQuick3DEffect::m_passes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsRenderPass
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DShaderUtilsRenderPass](value)
+    if not isinstance(value, QList[QQuick3DShaderUtilsRenderPass]):
+      raise TypeException(
+          'm_passes', value, QList[QQuick3DShaderUtilsRenderPass])
+    #  writes the data member QVector<QQuick3DShaderUtilsRenderPass *>
+    #      QQuick3DEffect::m_passes
+    self.uglySide.call(
+        'ritual_set_14QQuick3DEffect8m_passes', self._valueOf(value),
     )
 
   @m_dynamicTextureMaps.SET
@@ -463,7 +506,8 @@ class QQuick3DEffect(QQuick3DObject):
     #  QQuick3DEffect::QQuick3DEffect(QQuick3DObject *parent)
     self._noteCreation(QQuick3DEffect, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN14QQuick3DEffectC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,3 +697,16 @@ class QQuick3DEffect(QQuick3DObject):
         "'QQmlListProperty<QQuick3DShaderUtilsRenderPass> "
         "QQuick3DEffect::passes()': gives a type Python has no way to take "
         "yet.")
+
+
+#  Qt's 'QList<QQuick3DEffect *>': the list of QQuick3DEffect, which
+#  'QList[QQuick3DEffect]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuick3DEffect.
+QList.createSpecialization(
+    QQuick3DEffect, 'address',
+    make='ritual_list_make_QQuick3DEffect_ptr',
+    add='ritual_list_add_QQuick3DEffect_ptr',
+    size='ritual_list_size_QQuick3DEffect_ptr',
+    at='ritual_list_at_QQuick3DEffect_ptr',
+    drop='ritual_list_drop_QQuick3DEffect_ptr',
+)

@@ -280,7 +280,8 @@ class ImportsList(QQmlJS.AST.Node):
     self._noteCreation(ImportsList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST11ImportsListC1EPNS0_15ImportSpecifierE',
-        self._addressOf(pool), self._addressOf(importSpecifier)))
+        self._addressOf(pool), self._addressOf(importSpecifier),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.ImportSpecifier'],
@@ -330,7 +331,8 @@ class ImportsList(QQmlJS.AST.Node):
         'QtQml',
         'ritual_ZN6QQmlJS3AST11ImportsListC1EPS1_PNS0_15ImportSpecifierE',
         self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(importSpecifier)))
+        self._addressOf(importSpecifier),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

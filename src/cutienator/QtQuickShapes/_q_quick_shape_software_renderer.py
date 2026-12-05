@@ -509,8 +509,8 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
           QQuickShapeSoftwareRenderer.ShapePathGuiData,
           lambda: Rituals.callFrom(
               'QtQuickShapes',
-              'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1E'
-              'v'))
+              'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -541,7 +541,9 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
           lambda: Rituals.callFrom(
               'QtQuickShapes',
               'ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataC1ER'
-              'KS0_', self._valueOf(other)))
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,7 +569,7 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
   #  QQuickShapeSoftwareRenderer::ShapePathGuiData, which
   #  'QList[ShapePathGuiData]' gives. It is made here, so that there is one
   #  as soon as there can be a QQuickShapeSoftwareRenderer::ShapePathGuiData.
-  QList.createKind(
+  QList.createSpecialization(
       ShapePathGuiData, 'value',
       make='ritual_list_make_QQuickShapeSoftwareRenderer__ShapePathGuiData',
       add='ritual_list_add_QQuickShapeSoftwareRenderer__ShapePathGuiData',
@@ -1233,7 +1235,8 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     """
     #  QQuickShapeSoftwareRenderer::QQuickShapeSoftwareRenderer()
     self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.callFrom(
-        'QtQuickShapes', 'ritual_ZN27QQuickShapeSoftwareRendererC1Ev'))
+        'QtQuickShapes', 'ritual_ZN27QQuickShapeSoftwareRendererC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickShapeSoftwareRenderer) -> None:
@@ -1256,7 +1259,8 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     #      QQuickShapeSoftwareRenderer &other)
     self._noteCreation(QQuickShapeSoftwareRenderer, lambda: Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN27QQuickShapeSoftwareRendererC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -120,7 +120,8 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickFontDialogImplPrivate3getEP20QQuickFontDialogImpl',
-        CuteMixin._addressOf(dialog))
+        CuteMixin._addressOf(dialog),
+    )
     return QQuickFontDialogImplPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,7 +214,8 @@ class QQuickFontDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     #  QQuickFontDialogImplPrivate::QQuickFontDialogImplPrivate()
     self._noteCreation(QQuickFontDialogImplPrivate, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
-        'ritual_ZN27QQuickFontDialogImplPrivateC1Ev'))
+        'ritual_ZN27QQuickFontDialogImplPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

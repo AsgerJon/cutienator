@@ -257,7 +257,8 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::FormBuilderClipboard::FormBuilderClipboard()
     self._noteCreation(FormBuilderClipboard, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal20FormBuilderClipboardC1Ev'))
+        'ritual_ZN18qdesigner_internal20FormBuilderClipboardC1Ev',
+    ))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -282,7 +283,8 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FormBuilderClipboard, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20FormBuilderClipboardC1EP7QWidget',
-        self._addressOf(w)))
+        self._addressOf(w),
+    ))
 
   @overload(THIS)
   def __init__(self, other: FormBuilderClipboard) -> None:
@@ -307,7 +309,8 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FormBuilderClipboard, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20FormBuilderClipboardC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

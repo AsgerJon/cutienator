@@ -134,7 +134,8 @@ class QNetworkReplyWrapper(QObject):
     return Rituals.callFrom(
         'QtTaskTree',
         'ritual_ZN10QtTaskTree20QNetworkReplyWrapper2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,7 +359,8 @@ class QNetworkReplyWrapper(QObject):
     """
     #  QtTaskTree::QNetworkReplyWrapper::QNetworkReplyWrapper()
     self._noteCreation(QNetworkReplyWrapper, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree20QNetworkReplyWrapperC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree20QNetworkReplyWrapperC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -383,7 +385,8 @@ class QNetworkReplyWrapper(QObject):
     self._noteCreation(QNetworkReplyWrapper, lambda: Rituals.callFrom(
         'QtTaskTree',
         'ritual_ZN10QtTaskTree20QNetworkReplyWrapperC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -568,3 +568,41 @@ void ritual_set_32QQuick3DXrSpatialAnchorListModel13m_classFilter(
     int value) {
   self->m_classFilter = QFlags<QQuick3DXrSpatialAnchorListModel::ClassificationFlag>::fromInt(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QString>
+//      QQuick3DXrSpatialAnchorListModel::m_uuids
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_32QQuick3DXrSpatialAnchorListModel7m_uuids(
+    QQuick3DXrSpatialAnchorListModel *self) {
+  return &self->m_uuids;
+}
+
+//  writes the data member QSet<QString>
+//      QQuick3DXrSpatialAnchorListModel::m_uuids
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuick3DXrSpatialAnchorListModel7m_uuids(
+    QQuick3DXrSpatialAnchorListModel *self,
+    const QSet<QString> *value) {
+  self->m_uuids = *value;
+}
+
+//  reads the data member QSet<QString>
+//      QQuick3DXrSpatialAnchorListModel::m_classStringFilter
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_32QQuick3DXrSpatialAnchorListModel19m_classStringFilter(
+    QQuick3DXrSpatialAnchorListModel *self) {
+  return &self->m_classStringFilter;
+}
+
+//  writes the data member QSet<QString>
+//      QQuick3DXrSpatialAnchorListModel::m_classStringFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuick3DXrSpatialAnchorListModel19m_classStringFilter(
+    QQuick3DXrSpatialAnchorListModel *self,
+    const QSet<QString> *value) {
+  self->m_classStringFilter = *value;
+}

@@ -390,7 +390,8 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
     #      QXmlStreamEntityDeclaration &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK27QXmlStreamEntityDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -421,7 +422,8 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
     #      QXmlStreamEntityDeclaration &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK27QXmlStreamEntityDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -448,7 +450,8 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamEntityDeclaration::QXmlStreamEntityDeclaration()
     self._noteCreation(QXmlStreamEntityDeclaration, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN27QXmlStreamEntityDeclarationC1Ev'))
+        'QtCore', 'ritual_ZN27QXmlStreamEntityDeclarationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamEntityDeclaration) -> None:
@@ -471,7 +474,8 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
     #      QXmlStreamEntityDeclaration &other)
     self._noteCreation(QXmlStreamEntityDeclaration, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN27QXmlStreamEntityDeclarationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,7 +502,7 @@ class QXmlStreamEntityDeclaration(CuteMixin, metaclass=MetaCute):
 #  QXmlStreamEntityDeclaration, which 'QList[QXmlStreamEntityDeclaration]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QXmlStreamEntityDeclaration. Qt has a name of its own for it.
-QXmlStreamEntityDeclarations = QList.createKind(
+QXmlStreamEntityDeclarations = QList.createSpecialization(
     QXmlStreamEntityDeclaration, 'value',
     name='QXmlStreamEntityDeclarations',
     make='ritual_list_make_QXmlStreamEntityDeclaration',

@@ -226,8 +226,8 @@ class ObjectInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPackets::ObjectInfo::ObjectInfo()
     self._noteCreation(ObjectInfo, lambda: Rituals.callFrom(
-        'QtRemoteObjects',
-        'ritual_ZN20QRemoteObjectPackets10ObjectInfoC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN20QRemoteObjectPackets10ObjectInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ObjectInfo) -> None:
@@ -252,7 +252,8 @@ class ObjectInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ObjectInfo, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN20QRemoteObjectPackets10ObjectInfoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,7 @@ class ObjectInfo(CuteMixin, metaclass=MetaCute):
 #  QRemoteObjectPackets::ObjectInfo, which 'QList[ObjectInfo]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QRemoteObjectPackets::ObjectInfo.
-QList.createKind(
+QList.createSpecialization(
     ObjectInfo, 'value',
     make='ritual_list_make_QRemoteObjectPackets__ObjectInfo',
     add='ritual_list_add_QRemoteObjectPackets__ObjectInfo',

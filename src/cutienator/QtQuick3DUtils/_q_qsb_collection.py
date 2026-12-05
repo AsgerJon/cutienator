@@ -292,7 +292,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       """
       #  QQsbCollection::Entry::Entry()
       self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection5EntryC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection5EntryC1Ev',
+      ))
 
     @overload(QByteArray)
     def __init__(self, key: QByteArray) -> None:
@@ -313,7 +314,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
           'QtQuick3DUtils',
           'ritual_ZN14QQsbCollection5EntryC1ERK10QByteArray',
-          self._valueOf(key)))
+          self._valueOf(key),
+      ))
 
     @overload(QByteArray, int)
     def __init__(self, key: QByteArray, value: int) -> None:
@@ -337,7 +339,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
           'QtQuick3DUtils',
           'ritual_ZN14QQsbCollection5EntryC1ERK10QByteArrayx',
-          self._valueOf(key), value))
+          self._valueOf(key), value,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQsbCollection.Entry) -> None:
@@ -357,7 +360,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       #  QQsbCollection::Entry::Entry(const QQsbCollection::Entry &other)
       self._noteCreation(QQsbCollection.Entry, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN14QQsbCollection5EntryC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,7 +386,7 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QSet<QQsbCollection::Entry>': the set of QQsbCollection::Entry,
   #  which 'QSet[Entry]' gives. It is made here, so that there is one as soon
   #  as there can be a QQsbCollection::Entry.
-  QSet.createKind(
+  QSet.createSpecialization(
       Entry, 'value',
       make='ritual_qset_make_QQsbCollection__Entry',
       add='ritual_qset_add_QQsbCollection__Entry',
@@ -414,11 +418,16 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     ------------------------------------------
 
     - Qt's 'QByteArray QQsbCollection::EntryDesc::generateSha(const
-      QByteArray &materialKey, const FeatureSet &featureSet)': names
-      'QQsbCollection::FeatureSet', which has no cute class yet.
+      QByteArray &materialKey, const FeatureSet &featureSet)': names a map of
+      'QMap<QByteArray, bool>', whose class has no rituals of that map, so
+      its cute class makes no kind of map of it.
     - Qt's 'QQsbCollection::EntryDesc::~EntryDesc()': the destructor: Python
       removes its C++ QQsbCollection::EntryDesc by it, and has no other use
       for it.
+    - Qt's 'reads the data member FeatureSet
+      QQsbCollection::EntryDesc::featureSet': a map of 'QMap<QByteArray,
+      bool>', whose class has no rituals of that map, so its cute class makes
+      no kind of map of it.
 
     What to expect
     --------------
@@ -627,7 +636,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       """
       #  QQsbCollection::EntryDesc::EntryDesc()
       self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.callFrom(
-          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection9EntryDescC1Ev'))
+          'QtQuick3DUtils', 'ritual_ZN14QQsbCollection9EntryDescC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQsbCollection.EntryDesc) -> None:
@@ -650,7 +660,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QQsbCollection.EntryDesc, lambda: Rituals.callFrom(
           'QtQuick3DUtils', 'ritual_ZN14QQsbCollection9EntryDescC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -775,7 +786,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     """
     #  QQsbCollection::QQsbCollection()
     self._noteCreation(QQsbCollection, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN14QQsbCollectionC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN14QQsbCollectionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

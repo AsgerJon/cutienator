@@ -166,7 +166,8 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK17QSocketDescriptorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -196,7 +197,8 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK17QSocketDescriptorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -230,7 +232,8 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  QSocketDescriptor::QSocketDescriptor(DescriptorType descriptor)
     self._noteCreation(QSocketDescriptor, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QSocketDescriptorC1Ei', descriptor))
+        'QtCore', 'ritual_ZN17QSocketDescriptorC1Ei', descriptor,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSocketDescriptor) -> None:
@@ -252,7 +255,8 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
     #  QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor &other)
     self._noteCreation(QSocketDescriptor, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QSocketDescriptorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

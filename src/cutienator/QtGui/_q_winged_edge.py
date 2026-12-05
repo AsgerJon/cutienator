@@ -282,7 +282,8 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
       #  QWingedEdge::TraversalStatus::TraversalStatus()
       self._noteCreation(
           QWingedEdge.TraversalStatus, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN11QWingedEdge15TraversalStatusC1Ev'))
+              'QtGui', 'ritual_ZN11QWingedEdge15TraversalStatusC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QWingedEdge.TraversalStatus) -> None:
@@ -307,7 +308,8 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QWingedEdge.TraversalStatus, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN11QWingedEdge15TraversalStatusC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,7 +395,8 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     #  QPathEdge::Traversal QWingedEdge::flip(QPathEdge::Traversal traversal)
     return QPathEdge.Traversal(Rituals.callFrom(
         'QtGui', 'ritual_ZN11QWingedEdge4flipEN9QPathEdge9TraversalE',
-        traversal.value))
+        traversal.value,
+    ))
 
   @staticmethod
   @overload(QPathEdge.Direction)
@@ -421,7 +424,8 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     #  QPathEdge::Direction QWingedEdge::flip(QPathEdge::Direction direction)
     return QPathEdge.Direction(Rituals.callFrom(
         'QtGui', 'ritual_ZN11QWingedEdge4flipEN9QPathEdge9DirectionE',
-        direction.value))
+        direction.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -640,7 +644,8 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     """
     #  QWingedEdge::QWingedEdge()
     self._noteCreation(QWingedEdge, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QWingedEdgeC1Ev'))
+        'QtGui', 'ritual_ZN11QWingedEdgeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

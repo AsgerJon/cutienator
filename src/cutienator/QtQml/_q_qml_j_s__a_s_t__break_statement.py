@@ -300,7 +300,8 @@ class BreakStatement(QQmlJS.AST.Statement):
     #  QQmlJS::AST::BreakStatement::BreakStatement(QStringView l)
     self._noteCreation(BreakStatement, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST14BreakStatementC1E11QStringView',
-        self._addressOf(pool), l))
+        self._addressOf(pool), l,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

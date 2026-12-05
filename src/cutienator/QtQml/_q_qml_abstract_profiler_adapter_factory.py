@@ -124,7 +124,8 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
     #      char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN34QQmlAbstractProfilerAdapterFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,7 +219,8 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
     #      QQmlAbstractProfilerAdapterFactory()
     self._noteCreation(
         QQmlAbstractProfilerAdapterFactory, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN34QQmlAbstractProfilerAdapterFactoryC1Ev'))
+            'QtQml', 'ritual_ZN34QQmlAbstractProfilerAdapterFactoryC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,7 +118,9 @@ class QQuickDialogButtonBoxAttachedPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN36QQuickDialogButtonBoxAttachedPrivate3getEP29QQuickDialo'
-        'gButtonBoxAttached', CuteMixin._addressOf(q))
+        'gButtonBoxAttached',
+        CuteMixin._addressOf(q),
+    )
     return QQuickDialogButtonBoxAttachedPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,7 +306,8 @@ class QQuickDialogButtonBoxAttachedPrivate(QObjectPrivate):
     self._noteCreation(
         QQuickDialogButtonBoxAttachedPrivate, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN36QQuickDialogButtonBoxAttachedPrivateC1Ev'))
+            'ritual_ZN36QQuickDialogButtonBoxAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

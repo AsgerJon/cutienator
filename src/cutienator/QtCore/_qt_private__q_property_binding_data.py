@@ -348,7 +348,8 @@ class QPropertyBindingData(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QPropertyBindingData::QPropertyBindingData()
     self._noteCreation(QPropertyBindingData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate20QPropertyBindingDataC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate20QPropertyBindingDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

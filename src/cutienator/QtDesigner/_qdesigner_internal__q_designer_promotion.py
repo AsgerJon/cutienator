@@ -148,14 +148,10 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     """
     #  QSet<QString> qdesigner_internal::QDesignerPromotion::
     #      referencedPromotedClassNames() const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK18qdesigner_internal18QDesignerPromotion28referencedProm'
-        'otedClassNamesEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK18qdesigner_internal18QDesignerPromotion28referenc'
-          'edPromotedClassNamesEv')
-    address = self.uglySide.call(ritual)
+        'otedClassNamesEv',
+    )
     return QSet[str]._cuteOwning(address)
 
   def promotionBaseClasses(
@@ -177,14 +173,10 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     #  QList<QDesignerWidgetDataBaseItemInterface *>
     #      qdesigner_internal::QDesignerPromotion::promotionBaseClasses()
     #      const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK18qdesigner_internal18QDesignerPromotion20promotionBaseC'
-        'lassesEv')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK18qdesigner_internal18QDesignerPromotion20promotio'
-          'nBaseClassesEv')
-    address = self.uglySide.call(ritual)
+        'lassesEv',
+    )
     from . import QDesignerWidgetDataBaseItemInterface
     return QList[QDesignerWidgetDataBaseItemInterface]._cuteOwning(address)
 
@@ -317,7 +309,9 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     self._noteCreation(QDesignerPromotion, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18QDesignerPromotionC1EP28QDesignerFo'
-        'rmEditorInterface', self._addressOf(core)))
+        'rmEditorInterface',
+        self._addressOf(core),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

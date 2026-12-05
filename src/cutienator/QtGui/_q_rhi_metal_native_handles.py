@@ -161,7 +161,8 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
     """
     #  QRhiMetalNativeHandles::QRhiMetalNativeHandles()
     self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QRhiMetalNativeHandlesC1Ev'))
+        'QtGui', 'ritual_ZN22QRhiMetalNativeHandlesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiMetalNativeHandles) -> None:
@@ -184,7 +185,8 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
     #      QRhiMetalNativeHandles &other)
     self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QRhiMetalNativeHandlesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

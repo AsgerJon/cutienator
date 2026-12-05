@@ -193,7 +193,8 @@ class QQuickStackView(QQuickControl):
     #  QString QQuickStackView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickStackView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -227,7 +228,8 @@ class QQuickStackView(QQuickControl):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN15QQuickStackView21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickStackViewAttached
     return QQuickStackViewAttached._cuteAt(address)
 
@@ -668,7 +670,8 @@ class QQuickStackView(QQuickControl):
     #  QQuickStackView::QQuickStackView(QQuickItem *parent)
     self._noteCreation(QQuickStackView, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN15QQuickStackViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

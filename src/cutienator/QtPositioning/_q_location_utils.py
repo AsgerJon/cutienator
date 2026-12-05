@@ -157,7 +157,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLocationUtils::isValidLat(double lat)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils10isValidLatEd', lat)
+        'QtPositioning', 'ritual_ZN14QLocationUtils10isValidLatEd', lat,
+    )
 
   @staticmethod
   @overload(float)
@@ -175,7 +176,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  bool QLocationUtils::isValidLong(double lng)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils11isValidLongEd', lng)
+        'QtPositioning', 'ritual_ZN14QLocationUtils11isValidLongEd', lng,
+    )
 
   @staticmethod
   @overload(float)
@@ -198,8 +200,9 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QLocationUtils::clipLat(double lat, double clipValue)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils7clipLatEdd', lat,
-        clipValue)
+        'QtPositioning', 'ritual_ZN14QLocationUtils7clipLatEdd',
+        lat, clipValue,
+    )
 
   @staticmethod
   @overload(float)
@@ -217,7 +220,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QLocationUtils::wrapLong(double lng)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils8wrapLongEd', lng)
+        'QtPositioning', 'ritual_ZN14QLocationUtils8wrapLongEd', lng,
+    )
 
   @staticmethod
   @overload(float)
@@ -247,7 +251,9 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #      azimuth)
     return QLocationUtils.CardinalDirection(Rituals.callFrom(
         'QtPositioning',
-        'ritual_ZN14QLocationUtils27azimuthToCardinalDirection4Ed', azimuth))
+        'ritual_ZN14QLocationUtils27azimuthToCardinalDirection4Ed',
+        azimuth,
+    ))
 
   @staticmethod
   @overload(float)
@@ -277,7 +283,9 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #      azimuth)
     return QLocationUtils.CardinalDirection(Rituals.callFrom(
         'QtPositioning',
-        'ritual_ZN14QLocationUtils27azimuthToCardinalDirection8Ed', azimuth))
+        'ritual_ZN14QLocationUtils27azimuthToCardinalDirection8Ed',
+        azimuth,
+    ))
 
   @staticmethod
   @overload(float)
@@ -308,7 +316,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return QLocationUtils.CardinalDirection(Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils28azimuthToCardinalDirection16Ed',
-        azimuth))
+        azimuth,
+    ))
 
   @staticmethod
   @overload(float)
@@ -326,7 +335,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QLocationUtils::wrapLongExt(double lng)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils11wrapLongExtEd', lng)
+        'QtPositioning', 'ritual_ZN14QLocationUtils11wrapLongExtEd', lng,
+    )
 
   @staticmethod
   @overload(float)
@@ -345,7 +355,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #  double QLocationUtils::mirrorAzimuthX(double azimuth)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QLocationUtils14mirrorAzimuthXEd',
-        azimuth)
+        azimuth,
+    )
 
   @staticmethod
   @overload(float)
@@ -364,7 +375,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #  double QLocationUtils::mirrorAzimuthY(double azimuth)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QLocationUtils14mirrorAzimuthYEd',
-        azimuth)
+        azimuth,
+    )
 
   @staticmethod
   @overload(float)
@@ -382,7 +394,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QLocationUtils::radians(double degrees)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils7radiansEd', degrees)
+        'QtPositioning', 'ritual_ZN14QLocationUtils7radiansEd', degrees,
+    )
 
   @staticmethod
   @overload(float)
@@ -400,7 +413,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QLocationUtils::degrees(double radians)
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils7degreesEd', radians)
+        'QtPositioning', 'ritual_ZN14QLocationUtils7degreesEd', radians,
+    )
 
   @staticmethod
   def earthMeanRadius() -> float:
@@ -412,7 +426,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QLocationUtils::earthMeanRadius()
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils15earthMeanRadiusEv')
+        'QtPositioning', 'ritual_ZN14QLocationUtils15earthMeanRadiusEv',
+    )
 
   @staticmethod
   def earthMeanCircumference() -> float:
@@ -425,7 +440,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #  double QLocationUtils::earthMeanCircumference()
     return Rituals.callFrom(
         'QtPositioning',
-        'ritual_ZN14QLocationUtils22earthMeanCircumferenceEv')
+        'ritual_ZN14QLocationUtils22earthMeanCircumferenceEv',
+    )
 
   @staticmethod
   def mercatorMaxLatitude() -> float:
@@ -437,7 +453,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QLocationUtils::mercatorMaxLatitude()
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtils19mercatorMaxLatitudeEv')
+        'QtPositioning', 'ritual_ZN14QLocationUtils19mercatorMaxLatitudeEv',
+    )
 
   @staticmethod
   @overload(QGeoCoordinate)
@@ -465,7 +482,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils14antipodalPointERK14QGeoCoordinate',
-        CuteMixin._valueOf(p))
+        CuteMixin._valueOf(p),
+    )
     from . import QGeoCoordinate
     return QGeoCoordinate._cuteOwning(address)
 
@@ -488,7 +506,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #  double QLocationUtils::mapLeftLongitude(double centerLongitude)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QLocationUtils16mapLeftLongitudeEd',
-        centerLongitude)
+        centerLongitude,
+    )
 
   @staticmethod
   @overload(float)
@@ -509,7 +528,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #  double QLocationUtils::mapRightLongitude(double centerLongitude)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QLocationUtils17mapRightLongitudeEd',
-        centerLongitude)
+        centerLongitude,
+    )
 
   @staticmethod
   @overload(float)
@@ -538,7 +558,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     lopart = ctypes.c_float()
     Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QLocationUtils12split_doubleEdPfS0_',
-        input, ctypes.addressof(hipart), ctypes.addressof(lopart))
+        input, ctypes.addressof(hipart), ctypes.addressof(lopart),
+    )
     return hipart.value, lopart.value
 
   @staticmethod
@@ -565,7 +586,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils14metersPerPixelEdRK14QGeoCoordinate',
-        zoomLevel, CuteMixin._valueOf(coordinate))
+        zoomLevel, CuteMixin._valueOf(coordinate),
+    )
 
   @staticmethod
   @overload(QByteArrayView)
@@ -596,7 +618,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return QLocationUtils.NmeaSentence(Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils19getNmeaSentenceTypeE14QByteArrayView',
-        CuteMixin._valueOf(bv)))
+        CuteMixin._valueOf(bv),
+    ))
 
   @staticmethod
   @overload(QByteArrayView)
@@ -630,7 +653,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return QGeoSatelliteInfo.SatelliteSystem(Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils18getSatelliteSystemE14QByteArrayView',
-        CuteMixin._valueOf(bv)))
+        CuteMixin._valueOf(bv),
+    ))
 
   @staticmethod
   @overload(int)
@@ -663,7 +687,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return QGeoSatelliteInfo.SatelliteSystem(Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils31getSatelliteSystemBySatelliteIdEi',
-        satId))
+        satId,
+    ))
 
   @staticmethod
   @overload(QByteArrayView, QGeoPositionInfo, float)
@@ -706,8 +731,10 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils18getPosInfoFromNmeaE14QByteArrayViewP16Q'
-        'GeoPositionInfodPb', CuteMixin._valueOf(bv),
-        CuteMixin._addressOf(info), uere, ctypes.addressof(hasFix))
+        'GeoPositionInfodPb',
+        CuteMixin._valueOf(bv), CuteMixin._addressOf(info), uere,
+        ctypes.addressof(hasFix),
+    )
     return given, hasFix.value
 
   @staticmethod
@@ -750,7 +777,9 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     given = QGeoSatelliteInfo.SatelliteSystem(Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils19getSatInUseFromNmeaE14QByteArrayViewR5Q'
-        'ListIiE', CuteMixin._valueOf(bv), CuteMixin._valueOf(pnrsInUse)))
+        'ListIiE',
+        CuteMixin._valueOf(bv), CuteMixin._valueOf(pnrsInUse),
+    ))
     return given, pnrsInUse
 
   @staticmethod
@@ -774,7 +803,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils20hasValidNmeaChecksumE14QByteArrayView',
-        CuteMixin._valueOf(bv))
+        CuteMixin._valueOf(bv),
+    )
 
   @staticmethod
   @overload(QByteArray, QTime)
@@ -801,7 +831,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN14QLocationUtils11getNmeaTimeERK10QByteArrayP5QTime',
-        CuteMixin._valueOf(bytes), CuteMixin._addressOf(time))
+        CuteMixin._valueOf(bytes), CuteMixin._addressOf(time),
+    )
 
   @staticmethod
   @overload(QByteArray, str, QByteArray, str)
@@ -853,7 +884,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QLocationUtils14getNmeaLatLongERK10QByteArraycS2_cPdS3_',
         CuteMixin._valueOf(latString), latDirection.encode('latin-1'),
         CuteMixin._valueOf(lngString), lngDirection.encode('latin-1'),
-        ctypes.addressof(lat), ctypes.addressof(lon))
+        ctypes.addressof(lat), ctypes.addressof(lon),
+    )
     return given, lat.value, lon.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -919,7 +951,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     """
     #  QLocationUtils::QLocationUtils()
     self._noteCreation(QLocationUtils, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN14QLocationUtilsC1Ev'))
+        'QtPositioning', 'ritual_ZN14QLocationUtilsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLocationUtils) -> None:
@@ -939,7 +972,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     #  QLocationUtils::QLocationUtils(const QLocationUtils &other)
     self._noteCreation(QLocationUtils, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN14QLocationUtilsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

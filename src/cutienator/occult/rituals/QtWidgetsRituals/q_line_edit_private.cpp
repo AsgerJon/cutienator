@@ -1447,3 +1447,25 @@ void ritual_set_16QLineEditPrivate15mouseYThreshold(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+
+#if QT_CONFIG(toolbutton)
+#if QT_CONFIG(animation)
+//  void QLineEditPrivate::textChanged(const QString &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QLineEditPrivate11textChangedERK7QString(
+    QLineEditPrivate *self,
+    const QString *a0) {
+  self->textChanged(*a0);
+}
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(toolbutton)
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

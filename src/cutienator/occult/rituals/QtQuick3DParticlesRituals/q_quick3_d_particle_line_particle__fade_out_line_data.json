@@ -31,6 +31,36 @@
     ],
     "ritual_set_28QQuick3DParticleLineParticle15FadeOutLineData10timeFactor": [
       "nothing", "address", "float"
+    ],
+    "ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle15FadeOutLineData6header": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle15FadeOutLineData6header": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle15FadeOutLineData8lineData": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle15FadeOutLineData8lineData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuick3DParticleLineParticle__FadeOutLineData": [
+      "address"
+    ],
+    "ritual_list_add_QQuick3DParticleLineParticle__FadeOutLineData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DParticleLineParticle__FadeOutLineData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DParticleLineParticle__FadeOutLineData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleLineParticle__FadeOutLineData": [
+      "nothing", "address"
     ]
   }
 }

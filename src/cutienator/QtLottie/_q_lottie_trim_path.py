@@ -308,7 +308,8 @@ class QLottieTrimPath(QLottieShape):
     #  QLottieTrimPath::QLottieTrimPath(const QLottieTrimPath &other)
     self._noteCreation(QLottieTrimPath, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN15QLottieTrimPathC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -332,7 +333,8 @@ class QLottieTrimPath(QLottieShape):
     #  QLottieTrimPath::QLottieTrimPath(QLottieBase *parent)
     self._noteCreation(QLottieTrimPath, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN15QLottieTrimPathC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

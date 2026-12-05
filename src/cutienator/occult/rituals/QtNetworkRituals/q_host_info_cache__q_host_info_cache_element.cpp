@@ -53,3 +53,18 @@ void ritual_set_14QHostInfoCache21QHostInfoCacheElement3age(
 }
 
 #endif  // defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)
+
+//  QHostInfoCache::QHostInfoCacheElement::~QHostInfoCacheElement()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QHostInfoCache21QHostInfoCacheElementD1Ev(
+    QHostInfoCache::QHostInfoCacheElement *self) {
+  delete self;
+}
+
+#endif  // defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)

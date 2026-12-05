@@ -116,7 +116,8 @@ class QOpenGLProgramBinarySupportCheckWrapper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpenGLProgramBinarySupportCheckWrapper, lambda: Rituals.callFrom(
             'QtGui',
-            'ritual_ZN39QOpenGLProgramBinarySupportCheckWrapperC1Ev'))
+            'ritual_ZN39QOpenGLProgramBinarySupportCheckWrapperC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

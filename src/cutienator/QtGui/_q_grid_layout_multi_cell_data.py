@@ -189,7 +189,8 @@ class QGridLayoutMultiCellData(CuteMixin, metaclass=MetaCute):
     """
     #  QGridLayoutMultiCellData::QGridLayoutMultiCellData()
     self._noteCreation(QGridLayoutMultiCellData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN24QGridLayoutMultiCellDataC1Ev'))
+        'QtGui', 'ritual_ZN24QGridLayoutMultiCellDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGridLayoutMultiCellData) -> None:
@@ -212,7 +213,8 @@ class QGridLayoutMultiCellData(CuteMixin, metaclass=MetaCute):
     #      QGridLayoutMultiCellData &other)
     self._noteCreation(QGridLayoutMultiCellData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QGridLayoutMultiCellDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

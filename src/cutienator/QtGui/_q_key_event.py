@@ -455,7 +455,8 @@ class QKeyEvent(QInputEvent):
     """
     #  QKeyEvent::QKeyEvent(const QKeyEvent &a0)
     self._noteCreation(QKeyEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QKeyEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN9QKeyEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QEvent.Type, int, Qt.KeyboardModifiers)
   @overload(QEvent.Type, int, Qt.KeyboardModifiers, str)
@@ -504,8 +505,9 @@ class QKeyEvent(QInputEvent):
     self._noteCreation(QKeyEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN9QKeyEventC1EN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifie'
-        'rEERK7QStringbt', type.value, key, modifiers.value, text, autorep,
-        count))
+        'rEERK7QStringbt',
+        type.value, key, modifiers.value, text, autorep, count,
+    ))
 
   @overload(QEvent.Type, int, Qt.KeyboardModifiers, int, int, int)
   @overload(QEvent.Type, int, Qt.KeyboardModifiers, int, int, int, str)
@@ -589,9 +591,10 @@ class QKeyEvent(QInputEvent):
     self._noteCreation(QKeyEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN9QKeyEventC1EN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifie'
-        'rEEjjjRK7QStringbtPK12QInputDevice', type.value, key,
-        modifiers.value, nativeScanCode, nativeVirtualKey, nativeModifiers,
-        text, autorep, count, self._addressOf(device)))
+        'rEEjjjRK7QStringbtPK12QInputDevice',
+        type.value, key, modifiers.value, nativeScanCode, nativeVirtualKey,
+        nativeModifiers, text, autorep, count, self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

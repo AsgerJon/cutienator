@@ -71,6 +71,9 @@
     ],
     "ritual_set_21QStyleKitStylePrivate14ControlMetrics7spacing": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN21QStyleKitStylePrivate14ControlMetricsD1Ev": [
+      "nothing", "address"
     ]
   }
 }

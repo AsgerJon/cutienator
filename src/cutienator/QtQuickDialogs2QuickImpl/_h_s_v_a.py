@@ -188,7 +188,8 @@ class HSVA(CuteMixin, metaclass=MetaCute):
     """
     #  HSVA::HSVA()
     self._noteCreation(HSVA, lambda: Rituals.callFrom(
-        'QtQuickDialogs2QuickImpl', 'ritual_ZN4HSVAC1Ev'))
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN4HSVAC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: HSVA) -> None:
@@ -207,7 +208,8 @@ class HSVA(CuteMixin, metaclass=MetaCute):
     #  HSVA::HSVA(const HSVA &other)
     self._noteCreation(HSVA, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl', 'ritual_ZN4HSVAC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -116,8 +116,10 @@ class SymbolCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410SymbolCtor24virtualCallAsConstructorEPKNS_14Functio'
-        'nObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
+        'nObjectEPKNS_5ValueEiS6_',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(newTarget),
+    )
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
@@ -164,8 +166,10 @@ class SymbolCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410SymbolCtor10method_forEPKNS_14FunctionObjectEPKNS_5'
-        'ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
@@ -212,8 +216,10 @@ class SymbolCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV410SymbolCtor13method_keyForEPKNS_14FunctionObjectEPKN'
-        'S_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'S_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

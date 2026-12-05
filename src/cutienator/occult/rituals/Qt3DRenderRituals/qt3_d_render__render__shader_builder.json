@@ -86,6 +86,12 @@
     ],
     "ritual_set_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render13ShaderBuilder12m_dirtyTypes": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render13ShaderBuilder12m_dirtyTypes": [
+      "nothing", "address", "address"
     ]
   }
 }

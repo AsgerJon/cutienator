@@ -141,7 +141,8 @@ class QQmlInstantiator(QObject, QQmlParserStatus):
     #  QString QQmlInstantiator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN16QQmlInstantiator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,7 +456,8 @@ class QQmlInstantiator(QObject, QQmlParserStatus):
     #  QQmlInstantiator::QQmlInstantiator(QObject *parent)
     self._noteCreation(QQmlInstantiator, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN16QQmlInstantiatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -972,7 +972,8 @@ class QPhongAlphaMaterialPrivate(Qt3DRender.QMaterialPrivate):
     #  Qt3DExtras::QPhongAlphaMaterialPrivate::QPhongAlphaMaterialPrivate()
     self._noteCreation(QPhongAlphaMaterialPrivate, lambda: Rituals.callFrom(
         'Qt3DExtras',
-        'ritual_ZN10Qt3DExtras26QPhongAlphaMaterialPrivateC1Ev'))
+        'ritual_ZN10Qt3DExtras26QPhongAlphaMaterialPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

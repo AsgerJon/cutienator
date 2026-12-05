@@ -106,7 +106,8 @@ class QDistanceFieldData(QSharedData):
     #  QDistanceFieldData *QDistanceFieldData::create(const QSize &size)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN18QDistanceFieldData6createERK5QSize',
-        CuteMixin._valueOf(size))
+        CuteMixin._valueOf(size),
+    )
     return QDistanceFieldData._cuteAt(address)
 
   @staticmethod
@@ -142,7 +143,8 @@ class QDistanceFieldData(QSharedData):
     #      &path, bool doubleResolution)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN18QDistanceFieldData6createERK12QPainterPathb',
-        CuteMixin._valueOf(path), doubleResolution)
+        CuteMixin._valueOf(path), doubleResolution,
+    )
     return QDistanceFieldData._cuteAt(address)
 
   @staticmethod
@@ -183,7 +185,8 @@ class QDistanceFieldData(QSharedData):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QDistanceFieldData6createE5QSizeRK12QPainterPathb',
-        CuteMixin._valueOf(size), CuteMixin._valueOf(path), doubleResolution)
+        CuteMixin._valueOf(size), CuteMixin._valueOf(path), doubleResolution,
+    )
     return QDistanceFieldData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,7 +339,8 @@ class QDistanceFieldData(QSharedData):
     """
     #  QDistanceFieldData::QDistanceFieldData()
     self._noteCreation(QDistanceFieldData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QDistanceFieldDataC1Ev'))
+        'QtGui', 'ritual_ZN18QDistanceFieldDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDistanceFieldData) -> None:
@@ -359,7 +363,8 @@ class QDistanceFieldData(QSharedData):
     #      &other)
     self._noteCreation(QDistanceFieldData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QDistanceFieldDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

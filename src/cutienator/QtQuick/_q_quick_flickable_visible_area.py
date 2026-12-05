@@ -149,7 +149,8 @@ class QQuickFlickableVisibleArea(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QQuickFlickableVisibleArea2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,7 +429,8 @@ class QQuickFlickableVisibleArea(QObject):
     self._noteCreation(QQuickFlickableVisibleArea, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickFlickableVisibleAreaC1EP15QQuickFlickable',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

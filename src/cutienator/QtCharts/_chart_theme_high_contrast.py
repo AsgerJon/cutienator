@@ -129,7 +129,8 @@ class ChartThemeHighContrast(ChartTheme):
     """
     #  ChartThemeHighContrast::ChartThemeHighContrast()
     self._noteCreation(ChartThemeHighContrast, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN22ChartThemeHighContrastC1Ev'))
+        'QtCharts', 'ritual_ZN22ChartThemeHighContrastC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeHighContrast) -> None:
@@ -152,7 +153,8 @@ class ChartThemeHighContrast(ChartTheme):
     #      ChartThemeHighContrast &other)
     self._noteCreation(ChartThemeHighContrast, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN22ChartThemeHighContrastC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

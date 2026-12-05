@@ -187,7 +187,8 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
     """
     #  QDnsMailExchangeRecord::QDnsMailExchangeRecord()
     self._noteCreation(QDnsMailExchangeRecord, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN22QDnsMailExchangeRecordC1Ev'))
+        'QtNetwork', 'ritual_ZN22QDnsMailExchangeRecordC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDnsMailExchangeRecord) -> None:
@@ -210,7 +211,8 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
     #      QDnsMailExchangeRecord &other)
     self._noteCreation(QDnsMailExchangeRecord, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN22QDnsMailExchangeRecordC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,7 +258,7 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDnsMailExchangeRecord>': the list of QDnsMailExchangeRecord,
 #  which 'QList[QDnsMailExchangeRecord]' gives. It is made here, so that
 #  there is one as soon as there can be a QDnsMailExchangeRecord.
-QList.createKind(
+QList.createSpecialization(
     QDnsMailExchangeRecord, 'value',
     make='ritual_list_make_QDnsMailExchangeRecord',
     add='ritual_list_add_QDnsMailExchangeRecord',

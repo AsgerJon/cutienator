@@ -106,3 +106,20 @@ inline void AbstractEvaluateClipAnimatorJob::setPostFrameData(const AnimationRec
 }  // namespace Qt3DAnimation::Animation
 //  -----------------------------------------------------------------------
 
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/animationutils_p.h>
+#include <QtCore/qlist.h>
+
+//  void Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::setPostFr
+//      ameData(const AnimationRecord &record, const
+//      QVector<AnimationCallbackAndValue> &callbacks)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13Qt3DAnimation9Animation31AbstractEvaluateClipAnimatorJob16setPostFrameDataERKNS0_15AnimationRecordERK5QListINS0_25AnimationCallbackAndValueEE(
+    Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob *self,
+    const Qt3DAnimation::Animation::AnimationRecord *record,
+    const QList<Qt3DAnimation::Animation::AnimationCallbackAndValue> *callbacks) {
+  self->setPostFrameData(*record, *callbacks);
+}

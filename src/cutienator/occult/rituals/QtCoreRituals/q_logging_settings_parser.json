@@ -27,6 +27,9 @@
     "ritual_get_22QLoggingSettingsParser6_rules": ["address", "address"],
     "ritual_set_22QLoggingSettingsParser6_rules": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN22QLoggingSettingsParser13parseNextLineE11QStringView": [
+      "nothing", "address", "text"
     ]
   }
 }

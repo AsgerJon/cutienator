@@ -90,8 +90,9 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
     pointer = CuteMixin._memoryOf(pointer, None, True)
     return Rituals.callFrom(
         'QtHelp',
-        'ritual_ZN11QHelpGlobal22uniquifyConnectionNameERK7QStringPv', name,
-        pointer[0])
+        'ritual_ZN11QHelpGlobal22uniquifyConnectionNameERK7QStringPv',
+        name, pointer[0],
+    )
 
   @staticmethod
   @overload(str)
@@ -116,7 +117,8 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
     #  QString QHelpGlobal::documentTitle(const QString &content)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN11QHelpGlobal13documentTitleERK7QString',
-        content)
+        content,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,7 +181,8 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpGlobal::QHelpGlobal()
     self._noteCreation(QHelpGlobal, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN11QHelpGlobalC1Ev'))
+        'QtHelp', 'ritual_ZN11QHelpGlobalC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHelpGlobal) -> None:
@@ -198,7 +201,8 @@ class QHelpGlobal(CuteMixin, metaclass=MetaCute):
     """
     #  QHelpGlobal::QHelpGlobal(const QHelpGlobal &other)
     self._noteCreation(QHelpGlobal, lambda: Rituals.callFrom(
-        'QtHelp', 'ritual_ZN11QHelpGlobalC1ERKS_', self._valueOf(other)))
+        'QtHelp', 'ritual_ZN11QHelpGlobalC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -277,7 +277,8 @@ class FxTableItem(QQuickItemViewFxItem):
     self._noteCreation(FxTableItem, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN11FxTableItemC1EP10QQuickItemP15QQuickTableViewb',
-        self._addressOf(item), self._addressOf(table), own))
+        self._addressOf(item), self._addressOf(table), own,
+    ))
 
   @overload(THIS)
   def __init__(self, other: FxTableItem) -> None:
@@ -296,7 +297,8 @@ class FxTableItem(QQuickItemViewFxItem):
     """
     #  FxTableItem::FxTableItem(const FxTableItem &other)
     self._noteCreation(FxTableItem, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN11FxTableItemC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN11FxTableItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,10 +321,9 @@ class FxTableItem(QQuickItemViewFxItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<int, FxTableItem *>': the QHash from a number to FxTableItem,
-#  which 'QHash[int, FxTableItem]' gives. It is completed here, in the file
-#  of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, FxTableItem *>', which 'QHash[int, FxTableItem]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     int, FxTableItem, 'address',
     make='ritual_map_make_QHash_int_FxTableItem_ptr',
     put='ritual_map_put_QHash_int_FxTableItem_ptr',

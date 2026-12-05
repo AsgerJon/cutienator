@@ -112,7 +112,8 @@ class SetFence(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::SetFence::SetFence()
     self._noteCreation(SetFence, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8SetFenceC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8SetFenceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

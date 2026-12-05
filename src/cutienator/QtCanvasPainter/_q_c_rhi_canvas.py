@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QCanvasOffscreenCanvas
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -294,7 +295,8 @@ class QCRhiCanvas(CuteMixin, metaclass=MetaCute):
     """
     #  QCRhiCanvas::QCRhiCanvas()
     self._noteCreation(QCRhiCanvas, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN11QCRhiCanvasC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN11QCRhiCanvasC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCRhiCanvas) -> None:
@@ -314,7 +316,8 @@ class QCRhiCanvas(CuteMixin, metaclass=MetaCute):
     #  QCRhiCanvas::QCRhiCanvas(const QCRhiCanvas &other)
     self._noteCreation(QCRhiCanvas, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN11QCRhiCanvasC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,3 +347,16 @@ class QCRhiCanvas(CuteMixin, metaclass=MetaCute):
     """
     #  void QCRhiCanvas::destroy()
     self.uglySide.call('ritual_ZN11QCRhiCanvas7destroyEv')
+
+
+#  Qt's 'QList<QCRhiCanvas>': the list of QCRhiCanvas, which
+#  'QList[QCRhiCanvas]' gives. It is made here, so that there is one as soon
+#  as there can be a QCRhiCanvas.
+QList.createSpecialization(
+    QCRhiCanvas, 'value',
+    make='ritual_list_make_QCRhiCanvas',
+    add='ritual_list_add_QCRhiCanvas',
+    size='ritual_list_size_QCRhiCanvas',
+    at='ritual_list_at_QCRhiCanvas',
+    drop='ritual_list_drop_QCRhiCanvas',
+)

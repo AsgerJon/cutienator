@@ -90,6 +90,18 @@
     ],
     "ritual_set_21QCanvasPainterPrivate18m_trackingDisabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_21QCanvasPainterPrivate20m_nativeTextureCache": [
+      "address", "address"
+    ],
+    "ritual_set_21QCanvasPainterPrivate20m_nativeTextureCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QCanvasPainterPrivate28m_pendingNativeTextureDelete": [
+      "address", "address"
+    ],
+    "ritual_set_21QCanvasPainterPrivate28m_pendingNativeTextureDelete": [
+      "nothing", "address", "address"
     ]
   }
 }

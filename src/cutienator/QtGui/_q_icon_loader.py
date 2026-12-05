@@ -685,7 +685,8 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
     """
     #  QIconLoader::QIconLoader()
     self._noteCreation(QIconLoader, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QIconLoaderC1Ev'))
+        'QtGui', 'ritual_ZN11QIconLoaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIconLoader) -> None:
@@ -704,7 +705,8 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
     """
     #  QIconLoader::QIconLoader(const QIconLoader &other)
     self._noteCreation(QIconLoader, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QIconLoaderC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QIconLoaderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

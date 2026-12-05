@@ -295,3 +295,36 @@ Qt3DAnimation::Animation::Keyframe *ritual_get_13Qt3DAnimation9Animation15Bezier
     Qt3DAnimation::Animation::BezierEvaluator *self) {
   return new Qt3DAnimation::Animation::Keyframe(self->m_keyframe1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  float Qt3DAnimation::Animation::BezierEvaluator::valueForTime(float time)
+//      const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK13Qt3DAnimation9Animation15BezierEvaluator12valueForTimeEf(
+    const Qt3DAnimation::Animation::BezierEvaluator *self,
+    float time) {
+  return self->valueForTime(time);
+}
+
+//  float Qt3DAnimation::Animation::BezierEvaluator::parameterForTime(float
+//      time) const
+extern "C" Q_DECL_EXPORT
+float ritual_ZNK13Qt3DAnimation9Animation15BezierEvaluator16parameterForTimeEf(
+    const Qt3DAnimation::Animation::BezierEvaluator *self,
+    float time) {
+  return self->parameterForTime(time);
+}
+
+//  int Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(const float
+//      *coefficients, float *roots)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN13Qt3DAnimation9Animation15BezierEvaluator14findCubicRootsEPKfPf(
+    const float *coefficients,
+    float *roots) {
+  return Qt3DAnimation::Animation::BezierEvaluator::findCubicRoots(
+      coefficients,
+      roots);
+}

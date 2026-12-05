@@ -21,6 +21,9 @@
     "ritual_get_11SSAOMapPass12rhiAoTexture": ["address", "address"],
     "ritual_set_11SSAOMapPass12rhiAoTexture": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN11SSAOMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

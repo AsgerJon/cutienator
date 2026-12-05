@@ -113,7 +113,8 @@ class QAccessibilityHintsPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QAccessibilityHintsPrivate3getEP19QAccessibilityHints',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QAccessibilityHintsPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,7 +229,8 @@ class QAccessibilityHintsPrivate(QObjectPrivate):
     """
     #  QAccessibilityHintsPrivate::QAccessibilityHintsPrivate()
     self._noteCreation(QAccessibilityHintsPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QAccessibilityHintsPrivateC1Ev'))
+        'QtGui', 'ritual_ZN26QAccessibilityHintsPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

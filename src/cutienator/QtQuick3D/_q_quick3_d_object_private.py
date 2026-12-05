@@ -70,12 +70,12 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   'refSceneManager', 'derefSceneManager', 'updateSubFocusItem', 'itemChange',
   'updatePolish', 'requestSecondaryUpdate'. It can be made from Python, in 3
   ways; see '__init__'. The data members of Qt's QQuick3DObjectPrivate that
-  Python can read are attributes, 18 in all: '_stateGroup',
-  'dirtyAttributes', 'nextDirtyItem', 'prevDirtyItem', 'sceneRefCount',
-  'parentItem', 'childItems', 'subFocusItem', 'spatialNode', 'type', 'flags',
-  'secondaryUpdateRequested', 'componentComplete', 'preSyncNeeded', 'culled',
-  'sharedResource', 'contentItem2d', 'profilingId'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 19 in all: 'changeListeners',
+  '_stateGroup', 'dirtyAttributes', 'nextDirtyItem', 'prevDirtyItem',
+  'sceneRefCount', 'parentItem', 'childItems', 'subFocusItem', 'spatialNode',
+  'type', 'flags', 'secondaryUpdateRequested', 'componentComplete',
+  'preSyncNeeded', 'culled', 'sharedResource', 'contentItem2d',
+  'profilingId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,11 +99,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   - Qt's 'QQmlListProperty<QQuickTransition>
     QQuick3DObjectPrivate::transitions()': gives a type Python has no way to
     take yet.
-  - Qt's 'reads the data member
-    QVector<QQuick3DObjectPrivate::ChangeListener>
-    QQuick3DObjectPrivate::changeListeners': a list of
-    'QQuick3DObjectPrivate::ChangeListener', whose class has no rituals of
-    that list, so its cute class makes no kind of list of it.
   - Qt's 'writes the data member QQuick3DObject **
     QQuick3DObjectPrivate::prevDirtyItem': a data member of a type Python has
     no way to hand over yet.
@@ -407,7 +402,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
           QQuick3DObjectPrivate.ChangeListener, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN21QQuick3DObjectPrivate14ChangeListenerC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,6 +424,19 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DObjectPrivate::ChangeListener>': the list of
+  #  QQuick3DObjectPrivate::ChangeListener, which 'QList[ChangeListener]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQuick3DObjectPrivate::ChangeListener.
+  QList.createSpecialization(
+      ChangeListener, 'value',
+      make='ritual_list_make_QQuick3DObjectPrivate__ChangeListener',
+      add='ritual_list_add_QQuick3DObjectPrivate__ChangeListener',
+      size='ritual_list_size_QQuick3DObjectPrivate__ChangeListener',
+      at='ritual_list_at_QQuick3DObjectPrivate__ChangeListener',
+      drop='ritual_list_drop_QQuick3DObjectPrivate__ChangeListener',
+  )
 
   class ConnectionKey(CuteMixin, metaclass=MetaCute):
     """
@@ -583,7 +592,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
       return Rituals.callFrom(
           'QtQuick3D',
           'ritual_ZeqRKN21QQuick3DObjectPrivate13ConnectionKeyES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -612,7 +622,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
       self._noteCreation(
           QQuick3DObjectPrivate.ConnectionKey, lambda: Rituals.callFrom(
               'QtQuick3D',
-              'ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1Ev'))
+              'ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DObjectPrivate.ConnectionKey) -> None:
@@ -638,7 +649,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
           QQuick3DObjectPrivate.ConnectionKey, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -842,7 +854,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
       #  QQuick3DObjectPrivate::ExtraData::ExtraData()
       self._noteCreation(
           QQuick3DObjectPrivate.ExtraData, lambda: Rituals.callFrom(
-              'QtQuick3D', 'ritual_ZN21QQuick3DObjectPrivate9ExtraDataC1Ev'))
+              'QtQuick3D', 'ritual_ZN21QQuick3DObjectPrivate9ExtraDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DObjectPrivate.ExtraData) -> None:
@@ -868,7 +881,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
           QQuick3DObjectPrivate.ExtraData, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN21QQuick3DObjectPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -923,7 +937,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate3getEP14QQuick3DObject',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     return QQuick3DObjectPrivate._cuteAt(address)
 
   @staticmethod
@@ -967,8 +982,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate17updateSpatialNodeEP14QQuick3DObj'
-        'ectP21QSSGRenderGraphObject', CuteMixin._addressOf(o),
-        CuteMixin._addressOf(n))
+        'ectP21QSSGRenderGraphObject',
+        CuteMixin._addressOf(o), CuteMixin._addressOf(n),
+    )
     return QSSGRenderGraphObject._cuteAt(address)
 
   @staticmethod
@@ -1002,7 +1018,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate11data_appendEP16QQmlListPropertyI'
-        '7QObjectEPS1_', prop, CuteMixin._addressOf(o, 'QObject'))
+        '7QObjectEPS1_',
+        prop, CuteMixin._addressOf(o, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -1028,7 +1046,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate10data_countEP16QQmlListPropertyI7'
-        'QObjectE', property)
+        'QObjectE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1064,7 +1084,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate7data_atEP16QQmlListPropertyI7QObj'
-        'ectEx', property, i)
+        'ectEx',
+        property, i,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -1091,7 +1113,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate10data_clearEP16QQmlListPropertyI7'
-        'QObjectE', property)
+        'QObjectE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1128,7 +1152,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate12resources_atEP16QQmlListProperty'
-        'I7QObjectEx', prop, index)
+        'I7QObjectEx',
+        prop, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -1166,7 +1192,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate16resources_appendEP16QQmlListProp'
-        'ertyI7QObjectEPS1_', prop, CuteMixin._addressOf(object, 'QObject'))
+        'ertyI7QObjectEPS1_',
+        prop, CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -1193,7 +1221,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate15resources_countEP16QQmlListPrope'
-        'rtyI7QObjectE', prop)
+        'rtyI7QObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int)
@@ -1219,7 +1249,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate15resources_clearEP16QQmlListPrope'
-        'rtyI7QObjectE', prop)
+        'rtyI7QObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, QQuick3DObject)
@@ -1255,7 +1287,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate15children_appendEP16QQmlListPrope'
-        'rtyI14QQuick3DObjectEPS1_', prop, CuteMixin._addressOf(o))
+        'rtyI14QQuick3DObjectEPS1_',
+        prop, CuteMixin._addressOf(o),
+    )
 
   @staticmethod
   @overload(int)
@@ -1282,7 +1316,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate14children_countEP16QQmlListProper'
-        'tyI14QQuick3DObjectE', prop)
+        'tyI14QQuick3DObjectE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1322,7 +1358,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate11children_atEP16QQmlListPropertyI'
-        '14QQuick3DObjectEx', prop, index)
+        '14QQuick3DObjectEx',
+        prop, index,
+    )
     return QQuick3DObject._cuteAt(address)
 
   @staticmethod
@@ -1350,7 +1388,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate14children_clearEP16QQmlListProper'
-        'tyI14QQuick3DObjectE', prop)
+        'tyI14QQuick3DObjectE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1387,6 +1427,7 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  changeListeners = Field()
   _stateGroup = Field()
   dirtyAttributes = Field()
   nextDirtyItem = Field()
@@ -1411,6 +1452,21 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @changeListeners.GET
+  def _getChangeListeners(self) -> QList[ChangeListener]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DObjectPrivate::ChangeListener>
+    QQuick3DObjectPrivate::changeListeners' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DObjectPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DObjectPrivate::ChangeListener>
+    #      QQuick3DObjectPrivate::changeListeners
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate15changeListeners',
+    )
+    return QList[QQuick3DObjectPrivate.ChangeListener]._cuteInside(address, self)
 
   @_stateGroup.GET
   def _getStateGroup(self) -> Optional[QQuickStateGroup]:
@@ -1655,6 +1711,25 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @changeListeners.SET
+  def _setChangeListeners(self, value: QList[ChangeListener]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DObjectPrivate::ChangeListener>
+    QQuick3DObjectPrivate::changeListeners'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DObjectPrivate.ChangeListener](value)
+    if not isinstance(value, QList[QQuick3DObjectPrivate.ChangeListener]):
+      raise TypeException(
+          'changeListeners', value, QList[QQuick3DObjectPrivate.ChangeListener])
+    #  writes the data member QVector<QQuick3DObjectPrivate::ChangeListener>
+    #      QQuick3DObjectPrivate::changeListeners
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate15changeListeners',
+        self._valueOf(value),
+    )
 
   @_stateGroup.SET
   def _setStateGroup(self, value: QQuickStateGroup) -> None:
@@ -1975,7 +2050,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     self._noteCreation(QQuick3DObjectPrivate, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivateC1EN21QSSGRenderGraphObject4TypeEj',
-        t.value, f))
+        t.value, f,
+    ))
 
   @overload(QSSGRenderGraphObject.Type, Flags)
   def __init__(self, t: QSSGRenderGraphObject.Type, f: Flags) -> None:
@@ -2000,7 +2076,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     self._noteCreation(QQuick3DObjectPrivate, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivateC1EN21QSSGRenderGraphObject4TypeEN'
-        'S_5FlagsE', t.value, f.value))
+        'S_5FlagsE',
+        t.value, f.value,
+    ))
 
   @overload(QSSGRenderGraphObject.Type)
   def __init__(self, t: QSSGRenderGraphObject.Type) -> None:
@@ -2022,7 +2100,8 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     self._noteCreation(QQuick3DObjectPrivate, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivateC1EN21QSSGRenderGraphObject4TypeE',
-        t.value))
+        t.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2429,8 +2508,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate15refSceneManagerEP14QQuick3DObjec'
-        'tR20QQuick3DSceneManager', CuteMixin._addressOf(obj),
-        CuteMixin._addressOf(mgr))
+        'tR20QQuick3DSceneManager',
+        CuteMixin._addressOf(obj), CuteMixin._addressOf(mgr),
+    )
 
   @overload()
   def derefSceneManager(self) -> None:
@@ -2467,7 +2547,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN21QQuick3DObjectPrivate17derefSceneManagerEP14QQuick3DObj'
-        'ect', CuteMixin._addressOf(obj))
+        'ect',
+        CuteMixin._addressOf(obj),
+    )
 
   @overload(QQuick3DObject, bool)
   @overload(NoneType, bool)

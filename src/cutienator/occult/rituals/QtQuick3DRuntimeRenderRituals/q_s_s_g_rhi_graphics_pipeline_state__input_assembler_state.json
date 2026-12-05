@@ -25,6 +25,9 @@
     ],
     "ritual_set_28QSSGRhiGraphicsPipelineState19InputAssemblerState11targetCount": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerStateD1Ev": [
+      "nothing", "address"
     ]
   }
 }

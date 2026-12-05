@@ -3434,3 +3434,47 @@ void ritual_set_26QQuick3DPrincipledMaterial17m_dirtyAttributes(
     quint32 value) {
   self->m_dirtyAttributes = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DPrincipledMaterial *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DPrincipledMaterial *> *ritual_list_make_QQuick3DPrincipledMaterial_ptr() {
+  return new QList<QQuick3DPrincipledMaterial *>();
+}
+
+//  void QList<QQuick3DPrincipledMaterial *>::append(const
+//      QQuick3DPrincipledMaterial * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DPrincipledMaterial_ptr(
+    QList<QQuick3DPrincipledMaterial *> *self,
+    QQuick3DPrincipledMaterial *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DPrincipledMaterial *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DPrincipledMaterial_ptr(
+    const QList<QQuick3DPrincipledMaterial *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DPrincipledMaterial * &QList<QQuick3DPrincipledMaterial
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DPrincipledMaterial *ritual_list_at_QQuick3DPrincipledMaterial_ptr(
+    const QList<QQuick3DPrincipledMaterial *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DPrincipledMaterial *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DPrincipledMaterial_ptr(
+    QList<QQuick3DPrincipledMaterial *> *self) {
+  delete self;
+}

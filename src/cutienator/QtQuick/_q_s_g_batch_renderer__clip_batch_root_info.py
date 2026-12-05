@@ -177,7 +177,8 @@ class ClipBatchRootInfo(QSGBatchRenderer.BatchRootInfo):
     """
     #  QSGBatchRenderer::ClipBatchRootInfo::ClipBatchRootInfo()
     self._noteCreation(ClipBatchRootInfo, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ClipBatchRootInfo) -> None:
@@ -201,7 +202,8 @@ class ClipBatchRootInfo(QSGBatchRenderer.BatchRootInfo):
     #      QSGBatchRenderer::ClipBatchRootInfo &other)
     self._noteCreation(ClipBatchRootInfo, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGBatchRenderer17ClipBatchRootInfoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

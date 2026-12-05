@@ -178,7 +178,8 @@ class PropertyPass(QQmlSA.GenericPass):
     self._noteCreation(PropertyPass, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA12PropertyPassC1EPNS_11PassManagerE',
-        self._addressOf(manager)))
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,7 +423,7 @@ class PropertyPass(QQmlSA.GenericPass):
 #  Qt's 'QSet<QQmlSA::PropertyPass *>': the set of QQmlSA::PropertyPass,
 #  which 'QSet[PropertyPass]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlSA::PropertyPass.
-QSet.createKind(
+QSet.createSpecialization(
     PropertyPass, 'address',
     make='ritual_qset_make_QQmlSA__PropertyPass_ptr',
     add='ritual_qset_add_QQmlSA__PropertyPass_ptr',

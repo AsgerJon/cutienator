@@ -49,6 +49,30 @@
     "ritual_get_25QSSGRhiInstanceBufferData7sorting": ["bool", "address"],
     "ritual_set_25QSSGRhiInstanceBufferData7sorting": [
       "nothing", "address", "bool"
+    ],
+    "ritual_map_make_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "address"
+    ],
+    "ritual_map_put_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData": [
+      "nothing", "address"
     ]
   }
 }

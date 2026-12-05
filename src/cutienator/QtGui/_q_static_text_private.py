@@ -113,7 +113,8 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
     #  QStaticTextPrivate *QStaticTextPrivate::get(const QStaticText *q)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN18QStaticTextPrivate3getEPK11QStaticText',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QStaticTextPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,7 +573,8 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QStaticTextPrivate::QStaticTextPrivate()
     self._noteCreation(QStaticTextPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QStaticTextPrivateC1Ev'))
+        'QtGui', 'ritual_ZN18QStaticTextPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStaticTextPrivate) -> None:
@@ -595,7 +597,8 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QStaticTextPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QStaticTextPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

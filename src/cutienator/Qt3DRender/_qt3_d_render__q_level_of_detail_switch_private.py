@@ -148,7 +148,8 @@ class QLevelOfDetailSwitchPrivate(Qt3DRender.QLevelOfDetailPrivate):
     #  Qt3DRender::QLevelOfDetailSwitchPrivate::QLevelOfDetailSwitchPrivate()
     self._noteCreation(QLevelOfDetailSwitchPrivate, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender27QLevelOfDetailSwitchPrivateC1Ev'))
+        'ritual_ZN10Qt3DRender27QLevelOfDetailSwitchPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

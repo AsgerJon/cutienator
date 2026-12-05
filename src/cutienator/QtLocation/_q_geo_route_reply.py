@@ -144,7 +144,8 @@ class QGeoRouteReply(QObject):
     #  QString QGeoRouteReply::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN14QGeoRouteReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,7 +423,8 @@ class QGeoRouteReply(QObject):
     self._noteCreation(QGeoRouteReply, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN14QGeoRouteReplyC1ENS_5ErrorERK7QStringP7QObject',
-        error.value, errorString, self._addressOf(parent, 'QObject')))
+        error.value, errorString, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGeoRouteRequest)
   @overload(QGeoRouteRequest, QObject)
@@ -455,7 +457,8 @@ class QGeoRouteReply(QObject):
     self._noteCreation(QGeoRouteReply, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN14QGeoRouteReplyC1ERK16QGeoRouteRequestP7QObject',
-        self._valueOf(request), self._addressOf(parent, 'QObject')))
+        self._valueOf(request), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

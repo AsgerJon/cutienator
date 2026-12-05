@@ -136,7 +136,8 @@ class QQmlNetworkAccessManagerFactory(CuteMixin, metaclass=MetaCute):
     #  QQmlNetworkAccessManagerFactory::QQmlNetworkAccessManagerFactory()
     self._noteCreation(
         QQmlNetworkAccessManagerFactory, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN31QQmlNetworkAccessManagerFactoryC1Ev'))
+            'QtQml', 'ritual_ZN31QQmlNetworkAccessManagerFactoryC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -175,6 +175,42 @@
     ],
     "ritual_set_22QSSGStageGeneratorBase14m_mergeContext": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase10m_incoming": ["address", "address"],
+    "ritual_set_22QSSGStageGeneratorBase10m_incoming": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase14m_flatIncoming": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase14m_flatIncoming": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase10m_includes": ["address", "address"],
+    "ritual_set_22QSSGStageGeneratorBase10m_includes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase10m_uniforms": ["address", "address"],
+    "ritual_set_22QSSGStageGeneratorBase10m_uniforms": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase17m_constantBuffers": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase17m_constantBuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase23m_addedTypeDeclarations": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase23m_addedTypeDeclarations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase18m_addedDefinitions": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase18m_addedDefinitions": [
+      "nothing", "address", "address"
     ]
   }
 }

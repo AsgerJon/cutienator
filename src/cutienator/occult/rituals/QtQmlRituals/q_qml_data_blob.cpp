@@ -735,3 +735,22 @@ void ritual_own_ZN12QQmlDataBlob18dependencyCompleteERK14QQmlRefPointerIS_E(
   static_cast<OwnQQmlDataBlob *>(self)->OwnQQmlDataBlob::dependencyComplete(
       *a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member ThreadData QQmlDataBlob::m_data
+extern "C" Q_DECL_EXPORT
+QQmlDataBlob::ThreadData *ritual_get_12QQmlDataBlob6m_data(
+    QQmlDataBlob *self) {
+  return &self->m_data;
+}
+
+//  writes the data member ThreadData QQmlDataBlob::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob6m_data(
+    QQmlDataBlob *self,
+    const QQmlDataBlob::ThreadData *value) {
+  self->m_data = *value;
+}

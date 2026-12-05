@@ -297,7 +297,8 @@ class InternalClass(QV4.Heap.Base):
       self._noteCreation(
           InternalClass.IndexAndAttribute, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1Ev'))
+              'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: InternalClass.IndexAndAttribute) -> None:
@@ -324,7 +325,8 @@ class InternalClass(QV4.Heap.Base):
           InternalClass.IndexAndAttribute, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1389,7 +1391,7 @@ class InternalClass(QV4.Heap.Base):
 #  QV4::Heap::InternalClass, which 'QList[InternalClass]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  QV4::Heap::InternalClass.
-QList.createKind(
+QList.createSpecialization(
     InternalClass, 'address',
     make='ritual_list_make_QV4__Heap__InternalClass_ptr',
     add='ritual_list_add_QV4__Heap__InternalClass_ptr',

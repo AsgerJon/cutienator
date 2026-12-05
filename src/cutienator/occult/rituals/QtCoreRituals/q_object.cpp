@@ -1170,3 +1170,71 @@ void ritual_qset_drop_QObject_ptr(QSet<QObject *> *self) {
 }
 
 #endif  // !defined(QT_NO_QOBJECT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_QOBJECT)
+
+//  QHash<QObject *, bool>: QHash<QObject *, bool>()
+extern "C" Q_DECL_EXPORT
+QHash<QObject *, bool> *ritual_map_make_QHash_QObject_ptr_bool() {
+  return new QHash<QObject *, bool>();
+}
+
+//  QHash<QObject *, bool>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QObject_ptr_bool(
+    QHash<QObject *, bool> *self,
+    QObject *key,
+    bool value) {
+  self->insert(key, value);
+}
+
+//  QHash<QObject *, bool>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QObject_ptr_bool(
+    const QHash<QObject *, bool> *self) {
+  return self->size();
+}
+
+//  QHash<QObject *, bool>: the key at a place
+extern "C" Q_DECL_EXPORT
+QObject *ritual_map_key_QHash_QObject_ptr_bool(
+    const QHash<QObject *, bool> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QObject *, bool>: the value at a place
+extern "C" Q_DECL_EXPORT
+bool ritual_map_value_QHash_QObject_ptr_bool(
+    const QHash<QObject *, bool> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QObject *, bool>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QObject_ptr_bool(
+    const QHash<QObject *, bool> *self,
+    QObject *key) {
+  return self->contains(key);
+}
+
+//  QHash<QObject *, bool>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_get_QHash_QObject_ptr_bool(
+    const QHash<QObject *, bool> *self,
+    QObject *key) {
+  return self->value(key);
+}
+
+//  QHash<QObject *, bool>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QObject_ptr_bool(QHash<QObject *, bool> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_QOBJECT)

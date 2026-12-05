@@ -126,7 +126,8 @@ class QIORingRequestEmptyBase(CuteMixin, metaclass=MetaCute):
     """
     #  QIORingRequestEmptyBase::QIORingRequestEmptyBase()
     self._noteCreation(QIORingRequestEmptyBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN23QIORingRequestEmptyBaseC1Ev'))
+        'QtCore', 'ritual_ZN23QIORingRequestEmptyBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIORingRequestEmptyBase) -> None:
@@ -149,7 +150,8 @@ class QIORingRequestEmptyBase(CuteMixin, metaclass=MetaCute):
     #      QIORingRequestEmptyBase &other)
     self._noteCreation(QIORingRequestEmptyBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN23QIORingRequestEmptyBaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,11 +21,12 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,36 +47,21 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::BlendedClipAnimator that
-  has a ritual and that Python can call so far, 26 names in all: 'cleanup',
+  has a ritual and that Python can call so far, 28 names in all: 'cleanup',
   'syncFromFrontEnd', 'blendTreeRootId', 'mapperId', 'clockId', 'isRunning',
   'setNormalizedLocalTime', 'normalizedLocalTime', 'canRun',
   'setBlendTreeRootId', 'setMapperId', 'setClockId', 'setRunning',
   'setStartTime', 'setLoops', 'loops', 'currentLoop', 'setCurrentLoop',
-  'animationClipMarkedDirty', 'nsSincePreviousFrame', 'setLastGlobalTimeNS',
-  'lastLocalTime', 'setLastLocalTime', 'lastNormalizedLocalTime',
+  'setMappingData', 'mappingData', 'animationClipMarkedDirty',
+  'nsSincePreviousFrame', 'setLastGlobalTimeNS', 'lastLocalTime',
+  'setLastLocalTime', 'lastNormalizedLocalTime',
   'setLastNormalizedLocalTime', 'isSeeking'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::BlendedClipAnimator that Python can read are
-  attributes, 10 in all: 'm_blendTreeRootId', 'm_mapperId', 'm_clockId',
+  attributes, 11 in all: 'm_blendTreeRootId', 'm_mapperId', 'm_clockId',
   'm_running', 'm_lastGlobalTimeNS', 'm_lastLocalTime', 'm_currentLoop',
-  'm_loops', 'm_normalizedLocalTime', 'm_lastNormalizedLocalTime'; see the
-  section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void
-    Qt3DAnimation::Animation::BlendedClipAnimator::setMappingData(const
-    QVector<MappingData> &mappingData)': names
-    'QVector<Qt3DAnimation::Animation::MappingData>', which has no cute class
-    yet.
-  - Qt's 'QVector<MappingData>
-    Qt3DAnimation::Animation::BlendedClipAnimator::mappingData() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QVector<MappingData>
-    Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData': a list of
-    'Qt3DAnimation::Animation::MappingData', whose class has no rituals of
-    that list, so its cute class makes no kind of list of it.
+  'm_loops', 'm_normalizedLocalTime', 'm_lastNormalizedLocalTime',
+  'm_mappingData'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -89,9 +75,6 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
     is as in C++.
   - Python never removes the C++
     Qt3DAnimation::Animation::BlendedClipAnimator.
-  - Each name of Qt's Qt3DAnimation::Animation::BlendedClipAnimator that has
-    no cute function yet, 'mappingData', 'setMappingData', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +110,7 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
   m_loops = Field()
   m_normalizedLocalTime = Field()
   m_lastNormalizedLocalTime = Field()
+  m_mappingData = Field()
 
   #  Virtual Variables
 
@@ -277,6 +261,23 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
         'ormalizedLocalTime',
     )
 
+  @m_mappingData.GET
+  def _getM_mappingData(self) -> QList[Qt3DAnimation.Animation.MappingData]:
+    """
+    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::MappingData>
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::BlendedClipAnimator. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector<MappingData>
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator13m_mappi'
+        'ngData',
+    )
+    return QList[Qt3DAnimation.Animation.MappingData]._cuteInside(address, self)
+
   def blendTreeRootId(self) -> Qt3DCore.QNodeId:
     """
     Calls Qt's 'Qt3DCore::QNodeId
@@ -415,6 +416,28 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
         'ritual_ZNK13Qt3DAnimation9Animation19BlendedClipAnimator11currentL'
         'oopEv',
     )
+
+  def mappingData(self) -> QList[Qt3DAnimation.Animation.MappingData]:
+    """
+    Calls Qt's 'QVector<MappingData>
+    Qt3DAnimation::Animation::BlendedClipAnimator::mappingData() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-blendedclipanimator.html
+
+    Returns
+    -------
+
+    QList[Qt3DAnimation.Animation.MappingData]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<MappingData>
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::mappingData() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation19BlendedClipAnimator11mappingD'
+        'ataEv',
+    )
+    return QList[Qt3DAnimation.Animation.MappingData]._cuteOwning(address)
 
   def lastLocalTime(self) -> float:
     """
@@ -620,6 +643,29 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
         value,
     )
 
+  @m_mappingData.SET
+  def _setM_mappingData(
+      self,
+      value: QList[Qt3DAnimation.Animation.MappingData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<Qt3DAnimation::Animation::MappingData>
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.MappingData](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.MappingData]):
+      raise TypeException(
+          'm_mappingData', value, QList[Qt3DAnimation.Animation.MappingData])
+    #  writes the data member QVector<MappingData>
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator13m_mappi'
+        'ngData',
+        self._valueOf(value),
+    )
+
   @overload(float)
   @overload(float, bool)
   def setNormalizedLocalTime(
@@ -822,6 +868,35 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
         currentLoop,
     )
 
+  @overload(QList[WAIT['Qt3DAnimation.Animation.MappingData']])
+  def setMappingData(
+      self,
+      mappingData: QList[Qt3DAnimation.Animation.MappingData],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::Animation::BlendedClipAnimator::setMappingData(const
+    QVector<MappingData> &mappingData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-blendedclipanimator.html
+
+    Parameters
+    ----------
+
+    mappingData : QList[Qt3DAnimation.Animation.MappingData]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::Animation::BlendedClipAnimator::setMappingData(
+    #      const QVector<MappingData> &mappingData)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation9Animation19BlendedClipAnimator14setMappin'
+        'gDataERK5QListINS0_11MappingDataEE',
+        self._valueOf(mappingData),
+    )
+
   @overload(int)
   def setLastGlobalTimeNS(self, lastGlobalTimeNS: int) -> None:
     """
@@ -918,7 +993,8 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
     #  Qt3DAnimation::Animation::BlendedClipAnimator::BlendedClipAnimator()
     self._noteCreation(BlendedClipAnimator, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation19BlendedClipAnimatorC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation19BlendedClipAnimatorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1044,33 +1120,3 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
         'ritual_ZN13Qt3DAnimation9Animation19BlendedClipAnimator23lastNorma'
         'lizedLocalTimeEv',
     )
-
-  @staticmethod
-  def mappingData(*__, **_) -> Never:
-    """
-    Qt's 'QVector<MappingData>
-    Qt3DAnimation::Animation::BlendedClipAnimator::mappingData() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.BlendedClipAnimator.mappingData' has no "
-        "cute function yet. Qt's 'QVector<MappingData> "
-        "Qt3DAnimation::Animation::BlendedClipAnimator::mappingData() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setMappingData(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DAnimation::Animation::BlendedClipAnimator::setMappingData(const
-    QVector<MappingData> &mappingData)': names
-    'QVector<Qt3DAnimation::Animation::MappingData>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.BlendedClipAnimator.setMappingData' has "
-        "no cute function yet. Qt's 'void "
-        "Qt3DAnimation::Animation::BlendedClipAnimator::setMappingData(const"
-        " QVector<MappingData> &mappingData)': names "
-        "'QVector<Qt3DAnimation::Animation::MappingData>', which has no "
-        "cute class yet.")

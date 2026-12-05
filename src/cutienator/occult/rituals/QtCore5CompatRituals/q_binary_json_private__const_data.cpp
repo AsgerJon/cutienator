@@ -250,3 +250,14 @@ uint ritual_get_18QBinaryJsonPrivate9ConstData5alloc(
     QBinaryJsonPrivate::ConstData *self) {
   return self->alloc;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QBinaryJsonPrivate::ConstData::isValid() const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK18QBinaryJsonPrivate9ConstData7isValidEv(
+    const QBinaryJsonPrivate::ConstData *self) {
+  return self->isValid();
+}

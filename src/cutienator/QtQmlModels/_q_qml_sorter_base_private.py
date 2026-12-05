@@ -223,7 +223,8 @@ class QQmlSorterBasePrivate(QObjectPrivate):
     """
     #  QQmlSorterBasePrivate::QQmlSorterBasePrivate()
     self._noteCreation(QQmlSorterBasePrivate, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN21QQmlSorterBasePrivateC1Ev'))
+        'QtQmlModels', 'ritual_ZN21QQmlSorterBasePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

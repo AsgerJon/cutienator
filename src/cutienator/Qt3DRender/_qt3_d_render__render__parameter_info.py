@@ -229,7 +229,8 @@ class ParameterInfo(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::ParameterInfo &other)
     self._noteCreation(ParameterInfo, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ParameterInfoC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

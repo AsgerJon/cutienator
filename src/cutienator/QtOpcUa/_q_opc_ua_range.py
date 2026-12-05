@@ -199,7 +199,8 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaRange::QOpcUaRange()
     self._noteCreation(QOpcUaRange, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1Ev'))
+        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaRange) -> None:
@@ -218,7 +219,8 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaRange::QOpcUaRange(const QOpcUaRange &a0)
     self._noteCreation(QOpcUaRange, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1ERKS_', self._valueOf(rhs)))
+        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1ERKS_', self._valueOf(rhs),
+    ))
 
   @overload(float, float)
   def __init__(self, low: float, high: float) -> None:
@@ -239,7 +241,8 @@ class QOpcUaRange(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaRange::QOpcUaRange(double low, double high)
     self._noteCreation(QOpcUaRange, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1Edd', low, high))
+        'QtOpcUa', 'ritual_ZN11QOpcUaRangeC1Edd', low, high,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -332,7 +332,8 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSystemLocale.CurrencyToStringArgument, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1Ev'))
+              'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1Ev',
+          ))
 
     @overload(QVariant, str)
     def __init__(self, v: QVariant, s: str) -> None:
@@ -361,7 +362,9 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
           QSystemLocale.CurrencyToStringArgument, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERK8QVar'
-              'iantRK7QString', self._valueOf(v), s))
+              'iantRK7QString',
+              self._valueOf(v), s,
+          ))
 
     @overload(THIS)
     def __init__(
@@ -391,7 +394,8 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
           QSystemLocale.CurrencyToStringArgument, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN13QSystemLocale24CurrencyToStringArgumentC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,7 +554,8 @@ class QSystemLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemLocale::QSystemLocale()
     self._noteCreation(QSystemLocale, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QSystemLocaleC1Ev'))
+        'QtCore', 'ritual_ZN13QSystemLocaleC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

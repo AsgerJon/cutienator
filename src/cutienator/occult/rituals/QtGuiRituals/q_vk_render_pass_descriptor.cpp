@@ -142,12 +142,13 @@ inline void QVkRenderPassDescriptor::updateSerializedFormat()
 typedef void (*CuteQVkRenderPassDescriptorCall0)(const void *, int *);
 typedef bool (*CuteQVkRenderPassDescriptorCall1)(const void *, const QRhiRenderPassDescriptor *, int *);
 typedef void * (*CuteQVkRenderPassDescriptorCall2)(const void *, int *);
-typedef void * (*CuteQVkRenderPassDescriptorCall3)(const void *, int *);
-typedef int (*CuteQVkRenderPassDescriptorCall4)(const void *, int *);
+typedef const QList<quint32> * (*CuteQVkRenderPassDescriptorCall3)(const void *, int *);
+typedef void * (*CuteQVkRenderPassDescriptorCall4)(const void *, int *);
+typedef int (*CuteQVkRenderPassDescriptorCall5)(const void *, int *);
 class CuteQVkRenderPassDescriptor : public QVkRenderPassDescriptor {
 public:
   using QVkRenderPassDescriptor::QVkRenderPassDescriptor;
-  void *taken[5] = {};
+  void *taken[6] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QRhiResource7destroyEv")) {
@@ -162,12 +163,16 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QRhiRenderPassDescriptor13nativeHandlesEv")) {
+    if (!std::strcmp(key, "_ZNK24QRhiRenderPassDescriptor16serializedFormatEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
+    if (!std::strcmp(key, "_ZN24QRhiRenderPassDescriptor13nativeHandlesEv")) {
       taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
+      taken[5] = call;
       return true;
     }
     return false;
@@ -176,10 +181,10 @@ public:
   //  void QVkRenderPassDescriptor::destroy()
   void destroy() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQVkRenderPassDescriptorCall0 call = reinterpret_cast<CuteQVkRenderPassDescriptorCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQVkRenderPassDescriptorCall0 cuteCall = reinterpret_cast<CuteQVkRenderPassDescriptorCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QVkRenderPassDescriptor::destroy();
   }
@@ -188,10 +193,10 @@ public:
   //      QRhiRenderPassDescriptor *other) const
   bool isCompatible(const QRhiRenderPassDescriptor *other) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQVkRenderPassDescriptorCall1 call = reinterpret_cast<CuteQVkRenderPassDescriptorCall1>(taken[1]);
-      bool given = call(this, other, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQVkRenderPassDescriptorCall1 cuteCall = reinterpret_cast<CuteQVkRenderPassDescriptorCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QVkRenderPassDescriptor::isCompatible(other);
   }
@@ -201,32 +206,43 @@ public:
   //      const
   QRhiRenderPassDescriptor *newCompatibleRenderPassDescriptor() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQVkRenderPassDescriptorCall2 call = reinterpret_cast<CuteQVkRenderPassDescriptorCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QRhiRenderPassDescriptor *>(given);
+      int cuteHandled = 0;
+      CuteQVkRenderPassDescriptorCall2 cuteCall = reinterpret_cast<CuteQVkRenderPassDescriptorCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRhiRenderPassDescriptor *>(cuteGiven);
     }
     return QVkRenderPassDescriptor::newCompatibleRenderPassDescriptor();
   }
 
+  //  QVector<quint32> QVkRenderPassDescriptor::serializedFormat() const
+  QVector<quint32> serializedFormat() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQVkRenderPassDescriptorCall3 cuteCall = reinterpret_cast<CuteQVkRenderPassDescriptorCall3>(taken[3]);
+      const QList<quint32> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QVkRenderPassDescriptor::serializedFormat();
+  }
+
   //  const QRhiNativeHandles *QVkRenderPassDescriptor::nativeHandles()
   const QRhiNativeHandles *nativeHandles() override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQVkRenderPassDescriptorCall3 call = reinterpret_cast<CuteQVkRenderPassDescriptorCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const QRhiNativeHandles *>(given);
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQVkRenderPassDescriptorCall4 cuteCall = reinterpret_cast<CuteQVkRenderPassDescriptorCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const QRhiNativeHandles *>(cuteGiven);
     }
     return QVkRenderPassDescriptor::nativeHandles();
   }
 
   //  QRhiResource::Type QRhiRenderPassDescriptor::resourceType() const
   QRhiResource::Type resourceType() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQVkRenderPassDescriptorCall4 call = reinterpret_cast<CuteQVkRenderPassDescriptorCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QRhiResource::Type>(given);
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQVkRenderPassDescriptorCall5 cuteCall = reinterpret_cast<CuteQVkRenderPassDescriptorCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRhiResource::Type>(cuteGiven);
     }
     return QRhiRenderPassDescriptor::resourceType();
   }
@@ -806,3 +822,26 @@ bool ritual_own_ZNK23QVkRenderPassDescriptor12isCompatibleEPK24QRhiRenderPassDes
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(vulkan)
+
+//  QVector<quint32> QVkRenderPassDescriptor::serializedFormat() const
+extern "C" Q_DECL_EXPORT
+QList<quint32> *ritual_own_ZNK23QVkRenderPassDescriptor16serializedFormatEv(
+    const QVkRenderPassDescriptor *self) {
+  return new QList<quint32>(
+      self->QVkRenderPassDescriptor::serializedFormat());
+}
+
+//  QVector<quint32> QVkRenderPassDescriptor::serializedFormat() const
+extern "C" Q_DECL_EXPORT
+QList<quint32> *ritual_ZNK23QVkRenderPassDescriptor16serializedFormatEv(
+    const QVkRenderPassDescriptor *self) {
+  return new QList<quint32>(self->serializedFormat());
+}
+
+#endif  // QT_CONFIG(vulkan)

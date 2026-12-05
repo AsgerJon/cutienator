@@ -124,7 +124,8 @@ class QMediaDevices(QObject):
     #  QString QMediaDevices::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QMediaDevices2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def audioInputs() -> QList[QAudioDevice]:
@@ -141,7 +142,8 @@ class QMediaDevices(QObject):
     """
     #  QList<QAudioDevice> QMediaDevices::audioInputs()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QMediaDevices11audioInputsEv')
+        'QtMultimedia', 'ritual_ZN13QMediaDevices11audioInputsEv',
+    )
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -160,7 +162,8 @@ class QMediaDevices(QObject):
     """
     #  QList<QAudioDevice> QMediaDevices::audioOutputs()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QMediaDevices12audioOutputsEv')
+        'QtMultimedia', 'ritual_ZN13QMediaDevices12audioOutputsEv',
+    )
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -179,7 +182,8 @@ class QMediaDevices(QObject):
     """
     #  QList<QCameraDevice> QMediaDevices::videoInputs()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QMediaDevices11videoInputsEv')
+        'QtMultimedia', 'ritual_ZN13QMediaDevices11videoInputsEv',
+    )
     from . import QCameraDevice
     return QList[QCameraDevice]._cuteOwning(address)
 
@@ -199,7 +203,8 @@ class QMediaDevices(QObject):
     """
     #  QAudioDevice QMediaDevices::defaultAudioInput()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QMediaDevices17defaultAudioInputEv')
+        'QtMultimedia', 'ritual_ZN13QMediaDevices17defaultAudioInputEv',
+    )
     from . import QAudioDevice
     return QAudioDevice._cuteOwning(address)
 
@@ -219,7 +224,8 @@ class QMediaDevices(QObject):
     """
     #  QAudioDevice QMediaDevices::defaultAudioOutput()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QMediaDevices18defaultAudioOutputEv')
+        'QtMultimedia', 'ritual_ZN13QMediaDevices18defaultAudioOutputEv',
+    )
     from . import QAudioDevice
     return QAudioDevice._cuteOwning(address)
 
@@ -239,7 +245,8 @@ class QMediaDevices(QObject):
     """
     #  QCameraDevice QMediaDevices::defaultVideoInput()
     address = Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN13QMediaDevices17defaultVideoInputEv')
+        'QtMultimedia', 'ritual_ZN13QMediaDevices17defaultVideoInputEv',
+    )
     from . import QCameraDevice
     return QCameraDevice._cuteOwning(address)
 
@@ -333,7 +340,8 @@ class QMediaDevices(QObject):
     #  QMediaDevices::QMediaDevices(QObject *parent)
     self._noteCreation(QMediaDevices, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN13QMediaDevicesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

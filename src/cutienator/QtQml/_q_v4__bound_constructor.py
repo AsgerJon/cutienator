@@ -113,8 +113,10 @@ class BoundConstructor(QV4.BoundFunction):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV416BoundConstructor24virtualCallAsConstructorEPKNS_14F'
-        'unctionObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(a3))
+        'unctionObjectEPKNS_5ValueEiS6_',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(a3),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

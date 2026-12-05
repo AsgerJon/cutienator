@@ -155,7 +155,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   __map_pattern__: Optional[str] = None
   #  In a root: the class of each specialization collected so far, under the
   #  name of its keys and the name of its values; see '_findSideName'.
-  __map_kinds__: Optional[Dict[Tuple[str, str], type]] = None
+  __map_specializations__: Optional[Dict[Tuple[str, str], type]] = None
   #  In the specialization: for its keys and for its values, the name,
   #  as 'QVariant', 'str' or 'qsizetype'; the class of Python each is,
   #  once its file is brought in; and how one crosses to C++ ('text',
@@ -209,16 +209,16 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     raise TypeError(' '.join((infoSpec % cls.__name__).split()))
 
   @classmethod
-  def _getKinds(cls) -> Dict[Tuple[str, str], type]:
+  def _getSpecializations(cls) -> Dict[Tuple[str, str], type]:
     """Gives the classes of the specializations of one root collected so
     far. Kept on the root itself: 'QMap' and 'QHash' have a table each."""
     root = cls._getRoot()
-    if root.__dict__.get('__map_kinds__', None) is None:
-      type.__setattr__(root, '__map_kinds__', dict())
-    return root.__dict__['__map_kinds__']
+    if root.__dict__.get('__map_specializations__', None) is None:
+      type.__setattr__(root, '__map_specializations__', dict())
+    return root.__dict__['__map_specializations__']
 
   @classmethod
-  def _getKind(cls) -> type:
+  def _getSpecialization(cls) -> type:
     """
     Gives the specialization a class of maps is of: the class
     itself, or the specialization it is built on.
@@ -237,15 +237,15 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     raise TypeError(' '.join((infoSpec % cls.__name__).split()))
 
   @classmethod
-  def _getMadeKind(cls) -> type:
+  def _getMadeSpecialization(cls) -> type:
     """
     Gives the specialization a class of maps is of, completed: it
     knows the class of its values and its rituals.
 
     A specialization a class body named before the class of its values was
     brought in knows only the name of that class. The file of the class
-    is brought in here, and ends with 'createKind', which completes the
-    specialization.
+    is brought in here, and ends with 'createSpecialization', which completes
+    the specialization.
 
     Raises
     ------
@@ -254,7 +254,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       The class is a root. Or no part of Qt has a class of the name, or
       its file completes no such specialization: Qt has no map of it.
     """
-    kind = cls._getKind()
+    kind = cls._getSpecialization()
     for name in (kind.__value_name__, kind.__key_name__):
       if kind.__value_class__ is not None:
         break
@@ -318,9 +318,10 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     shown = '%s, %s' % (keyName or key, valueName or value)
     if keyName is None or valueName is None:
       raise TypeError(infoSpec % (cls.__name__, shown))
-    kinds = cls._getKinds()
+    kinds = cls._getSpecializations()
     if (keyName, valueName) not in kinds and late:
-      kinds[keyName, valueName] = cls._createNamedKind(keyName, valueName)
+      kinds[keyName, valueName] = cls._createNamedSpecialization(
+          keyName, valueName)
     try:
       kind = kinds[keyName, valueName]
     except KeyError:
@@ -393,7 +394,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     """Shows the map as it is made: its specialization, its keys and
     values."""
     shown = ', '.join('%r: %s' % pair for pair in self.items())
-    return '%s({%s})' % (self._getKind().__name__, shown)
+    return '%s({%s})' % (self._getSpecialization().__name__, shown)
 
   __repr__ = __str__
 
@@ -402,9 +403,9 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
-  def _createNamedKind(cls, keyName: str, valueName: str) -> type:
+  def _createNamedSpecialization(cls, keyName: str, valueName: str) -> type:
     """Makes the class of the maps of one specialization by the names of its
-    keys and its values alone. 'createKind' completes it."""
+    keys and its values alone. 'createSpecialization' completes it."""
     root = cls._getRoot()
     pattern = root.__dict__['__map_pattern__']
     space = dict(
@@ -416,7 +417,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     return type(root)(kindName, (root,), space)
 
   @classmethod
-  def createKind(
+  def createSpecialization(
       cls,
       keyClass: Any,
       valueClass: Any,
@@ -467,7 +468,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
       The class of the specialization, which 'QMap[keyClass, valueClass]'
       gives.
     """
-    kinds = cls._getKinds()
+    kinds = cls._getSpecializations()
     keyName = cls._findSideName(keyClass)
     valueName = cls._findSideName(valueClass)
     if keyName is None or valueName is None:
@@ -482,7 +483,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     try:
       kind = kinds[keyName, valueName]
     except KeyError:
-      kind = cls._createNamedKind(keyName, valueName)
+      kind = cls._createNamedSpecialization(keyName, valueName)
       kinds[keyName, valueName] = kind
     type.__setattr__(kind, '__key_class__',
                      cls._findSideClass(keyClass, keyName))
@@ -508,7 +509,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     """
     if cls.__value_name__ is None:
       return super()._getPartName()
-    kind = cls._getMadeKind()
+    kind = cls._getMadeSpecialization()
     for held, crossing in ((kind.__value_class__, kind.__value_crossing__),
                            (kind.__key_class__, kind.__key_crossing__)):
       if crossing not in (None, 'text', 'number'):
@@ -520,13 +521,13 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     """Gives a new map around a C++ map a ritual made for Python, as
     'CuteMixin._cuteOwning' does, completing the specialization first if need
     be."""
-    cls._getMadeKind()
+    cls._getMadeSpecialization()
     return super()._cuteOwning(address)
 
   @overload()
   def __init__(self) -> None:
     """Makes an empty map. The C++ map is made at the first use."""
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     make = kind.__map_rituals__['make']
     self._noteCreation(
         kind, lambda: Rituals.callFrom(kind._getPartName(), make))
@@ -577,7 +578,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
   def _makeOf(self, pairs: list) -> None:
     """Notes the making of the C++ map of the pairs, each checked
     here."""
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     rituals = kind.__map_rituals__
     handed = [
         (self._handKey(key), self._handValue(value))
@@ -614,7 +615,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     TypeError
       It is not of what the specialization holds. A 'bool' is no 'int' here.
     """
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     wanted = getattr(kind, '__%s_class__' % side)
     crossing = getattr(kind, '__%s_crossing__' % side)
     if wanted is float and isinstance(given, int) and not isinstance(
@@ -642,7 +643,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     'side' says, into it: a new cute object around a copy, the cute
     object standing for an address, the member of an enum, or the text
     or number as it is."""
-    kind = self._getMadeKind()
+    kind = self._getMadeSpecialization()
     wanted = getattr(kind, '__%s_class__' % side)
     crossing = getattr(kind, '__%s_crossing__' % side)
     if crossing == 'value':
@@ -669,7 +670,7 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
 
   def _call(self, role: str, *args: Any) -> Any:
     """Runs one ritual of the map on the C++ map."""
-    ritual = self._getMadeKind().__map_rituals__[role]
+    ritual = self._getMadeSpecialization().__map_rituals__[role]
     return self.uglySide.call(ritual, *args)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

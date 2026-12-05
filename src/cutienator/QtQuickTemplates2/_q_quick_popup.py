@@ -274,7 +274,8 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     #  QString QQuickPopup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN11QQuickPopup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2269,7 +2270,8 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     #  QQuickPopup::QQuickPopup(QObject *parent)
     self._noteCreation(QQuickPopup, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN11QQuickPopupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQuickPopupPrivate, QObject)
   @overload(QQuickPopupPrivate, NoneType)
@@ -2300,7 +2302,8 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
     self._noteCreation(QQuickPopup, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN11QQuickPopupC1ER18QQuickPopupPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4013,7 +4016,7 @@ class QQuickPopup(QObject, QQmlParserStatus, QQuickSafeAreaAttachable, QQuickAtt
 #  Qt's 'QList<QQuickPopup *>': the list of QQuickPopup, which
 #  'QList[QQuickPopup]' gives. It is made here, so that there is one as soon
 #  as there can be a QQuickPopup.
-QList.createKind(
+QList.createSpecialization(
     QQuickPopup, 'address',
     make='ritual_list_make_QQuickPopup_ptr',
     add='ritual_list_add_QQuickPopup_ptr',

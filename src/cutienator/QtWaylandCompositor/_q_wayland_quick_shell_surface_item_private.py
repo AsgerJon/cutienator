@@ -118,7 +118,9 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN36QWaylandQuickShellSurfaceItemPrivate3getEP29QWaylandQui'
-        'ckShellSurfaceItem', CuteMixin._addressOf(item))
+        'ckShellSurfaceItem',
+        CuteMixin._addressOf(item),
+    )
     return QWaylandQuickShellSurfaceItemPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,7 +373,8 @@ class QWaylandQuickShellSurfaceItemPrivate(QWaylandQuickItemPrivate):
     self._noteCreation(
         QWaylandQuickShellSurfaceItemPrivate, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN36QWaylandQuickShellSurfaceItemPrivateC1Ev'))
+            'ritual_ZN36QWaylandQuickShellSurfaceItemPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

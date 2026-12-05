@@ -158,7 +158,8 @@ class Skeleton(QSSGSceneDesc.Node):
     """
     #  QSSGSceneDesc::Skeleton::Skeleton()
     self._noteCreation(Skeleton, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8SkeletonC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8SkeletonC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Skeleton) -> None:
@@ -180,7 +181,8 @@ class Skeleton(QSSGSceneDesc.Node):
     #      &other)
     self._noteCreation(Skeleton, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc8SkeletonC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

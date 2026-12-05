@@ -131,7 +131,8 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
     """
     #  QtTaskTree::ParallelLimit::ParallelLimit(int limit)
     self._noteCreation(ParallelLimit, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree13ParallelLimitC1Ei', limit))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree13ParallelLimitC1Ei', limit,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ParallelLimit) -> None:
@@ -154,7 +155,8 @@ class ParallelLimit(QtTaskTree.ExecutionMode):
     #      QtTaskTree::ParallelLimit &other)
     self._noteCreation(ParallelLimit, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree13ParallelLimitC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

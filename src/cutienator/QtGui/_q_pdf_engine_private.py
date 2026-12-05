@@ -23,8 +23,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
-from . import QPaintEnginePrivate, QPdfEngine
+from ..QtCore import QHash, QList
+from . import QFontEngine, QPaintEnginePrivate, QPdfEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -80,10 +80,10 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   'embedFont', 'calcUserUnit', 'writeImage', 'writePage', 'addXrefEntry',
   'printString', 'write', 'writeCompressed'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QPdfEnginePrivate that Python
-  can read are attributes, 44 in all: 'currentObject', 'currentPage',
+  can read are attributes, 45 in all: 'currentObject', 'currentPage',
   'brushOrigin', 'brush', 'pen', 'clips', 'clipEnabled', 'allClipped',
   'hasPen', 'hasBrush', 'simplePen', 'needsTransform', 'opacity',
-  'pdfVersion', 'colorModel', 'pdev', 'outDevice', 'ownsDevice',
+  'pdfVersion', 'colorModel', 'fonts', 'pdev', 'outDevice', 'ownsDevice',
   'outputFileName', 'title', 'creator', 'author', 'documentId', 'embedFonts',
   'resolution', 'outputIntent', 'm_pageLayout', 'xrefPositions', 'stream',
   'streampos', 'pageRoot', 'namesRoot', 'destsRoot', 'attachmentsRoot',
@@ -385,7 +385,9 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
           QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN17QPdfEnginePrivate14AttachmentInfoC1ERK7QStringRK1'
-              '0QByteArrayS3_', fileName, self._valueOf(data), mimeType))
+              '0QByteArrayS3_',
+              fileName, self._valueOf(data), mimeType,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QPdfEnginePrivate.AttachmentInfo) -> None:
@@ -411,7 +413,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
           QPdfEnginePrivate.AttachmentInfo, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN17QPdfEnginePrivate14AttachmentInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +440,7 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   #  QPdfEnginePrivate::AttachmentInfo, which 'QList[AttachmentInfo]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QPdfEnginePrivate::AttachmentInfo.
-  QList.createKind(
+  QList.createSpecialization(
       AttachmentInfo, 'value',
       make='ritual_list_make_QPdfEnginePrivate__AttachmentInfo',
       add='ritual_list_add_QPdfEnginePrivate__AttachmentInfo',
@@ -640,7 +643,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       #  QPdfEnginePrivate::DestInfo::DestInfo()
       self._noteCreation(
           QPdfEnginePrivate.DestInfo, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN17QPdfEnginePrivate8DestInfoC1Ev'))
+              'QtGui', 'ritual_ZN17QPdfEnginePrivate8DestInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QPdfEnginePrivate.DestInfo) -> None:
@@ -664,7 +668,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       self._noteCreation(
           QPdfEnginePrivate.DestInfo, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN17QPdfEnginePrivate8DestInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -690,7 +695,7 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   #  QPdfEnginePrivate::DestInfo, which 'QList[DestInfo]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QPdfEnginePrivate::DestInfo.
-  QList.createKind(
+  QList.createSpecialization(
       DestInfo, 'value',
       make='ritual_list_make_QPdfEnginePrivate__DestInfo',
       add='ritual_list_add_QPdfEnginePrivate__DestInfo',
@@ -890,7 +895,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
       self._noteCreation(
           QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1Ev'))
+              'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -919,7 +925,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
           QPdfEnginePrivate.ShadingFunctionResult, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN17QPdfEnginePrivate21ShadingFunctionResultC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1001,6 +1008,7 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
   opacity = Field()
   pdfVersion = Field()
   colorModel = Field()
+  fonts = Field()
   pdev = Field()
   outDevice = Field()
   ownsDevice = Field()
@@ -1193,6 +1201,20 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     return QPdfEngine.ColorModel(self.uglySide.call(
         'ritual_get_17QPdfEnginePrivate10colorModel',
     ))
+
+  @fonts.GET
+  def _getFonts(self) -> QHash[QFontEngine.FaceId, QFontSubset]:
+    """
+    Reads Qt's data member 'QHash<QFontEngine::FaceId, QFontSubset *>
+    QPdfEnginePrivate::fonts' in place: what it gives stands for the member
+    itself, and a change made through it changes this QPdfEnginePrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QFontEngine::FaceId, QFontSubset *>
+    #      QPdfEnginePrivate::fonts
+    address = self.uglySide.call('ritual_get_17QPdfEnginePrivate5fonts')
+    from . import QFontSubset
+    return QHash[QFontEngine.FaceId, QFontSubset]._cuteInside(address, self)
 
   @pdev.GET
   def _getPdev(self) -> Optional[QPaintDevice]:
@@ -1756,6 +1778,25 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
         'ritual_set_17QPdfEnginePrivate10colorModel', value.value,
     )
 
+  @fonts.SET
+  def _setFonts(self, value: QHash[QFontEngine.FaceId, QFontSubset]) -> None:
+    """
+    Writes Qt's data member 'QHash<QFontEngine::FaceId, QFontSubset *>
+    QPdfEnginePrivate::fonts'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QFontSubset
+    if isinstance(value, (list, tuple)):
+      value = QHash[QFontEngine.FaceId, QFontSubset](value)
+    if not isinstance(value, QHash[QFontEngine.FaceId, QFontSubset]):
+      raise TypeException(
+          'fonts', value, QHash[QFontEngine.FaceId, QFontSubset])
+    #  writes the data member QHash<QFontEngine::FaceId, QFontSubset *>
+    #      QPdfEnginePrivate::fonts
+    self.uglySide.call(
+        'ritual_set_17QPdfEnginePrivate5fonts', self._valueOf(value),
+    )
+
   @pdev.SET
   def _setPdev(self, value: QPaintDevice) -> None:
     """
@@ -2161,7 +2202,8 @@ class QPdfEnginePrivate(QPaintEnginePrivate):
     """
     #  QPdfEnginePrivate::QPdfEnginePrivate()
     self._noteCreation(QPdfEnginePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QPdfEnginePrivateC1Ev'))
+        'QtGui', 'ritual_ZN17QPdfEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

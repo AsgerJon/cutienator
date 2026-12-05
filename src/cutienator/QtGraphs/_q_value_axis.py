@@ -130,7 +130,8 @@ class QValueAxis(QAbstractAxis):
     #  QString QValueAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN10QValueAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,7 +551,8 @@ class QValueAxis(QAbstractAxis):
     #  QValueAxis::QValueAxis(QObject *parent)
     self._noteCreation(QValueAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN10QValueAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QValueAxisPrivate)
   @overload(QValueAxisPrivate, QObject)
@@ -580,7 +582,8 @@ class QValueAxis(QAbstractAxis):
     #  QValueAxis::QValueAxis(QValueAxisPrivate &d, QObject *parent)
     self._noteCreation(QValueAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN10QValueAxisC1ER17QValueAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

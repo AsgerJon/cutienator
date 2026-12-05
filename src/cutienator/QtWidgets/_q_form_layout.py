@@ -310,7 +310,8 @@ class QFormLayout(QLayout):
       """
       #  QFormLayout::TakeRowResult::TakeRowResult()
       self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN11QFormLayout13TakeRowResultC1Ev'))
+          'QtWidgets', 'ritual_ZN11QFormLayout13TakeRowResultC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QFormLayout.TakeRowResult) -> None:
@@ -333,7 +334,8 @@ class QFormLayout(QLayout):
       #      QFormLayout::TakeRowResult &other)
       self._noteCreation(QFormLayout.TakeRowResult, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,7 +401,8 @@ class QFormLayout(QLayout):
     #  QString QFormLayout::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QFormLayout2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1189,7 +1192,8 @@ class QFormLayout(QLayout):
     #  QFormLayout::QFormLayout(QWidget *parent)
     self._noteCreation(QFormLayout, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QFormLayoutC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

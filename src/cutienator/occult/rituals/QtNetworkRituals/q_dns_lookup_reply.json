@@ -71,6 +71,10 @@
     "ritual_get_15QDnsLookupReply11textRecords": ["address", "address"],
     "ritual_set_15QDnsLookupReply11textRecords": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply16sslConfiguration": ["address", "address"],
+    "ritual_set_15QDnsLookupReply16sslConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

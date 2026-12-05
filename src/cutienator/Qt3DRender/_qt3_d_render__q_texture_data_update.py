@@ -349,7 +349,8 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRendereqERKNS_18QTextureDataUpdateES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -376,7 +377,8 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QTextureDataUpdate::QTextureDataUpdate()
     self._noteCreation(QTextureDataUpdate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QTextureDataUpdateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QTextureDataUpdateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextureDataUpdate) -> None:
@@ -399,7 +401,8 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
     #      QTextureDataUpdate &other)
     self._noteCreation(QTextureDataUpdate, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QTextureDataUpdateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,7 +496,7 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::QTextureDataUpdate, which 'QList[QTextureDataUpdate]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  Qt3DRender::QTextureDataUpdate.
-QList.createKind(
+QList.createSpecialization(
     QTextureDataUpdate, 'value',
     make='ritual_list_make_Qt3DRender__QTextureDataUpdate',
     add='ritual_list_add_Qt3DRender__QTextureDataUpdate',

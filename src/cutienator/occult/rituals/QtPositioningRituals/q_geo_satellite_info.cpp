@@ -272,3 +272,75 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoSatelliteInfo(QList<QGeoSatelliteInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>:
+//      QHash<QGeoSatelliteInfo::Attribute, qreal>()
+extern "C" Q_DECL_EXPORT
+QHash<QGeoSatelliteInfo::Attribute, qreal> *ritual_map_make_QHash_QGeoSatelliteInfo__Attribute_qreal() {
+  return new QHash<QGeoSatelliteInfo::Attribute, qreal>();
+}
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>: insert(const Key &key, const
+//      T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QGeoSatelliteInfo__Attribute_qreal(
+    QHash<QGeoSatelliteInfo::Attribute, qreal> *self,
+    QGeoSatelliteInfo::Attribute key,
+    qreal value) {
+  self->insert(key, value);
+}
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QGeoSatelliteInfo__Attribute_qreal(
+    const QHash<QGeoSatelliteInfo::Attribute, qreal> *self) {
+  return self->size();
+}
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGeoSatelliteInfo::Attribute ritual_map_key_QHash_QGeoSatelliteInfo__Attribute_qreal(
+    const QHash<QGeoSatelliteInfo::Attribute, qreal> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>: the value at a place
+extern "C" Q_DECL_EXPORT
+qreal ritual_map_value_QHash_QGeoSatelliteInfo__Attribute_qreal(
+    const QHash<QGeoSatelliteInfo::Attribute, qreal> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QGeoSatelliteInfo__Attribute_qreal(
+    const QHash<QGeoSatelliteInfo::Attribute, qreal> *self,
+    QGeoSatelliteInfo::Attribute key) {
+  return self->contains(key);
+}
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+qreal ritual_map_get_QHash_QGeoSatelliteInfo__Attribute_qreal(
+    const QHash<QGeoSatelliteInfo::Attribute, qreal> *self,
+    QGeoSatelliteInfo::Attribute key) {
+  return self->value(key);
+}
+
+//  QHash<QGeoSatelliteInfo::Attribute, qreal>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QGeoSatelliteInfo__Attribute_qreal(
+    QHash<QGeoSatelliteInfo::Attribute, qreal> *self) {
+  delete self;
+}

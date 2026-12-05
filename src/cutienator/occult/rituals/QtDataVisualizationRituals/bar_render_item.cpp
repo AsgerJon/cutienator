@@ -169,3 +169,47 @@ void ritual_set_13BarRenderItem8m_height(
     GLfloat value) {
   self->m_height = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QList<BarRenderItem>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<BarRenderItem>> *ritual_list_make_QList_BarRenderItem() {
+  return new QList<QList<BarRenderItem>>();
+}
+
+//  void QList<QList<BarRenderItem>>::append(const QList<BarRenderItem>
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_BarRenderItem(
+    QList<QList<BarRenderItem>> *self,
+    const QList<BarRenderItem> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<BarRenderItem>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_BarRenderItem(
+    const QList<QList<BarRenderItem>> *self) {
+  return self->size();
+}
+
+//  const QList<BarRenderItem> &QList<QList<BarRenderItem>>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QList<BarRenderItem> *ritual_list_at_QList_BarRenderItem(
+    const QList<QList<BarRenderItem>> *self,
+    long long index) {
+  return new QList<BarRenderItem>(self->at(index));
+}
+
+//  QList<QList<BarRenderItem>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_BarRenderItem(
+    QList<QList<BarRenderItem>> *self) {
+  delete self;
+}

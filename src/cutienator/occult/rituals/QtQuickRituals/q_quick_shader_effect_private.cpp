@@ -1214,3 +1214,94 @@ void ritual_set_25QQuickShaderEffectPrivate7m_dirty(
 
 #endif  // QT_CONFIG(quick_shadereffect)
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+
+//  void QQuickShaderEffectPrivate::propertyChanged(int mappedId)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QQuickShaderEffectPrivate15propertyChangedEi(
+    QQuickShaderEffectPrivate *self,
+    int mappedId) {
+  self->propertyChanged(mappedId);
+}
+
+//  void QQuickShaderEffectPrivate::disconnectSignals(Shader shaderType)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QQuickShaderEffectPrivate17disconnectSignalsENS_6ShaderE(
+    QQuickShaderEffectPrivate *self,
+    QQuickShaderEffectPrivate::Shader shaderType) {
+  self->disconnectSignals(shaderType);
+}
+
+//  void QQuickShaderEffectPrivate::clearMappers(Shader shaderType)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QQuickShaderEffectPrivate12clearMappersENS_6ShaderE(
+    QQuickShaderEffectPrivate *self,
+    QQuickShaderEffectPrivate::Shader shaderType) {
+  self->clearMappers(shaderType);
+}
+
+//  std::optional<int>
+//      QQuickShaderEffectPrivate::findMappedShaderVariableId(const
+//      QByteArray &name) const
+extern "C" Q_DECL_EXPORT
+long long *ritual_ZNK25QQuickShaderEffectPrivate26findMappedShaderVariableIdERK10QByteArray(
+    const QQuickShaderEffectPrivate *self,
+    const QByteArray *name) {
+  static thread_local long long held;
+  return [](const std::optional<int> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->findMappedShaderVariableId(
+          *name));
+}
+
+//  std::optional<int>
+//      QQuickShaderEffectPrivate::findMappedShaderVariableId(const
+//      QByteArray &name, Shader shaderType) const
+extern "C" Q_DECL_EXPORT
+long long *ritual_ZNK25QQuickShaderEffectPrivate26findMappedShaderVariableIdERK10QByteArrayNS_6ShaderE(
+    const QQuickShaderEffectPrivate *self,
+    const QByteArray *name,
+    QQuickShaderEffectPrivate::Shader shaderType) {
+  static thread_local long long held;
+  return [](const std::optional<int> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->findMappedShaderVariableId(
+          *name,
+          shaderType));
+}
+
+//  reads the data member QHash<QQuickItem *, QMetaObject::Connection>
+//      QQuickShaderEffectPrivate::m_destroyedConnections
+extern "C" Q_DECL_EXPORT
+QHash<QQuickItem *, QMetaObject::Connection> *ritual_get_25QQuickShaderEffectPrivate22m_destroyedConnections(
+    QQuickShaderEffectPrivate *self) {
+  return &self->m_destroyedConnections;
+}
+
+//  writes the data member QHash<QQuickItem *, QMetaObject::Connection>
+//      QQuickShaderEffectPrivate::m_destroyedConnections
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShaderEffectPrivate22m_destroyedConnections(
+    QQuickShaderEffectPrivate *self,
+    const QHash<QQuickItem *, QMetaObject::Connection> *value) {
+  self->m_destroyedConnections = *value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)
+#endif  // QT_CONFIG(quick_shadereffect)

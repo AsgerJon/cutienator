@@ -43,6 +43,28 @@
     "ritual_ZN8QSGLayer24scheduledUpdateCompletedEv": ["nothing", "address"],
     "ritual_ZN8QSGLayerC1ER17QSGTexturePrivate": ["address", "address"],
     "ritual_take_QSGLayer": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QSGLayer": ["address"]
+    "ritual_method_list_QSGLayer": ["address"],
+    "ritual_map_make_QHash_QQuickItem_ptr_QSGLayer_ptr": ["address"],
+    "ritual_map_put_QHash_QQuickItem_ptr_QSGLayer_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QQuickItem_ptr_QSGLayer_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QQuickItem_ptr_QSGLayer_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QQuickItem_ptr_QSGLayer_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QQuickItem_ptr_QSGLayer_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QQuickItem_ptr_QSGLayer_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QQuickItem_ptr_QSGLayer_ptr": [
+      "nothing", "address"
+    ]
   }
 }

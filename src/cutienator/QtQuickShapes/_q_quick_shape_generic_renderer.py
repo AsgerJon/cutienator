@@ -377,7 +377,8 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
       self._noteCreation(
           QQuickShapeGenericRenderer.Color4ub, lambda: Rituals.callFrom(
               'QtQuickShapes',
-              'ritual_ZN26QQuickShapeGenericRenderer8Color4ubC1Ev'))
+              'ritual_ZN26QQuickShapeGenericRenderer8Color4ubC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickShapeGenericRenderer.Color4ub) -> None:
@@ -403,7 +404,8 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
           QQuickShapeGenericRenderer.Color4ub, lambda: Rituals.callFrom(
               'QtQuickShapes',
               'ritual_ZN26QQuickShapeGenericRenderer8Color4ubC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1149,7 +1151,8 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
       self._noteCreation(
           QQuickShapeGenericRenderer.ShapePathData, lambda: Rituals.callFrom(
               'QtQuickShapes',
-              'ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataC1Ev'))
+              'ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1178,7 +1181,8 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
           QQuickShapeGenericRenderer.ShapePathData, lambda: Rituals.callFrom(
               'QtQuickShapes',
               'ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1204,7 +1208,7 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   #  QQuickShapeGenericRenderer::ShapePathData, which 'QList[ShapePathData]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQuickShapeGenericRenderer::ShapePathData.
-  QList.createKind(
+  QList.createSpecialization(
       ShapePathData, 'value',
       make='ritual_list_make_QQuickShapeGenericRenderer__ShapePathData',
       add='ritual_list_add_QQuickShapeGenericRenderer__ShapePathData',
@@ -1287,9 +1291,11 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
         'QtQuickShapes',
         'ritual_ZN26QQuickShapeGenericRenderer15triangulateFillERK12QPainte'
         'rPathRKNS_8Color4ubEP5QListIN11QSGGeometry14ColoredPoint2DEEPS6_Ij'
-        'EPNS7_4TypeEbd', CuteMixin._valueOf(path),
-        CuteMixin._valueOf(fillColor), fillVertices, fillIndices, indexType,
-        supportsElementIndexUint, triangulationScale)
+        'EPNS7_4TypeEbd',
+        CuteMixin._valueOf(path), CuteMixin._valueOf(fillColor),
+        fillVertices, fillIndices, indexType, supportsElementIndexUint,
+        triangulationScale,
+    )
 
   @staticmethod
   @overload(QPainterPath, QPen, Color4ub, int, QSize, float)
@@ -1344,9 +1350,11 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
         'QtQuickShapes',
         'ritual_ZN26QQuickShapeGenericRenderer17triangulateStrokeERK12QPain'
         'terPathRK4QPenRKNS_8Color4ubEP5QListIN11QSGGeometry14ColoredPoint2'
-        'DEERK5QSized', CuteMixin._valueOf(path), CuteMixin._valueOf(pen),
+        'DEERK5QSized',
+        CuteMixin._valueOf(path), CuteMixin._valueOf(pen),
         CuteMixin._valueOf(strokeColor), strokeVertices,
-        CuteMixin._valueOf(clipSize), triangulationScale)
+        CuteMixin._valueOf(clipSize), triangulationScale,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

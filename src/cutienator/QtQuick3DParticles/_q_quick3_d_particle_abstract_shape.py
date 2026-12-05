@@ -149,7 +149,8 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN29QQuick3DParticleAbstractShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,7 +340,8 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
         QQuick3DParticleAbstractShape, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN29QQuick3DParticleAbstractShapeC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

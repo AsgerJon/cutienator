@@ -186,7 +186,8 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
     self._noteCreation(QSSGPickResultProcessResult, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGPickResultProcessResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QSSGRenderPickResult)
   def __init__(self, inSrc: QSSGRenderPickResult) -> None:
@@ -210,7 +211,8 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
     self._noteCreation(QSSGPickResultProcessResult, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGPickResultProcessResultC1ERK20QSSGRenderPickResult',
-        self._valueOf(inSrc)))
+        self._valueOf(inSrc),
+    ))
 
   @overload(QSSGRenderPickResult, bool)
   def __init__(self, inSrc: QSSGRenderPickResult, consumed: bool) -> None:
@@ -238,7 +240,8 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
     self._noteCreation(QSSGPickResultProcessResult, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN27QSSGPickResultProcessResultC1ERK20QSSGRenderPickResultb',
-        self._valueOf(inSrc), consumed))
+        self._valueOf(inSrc), consumed,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -253,7 +256,8 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
     #  QSSGPickResultProcessResult::QSSGPickResultProcessResult()
     self._noteCreation(QSSGPickResultProcessResult, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN27QSSGPickResultProcessResultC1Ev'))
+        'ritual_ZN27QSSGPickResultProcessResultC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

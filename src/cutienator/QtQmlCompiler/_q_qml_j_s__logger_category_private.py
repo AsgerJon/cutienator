@@ -116,7 +116,8 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJS21LoggerCategoryPrivate3getEPNS_14LoggerCategoryE',
-        CuteMixin._addressOf(loggerCategory))
+        CuteMixin._addressOf(loggerCategory),
+    )
     return LoggerCategoryPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,7 +496,8 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJSeqERKNS_21LoggerCategoryPrivateES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(WAIT['QQmlSA.LoggerWarningId'])
   def __eq__(self, warningId: QQmlSA.LoggerWarningId) -> bool:
@@ -551,7 +553,8 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJSneERKNS_21LoggerCategoryPrivateES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -578,7 +581,8 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::LoggerCategoryPrivate::LoggerCategoryPrivate()
     self._noteCreation(LoggerCategoryPrivate, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlJS21LoggerCategoryPrivateC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS21LoggerCategoryPrivateC1Ev',
+    ))
 
   @overload(
       str, str, str, QQmlSA.WarningSeverity,
@@ -627,8 +631,9 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(LoggerCategoryPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERK7QStringS3_S3_N6QQmlSA'
-        '15WarningSeverityENS_14LoggerCategory12EssentialityE', name,
-        settingsName, description, severity.value, essentiality.value))
+        '15WarningSeverityENS_14LoggerCategory12EssentialityE',
+        name, settingsName, description, severity.value, essentiality.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: LoggerCategoryPrivate) -> None:
@@ -651,7 +656,8 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
     #      QQmlJS::LoggerCategoryPrivate &other)
     self._noteCreation(LoggerCategoryPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -261,7 +261,8 @@ class PropertyHashData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::PropertyHashData::PropertyHashData(int numBits)
     self._noteCreation(PropertyHashData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV416PropertyHashDataC1Ei', numBits))
+        'QtQml', 'ritual_ZN3QV416PropertyHashDataC1Ei', numBits,
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertyHashData) -> None:
@@ -284,7 +285,8 @@ class PropertyHashData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(PropertyHashData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV416PropertyHashDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

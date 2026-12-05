@@ -134,7 +134,8 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
     #  QString QCategoryAxisPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QCategoryAxisPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +330,8 @@ class QCategoryAxisPrivate(QValueAxisPrivate):
     #  QCategoryAxisPrivate::QCategoryAxisPrivate(QCategoryAxis *q)
     self._noteCreation(QCategoryAxisPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QCategoryAxisPrivateC1EP13QCategoryAxis',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

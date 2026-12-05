@@ -508,3 +508,24 @@ void ritual_set_11QDirPrivate8dirEntry(
     const QFileSystemEntry *value) {
   self->dirEntry = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qfileinfo.h>
+
+//  void QDirPrivate::sortFileList(QDir::SortFlags a0, const QFileInfoList
+//      &a1, QStringList *a2, QFileInfoList *a3)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11QDirPrivate12sortFileListE6QFlagsIN4QDir8SortFlagEERK5QListI9QFileInfoEPS4_I7QStringEPS6_(
+    int a0,
+    const QList<QFileInfo> *a1,
+    QStringList *a2,
+    QFileInfoList *a3) {
+  QDirPrivate::sortFileList(
+      QFlags<QDir::SortFlag>::fromInt(a0),
+      *a1,
+      a2,
+      a3);
+}

@@ -327,7 +327,8 @@ class QSqlIndex(QSqlRecord):
     """
     #  QSqlIndex::QSqlIndex(const QString &cursorName, const QString &name)
     self._noteCreation(QSqlIndex, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlIndexC1ERK7QStringS2_', cursorName, name))
+        'QtSql', 'ritual_ZN9QSqlIndexC1ERK7QStringS2_', cursorName, name,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSqlIndex) -> None:
@@ -346,7 +347,8 @@ class QSqlIndex(QSqlRecord):
     """
     #  QSqlIndex::QSqlIndex(const QSqlIndex &other)
     self._noteCreation(QSqlIndex, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN9QSqlIndexC1ERKS_', self._valueOf(other)))
+        'QtSql', 'ritual_ZN9QSqlIndexC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -196,7 +196,8 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
     """
     #  QSpirvShaderRemapper::QSpirvShaderRemapper()
     self._noteCreation(QSpirvShaderRemapper, lambda: Rituals.callFrom(
-        'QtShaderTools', 'ritual_ZN20QSpirvShaderRemapperC1Ev'))
+        'QtShaderTools', 'ritual_ZN20QSpirvShaderRemapperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSpirvShaderRemapper) -> None:
@@ -219,7 +220,8 @@ class QSpirvShaderRemapper(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSpirvShaderRemapper, lambda: Rituals.callFrom(
         'QtShaderTools', 'ritual_ZN20QSpirvShaderRemapperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

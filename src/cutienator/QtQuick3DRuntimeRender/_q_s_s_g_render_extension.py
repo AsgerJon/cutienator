@@ -229,7 +229,8 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     """
     #  QSSGRenderExtension::QSSGRenderExtension()
     self._noteCreation(QSSGRenderExtension, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRenderExtensionC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRenderExtensionC1Ev',
+    ))
 
   @overload(QSSGRenderGraphObject.Type, int)
   def __init__(
@@ -258,7 +259,8 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     self._noteCreation(QSSGRenderExtension, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN19QSSGRenderExtensionC1EN21QSSGRenderGraphObject4TypeEj',
-        inType.value, inFlags))
+        inType.value, inFlags,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +357,7 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
 #  Qt's 'QList<QSSGRenderExtension *>': the list of QSSGRenderExtension,
 #  which 'QList[QSSGRenderExtension]' gives. It is made here, so that there
 #  is one as soon as there can be a QSSGRenderExtension.
-QList.createKind(
+QList.createSpecialization(
     QSSGRenderExtension, 'address',
     make='ritual_list_make_QSSGRenderExtension_ptr',
     add='ritual_list_add_QSSGRenderExtension_ptr',

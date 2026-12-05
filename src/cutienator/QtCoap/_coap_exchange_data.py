@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QMap
 
 
 class CoapExchangeData(CuteMixin, metaclass=MetaCute):
@@ -124,7 +125,8 @@ class CoapExchangeData(CuteMixin, metaclass=MetaCute):
     """
     #  CoapExchangeData::CoapExchangeData()
     self._noteCreation(CoapExchangeData, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN16CoapExchangeDataC1Ev'))
+        'QtCoap', 'ritual_ZN16CoapExchangeDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CoapExchangeData) -> None:
@@ -144,8 +146,8 @@ class CoapExchangeData(CuteMixin, metaclass=MetaCute):
     """
     #  CoapExchangeData::CoapExchangeData(const CoapExchangeData &other)
     self._noteCreation(CoapExchangeData, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN16CoapExchangeDataC1ERKS_',
-        self._valueOf(other)))
+        'QtCoap', 'ritual_ZN16CoapExchangeDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,3 +168,22 @@ class CoapExchangeData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QMap<QByteArray, CoapExchangeData>', which 'QMap[QByteArray,
+#  CoapExchangeData]' gives. It is completed here, in the file of the class
+#  whose rituals it has. Qt has a name of its own for it.
+from ..QtCore import QByteArray
+CoapExchangeMap = QMap.createSpecialization(
+    QByteArray, CoapExchangeData, 'value',
+    keyCrossing='value',
+    name='CoapExchangeMap',
+    make='ritual_map_make_QMap_QByteArray_CoapExchangeData',
+    put='ritual_map_put_QMap_QByteArray_CoapExchangeData',
+    size='ritual_map_size_QMap_QByteArray_CoapExchangeData',
+    key='ritual_map_key_QMap_QByteArray_CoapExchangeData',
+    value='ritual_map_value_QMap_QByteArray_CoapExchangeData',
+    has='ritual_map_has_QMap_QByteArray_CoapExchangeData',
+    get='ritual_map_get_QMap_QByteArray_CoapExchangeData',
+    drop='ritual_map_drop_QMap_QByteArray_CoapExchangeData',
+)

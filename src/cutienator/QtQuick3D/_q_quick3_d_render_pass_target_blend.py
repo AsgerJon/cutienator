@@ -494,7 +494,8 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
     #  QQuick3DRenderPassTargetBlend::QQuick3DRenderPassTargetBlend()
     self._noteCreation(
         QQuick3DRenderPassTargetBlend, lambda: Rituals.callFrom(
-            'QtQuick3D', 'ritual_ZN29QQuick3DRenderPassTargetBlendC1Ev'))
+            'QtQuick3D', 'ritual_ZN29QQuick3DRenderPassTargetBlendC1Ev',
+        ))
 
   @overload(QRhiGraphicsPipeline.TargetBlend)
   def __init__(self, targetBlend: QRhiGraphicsPipeline.TargetBlend) -> None:
@@ -519,8 +520,10 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuick3DRenderPassTargetBlend, lambda: Rituals.callFrom(
             'QtQuick3D',
-            'ritual_ZN29QQuick3DRenderPassTargetBlendC1EN20QRhiGraphicsPipel'
-            'ine' '11TargetBlendE', self._valueOf(targetBlend)))
+            'ritual_ZN29QQuick3DRenderPassTargetBlendC1EN20QRhiGraphicsPipe'
+            'line11TargetBlendE',
+            self._valueOf(targetBlend),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DRenderPassTargetBlend) -> None:
@@ -544,7 +547,8 @@ class QQuick3DRenderPassTargetBlend(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuick3DRenderPassTargetBlend, lambda: Rituals.callFrom(
             'QtQuick3D', 'ritual_ZN29QQuick3DRenderPassTargetBlendC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -107,6 +107,9 @@
       "nothing", "address", "address"
     ],
     "ritual_get_18QToolBarAreaLayout7visible": ["bool", "address"],
-    "ritual_set_18QToolBarAreaLayout7visible": ["nothing", "address", "bool"]
+    "ritual_set_18QToolBarAreaLayout7visible": ["nothing", "address", "bool"],
+    "ritual_ZN18QToolBarAreaLayout12restoreStateER11QDataStreamRK5QListIP8QToolBarEhN9QInternal8CallModeE": [
+      "bool", "address", "address", "address", "unsigned char", "int"
+    ]
   }
 }

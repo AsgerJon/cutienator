@@ -666,3 +666,61 @@ QV4::GlobalFunctions *ritual_ZN3QV415GlobalFunctionsC1ERKS0_(
     const QV4::GlobalFunctions *other) {
   return new QV4::GlobalFunctions(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ReturnedValue QV4::GlobalFunctions::method_parseInt(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV415GlobalFunctions15method_parseIntEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::GlobalFunctions::method_parseInt(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::GlobalFunctions::method_decodeURIComponent(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV415GlobalFunctions25method_decodeURIComponentEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::GlobalFunctions::method_decodeURIComponent(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::GlobalFunctions::method_encodeURI(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV415GlobalFunctions16method_encodeURIEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::GlobalFunctions::method_encodeURI(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::GlobalFunctions::method_encodeURIComponent(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV415GlobalFunctions25method_encodeURIComponentEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::GlobalFunctions::method_encodeURIComponent(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}

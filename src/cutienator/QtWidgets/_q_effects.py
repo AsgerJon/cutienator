@@ -134,7 +134,8 @@ class QEffects(CuteMixin, metaclass=MetaCute):
     """
     #  QEffects::QEffects()
     self._noteCreation(QEffects, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QEffectsC1Ev'))
+        'QtWidgets', 'ritual_ZN8QEffectsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QEffects) -> None:
@@ -153,7 +154,8 @@ class QEffects(CuteMixin, metaclass=MetaCute):
     """
     #  QEffects::QEffects(const QEffects &other)
     self._noteCreation(QEffects, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QEffectsC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN8QEffectsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -189,15 +189,16 @@ class QAlsaAudioDevices(QPlatformAudioDevices):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAlsaAudioDevices::QAlsaAudioDevices()': leans on
-    'QAlsaAudioDevices::findAudioInputs() const', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    'QAlsaAudioDevices::createAudioSink(QAudioDevice const&, QAudioFormat
+    const&, QObject*)', which Qt's source does not mark for use from outside
+    Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QAlsaAudioDevices.__init__' has no cute function yet. Qt's "
         "'QAlsaAudioDevices::QAlsaAudioDevices()': leans on "
-        "'QAlsaAudioDevices::findAudioInputs() const', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QAlsaAudioDevices::createAudioSink(QAudioDevice const&, "
+        "QAudioFormat const&, QObject*)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

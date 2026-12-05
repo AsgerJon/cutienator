@@ -97,7 +97,8 @@ class AttachmentManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::AttachmentManager::AttachmentManager()
     self._noteCreation(AttachmentManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17AttachmentManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17AttachmentManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

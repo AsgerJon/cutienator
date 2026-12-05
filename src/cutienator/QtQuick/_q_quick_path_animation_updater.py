@@ -633,7 +633,8 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
     """
     #  QQuickPathAnimationUpdater::QQuickPathAnimationUpdater()
     self._noteCreation(QQuickPathAnimationUpdater, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QQuickPathAnimationUpdaterC1Ev'))
+        'QtQuick', 'ritual_ZN26QQuickPathAnimationUpdaterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickPathAnimationUpdater) -> None:
@@ -656,7 +657,8 @@ class QQuickPathAnimationUpdater(QQuickBulkValueUpdater):
     #      QQuickPathAnimationUpdater &other)
     self._noteCreation(QQuickPathAnimationUpdater, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QQuickPathAnimationUpdaterC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -602,7 +602,8 @@ class Properties(CuteMixin, metaclass=MetaCute):
     """
     #  QUnicodeTables::Properties::Properties()
     self._noteCreation(Properties, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QUnicodeTables10PropertiesC1Ev'))
+        'QtCore', 'ritual_ZN14QUnicodeTables10PropertiesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Properties) -> None:
@@ -625,7 +626,8 @@ class Properties(CuteMixin, metaclass=MetaCute):
     #      QUnicodeTables::Properties &other)
     self._noteCreation(Properties, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QUnicodeTables10PropertiesC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

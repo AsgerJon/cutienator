@@ -281,7 +281,8 @@ class QUtf8Codec(QTextCodec):
     """
     #  QUtf8Codec::QUtf8Codec()
     self._noteCreation(QUtf8Codec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QUtf8CodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN10QUtf8CodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

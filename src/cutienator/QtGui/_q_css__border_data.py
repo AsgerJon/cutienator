@@ -207,7 +207,8 @@ class BorderData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::BorderData::BorderData()
     self._noteCreation(BorderData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10BorderDataC1Ev'))
+        'QtGui', 'ritual_ZN4QCss10BorderDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BorderData) -> None:
@@ -226,7 +227,8 @@ class BorderData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::BorderData::BorderData(const QCss::BorderData &other)
     self._noteCreation(BorderData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10BorderDataC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss10BorderDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

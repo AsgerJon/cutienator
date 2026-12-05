@@ -157,7 +157,8 @@ class ClipPlane(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::ClipPlane::ClipPlane()
     self._noteCreation(ClipPlane, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ClipPlaneC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ClipPlaneC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ClipPlane) -> None:
@@ -180,7 +181,8 @@ class ClipPlane(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::ClipPlane &other)
     self._noteCreation(ClipPlane, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9ClipPlaneC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

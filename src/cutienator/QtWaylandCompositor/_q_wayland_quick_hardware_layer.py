@@ -133,7 +133,8 @@ class QWaylandQuickHardwareLayer(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN26QWaylandQuickHardwareLayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,7 +301,8 @@ class QWaylandQuickHardwareLayer(QObject):
     self._noteCreation(QWaylandQuickHardwareLayer, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN26QWaylandQuickHardwareLayerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

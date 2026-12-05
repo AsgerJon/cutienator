@@ -116,7 +116,8 @@ class ImageMaterial(QSGMaterial):
     """
     #  ImageMaterial::ImageMaterial()
     self._noteCreation(ImageMaterial, lambda: Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN13ImageMaterialC1Ev'))
+        'QtQuickParticles', 'ritual_ZN13ImageMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

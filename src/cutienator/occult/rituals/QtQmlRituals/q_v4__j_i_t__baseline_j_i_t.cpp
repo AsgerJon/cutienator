@@ -189,3 +189,30 @@ void ritual_set_3QV43JIT11BaselineJIT8function(
 
 #endif  // QT_CONFIG(qml_jit)
 #endif  // QT_CONFIG(qml_jit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(qml_jit)
+#if QT_CONFIG(qml_jit)
+
+//  reads the data member QSet<int> QV4::JIT::BaselineJIT::labels
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_3QV43JIT11BaselineJIT6labels(
+    QV4::JIT::BaselineJIT *self) {
+  return &self->labels;
+}
+
+//  writes the data member QSet<int> QV4::JIT::BaselineJIT::labels
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV43JIT11BaselineJIT6labels(
+    QV4::JIT::BaselineJIT *self,
+    const QSet<int> *value) {
+  self->labels = *value;
+}
+
+#endif  // QT_CONFIG(qml_jit)
+#endif  // QT_CONFIG(qml_jit)

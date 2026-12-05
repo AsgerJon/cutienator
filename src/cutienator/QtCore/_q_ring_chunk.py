@@ -285,7 +285,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     """
     #  QRingChunk::QRingChunk()
     self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QRingChunkC1Ev'))
+        'QtCore', 'ritual_ZN10QRingChunkC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, alloc: int) -> None:
@@ -303,7 +304,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     """
     #  QRingChunk::QRingChunk(qsizetype alloc)
     self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QRingChunkC1Ex', alloc))
+        'QtCore', 'ritual_ZN10QRingChunkC1Ex', alloc,
+    ))
 
   @overload(QByteArray)
   def __init__(self, qba: QByteArray) -> None:
@@ -323,7 +325,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     #  QRingChunk::QRingChunk(const QByteArray &qba)
     self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QRingChunkC1ERK10QByteArray',
-        self._valueOf(qba)))
+        self._valueOf(qba),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRingChunk) -> None:
@@ -342,7 +345,8 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
     """
     #  QRingChunk::QRingChunk(const QRingChunk &other)
     self._noteCreation(QRingChunk, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QRingChunkC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN10QRingChunkC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,7 +496,7 @@ class QRingChunk(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QRingChunk>': the list of QRingChunk, which
 #  'QList[QRingChunk]' gives. It is made here, so that there is one as soon
 #  as there can be a QRingChunk.
-QList.createKind(
+QList.createSpecialization(
     QRingChunk, 'value',
     make='ritual_list_make_QRingChunk',
     add='ritual_list_add_QRingChunk',

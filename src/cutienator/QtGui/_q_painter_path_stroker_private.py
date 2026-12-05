@@ -165,7 +165,8 @@ class QPainterPathStrokerPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterPathStrokerPrivate::QPainterPathStrokerPrivate()
     self._noteCreation(QPainterPathStrokerPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN26QPainterPathStrokerPrivateC1Ev'))
+        'QtGui', 'ritual_ZN26QPainterPathStrokerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

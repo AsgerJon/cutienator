@@ -381,7 +381,8 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
     """
     #  QHttpPartPrivate::QHttpPartPrivate()
     self._noteCreation(QHttpPartPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN16QHttpPartPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN16QHttpPartPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpPartPrivate) -> None:
@@ -402,7 +403,8 @@ class QHttpPartPrivate(QSharedData, QNetworkHeadersPrivate):
     #  QHttpPartPrivate::QHttpPartPrivate(const QHttpPartPrivate &other)
     self._noteCreation(QHttpPartPrivate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN16QHttpPartPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

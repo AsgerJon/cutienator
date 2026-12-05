@@ -289,7 +289,8 @@ class QDesignerContainerExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerContainerExtension::QDesignerContainerExtension()
     self._noteCreation(QDesignerContainerExtension, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN27QDesignerContainerExtensionC1Ev'))
+        'QtDesigner', 'ritual_ZN27QDesignerContainerExtensionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

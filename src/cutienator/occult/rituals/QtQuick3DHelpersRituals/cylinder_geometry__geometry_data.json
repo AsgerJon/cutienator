@@ -29,6 +29,7 @@
     ],
     "ritual_set_16CylinderGeometry12GeometryData9boundsMax": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN16CylinderGeometry12GeometryDataD1Ev": ["nothing", "address"]
   }
 }

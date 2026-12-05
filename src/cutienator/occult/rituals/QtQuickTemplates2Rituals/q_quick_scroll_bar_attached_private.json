@@ -86,6 +86,9 @@
     ],
     "ritual_set_30QQuickScrollBarAttachedPrivate8vertical": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN30QQuickScrollBarAttachedPrivate14scrollVerticalEv": [
+      "nothing", "address"
     ]
   }
 }

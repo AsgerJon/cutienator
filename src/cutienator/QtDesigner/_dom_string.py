@@ -517,7 +517,8 @@ class DomString(CuteMixin, metaclass=MetaCute):
     """
     #  DomString::DomString()
     self._noteCreation(DomString, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN9DomStringC1Ev'))
+        'QtDesigner', 'ritual_ZN9DomStringC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

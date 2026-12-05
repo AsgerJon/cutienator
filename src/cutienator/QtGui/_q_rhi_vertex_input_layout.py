@@ -329,7 +329,8 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     #      QRhiVertexInputLayout &b)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK21QRhiVertexInputLayoutS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -360,7 +361,8 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     #      QRhiVertexInputLayout &b)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK21QRhiVertexInputLayoutS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -396,7 +398,8 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QRhiVertexInputLayout &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_Zls6QDebugRK21QRhiVertexInputLayout',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -425,7 +428,8 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiVertexInputLayout::QRhiVertexInputLayout()
     self._noteCreation(QRhiVertexInputLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QRhiVertexInputLayoutC1Ev'))
+        'QtGui', 'ritual_ZN21QRhiVertexInputLayoutC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiVertexInputLayout) -> None:
@@ -448,7 +452,8 @@ class QRhiVertexInputLayout(CuteMixin, metaclass=MetaCute):
     #      QRhiVertexInputLayout &other)
     self._noteCreation(QRhiVertexInputLayout, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QRhiVertexInputLayoutC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

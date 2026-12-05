@@ -157,7 +157,8 @@ class DepthRange(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::DepthRange::DepthRange()
     self._noteCreation(DepthRange, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10DepthRangeC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10DepthRangeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DepthRange) -> None:
@@ -181,7 +182,8 @@ class DepthRange(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::DepthRange &other)
     self._noteCreation(DepthRange, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10DepthRangeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

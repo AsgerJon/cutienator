@@ -1197,3 +1197,32 @@ void ritual_set_23ScatterItemModelHandler18m_haveScalePattern(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  void ScatterItemModelHandler::modelPosToScatterItem(int modelRow, int
+//      modelColumn, QScatterDataItem &item)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23ScatterItemModelHandler21modelPosToScatterItemEiiR16QScatterDataItem(
+    ScatterItemModelHandler *self,
+    int modelRow,
+    int modelColumn,
+    QScatterDataItem *item) {
+  self->modelPosToScatterItem(modelRow, modelColumn, *item);
+}
+
+//  QVector3D ScatterItemModelHandler::modelDataToScale(int modelRow, int
+//      modelColumn)
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZN23ScatterItemModelHandler16modelDataToScaleEii(
+    ScatterItemModelHandler *self,
+    int modelRow,
+    int modelColumn) {
+  return new QVector3D(self->modelDataToScale(modelRow, modelColumn));
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

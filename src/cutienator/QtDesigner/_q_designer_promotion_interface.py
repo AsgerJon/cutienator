@@ -283,7 +283,8 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
           QDesignerPromotionInterface.PromotedClass,
           lambda: Rituals.callFrom(
               'QtDesigner',
-              'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1Ev'))
+              'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -313,7 +314,9 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN27QDesignerPromotionInterface13PromotedClassC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,7 +539,8 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerPromotionInterface::QDesignerPromotionInterface()
     self._noteCreation(QDesignerPromotionInterface, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN27QDesignerPromotionInterfaceC1Ev'))
+        'QtDesigner', 'ritual_ZN27QDesignerPromotionInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

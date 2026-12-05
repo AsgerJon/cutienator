@@ -277,9 +277,10 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlJSLookupSignaturesRecorder, lambda: Rituals.callFrom(
             'QtQmlCompiler',
-            'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERK7QStringPK18QQmlJ'
-            'STy' 'peResolver', currentFilePath,
-            self._addressOf(typeResolver)))
+            'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERK7QStringPK18QQml'
+            'JSTypeResolver',
+            currentFilePath, self._addressOf(typeResolver),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSLookupSignaturesRecorder) -> None:
@@ -305,7 +306,8 @@ class QQmlJSLookupSignaturesRecorder(CuteMixin, metaclass=MetaCute):
         QQmlJSLookupSignaturesRecorder, lambda: Rituals.callFrom(
             'QtQmlCompiler',
             'ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

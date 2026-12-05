@@ -240,7 +240,8 @@ class QHolder(CuteMixin, metaclass=MetaCute):
     """
     #  QHolder::QHolder(const QString &hldr, qsizetype index)
     self._noteCreation(QHolder, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN7QHolderC1ERK7QStringx', hldr, index))
+        'QtSql', 'ritual_ZN7QHolderC1ERK7QStringx', hldr, index,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHolder) -> None:
@@ -259,7 +260,8 @@ class QHolder(CuteMixin, metaclass=MetaCute):
     """
     #  QHolder::QHolder(const QHolder &other)
     self._noteCreation(QHolder, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN7QHolderC1ERKS_', self._valueOf(other)))
+        'QtSql', 'ritual_ZN7QHolderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,7 +143,8 @@ class QPlaceManager(QObject):
     #  QString QPlaceManager::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN13QPlaceManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -671,7 +672,8 @@ class QPlaceManager(QObject):
     self._noteCreation(QPlaceManager, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN13QPlaceManagerC1EP19QPlaceManagerEngineP7QObject',
-        self._addressOf(engine), self._addressOf(parent, 'QObject')))
+        self._addressOf(engine), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

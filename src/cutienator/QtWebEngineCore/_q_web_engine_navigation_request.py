@@ -158,7 +158,8 @@ class QWebEngineNavigationRequest(QObject):
     return Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN27QWebEngineNavigationRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,9 +410,10 @@ class QWebEngineNavigationRequest(QObject):
     self._noteCreation(QWebEngineNavigationRequest, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN27QWebEngineNavigationRequestC1ERK4QUrlNS_14NavigationTyp'
-        'eEbbbP7QObject', self._valueOf(url), navigationType.value,
-        mainFrame, formData, userInitiated,
-        self._addressOf(parent, 'QObject')))
+        'eEbbbP7QObject',
+        self._valueOf(url), navigationType.value, mainFrame, formData,
+        userInitiated, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -288,3 +288,25 @@ Qt3DRender::QNoDepthMask *ritual_ZN10Qt3DRender12QNoDepthMaskC1EPN8Qt3DCore5QNod
     Qt3DCore::QNode *parent) {
   return new CuteQt3DRender_QNoDepthMask(parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int Qt3DRender::QNoDepthMask::qt_metacall(QMetaObject::Call a0, int a1,
+//      void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender12QNoDepthMask11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::QNoDepthMask *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  Qt3DRender::QNoDepthMask::~QNoDepthMask()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender12QNoDepthMaskD1Ev(
+    Qt3DRender::QNoDepthMask *self) {
+  delete self;
+}

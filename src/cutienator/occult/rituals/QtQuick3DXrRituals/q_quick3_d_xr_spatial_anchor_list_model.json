@@ -76,6 +76,18 @@
     ],
     "ritual_set_32QQuick3DXrSpatialAnchorListModel13m_classFilter": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_32QQuick3DXrSpatialAnchorListModel7m_uuids": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuick3DXrSpatialAnchorListModel7m_uuids": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuick3DXrSpatialAnchorListModel19m_classStringFilter": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuick3DXrSpatialAnchorListModel19m_classStringFilter": [
+      "nothing", "address", "address"
     ]
   }
 }

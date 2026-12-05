@@ -164,7 +164,8 @@ class QPickingSettings(Qt3DCore.QNode):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender16QPickingSettings2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,7 +434,8 @@ class QPickingSettings(Qt3DCore.QNode):
     self._noteCreation(QPickingSettings, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender16QPickingSettingsC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QPickingSettingsPrivate'])
   @overload(WAIT['Qt3DRender.QPickingSettingsPrivate'], Qt3DCore.QNode)
@@ -467,8 +469,9 @@ class QPickingSettings(Qt3DCore.QNode):
     self._noteCreation(QPickingSettings, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender16QPickingSettingsC1ERNS_23QPickingSettingsPr'
-        'ivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'ivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

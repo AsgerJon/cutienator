@@ -1051,3 +1051,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QSSGRenderLayer_ptr(QSet<QSSGRenderLayer *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QHash<QSSGRenderLayer *, uint32_t>: QHash<QSSGRenderLayer *, uint32_t>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRenderLayer *, uint32_t> *ritual_map_make_QHash_QSSGRenderLayer_ptr_quint32() {
+  return new QHash<QSSGRenderLayer *, uint32_t>();
+}
+
+//  QHash<QSSGRenderLayer *, uint32_t>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGRenderLayer_ptr_quint32(
+    QHash<QSSGRenderLayer *, uint32_t> *self,
+    QSSGRenderLayer *key,
+    uint32_t value) {
+  self->insert(key, value);
+}
+
+//  QHash<QSSGRenderLayer *, uint32_t>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGRenderLayer_ptr_quint32(
+    const QHash<QSSGRenderLayer *, uint32_t> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGRenderLayer *, uint32_t>: the key at a place
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_map_key_QHash_QSSGRenderLayer_ptr_quint32(
+    const QHash<QSSGRenderLayer *, uint32_t> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QSSGRenderLayer *, uint32_t>: the value at a place
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_map_value_QHash_QSSGRenderLayer_ptr_quint32(
+    const QHash<QSSGRenderLayer *, uint32_t> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSSGRenderLayer *, uint32_t>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGRenderLayer_ptr_quint32(
+    const QHash<QSSGRenderLayer *, uint32_t> *self,
+    QSSGRenderLayer *key) {
+  return self->contains(key);
+}
+
+//  QHash<QSSGRenderLayer *, uint32_t>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_map_get_QHash_QSSGRenderLayer_ptr_quint32(
+    const QHash<QSSGRenderLayer *, uint32_t> *self,
+    QSSGRenderLayer *key) {
+  return self->value(key);
+}
+
+//  QHash<QSSGRenderLayer *, uint32_t>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGRenderLayer_ptr_quint32(
+    QHash<QSSGRenderLayer *, uint32_t> *self) {
+  delete self;
+}

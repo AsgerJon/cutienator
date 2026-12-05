@@ -476,7 +476,8 @@ class QCameraLensPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DRender::QCameraLensPrivate::QCameraLensPrivate()
     self._noteCreation(QCameraLensPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QCameraLensPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QCameraLensPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

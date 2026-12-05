@@ -126,8 +126,9 @@ class QQuickRow(QQuickBasePositioner):
     """
     #  QString QQuickRow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN9QQuickRow2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQuick', 'ritual_ZN9QQuickRow2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,7 +274,8 @@ class QQuickRow(QQuickBasePositioner):
     #  QQuickRow::QQuickRow(QQuickItem *parent)
     self._noteCreation(QQuickRow, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN9QQuickRowC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

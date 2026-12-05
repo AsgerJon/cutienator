@@ -204,3 +204,26 @@ void ritual_set_14QQmlScriptData9urlString(
     const QString *value) {
   self->urlString = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlRefPointer<QQmlContextData>
+//      QQmlScriptData::qmlContextDataForContext(const
+//      QQmlRefPointer<QQmlContextData> &parentQmlContextData)
+extern "C" Q_DECL_EXPORT
+QQmlRefPointer<QQmlContextData> *ritual_ZN14QQmlScriptData24qmlContextDataForContextERK14QQmlRefPointerI15QQmlContextDataE(
+    QQmlScriptData *self,
+    const QQmlRefPointer<QQmlContextData> *parentQmlContextData) {
+  return new QQmlRefPointer<QQmlContextData>(
+      self->qmlContextDataForContext(
+          *parentQmlContextData));
+}
+
+//  a QQmlRefPointer<QQmlContextData> a ritual of QQmlScriptData gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQmlScriptData__QQmlRefPointer_QQmlContextData(
+    QQmlRefPointer<QQmlContextData> *self) {
+  delete self;
+}

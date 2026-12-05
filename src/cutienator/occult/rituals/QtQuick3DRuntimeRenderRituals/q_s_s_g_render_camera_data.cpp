@@ -78,3 +78,28 @@ void ritual_set_20QSSGRenderCameraData8position(
     const QVector3D *value) {
   self->position = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderclippingfrustum_p.h>
+
+//  reads the data member std::optional<QSSGClippingFrustum>
+//      QSSGRenderCameraData::clippingFrustum
+extern "C" Q_DECL_EXPORT
+QSSGClippingFrustum *ritual_get_20QSSGRenderCameraData15clippingFrustum(
+    QSSGRenderCameraData *self) {
+  return [](std::optional<QSSGClippingFrustum> given) -> QSSGClippingFrustum * {
+    return given ? new QSSGClippingFrustum(std::move(*given)) : nullptr;
+  }(self->clippingFrustum);
+}
+
+//  writes the data member std::optional<QSSGClippingFrustum>
+//      QSSGRenderCameraData::clippingFrustum
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGRenderCameraData15clippingFrustum(
+    QSSGRenderCameraData *self,
+    const QSSGClippingFrustum *value) {
+  self->clippingFrustum = value ? std::optional<QSSGClippingFrustum>(*value) : std::optional<QSSGClippingFrustum>();
+}

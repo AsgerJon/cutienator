@@ -144,7 +144,8 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
     #  QString QQmlTreeModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN13QQmlTreeModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,7 +664,8 @@ class QQmlTreeModel(QQmlAbstractColumnModel):
     #  QQmlTreeModel::QQmlTreeModel(QObject *parent)
     self._noteCreation(QQmlTreeModel, lambda: Rituals.callFrom(
         'QtLabsQmlModels', 'ritual_ZN13QQmlTreeModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

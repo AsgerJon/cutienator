@@ -326,7 +326,9 @@ class LabelledStatement(QQmlJS.AST.Statement):
     self._noteCreation(LabelledStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17LabelledStatementC1E11QStringViewPNS0_9State'
-        'mentE', self._addressOf(pool), l, self._addressOf(stmt)))
+        'mentE',
+        self._addressOf(pool), l, self._addressOf(stmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,7 +138,8 @@ class QScxmlScxmlService(QScxmlInvokableService):
     #  QString QScxmlScxmlService::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN18QScxmlScxmlService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,8 +344,10 @@ class QScxmlScxmlService(QScxmlInvokableService):
     self._noteCreation(QScxmlScxmlService, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN18QScxmlScxmlServiceC1EP18QScxmlStateMachineS1_P29QScxmlI'
-        'nvokableServiceFactory', self._addressOf(stateMachine),
-        self._addressOf(parentStateMachine), self._addressOf(parent)))
+        'nvokableServiceFactory',
+        self._addressOf(stateMachine), self._addressOf(parentStateMachine),
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

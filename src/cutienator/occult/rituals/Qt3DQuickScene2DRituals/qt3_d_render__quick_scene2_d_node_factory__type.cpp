@@ -81,3 +81,14 @@ void ritual_set_10Qt3DRender23QuickScene2DNodeFactory4Type8resolved(
     bool value) {
   self->resolved = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DRender::QuickScene2DNodeFactory::Type::~Type()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeD1Ev(
+    Qt3DRender::QuickScene2DNodeFactory::Type *self) {
+  delete self;
+}

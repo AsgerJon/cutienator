@@ -31,6 +31,15 @@
     ],
     "ritual_get_13Qt3DAnimation9Animation15BezierEvaluator11m_keyframe1": [
       "address", "address"
+    ],
+    "ritual_ZNK13Qt3DAnimation9Animation15BezierEvaluator12valueForTimeEf": [
+      "float", "address", "float"
+    ],
+    "ritual_ZNK13Qt3DAnimation9Animation15BezierEvaluator16parameterForTimeEf": [
+      "float", "address", "float"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation15BezierEvaluator14findCubicRootsEPKfPf": [
+      "int", "address", "address"
     ]
   }
 }

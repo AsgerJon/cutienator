@@ -136,7 +136,9 @@ class CreateMenuBarCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(CreateMenuBarCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20CreateMenuBarCommandC1EP28QDesigner'
-        'FormWindowInterface', self._addressOf(formWindow)))
+        'FormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

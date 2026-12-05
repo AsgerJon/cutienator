@@ -144,7 +144,8 @@ class QWebEngineHistoryModel(QAbstractListModel):
     #      n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN22QWebEngineHistoryModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,7 +318,9 @@ class QWebEngineHistoryModel(QAbstractListModel):
     self._noteCreation(QWebEngineHistoryModel, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN22QWebEngineHistoryModelC1EP29QWebEngineHistoryModelPriva'
-        'te', self._addressOf(d)))
+        'te',
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

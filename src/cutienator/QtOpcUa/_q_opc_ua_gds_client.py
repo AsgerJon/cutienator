@@ -180,7 +180,8 @@ class QOpcUaGdsClient(QObject):
     #  QString QOpcUaGdsClient::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN15QOpcUaGdsClient2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,7 +694,8 @@ class QOpcUaGdsClient(QObject):
     #  QOpcUaGdsClient::QOpcUaGdsClient(QObject *parent)
     self._noteCreation(QOpcUaGdsClient, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN15QOpcUaGdsClientC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

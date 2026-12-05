@@ -148,7 +148,9 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN8QRawFont8fromFontERK5QFontN13QFontDatabase13WritingSyste'
-        'mE', CuteMixin._valueOf(font), writingSystem.value)
+        'mE',
+        CuteMixin._valueOf(font), writingSystem.value,
+    )
     return QRawFont._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -943,7 +945,8 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     """
     #  QRawFont::QRawFont()
     self._noteCreation(QRawFont, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QRawFontC1Ev'))
+        'QtGui', 'ritual_ZN8QRawFontC1Ev',
+    ))
 
   @overload(str, float)
   @overload(str, float, QFont.HintingPreference)
@@ -979,7 +982,8 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRawFont, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN8QRawFontC1ERK7QStringdN5QFont17HintingPreferenceE',
-        fileName, pixelSize, hintingPreference.value))
+        fileName, pixelSize, hintingPreference.value,
+    ))
 
   @overload(QByteArray, float)
   @overload(QByteArray, float, QFont.HintingPreference)
@@ -1016,7 +1020,8 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRawFont, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN8QRawFontC1ERK10QByteArraydN5QFont17HintingPreferenceE',
-        self._valueOf(fontData), pixelSize, hintingPreference.value))
+        self._valueOf(fontData), pixelSize, hintingPreference.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRawFont) -> None:
@@ -1035,7 +1040,8 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     """
     #  QRawFont::QRawFont(const QRawFont &other)
     self._noteCreation(QRawFont, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QRawFontC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN8QRawFontC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

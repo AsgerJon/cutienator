@@ -123,3 +123,13 @@ void ritual_set_14QBatchRenderer5Entry10frameCache(
     const QHash<int, QLottieRoot *> *value) {
   self->frameCache = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QBatchRenderer::Entry::~Entry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QBatchRenderer5EntryD1Ev(QBatchRenderer::Entry *self) {
+  delete self;
+}

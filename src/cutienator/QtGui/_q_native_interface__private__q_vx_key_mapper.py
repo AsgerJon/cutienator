@@ -177,7 +177,8 @@ class QVxKeyMapper(CuteMixin, metaclass=MetaCute):
       #  QNativeInterface::Private::QVxKeyMapper::TypeInfo::TypeInfo()
       self._noteCreation(QVxKeyMapper.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
-          'ritual_ZN16QNativeInterface7Private12QVxKeyMapper8TypeInfoC1Ev'))
+          'ritual_ZN16QNativeInterface7Private12QVxKeyMapper8TypeInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVxKeyMapper.TypeInfo) -> None:
@@ -203,7 +204,9 @@ class QVxKeyMapper(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QVxKeyMapper.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface7Private12QVxKeyMapper8TypeInfoC1ERKS'
-          '2_', self._valueOf(other)))
+          '2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +306,8 @@ class QVxKeyMapper(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeInterface::Private::QVxKeyMapper::QVxKeyMapper()
     self._noteCreation(QVxKeyMapper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QNativeInterface7Private12QVxKeyMapperC1Ev'))
+        'QtGui', 'ritual_ZN16QNativeInterface7Private12QVxKeyMapperC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

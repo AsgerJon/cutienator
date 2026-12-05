@@ -328,7 +328,8 @@ class QRadialGradient(QGradient):
     """
     #  QRadialGradient::QRadialGradient()
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QRadialGradientC1Ev'))
+        'QtGui', 'ritual_ZN15QRadialGradientC1Ev',
+    ))
 
   @overload(QPointF, float, QPointF)
   def __init__(
@@ -363,8 +364,9 @@ class QRadialGradient(QGradient):
     #      const QPointF &focalPoint)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFdS2_',
-        self._valueOf(center, 'QPointF'), radius,
-        self._valueOf(focalPoint, 'QPointF')))
+        self._valueOf(center, 'QPointF'), radius, self._valueOf(focalPoint,
+        'QPointF'),
+    ))
 
   @overload(float, float, float, float, float)
   def __init__(
@@ -404,8 +406,9 @@ class QRadialGradient(QGradient):
     #  QRadialGradient::QRadialGradient(qreal cx, qreal cy, qreal radius,
     #      qreal fx, qreal fy)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QRadialGradientC1Eddddd', cx, cy, radius, fx,
-        fy))
+        'QtGui', 'ritual_ZN15QRadialGradientC1Eddddd',
+        cx, cy, radius, fx, fy,
+    ))
 
   @overload(QPointF, float)
   def __init__(self, center: QPointF, radius: float) -> None:
@@ -429,7 +432,8 @@ class QRadialGradient(QGradient):
     #  QRadialGradient::QRadialGradient(const QPointF &center, qreal radius)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFd',
-        self._valueOf(center, 'QPointF'), radius))
+        self._valueOf(center, 'QPointF'), radius,
+    ))
 
   @overload(float, float, float)
   def __init__(self, cx: float, cy: float, radius: float) -> None:
@@ -454,7 +458,8 @@ class QRadialGradient(QGradient):
     """
     #  QRadialGradient::QRadialGradient(qreal cx, qreal cy, qreal radius)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QRadialGradientC1Eddd', cx, cy, radius))
+        'QtGui', 'ritual_ZN15QRadialGradientC1Eddd', cx, cy, radius,
+    ))
 
   @overload(QPointF, float, QPointF, float)
   def __init__(
@@ -494,7 +499,8 @@ class QRadialGradient(QGradient):
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QRadialGradientC1ERK7QPointFdS2_d',
         self._valueOf(center, 'QPointF'), centerRadius,
-        self._valueOf(focalPoint, 'QPointF'), focalRadius))
+        self._valueOf(focalPoint, 'QPointF'), focalRadius,
+    ))
 
   @overload(float, float, float, float, float, float)
   def __init__(
@@ -538,8 +544,9 @@ class QRadialGradient(QGradient):
     #  QRadialGradient::QRadialGradient(qreal cx, qreal cy, qreal
     #      centerRadius, qreal fx, qreal fy, qreal focalRadius)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QRadialGradientC1Edddddd', cx, cy, centerRadius,
-        fx, fy, focalRadius))
+        'QtGui', 'ritual_ZN15QRadialGradientC1Edddddd',
+        cx, cy, centerRadius, fx, fy, focalRadius,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRadialGradient) -> None:
@@ -559,7 +566,8 @@ class QRadialGradient(QGradient):
     """
     #  QRadialGradient::QRadialGradient(const QRadialGradient &other)
     self._noteCreation(QRadialGradient, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QRadialGradientC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN15QRadialGradientC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

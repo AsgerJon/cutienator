@@ -65,6 +65,10 @@
     "ritual_get_20QLottieFreeFormShape11m_vertexMap": ["address", "address"],
     "ritual_set_20QLottieFreeFormShape11m_vertexMap": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QLottieFreeFormShape12m_vertexList": ["address", "address"],
+    "ritual_set_20QLottieFreeFormShape12m_vertexList": [
+      "nothing", "address", "address"
     ]
   }
 }

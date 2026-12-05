@@ -198,7 +198,8 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
     #      &r)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivateeqERKNS_18QModelIndexWrapperES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(r))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(r),
+    )
 
   @overload(QModelIndex)
   def __eq__(self, r: QModelIndex) -> bool:
@@ -220,7 +221,8 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivateeqERKNS_18QModelIndexWrapperERK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(r))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(r),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -251,7 +253,8 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
     #      &r)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivateneERKNS_18QModelIndexWrapperES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(r))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(r),
+    )
 
   @overload(QModelIndex)
   def __ne__(self, r: QModelIndex) -> bool:
@@ -273,7 +276,8 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivateneERKNS_18QModelIndexWrapperERK11QModelIndex',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(r))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(r),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -310,7 +314,8 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QModelIndexWrapper, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate18QModelIndexWrapperC1ERK11QModelIndex',
-        self._valueOf(i)))
+        self._valueOf(i),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModelIndexWrapper) -> None:
@@ -333,7 +338,8 @@ class QModelIndexWrapper(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::QModelIndexWrapper &other)
     self._noteCreation(QModelIndexWrapper, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate18QModelIndexWrapperC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

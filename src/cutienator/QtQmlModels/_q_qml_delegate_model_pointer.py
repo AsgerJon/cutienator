@@ -256,7 +256,8 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelegateModelPointer::QQmlDelegateModelPointer()
     self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN24QQmlDelegateModelPointerC1Ev'))
+        'QtQmlModels', 'ritual_ZN24QQmlDelegateModelPointerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QQmlDelegateModelPointer) -> None:
@@ -279,7 +280,8 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     #      QQmlDelegateModelPointer &a0)
     self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN24QQmlDelegateModelPointerC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(QQmlDelegateModel)
   def __init__(self, model: Optional[QQmlDelegateModel]) -> None:
@@ -303,7 +305,8 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPointerC1EP17QQmlDelegateModel',
-        self._addressOf(model)))
+        self._addressOf(model),
+    ))
 
   @overload(QQmlInstanceModel)
   @overload(NoneType)
@@ -328,7 +331,8 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlDelegateModelPointer, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN24QQmlDelegateModelPointerC1EP17QQmlInstanceModel',
-        self._addressOf(model)))
+        self._addressOf(model),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

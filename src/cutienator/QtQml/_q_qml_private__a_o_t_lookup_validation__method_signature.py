@@ -209,7 +209,8 @@ class MethodSignature(CuteMixin, metaclass=MetaCute):
     #  QQmlPrivate::AOTLookupValidation::MethodSignature::MethodSignature()
     self._noteCreation(MethodSignature, lambda: Rituals.callFrom(
         'QtQml',
-        'ritual_ZN11QQmlPrivate19AOTLookupValidation15MethodSignatureC1Ev'))
+        'ritual_ZN11QQmlPrivate19AOTLookupValidation15MethodSignatureC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MethodSignature) -> None:
@@ -236,7 +237,9 @@ class MethodSignature(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MethodSignature, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlPrivate19AOTLookupValidation15MethodSignatureC1ERKS'
-        '1_', self._valueOf(other)))
+        '1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

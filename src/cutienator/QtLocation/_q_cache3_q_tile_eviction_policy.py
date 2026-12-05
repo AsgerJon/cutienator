@@ -140,7 +140,8 @@ class QCache3QTileEvictionPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QCache3QTileEvictionPolicy::QCache3QTileEvictionPolicy()
     self._noteCreation(QCache3QTileEvictionPolicy, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN26QCache3QTileEvictionPolicyC1Ev'))
+        'QtLocation', 'ritual_ZN26QCache3QTileEvictionPolicyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCache3QTileEvictionPolicy) -> None:
@@ -163,7 +164,8 @@ class QCache3QTileEvictionPolicy(CuteMixin, metaclass=MetaCute):
     #      QCache3QTileEvictionPolicy &other)
     self._noteCreation(QCache3QTileEvictionPolicy, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QCache3QTileEvictionPolicyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

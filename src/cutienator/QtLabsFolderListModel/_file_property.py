@@ -555,7 +555,8 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
       info = QFileInfo()
     self._noteCreation(FileProperty, lambda: Rituals.callFrom(
         'QtLabsFolderListModel', 'ritual_ZN12FilePropertyC1ERK9QFileInfo',
-        self._valueOf(info)))
+        self._valueOf(info),
+    ))
 
   @overload(THIS)
   def __init__(self, other: FileProperty) -> None:
@@ -575,7 +576,8 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
     #  FileProperty::FileProperty(const FileProperty &other)
     self._noteCreation(FileProperty, lambda: Rituals.callFrom(
         'QtLabsFolderListModel', 'ritual_ZN12FilePropertyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,7 +603,7 @@ class FileProperty(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<FileProperty>': the list of FileProperty, which
 #  'QList[FileProperty]' gives. It is made here, so that there is one as soon
 #  as there can be a FileProperty.
-QList.createKind(
+QList.createSpecialization(
     FileProperty, 'value',
     make='ritual_list_make_FileProperty',
     add='ritual_list_add_FileProperty',

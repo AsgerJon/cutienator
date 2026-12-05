@@ -845,3 +845,77 @@ void ritual_set_25QQmlTreeModelToTableModel23m_signalAggregatorStack(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_table_model)
+
+//  reads the data member QList<TreeItem> QQmlTreeModelToTableModel::m_items
+extern "C" Q_DECL_EXPORT
+QList<QQmlTreeModelToTableModel::TreeItem> *ritual_get_25QQmlTreeModelToTableModel7m_items(
+    QQmlTreeModelToTableModel *self) {
+  return &self->m_items;
+}
+
+//  writes the data member QList<TreeItem> QQmlTreeModelToTableModel::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel7m_items(
+    QQmlTreeModelToTableModel *self,
+    const QList<QQmlTreeModelToTableModel::TreeItem> *value) {
+  self->m_items = *value;
+}
+
+//  reads the data member QSet<QPersistentModelIndex>
+//      QQmlTreeModelToTableModel::m_expandedItems
+extern "C" Q_DECL_EXPORT
+QSet<QPersistentModelIndex> *ritual_get_25QQmlTreeModelToTableModel15m_expandedItems(
+    QQmlTreeModelToTableModel *self) {
+  return &self->m_expandedItems;
+}
+
+//  writes the data member QSet<QPersistentModelIndex>
+//      QQmlTreeModelToTableModel::m_expandedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel15m_expandedItems(
+    QQmlTreeModelToTableModel *self,
+    const QSet<QPersistentModelIndex> *value) {
+  self->m_expandedItems = *value;
+}
+
+//  reads the data member QList<TreeItem>
+//      QQmlTreeModelToTableModel::m_itemsToExpand
+extern "C" Q_DECL_EXPORT
+QList<QQmlTreeModelToTableModel::TreeItem> *ritual_get_25QQmlTreeModelToTableModel15m_itemsToExpand(
+    QQmlTreeModelToTableModel *self) {
+  return &self->m_itemsToExpand;
+}
+
+//  writes the data member QList<TreeItem>
+//      QQmlTreeModelToTableModel::m_itemsToExpand
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel15m_itemsToExpand(
+    QQmlTreeModelToTableModel *self,
+    const QList<QQmlTreeModelToTableModel::TreeItem> *value) {
+  self->m_itemsToExpand = *value;
+}
+
+//  reads the data member QList<DataChangedParams>
+//      QQmlTreeModelToTableModel::m_queuedDataChanged
+extern "C" Q_DECL_EXPORT
+QList<QQmlTreeModelToTableModel::DataChangedParams> *ritual_get_25QQmlTreeModelToTableModel19m_queuedDataChanged(
+    QQmlTreeModelToTableModel *self) {
+  return &self->m_queuedDataChanged;
+}
+
+//  writes the data member QList<DataChangedParams>
+//      QQmlTreeModelToTableModel::m_queuedDataChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel19m_queuedDataChanged(
+    QQmlTreeModelToTableModel *self,
+    const QList<QQmlTreeModelToTableModel::DataChangedParams> *value) {
+  self->m_queuedDataChanged = *value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)

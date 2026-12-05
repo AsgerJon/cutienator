@@ -196,7 +196,8 @@ class ProxyReplicaInfo(CuteMixin, metaclass=MetaCute):
     """
     #  ProxyReplicaInfo::ProxyReplicaInfo()
     self._noteCreation(ProxyReplicaInfo, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN16ProxyReplicaInfoC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN16ProxyReplicaInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ProxyReplicaInfo) -> None:
@@ -217,7 +218,8 @@ class ProxyReplicaInfo(CuteMixin, metaclass=MetaCute):
     #  ProxyReplicaInfo::ProxyReplicaInfo(const ProxyReplicaInfo &other)
     self._noteCreation(ProxyReplicaInfo, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN16ProxyReplicaInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,10 +242,10 @@ class ProxyReplicaInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<QString, ProxyReplicaInfo *>': the QHash from text to
-#  ProxyReplicaInfo, which 'QHash[str, ProxyReplicaInfo]' gives. It is
-#  completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, ProxyReplicaInfo *>', which 'QHash[str,
+#  ProxyReplicaInfo]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QHash.createSpecialization(
     str, ProxyReplicaInfo, 'address',
     make='ritual_map_make_QHash_QString_ProxyReplicaInfo_ptr',
     put='ritual_map_put_QHash_QString_ProxyReplicaInfo_ptr',

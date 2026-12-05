@@ -512,7 +512,8 @@ class QPaintEngineEx(QPaintEngine):
     """
     #  QPaintEngineEx::QPaintEngineEx()
     self._noteCreation(QPaintEngineEx, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QPaintEngineExC1Ev'))
+        'QtGui', 'ritual_ZN14QPaintEngineExC1Ev',
+    ))
 
   @overload(QPaintEngineExPrivate)
   def __init__(self, data: QPaintEngineExPrivate) -> None:
@@ -533,7 +534,8 @@ class QPaintEngineEx(QPaintEngine):
     #  QPaintEngineEx::QPaintEngineEx(QPaintEngineExPrivate &data)
     self._noteCreation(QPaintEngineEx, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QPaintEngineExC1ER21QPaintEngineExPrivate',
-        self._addressOf(data)))
+        self._addressOf(data),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

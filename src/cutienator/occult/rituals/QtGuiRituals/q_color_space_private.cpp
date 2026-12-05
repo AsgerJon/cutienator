@@ -1069,3 +1069,31 @@ void ritual_set_18QColorSpacePrivate10iccProfile(
     const QByteArray *value) {
   self->iccProfile = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QColorSpacePrivate::equals(const QColorSpacePrivate *other) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK18QColorSpacePrivate6equalsEPKS_(
+    const QColorSpacePrivate *self,
+    const QColorSpacePrivate *other) {
+  return self->equals(other);
+}
+
+//  void QColorSpacePrivate::setToXyzMatrix()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QColorSpacePrivate14setToXyzMatrixEv(
+    QColorSpacePrivate *self) {
+  self->setToXyzMatrix();
+}
+
+//  QColorTransform QColorSpacePrivate::transformationToColorSpace(const
+//      QColorSpacePrivate *out) const
+extern "C" Q_DECL_EXPORT
+QColorTransform *ritual_ZNK18QColorSpacePrivate26transformationToColorSpaceEPKS_(
+    const QColorSpacePrivate *self,
+    const QColorSpacePrivate *out) {
+  return new QColorTransform(self->transformationToColorSpace(out));
+}

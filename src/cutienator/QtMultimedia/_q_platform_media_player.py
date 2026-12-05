@@ -1168,7 +1168,8 @@ class QPlatformMediaPlayer(CuteMixin, metaclass=MetaCute):
     #  QPlatformMediaPlayer::QPlatformMediaPlayer(QMediaPlayer *parent)
     self._noteCreation(QPlatformMediaPlayer, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN20QPlatformMediaPlayerC1EP12QMediaPlayer',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

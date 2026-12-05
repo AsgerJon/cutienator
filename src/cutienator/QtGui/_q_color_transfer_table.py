@@ -373,7 +373,8 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
     #      QColorTransferTable &t2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK19QColorTransferTableS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(t2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(t2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -404,7 +405,8 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
     #      QColorTransferTable &t2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK19QColorTransferTableS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(t2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(t2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -431,7 +433,8 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransferTable::QColorTransferTable()
     self._noteCreation(QColorTransferTable, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QColorTransferTableC1Ev'))
+        'QtGui', 'ritual_ZN19QColorTransferTableC1Ev',
+    ))
 
   @overload(int, QList['quint8'])
   @overload(int, QList['quint8'], Type)
@@ -468,7 +471,8 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
     #      QList<uint8_t> &table, Type type)
     self._noteCreation(QColorTransferTable, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QColorTransferTableC1EjRK5QListIhENS_4TypeE',
-        size, self._valueOf(table), type.value))
+        size, self._valueOf(table), type.value,
+    ))
 
   @overload(int, QList['quint16'])
   @overload(int, QList['quint16'], Type)
@@ -505,7 +509,8 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
     #      QList<uint16_t> &table, Type type)
     self._noteCreation(QColorTransferTable, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QColorTransferTableC1EjRK5QListItENS_4TypeE',
-        size, self._valueOf(table), type.value))
+        size, self._valueOf(table), type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColorTransferTable) -> None:
@@ -528,7 +533,8 @@ class QColorTransferTable(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QColorTransferTable, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QColorTransferTableC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,6 +17,30 @@
     "ritual_get_23QQmlJSMetaSignalHandler11isMultiline": ["bool", "address"],
     "ritual_set_23QQmlJSMetaSignalHandler11isMultiline": [
       "nothing", "address", "bool"
+    ],
+    "ritual_map_make_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "address"
+    ],
+    "ritual_map_put_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler": [
+      "nothing", "address"
     ]
   }
 }

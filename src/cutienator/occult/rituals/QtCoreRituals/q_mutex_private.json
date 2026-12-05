@@ -17,6 +17,10 @@
     "ritual_get_13QMutexPrivate16possiblyUnlocked": ["address", "address"],
     "ritual_set_13QMutexPrivate16possiblyUnlocked": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13QMutexPrivate4waitE14QDeadlineTimer": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN13QMutexPrivate6wakeUpEv": ["nothing", "address"]
   }
 }

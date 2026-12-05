@@ -110,7 +110,8 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickGraphicsConfiguration27preferredInstanceExtension'
-        'sEv')
+        'sEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -563,7 +564,8 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     #      &config)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_Zls6QDebugRK27QQuickGraphicsConfiguration',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -592,7 +594,8 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGraphicsConfiguration::QQuickGraphicsConfiguration()
     self._noteCreation(QQuickGraphicsConfiguration, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN27QQuickGraphicsConfigurationC1Ev'))
+        'QtQuick', 'ritual_ZN27QQuickGraphicsConfigurationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickGraphicsConfiguration) -> None:
@@ -615,7 +618,8 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
     #      QQuickGraphicsConfiguration &other)
     self._noteCreation(QQuickGraphicsConfiguration, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN27QQuickGraphicsConfigurationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

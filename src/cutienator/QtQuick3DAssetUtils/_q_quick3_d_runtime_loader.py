@@ -166,7 +166,8 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
     #  QString QQuick3DRuntimeLoader::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN21QQuick3DRuntimeLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def supportedExtensions() -> QStringList:
@@ -185,7 +186,8 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
     #  QStringList QQuick3DRuntimeLoader::supportedExtensions()
     address = Rituals.callFrom(
         'QtQuick3DAssetUtils',
-        'ritual_ZN21QQuick3DRuntimeLoader19supportedExtensionsEv')
+        'ritual_ZN21QQuick3DRuntimeLoader19supportedExtensionsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -206,7 +208,8 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
     #  QList<QMimeType> QQuick3DRuntimeLoader::supportedMimeTypes()
     address = Rituals.callFrom(
         'QtQuick3DAssetUtils',
-        'ritual_ZN21QQuick3DRuntimeLoader18supportedMimeTypesEv')
+        'ritual_ZN21QQuick3DRuntimeLoader18supportedMimeTypesEv',
+    )
     from ..QtCore import QMimeType
     return QList[QMimeType]._cuteOwning(address)
 
@@ -721,7 +724,8 @@ class QQuick3DRuntimeLoader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DRuntimeLoader, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils',
         'ritual_ZN21QQuick3DRuntimeLoaderC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

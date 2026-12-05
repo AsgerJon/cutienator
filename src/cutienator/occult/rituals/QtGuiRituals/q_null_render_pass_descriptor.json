@@ -33,6 +33,9 @@
     ],
     "ritual_drop_QNullRenderPassDescriptor__QVector_quint32": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK25QNullRenderPassDescriptor16serializedFormatEv": [
+      "address", "address"
     ]
   }
 }

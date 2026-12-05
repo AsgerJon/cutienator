@@ -254,7 +254,8 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMutexPrivate::QMutexPrivate()
     self._noteCreation(QMutexPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QMutexPrivateC1Ev'))
+        'QtCore', 'ritual_ZN13QMutexPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMutexPrivate) -> None:
@@ -273,7 +274,8 @@ class QMutexPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMutexPrivate::QMutexPrivate(const QMutexPrivate &other)
     self._noteCreation(QMutexPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QMutexPrivateC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QMutexPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

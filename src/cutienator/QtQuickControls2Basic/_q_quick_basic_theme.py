@@ -95,7 +95,8 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Basic',
         'ritual_ZN16QQuickBasicTheme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
 
   @staticmethod
   def updateTheme() -> None:
@@ -107,7 +108,8 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
     #  void QQuickBasicTheme::updateTheme()
     Rituals.callFrom(
         'QtQuickControls2Basic',
-        'ritual_ZN16QQuickBasicTheme11updateThemeEv')
+        'ritual_ZN16QQuickBasicTheme11updateThemeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,7 +175,8 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickBasicTheme::QQuickBasicTheme()
     self._noteCreation(QQuickBasicTheme, lambda: Rituals.callFrom(
-        'QtQuickControls2Basic', 'ritual_ZN16QQuickBasicThemeC1Ev'))
+        'QtQuickControls2Basic', 'ritual_ZN16QQuickBasicThemeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickBasicTheme) -> None:
@@ -194,7 +197,8 @@ class QQuickBasicTheme(CuteMixin, metaclass=MetaCute):
     #  QQuickBasicTheme::QQuickBasicTheme(const QQuickBasicTheme &other)
     self._noteCreation(QQuickBasicTheme, lambda: Rituals.callFrom(
         'QtQuickControls2Basic', 'ritual_ZN16QQuickBasicThemeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -158,7 +158,8 @@ class QQuickDragHandler(QQuickMultiPointHandler):
     #  QString QQuickDragHandler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickDragHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -497,7 +498,8 @@ class QQuickDragHandler(QQuickMultiPointHandler):
     #  QQuickDragHandler::QQuickDragHandler(QQuickItem *parent)
     self._noteCreation(QQuickDragHandler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickDragHandlerC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -761,7 +763,7 @@ class QQuickDragHandler(QQuickMultiPointHandler):
 #  Qt's 'QList<QQuickDragHandler *>': the list of QQuickDragHandler, which
 #  'QList[QQuickDragHandler]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickDragHandler.
-QList.createKind(
+QList.createSpecialization(
     QQuickDragHandler, 'address',
     make='ritual_list_make_QQuickDragHandler_ptr',
     add='ritual_list_add_QQuickDragHandler_ptr',

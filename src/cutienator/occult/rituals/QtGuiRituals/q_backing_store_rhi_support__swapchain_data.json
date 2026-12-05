@@ -26,6 +26,9 @@
     ],
     "ritual_set_23QBackingStoreRhiSupport13SwapchainData13windowWatcher": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN23QBackingStoreRhiSupport13SwapchainDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -148,7 +148,8 @@ class QDataWidgetMapper(QObject):
     #  QString QDataWidgetMapper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QDataWidgetMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,7 +597,8 @@ class QDataWidgetMapper(QObject):
     #  QDataWidgetMapper::QDataWidgetMapper(QObject *parent)
     self._noteCreation(QDataWidgetMapper, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QDataWidgetMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

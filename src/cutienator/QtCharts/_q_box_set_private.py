@@ -136,7 +136,8 @@ class QBoxSetPrivate(QObject):
     #  QString QBoxSetPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14QBoxSetPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,8 +457,9 @@ class QBoxSetPrivate(QObject):
     """
     #  QBoxSetPrivate::QBoxSetPrivate(const QString label, QBoxSet *parent)
     self._noteCreation(QBoxSetPrivate, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14QBoxSetPrivateC1E7QStringP7QBoxSet', label,
-        self._addressOf(parent)))
+        'QtCharts', 'ritual_ZN14QBoxSetPrivateC1E7QStringP7QBoxSet',
+        label, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

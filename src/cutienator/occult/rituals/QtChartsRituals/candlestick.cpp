@@ -1644,3 +1644,78 @@ void ritual_set_11Candlestick10m_capsPath(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  QHash<QCandlestickSet *, Candlestick *>: QHash<QCandlestickSet *,
+//      Candlestick *>()
+extern "C" Q_DECL_EXPORT
+QHash<QCandlestickSet *, Candlestick *> *ritual_map_make_QHash_QCandlestickSet_ptr_Candlestick_ptr() {
+  return new QHash<QCandlestickSet *, Candlestick *>();
+}
+
+//  QHash<QCandlestickSet *, Candlestick *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QCandlestickSet_ptr_Candlestick_ptr(
+    QHash<QCandlestickSet *, Candlestick *> *self,
+    QCandlestickSet *key,
+    Candlestick *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QCandlestickSet *, Candlestick *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QCandlestickSet_ptr_Candlestick_ptr(
+    const QHash<QCandlestickSet *, Candlestick *> *self) {
+  return self->size();
+}
+
+//  QHash<QCandlestickSet *, Candlestick *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QCandlestickSet *ritual_map_key_QHash_QCandlestickSet_ptr_Candlestick_ptr(
+    const QHash<QCandlestickSet *, Candlestick *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QCandlestickSet *, Candlestick *>: the value at a place
+extern "C" Q_DECL_EXPORT
+Candlestick *ritual_map_value_QHash_QCandlestickSet_ptr_Candlestick_ptr(
+    const QHash<QCandlestickSet *, Candlestick *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QCandlestickSet *, Candlestick *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QCandlestickSet_ptr_Candlestick_ptr(
+    const QHash<QCandlestickSet *, Candlestick *> *self,
+    QCandlestickSet *key) {
+  return self->contains(key);
+}
+
+//  QHash<QCandlestickSet *, Candlestick *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+Candlestick *ritual_map_get_QHash_QCandlestickSet_ptr_Candlestick_ptr(
+    const QHash<QCandlestickSet *, Candlestick *> *self,
+    QCandlestickSet *key) {
+  return self->value(key);
+}
+
+//  QHash<QCandlestickSet *, Candlestick *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QCandlestickSet_ptr_Candlestick_ptr(
+    QHash<QCandlestickSet *, Candlestick *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

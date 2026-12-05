@@ -215,7 +215,8 @@ class QDesignerActionProviderExtension(CuteMixin, metaclass=MetaCute):
     #  QDesignerActionProviderExtension::QDesignerActionProviderExtension()
     self._noteCreation(
         QDesignerActionProviderExtension, lambda: Rituals.callFrom(
-            'QtDesigner', 'ritual_ZN32QDesignerActionProviderExtensionC1Ev'))
+            'QtDesigner', 'ritual_ZN32QDesignerActionProviderExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

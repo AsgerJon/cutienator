@@ -201,3 +201,47 @@ void ritual_set_16QSSGRenderEffect15TextureProperty9usageType(
     QSSGRenderTextureTypeValue value) {
   self->usageType = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGRenderEffect::TextureProperty>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderEffect::TextureProperty> *ritual_list_make_QSSGRenderEffect__TextureProperty() {
+  return new QList<QSSGRenderEffect::TextureProperty>();
+}
+
+//  void QList<QSSGRenderEffect::TextureProperty>::append(const
+//      QSSGRenderEffect::TextureProperty &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGRenderEffect__TextureProperty(
+    QList<QSSGRenderEffect::TextureProperty> *self,
+    const QSSGRenderEffect::TextureProperty *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGRenderEffect::TextureProperty>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGRenderEffect__TextureProperty(
+    const QList<QSSGRenderEffect::TextureProperty> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderEffect::TextureProperty
+//      &QList<QSSGRenderEffect::TextureProperty>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGRenderEffect::TextureProperty *ritual_list_at_QSSGRenderEffect__TextureProperty(
+    const QList<QSSGRenderEffect::TextureProperty> *self,
+    long long index) {
+  return new QSSGRenderEffect::TextureProperty(self->at(index));
+}
+
+//  QList<QSSGRenderEffect::TextureProperty>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGRenderEffect__TextureProperty(
+    QList<QSSGRenderEffect::TextureProperty> *self) {
+  delete self;
+}

@@ -130,7 +130,8 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation22QAbstractAnimationClip2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,8 +255,9 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
     self._noteCreation(QAbstractAnimationClip, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation22QAbstractAnimationClipC1ERNS_29QAbstract'
-        'AnimationClipPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'AnimationClipPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,7 +329,7 @@ class QAbstractAnimationClip(Qt3DCore.QNode):
 #  Qt3DAnimation::QAbstractAnimationClip, which
 #  'QList[QAbstractAnimationClip]' gives. It is made here, so that there is
 #  one as soon as there can be a Qt3DAnimation::QAbstractAnimationClip.
-QList.createKind(
+QList.createSpecialization(
     QAbstractAnimationClip, 'address',
     make='ritual_list_make_Qt3DAnimation__QAbstractAnimationClip_ptr',
     add='ritual_list_add_Qt3DAnimation__QAbstractAnimationClip_ptr',

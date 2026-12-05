@@ -220,7 +220,8 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN42QDeclarativeGeoServiceProviderRequirements2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -691,7 +692,9 @@ class QDeclarativeGeoServiceProviderRequirements(QObject):
         QDeclarativeGeoServiceProviderRequirements, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN42QDeclarativeGeoServiceProviderRequirementsC1EP7QObj'
-            'ect', self._addressOf(parent, 'QObject')))
+            'ect',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

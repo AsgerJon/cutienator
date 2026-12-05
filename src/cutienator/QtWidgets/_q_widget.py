@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMap, QObject, QSet
+from ..QtCore import Qt, QHash, QList, QMap, QObject, QSet
 from ..QtGui import QPaintDevice, QPalette
 from . import QSizePolicy
 
@@ -263,8 +263,9 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QString QWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN7QWidget2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN7QWidget2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -294,7 +295,8 @@ class QWidget(QObject, QPaintDevice):
     #  void QWidget::setTabOrder(QWidget *a0, QWidget *a1)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN7QWidget11setTabOrderEPS_S0_',
-        CuteMixin._addressOf(first), CuteMixin._addressOf(second))
+        CuteMixin._addressOf(first), CuteMixin._addressOf(second),
+    )
 
   @staticmethod
   def mouseGrabber() -> Optional[QWidget]:
@@ -312,7 +314,8 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QWidget *QWidget::mouseGrabber()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN7QWidget12mouseGrabberEv')
+        'QtWidgets', 'ritual_ZN7QWidget12mouseGrabberEv',
+    )
     return QWidget._cuteAt(address)
 
   @staticmethod
@@ -331,7 +334,8 @@ class QWidget(QObject, QPaintDevice):
     """
     #  QWidget *QWidget::keyboardGrabber()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN7QWidget15keyboardGrabberEv')
+        'QtWidgets', 'ritual_ZN7QWidget15keyboardGrabberEv',
+    )
     return QWidget._cuteAt(address)
 
   @staticmethod
@@ -408,8 +412,10 @@ class QWidget(QObject, QPaintDevice):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN7QWidget21createWindowContainerEP7QWindowPS_6QFlagsIN2Qt1'
-        '0WindowTypeEE', CuteMixin._addressOf(window),
-        CuteMixin._addressOf(parent), flags.value)
+        '0WindowTypeEE',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(parent),
+        flags.value,
+    )
     return QWidget._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4302,7 +4308,8 @@ class QWidget(QObject, QPaintDevice):
     #  QWidget::QWidget(QWidget *parent, Qt::WindowFlags f)
     self._noteCreation(QWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN7QWidgetC1EPS_6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value))
+        self._addressOf(parent), f.value,
+    ))
 
   @overload(QWidgetPrivate, THIS, Qt.WindowFlags)
   @overload(QWidgetPrivate, NoneType, Qt.WindowFlags)
@@ -4337,7 +4344,8 @@ class QWidget(QObject, QPaintDevice):
     self._noteCreation(QWidget, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN7QWidgetC1ER14QWidgetPrivatePS_6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(d), self._addressOf(parent), f.value))
+        self._addressOf(d), self._addressOf(parent), f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -6544,7 +6552,7 @@ class QWidget(QObject, QPaintDevice):
 #  Qt's 'QList<QWidget *>': the list of QWidget, which 'QList[QWidget]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QWidget. Qt has a name of its own for it.
-QWidgetList = QList.createKind(
+QWidgetList = QList.createSpecialization(
     QWidget, 'address',
     name='QWidgetList',
     make='ritual_list_make_QWidget_ptr',
@@ -6558,7 +6566,7 @@ QWidgetList = QList.createKind(
 #  Qt's 'QSet<QWidget *>': the set of QWidget, which 'QSet[QWidget]' gives.
 #  It is made here, so that there is one as soon as there can be a QWidget.
 #  Qt has a name of its own for it.
-QWidgetSet = QSet.createKind(
+QWidgetSet = QSet.createSpecialization(
     QWidget, 'address',
     name='QWidgetSet',
     make='ritual_qset_make_QWidget_ptr',
@@ -6569,10 +6577,43 @@ QWidgetSet = QSet.createKind(
 )
 
 
-#  Qt's 'QMap<int, QWidget *>': the QMap from a number to QWidget, which
-#  'QMap[int, QWidget]' gives. It is completed here, in the file of the class
-#  of its values.
-QMap.createKind(
+#  Qt's 'QHash<QWidget *, QRect>', which 'QHash[QWidget, QRect]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from ..QtCore import QRect
+QHash.createSpecialization(
+    QWidget, QRect, 'value',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QWidget_ptr_QRect',
+    put='ritual_map_put_QHash_QWidget_ptr_QRect',
+    size='ritual_map_size_QHash_QWidget_ptr_QRect',
+    key='ritual_map_key_QHash_QWidget_ptr_QRect',
+    value='ritual_map_value_QHash_QWidget_ptr_QRect',
+    has='ritual_map_has_QHash_QWidget_ptr_QRect',
+    get='ritual_map_get_QHash_QWidget_ptr_QRect',
+    drop='ritual_map_drop_QHash_QWidget_ptr_QRect',
+)
+
+
+#  Qt's 'QHash<QAction *, QWidget *>', which 'QHash[QAction, QWidget]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+from ..QtGui import QAction
+QHash.createSpecialization(
+    QAction, QWidget, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QAction_ptr_QWidget_ptr',
+    put='ritual_map_put_QHash_QAction_ptr_QWidget_ptr',
+    size='ritual_map_size_QHash_QAction_ptr_QWidget_ptr',
+    key='ritual_map_key_QHash_QAction_ptr_QWidget_ptr',
+    value='ritual_map_value_QHash_QAction_ptr_QWidget_ptr',
+    has='ritual_map_has_QHash_QAction_ptr_QWidget_ptr',
+    get='ritual_map_get_QHash_QAction_ptr_QWidget_ptr',
+    drop='ritual_map_drop_QHash_QAction_ptr_QWidget_ptr',
+)
+
+
+#  Qt's 'QMap<int, QWidget *>', which 'QMap[int, QWidget]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QWidget, 'address',
     make='ritual_map_make_QMap_int_QWidget_ptr',
     put='ritual_map_put_QMap_int_QWidget_ptr',
@@ -6582,4 +6623,23 @@ QMap.createKind(
     has='ritual_map_has_QMap_int_QWidget_ptr',
     get='ritual_map_get_QMap_int_QWidget_ptr',
     drop='ritual_map_drop_QMap_int_QWidget_ptr',
+)
+
+
+#  Qt's 'QHash<QWidget *, QPersistentModelIndex>', which 'QHash[QWidget,
+#  QPersistentModelIndex]' gives. It is completed here, in the file of the
+#  class whose rituals it has. Qt has a name of its own for it.
+from ..QtCore import QPersistentModelIndex
+QEditorIndexHash = QHash.createSpecialization(
+    QWidget, QPersistentModelIndex, 'value',
+    keyCrossing='address',
+    name='QEditorIndexHash',
+    make='ritual_map_make_QHash_QWidget_ptr_QPersistentModelIndex',
+    put='ritual_map_put_QHash_QWidget_ptr_QPersistentModelIndex',
+    size='ritual_map_size_QHash_QWidget_ptr_QPersistentModelIndex',
+    key='ritual_map_key_QHash_QWidget_ptr_QPersistentModelIndex',
+    value='ritual_map_value_QHash_QWidget_ptr_QPersistentModelIndex',
+    has='ritual_map_has_QHash_QWidget_ptr_QPersistentModelIndex',
+    get='ritual_map_get_QHash_QWidget_ptr_QPersistentModelIndex',
+    drop='ritual_map_drop_QHash_QWidget_ptr_QPersistentModelIndex',
 )

@@ -149,7 +149,8 @@ class QFontDialog(QDialog):
     #  QString QFontDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QFontDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload()
@@ -179,7 +180,8 @@ class QFontDialog(QDialog):
     ok = ctypes.c_bool()
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QFontDialog7getFontEPbP7QWidget',
-        ctypes.addressof(ok), CuteMixin._addressOf(parent))
+        ctypes.addressof(ok), CuteMixin._addressOf(parent),
+    )
     from ..QtGui import QFont
     given = QFont._cuteOwning(address)
     return given, ok.value
@@ -235,9 +237,10 @@ class QFontDialog(QDialog):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QFontDialog7getFontEPbRK5QFontP7QWidgetRK7QString6QFlag'
-        'sINS_16FontDialogOptionEE', ctypes.addressof(ok),
-        CuteMixin._valueOf(initial), CuteMixin._addressOf(parent), title,
-        options.value)
+        'sINS_16FontDialogOptionEE',
+        ctypes.addressof(ok), CuteMixin._valueOf(initial),
+        CuteMixin._addressOf(parent), title, options.value,
+    )
     from ..QtGui import QFont
     given = QFont._cuteOwning(address)
     return given, ok.value
@@ -475,7 +478,8 @@ class QFontDialog(QDialog):
     #  QFontDialog::QFontDialog(QWidget *parent)
     self._noteCreation(QFontDialog, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QFontDialogC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QFont)
   @overload(QFont, QWidget)
@@ -504,7 +508,8 @@ class QFontDialog(QDialog):
     #  QFontDialog::QFontDialog(const QFont &initial, QWidget *parent)
     self._noteCreation(QFontDialog, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QFontDialogC1ERK5QFontP7QWidget',
-        self._valueOf(initial), self._addressOf(parent)))
+        self._valueOf(initial), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

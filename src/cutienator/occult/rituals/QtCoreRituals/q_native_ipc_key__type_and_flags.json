@@ -28,6 +28,7 @@
     ],
     "ritual_set_13QNativeIpcKey12TypeAndFlags9reserved2": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN13QNativeIpcKey12TypeAndFlagsD1Ev": ["nothing", "address"]
   }
 }

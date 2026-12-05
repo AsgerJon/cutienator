@@ -245,3 +245,81 @@ QQmlValueTypeProvider *ritual_ZN21QQmlValueTypeProviderC1ERKS_(
     const QQmlValueTypeProvider *other) {
   return new QQmlValueTypeProvider(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQml/qjsvalue.h>
+#include <QtCore/qstring.h>
+
+//  bool QQmlValueTypeProvider::populateValueType(QMetaType targetMetaType,
+//      void *target, const QV4::Value &source, QV4::ExecutionEngine *engine)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvRKN3QV45ValueEPNS2_15ExecutionEngineE(
+    const QMetaType *targetMetaType,
+    void *target,
+    const QV4::Value *source,
+    QV4::ExecutionEngine *engine) {
+  return QQmlValueTypeProvider::populateValueType(
+      *targetMetaType,
+      target,
+      *source,
+      engine);
+}
+
+//  bool QQmlValueTypeProvider::populateValueType(QMetaType targetMetaType,
+//      void *target, QMetaType sourceMetaType, void *source,
+//      QV4::ExecutionEngine *engine)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvS0_S1_PN3QV415ExecutionEngineE(
+    const QMetaType *targetMetaType,
+    void *target,
+    const QMetaType *sourceMetaType,
+    void *source,
+    QV4::ExecutionEngine *engine) {
+  return QQmlValueTypeProvider::populateValueType(
+      *targetMetaType,
+      target,
+      *sourceMetaType,
+      source,
+      engine);
+}
+
+//  QVariant QQmlValueTypeProvider::createValueType(const QJSValue &a0,
+//      QMetaType a1)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QJSValue9QMetaType(
+    const QJSValue *a0,
+    const QMetaType *a1) {
+  return new QVariant(QQmlValueTypeProvider::createValueType(*a0, *a1));
+}
+
+//  QVariant QQmlValueTypeProvider::createValueType(const QString &a0,
+//      QMetaType a1)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZN21QQmlValueTypeProvider15createValueTypeERK7QString9QMetaType(
+    const QString *a0,
+    const QMetaType *a1) {
+  return new QVariant(QQmlValueTypeProvider::createValueType(*a0, *a1));
+}
+
+//  QVariant QQmlValueTypeProvider::createValueType(const QV4::Value &a0,
+//      QMetaType a1, QV4::ExecutionEngine *a2)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZN21QQmlValueTypeProvider15createValueTypeERKN3QV45ValueE9QMetaTypePNS0_15ExecutionEngineE(
+    const QV4::Value *a0,
+    const QMetaType *a1,
+    QV4::ExecutionEngine *a2) {
+  return new QVariant(QQmlValueTypeProvider::createValueType(*a0, *a1, a2));
+}
+
+//  QVariant QQmlValueTypeProvider::createValueType(const QVariant &a0,
+//      QMetaType a1, QV4::ExecutionEngine *a2)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QVariant9QMetaTypePN3QV415ExecutionEngineE(
+    const QVariant *a0,
+    const QMetaType *a1,
+    QV4::ExecutionEngine *a2) {
+  return new QVariant(QQmlValueTypeProvider::createValueType(*a0, *a1, a2));
+}

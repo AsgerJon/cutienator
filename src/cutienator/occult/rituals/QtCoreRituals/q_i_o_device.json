@@ -140,6 +140,24 @@
     ],
     "ritual_own_ZN9QIODevice8skipDataEx": [
       "long long", "address", "long long"
-    ]
+    ],
+    "ritual_map_make_QHash_QIODevice_ptr_quint32": ["address"],
+    "ritual_map_put_QHash_QIODevice_ptr_quint32": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_map_size_QHash_QIODevice_ptr_quint32": ["long long", "address"],
+    "ritual_map_key_QHash_QIODevice_ptr_quint32": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QIODevice_ptr_quint32": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QIODevice_ptr_quint32": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QIODevice_ptr_quint32": [
+      "unsigned int", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QIODevice_ptr_quint32": ["nothing", "address"]
   }
 }

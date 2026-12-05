@@ -137,7 +137,8 @@ class QQuick3DShaderUtilsBufferInput(QQuick3DShaderUtilsRenderCommand):
     #      *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN30QQuick3DShaderUtilsBufferInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,7 +398,8 @@ class QQuick3DShaderUtilsBufferInput(QQuick3DShaderUtilsRenderCommand):
     #  QQuick3DShaderUtilsBufferInput::QQuick3DShaderUtilsBufferInput()
     self._noteCreation(
         QQuick3DShaderUtilsBufferInput, lambda: Rituals.callFrom(
-            'QtQuick3D', 'ritual_ZN30QQuick3DShaderUtilsBufferInputC1Ev'))
+            'QtQuick3D', 'ritual_ZN30QQuick3DShaderUtilsBufferInputC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

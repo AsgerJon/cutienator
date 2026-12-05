@@ -148,7 +148,8 @@ class QRenderStateForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QRenderStateForeign::QRenderStateForeign()
     self._noteCreation(QRenderStateForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN19QRenderStateForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN19QRenderStateForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRenderStateForeign) -> None:
@@ -171,7 +172,8 @@ class QRenderStateForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QRenderStateForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN19QRenderStateForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

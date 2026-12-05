@@ -45,6 +45,12 @@
     ],
     "ritual_ZN25QQuickIOSCursorFlashTimer14runningChangedEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN25QQuickIOSCursorFlashTimer11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN25QQuickIOSCursorFlashTimer11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

@@ -291,3 +291,16 @@ extern "C" Q_DECL_EXPORT
 QV4::Chunk *ritual_ZN3QV45ChunkC1ERKS0_(const QV4::Chunk *other) {
   return new QV4::Chunk(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QV4::Chunk::sortIntoBins(HeapItem **bins, uint nBins)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV45Chunk12sortIntoBinsEPPNS_8HeapItemEj(
+    QV4::Chunk *self,
+    QV4::HeapItem **bins,
+    uint nBins) {
+  self->sortIntoBins(bins, nBins);
+}

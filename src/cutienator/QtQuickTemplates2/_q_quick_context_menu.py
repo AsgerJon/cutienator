@@ -151,7 +151,8 @@ class QQuickContextMenu(QObject, QQmlParserStatus):
     #  QString QQuickContextMenu::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickContextMenu2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -185,7 +186,8 @@ class QQuickContextMenu(QObject, QQmlParserStatus):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN17QQuickContextMenu21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQuickContextMenu._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +318,8 @@ class QQuickContextMenu(QObject, QQmlParserStatus):
     #  QQuickContextMenu::QQuickContextMenu(QObject *parent)
     self._noteCreation(QQuickContextMenu, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickContextMenuC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

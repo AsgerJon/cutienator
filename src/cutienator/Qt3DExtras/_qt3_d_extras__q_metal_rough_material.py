@@ -135,7 +135,8 @@ class QMetalRoughMaterial(Qt3DRender.QMaterial):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QMetalRoughMaterial2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,7 +486,8 @@ class QMetalRoughMaterial(Qt3DRender.QMaterial):
     self._noteCreation(QMetalRoughMaterial, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QMetalRoughMaterialC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DExtras.QMetalRoughMaterialPrivate'])
   @overload(WAIT['Qt3DExtras.QMetalRoughMaterialPrivate'], Qt3DCore.QNode)
@@ -520,8 +522,9 @@ class QMetalRoughMaterial(Qt3DRender.QMaterial):
     self._noteCreation(QMetalRoughMaterial, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras19QMetalRoughMaterialC1ERNS_26QMetalRoughMate'
-        'rialPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'rialPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -392,7 +392,8 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
     #  QQuickAnimationPropertyUpdater::QQuickAnimationPropertyUpdater()
     self._noteCreation(
         QQuickAnimationPropertyUpdater, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN30QQuickAnimationPropertyUpdaterC1Ev'))
+            'QtQuick', 'ritual_ZN30QQuickAnimationPropertyUpdaterC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuickAnimationPropertyUpdater) -> None:
@@ -417,7 +418,8 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
     self._noteCreation(
         QQuickAnimationPropertyUpdater, lambda: Rituals.callFrom(
             'QtQuick', 'ritual_ZN30QQuickAnimationPropertyUpdaterC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

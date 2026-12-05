@@ -8,6 +8,7 @@
     "ritual_get_14QAnyStringView14QCharContainer2ch": ["address", "address"],
     "ritual_set_14QAnyStringView14QCharContainer2ch": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN14QAnyStringView14QCharContainerD1Ev": ["nothing", "address"]
   }
 }

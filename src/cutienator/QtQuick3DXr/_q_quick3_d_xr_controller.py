@@ -159,7 +159,8 @@ class QQuick3DXrController(QQuick3DNode):
     #  QString QQuick3DXrController::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DXr', 'ritual_ZN20QQuick3DXrController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,7 +559,8 @@ class QQuick3DXrController(QQuick3DNode):
     """
     #  QQuick3DXrController::QQuick3DXrController()
     self._noteCreation(QQuick3DXrController, lambda: Rituals.callFrom(
-        'QtQuick3DXr', 'ritual_ZN20QQuick3DXrControllerC1Ev'))
+        'QtQuick3DXr', 'ritual_ZN20QQuick3DXrControllerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,7 +676,7 @@ class QQuick3DXrController(QQuick3DNode):
 #  Qt's 'QSet<QQuick3DXrController *>': the set of QQuick3DXrController,
 #  which 'QSet[QQuick3DXrController]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuick3DXrController.
-QSet.createKind(
+QSet.createSpecialization(
     QQuick3DXrController, 'address',
     make='ritual_qset_make_QQuick3DXrController_ptr',
     add='ritual_qset_add_QQuick3DXrController_ptr',

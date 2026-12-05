@@ -164,7 +164,8 @@ class QQuickStateOperationPrivate(QObjectPrivate):
     """
     #  QQuickStateOperationPrivate::QQuickStateOperationPrivate()
     self._noteCreation(QQuickStateOperationPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN27QQuickStateOperationPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN27QQuickStateOperationPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

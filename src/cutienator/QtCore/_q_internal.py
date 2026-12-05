@@ -157,7 +157,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QInternal16registerCallbackENS_8CallbackEPFbPPvE',
-        cb.value, callback)
+        cb.value, callback,
+    )
 
   @staticmethod
   @overload(Callback, int)
@@ -184,7 +185,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QInternal18unregisterCallbackENS_8CallbackEPFbPPvE',
-        cb.value, callback)
+        cb.value, callback,
+    )
 
   @staticmethod
   @overload(Callback, object)
@@ -211,7 +213,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     parameters = CuteMixin._memoryOf(parameters, ctypes.c_void_p, True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QInternal17activateCallbacksENS_8CallbackEPPv',
-        cb.value, parameters[0])
+        cb.value, parameters[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,7 +277,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     """
     #  QInternal::QInternal()
     self._noteCreation(QInternal, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QInternalC1Ev'))
+        'QtCore', 'ritual_ZN9QInternalC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QInternal) -> None:
@@ -293,7 +297,8 @@ class QInternal(CuteMixin, metaclass=MetaCute):
     """
     #  QInternal::QInternal(const QInternal &other)
     self._noteCreation(QInternal, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QInternalC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QInternalC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

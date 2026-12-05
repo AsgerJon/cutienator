@@ -856,7 +856,8 @@ class QAlphaPaintEnginePrivate(QPaintEnginePrivate):
     """
     #  QAlphaPaintEnginePrivate::QAlphaPaintEnginePrivate()
     self._noteCreation(QAlphaPaintEnginePrivate, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN24QAlphaPaintEnginePrivateC1Ev'))
+        'QtPrintSupport', 'ritual_ZN24QAlphaPaintEnginePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAlphaPaintEnginePrivate) -> None:
@@ -879,7 +880,8 @@ class QAlphaPaintEnginePrivate(QPaintEnginePrivate):
     #      QAlphaPaintEnginePrivate &other)
     self._noteCreation(QAlphaPaintEnginePrivate, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN24QAlphaPaintEnginePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -340,3 +340,26 @@ void ritual_set_16QQmlGrpcMetadata13m_variantdata(
     const QMap<QString, QVariant> *value) {
   self->m_variantdata = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QMultiHash<QByteArray, QByteArray>
+//      QQmlGrpcMetadata::m_metadata
+extern "C" Q_DECL_EXPORT
+QMultiHash<QByteArray, QByteArray> *ritual_get_16QQmlGrpcMetadata10m_metadata(
+    QQmlGrpcMetadata *self) {
+  return &self->m_metadata;
+}
+
+//  writes the data member QMultiHash<QByteArray, QByteArray>
+//      QQmlGrpcMetadata::m_metadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlGrpcMetadata10m_metadata(
+    QQmlGrpcMetadata *self,
+    const QMultiHash<QByteArray, QByteArray> *value) {
+  self->m_metadata = *value;
+}

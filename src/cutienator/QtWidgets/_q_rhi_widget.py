@@ -170,7 +170,8 @@ class QRhiWidget(QWidget):
     #  QString QRhiWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QRhiWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -673,7 +674,8 @@ class QRhiWidget(QWidget):
     self._noteCreation(QRhiWidget, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN10QRhiWidgetC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), f.value))
+        self._addressOf(parent), f.value,
+    ))
 
   @overload(QRhiWidgetPrivate)
   @overload(QRhiWidgetPrivate, QWidget)
@@ -713,8 +715,9 @@ class QRhiWidget(QWidget):
     self._noteCreation(QRhiWidget, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN10QRhiWidgetC1ER17QRhiWidgetPrivateP7QWidget6QFlagsIN2Qt1'
-        '0WindowTypeEE', self._addressOf(dd), self._addressOf(parent),
-        f.value))
+        '0WindowTypeEE',
+        self._addressOf(dd), self._addressOf(parent), f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

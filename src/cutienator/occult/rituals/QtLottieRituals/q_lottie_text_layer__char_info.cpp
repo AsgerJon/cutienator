@@ -43,3 +43,14 @@ void ritual_set_16QLottieTextLayer8CharInfo9glyphPath(
     const QPainterPath *value) {
   self->glyphPath = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QLottieTextLayer::CharInfo::~CharInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QLottieTextLayer8CharInfoD1Ev(
+    QLottieTextLayer::CharInfo *self) {
+  delete self;
+}

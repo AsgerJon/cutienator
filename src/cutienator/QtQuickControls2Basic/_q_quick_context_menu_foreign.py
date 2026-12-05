@@ -149,7 +149,8 @@ class QQuickContextMenuForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickContextMenuForeign::QQuickContextMenuForeign()
     self._noteCreation(QQuickContextMenuForeign, lambda: Rituals.callFrom(
-        'QtQuickControls2Basic', 'ritual_ZN24QQuickContextMenuForeignC1Ev'))
+        'QtQuickControls2Basic', 'ritual_ZN24QQuickContextMenuForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickContextMenuForeign) -> None:
@@ -172,7 +173,9 @@ class QQuickContextMenuForeign(CuteMixin, metaclass=MetaCute):
     #      QQuickContextMenuForeign &other)
     self._noteCreation(QQuickContextMenuForeign, lambda: Rituals.callFrom(
         'QtQuickControls2Basic',
-        'ritual_ZN24QQuickContextMenuForeignC1ERKS_', self._valueOf(other)))
+        'ritual_ZN24QQuickContextMenuForeignC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

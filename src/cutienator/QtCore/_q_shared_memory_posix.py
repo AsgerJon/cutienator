@@ -99,7 +99,8 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QSharedMemoryPosix8supportsEN13QNativeIpcKey4TypeE',
-        type.value)
+        type.value,
+    )
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -111,7 +112,8 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSharedMemoryPosix::runtimeSupportCheck()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QSharedMemoryPosix19runtimeSupportCheckEv')
+        'QtCore', 'ritual_ZN18QSharedMemoryPosix19runtimeSupportCheckEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,7 +205,8 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
     """
     #  QSharedMemoryPosix::QSharedMemoryPosix()
     self._noteCreation(QSharedMemoryPosix, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QSharedMemoryPosixC1Ev'))
+        'QtCore', 'ritual_ZN18QSharedMemoryPosixC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSharedMemoryPosix) -> None:
@@ -226,7 +229,8 @@ class QSharedMemoryPosix(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSharedMemoryPosix, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QSharedMemoryPosixC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

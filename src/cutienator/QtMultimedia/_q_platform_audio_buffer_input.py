@@ -132,7 +132,8 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
     #      int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN25QPlatformAudioBufferInput2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,7 +375,8 @@ class QPlatformAudioBufferInput(QAudioBufferSource):
     self._noteCreation(QPlatformAudioBufferInput, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN25QPlatformAudioBufferInputC1ERK12QAudioFormat',
-        self._valueOf(format)))
+        self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

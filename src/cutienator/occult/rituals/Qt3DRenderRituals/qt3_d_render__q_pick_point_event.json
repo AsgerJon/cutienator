@@ -28,6 +28,13 @@
     "ritual_method_list_Qt3DRender_QPickPointEvent": ["address"],
     "ritual_ZNK10Qt3DRender15QPickPointEvent10pointIndexEv": [
       "unsigned int", "address"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender15QPickPointEvent11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN10Qt3DRender15QPickPointEvent11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender15QPickPointEventD1Ev": ["nothing", "address"]
   }
 }

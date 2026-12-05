@@ -375,7 +375,8 @@ class QLottieRect(QLottieShape):
     """
     #  QLottieRect::QLottieRect(const QLottieRect &other)
     self._noteCreation(QLottieRect, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN11QLottieRectC1ERKS_', self._valueOf(other)))
+        'QtLottie', 'ritual_ZN11QLottieRectC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(QLottieBase)
@@ -397,7 +398,8 @@ class QLottieRect(QLottieShape):
     #  QLottieRect::QLottieRect(QLottieBase *parent)
     self._noteCreation(QLottieRect, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN11QLottieRectC1EP11QLottieBase',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

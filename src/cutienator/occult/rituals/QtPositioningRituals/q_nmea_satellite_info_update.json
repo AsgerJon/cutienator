@@ -59,6 +59,12 @@
     "ritual_get_24QNmeaSatelliteInfoUpdate3gsv": ["address", "address"],
     "ritual_set_24QNmeaSatelliteInfoUpdate3gsv": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QNmeaSatelliteInfoUpdate12m_satellites": [
+      "address", "address"
+    ],
+    "ritual_set_24QNmeaSatelliteInfoUpdate12m_satellites": [
+      "nothing", "address", "address"
     ]
   }
 }

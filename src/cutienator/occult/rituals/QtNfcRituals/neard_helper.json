@@ -20,6 +20,19 @@
     ],
     "ritual_ZN11NeardHelper17interfacesRemovedERK15QDBusObjectPathRK5QListI7QStringE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN11NeardHelper11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN11NeardHelper11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN11NeardHelper15interfacesAddedERK15QDBusObjectPath4QMapI7QStringS3_IS4_8QVariantEE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_get_11NeardHelper19m_dbusObjectManager": ["address", "address"],
+    "ritual_set_11NeardHelper19m_dbusObjectManager": [
+      "nothing", "address", "address"
     ]
   }
 }

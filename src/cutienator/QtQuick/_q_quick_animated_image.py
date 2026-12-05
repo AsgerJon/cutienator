@@ -157,7 +157,8 @@ class QQuickAnimatedImage(QQuickImage):
     #  QString QQuickAnimatedImage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickAnimatedImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -464,7 +465,8 @@ class QQuickAnimatedImage(QQuickImage):
     #  QQuickAnimatedImage::QQuickAnimatedImage(QQuickItem *parent)
     self._noteCreation(QQuickAnimatedImage, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickAnimatedImageC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

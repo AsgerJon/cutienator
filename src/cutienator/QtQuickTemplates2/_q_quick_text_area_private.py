@@ -555,7 +555,8 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
       self._noteCreation(
           QQuickTextAreaPrivate.ExtraData, lambda: Rituals.callFrom(
               'QtQuickTemplates2',
-              'ritual_ZN21QQuickTextAreaPrivate9ExtraDataC1Ev'))
+              'ritual_ZN21QQuickTextAreaPrivate9ExtraDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextAreaPrivate.ExtraData) -> None:
@@ -581,7 +582,8 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
           QQuickTextAreaPrivate.ExtraData, lambda: Rituals.callFrom(
               'QtQuickTemplates2',
               'ritual_ZN21QQuickTextAreaPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -636,7 +638,8 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickTextAreaPrivate3getEP14QQuickTextArea',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     return QQuickTextAreaPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

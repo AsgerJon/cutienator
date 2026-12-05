@@ -171,7 +171,9 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QOpenGLFunctions13isInitializedEPK23QOpenGLFunctionsPri'
-        'vate', CuteMixin._addressOf(d))
+        'vate',
+        CuteMixin._addressOf(d),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +321,8 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLFunctions::QOpenGLFunctions()
     self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QOpenGLFunctionsC1Ev'))
+        'QtGui', 'ritual_ZN16QOpenGLFunctionsC1Ev',
+    ))
 
   @overload(QOpenGLContext)
   @overload(NoneType)
@@ -342,7 +345,8 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
     #  QOpenGLFunctions::QOpenGLFunctions(QOpenGLContext *context)
     self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QOpenGLFunctionsC1EP14QOpenGLContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLFunctions) -> None:
@@ -363,7 +367,8 @@ class QOpenGLFunctions(CuteMixin, metaclass=MetaCute):
     #  QOpenGLFunctions::QOpenGLFunctions(const QOpenGLFunctions &other)
     self._noteCreation(QOpenGLFunctions, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QOpenGLFunctionsC1ERKS_',
-        self._valueOf(other, 'QOpenGLFunctions')))
+        self._valueOf(other, 'QOpenGLFunctions'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

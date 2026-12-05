@@ -354,7 +354,8 @@ class QSpirvCompiler(CuteMixin, metaclass=MetaCute):
     """
     #  QSpirvCompiler::QSpirvCompiler()
     self._noteCreation(QSpirvCompiler, lambda: Rituals.callFrom(
-        'QtShaderTools', 'ritual_ZN14QSpirvCompilerC1Ev'))
+        'QtShaderTools', 'ritual_ZN14QSpirvCompilerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

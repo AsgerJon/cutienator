@@ -251,7 +251,8 @@ class IdentifierExpression(QQmlJS.AST.LeftHandSideExpression):
     self._noteCreation(IdentifierExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST20IdentifierExpressionC1E11QStringView',
-        self._addressOf(pool), n))
+        self._addressOf(pool), n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

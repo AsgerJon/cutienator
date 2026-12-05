@@ -305,7 +305,8 @@ class RegisterCompositeSingletonType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         RegisterCompositeSingletonType, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN11QQmlPrivate30RegisterCompositeSingletonTypeC1Ev'))
+            'ritual_ZN11QQmlPrivate30RegisterCompositeSingletonTypeC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: RegisterCompositeSingletonType) -> None:
@@ -333,7 +334,8 @@ class RegisterCompositeSingletonType(CuteMixin, metaclass=MetaCute):
         RegisterCompositeSingletonType, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN11QQmlPrivate30RegisterCompositeSingletonTypeC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

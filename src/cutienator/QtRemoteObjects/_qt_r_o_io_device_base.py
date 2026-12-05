@@ -14,7 +14,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QSet
+from ..QtCore import QHash, QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -136,7 +136,8 @@ class QtROIoDeviceBase(QObject):
     #  QString QtROIoDeviceBase::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN16QtROIoDeviceBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,7 +363,8 @@ class QtROIoDeviceBase(QObject):
     #  QtROIoDeviceBase::QtROIoDeviceBase(QObject *parent)
     self._noteCreation(QtROIoDeviceBase, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN16QtROIoDeviceBaseC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QtROIoDeviceBasePrivate, QObject)
   @overload(QtROIoDeviceBasePrivate, NoneType)
@@ -395,7 +397,8 @@ class QtROIoDeviceBase(QObject):
     self._noteCreation(QtROIoDeviceBase, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN16QtROIoDeviceBaseC1ER23QtROIoDeviceBasePrivateP7QObject',
-        self._addressOf(dptr), self._addressOf(parent, 'QObject')))
+        self._addressOf(dptr), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,7 +588,7 @@ class QtROIoDeviceBase(QObject):
 #  Qt's 'QSet<QtROIoDeviceBase *>': the set of QtROIoDeviceBase, which
 #  'QSet[QtROIoDeviceBase]' gives. It is made here, so that there is one as
 #  soon as there can be a QtROIoDeviceBase.
-QSet.createKind(
+QSet.createSpecialization(
     QtROIoDeviceBase, 'address',
     make='ritual_qset_make_QtROIoDeviceBase_ptr',
     add='ritual_qset_add_QtROIoDeviceBase_ptr',
@@ -598,11 +601,29 @@ QSet.createKind(
 #  Qt's 'QList<QtROIoDeviceBase *>': the list of QtROIoDeviceBase, which
 #  'QList[QtROIoDeviceBase]' gives. It is made here, so that there is one as
 #  soon as there can be a QtROIoDeviceBase.
-QList.createKind(
+QList.createSpecialization(
     QtROIoDeviceBase, 'address',
     make='ritual_list_make_QtROIoDeviceBase_ptr',
     add='ritual_list_add_QtROIoDeviceBase_ptr',
     size='ritual_list_size_QtROIoDeviceBase_ptr',
     at='ritual_list_at_QtROIoDeviceBase_ptr',
     drop='ritual_list_drop_QtROIoDeviceBase_ptr',
+)
+
+
+#  Qt's 'QHash<QtROIoDeviceBase *, QUrl>', which 'QHash[QtROIoDeviceBase,
+#  QUrl]' gives. It is completed here, in the file of the class whose rituals
+#  it has.
+from ..QtCore import QUrl
+QHash.createSpecialization(
+    QtROIoDeviceBase, QUrl, 'value',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QtROIoDeviceBase_ptr_QUrl',
+    put='ritual_map_put_QHash_QtROIoDeviceBase_ptr_QUrl',
+    size='ritual_map_size_QHash_QtROIoDeviceBase_ptr_QUrl',
+    key='ritual_map_key_QHash_QtROIoDeviceBase_ptr_QUrl',
+    value='ritual_map_value_QHash_QtROIoDeviceBase_ptr_QUrl',
+    has='ritual_map_has_QHash_QtROIoDeviceBase_ptr_QUrl',
+    get='ritual_map_get_QHash_QtROIoDeviceBase_ptr_QUrl',
+    drop='ritual_map_drop_QHash_QtROIoDeviceBase_ptr_QUrl',
 )

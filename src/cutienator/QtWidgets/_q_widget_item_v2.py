@@ -388,7 +388,8 @@ class QWidgetItemV2(QWidgetItem):
     #  QWidgetItemV2::QWidgetItemV2(QWidget *widget)
     self._noteCreation(QWidgetItemV2, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QWidgetItemV2C1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

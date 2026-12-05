@@ -153,7 +153,8 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     #      *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN29QGeoTiledMappingManagerEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,7 +536,8 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
         QGeoTiledMappingManagerEngine, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN29QGeoTiledMappingManagerEngineC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

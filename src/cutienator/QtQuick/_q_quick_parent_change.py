@@ -138,7 +138,8 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
     #  QString QQuickParentChange::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickParentChange2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,7 +651,8 @@ class QQuickParentChange(QQuickStateOperation, QQuickStateActionEvent):
     #  QQuickParentChange::QQuickParentChange(QObject *parent)
     self._noteCreation(QQuickParentChange, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickParentChangeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

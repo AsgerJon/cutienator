@@ -1050,7 +1050,8 @@ class QGraphicsGridLayout(QGraphicsLayout):
     self._noteCreation(QGraphicsGridLayout, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QGraphicsGridLayoutC1EP19QGraphicsLayoutItem',
-        self._addressOf(parent, 'QGraphicsLayoutItem')))
+        self._addressOf(parent, 'QGraphicsLayoutItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

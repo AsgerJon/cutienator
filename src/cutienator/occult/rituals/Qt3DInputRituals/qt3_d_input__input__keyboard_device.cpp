@@ -602,3 +602,24 @@ void ritual_set_9Qt3DInput5Input14KeyboardDevice18m_currentFocusItem(
     const Qt3DCore::QNodeId *value) {
   self->m_currentFocusItem = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member KeyStates
+//      Qt3DInput::Input::KeyboardDevice::m_keyStates
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::KeyboardDevice::KeyStates *ritual_get_9Qt3DInput5Input14KeyboardDevice11m_keyStates(
+    Qt3DInput::Input::KeyboardDevice *self) {
+  return &self->m_keyStates;
+}
+
+//  writes the data member KeyStates
+//      Qt3DInput::Input::KeyboardDevice::m_keyStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input14KeyboardDevice11m_keyStates(
+    Qt3DInput::Input::KeyboardDevice *self,
+    const Qt3DInput::Input::KeyboardDevice::KeyStates *value) {
+  self->m_keyStates = *value;
+}

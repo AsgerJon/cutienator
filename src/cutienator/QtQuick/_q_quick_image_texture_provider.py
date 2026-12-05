@@ -132,7 +132,8 @@ class QQuickImageTextureProvider(QSGTextureProvider):
     #      int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QQuickImageTextureProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +317,8 @@ class QQuickImageTextureProvider(QSGTextureProvider):
     """
     #  QQuickImageTextureProvider::QQuickImageTextureProvider()
     self._noteCreation(QQuickImageTextureProvider, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QQuickImageTextureProviderC1Ev'))
+        'QtQuick', 'ritual_ZN26QQuickImageTextureProviderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

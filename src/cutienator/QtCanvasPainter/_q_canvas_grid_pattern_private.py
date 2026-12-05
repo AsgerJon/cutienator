@@ -124,7 +124,8 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN25QCanvasGridPatternPrivate3getEP18QCanvasGridPattern',
-        CuteMixin._addressOf(brush))
+        CuteMixin._addressOf(brush),
+    )
     return QCanvasGridPatternPrivate._cuteAt(address)
 
   @staticmethod
@@ -156,7 +157,8 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
     #      QCanvasGridPatternPrivate::create(QCanvasGridPatternPrivate *p)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN25QCanvasGridPatternPrivate6createEPS_',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
     from . import QCanvasGridPattern
     return QCanvasGridPattern._cuteOwning(address)
 
@@ -190,7 +192,9 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN25QCanvasGridPatternPrivate18getFromCanvasBrushERK12QCanv'
-        'asBrush', CuteMixin._valueOf(brush))
+        'asBrush',
+        CuteMixin._valueOf(brush),
+    )
     from . import QCanvasGridPattern
     return QCanvasGridPattern._cuteOwning(address)
 
@@ -612,7 +616,8 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
     #      QCanvasGridPatternPrivate &a0)
     self._noteCreation(QCanvasGridPatternPrivate, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN25QCanvasGridPatternPrivateC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -626,7 +631,8 @@ class QCanvasGridPatternPrivate(QCanvasBrushPrivate):
     """
     #  QCanvasGridPatternPrivate::QCanvasGridPatternPrivate()
     self._noteCreation(QCanvasGridPatternPrivate, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN25QCanvasGridPatternPrivateC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN25QCanvasGridPatternPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

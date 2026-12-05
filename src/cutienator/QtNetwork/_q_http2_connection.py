@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QSet
+from ..QtCore import QHash, QList, QObject, QSet
 from . import Http2, QHttp2Stream
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -80,10 +80,10 @@ class QHttp2Connection(QObject):
   'handleCONTINUATION', 'handleContinuedHEADERS', 'validateHeaderListSize',
   'acceptSetting', 'readClientPreface'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QHttp2Connection that Python can
-  read are attributes, 31 in all: 'waitingForSettingsACK', 'm_config',
-  'm_blockedStreams', 'm_resetStreamIDs', 'm_lastPingSignature',
-  'm_nextStreamID', 'maxFrameSize', 'frameReader', 'inboundFrame',
-  'frameWriter', 'continuationExpected', 'm_headerBlockSize',
+  read are attributes, 32 in all: 'waitingForSettingsACK', 'm_config',
+  'm_blockedStreams', 'm_promisedStreams', 'm_resetStreamIDs',
+  'm_lastPingSignature', 'm_nextStreamID', 'maxFrameSize', 'frameReader',
+  'inboundFrame', 'frameWriter', 'continuationExpected', 'm_headerBlockSize',
   'm_peerMaxConcurrentStreams', 'm_maxConcurrentStreams',
   'maxSessionReceiveWindowSize', 'sessionReceiveWindowSize',
   'streamInitialReceiveWindowSize', 'sessionSendWindowSize',
@@ -236,7 +236,8 @@ class QHttp2Connection(QObject):
     #  QString QHttp2Connection::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN16QHttp2Connection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QIODevice, QHttp2Configuration)
@@ -276,8 +277,9 @@ class QHttp2Connection(QObject):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN16QHttp2Connection24createUpgradedConnectionEP9QIODeviceR'
-        'K19QHttp2Configuration', CuteMixin._addressOf(socket),
-        CuteMixin._valueOf(config))
+        'K19QHttp2Configuration',
+        CuteMixin._addressOf(socket), CuteMixin._valueOf(config),
+    )
     return QHttp2Connection._cuteAt(address)
 
   @staticmethod
@@ -318,8 +320,9 @@ class QHttp2Connection(QObject):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN16QHttp2Connection22createDirectConnectionEP9QIODeviceRK1'
-        '9QHttp2Configuration', CuteMixin._addressOf(socket),
-        CuteMixin._valueOf(config))
+        '9QHttp2Configuration',
+        CuteMixin._addressOf(socket), CuteMixin._valueOf(config),
+    )
     return QHttp2Connection._cuteAt(address)
 
   @staticmethod
@@ -361,8 +364,9 @@ class QHttp2Connection(QObject):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN16QHttp2Connection28createDirectServerConnectionEP9QIODev'
-        'iceRK19QHttp2Configuration', CuteMixin._addressOf(socket),
-        CuteMixin._valueOf(config))
+        'iceRK19QHttp2Configuration',
+        CuteMixin._addressOf(socket), CuteMixin._valueOf(config),
+    )
     return QHttp2Connection._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,6 +403,7 @@ class QHttp2Connection(QObject):
   waitingForSettingsACK = Field()
   m_config = Field()
   m_blockedStreams = Field()
+  m_promisedStreams = Field()
   m_resetStreamIDs = Field()
   m_lastPingSignature = Field()
   m_nextStreamID = Field()
@@ -470,6 +475,22 @@ class QHttp2Connection(QObject):
         'ritual_get_16QHttp2Connection16m_blockedStreams',
     )
     return QSet['quint32']._cuteInside(address, self)
+
+  @m_promisedStreams.GET
+  def _getM_promisedStreams(self) -> QHash[QUrl, 'quint32']:
+    """
+    Reads Qt's data member 'QHash<QUrl, quint32>
+    QHttp2Connection::m_promisedStreams' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttp2Connection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QUrl, quint32>
+    #      QHttp2Connection::m_promisedStreams
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection17m_promisedStreams',
+    )
+    from ..QtCore import QUrl
+    return QHash[QUrl, 'quint32']._cuteInside(address, self)
 
   @m_resetStreamIDs.GET
   def _getM_resetStreamIDs(self) -> QList['quint32']:
@@ -1083,6 +1104,25 @@ class QHttp2Connection(QObject):
         self._valueOf(value),
     )
 
+  @m_promisedStreams.SET
+  def _setM_promisedStreams(self, value: QHash[QUrl, 'quint32']) -> None:
+    """
+    Writes Qt's data member 'QHash<QUrl, quint32>
+    QHttp2Connection::m_promisedStreams'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QHash[QUrl, 'quint32'](value)
+    if not isinstance(value, QHash[QUrl, 'quint32']):
+      raise TypeException('m_promisedStreams', value, QHash[QUrl, 'quint32'])
+    #  writes the data member QHash<QUrl, quint32>
+    #      QHttp2Connection::m_promisedStreams
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection17m_promisedStreams',
+        self._valueOf(value),
+    )
+
   @m_resetStreamIDs.SET
   def _setM_resetStreamIDs(self, value: QList['quint32']) -> None:
     """
@@ -1509,7 +1549,8 @@ class QHttp2Connection(QObject):
     #  QHttp2Connection::QHttp2Connection(QIODevice *socket)
     self._noteCreation(QHttp2Connection, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN16QHttp2ConnectionC1EP9QIODevice',
-        self._addressOf(socket)))
+        self._addressOf(socket),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

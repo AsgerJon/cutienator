@@ -227,7 +227,8 @@ class PointsVisitor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PointsVisitor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13PointsVisitorC1EPNS0_12NodeManagersE',
-        self._addressOf(manager)))
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

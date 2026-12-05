@@ -417,7 +417,8 @@ class QGnomeTheme(QGenericUnixTheme):
     """
     #  QGnomeTheme::QGnomeTheme()
     self._noteCreation(QGnomeTheme, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QGnomeThemeC1Ev'))
+        'QtGui', 'ritual_ZN11QGnomeThemeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

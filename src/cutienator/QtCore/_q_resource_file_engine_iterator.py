@@ -249,8 +249,9 @@ class QResourceFileEngineIterator(QAbstractFileEngineIterator):
     self._noteCreation(QResourceFileEngineIterator, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN27QResourceFileEngineIteratorC1ERK7QString6QFlagsIN4QDir6'
-        'FilterEERK5QListIS0_E', path, filters.value,
-        self._valueOf(filterNames)))
+        'FilterEERK5QListIS0_E',
+        path, filters.value, self._valueOf(filterNames),
+    ))
 
   @overload(str, QDirListing.IteratorFlags, QStringList)
   def __init__(
@@ -288,8 +289,9 @@ class QResourceFileEngineIterator(QAbstractFileEngineIterator):
     self._noteCreation(QResourceFileEngineIterator, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN27QResourceFileEngineIteratorC1ERK7QString6QFlagsIN11QDir'
-        'Listing12IteratorFlagEERK5QListIS0_E', path, filters.value,
-        self._valueOf(filterNames)))
+        'Listing12IteratorFlagEERK5QListIS0_E',
+        path, filters.value, self._valueOf(filterNames),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

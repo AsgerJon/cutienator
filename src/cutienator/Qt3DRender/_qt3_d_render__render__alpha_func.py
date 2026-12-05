@@ -157,7 +157,8 @@ class AlphaFunc(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::AlphaFunc::AlphaFunc()
     self._noteCreation(AlphaFunc, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9AlphaFuncC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9AlphaFuncC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AlphaFunc) -> None:
@@ -180,7 +181,8 @@ class AlphaFunc(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::AlphaFunc &other)
     self._noteCreation(AlphaFunc, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9AlphaFuncC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

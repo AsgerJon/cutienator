@@ -523,7 +523,8 @@ class QWidgetData(CuteMixin, metaclass=MetaCute):
     """
     #  QWidgetData::QWidgetData()
     self._noteCreation(QWidgetData, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QWidgetDataC1Ev'))
+        'QtWidgets', 'ritual_ZN11QWidgetDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWidgetData) -> None:
@@ -542,7 +543,8 @@ class QWidgetData(CuteMixin, metaclass=MetaCute):
     """
     #  QWidgetData::QWidgetData(const QWidgetData &other)
     self._noteCreation(QWidgetData, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QWidgetDataC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN11QWidgetDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

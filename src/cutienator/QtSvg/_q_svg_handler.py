@@ -237,7 +237,8 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
       """
       #  QSvgHandler::SvgFontData::SvgFontData()
       self._noteCreation(QSvgHandler.SvgFontData, lambda: Rituals.callFrom(
-          'QtSvg', 'ritual_ZN11QSvgHandler11SvgFontDataC1Ev'))
+          'QtSvg', 'ritual_ZN11QSvgHandler11SvgFontDataC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -857,7 +858,9 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSvgHandler, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN11QSvgHandlerC1EP9QIODevice6QFlagsIN5QtSvg6OptionEENS3_12'
-        'AnimatorTypeE', self._addressOf(device), options.value, type.value))
+        'AnimatorTypeE',
+        self._addressOf(device), options.value, type.value,
+    ))
 
   @overload(QByteArray)
   @overload(QByteArray, QtSvg.Options)
@@ -895,7 +898,9 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSvgHandler, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN11QSvgHandlerC1ERK10QByteArray6QFlagsIN5QtSvg6OptionEENS4'
-        '_12AnimatorTypeE', self._valueOf(data), options.value, type.value))
+        '_12AnimatorTypeE',
+        self._valueOf(data), options.value, type.value,
+    ))
 
   @overload(QXmlStreamReader)
   @overload(QXmlStreamReader, QtSvg.Options)
@@ -933,8 +938,9 @@ class QSvgHandler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSvgHandler, lambda: Rituals.callFrom(
         'QtSvg',
         'ritual_ZN11QSvgHandlerC1EP16QXmlStreamReader6QFlagsIN5QtSvg6Option'
-        'EENS3_12AnimatorTypeE', self._addressOf(data), options.value,
-        type.value))
+        'EENS3_12AnimatorTypeE',
+        self._addressOf(data), options.value, type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

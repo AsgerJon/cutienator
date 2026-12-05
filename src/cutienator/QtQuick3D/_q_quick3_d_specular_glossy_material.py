@@ -314,7 +314,8 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
     #      *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN30QQuick3DSpecularGlossyMaterial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(float)
@@ -335,7 +336,9 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
     #  float QQuick3DSpecularGlossyMaterial::ensureNormalized(float val)
     return Rituals.callFrom(
         'QtQuick3D',
-        'ritual_ZN30QQuick3DSpecularGlossyMaterial16ensureNormalizedEf', val)
+        'ritual_ZN30QQuick3DSpecularGlossyMaterial16ensureNormalizedEf',
+        val,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5322,7 +5325,8 @@ class QQuick3DSpecularGlossyMaterial(QQuick3DMaterial):
         QQuick3DSpecularGlossyMaterial, lambda: Rituals.callFrom(
             'QtQuick3D',
             'ritual_ZN30QQuick3DSpecularGlossyMaterialC1EP14QQuick3DObject',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

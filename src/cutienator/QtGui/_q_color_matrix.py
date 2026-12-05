@@ -117,7 +117,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     #  QColorMatrix QColorMatrix::fromScale(QColorVector v)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QColorMatrix9fromScaleE12QColorVector',
-        CuteMixin._valueOf(v))
+        CuteMixin._valueOf(v),
+    )
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -148,7 +149,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QColorMatrix19chromaticAdaptationERK12QColorVector',
-        CuteMixin._valueOf(whitePoint))
+        CuteMixin._valueOf(whitePoint),
+    )
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -166,7 +168,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix QColorMatrix::toXyzFromSRgb()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorMatrix13toXyzFromSRgbEv')
+        'QtGui', 'ritual_ZN12QColorMatrix13toXyzFromSRgbEv',
+    )
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -185,7 +188,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix QColorMatrix::toXyzFromAdobeRgb()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorMatrix17toXyzFromAdobeRgbEv')
+        'QtGui', 'ritual_ZN12QColorMatrix17toXyzFromAdobeRgbEv',
+    )
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -204,7 +208,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix QColorMatrix::toXyzFromDciP3D65()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorMatrix17toXyzFromDciP3D65Ev')
+        'QtGui', 'ritual_ZN12QColorMatrix17toXyzFromDciP3D65Ev',
+    )
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -223,7 +228,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix QColorMatrix::toXyzFromProPhotoRgb()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorMatrix20toXyzFromProPhotoRgbEv')
+        'QtGui', 'ritual_ZN12QColorMatrix20toXyzFromProPhotoRgbEv',
+    )
     return QColorMatrix._cuteOwning(address)
 
   @staticmethod
@@ -241,7 +247,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix QColorMatrix::toXyzFromBt2020()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorMatrix15toXyzFromBt2020Ev')
+        'QtGui', 'ritual_ZN12QColorMatrix15toXyzFromBt2020Ev',
+    )
     return QColorMatrix._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,8 +496,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix operator*(const QColorMatrix &a, const QColorMatrix &o)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZmlRK12QColorMatrixS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(o))
+        'QtGui', 'ritual_ZmlRK12QColorMatrixS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(o),
+    )
     return QColorMatrix._cuteOwning(address)
 
   @overload.fallback
@@ -519,8 +527,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QColorMatrix &lhs, const QColorMatrix &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZeqRK12QColorMatrixS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZeqRK12QColorMatrixS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -548,8 +557,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QColorMatrix &lhs, const QColorMatrix &rhs)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZneRK12QColorMatrixS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtGui', 'ritual_ZneRK12QColorMatrixS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -574,7 +584,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix::QColorMatrix()
     self._noteCreation(QColorMatrix, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorMatrixC1Ev'))
+        'QtGui', 'ritual_ZN12QColorMatrixC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QColorMatrix) -> None:
@@ -593,7 +604,8 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
     """
     #  QColorMatrix::QColorMatrix(const QColorMatrix &other)
     self._noteCreation(QColorMatrix, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorMatrixC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QColorMatrixC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

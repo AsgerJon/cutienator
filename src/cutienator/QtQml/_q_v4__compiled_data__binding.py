@@ -144,7 +144,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412CompiledData7Binding13escapedStringERK7QString',
-        string)
+        string,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,7 +522,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::Binding::Binding()
     self._noteCreation(Binding, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData7BindingC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData7BindingC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Binding) -> None:
@@ -543,7 +545,8 @@ class Binding(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Binding, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData7BindingC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

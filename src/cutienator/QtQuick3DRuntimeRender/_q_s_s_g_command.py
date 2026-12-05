@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import CommandType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -207,7 +208,8 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
     #  QSSGCommand::QSSGCommand(CommandType inType)
     self._noteCreation(QSSGCommand, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN11QSSGCommandC1E11CommandType',
-        inType.value))
+        inType.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGCommand) -> None:
@@ -227,7 +229,8 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
     #  QSSGCommand::QSSGCommand(const QSSGCommand &other)
     self._noteCreation(QSSGCommand, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN11QSSGCommandC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,3 +270,16 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZNK11QSSGCommand8addDebugER6QDebug', self._addressOf(stream),
     )
+
+
+#  Qt's 'QList<QSSGCommand *>': the list of QSSGCommand, which
+#  'QList[QSSGCommand]' gives. It is made here, so that there is one as soon
+#  as there can be a QSSGCommand.
+QList.createSpecialization(
+    QSSGCommand, 'address',
+    make='ritual_list_make_QSSGCommand_ptr',
+    add='ritual_list_add_QSSGCommand_ptr',
+    size='ritual_list_size_QSSGCommand_ptr',
+    at='ritual_list_at_QSSGCommand_ptr',
+    drop='ritual_list_drop_QSSGCommand_ptr',
+)

@@ -143,7 +143,9 @@ class Quick3DScreenRayCaster(Qt3DRender.QScreenRayCaster):
     return Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick22Quick3DScreenRayCaster2trEPKcS'
-        '4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        '4_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +233,9 @@ class Quick3DScreenRayCaster(Qt3DRender.QScreenRayCaster):
     self._noteCreation(Quick3DScreenRayCaster, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick22Quick3DScreenRayCasterC1EP7QOb'
-        'ject', self._addressOf(parent, 'QObject')))
+        'ject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

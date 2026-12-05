@@ -290,7 +290,8 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
       self._noteCreation(
           QQmlJSShadowCheck.ResettableStore, lambda: Rituals.callFrom(
               'QtQmlCompiler',
-              'ritual_ZN17QQmlJSShadowCheck15ResettableStoreC1Ev'))
+              'ritual_ZN17QQmlJSShadowCheck15ResettableStoreC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlJSShadowCheck.ResettableStore) -> None:
@@ -316,7 +317,8 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
           QQmlJSShadowCheck.ResettableStore, lambda: Rituals.callFrom(
               'QtQmlCompiler',
               'ritual_ZN17QQmlJSShadowCheck15ResettableStoreC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,7 +344,7 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   #  QQmlJSShadowCheck::ResettableStore, which 'QList[ResettableStore]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QQmlJSShadowCheck::ResettableStore.
-  QList.createKind(
+  QList.createSpecialization(
       ResettableStore, 'value',
       make='ritual_list_make_QQmlJSShadowCheck__ResettableStore',
       add='ritual_list_add_QQmlJSShadowCheck__ResettableStore',

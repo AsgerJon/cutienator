@@ -394,7 +394,8 @@ class AxisAccumulator(Qt3DInput.Input.BackendNode):
     """
     #  Qt3DInput::Input::AxisAccumulator::AxisAccumulator()
     self._noteCreation(AxisAccumulator, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input15AxisAccumulatorC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input15AxisAccumulatorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

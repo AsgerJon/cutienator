@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject, QSet
+from ..QtCore import Qt, QHash, QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -136,8 +136,9 @@ class QGesture(QObject):
     """
     #  QString QGesture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN8QGesture2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN8QGesture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,7 +342,8 @@ class QGesture(QObject):
     #  QGesture::QGesture(QObject *parent)
     self._noteCreation(QGesture, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QGestureC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGesturePrivate, QObject)
   @overload(QGesturePrivate, NoneType)
@@ -366,7 +368,8 @@ class QGesture(QObject):
     #  QGesture::QGesture(QGesturePrivate &dd, QObject *parent)
     self._noteCreation(QGesture, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN8QGestureC1ER15QGesturePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,7 +422,7 @@ class QGesture(QObject):
 #  Qt's 'QList<QGesture *>': the list of QGesture, which 'QList[QGesture]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QGesture.
-QList.createKind(
+QList.createSpecialization(
     QGesture, 'address',
     make='ritual_list_make_QGesture_ptr',
     add='ritual_list_add_QGesture_ptr',
@@ -432,11 +435,29 @@ QList.createKind(
 #  Qt's 'QSet<QGesture *>': the set of QGesture, which 'QSet[QGesture]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QGesture.
-QSet.createKind(
+QSet.createSpecialization(
     QGesture, 'address',
     make='ritual_qset_make_QGesture_ptr',
     add='ritual_qset_add_QGesture_ptr',
     size='ritual_qset_size_QGesture_ptr',
     at='ritual_qset_at_QGesture_ptr',
     drop='ritual_qset_drop_QGesture_ptr',
+)
+
+
+#  Qt's 'QHash<QGesture *, QObject *>', which 'QHash[QGesture, QObject]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+from ..QtCore import QObject
+QHash.createSpecialization(
+    QGesture, QObject, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QGesture_ptr_QObject_ptr',
+    put='ritual_map_put_QHash_QGesture_ptr_QObject_ptr',
+    size='ritual_map_size_QHash_QGesture_ptr_QObject_ptr',
+    key='ritual_map_key_QHash_QGesture_ptr_QObject_ptr',
+    value='ritual_map_value_QHash_QGesture_ptr_QObject_ptr',
+    has='ritual_map_has_QHash_QGesture_ptr_QObject_ptr',
+    get='ritual_map_get_QHash_QGesture_ptr_QObject_ptr',
+    drop='ritual_map_drop_QHash_QGesture_ptr_QObject_ptr',
 )

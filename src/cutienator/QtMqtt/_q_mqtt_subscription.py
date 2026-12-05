@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QMultiHash, QObject
 from . import QMqtt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -148,7 +148,8 @@ class QMqttSubscription(QObject):
     #  QString QMqttSubscription::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMqtt', 'ritual_ZN17QMqttSubscription2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,7 +486,8 @@ class QMqttSubscription(QObject):
     #  QMqttSubscription::QMqttSubscription(QObject *parent)
     self._noteCreation(QMqttSubscription, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN17QMqttSubscriptionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,3 +593,37 @@ class QMqttSubscription(QObject):
     address = self.uglySide.call('ritual_ZN17QMqttSubscription6d_funcEv')
     from . import QMqttSubscriptionPrivate
     return QMqttSubscriptionPrivate._cuteAt(address)
+
+
+#  Qt's 'QHash<quint16, QMqttSubscription *>', which 'QHash['quint16',
+#  QMqttSubscription]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QHash.createSpecialization(
+    'quint16', QMqttSubscription, 'address',
+    make='ritual_map_make_QHash_quint16_QMqttSubscription_ptr',
+    put='ritual_map_put_QHash_quint16_QMqttSubscription_ptr',
+    size='ritual_map_size_QHash_quint16_QMqttSubscription_ptr',
+    key='ritual_map_key_QHash_quint16_QMqttSubscription_ptr',
+    value='ritual_map_value_QHash_quint16_QMqttSubscription_ptr',
+    has='ritual_map_has_QHash_quint16_QMqttSubscription_ptr',
+    get='ritual_map_get_QHash_quint16_QMqttSubscription_ptr',
+    drop='ritual_map_drop_QHash_quint16_QMqttSubscription_ptr',
+)
+
+
+#  Qt's 'QMultiHash<QMqttTopicFilter, QMqttSubscription *>', which
+#  'QMultiHash[QMqttTopicFilter, QMqttSubscription]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+from . import QMqttTopicFilter
+QMultiHash.createSpecialization(
+    QMqttTopicFilter, QMqttSubscription, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+    put='ritual_map_put_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+    size='ritual_map_size_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+    key='ritual_map_key_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+    value='ritual_map_value_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+    has='ritual_map_has_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+    get='ritual_map_get_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+    drop='ritual_map_drop_QMultiHash_QMqttTopicFilter_QMqttSubscription_ptr',
+)

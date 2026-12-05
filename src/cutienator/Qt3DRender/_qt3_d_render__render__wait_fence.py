@@ -313,7 +313,8 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
       """
       #  Qt3DRender::Render::WaitFence::Data::Data()
       self._noteCreation(WaitFence.Data, lambda: Rituals.callFrom(
-          'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9WaitFence4DataC1Ev'))
+          'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9WaitFence4DataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: WaitFence.Data) -> None:
@@ -338,7 +339,8 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
       self._noteCreation(WaitFence.Data, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render9WaitFence4DataC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,7 +475,8 @@ class WaitFence(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::WaitFence::WaitFence()
     self._noteCreation(WaitFence, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9WaitFenceC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9WaitFenceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

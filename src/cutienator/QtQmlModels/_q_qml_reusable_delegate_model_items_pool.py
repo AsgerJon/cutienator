@@ -281,7 +281,8 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
           QQmlReusableDelegateModelItemsPool.PoolItem,
           lambda: Rituals.callFrom(
               'QtQmlModels',
-              'ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemC1Ev'))
+              'ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -312,7 +313,9 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,7 +409,8 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlReusableDelegateModelItemsPool, lambda: Rituals.callFrom(
             'QtQmlModels',
-            'ritual_ZN34QQmlReusableDelegateModelItemsPoolC1Ev'))
+            'ritual_ZN34QQmlReusableDelegateModelItemsPoolC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlReusableDelegateModelItemsPool) -> None:
@@ -433,7 +437,8 @@ class QQmlReusableDelegateModelItemsPool(CuteMixin, metaclass=MetaCute):
         QQmlReusableDelegateModelItemsPool, lambda: Rituals.callFrom(
             'QtQmlModels',
             'ritual_ZN34QQmlReusableDelegateModelItemsPoolC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

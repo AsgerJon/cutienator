@@ -633,7 +633,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QQmlJSMetaEnum &a, const QQmlJSMetaEnum &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZeqRK14QQmlJSMetaEnumS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -662,7 +663,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QQmlJSMetaEnum &a, const QQmlJSMetaEnum &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZneRK14QQmlJSMetaEnumS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -687,7 +689,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaEnum::QQmlJSMetaEnum()
     self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -705,7 +708,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSMetaEnum::QQmlJSMetaEnum(QString name)
     self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1E7QString', name))
+        'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1E7QString', name,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSMetaEnum) -> None:
@@ -725,7 +729,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
     #  QQmlJSMetaEnum::QQmlJSMetaEnum(const QQmlJSMetaEnum &other)
     self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN14QQmlJSMetaEnumC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -804,10 +809,10 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
         "gives a type Python has no way to take yet.")
 
 
-#  Qt's 'QHash<QString, QQmlJSMetaEnum>': the QHash from text to
-#  QQmlJSMetaEnum, which 'QHash[str, QQmlJSMetaEnum]' gives. It is completed
-#  here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QQmlJSMetaEnum>', which 'QHash[str, QQmlJSMetaEnum]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
     str, QQmlJSMetaEnum, 'value',
     make='ritual_map_make_QHash_QString_QQmlJSMetaEnum',
     put='ritual_map_put_QHash_QString_QQmlJSMetaEnum',

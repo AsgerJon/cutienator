@@ -128,3 +128,14 @@ void ritual_set_30QBackingStoreDefaultCompositor11PerQuadData14lastUsedFilter(
     QRhiSampler::Filter value) {
   self->lastUsedFilter = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QBackingStoreDefaultCompositor::PerQuadData::~PerQuadData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN30QBackingStoreDefaultCompositor11PerQuadDataD1Ev(
+    QBackingStoreDefaultCompositor::PerQuadData *self) {
+  delete self;
+}

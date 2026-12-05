@@ -36,6 +36,30 @@
       "nothing", "address", "address"
     ],
     "ritual_get_19QSSGRhiDrawCallData2ps": ["address", "address"],
-    "ritual_set_19QSSGRhiDrawCallData2ps": ["nothing", "address", "address"]
+    "ritual_set_19QSSGRhiDrawCallData2ps": ["nothing", "address", "address"],
+    "ritual_map_make_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "address"
+    ],
+    "ritual_map_put_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "nothing", "address"
+    ]
   }
 }

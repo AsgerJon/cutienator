@@ -291,7 +291,8 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
         devicePixelRatio, CuteMixin._addressOf(targetRect),
         CuteMixin._addressOf(innerTargetRect),
         CuteMixin._addressOf(innerSourceRect),
-        CuteMixin._addressOf(subSourceRect))
+        CuteMixin._addressOf(subSourceRect),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,7 +533,8 @@ class QQuickBorderImagePrivate(QQuickImageBasePrivate):
     """
     #  QQuickBorderImagePrivate::QQuickBorderImagePrivate()
     self._noteCreation(QQuickBorderImagePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QQuickBorderImagePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN24QQuickBorderImagePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

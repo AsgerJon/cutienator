@@ -153,7 +153,8 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickStackViewPrivate3getEP15QQuickStackView',
-        CuteMixin._addressOf(view))
+        CuteMixin._addressOf(view),
+    )
     return QQuickStackViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,7 +567,8 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     """
     #  QQuickStackViewPrivate::QQuickStackViewPrivate()
     self._noteCreation(QQuickStackViewPrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN22QQuickStackViewPrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN22QQuickStackViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

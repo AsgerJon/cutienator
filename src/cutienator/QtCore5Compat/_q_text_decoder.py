@@ -178,7 +178,8 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     #  QTextDecoder::QTextDecoder(const QTextCodec *codec)
     self._noteCreation(QTextDecoder, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN12QTextDecoderC1EPK10QTextCodec',
-        self._addressOf(codec)))
+        self._addressOf(codec),
+    ))
 
   @overload(QTextCodec, QStringConverterBase.Flags)
   @overload(NoneType, QStringConverterBase.Flags)
@@ -209,7 +210,9 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextDecoder, lambda: Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN12QTextDecoderC1EPK10QTextCodec6QFlagsIN20QStringConverte'
-        'rBase4FlagEE', self._addressOf(codec), flags.value))
+        'rBase4FlagEE',
+        self._addressOf(codec), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

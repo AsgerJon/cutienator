@@ -169,6 +169,16 @@
     "ritual_get_15QMdiAreaPrivate20indexToLastActiveTab": ["int", "address"],
     "ritual_set_15QMdiAreaPrivate20indexToLastActiveTab": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN15QMdiAreaPrivate16updateScrollBarsEv": ["nothing", "address"],
+    "ritual_ZNK15QMdiAreaPrivate13internalRaiseEP13QMdiSubWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK15QMdiAreaPrivate20nextVisibleSubWindowEiN8QMdiArea11WindowOrderEii": [
+      "address", "address", "int", "int", "int", "int"
+    ],
+    "ritual_ZN15QMdiAreaPrivate17showRubberBandForEP13QMdiSubWindow": [
+      "nothing", "address", "address"
     ]
   }
 }

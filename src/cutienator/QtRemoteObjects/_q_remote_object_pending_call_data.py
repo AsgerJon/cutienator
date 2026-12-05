@@ -272,8 +272,10 @@ class QRemoteObjectPendingCallData(QSharedData):
     self._noteCreation(
         QRemoteObjectPendingCallData, lambda: Rituals.callFrom(
             'QtRemoteObjects',
-            'ritual_ZN28QRemoteObjectPendingCallDataC1EiP34QRemoteObjectRepl'
-            'ica' 'Implementation', serialId, self._addressOf(replica)))
+            'ritual_ZN28QRemoteObjectPendingCallDataC1EiP34QRemoteObjectRep'
+            'licaImplementation',
+            serialId, self._addressOf(replica),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

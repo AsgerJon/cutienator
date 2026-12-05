@@ -246,7 +246,8 @@ class QCamera(QObject):
     #  QString QCamera::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN7QCamera2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1132,7 +1133,8 @@ class QCamera(QObject):
     #  QCamera::QCamera(QObject *parent)
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN7QCameraC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QCameraDevice)
   @overload(QCameraDevice, QObject)
@@ -1162,7 +1164,8 @@ class QCamera(QObject):
     #  QCamera::QCamera(const QCameraDevice &cameraDevice, QObject *parent)
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN7QCameraC1ERK13QCameraDeviceP7QObject',
-        self._valueOf(cameraDevice), self._addressOf(parent, 'QObject')))
+        self._valueOf(cameraDevice), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QCameraDevice.Position)
   @overload(QCameraDevice.Position, QObject)
@@ -1192,7 +1195,8 @@ class QCamera(QObject):
     self._noteCreation(QCamera, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN7QCameraC1EN13QCameraDevice8PositionEP7QObject',
-        position.value, self._addressOf(parent, 'QObject')))
+        position.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

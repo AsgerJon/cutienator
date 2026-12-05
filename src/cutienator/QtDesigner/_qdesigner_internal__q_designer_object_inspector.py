@@ -133,7 +133,8 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24QDesignerObjectInspector2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,9 @@ class QDesignerObjectInspector(QDesignerObjectInspectorInterface):
     self._noteCreation(QDesignerObjectInspector, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24QDesignerObjectInspectorC1EP7QWidge'
-        't6QFlagsIN2Qt10WindowTypeEE', self._addressOf(parent), flags.value))
+        't6QFlagsIN2Qt10WindowTypeEE',
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

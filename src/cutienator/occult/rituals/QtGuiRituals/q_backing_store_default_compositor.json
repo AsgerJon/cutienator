@@ -29,6 +29,24 @@
     ],
     "ritual_set_30QBackingStoreDefaultCompositor5m_rhi": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositor5flushEP21QPlatformBackingStoreP4QRhiP13QRhiSwapChainP7QWindowdRK7QRegionRK6QPointP20QPlatformTextureListbd": [
+      "int", "address", "address", "address", "address", "address", "double", "address", "address", "address", "bool", "double"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositor15ensureResourcesEP23QRhiResourceUpdateBatchP24QRhiRenderPassDescriptor": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositor17createPerQuadDataEP11QRhiTextureS1_": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositor17updatePerQuadDataEPNS_11PerQuadDataEP11QRhiTextureS3_6QFlagsINS_20UpdateQuadDataOptionEE": [
+      "nothing", "address", "address", "address", "address", "int"
+    ],
+    "ritual_get_30QBackingStoreDefaultCompositor16m_widgetQuadData": [
+      "address", "address"
+    ],
+    "ritual_set_30QBackingStoreDefaultCompositor16m_widgetQuadData": [
+      "nothing", "address", "address"
     ]
   }
 }

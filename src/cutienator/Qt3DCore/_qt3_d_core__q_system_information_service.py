@@ -134,7 +134,8 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
     return Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QSystemInformationService2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,7 +359,9 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(QSystemInformationService, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QSystemInformationServiceC1EPNS_13QAspectEngin'
-        'eE', self._addressOf(aspectEngine)))
+        'eE',
+        self._addressOf(aspectEngine),
+    ))
 
   @overload(WAIT['Qt3DCore.QAspectEngine'], str)
   @overload(NoneType, str)
@@ -391,7 +394,9 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(QSystemInformationService, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QSystemInformationServiceC1EPNS_13QAspectEngin'
-        'eERK7QString', self._addressOf(aspectEngine), description))
+        'eERK7QString',
+        self._addressOf(aspectEngine), description,
+    ))
 
   @overload(WAIT['Qt3DCore.QSystemInformationServicePrivate'])
   def __init__(self, dd: Qt3DCore.QSystemInformationServicePrivate) -> None:
@@ -415,7 +420,9 @@ class QSystemInformationService(Qt3DCore.QAbstractServiceProvider):
     self._noteCreation(QSystemInformationService, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore25QSystemInformationServiceC1ERNS_32QSystemInfor'
-        'mationServicePrivateE', self._addressOf(dd)))
+        'mationServicePrivateE',
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

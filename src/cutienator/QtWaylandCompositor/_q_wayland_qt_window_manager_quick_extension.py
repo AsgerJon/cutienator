@@ -135,7 +135,8 @@ class QWaylandQtWindowManagerQuickExtension(QWaylandQtWindowManager):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN37QWaylandQtWindowManagerQuickExtension2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QWaylandQtWindowManagerQuickExtension(QWaylandQtWindowManager):
     self._noteCreation(
         QWaylandQtWindowManagerQuickExtension, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN37QWaylandQtWindowManagerQuickExtensionC1Ev'))
+            'ritual_ZN37QWaylandQtWindowManagerQuickExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QQuickFontMetrics(QObject):
     #  QString QQuickFontMetrics::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickFontMetrics2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -591,7 +592,8 @@ class QQuickFontMetrics(QObject):
     #  QQuickFontMetrics::QQuickFontMetrics(QObject *parent)
     self._noteCreation(QQuickFontMetrics, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickFontMetricsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -223,7 +223,8 @@ class UiSourceElement(QQmlJS.AST.UiObjectMember):
     #  QQmlJS::AST::UiSourceElement::UiSourceElement(Node *sourceElement)
     self._noteCreation(UiSourceElement, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST15UiSourceElementC1EPNS0_4NodeE',
-        self._addressOf(pool), self._addressOf(sourceElement)))
+        self._addressOf(pool), self._addressOf(sourceElement),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

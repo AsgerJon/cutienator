@@ -1236,7 +1236,8 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCommonListViewBase, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QCommonListViewBaseC1EP9QListViewP16QListViewPrivate',
-        self._addressOf(q), self._addressOf(d)))
+        self._addressOf(q), self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

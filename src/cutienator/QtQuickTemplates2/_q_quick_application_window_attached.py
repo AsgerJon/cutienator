@@ -132,7 +132,8 @@ class QQuickApplicationWindowAttached(QObject):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN31QQuickApplicationWindowAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +356,8 @@ class QQuickApplicationWindowAttached(QObject):
         QQuickApplicationWindowAttached, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
             'ritual_ZN31QQuickApplicationWindowAttachedC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

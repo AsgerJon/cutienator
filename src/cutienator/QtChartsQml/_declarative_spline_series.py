@@ -151,7 +151,8 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
     #      n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN23DeclarativeSplineSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -186,8 +187,9 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN23DeclarativeSplineSeries25appendDeclarativeChildrenEP16Q'
-        'QmlListPropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'QmlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +571,8 @@ class DeclarativeSplineSeries(QSplineSeries, DeclarativeXySeries, QQmlParserStat
     #  DeclarativeSplineSeries::DeclarativeSplineSeries(QObject *parent)
     self._noteCreation(DeclarativeSplineSeries, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN23DeclarativeSplineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

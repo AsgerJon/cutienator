@@ -373,7 +373,8 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate12EnumMapEntryC1'
-              'Ev'))
+              'Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -404,7 +405,9 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate12EnumMapEntryC1'
-              'ERKS0_', self._valueOf(other)))
+              'ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -691,7 +694,8 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate14StructMapEntry'
-              'C1Ev'))
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -723,7 +727,9 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtOpcUa',
               'ritual_ZN33QOpcUaGenericStructHandlerPrivate14StructMapEntry'
-              'C1ERKS0_', self._valueOf(other)))
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1388,7 +1394,8 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
         QOpcUaGenericStructHandlerPrivate, lambda: Rituals.callFrom(
             'QtOpcUa',
             'ritual_ZN33QOpcUaGenericStructHandlerPrivateC1EP12QOpcUaClient',
-            self._addressOf(client)))
+            self._addressOf(client),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

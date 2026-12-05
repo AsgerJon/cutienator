@@ -87,7 +87,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     #  AotStats *QQmlJS::QQmlJSAotCompilerStats::instance()
     address = Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats8instanceEv')
+        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats8instanceEv',
+    )
     return QQmlJS.AotStats._cuteAt(address)
 
   @staticmethod
@@ -101,7 +102,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     #  bool QQmlJS::QQmlJSAotCompilerStats::recordAotStats()
     return Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats14recordAotStatsEv')
+        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats14recordAotStatsEv',
+    )
 
   @staticmethod
   @overload(bool)
@@ -124,7 +126,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats17setRecordAotStatsEb',
-        recordAotStats)
+        recordAotStats,
+    )
 
   @staticmethod
   def moduleId() -> str:
@@ -143,7 +146,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     #  QString QQmlJS::QQmlJSAotCompilerStats::moduleId()
     return Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats8moduleIdEv')
+        'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats8moduleIdEv',
+    )
 
   @staticmethod
   @overload(str)
@@ -166,7 +170,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats11setModuleIdERK7QString',
-        moduleId)
+        moduleId,
+    )
 
   @staticmethod
   @overload(str)
@@ -189,7 +194,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats12registerFileERK7QString',
-        filepath)
+        filepath,
+    )
 
   @staticmethod
   @overload(str, WAIT['QQmlJS.AotStatsEntry'])
@@ -216,7 +222,9 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlJS22QQmlJSAotCompilerStats8addEntryERK7QStringRKNS_1'
-        '3AotStatsEntryE', filepath, CuteMixin._valueOf(entry))
+        '3AotStatsEntryE',
+        filepath, CuteMixin._valueOf(entry),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,7 +291,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJS::QQmlJSAotCompilerStats::QQmlJSAotCompilerStats()
     self._noteCreation(QQmlJSAotCompilerStats, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSAotCompilerStats) -> None:
@@ -307,7 +316,8 @@ class QQmlJSAotCompilerStats(CuteMixin, metaclass=MetaCute):
     #      QQmlJS::QQmlJSAotCompilerStats &other)
     self._noteCreation(QQmlJSAotCompilerStats, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlJS22QQmlJSAotCompilerStatsC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

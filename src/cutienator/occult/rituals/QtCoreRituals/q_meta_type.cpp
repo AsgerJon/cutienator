@@ -780,3 +780,72 @@ void ritual_set_9QMetaType5d_ptr(
     const QtPrivate::QMetaTypeInterface *value) {
   self->d_ptr = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QMetaType, QString>: QHash<QMetaType, QString>()
+extern "C" Q_DECL_EXPORT
+QHash<QMetaType, QString> *ritual_map_make_QHash_QMetaType_QString() {
+  return new QHash<QMetaType, QString>();
+}
+
+//  QHash<QMetaType, QString>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QMetaType_QString(
+    QHash<QMetaType, QString> *self,
+    const QMetaType *key,
+    const QString *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QMetaType, QString>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QMetaType_QString(
+    const QHash<QMetaType, QString> *self) {
+  return self->size();
+}
+
+//  QHash<QMetaType, QString>: the key at a place
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_key_QHash_QMetaType_QString(
+    const QHash<QMetaType, QString> *self,
+    long long index) {
+  return new QMetaType(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QMetaType, QString>: the value at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_value_QHash_QMetaType_QString(
+    const QHash<QMetaType, QString> *self,
+    long long index) {
+  return new QString(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QMetaType, QString>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QMetaType_QString(
+    const QHash<QMetaType, QString> *self,
+    const QMetaType *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QMetaType, QString>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_get_QHash_QMetaType_QString(
+    const QHash<QMetaType, QString> *self,
+    const QMetaType *key) {
+  return new QString(self->value(*key));
+}
+
+//  QHash<QMetaType, QString>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QMetaType_QString(
+    QHash<QMetaType, QString> *self) {
+  delete self;
+}

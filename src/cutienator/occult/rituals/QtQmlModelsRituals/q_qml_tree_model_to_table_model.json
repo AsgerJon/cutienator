@@ -264,6 +264,28 @@
     ],
     "ritual_set_25QQmlTreeModelToTableModel23m_signalAggregatorStack": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel7m_items": ["address", "address"],
+    "ritual_set_25QQmlTreeModelToTableModel7m_items": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel15m_expandedItems": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel15m_expandedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel15m_itemsToExpand": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel15m_itemsToExpand": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlTreeModelToTableModel19m_queuedDataChanged": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlTreeModelToTableModel19m_queuedDataChanged": [
+      "nothing", "address", "address"
     ]
   }
 }

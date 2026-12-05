@@ -1135,7 +1135,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QTextFormat &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK11QTextFormat',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1162,7 +1163,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFormat::QTextFormat()
     self._noteCreation(QTextFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextFormatC1Ev'))
+        'QtGui', 'ritual_ZN11QTextFormatC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, type: int) -> None:
@@ -1180,7 +1182,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFormat::QTextFormat(int type)
     self._noteCreation(QTextFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextFormatC1Ei', type))
+        'QtGui', 'ritual_ZN11QTextFormatC1Ei', type,
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QTextFormat) -> None:
@@ -1199,7 +1202,8 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
     """
     #  QTextFormat::QTextFormat(const QTextFormat &rhs)
     self._noteCreation(QTextFormat, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextFormatC1ERKS_', self._valueOf(rhs)))
+        'QtGui', 'ritual_ZN11QTextFormatC1ERKS_', self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1297,7 +1301,7 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTextFormat>': the list of QTextFormat, which
 #  'QList[QTextFormat]' gives. It is made here, so that there is one as soon
 #  as there can be a QTextFormat.
-QList.createKind(
+QList.createSpecialization(
     QTextFormat, 'value',
     make='ritual_list_make_QTextFormat',
     add='ritual_list_add_QTextFormat',

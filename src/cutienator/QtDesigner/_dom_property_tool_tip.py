@@ -221,7 +221,8 @@ class DomPropertyToolTip(CuteMixin, metaclass=MetaCute):
     """
     #  DomPropertyToolTip::DomPropertyToolTip()
     self._noteCreation(DomPropertyToolTip, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18DomPropertyToolTipC1Ev'))
+        'QtDesigner', 'ritual_ZN18DomPropertyToolTipC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,7 +305,7 @@ class DomPropertyToolTip(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomPropertyToolTip *>': the list of DomPropertyToolTip, which
 #  'QList[DomPropertyToolTip]' gives. It is made here, so that there is one
 #  as soon as there can be a DomPropertyToolTip.
-QList.createKind(
+QList.createSpecialization(
     DomPropertyToolTip, 'address',
     make='ritual_list_make_DomPropertyToolTip_ptr',
     add='ritual_list_add_DomPropertyToolTip_ptr',

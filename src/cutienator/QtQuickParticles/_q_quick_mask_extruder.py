@@ -133,7 +133,8 @@ class QQuickMaskExtruder(QQuickParticleExtruder):
     #  QString QQuickMaskExtruder::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN18QQuickMaskExtruder2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,7 +388,8 @@ class QQuickMaskExtruder(QQuickParticleExtruder):
     #  QQuickMaskExtruder::QQuickMaskExtruder(QObject *parent)
     self._noteCreation(QQuickMaskExtruder, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN18QQuickMaskExtruderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -566,7 +566,8 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderFormat::QShaderFormat()
     self._noteCreation(QShaderFormat, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender13QShaderFormatC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QShaderFormatC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderFormat) -> None:
@@ -589,7 +590,8 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QShaderFormat &other)
     self._noteCreation(QShaderFormat, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QShaderFormatC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,7 +618,7 @@ class QShaderFormat(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::QShaderFormat, which 'QList[QShaderFormat]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DRender::QShaderFormat.
-QList.createKind(
+QList.createSpecialization(
     QShaderFormat, 'value',
     make='ritual_list_make_Qt3DRender__QShaderFormat',
     add='ritual_list_add_Qt3DRender__QShaderFormat',

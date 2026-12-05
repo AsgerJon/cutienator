@@ -40,6 +40,9 @@
     ],
     "ritual_list_drop_QQmlJSImportVisitor__PendingPropertyObjectBinding": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBindingD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -254,7 +254,8 @@ class QQmlRangeFilter(QQmlRoleFilter):
       self._noteCreation(
           QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.callFrom(
               'QtQmlModels',
-              'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1Ev'))
+              'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -283,7 +284,8 @@ class QQmlRangeFilter(QQmlRoleFilter):
           QQmlRangeFilter.RangeExclusiveBoundary, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +351,8 @@ class QQmlRangeFilter(QQmlRoleFilter):
     #  QString QQmlRangeFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlRangeFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QVariant)
@@ -375,7 +378,8 @@ class QQmlRangeFilter(QQmlRoleFilter):
     #  QVariant QQmlRangeFilter::exclusive(const QVariant &value)
     address = Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlRangeFilter9exclusiveERK8QVariant',
-        CuteMixin._valueOf(value))
+        CuteMixin._valueOf(value),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -581,7 +585,8 @@ class QQmlRangeFilter(QQmlRoleFilter):
     #  QQmlRangeFilter::QQmlRangeFilter(QObject *parent)
     self._noteCreation(QQmlRangeFilter, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlRangeFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

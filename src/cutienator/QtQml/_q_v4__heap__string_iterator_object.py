@@ -103,8 +103,9 @@ class StringIteratorObject(QV4.Heap.Object, QV4.Heap.StringIteratorObjectData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap20StringIteratorObject11markObjectsEPNS0_4BaseEP'
-        'NS_9MarkStackE', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(stack))
+        'NS_9MarkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

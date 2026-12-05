@@ -136,7 +136,8 @@ class QQmlContextWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlContextWrapperOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV44Heap30QQmlContextWrapperOffsetStructC1Ev'))
+            'ritual_ZN3QV44Heap30QQmlContextWrapperOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlContextWrapperOffsetStruct) -> None:
@@ -164,7 +165,9 @@ class QQmlContextWrapperOffsetStruct(CuteMixin, metaclass=MetaCute):
         QQmlContextWrapperOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap30QQmlContextWrapperOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::QQmlContextWrapperOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::QQmlContextWrapperOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

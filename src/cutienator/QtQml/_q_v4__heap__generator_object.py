@@ -103,7 +103,9 @@ class GeneratorObject(QV4.Heap.Object, QV4.Heap.GeneratorObjectData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap15GeneratorObject11markObjectsEPNS0_4BaseEPNS_9M'
-        'arkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'arkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

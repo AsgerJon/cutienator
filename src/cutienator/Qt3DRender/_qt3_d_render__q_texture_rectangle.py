@@ -119,7 +119,8 @@ class QTextureRectangle(Qt3DRender.QAbstractTexture):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender17QTextureRectangle2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,7 +209,8 @@ class QTextureRectangle(Qt3DRender.QAbstractTexture):
     self._noteCreation(QTextureRectangle, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender17QTextureRectangleC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

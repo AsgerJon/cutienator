@@ -371,8 +371,10 @@ class QPenPrivate(QSharedData):
     self._noteCreation(QPenPrivate, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QPenPrivateC1ERK6QBrushdN2Qt8PenStyleENS3_11PenCapStyle'
-        'ENS3_12PenJoinStyleE', self._valueOf(brush), width, penStyle.value,
-        _capStyle.value, _joinStyle.value))
+        'ENS3_12PenJoinStyleE',
+        self._valueOf(brush), width, penStyle.value, _capStyle.value,
+        _joinStyle.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPenPrivate) -> None:
@@ -391,7 +393,8 @@ class QPenPrivate(QSharedData):
     """
     #  QPenPrivate::QPenPrivate(const QPenPrivate &other)
     self._noteCreation(QPenPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QPenPrivateC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QPenPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -313,7 +313,8 @@ class QQmlVMEResolvedList(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlVMEResolvedList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN19QQmlVMEResolvedListC1EP16QQmlListPropertyI7QObjectE',
-        prop))
+        prop,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -219,7 +219,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       """
       #  QCss::StyleSelector::NodePtr::NodePtr()
       self._noteCreation(StyleSelector.NodePtr, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN4QCss13StyleSelector7NodePtrC1Ev'))
+          'QtGui', 'ritual_ZN4QCss13StyleSelector7NodePtrC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: StyleSelector.NodePtr) -> None:
@@ -243,7 +244,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       #      QCss::StyleSelector::NodePtr &other)
       self._noteCreation(StyleSelector.NodePtr, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN4QCss13StyleSelector7NodePtrC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -784,7 +786,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::StyleSelector::StyleSelector()
     self._noteCreation(StyleSelector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss13StyleSelectorC1Ev'))
+        'QtGui', 'ritual_ZN4QCss13StyleSelectorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

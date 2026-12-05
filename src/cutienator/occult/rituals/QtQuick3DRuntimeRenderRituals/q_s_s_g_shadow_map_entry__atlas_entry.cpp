@@ -91,3 +91,47 @@ void ritual_set_18QSSGShadowMapEntry10AtlasEntry7uvScale(
     float value) {
   self->uvScale = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGShadowMapEntry::AtlasEntry>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGShadowMapEntry::AtlasEntry> *ritual_list_make_QSSGShadowMapEntry__AtlasEntry() {
+  return new QList<QSSGShadowMapEntry::AtlasEntry>();
+}
+
+//  void QList<QSSGShadowMapEntry::AtlasEntry>::append(const
+//      QSSGShadowMapEntry::AtlasEntry &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGShadowMapEntry__AtlasEntry(
+    QList<QSSGShadowMapEntry::AtlasEntry> *self,
+    const QSSGShadowMapEntry::AtlasEntry *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGShadowMapEntry::AtlasEntry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGShadowMapEntry__AtlasEntry(
+    const QList<QSSGShadowMapEntry::AtlasEntry> *self) {
+  return self->size();
+}
+
+//  const QSSGShadowMapEntry::AtlasEntry
+//      &QList<QSSGShadowMapEntry::AtlasEntry>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGShadowMapEntry::AtlasEntry *ritual_list_at_QSSGShadowMapEntry__AtlasEntry(
+    const QList<QSSGShadowMapEntry::AtlasEntry> *self,
+    long long index) {
+  return new QSSGShadowMapEntry::AtlasEntry(self->at(index));
+}
+
+//  QList<QSSGShadowMapEntry::AtlasEntry>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGShadowMapEntry__AtlasEntry(
+    QList<QSSGShadowMapEntry::AtlasEntry> *self) {
+  delete self;
+}

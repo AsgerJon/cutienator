@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -164,7 +165,8 @@ class QQuick3DMorphTarget(QQuick3DObject):
     #  QString QQuick3DMorphTarget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DMorphTarget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,7 +426,8 @@ class QQuick3DMorphTarget(QQuick3DObject):
     #  QQuick3DMorphTarget::QQuick3DMorphTarget(QQuick3DObject *parent)
     self._noteCreation(QQuick3DMorphTarget, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DMorphTargetC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,3 +553,16 @@ class QQuick3DMorphTarget(QQuick3DObject):
         'TypeE',
         type.value,
     )
+
+
+#  Qt's 'QList<QQuick3DMorphTarget *>': the list of QQuick3DMorphTarget,
+#  which 'QList[QQuick3DMorphTarget]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuick3DMorphTarget.
+QList.createSpecialization(
+    QQuick3DMorphTarget, 'address',
+    make='ritual_list_make_QQuick3DMorphTarget_ptr',
+    add='ritual_list_add_QQuick3DMorphTarget_ptr',
+    size='ritual_list_size_QQuick3DMorphTarget_ptr',
+    at='ritual_list_at_QQuick3DMorphTarget_ptr',
+    drop='ritual_list_drop_QQuick3DMorphTarget_ptr',
+)

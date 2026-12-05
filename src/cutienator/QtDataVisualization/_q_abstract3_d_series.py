@@ -177,7 +177,8 @@ class QAbstract3DSeries(QObject):
     #  QString QAbstract3DSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN17QAbstract3DSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -922,7 +923,9 @@ class QAbstract3DSeries(QObject):
     self._noteCreation(QAbstract3DSeries, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN17QAbstract3DSeriesC1EP24QAbstract3DSeriesPrivateP7QObjec'
-        't', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1296,7 +1299,7 @@ class QAbstract3DSeries(QObject):
 #  Qt's 'QList<QAbstract3DSeries *>': the list of QAbstract3DSeries, which
 #  'QList[QAbstract3DSeries]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstract3DSeries.
-QList.createKind(
+QList.createSpecialization(
     QAbstract3DSeries, 'address',
     make='ritual_list_make_QAbstract3DSeries_ptr',
     add='ritual_list_add_QAbstract3DSeries_ptr',

@@ -113,7 +113,8 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN16QNetworkDatagram7destroyEP23QNetworkDatagramPrivate',
-        CuteMixin._addressOf(d))
+        CuteMixin._addressOf(d),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,7 +501,8 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     """
     #  QNetworkDatagram::QNetworkDatagram()
     self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN16QNetworkDatagramC1Ev'))
+        'QtNetwork', 'ritual_ZN16QNetworkDatagramC1Ev',
+    ))
 
   @overload(QByteArray)
   @overload(QByteArray, QHostAddress)
@@ -542,7 +544,8 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN16QNetworkDatagramC1ERK10QByteArrayRK12QHostAddresst',
-        self._valueOf(data), self._valueOf(destinationAddress), port))
+        self._valueOf(data), self._valueOf(destinationAddress), port,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNetworkDatagram) -> None:
@@ -563,7 +566,8 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     #  QNetworkDatagram::QNetworkDatagram(const QNetworkDatagram &other)
     self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN16QNetworkDatagramC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QNetworkDatagramPrivate)
   def __init__(self, dd: QNetworkDatagramPrivate) -> None:
@@ -586,7 +590,8 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNetworkDatagram, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN16QNetworkDatagramC1ER23QNetworkDatagramPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QQuickFontInfo(QObject):
     #  QString QQuickFontInfo::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickFontInfo2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,7 +435,8 @@ class QQuickFontInfo(QObject):
     #  QQuickFontInfo::QQuickFontInfo(QObject *parent)
     self._noteCreation(QQuickFontInfo, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickFontInfoC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

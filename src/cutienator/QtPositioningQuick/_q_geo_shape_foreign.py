@@ -131,7 +131,8 @@ class QGeoShapeForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoShapeForeign::QGeoShapeForeign()
     self._noteCreation(QGeoShapeForeign, lambda: Rituals.callFrom(
-        'QtPositioningQuick', 'ritual_ZN16QGeoShapeForeignC1Ev'))
+        'QtPositioningQuick', 'ritual_ZN16QGeoShapeForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoShapeForeign) -> None:
@@ -152,7 +153,8 @@ class QGeoShapeForeign(CuteMixin, metaclass=MetaCute):
     #  QGeoShapeForeign::QGeoShapeForeign(const QGeoShapeForeign &other)
     self._noteCreation(QGeoShapeForeign, lambda: Rituals.callFrom(
         'QtPositioningQuick', 'ritual_ZN16QGeoShapeForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

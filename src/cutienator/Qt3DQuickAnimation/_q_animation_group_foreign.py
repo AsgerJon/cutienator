@@ -135,7 +135,8 @@ class QAnimationGroupForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QAnimationGroupForeign::QAnimationGroupForeign()
     self._noteCreation(QAnimationGroupForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickAnimation', 'ritual_ZN22QAnimationGroupForeignC1Ev'))
+        'Qt3DQuickAnimation', 'ritual_ZN22QAnimationGroupForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAnimationGroupForeign) -> None:
@@ -158,7 +159,8 @@ class QAnimationGroupForeign(CuteMixin, metaclass=MetaCute):
     #      QAnimationGroupForeign &other)
     self._noteCreation(QAnimationGroupForeign, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation', 'ritual_ZN22QAnimationGroupForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

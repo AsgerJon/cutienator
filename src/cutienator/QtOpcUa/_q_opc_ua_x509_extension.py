@@ -194,7 +194,8 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaX509Extension::QOpcUaX509Extension()
     self._noteCreation(QOpcUaX509Extension, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaX509ExtensionC1Ev'))
+        'QtOpcUa', 'ritual_ZN19QOpcUaX509ExtensionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QOpcUaX509Extension) -> None:
@@ -217,7 +218,8 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QOpcUaX509Extension, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaX509ExtensionC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -241,7 +243,9 @@ class QOpcUaX509Extension(CuteMixin, metaclass=MetaCute):
     #  QOpcUaX509Extension::QOpcUaX509Extension(QOpcUaX509ExtensionData *a0)
     self._noteCreation(QOpcUaX509Extension, lambda: Rituals.callFrom(
         'QtOpcUa',
-        'ritual_ZN19QOpcUaX509ExtensionC1EP23QOpcUaX509ExtensionData', a0))
+        'ritual_ZN19QOpcUaX509ExtensionC1EP23QOpcUaX509ExtensionData',
+        a0,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

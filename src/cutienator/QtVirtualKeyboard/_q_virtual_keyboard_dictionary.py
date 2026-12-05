@@ -121,7 +121,8 @@ class QVirtualKeyboardDictionary(QObject):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN26QVirtualKeyboardDictionary2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,8 +323,9 @@ class QVirtualKeyboardDictionary(QObject):
     #      &name, QObject *parent)
     self._noteCreation(QVirtualKeyboardDictionary, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
-        'ritual_ZN26QVirtualKeyboardDictionaryC1ERK7QStringP7QObject', name,
-        self._addressOf(parent, 'QObject')))
+        'ritual_ZN26QVirtualKeyboardDictionaryC1ERK7QStringP7QObject',
+        name, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

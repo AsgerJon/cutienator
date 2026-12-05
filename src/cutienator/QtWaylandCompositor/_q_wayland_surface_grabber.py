@@ -143,7 +143,8 @@ class QWaylandSurfaceGrabber(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandSurfaceGrabber2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,7 +268,8 @@ class QWaylandSurfaceGrabber(QObject):
     self._noteCreation(QWaylandSurfaceGrabber, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN22QWaylandSurfaceGrabberC1EP15QWaylandSurfaceP7QObject',
-        self._addressOf(surface), self._addressOf(parent, 'QObject')))
+        self._addressOf(surface), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -347,9 +347,10 @@ class QQmlSortFilterProxyModelLessThan(CuteMixin, metaclass=MetaCute):
         QQmlSortFilterProxyModelLessThan, lambda: Rituals.callFrom(
             'QtQmlModels',
             'ritual_ZN32QQmlSortFilterProxyModelLessThanC1EiRK11QModelIndex'
-            'PK18QAbstractItemModelPK27QSortFilterProxyModelHelper', column,
-            self._valueOf(parent), self._addressOf(source),
-            self._addressOf(helper, 'QSortFilterProxyModelHelper')))
+            'PK18QAbstractItemModelPK27QSortFilterProxyModelHelper',
+            column, self._valueOf(parent), self._addressOf(source),
+            self._addressOf(helper, 'QSortFilterProxyModelHelper'),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlSortFilterProxyModelLessThan) -> None:
@@ -376,7 +377,8 @@ class QQmlSortFilterProxyModelLessThan(CuteMixin, metaclass=MetaCute):
         QQmlSortFilterProxyModelLessThan, lambda: Rituals.callFrom(
             'QtQmlModels',
             'ritual_ZN32QQmlSortFilterProxyModelLessThanC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

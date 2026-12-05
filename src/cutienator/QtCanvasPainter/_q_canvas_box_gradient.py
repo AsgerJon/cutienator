@@ -269,7 +269,8 @@ class QCanvasBoxGradient(QCanvasGradient):
     """
     #  QCanvasBoxGradient::QCanvasBoxGradient()
     self._noteCreation(QCanvasBoxGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1Ev',
+    ))
 
   @overload(float, float, float, float)
   def __init__(
@@ -305,8 +306,9 @@ class QCanvasBoxGradient(QCanvasGradient):
     #  QCanvasBoxGradient::QCanvasBoxGradient(qreal x, qreal y, qreal width,
     #      qreal height)
     self._noteCreation(QCanvasBoxGradient, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1Edddd', x, y,
-        width, height))
+        'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1Edddd',
+        x, y, width, height,
+    ))
 
   @overload(QRectF)
   def __init__(self, rect: QRectF) -> None:
@@ -328,7 +330,8 @@ class QCanvasBoxGradient(QCanvasGradient):
     #  QCanvasBoxGradient::QCanvasBoxGradient(const QRectF &rect)
     self._noteCreation(QCanvasBoxGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1ERK6QRectF',
-        self._valueOf(rect)))
+        self._valueOf(rect),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCanvasBoxGradient) -> None:
@@ -350,7 +353,8 @@ class QCanvasBoxGradient(QCanvasGradient):
     #  QCanvasBoxGradient::QCanvasBoxGradient(const QCanvasBoxGradient &a0)
     self._noteCreation(QCanvasBoxGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN18QCanvasBoxGradientC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(QCanvasBrush)
   def __init__(self, brush: QCanvasBrush) -> None:
@@ -373,7 +377,8 @@ class QCanvasBoxGradient(QCanvasGradient):
     self._noteCreation(QCanvasBoxGradient, lambda: Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN18QCanvasBoxGradientC1ERK12QCanvasBrush',
-        self._valueOf(brush)))
+        self._valueOf(brush),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -157,7 +157,8 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     #  QString QQuickGraphsBarsNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN20QQuickGraphsBarsNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QBar3DSeries)
@@ -193,7 +194,9 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode16appendSeriesFuncEP16QQmlListPrope'
-        'rtyI12QBar3DSeriesEPS1_', list, CuteMixin._addressOf(series))
+        'rtyI12QBar3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
 
   @staticmethod
   @overload(int)
@@ -220,7 +223,9 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     return Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode15countSeriesFuncEP16QQmlListProper'
-        'tyI12QBar3DSeriesE', list)
+        'tyI12QBar3DSeriesE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -261,7 +266,9 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     address = Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode12atSeriesFuncEP16QQmlListPropertyI'
-        '12QBar3DSeriesEx', list, index)
+        '12QBar3DSeriesEx',
+        list, index,
+    )
     from . import QBar3DSeries
     return QBar3DSeries._cuteAt(address)
 
@@ -290,7 +297,9 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN20QQuickGraphsBarsNode15clearSeriesFuncEP16QQmlListProper'
-        'tyI12QBar3DSeriesE', list)
+        'tyI12QBar3DSeriesE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1018,7 +1027,8 @@ class QQuickGraphsBarsNode(QQuickGraphsNode):
     #  QQuickGraphsBarsNode::QQuickGraphsBarsNode(QQuick3DNode *parent)
     self._noteCreation(QQuickGraphsBarsNode, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN20QQuickGraphsBarsNodeC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -102,3 +102,14 @@ void ritual_set_23QQuickParticleGroupData8FreeList9allocated(
     int value) {
   self->allocated = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickParticleGroupData::FreeList::~FreeList()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QQuickParticleGroupData8FreeListD1Ev(
+    QQuickParticleGroupData::FreeList *self) {
+  delete self;
+}

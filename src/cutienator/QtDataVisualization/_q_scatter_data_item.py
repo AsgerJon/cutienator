@@ -392,7 +392,8 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QScatterDataItem::QScatterDataItem()
     self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN16QScatterDataItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN16QScatterDataItemC1Ev',
+    ))
 
   @overload(QVector3D)
   def __init__(self, position: QVector3D) -> None:
@@ -413,7 +414,8 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     #  QScatterDataItem::QScatterDataItem(const QVector3D &position)
     self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QScatterDataItemC1ERK9QVector3D',
-        self._valueOf(position)))
+        self._valueOf(position),
+    ))
 
   @overload(QVector3D, QQuaternion)
   def __init__(self, position: QVector3D, rotation: QQuaternion) -> None:
@@ -441,7 +443,8 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN16QScatterDataItemC1ERK9QVector3DRK11QQuaternion',
-        self._valueOf(position), self._valueOf(rotation)))
+        self._valueOf(position), self._valueOf(rotation),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScatterDataItem) -> None:
@@ -462,7 +465,8 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     #  QScatterDataItem::QScatterDataItem(const QScatterDataItem &other)
     self._noteCreation(QScatterDataItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QScatterDataItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,7 +502,7 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QScatterDataItem>': the list of QScatterDataItem, which
 #  'QList[QScatterDataItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QScatterDataItem. Qt has a name of its own for it.
-QScatterDataArray = QList.createKind(
+QScatterDataArray = QList.createSpecialization(
     QScatterDataItem, 'value',
     name='QScatterDataArray',
     make='ritual_list_make_QScatterDataItem',

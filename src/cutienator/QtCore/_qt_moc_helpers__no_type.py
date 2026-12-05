@@ -118,7 +118,8 @@ class NoType(CuteMixin, metaclass=MetaCute):
     """
     #  QtMocHelpers::NoType::NoType()
     self._noteCreation(NoType, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QtMocHelpers6NoTypeC1Ev'))
+        'QtCore', 'ritual_ZN12QtMocHelpers6NoTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: NoType) -> None:
@@ -138,7 +139,8 @@ class NoType(CuteMixin, metaclass=MetaCute):
     #  QtMocHelpers::NoType::NoType(const QtMocHelpers::NoType &other)
     self._noteCreation(NoType, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QtMocHelpers6NoTypeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,7 +125,8 @@ class QRasterWindow(QPaintDeviceWindow):
     #  QString QRasterWindow::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QRasterWindow2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +259,8 @@ class QRasterWindow(QPaintDeviceWindow):
     #  QRasterWindow::QRasterWindow(QWindow *parent)
     self._noteCreation(QRasterWindow, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QRasterWindowC1EP7QWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

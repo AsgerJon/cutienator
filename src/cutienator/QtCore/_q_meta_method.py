@@ -336,7 +336,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       """
       #  QMetaMethod::Data::Data()
       self._noteCreation(QMetaMethod.Data, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QMetaMethod4DataC1Ev'))
+          'QtCore', 'ritual_ZN11QMetaMethod4DataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QMetaMethod.Data) -> None:
@@ -356,7 +357,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
       #  QMetaMethod::Data::Data(const QMetaMethod::Data &other)
       self._noteCreation(QMetaMethod.Data, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QMetaMethod4DataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,7 +458,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QMetaMethod10invokeImplES_PvN2Qt14ConnectionTypeExPKPKv'
         'PKPKcPKPKN9QtPrivate18QMetaTypeInterfaceE',
         CuteMixin._valueOf(self_), target[0], connectionType.value,
-        paramCount, parameters[0], typeNames[0], metaTypes[0])
+        paramCount, parameters[0], typeNames[0], metaTypes[0],
+    )
 
   @staticmethod
   @overload(QMetaObject, object)
@@ -497,7 +500,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QMetaMethod14fromSignalImplEPK11QMetaObjectPPv',
-        CuteMixin._addressOf(metaObject, 'QMetaObject'), signal[0])
+        CuteMixin._addressOf(metaObject, 'QMetaObject'), signal[0],
+    )
     return QMetaMethod._cuteOwning(address)
 
   @staticmethod
@@ -535,7 +539,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QMetaMethod23fromRelativeMethodIndexEPK11QMetaObjecti',
-        CuteMixin._addressOf(mobj, 'QMetaObject'), index)
+        CuteMixin._addressOf(mobj, 'QMetaObject'), index,
+    )
     return QMetaMethod._cuteOwning(address)
 
   @staticmethod
@@ -573,7 +578,9 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QMetaMethod28fromRelativeConstructorIndexEPK11QMetaObje'
-        'cti', CuteMixin._addressOf(mobj, 'QMetaObject'), index)
+        'cti',
+        CuteMixin._addressOf(mobj, 'QMetaObject'), index,
+    )
     return QMetaMethod._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1630,8 +1637,9 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QMetaMethod &lhs, const QMetaMethod &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK11QMetaMethodS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK11QMetaMethodS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1659,8 +1667,9 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QMetaMethod &lhs, const QMetaMethod &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK11QMetaMethodS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK11QMetaMethodS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1685,7 +1694,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethod::QMetaMethod()
     self._noteCreation(QMetaMethod, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QMetaMethodC1Ev'))
+        'QtCore', 'ritual_ZN11QMetaMethodC1Ev',
+    ))
 
   @overload(QMetaObject, Data)
   @overload(NoneType, Data)
@@ -1712,7 +1722,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #      &data_)
     self._noteCreation(QMetaMethod, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QMetaMethodC1EPK11QMetaObjectRKNS_4DataE',
-        self._addressOf(metaObject, 'QMetaObject'), self._valueOf(data_)))
+        self._addressOf(metaObject, 'QMetaObject'), self._valueOf(data_),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMetaMethod) -> None:
@@ -1731,7 +1742,8 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     """
     #  QMetaMethod::QMetaMethod(const QMetaMethod &other)
     self._noteCreation(QMetaMethod, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QMetaMethodC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN11QMetaMethodC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,7 +142,8 @@ class QApplication(QGuiApplication):
     #  QString QApplication::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def style() -> Optional[QStyle]:
@@ -160,7 +161,8 @@ class QApplication(QGuiApplication):
     """
     #  QStyle *QApplication::style()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication5styleEv')
+        'QtWidgets', 'ritual_ZN12QApplication5styleEv',
+    )
     from . import QStyle
     return QStyle._cuteAt(address)
 
@@ -183,7 +185,8 @@ class QApplication(QGuiApplication):
     #  void QApplication::setStyle(QStyle *a0)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication8setStyleEP6QStyle',
-        CuteMixin._addressOf(style))
+        CuteMixin._addressOf(style),
+    )
 
   @staticmethod
   @overload(str)
@@ -208,7 +211,8 @@ class QApplication(QGuiApplication):
     """
     #  QStyle *QApplication::setStyle(const QString &a0)
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication8setStyleERK7QString', style)
+        'QtWidgets', 'ritual_ZN12QApplication8setStyleERK7QString', style,
+    )
     from . import QStyle
     return QStyle._cuteAt(address)
 
@@ -237,7 +241,8 @@ class QApplication(QGuiApplication):
     #  QPalette QApplication::palette(const QWidget *a0)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication7paletteEPK7QWidget',
-        CuteMixin._addressOf(a0))
+        CuteMixin._addressOf(a0),
+    )
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
@@ -264,7 +269,8 @@ class QApplication(QGuiApplication):
     #  QPalette QApplication::palette(const char *className)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication7paletteEPKc',
-        CuteMixin._bytesOf(className))
+        CuteMixin._bytesOf(className),
+    )
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
@@ -294,7 +300,8 @@ class QApplication(QGuiApplication):
     #      *className)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication10setPaletteERK8QPalettePKc',
-        CuteMixin._valueOf(palette), CuteMixin._bytesOf(className))
+        CuteMixin._valueOf(palette), CuteMixin._bytesOf(className),
+    )
 
   @staticmethod
   @overload()
@@ -340,7 +347,8 @@ class QApplication(QGuiApplication):
     #  QFont QApplication::font(const QWidget *a0)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication4fontEPK7QWidget',
-        CuteMixin._addressOf(a0))
+        CuteMixin._addressOf(a0),
+    )
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
 
@@ -367,7 +375,8 @@ class QApplication(QGuiApplication):
     #  QFont QApplication::font(const char *className)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication4fontEPKc',
-        CuteMixin._bytesOf(className))
+        CuteMixin._bytesOf(className),
+    )
     from ..QtGui import QFont
     return QFont._cuteOwning(address)
 
@@ -395,7 +404,8 @@ class QApplication(QGuiApplication):
     #  void QApplication::setFont(const QFont &a0, const char *className)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication7setFontERK5QFontPKc',
-        CuteMixin._valueOf(font), CuteMixin._bytesOf(className))
+        CuteMixin._valueOf(font), CuteMixin._bytesOf(className),
+    )
 
   @staticmethod
   def fontMetrics() -> QFontMetrics:
@@ -412,7 +422,8 @@ class QApplication(QGuiApplication):
     """
     #  QFontMetrics QApplication::fontMetrics()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication11fontMetricsEv')
+        'QtWidgets', 'ritual_ZN12QApplication11fontMetricsEv',
+    )
     from ..QtGui import QFontMetrics
     return QFontMetrics._cuteOwning(address)
 
@@ -431,7 +442,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidgetList QApplication::allWidgets()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication10allWidgetsEv')
+        'QtWidgets', 'ritual_ZN12QApplication10allWidgetsEv',
+    )
     from . import QWidget
     return QList[QWidget]._cuteOwning(address)
 
@@ -450,7 +462,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidgetList QApplication::topLevelWidgets()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication15topLevelWidgetsEv')
+        'QtWidgets', 'ritual_ZN12QApplication15topLevelWidgetsEv',
+    )
     from . import QWidget
     return QList[QWidget]._cuteOwning(address)
 
@@ -471,7 +484,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidget *QApplication::activePopupWidget()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication17activePopupWidgetEv')
+        'QtWidgets', 'ritual_ZN12QApplication17activePopupWidgetEv',
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -492,7 +506,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidget *QApplication::activeModalWidget()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication17activeModalWidgetEv')
+        'QtWidgets', 'ritual_ZN12QApplication17activeModalWidgetEv',
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -512,7 +527,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidget *QApplication::focusWidget()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication11focusWidgetEv')
+        'QtWidgets', 'ritual_ZN12QApplication11focusWidgetEv',
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -532,7 +548,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidget *QApplication::activeWindow()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication12activeWindowEv')
+        'QtWidgets', 'ritual_ZN12QApplication12activeWindowEv',
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -555,7 +572,8 @@ class QApplication(QGuiApplication):
     #  void QApplication::setActiveWindow(QWidget *act)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication15setActiveWindowEP7QWidget',
-        CuteMixin._addressOf(act))
+        CuteMixin._addressOf(act),
+    )
 
   @staticmethod
   @overload(QPoint)
@@ -582,7 +600,8 @@ class QApplication(QGuiApplication):
     #  QWidget *QApplication::widgetAt(const QPoint &p)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication8widgetAtERK6QPoint',
-        CuteMixin._valueOf(p))
+        CuteMixin._valueOf(p),
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -612,7 +631,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidget *QApplication::widgetAt(int x, int y)
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication8widgetAtEii', x, y)
+        'QtWidgets', 'ritual_ZN12QApplication8widgetAtEii', x, y,
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -641,7 +661,8 @@ class QApplication(QGuiApplication):
     #  QWidget *QApplication::topLevelAt(const QPoint &p)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication10topLevelAtERK6QPoint',
-        CuteMixin._valueOf(p))
+        CuteMixin._valueOf(p),
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -671,7 +692,8 @@ class QApplication(QGuiApplication):
     """
     #  QWidget *QApplication::topLevelAt(int x, int y)
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication10topLevelAtEii', x, y)
+        'QtWidgets', 'ritual_ZN12QApplication10topLevelAtEii', x, y,
+    )
     from . import QWidget
     return QWidget._cuteAt(address)
 
@@ -709,7 +731,8 @@ class QApplication(QGuiApplication):
     #  void QApplication::alert(QWidget *widget, int duration)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication5alertEP7QWidgeti',
-        CuteMixin._addressOf(widget), duration)
+        CuteMixin._addressOf(widget), duration,
+    )
 
   @staticmethod
   @overload(int)
@@ -728,7 +751,8 @@ class QApplication(QGuiApplication):
     """
     #  void QApplication::setCursorFlashTime(int a0)
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication18setCursorFlashTimeEi', msecs)
+        'QtWidgets', 'ritual_ZN12QApplication18setCursorFlashTimeEi', msecs,
+    )
 
   @staticmethod
   def cursorFlashTime() -> int:
@@ -739,7 +763,8 @@ class QApplication(QGuiApplication):
     """
     #  int QApplication::cursorFlashTime()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication15cursorFlashTimeEv')
+        'QtWidgets', 'ritual_ZN12QApplication15cursorFlashTimeEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -758,7 +783,8 @@ class QApplication(QGuiApplication):
     """
     #  void QApplication::setDoubleClickInterval(int a0)
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication22setDoubleClickIntervalEi', ms)
+        'QtWidgets', 'ritual_ZN12QApplication22setDoubleClickIntervalEi', ms,
+    )
 
   @staticmethod
   def doubleClickInterval() -> int:
@@ -770,7 +796,8 @@ class QApplication(QGuiApplication):
     """
     #  int QApplication::doubleClickInterval()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication19doubleClickIntervalEv')
+        'QtWidgets', 'ritual_ZN12QApplication19doubleClickIntervalEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -790,7 +817,8 @@ class QApplication(QGuiApplication):
     #  void QApplication::setKeyboardInputInterval(int a0)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplication24setKeyboardInputIntervalEi',
-        ms)
+        ms,
+    )
 
   @staticmethod
   def keyboardInputInterval() -> int:
@@ -802,7 +830,8 @@ class QApplication(QGuiApplication):
     """
     #  int QApplication::keyboardInputInterval()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication21keyboardInputIntervalEv')
+        'QtWidgets', 'ritual_ZN12QApplication21keyboardInputIntervalEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -821,7 +850,8 @@ class QApplication(QGuiApplication):
     """
     #  void QApplication::setWheelScrollLines(int a0)
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication19setWheelScrollLinesEi', lines)
+        'QtWidgets', 'ritual_ZN12QApplication19setWheelScrollLinesEi', lines,
+    )
 
   @staticmethod
   def wheelScrollLines() -> int:
@@ -832,7 +862,8 @@ class QApplication(QGuiApplication):
     """
     #  int QApplication::wheelScrollLines()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication16wheelScrollLinesEv')
+        'QtWidgets', 'ritual_ZN12QApplication16wheelScrollLinesEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -850,7 +881,8 @@ class QApplication(QGuiApplication):
     """
     #  void QApplication::setStartDragTime(int ms)
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication16setStartDragTimeEi', ms)
+        'QtWidgets', 'ritual_ZN12QApplication16setStartDragTimeEi', ms,
+    )
 
   @staticmethod
   def startDragTime() -> int:
@@ -861,7 +893,8 @@ class QApplication(QGuiApplication):
     """
     #  int QApplication::startDragTime()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication13startDragTimeEv')
+        'QtWidgets', 'ritual_ZN12QApplication13startDragTimeEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -880,7 +913,8 @@ class QApplication(QGuiApplication):
     """
     #  void QApplication::setStartDragDistance(int l)
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication20setStartDragDistanceEi', l)
+        'QtWidgets', 'ritual_ZN12QApplication20setStartDragDistanceEi', l,
+    )
 
   @staticmethod
   def startDragDistance() -> int:
@@ -892,7 +926,8 @@ class QApplication(QGuiApplication):
     """
     #  int QApplication::startDragDistance()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication17startDragDistanceEv')
+        'QtWidgets', 'ritual_ZN12QApplication17startDragDistanceEv',
+    )
 
   @staticmethod
   @overload(Qt.UIEffect)
@@ -912,7 +947,8 @@ class QApplication(QGuiApplication):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN12QApplication15isEffectEnabledEN2Qt8UIEffectE',
-        effect.value)
+        effect.value,
+    )
 
   @staticmethod
   @overload(Qt.UIEffect)
@@ -937,7 +973,8 @@ class QApplication(QGuiApplication):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN12QApplication16setEffectEnabledEN2Qt8UIEffectEb',
-        effect.value, enable)
+        effect.value, enable,
+    )
 
   @staticmethod
   def exec() -> int:
@@ -958,7 +995,8 @@ class QApplication(QGuiApplication):
     """
     #  void QApplication::closeAllWindows()
     Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QApplication15closeAllWindowsEv')
+        'QtWidgets', 'ritual_ZN12QApplication15closeAllWindowsEv',
+    )
 
   @staticmethod
   def aboutQt() -> None:
@@ -1152,7 +1190,8 @@ class QApplication(QGuiApplication):
     #  QApplication::QApplication(int &argc, char **argv, int a2)
     self._noteCreation(QApplication, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QApplicationC1ERiPPci',
-        *self._startTextsOf(argv), a2))
+        *self._startTextsOf(argv), a2,
+    ))
     self._getUglySide()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

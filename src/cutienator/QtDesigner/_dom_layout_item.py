@@ -822,7 +822,8 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
     """
     #  DomLayoutItem::DomLayoutItem()
     self._noteCreation(DomLayoutItem, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN13DomLayoutItemC1Ev'))
+        'QtDesigner', 'ritual_ZN13DomLayoutItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1017,7 +1018,7 @@ class DomLayoutItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomLayoutItem *>': the list of DomLayoutItem, which
 #  'QList[DomLayoutItem]' gives. It is made here, so that there is one as
 #  soon as there can be a DomLayoutItem.
-QList.createKind(
+QList.createSpecialization(
     DomLayoutItem, 'address',
     make='ritual_list_make_DomLayoutItem_ptr',
     add='ritual_list_add_DomLayoutItem_ptr',

@@ -123,7 +123,8 @@ class QInputSettings(Qt3DCore.QComponent):
     #      int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput14QInputSettings2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +258,8 @@ class QInputSettings(Qt3DCore.QComponent):
     self._noteCreation(QInputSettings, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput14QInputSettingsC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

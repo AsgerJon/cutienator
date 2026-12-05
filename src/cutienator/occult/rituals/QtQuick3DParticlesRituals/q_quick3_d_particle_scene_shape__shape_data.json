@@ -80,6 +80,9 @@
     ],
     "ritual_set_26QQuick3DParticleSceneShape9ShapeData20visibilityConnection": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN26QQuick3DParticleSceneShape9ShapeDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

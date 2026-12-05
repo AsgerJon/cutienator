@@ -516,7 +516,8 @@ class QSSGShaderLightData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderLightData::QSSGShaderLightData()
     self._noteCreation(QSSGShaderLightData, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGShaderLightDataC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGShaderLightDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderLightData) -> None:
@@ -539,7 +540,8 @@ class QSSGShaderLightData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGShaderLightData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGShaderLightDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1095,3 +1095,39 @@ void ritual_qset_drop_QQuickStackElement_ptr(
     QSet<QQuickStackElement *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQuickStackElement::setIndex(int index)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQuickStackElement8setIndexEi(
+    QQuickStackElement *self,
+    int index) {
+  self->setIndex(index);
+}
+
+//  void QQuickStackElement::setView(QQuickStackView *view)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQuickStackElement7setViewEP15QQuickStackView(
+    QQuickStackElement *self,
+    QQuickStackView *view) {
+  self->setView(view);
+}
+
+//  void QQuickStackElement::setStatus(QQuickStackView::Status status)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQuickStackElement9setStatusEN15QQuickStackView6StatusE(
+    QQuickStackElement *self,
+    QQuickStackView::Status status) {
+  self->setStatus(status);
+}
+
+//  void QQuickStackElement::setVisible(bool visible)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQuickStackElement10setVisibleEb(
+    QQuickStackElement *self,
+    bool visible) {
+  self->setVisible(visible);
+}

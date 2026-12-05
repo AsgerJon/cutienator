@@ -276,7 +276,8 @@ class FromClause(QQmlJS.AST.Node):
     #  QQmlJS::AST::FromClause::FromClause(QStringView moduleSpecifier)
     self._noteCreation(FromClause, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST10FromClauseC1E11QStringView',
-        self._addressOf(pool), moduleSpecifier))
+        self._addressOf(pool), moduleSpecifier,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

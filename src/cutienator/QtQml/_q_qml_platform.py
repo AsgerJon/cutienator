@@ -134,8 +134,9 @@ class QQmlPlatform(QObject):
     """
     #  QString QQmlPlatform::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlPlatform2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQml', 'ritual_ZN12QQmlPlatform2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def os() -> str:
@@ -247,7 +248,8 @@ class QQmlPlatform(QObject):
     #  QQmlPlatform::QQmlPlatform(QObject *parent)
     self._noteCreation(QQmlPlatform, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlPlatformC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

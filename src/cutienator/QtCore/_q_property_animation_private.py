@@ -99,7 +99,8 @@ class QPropertyAnimationPrivate(QVariantAnimationPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN25QPropertyAnimationPrivate32_qt_property_targetObject_of'
-        'fsetEv')
+        'fsetEv',
+    )
 
   @staticmethod
   def _qt_property_propertyName_offset() -> int:
@@ -114,7 +115,8 @@ class QPropertyAnimationPrivate(QVariantAnimationPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN25QPropertyAnimationPrivate32_qt_property_propertyName_of'
-        'fsetEv')
+        'fsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,7 +273,8 @@ class QPropertyAnimationPrivate(QVariantAnimationPrivate):
     """
     #  QPropertyAnimationPrivate::QPropertyAnimationPrivate()
     self._noteCreation(QPropertyAnimationPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QPropertyAnimationPrivateC1Ev'))
+        'QtCore', 'ritual_ZN25QPropertyAnimationPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

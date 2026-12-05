@@ -117,3 +117,49 @@ void ritual_list_drop_QWidgetItemData(QList<QWidgetItemData> *self) {
 }
 
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(itemviews)
+
+//  QList<QList<QWidgetItemData>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QWidgetItemData>> *ritual_list_make_QList_QWidgetItemData() {
+  return new QList<QList<QWidgetItemData>>();
+}
+
+//  void QList<QList<QWidgetItemData>>::append(const QList<QWidgetItemData>
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QWidgetItemData(
+    QList<QList<QWidgetItemData>> *self,
+    const QList<QWidgetItemData> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QWidgetItemData>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QWidgetItemData(
+    const QList<QList<QWidgetItemData>> *self) {
+  return self->size();
+}
+
+//  const QList<QWidgetItemData> &QList<QList<QWidgetItemData>>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QList<QWidgetItemData> *ritual_list_at_QList_QWidgetItemData(
+    const QList<QList<QWidgetItemData>> *self,
+    long long index) {
+  return new QList<QWidgetItemData>(self->at(index));
+}
+
+//  QList<QList<QWidgetItemData>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QWidgetItemData(
+    QList<QList<QWidgetItemData>> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(itemviews)

@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QHash
 
 
 class QCCachedPath(CuteMixin, metaclass=MetaCute):
@@ -190,7 +191,8 @@ class QCCachedPath(CuteMixin, metaclass=MetaCute):
     """
     #  QCCachedPath::QCCachedPath()
     self._noteCreation(QCCachedPath, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN12QCCachedPathC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN12QCCachedPathC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCCachedPath) -> None:
@@ -210,7 +212,8 @@ class QCCachedPath(CuteMixin, metaclass=MetaCute):
     #  QCCachedPath::QCCachedPath(const QCCachedPath &other)
     self._noteCreation(QCCachedPath, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN12QCCachedPathC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,3 +234,19 @@ class QCCachedPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<uint, QCCachedPath>', which 'QHash['quint32', QCCachedPath]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
+    'quint32', QCCachedPath, 'value',
+    make='ritual_map_make_QHash_quint32_QCCachedPath',
+    put='ritual_map_put_QHash_quint32_QCCachedPath',
+    size='ritual_map_size_QHash_quint32_QCCachedPath',
+    key='ritual_map_key_QHash_quint32_QCCachedPath',
+    value='ritual_map_value_QHash_quint32_QCCachedPath',
+    has='ritual_map_has_QHash_quint32_QCCachedPath',
+    get='ritual_map_get_QHash_quint32_QCCachedPath',
+    drop='ritual_map_drop_QHash_quint32_QCCachedPath',
+)

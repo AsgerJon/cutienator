@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -59,15 +59,18 @@ class QFontCache(QObject):
   'updateHitCountAndTimeStamp', 'insertEngine', 'increaseCost',
   'decreaseCost', 'timerEvent', 'decreaseCache'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QFontCache that Python
-  can read are attributes, 6 in all: 'total_cost', 'max_cost',
-  'current_timestamp', 'fast', 'autoClean', 'm_id'; see the section
-  'NAMESPACE'.
+  can read are attributes, 7 in all: 'engineCacheCount', 'total_cost',
+  'max_cost', 'current_timestamp', 'fast', 'autoClean', 'm_id'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFontCache::~QFontCache()': the destructor: Python never removes a
     C++ QFontCache.
+  - Qt's 'reads the data member EngineDataCache QFontCache::engineDataCache':
+    a map of 'QMap<QFontDef, QFontEngineData *>', whose class has no rituals
+    of that map, so its cute class makes no kind of map of it.
 
   What to expect
   --------------
@@ -272,7 +275,8 @@ class QFontCache(QObject):
       """
       #  QFontCache::Engine::Engine()
       self._noteCreation(QFontCache.Engine, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN10QFontCache6EngineC1Ev'))
+          'QtGui', 'ritual_ZN10QFontCache6EngineC1Ev',
+      ))
 
     @overload(QFontEngine)
     @overload(NoneType)
@@ -293,7 +297,8 @@ class QFontCache(QObject):
       #  QFontCache::Engine::Engine(QFontEngine *d)
       self._noteCreation(QFontCache.Engine, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QFontCache6EngineC1EP11QFontEngine',
-          self._addressOf(d)))
+          self._addressOf(d),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QFontCache.Engine) -> None:
@@ -313,7 +318,8 @@ class QFontCache(QObject):
       #  QFontCache::Engine::Engine(const QFontCache::Engine &other)
       self._noteCreation(QFontCache.Engine, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QFontCache6EngineC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,7 +581,8 @@ class QFontCache(QObject):
       """
       #  QFontCache::Key::Key()
       self._noteCreation(QFontCache.Key, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN10QFontCache3KeyC1Ev'))
+          'QtGui', 'ritual_ZN10QFontCache3KeyC1Ev',
+      ))
 
     @overload(QFontDef, int)
     @overload(QFontDef, int, bool)
@@ -602,7 +609,8 @@ class QFontCache(QObject):
       #  QFontCache::Key::Key(const QFontDef &d, uchar c, bool m)
       self._noteCreation(QFontCache.Key, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN10QFontCache3KeyC1ERK8QFontDefhb',
-          self._valueOf(d), c, m))
+          self._valueOf(d), c, m,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QFontCache.Key) -> None:
@@ -621,8 +629,8 @@ class QFontCache(QObject):
       """
       #  QFontCache::Key::Key(const QFontCache::Key &other)
       self._noteCreation(QFontCache.Key, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN10QFontCache3KeyC1ERKS0_',
-          self._valueOf(other)))
+          'QtGui', 'ritual_ZN10QFontCache3KeyC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -699,6 +707,7 @@ class QFontCache(QObject):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  engineCacheCount = Field()
   total_cost = Field()
   max_cost = Field()
   current_timestamp = Field()
@@ -711,6 +720,20 @@ class QFontCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @engineCacheCount.GET
+  def _getEngineCacheCount(self) -> QHash[QFontEngine, int]:
+    """
+    Reads Qt's data member 'QHash<QFontEngine *, int>
+    QFontCache::engineCacheCount' in place: what it gives stands for the
+    member itself, and a change made through it changes this QFontCache. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QFontEngine *, int>
+    #      QFontCache::engineCacheCount
+    address = self.uglySide.call('ritual_get_10QFontCache16engineCacheCount')
+    from . import QFontEngine
+    return QHash[QFontEngine, int]._cuteInside(address, self)
 
   @total_cost.GET
   def _getTotal_cost(self) -> int:
@@ -803,6 +826,24 @@ class QFontCache(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @engineCacheCount.SET
+  def _setEngineCacheCount(self, value: QHash[QFontEngine, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<QFontEngine *, int>
+    QFontCache::engineCacheCount'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFontEngine
+    if isinstance(value, (list, tuple)):
+      value = QHash[QFontEngine, int](value)
+    if not isinstance(value, QHash[QFontEngine, int]):
+      raise TypeException('engineCacheCount', value, QHash[QFontEngine, int])
+    #  writes the data member QHash<QFontEngine *, int>
+    #      QFontCache::engineCacheCount
+    self.uglySide.call(
+        'ritual_set_10QFontCache16engineCacheCount', self._valueOf(value),
+    )
+
   @total_cost.SET
   def _setTotal_cost(self, value: int) -> None:
     """
@@ -869,7 +910,8 @@ class QFontCache(QObject):
     """
     #  QFontCache::QFontCache()
     self._noteCreation(QFontCache, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QFontCacheC1Ev'))
+        'QtGui', 'ritual_ZN10QFontCacheC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

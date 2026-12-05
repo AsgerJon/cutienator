@@ -258,7 +258,8 @@ class QButtonAxisInputData(Qt3DInput.QAbstractAxisInputData):
     """
     #  Qt3DInput::QButtonAxisInputData::QButtonAxisInputData()
     self._noteCreation(QButtonAxisInputData, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput20QButtonAxisInputDataC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput20QButtonAxisInputDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QButtonAxisInputData) -> None:
@@ -282,7 +283,8 @@ class QButtonAxisInputData(Qt3DInput.QAbstractAxisInputData):
     #      Qt3DInput::QButtonAxisInputData &other)
     self._noteCreation(QButtonAxisInputData, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput20QButtonAxisInputDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

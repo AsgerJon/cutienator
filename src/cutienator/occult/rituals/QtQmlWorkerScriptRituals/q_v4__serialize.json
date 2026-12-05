@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN3QV49SerializeD1Ev": ["nothing", "address"],
     "ritual_ZN3QV49SerializeC1Ev": ["address"],
-    "ritual_ZN3QV49SerializeC1ERKS0_": ["address", "address"]
+    "ritual_ZN3QV49SerializeC1ERKS0_": ["address", "address"],
+    "ritual_ZN3QV49Serialize11deserializeERK10QByteArrayPNS_15ExecutionEngineE": [
+      "unsigned long long", "address", "address"
+    ]
   }
 }

@@ -175,7 +175,8 @@ class QQuickImage(QQuickImageBase):
     #  QString QQuickImage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +481,8 @@ class QQuickImage(QQuickImageBase):
     #  QQuickImage::QQuickImage(QQuickItem *parent)
     self._noteCreation(QQuickImage, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QQuickImageC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickImagePrivate, QQuickItem)
   @overload(QQuickImagePrivate, NoneType)
@@ -511,7 +513,8 @@ class QQuickImage(QQuickImageBase):
     self._noteCreation(QQuickImage, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN11QQuickImageC1ER18QQuickImagePrivateP10QQuickItem',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

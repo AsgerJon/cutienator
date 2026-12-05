@@ -213,7 +213,8 @@ class Program(QQmlJS.AST.Node):
     #  QQmlJS::AST::Program::Program(StatementList *statements)
     self._noteCreation(Program, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST7ProgramC1EPNS0_13StatementListE',
-        self._addressOf(pool), self._addressOf(statements)))
+        self._addressOf(pool), self._addressOf(statements),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

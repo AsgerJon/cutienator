@@ -123,7 +123,8 @@ class QAnimationGroup(QObject):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QAnimationGroup2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +320,8 @@ class QAnimationGroup(QObject):
     self._noteCreation(QAnimationGroup, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation15QAnimationGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,7 +511,7 @@ class QAnimationGroup(QObject):
 #  Qt3DAnimation::QAnimationGroup, which 'QList[QAnimationGroup]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  Qt3DAnimation::QAnimationGroup.
-QList.createKind(
+QList.createSpecialization(
     QAnimationGroup, 'address',
     make='ritual_list_make_Qt3DAnimation__QAnimationGroup_ptr',
     add='ritual_list_add_Qt3DAnimation__QAnimationGroup_ptr',

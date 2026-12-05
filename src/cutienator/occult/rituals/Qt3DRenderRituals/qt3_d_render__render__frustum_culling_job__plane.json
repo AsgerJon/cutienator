@@ -16,6 +16,9 @@
     ],
     "ritual_get_10Qt3DRender6Render17FrustumCullingJob5Plane1d": [
       "float", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneD1Ev": [
+      "nothing", "address"
     ]
   }
 }

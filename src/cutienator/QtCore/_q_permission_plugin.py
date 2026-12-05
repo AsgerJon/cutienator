@@ -156,7 +156,8 @@ class QPermissionPlugin(QObject):
     """
     #  QPermissionPlugin::QPermissionPlugin()
     self._noteCreation(QPermissionPlugin, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QPermissionPluginC1Ev'))
+        'QtCore', 'ritual_ZN17QPermissionPluginC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

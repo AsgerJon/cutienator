@@ -774,7 +774,7 @@ class QQuickLayoutItemProxy(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickLayoutItemProxy *>': the list of QQuickLayoutItemProxy,
 #  which 'QList[QQuickLayoutItemProxy]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickLayoutItemProxy.
-QList.createKind(
+QList.createSpecialization(
     QQuickLayoutItemProxy, 'address',
     make='ritual_list_make_QQuickLayoutItemProxy_ptr',
     add='ritual_list_add_QQuickLayoutItemProxy_ptr',

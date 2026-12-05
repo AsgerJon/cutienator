@@ -48,6 +48,24 @@
     ],
     "ritual_set_24QSSGShaderLibraryManager12m_fragShader": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGShaderLibraryManager15m_expandedFiles": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGShaderLibraryManager15m_expandedFiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGShaderLibraryManager10m_metadata": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGShaderLibraryManager10m_metadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGShaderLibraryManager27m_preGeneratedShaderEntries": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGShaderLibraryManager27m_preGeneratedShaderEntries": [
+      "nothing", "address", "address"
     ]
   }
 }

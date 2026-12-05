@@ -45,21 +45,21 @@ class QHelpEngineCore(QObject):
   -----------
 
   Every function of Qt's QHelpEngineCore that has a ritual and that Python
-  can call so far, 39 names in all: 'metaObject', 'tr', 'isReadOnly',
+  can call so far, 40 names in all: 'metaObject', 'tr', 'isReadOnly',
   'setReadOnly', 'filterEngine', 'setupData', 'collectionFile',
   'setCollectionFile', 'copyCollectionFile', 'namespaceName',
   'registerDocumentation', 'unregisterDocumentation',
   'documentationFileName', 'registeredDocumentations', 'fileData',
   'customFilters', 'removeCustomFilter', 'addCustomFilter',
-  'filterAttributes', 'currentFilter', 'setCurrentFilter', 'files',
-  'findFile', 'documentsForIdentifier', 'documentsForKeyword',
-  'removeCustomValue', 'customValue', 'setCustomValue', 'metaData', 'error',
-  'setAutoSaveFilter', 'autoSaveFilter', 'setUsesFilterEngine',
-  'usesFilterEngine', 'setupStarted', 'setupFinished', 'warning',
-  'currentFilterChanged', 'readersAboutToBeInvalidated'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QHelpEngineCore
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  'filterAttributes', 'currentFilter', 'setCurrentFilter',
+  'filterAttributeSets', 'files', 'findFile', 'documentsForIdentifier',
+  'documentsForKeyword', 'removeCustomValue', 'customValue',
+  'setCustomValue', 'metaData', 'error', 'setAutoSaveFilter',
+  'autoSaveFilter', 'setUsesFilterEngine', 'usesFilterEngine',
+  'setupStarted', 'setupFinished', 'warning', 'currentFilterChanged',
+  'readersAboutToBeInvalidated'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QHelpEngineCore that Python can read
+  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +70,6 @@ class QHelpEngineCore(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpEngineCore::~QHelpEngineCore()': the destructor: Python never
     removes a C++ QHelpEngineCore.
-  - Qt's 'QList<QStringList> QHelpEngineCore::filterAttributeSets(const
-    QString &namespaceName) const': gives a type Python has no way to take
-    yet.
   - Qt's 'QFuture<std::shared_ptr<QHelpContentItem>>
     QHelpEngineCore::requestContentForCurrentFilter() const': gives a type
     Python has no way to take yet.
@@ -108,8 +105,7 @@ class QHelpEngineCore(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QHelpEngineCore that has no cute function yet,
-    'filterAttributeSets', 'requestContent',
-    'requestContentForCurrentFilter', 'requestIndex',
+    'requestContent', 'requestContentForCurrentFilter', 'requestIndex',
     'requestIndexForCurrentFilter', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -158,7 +154,8 @@ class QHelpEngineCore(QObject):
     #  QString QHelpEngineCore::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN15QHelpEngineCore2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -185,7 +182,8 @@ class QHelpEngineCore(QObject):
     #      &documentationFileName)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN15QHelpEngineCore13namespaceNameERK7QString',
-        documentationFileName)
+        documentationFileName,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -215,7 +213,8 @@ class QHelpEngineCore(QObject):
     #      &documentationFileName, const QString &name)
     address = Rituals.callFrom(
         'QtHelp', 'ritual_ZN15QHelpEngineCore8metaDataERK7QStringS2_',
-        documentationFileName, name)
+        documentationFileName, name,
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -456,6 +455,35 @@ class QHelpEngineCore(QObject):
     """
     #  QString QHelpEngineCore::currentFilter() const
     return self.uglySide.call('ritual_ZNK15QHelpEngineCore13currentFilterEv')
+
+  @overload(str)
+  def filterAttributeSets(self, namespaceName: str) -> QList[QStringList]:
+    """
+    Calls Qt's 'QList<QStringList> QHelpEngineCore::filterAttributeSets(const
+    QString &namespaceName) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhelpenginecore.html#filterAttributeSets
+
+    Parameters
+    ----------
+
+    namespaceName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[QStringList]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QStringList> QHelpEngineCore::filterAttributeSets(const QString
+    #      &namespaceName) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QHelpEngineCore19filterAttributeSetsERK7QString',
+        namespaceName,
+    )
+    return QList[QStringList]._cuteOwning(address)
 
   @overload(QUrl)
   def findFile(self, url: QUrl) -> QUrl:
@@ -864,7 +892,8 @@ class QHelpEngineCore(QObject):
     #      QObject *parent)
     self._noteCreation(QHelpEngineCore, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN15QHelpEngineCoreC1ERK7QStringP7QObject',
-        collectionFile, self._addressOf(parent, 'QObject')))
+        collectionFile, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int, QObject)
   @overload(int, NoneType)
@@ -901,7 +930,8 @@ class QHelpEngineCore(QObject):
     self._noteCreation(QHelpEngineCore, lambda: Rituals.callFrom(
         'QtHelp',
         'ritual_ZN15QHelpEngineCoreC1EP22QHelpEngineCorePrivateP7QObject',
-        helpEngineCorePrivate, self._addressOf(parent, 'QObject')))
+        helpEngineCorePrivate, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1251,19 +1281,6 @@ class QHelpEngineCore(QObject):
     self.uglySide.call(
         'ritual_ZN15QHelpEngineCore27readersAboutToBeInvalidatedEv',
     )
-
-  @staticmethod
-  def filterAttributeSets(*__, **_) -> Never:
-    """
-    Qt's 'QList<QStringList> QHelpEngineCore::filterAttributeSets(const
-    QString &namespaceName) const': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QHelpEngineCore.filterAttributeSets' has no cute function yet. "
-        "Qt's 'QList<QStringList> "
-        "QHelpEngineCore::filterAttributeSets(const QString &namespaceName) "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def requestContent(*__, **_) -> Never:

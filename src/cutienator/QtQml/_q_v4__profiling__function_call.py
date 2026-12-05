@@ -302,7 +302,8 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Profiling::FunctionCall::FunctionCall()
     self._noteCreation(FunctionCall, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV49Profiling12FunctionCallC1Ev'))
+        'QtQml', 'ritual_ZN3QV49Profiling12FunctionCallC1Ev',
+    ))
 
   @overload(WAIT['QV4.Function'], int, int)
   @overload(NoneType, int, int)
@@ -337,7 +338,8 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
     #      start, qint64 end)
     self._noteCreation(FunctionCall, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49Profiling12FunctionCallC1EPNS_8FunctionExx',
-        self._addressOf(function), start, end))
+        self._addressOf(function), start, end,
+    ))
 
   @overload(THIS)
   def __init__(self, other: FunctionCall) -> None:
@@ -359,7 +361,8 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
     #  QV4::Profiling::FunctionCall::FunctionCall(const FunctionCall &other)
     self._noteCreation(FunctionCall, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV49Profiling12FunctionCallC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,7 +411,7 @@ class FunctionCall(CuteMixin, metaclass=MetaCute):
 #  QV4::Profiling::FunctionCall, which 'QList[FunctionCall]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QV4::Profiling::FunctionCall.
-QList.createKind(
+QList.createSpecialization(
     FunctionCall, 'value',
     make='ritual_list_make_QV4__Profiling__FunctionCall',
     add='ritual_list_add_QV4__Profiling__FunctionCall',

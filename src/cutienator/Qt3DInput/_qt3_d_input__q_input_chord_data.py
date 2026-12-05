@@ -196,7 +196,8 @@ class QInputChordData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QInputChordData::QInputChordData()
     self._noteCreation(QInputChordData, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput15QInputChordDataC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput15QInputChordDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QInputChordData) -> None:
@@ -219,7 +220,8 @@ class QInputChordData(CuteMixin, metaclass=MetaCute):
     #      Qt3DInput::QInputChordData &other)
     self._noteCreation(QInputChordData, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput15QInputChordDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

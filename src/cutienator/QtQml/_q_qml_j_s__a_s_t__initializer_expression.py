@@ -264,7 +264,9 @@ class InitializerExpression(QQmlJS.AST.ExpressionNode):
     self._noteCreation(InitializerExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST21InitializerExpressionC1EPNS0_14ExpressionNod'
-        'eE', self._addressOf(pool), self._addressOf(e)))
+        'eE',
+        self._addressOf(pool), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

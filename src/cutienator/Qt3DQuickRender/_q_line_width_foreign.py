@@ -131,7 +131,8 @@ class QLineWidthForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QLineWidthForeign::QLineWidthForeign()
     self._noteCreation(QLineWidthForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN17QLineWidthForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN17QLineWidthForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLineWidthForeign) -> None:
@@ -153,7 +154,8 @@ class QLineWidthForeign(CuteMixin, metaclass=MetaCute):
     #  QLineWidthForeign::QLineWidthForeign(const QLineWidthForeign &other)
     self._noteCreation(QLineWidthForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN17QLineWidthForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

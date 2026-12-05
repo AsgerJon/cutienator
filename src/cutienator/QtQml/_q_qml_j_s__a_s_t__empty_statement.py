@@ -220,7 +220,8 @@ class EmptyStatement(QQmlJS.AST.Statement):
     #  QQmlJS::AST::EmptyStatement::EmptyStatement()
     self._noteCreation(EmptyStatement, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST14EmptyStatementC1Ev',
-        self._addressOf(pool)))
+        self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

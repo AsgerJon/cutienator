@@ -130,7 +130,8 @@ class QSemaphore(CuteMixin, metaclass=MetaCute):
     """
     #  QSemaphore::QSemaphore(int n)
     self._noteCreation(QSemaphore, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QSemaphoreC1Ei', n))
+        'QtCore', 'ritual_ZN10QSemaphoreC1Ei', n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

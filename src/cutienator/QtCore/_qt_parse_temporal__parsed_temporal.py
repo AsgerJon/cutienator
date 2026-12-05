@@ -419,7 +419,8 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
     """
     #  QtParseTemporal::ParsedTemporal::ParsedTemporal()
     self._noteCreation(ParsedTemporal, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QtParseTemporal14ParsedTemporalC1Ev'))
+        'QtCore', 'ritual_ZN15QtParseTemporal14ParsedTemporalC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ParsedTemporal) -> None:
@@ -443,7 +444,8 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
     #      QtParseTemporal::ParsedTemporal &other)
     self._noteCreation(ParsedTemporal, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QtParseTemporal14ParsedTemporalC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

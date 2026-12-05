@@ -121,6 +121,10 @@
     ],
     "ritual_get_13QQmlListModel7m_roles": ["address", "address"],
     "ritual_set_13QQmlListModel7m_roles": ["nothing", "address", "address"],
-    "ritual_own_ZNK13QQmlListModel9roleNamesEv": ["address", "address"]
+    "ritual_own_ZNK13QQmlListModel9roleNamesEv": ["address", "address"],
+    "ritual_get_13QQmlListModel14m_modelObjects": ["address", "address"],
+    "ritual_set_13QQmlListModel14m_modelObjects": [
+      "nothing", "address", "address"
+    ]
   }
 }

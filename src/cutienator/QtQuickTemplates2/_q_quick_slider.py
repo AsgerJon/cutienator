@@ -160,7 +160,8 @@ class QQuickSlider(QQuickControl):
     #  QString QQuickSlider::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickSlider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,7 +643,8 @@ class QQuickSlider(QQuickControl):
     #  QQuickSlider::QQuickSlider(QQuickItem *parent)
     self._noteCreation(QQuickSlider, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickSliderC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

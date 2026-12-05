@@ -407,7 +407,8 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaReadResult::QOpcUaReadResult()
     self._noteCreation(QOpcUaReadResult, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN16QOpcUaReadResultC1Ev'))
+        'QtOpcUa', 'ritual_ZN16QOpcUaReadResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaReadResult) -> None:
@@ -428,7 +429,8 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
     #  QOpcUaReadResult::QOpcUaReadResult(const QOpcUaReadResult &other)
     self._noteCreation(QOpcUaReadResult, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN16QOpcUaReadResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,7 +456,7 @@ class QOpcUaReadResult(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaReadResult>': the list of QOpcUaReadResult, which
 #  'QList[QOpcUaReadResult]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpcUaReadResult.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaReadResult, 'value',
     make='ritual_list_make_QOpcUaReadResult',
     add='ritual_list_add_QOpcUaReadResult',

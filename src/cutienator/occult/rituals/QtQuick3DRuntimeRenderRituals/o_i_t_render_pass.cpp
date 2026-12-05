@@ -653,3 +653,17 @@ void ritual_set_13OITRenderPass3rub(
     QRhiResourceUpdateBatch *value) {
   self->rub = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void OITRenderPass::renderPrep(QSSGRenderer &renderer,
+//      QSSGLayerRenderData &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13OITRenderPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
+    OITRenderPass *self,
+    QSSGRenderer *renderer,
+    QSSGLayerRenderData *data) {
+  self->renderPrep(*renderer, *data);
+}

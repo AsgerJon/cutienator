@@ -15,7 +15,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QMultiHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -125,7 +125,8 @@ class QWebChannelAbstractTransport(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtWebChannel', 'ritual_ZN28QWebChannelAbstractTransport2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +233,8 @@ class QWebChannelAbstractTransport(QObject):
         QWebChannelAbstractTransport, lambda: Rituals.callFrom(
             'QtWebChannel',
             'ritual_ZN28QWebChannelAbstractTransportC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,11 +315,28 @@ class QWebChannelAbstractTransport(QObject):
 #  QWebChannelAbstractTransport, which 'QList[QWebChannelAbstractTransport]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QWebChannelAbstractTransport.
-QList.createKind(
+QList.createSpecialization(
     QWebChannelAbstractTransport, 'address',
     make='ritual_list_make_QWebChannelAbstractTransport_ptr',
     add='ritual_list_add_QWebChannelAbstractTransport_ptr',
     size='ritual_list_size_QWebChannelAbstractTransport_ptr',
     at='ritual_list_at_QWebChannelAbstractTransport_ptr',
     drop='ritual_list_drop_QWebChannelAbstractTransport_ptr',
+)
+
+
+#  Qt's 'QMultiHash<QWebChannelAbstractTransport *, QString>', which
+#  'QMultiHash[QWebChannelAbstractTransport, str]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+QMultiHash.createSpecialization(
+    QWebChannelAbstractTransport, str, 'text',
+    keyCrossing='address',
+    make='ritual_map_make_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
+    put='ritual_map_put_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
+    size='ritual_map_size_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
+    key='ritual_map_key_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
+    value='ritual_map_value_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
+    has='ritual_map_has_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
+    get='ritual_map_get_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
+    drop='ritual_map_drop_QMultiHash_QWebChannelAbstractTransport_ptr_QString',
 )

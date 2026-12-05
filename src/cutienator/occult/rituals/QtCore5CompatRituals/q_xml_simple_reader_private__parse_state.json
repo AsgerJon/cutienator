@@ -11,6 +11,9 @@
     ],
     "ritual_set_23QXmlSimpleReaderPrivate10ParseState5state": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate10ParseStateD1Ev": [
+      "nothing", "address"
     ]
   }
 }

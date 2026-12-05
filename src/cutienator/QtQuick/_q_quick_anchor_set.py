@@ -153,7 +153,8 @@ class QQuickAnchorSet(QObject):
     #  QString QQuickAnchorSet::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickAnchorSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,7 +523,8 @@ class QQuickAnchorSet(QObject):
     #  QQuickAnchorSet::QQuickAnchorSet(QObject *parent)
     self._noteCreation(QQuickAnchorSet, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QQuickAnchorSetC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

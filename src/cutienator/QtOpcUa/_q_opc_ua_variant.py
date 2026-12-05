@@ -324,7 +324,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QOpcUaVariant &lhs, const QOpcUaVariant &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK13QOpcUaVariantS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -353,7 +354,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QOpcUaVariant &lhs, const QOpcUaVariant &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK13QOpcUaVariantS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -378,7 +380,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaVariant::QOpcUaVariant()
     self._noteCreation(QOpcUaVariant, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN13QOpcUaVariantC1Ev'))
+        'QtOpcUa', 'ritual_ZN13QOpcUaVariantC1Ev',
+    ))
 
   @overload(ValueType, QVariant)
   def __init__(self, type: ValueType, value: QVariant) -> None:
@@ -401,7 +404,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     #  QOpcUaVariant::QOpcUaVariant(ValueType type, const QVariant &value)
     self._noteCreation(QOpcUaVariant, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN13QOpcUaVariantC1ENS_9ValueTypeERK8QVariant',
-        type.value, self._valueOf(value)))
+        type.value, self._valueOf(value),
+    ))
 
   @overload(ValueType, QVariant, QList[int])
   def __init__(
@@ -437,7 +441,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaVariant, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN13QOpcUaVariantC1ENS_9ValueTypeERK8QVariant5QListIiE',
-        type.value, self._valueOf(value), self._valueOf(arrayDimensions)))
+        type.value, self._valueOf(value), self._valueOf(arrayDimensions),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaVariant) -> None:
@@ -456,7 +461,8 @@ class QOpcUaVariant(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaVariant::QOpcUaVariant(const QOpcUaVariant &other)
     self._noteCreation(QOpcUaVariant, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN13QOpcUaVariantC1ERKS_', self._valueOf(other)))
+        'QtOpcUa', 'ritual_ZN13QOpcUaVariantC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

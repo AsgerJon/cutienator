@@ -240,6 +240,16 @@
     ],
     "ritual_set_17QPdfEnginePrivate19xmpDocumentMetadata": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QPdfEnginePrivate5fonts": ["address", "address"],
+    "ritual_set_17QPdfEnginePrivate5fonts": ["nothing", "address", "address"],
+    "ritual_get_17QPdfEnginePrivate9destCache": ["address", "address"],
+    "ritual_set_17QPdfEnginePrivate9destCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QPdfEnginePrivate9fileCache": ["address", "address"],
+    "ritual_set_17QPdfEnginePrivate9fileCache": [
+      "nothing", "address", "address"
     ]
   }
 }

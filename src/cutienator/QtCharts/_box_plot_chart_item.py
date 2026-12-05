@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from ..QtWidgets import QGraphicsItem
 from . import ChartItem
 
@@ -67,7 +67,7 @@ class BoxPlotChartItem(ChartItem):
   'handleBoxsetRemove', 'calculateLayout', 'initializeLayout',
   'updateBoxGeometry'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's BoxPlotChartItem that Python can read are
-  attributes, 6 in all: 'm_series', 'm_boxes', 'm_seriesIndex',
+  attributes, 7 in all: 'm_series', 'm_boxes', 'm_boxTable', 'm_seriesIndex',
   'm_seriesCount', 'm_animation', 'm_boundingRect'; see the section
   'NAMESPACE'.
 
@@ -146,7 +146,8 @@ class BoxPlotChartItem(ChartItem):
     #  QString BoxPlotChartItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16BoxPlotChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +192,7 @@ class BoxPlotChartItem(ChartItem):
   #  changed has no function writing it, and writing it is refused.
   m_series = Field()
   m_boxes = Field()
+  m_boxTable = Field()
   m_seriesIndex = Field()
   m_seriesCount = Field()
   m_animation = Field()
@@ -224,6 +226,20 @@ class BoxPlotChartItem(ChartItem):
     address = self.uglySide.call('ritual_get_16BoxPlotChartItem7m_boxes')
     from . import BoxWhiskers
     return QList[BoxWhiskers]._cuteInside(address, self)
+
+  @m_boxTable.GET
+  def _getM_boxTable(self) -> QHash[QBoxSet, BoxWhiskers]:
+    """
+    Reads Qt's data member 'QHash<QBoxSet *, BoxWhiskers *>
+    BoxPlotChartItem::m_boxTable' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    BoxPlotChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QBoxSet *, BoxWhiskers *>
+    #      BoxPlotChartItem::m_boxTable
+    address = self.uglySide.call('ritual_get_16BoxPlotChartItem10m_boxTable')
+    from . import BoxWhiskers
+    return QHash[QBoxSet, BoxWhiskers]._cuteInside(address, self)
 
   @m_seriesIndex.GET
   def _getM_seriesIndex(self) -> int:
@@ -341,6 +357,24 @@ class BoxPlotChartItem(ChartItem):
     #  writes the data member QList<BoxWhiskers *> BoxPlotChartItem::m_boxes
     self.uglySide.call(
         'ritual_set_16BoxPlotChartItem7m_boxes', self._valueOf(value),
+    )
+
+  @m_boxTable.SET
+  def _setM_boxTable(self, value: QHash[QBoxSet, BoxWhiskers]) -> None:
+    """
+    Writes Qt's data member 'QHash<QBoxSet *, BoxWhiskers *>
+    BoxPlotChartItem::m_boxTable'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import BoxWhiskers
+    if isinstance(value, (list, tuple)):
+      value = QHash[QBoxSet, BoxWhiskers](value)
+    if not isinstance(value, QHash[QBoxSet, BoxWhiskers]):
+      raise TypeException('m_boxTable', value, QHash[QBoxSet, BoxWhiskers])
+    #  writes the data member QHash<QBoxSet *, BoxWhiskers *>
+    #      BoxPlotChartItem::m_boxTable
+    self.uglySide.call(
+        'ritual_set_16BoxPlotChartItem10m_boxTable', self._valueOf(value),
     )
 
   @m_seriesIndex.SET
@@ -465,7 +499,8 @@ class BoxPlotChartItem(ChartItem):
     self._noteCreation(BoxPlotChartItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16BoxPlotChartItemC1EP14QBoxPlotSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

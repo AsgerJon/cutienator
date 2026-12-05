@@ -45,6 +45,12 @@
     "ritual_get_18QListWidgetPrivate14sortingEnabled": ["bool", "address"],
     "ritual_set_18QListWidgetPrivate14sortingEnabled": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_18QListWidgetPrivate20supportedDragActions": [
+      "address", "address"
+    ],
+    "ritual_set_18QListWidgetPrivate20supportedDragActions": [
+      "nothing", "address", "address"
     ]
   }
 }

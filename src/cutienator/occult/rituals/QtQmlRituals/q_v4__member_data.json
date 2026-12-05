@@ -19,6 +19,9 @@
     "ritual_ZN3QV410MemberData3setEPNS_10EngineBaseEjPNS_4Heap4BaseE": [
       "nothing", "address", "address", "unsigned int", "address"
     ],
-    "ritual_ZNK3QV410MemberData4sizeEv": ["unsigned int", "address"]
+    "ritual_ZNK3QV410MemberData4sizeEv": ["unsigned int", "address"],
+    "ritual_ZN3QV410MemberData8allocateEPNS_15ExecutionEngineEjPNS_4Heap10MemberDataE": [
+      "address", "address", "unsigned int", "address"
+    ]
   }
 }

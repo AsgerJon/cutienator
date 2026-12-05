@@ -123,8 +123,9 @@ class QUndoView(QListView):
     """
     #  QString QUndoView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QUndoView2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QUndoView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +350,8 @@ class QUndoView(QListView):
     #  QUndoView::QUndoView(QWidget *parent)
     self._noteCreation(QUndoView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QUndoViewC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QUndoStack)
   @overload(QUndoStack, QWidget)
@@ -381,7 +383,8 @@ class QUndoView(QListView):
     #  QUndoView::QUndoView(QUndoStack *stack, QWidget *parent)
     self._noteCreation(QUndoView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QUndoViewC1EP10QUndoStackP7QWidget',
-        self._addressOf(stack), self._addressOf(parent)))
+        self._addressOf(stack), self._addressOf(parent),
+    ))
 
   @overload(QUndoGroup)
   @overload(QUndoGroup, QWidget)
@@ -411,7 +414,8 @@ class QUndoView(QListView):
     #  QUndoView::QUndoView(QUndoGroup *group, QWidget *parent)
     self._noteCreation(QUndoView, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QUndoViewC1EP10QUndoGroupP7QWidget',
-        self._addressOf(group), self._addressOf(parent)))
+        self._addressOf(group), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

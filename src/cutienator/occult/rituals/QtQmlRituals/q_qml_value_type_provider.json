@@ -13,6 +13,24 @@
     ],
     "ritual_ZN21QQmlValueTypeProviderD1Ev": ["nothing", "address"],
     "ritual_ZN21QQmlValueTypeProviderC1Ev": ["address"],
-    "ritual_ZN21QQmlValueTypeProviderC1ERKS_": ["address", "address"]
+    "ritual_ZN21QQmlValueTypeProviderC1ERKS_": ["address", "address"],
+    "ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvRKN3QV45ValueEPNS2_15ExecutionEngineE": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_ZN21QQmlValueTypeProvider17populateValueTypeE9QMetaTypePvS0_S1_PN3QV415ExecutionEngineE": [
+      "bool", "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QJSValue9QMetaType": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN21QQmlValueTypeProvider15createValueTypeERK7QString9QMetaType": [
+      "address", "text", "address"
+    ],
+    "ritual_ZN21QQmlValueTypeProvider15createValueTypeERKN3QV45ValueE9QMetaTypePNS0_15ExecutionEngineE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZN21QQmlValueTypeProvider15createValueTypeERK8QVariant9QMetaTypePN3QV415ExecutionEngineE": [
+      "address", "address", "address", "address"
+    ]
   }
 }

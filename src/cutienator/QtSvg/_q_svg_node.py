@@ -205,7 +205,8 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     #  qreal QSvgNode::strokeWidth(QPainter *p)
     return Rituals.callFrom(
         'QtSvg', 'ritual_ZN8QSvgNode11strokeWidthEP8QPainter',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
 
   @staticmethod
   @overload(QPainter)
@@ -226,7 +227,8 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     #  void QSvgNode::initPainter(QPainter *p)
     Rituals.callFrom(
         'QtSvg', 'ritual_ZN8QSvgNode11initPainterEP8QPainter',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
 
   @staticmethod
   @overload(QPainter, QPainterPath, float, BoundsMode)
@@ -271,8 +273,9 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtSvg',
         'ritual_ZN8QSvgNode14boundsOnStrokeEP8QPainterRK12QPainterPathdNS_1'
-        '0BoundsModeE', CuteMixin._addressOf(p), CuteMixin._valueOf(path),
-        width, mode.value)
+        '0BoundsModeE',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(path), width, mode.value,
+    )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -1843,7 +1846,8 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgNode::QSvgNode(QSvgNode *parent)
     self._noteCreation(QSvgNode, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN8QSvgNodeC1EPS_', self._addressOf(parent)))
+        'QtSvg', 'ritual_ZN8QSvgNodeC1EPS_', self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2300,7 +2304,7 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSvgNode *>': the list of QSvgNode, which 'QList[QSvgNode]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSvgNode.
-QList.createKind(
+QList.createSpecialization(
     QSvgNode, 'address',
     make='ritual_list_make_QSvgNode_ptr',
     add='ritual_list_add_QSvgNode_ptr',
@@ -2310,10 +2314,9 @@ QList.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QSvgNode *>': the QHash from text to QSvgNode, which
-#  'QHash[str, QSvgNode]' gives. It is completed here, in the file of the
-#  class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QSvgNode *>', which 'QHash[str, QSvgNode]' gives. It
+#  is completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     str, QSvgNode, 'address',
     make='ritual_map_make_QHash_QString_QSvgNode_ptr',
     put='ritual_map_put_QHash_QString_QSvgNode_ptr',

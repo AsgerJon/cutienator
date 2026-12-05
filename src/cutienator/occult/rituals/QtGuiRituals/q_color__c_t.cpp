@@ -22,3 +22,13 @@ QColor::CT *ritual_ZN6QColor2CTC1Ettttt(
   return new QColor::CT(a1, a2, a3, a4, a5);
 }
 #endif  // defined(Q_COMPILER_UNIFORM_INIT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QColor::CT::~CT()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN6QColor2CTD1Ev(QColor::CT *self) {
+  delete self;
+}

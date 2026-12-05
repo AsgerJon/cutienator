@@ -353,7 +353,8 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::IdentifierHash::IdentifierHash()
     self._noteCreation(IdentifierHash, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV414IdentifierHashC1Ev'))
+        'QtQml', 'ritual_ZN3QV414IdentifierHashC1Ev',
+    ))
 
   @overload(WAIT['QV4.ExecutionEngine'])
   @overload(NoneType)
@@ -376,7 +377,8 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
     #  QV4::IdentifierHash::IdentifierHash(ExecutionEngine *engine)
     self._noteCreation(IdentifierHash, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV414IdentifierHashC1EPNS_15ExecutionEngineE',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   @overload(THIS)
   def __init__(self, other: IdentifierHash) -> None:
@@ -397,7 +399,8 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
     #  QV4::IdentifierHash::IdentifierHash(const IdentifierHash &other)
     self._noteCreation(IdentifierHash, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV414IdentifierHashC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

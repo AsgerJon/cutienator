@@ -210,6 +210,13 @@
     "ritual_ZN16QQStyleKitReader18highlightedChangedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16QQStyleKitReader11fontChangedEv": ["nothing", "address"]
+    "ritual_ZN16QQStyleKitReader11fontChangedEv": ["nothing", "address"],
+    "ritual_ZN16QQStyleKitReader11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_get_16QQStyleKitReader9m_storage": ["address", "address"],
+    "ritual_set_16QQStyleKitReader9m_storage": [
+      "nothing", "address", "address"
+    ]
   }
 }

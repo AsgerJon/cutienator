@@ -260,7 +260,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       """
       #  QDirEntryInfo::Iterator::Iterator()
       self._noteCreation(QDirEntryInfo.Iterator, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN13QDirEntryInfo8IteratorC1Ev'))
+          'QtCore', 'ritual_ZN13QDirEntryInfo8IteratorC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDirEntryInfo.Iterator) -> None:
@@ -282,7 +283,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QDirEntryInfo.Iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN13QDirEntryInfo8IteratorC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +506,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       """
       #  QDirEntryInfo::Native::Native()
       self._noteCreation(QDirEntryInfo.Native, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN13QDirEntryInfo6NativeC1Ev'))
+          'QtCore', 'ritual_ZN13QDirEntryInfo6NativeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDirEntryInfo.Native) -> None:
@@ -524,7 +527,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
       #  QDirEntryInfo::Native::Native(const QDirEntryInfo::Native &other)
       self._noteCreation(QDirEntryInfo.Native, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN13QDirEntryInfo6NativeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -633,7 +637,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDirEntryInfo::QDirEntryInfo()
     self._noteCreation(QDirEntryInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QDirEntryInfoC1Ev'))
+        'QtCore', 'ritual_ZN13QDirEntryInfoC1Ev',
+    ))
 
   @overload(QAbstractFileEngineIterator)
   @overload(NoneType)
@@ -660,7 +665,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDirEntryInfo, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN13QDirEntryInfoC1EPK27QAbstractFileEngineIterator',
-        self._addressOf(iterator)))
+        self._addressOf(iterator),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDirEntryInfo) -> None:
@@ -679,7 +685,8 @@ class QDirEntryInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDirEntryInfo::QDirEntryInfo(const QDirEntryInfo &other)
     self._noteCreation(QDirEntryInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN13QDirEntryInfoC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN13QDirEntryInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

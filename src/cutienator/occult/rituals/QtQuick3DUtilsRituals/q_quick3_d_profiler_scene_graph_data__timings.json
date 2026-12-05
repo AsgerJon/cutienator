@@ -11,6 +11,9 @@
     ],
     "ritual_set_30QQuick3DProfilerSceneGraphData7Timings7nesting": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsD1Ev": [
+      "nothing", "address"
     ]
   }
 }

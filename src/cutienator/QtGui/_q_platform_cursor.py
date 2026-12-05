@@ -111,7 +111,8 @@ class QPlatformCursor(QObject):
     """
     #  Capabilities QPlatformCursor::capabilities()
     return QPlatformCursor.Capabilities(Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QPlatformCursor12capabilitiesEv'))
+        'QtGui', 'ritual_ZN15QPlatformCursor12capabilitiesEv',
+    ))
 
   @staticmethod
   @overload(Capabilities)
@@ -132,7 +133,9 @@ class QPlatformCursor(QObject):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformCursor15setCapabilitiesE6QFlagsINS_10Capabilit'
-        'yEE', c.value)
+        'yEE',
+        c.value,
+    )
 
   @staticmethod
   @overload(Capability)
@@ -152,7 +155,8 @@ class QPlatformCursor(QObject):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformCursor13setCapabilityENS_10CapabilityE',
-        c.value)
+        c.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

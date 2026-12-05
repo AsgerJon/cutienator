@@ -294,7 +294,8 @@ class QSqlDriverPrivate(QObjectPrivate):
     #  QSqlDriverPrivate::QSqlDriverPrivate(QSqlDriver::DbmsType type)
     self._noteCreation(QSqlDriverPrivate, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN17QSqlDriverPrivateC1EN10QSqlDriver8DbmsTypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

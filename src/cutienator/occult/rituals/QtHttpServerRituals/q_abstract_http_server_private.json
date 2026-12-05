@@ -36,6 +36,12 @@
     ],
     "ritual_set_26QAbstractHttpServerPrivate16totalConnections": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN26QAbstractHttpServerPrivate19updateSocketCounterEP9QIODevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN26QAbstractHttpServerPrivate18socketDisconnectedEv": [
+      "nothing", "address"
     ]
   }
 }

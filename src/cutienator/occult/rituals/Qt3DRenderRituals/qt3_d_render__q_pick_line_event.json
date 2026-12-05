@@ -32,6 +32,13 @@
     ],
     "ritual_ZNK10Qt3DRender14QPickLineEvent12vertex2IndexEv": [
       "unsigned int", "address"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender14QPickLineEvent11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN10Qt3DRender14QPickLineEvent11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender14QPickLineEventD1Ev": ["nothing", "address"]
   }
 }

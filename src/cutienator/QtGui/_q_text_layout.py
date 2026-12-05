@@ -321,7 +321,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const FormatRange &lhs, const FormatRange &rhs)
       return Rituals.callFrom(
           'QtGui', 'ritual_ZeqRKN11QTextLayout11FormatRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -351,7 +352,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const FormatRange &lhs, const FormatRange &rhs)
       return Rituals.callFrom(
           'QtGui', 'ritual_ZneRKN11QTextLayout11FormatRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -378,7 +380,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       """
       #  QTextLayout::FormatRange::FormatRange()
       self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QTextLayout11FormatRangeC1Ev'))
+          'QtGui', 'ritual_ZN11QTextLayout11FormatRangeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextLayout.FormatRange) -> None:
@@ -401,7 +404,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QTextLayout.FormatRange, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QTextLayout11FormatRangeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,7 +431,7 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
   #  QTextLayout::FormatRange, which 'QList[FormatRange]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QTextLayout::FormatRange.
-  QList.createKind(
+  QList.createSpecialization(
       FormatRange, 'value',
       make='ritual_list_make_QTextLayout__FormatRange',
       add='ritual_list_add_QTextLayout__FormatRange',
@@ -1152,7 +1156,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLayout::QTextLayout()
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextLayoutC1Ev'))
+        'QtGui', 'ritual_ZN11QTextLayoutC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, text: str) -> None:
@@ -1170,7 +1175,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLayout::QTextLayout(const QString &text)
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextLayoutC1ERK7QString', text))
+        'QtGui', 'ritual_ZN11QTextLayoutC1ERK7QString', text,
+    ))
 
   @overload(str, QFont)
   @overload(str, QFont, QPaintDevice)
@@ -1205,8 +1211,10 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #      QPaintDevice *paintdevice)
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
         'QtGui',
-        'ritual_ZN11QTextLayoutC1ERK7QStringRK5QFontPK12QPaintDevice', text,
-        self._valueOf(font), self._addressOf(paintdevice, 'QPaintDevice')))
+        'ritual_ZN11QTextLayoutC1ERK7QStringRK5QFontPK12QPaintDevice',
+        text, self._valueOf(font), self._addressOf(paintdevice,
+        'QPaintDevice'),
+    ))
 
   @overload(QTextBlock)
   def __init__(self, b: QTextBlock) -> None:
@@ -1225,8 +1233,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     """
     #  QTextLayout::QTextLayout(const QTextBlock &b)
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextLayoutC1ERK10QTextBlock',
-        self._valueOf(b)))
+        'QtGui', 'ritual_ZN11QTextLayoutC1ERK10QTextBlock', self._valueOf(b),
+    ))
 
   @overload(QTextEngine)
   @overload(NoneType)
@@ -1247,7 +1255,8 @@ class QTextLayout(CuteMixin, metaclass=MetaCute):
     #  QTextLayout::QTextLayout(QTextEngine *e)
     self._noteCreation(QTextLayout, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QTextLayoutC1EP11QTextEngine',
-        self._addressOf(e)))
+        self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

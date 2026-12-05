@@ -173,6 +173,17 @@
     ],
     "ritual_drop_QWaylandCompositor__QVector_QWaylandCompositor_ShmFormat": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_QWaylandCompositor__ShmFormat": ["address"],
+    "ritual_list_add_QWaylandCompositor__ShmFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QWaylandCompositor__ShmFormat": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QWaylandCompositor__ShmFormat": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QWaylandCompositor__ShmFormat": ["nothing", "address"]
   }
 }

@@ -381,7 +381,8 @@ class Scope(CuteMixin, metaclass=MetaCute):
     #  QV4::Scope::Scope(ExecutionContext *ctx)
     self._noteCreation(Scope, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45ScopeC1EPNS_16ExecutionContextE',
-        self._addressOf(ctx)))
+        self._addressOf(ctx),
+    ))
 
   @overload(WAIT['QV4.ExecutionEngine'])
   def __init__(self, e: Optional[QV4.ExecutionEngine]) -> None:
@@ -401,7 +402,8 @@ class Scope(CuteMixin, metaclass=MetaCute):
     #  QV4::Scope::Scope(ExecutionEngine *e)
     self._noteCreation(Scope, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45ScopeC1EPNS_15ExecutionEngineE',
-        self._addressOf(e)))
+        self._addressOf(e),
+    ))
 
   @overload(WAIT['QV4.Managed'])
   def __init__(self, m: Optional[QV4.Managed]) -> None:
@@ -420,7 +422,8 @@ class Scope(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Scope::Scope(const Managed *m)
     self._noteCreation(Scope, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45ScopeC1EPKNS_7ManagedE', self._addressOf(m)))
+        'QtQml', 'ritual_ZN3QV45ScopeC1EPKNS_7ManagedE', self._addressOf(m),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

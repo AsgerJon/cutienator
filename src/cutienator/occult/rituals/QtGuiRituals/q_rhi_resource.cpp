@@ -206,3 +206,107 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QRhiResource_ptr(QSet<QRhiResource *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QList<QRhiResource *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiResource *> *ritual_list_make_QRhiResource_ptr() {
+  return new QList<QRhiResource *>();
+}
+
+//  void QList<QRhiResource *>::append(const QRhiResource * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiResource_ptr(
+    QList<QRhiResource *> *self,
+    QRhiResource *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QRhiResource *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiResource_ptr(
+    const QList<QRhiResource *> *self) {
+  return self->size();
+}
+
+//  const QRhiResource * &QList<QRhiResource *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiResource *ritual_list_at_QRhiResource_ptr(
+    const QList<QRhiResource *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QRhiResource *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiResource_ptr(QList<QRhiResource *> *self) {
+  delete self;
+}
+
+//  QHash<QRhiResource *, bool>: QHash<QRhiResource *, bool>()
+extern "C" Q_DECL_EXPORT
+QHash<QRhiResource *, bool> *ritual_map_make_QHash_QRhiResource_ptr_bool() {
+  return new QHash<QRhiResource *, bool>();
+}
+
+//  QHash<QRhiResource *, bool>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QRhiResource_ptr_bool(
+    QHash<QRhiResource *, bool> *self,
+    QRhiResource *key,
+    bool value) {
+  self->insert(key, value);
+}
+
+//  QHash<QRhiResource *, bool>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QRhiResource_ptr_bool(
+    const QHash<QRhiResource *, bool> *self) {
+  return self->size();
+}
+
+//  QHash<QRhiResource *, bool>: the key at a place
+extern "C" Q_DECL_EXPORT
+QRhiResource *ritual_map_key_QHash_QRhiResource_ptr_bool(
+    const QHash<QRhiResource *, bool> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QRhiResource *, bool>: the value at a place
+extern "C" Q_DECL_EXPORT
+bool ritual_map_value_QHash_QRhiResource_ptr_bool(
+    const QHash<QRhiResource *, bool> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QRhiResource *, bool>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QRhiResource_ptr_bool(
+    const QHash<QRhiResource *, bool> *self,
+    QRhiResource *key) {
+  return self->contains(key);
+}
+
+//  QHash<QRhiResource *, bool>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_get_QHash_QRhiResource_ptr_bool(
+    const QHash<QRhiResource *, bool> *self,
+    QRhiResource *key) {
+  return self->value(key);
+}
+
+//  QHash<QRhiResource *, bool>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QRhiResource_ptr_bool(
+    QHash<QRhiResource *, bool> *self) {
+  delete self;
+}

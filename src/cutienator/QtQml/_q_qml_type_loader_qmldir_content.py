@@ -525,7 +525,8 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTypeLoaderQmldirContent::QQmlTypeLoaderQmldirContent()
     self._noteCreation(QQmlTypeLoaderQmldirContent, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN27QQmlTypeLoaderQmldirContentC1Ev'))
+        'QtQml', 'ritual_ZN27QQmlTypeLoaderQmldirContentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QQmlTypeLoaderQmldirContent) -> None:
@@ -548,7 +549,8 @@ class QQmlTypeLoaderQmldirContent(CuteMixin, metaclass=MetaCute):
     #      QQmlTypeLoaderQmldirContent &a0)
     self._noteCreation(QQmlTypeLoaderQmldirContent, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN27QQmlTypeLoaderQmldirContentC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

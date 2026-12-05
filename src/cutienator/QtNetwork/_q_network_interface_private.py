@@ -118,8 +118,9 @@ class QNetworkInterfacePrivate(QSharedData):
     data = ctypes.c_ubyte()
     given = Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN24QNetworkInterfacePrivate13makeHwAddressEiPh', len,
-        ctypes.addressof(data))
+        'ritual_ZN24QNetworkInterfacePrivate13makeHwAddressEiPh',
+        len, ctypes.addressof(data),
+    )
     return given, data.value
 
   @staticmethod
@@ -156,8 +157,9 @@ class QNetworkInterfacePrivate(QSharedData):
     Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN24QNetworkInterfacePrivate23calculateDnsEligibilityEP20QN'
-        'etworkAddressEntrybb', CuteMixin._addressOf(entry), isTemporary,
-        isDeprecated)
+        'etworkAddressEntrybb',
+        CuteMixin._addressOf(entry), isTemporary, isDeprecated,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -422,7 +424,8 @@ class QNetworkInterfacePrivate(QSharedData):
     """
     #  QNetworkInterfacePrivate::QNetworkInterfacePrivate()
     self._noteCreation(QNetworkInterfacePrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN24QNetworkInterfacePrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN24QNetworkInterfacePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,7 +452,7 @@ class QNetworkInterfacePrivate(QSharedData):
 #  QNetworkInterfacePrivate, which 'QList[QNetworkInterfacePrivate]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QNetworkInterfacePrivate.
-QList.createKind(
+QList.createSpecialization(
     QNetworkInterfacePrivate, 'address',
     make='ritual_list_make_QNetworkInterfacePrivate_ptr',
     add='ritual_list_add_QNetworkInterfacePrivate_ptr',

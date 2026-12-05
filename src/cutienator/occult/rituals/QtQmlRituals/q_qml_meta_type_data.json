@@ -66,6 +66,16 @@
     ],
     "ritual_set_16QQmlMetaTypeData26m_typeRegistrationFailures": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData16undeletableTypes": ["address", "address"],
+    "ritual_set_16QQmlMetaTypeData16undeletableTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData31speculativeInlineComponentTypes": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlMetaTypeData31speculativeInlineComponentTypes": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -662,7 +662,8 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
         QQuickItemViewTransitionableItem, lambda: Rituals.callFrom(
             'QtQuick',
             'ritual_ZN32QQuickItemViewTransitionableItemC1EP10QQuickItem',
-            self._addressOf(i)))
+            self._addressOf(i),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuickItemViewTransitionableItem) -> None:
@@ -688,7 +689,8 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickItemViewTransitionableItem, lambda: Rituals.callFrom(
             'QtQuick', 'ritual_ZN32QQuickItemViewTransitionableItemC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1494,3 +1494,108 @@ void ritual_set_23QQuick3DXrSpatialAnchor10m_extent2D(
     const QVector2D *value) {
   self->m_extent2D = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QSet<QUuid>
+//      QQuick3DXrSpatialAnchor::m_roomLayoutUuids
+extern "C" Q_DECL_EXPORT
+QSet<QUuid> *ritual_get_23QQuick3DXrSpatialAnchor17m_roomLayoutUuids(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_roomLayoutUuids;
+}
+
+//  writes the data member QSet<QUuid>
+//      QQuick3DXrSpatialAnchor::m_roomLayoutUuids
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor17m_roomLayoutUuids(
+    QQuick3DXrSpatialAnchor *self,
+    const QSet<QUuid> *value) {
+  self->m_roomLayoutUuids = *value;
+}
+
+//  reads the data member QSet<QUuid>
+//      QQuick3DXrSpatialAnchor::m_spaceContainerUuids
+extern "C" Q_DECL_EXPORT
+QSet<QUuid> *ritual_get_23QQuick3DXrSpatialAnchor21m_spaceContainerUuids(
+    QQuick3DXrSpatialAnchor *self) {
+  return &self->m_spaceContainerUuids;
+}
+
+//  writes the data member QSet<QUuid>
+//      QQuick3DXrSpatialAnchor::m_spaceContainerUuids
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrSpatialAnchor21m_spaceContainerUuids(
+    QQuick3DXrSpatialAnchor *self,
+    const QSet<QUuid> *value) {
+  self->m_spaceContainerUuids = *value;
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: QHash<QUuid,
+//      QQuick3DXrSpatialAnchor *>()
+extern "C" Q_DECL_EXPORT
+QHash<QUuid, QQuick3DXrSpatialAnchor *> *ritual_map_make_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr() {
+  return new QHash<QUuid, QQuick3DXrSpatialAnchor *>();
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr(
+    QHash<QUuid, QQuick3DXrSpatialAnchor *> *self,
+    const QUuid *key,
+    QQuick3DXrSpatialAnchor *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr(
+    const QHash<QUuid, QQuick3DXrSpatialAnchor *> *self) {
+  return self->size();
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_map_key_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr(
+    const QHash<QUuid, QQuick3DXrSpatialAnchor *> *self,
+    long long index) {
+  return new QUuid(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuick3DXrSpatialAnchor *ritual_map_value_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr(
+    const QHash<QUuid, QQuick3DXrSpatialAnchor *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr(
+    const QHash<QUuid, QQuick3DXrSpatialAnchor *> *self,
+    const QUuid *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQuick3DXrSpatialAnchor *ritual_map_get_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr(
+    const QHash<QUuid, QQuick3DXrSpatialAnchor *> *self,
+    const QUuid *key) {
+  return self->value(*key);
+}
+
+//  QHash<QUuid, QQuick3DXrSpatialAnchor *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QUuid_QQuick3DXrSpatialAnchor_ptr(
+    QHash<QUuid, QQuick3DXrSpatialAnchor *> *self) {
+  delete self;
+}

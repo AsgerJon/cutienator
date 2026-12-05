@@ -158,7 +158,8 @@ class NumberLocale(QLocale):
     """
     #  QV4::NumberLocale::NumberLocale()
     self._noteCreation(NumberLocale, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412NumberLocaleC1Ev'))
+        'QtQml', 'ritual_ZN3QV412NumberLocaleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: NumberLocale) -> None:
@@ -177,8 +178,8 @@ class NumberLocale(QLocale):
     """
     #  QV4::NumberLocale::NumberLocale(const QV4::NumberLocale &other)
     self._noteCreation(NumberLocale, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412NumberLocaleC1ERKS0_',
-        self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV412NumberLocaleC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

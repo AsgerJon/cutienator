@@ -83,6 +83,12 @@
     ],
     "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel11destroyViewEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN17QtVirtualKeyboard17DesktopInputPanel11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

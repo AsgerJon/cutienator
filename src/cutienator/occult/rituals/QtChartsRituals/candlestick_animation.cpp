@@ -403,3 +403,32 @@ void ritual_set_20CandlestickAnimation16m_animationCurve(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  reads the data member QHash<Candlestick *, CandlestickBodyWicksAnimation
+//      *> CandlestickAnimation::m_animations
+extern "C" Q_DECL_EXPORT
+QHash<Candlestick *, CandlestickBodyWicksAnimation *> *ritual_get_20CandlestickAnimation12m_animations(
+    CandlestickAnimation *self) {
+  return &self->m_animations;
+}
+
+//  writes the data member QHash<Candlestick *, CandlestickBodyWicksAnimation
+//      *> CandlestickAnimation::m_animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickAnimation12m_animations(
+    CandlestickAnimation *self,
+    const QHash<Candlestick *, CandlestickBodyWicksAnimation *> *value) {
+  self->m_animations = *value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

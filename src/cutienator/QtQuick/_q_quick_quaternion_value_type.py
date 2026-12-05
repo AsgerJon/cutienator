@@ -115,7 +115,8 @@ class QQuickQuaternionValueType(QQuaternion):
     #  QVariant QQuickQuaternionValueType::create(const QJSValue &params)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickQuaternionValueType6createERK8QJSValue',
-        CuteMixin._valueOf(params))
+        CuteMixin._valueOf(params),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -646,7 +647,8 @@ class QQuickQuaternionValueType(QQuaternion):
     """
     #  QQuickQuaternionValueType::QQuickQuaternionValueType()
     self._noteCreation(QQuickQuaternionValueType, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN25QQuickQuaternionValueTypeC1Ev'))
+        'QtQuick', 'ritual_ZN25QQuickQuaternionValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickQuaternionValueType) -> None:
@@ -669,7 +671,8 @@ class QQuickQuaternionValueType(QQuaternion):
     #      QQuickQuaternionValueType &other)
     self._noteCreation(QQuickQuaternionValueType, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickQuaternionValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QQuaternion)
   def __init__(self, quat: QQuaternion) -> None:
@@ -692,7 +695,8 @@ class QQuickQuaternionValueType(QQuaternion):
     #      &quat)
     self._noteCreation(QQuickQuaternionValueType, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickQuaternionValueTypeC1ERK11QQuaternion',
-        self._valueOf(quat)))
+        self._valueOf(quat),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

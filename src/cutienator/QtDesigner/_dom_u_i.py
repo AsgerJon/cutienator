@@ -1976,7 +1976,8 @@ class DomUI(CuteMixin, metaclass=MetaCute):
     """
     #  DomUI::DomUI()
     self._noteCreation(DomUI, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN5DomUIC1Ev'))
+        'QtDesigner', 'ritual_ZN5DomUIC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -45,6 +45,8 @@
     "ritual_ZN9QMetaEnum8fromTypeIN2Qt14ConnectionTypeEEES_v": ["address"],
     "ritual_ZN9QMetaEnumC1ERKS_": ["address", "address"],
     "ritual_get_9QMetaEnum4mobj": ["address", "address"],
-    "ritual_set_9QMetaEnum4mobj": ["nothing", "address", "address"]
+    "ritual_set_9QMetaEnum4mobj": ["nothing", "address", "address"],
+    "ritual_get_9QMetaEnum4data": ["address", "address"],
+    "ritual_set_9QMetaEnum4data": ["nothing", "address", "address"]
   }
 }

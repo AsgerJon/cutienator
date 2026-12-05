@@ -33,7 +33,7 @@ class QMultiHash(CuteMap):
   ------------------------------------
 
   A specialization is completed at the end of the file of the class
-  whose rituals it has, by 'QMultiHash.createKind', as for 'QHash'.
+  whose rituals it has, by 'QMultiHash.createSpecialization', as for 'QHash'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

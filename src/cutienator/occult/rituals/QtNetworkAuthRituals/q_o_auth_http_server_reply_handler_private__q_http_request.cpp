@@ -258,3 +258,35 @@ void ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest3url(
     const QUrl *value) {
   self->url = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::~QHttpRequest()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN35QOAuthHttpServerReplyHandlerPrivate12QHttpRequestD1Ev(
+    QOAuthHttpServerReplyHandlerPrivate::QHttpRequest *self) {
+  delete self;
+}
+
+//  reads the data member QMap<QByteArray, QByteArray>
+//      QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::headers
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QByteArray> *ritual_get_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest7headers(
+    QOAuthHttpServerReplyHandlerPrivate::QHttpRequest *self) {
+  return &self->headers;
+}
+
+//  writes the data member QMap<QByteArray, QByteArray>
+//      QOAuthHttpServerReplyHandlerPrivate::QHttpRequest::headers
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate12QHttpRequest7headers(
+    QOAuthHttpServerReplyHandlerPrivate::QHttpRequest *self,
+    const QMap<QByteArray, QByteArray> *value) {
+  self->headers = *value;
+}

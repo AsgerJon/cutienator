@@ -129,7 +129,8 @@ class QQuickTextAreaAttached(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN22QQuickTextAreaAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +258,8 @@ class QQuickTextAreaAttached(QObject):
     #  QQuickTextAreaAttached::QQuickTextAreaAttached(QObject *parent)
     self._noteCreation(QQuickTextAreaAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN22QQuickTextAreaAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

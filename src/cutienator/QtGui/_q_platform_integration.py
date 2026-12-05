@@ -1286,7 +1286,8 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformIntegration::QPlatformIntegration()
     self._noteCreation(QPlatformIntegration, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QPlatformIntegrationC1Ev'))
+        'QtGui', 'ritual_ZN20QPlatformIntegrationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -107,3 +107,35 @@ bool ritual_ZNK15QColorTransform7compareERKS_(
     const QColorTransform *other) {
   return self->compare(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QRgbaFloat16 QColorTransform::map(QRgbaFloat16 rgbafp16) const
+extern "C" Q_DECL_EXPORT
+QRgbaFloat16 *ritual_ZNK15QColorTransform3mapE10QRgbaFloatI8qfloat16E(
+    const QColorTransform *self,
+    const QRgbaFloat16 *rgbafp16) {
+  return new QRgbaFloat16(self->map(*rgbafp16));
+}
+
+//  QRgbaFloat32 QColorTransform::map(QRgbaFloat32 rgbafp32) const
+extern "C" Q_DECL_EXPORT
+QRgbaFloat32 *ritual_ZNK15QColorTransform3mapE10QRgbaFloatIfE(
+    const QColorTransform *self,
+    const QRgbaFloat32 *rgbafp32) {
+  return new QRgbaFloat32(self->map(*rgbafp32));
+}
+
+//  a QRgbaFloat16 a ritual of QColorTransform gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QColorTransform__QRgbaFloat16(QRgbaFloat16 *self) {
+  delete self;
+}
+
+//  a QRgbaFloat32 a ritual of QColorTransform gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QColorTransform__QRgbaFloat32(QRgbaFloat32 *self) {
+  delete self;
+}

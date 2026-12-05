@@ -106,7 +106,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     """
     #  int QColorDialogOptions::customColorCount()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QColorDialogOptions16customColorCountEv')
+        'QtGui', 'ritual_ZN19QColorDialogOptions16customColorCountEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -125,7 +126,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QRgb QColorDialogOptions::customColor(int index)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QColorDialogOptions11customColorEi', index)
+        'QtGui', 'ritual_ZN19QColorDialogOptions11customColorEi', index,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -148,8 +150,9 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     """
     #  void QColorDialogOptions::setCustomColor(int index, QRgb color)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QColorDialogOptions14setCustomColorEij', index,
-        color)
+        'QtGui', 'ritual_ZN19QColorDialogOptions14setCustomColorEij',
+        index, color,
+    )
 
   @staticmethod
   @overload(int)
@@ -168,7 +171,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     """
     #  QRgb QColorDialogOptions::standardColor(int index)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QColorDialogOptions13standardColorEi', index)
+        'QtGui', 'ritual_ZN19QColorDialogOptions13standardColorEi', index,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -192,7 +196,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     #  void QColorDialogOptions::setStandardColor(int index, QRgb color)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN19QColorDialogOptions16setStandardColorEij',
-        index, color)
+        index, color,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,7 +397,8 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QColorDialogOptions, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QColorDialogOptionsC1EP26QColorDialogOptionsPrivate',
-        dd))
+        dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -152,7 +152,8 @@ class QPlatformAudioEndpointBase(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN26QPlatformAudioEndpointBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -603,8 +604,10 @@ class QPlatformAudioEndpointBase(QObject):
     self._noteCreation(QPlatformAudioEndpointBase, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN26QPlatformAudioEndpointBaseC1E12QAudioDeviceRK12QAudioFo'
-        'rmatP7QObject', self._valueOf(device), self._valueOf(format),
-        self._addressOf(parent, 'QObject')))
+        'rmatP7QObject',
+        self._valueOf(device), self._valueOf(format), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

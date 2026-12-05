@@ -106,6 +106,12 @@
     ],
     "ritual_ZN18qdesigner_internal18ToolBarEventFilter9startDragERK6QPoint6QFlagsIN2Qt16KeyboardModifierEE": [
       "bool", "address", "address", "int"
+    ],
+    "ritual_ZN18qdesigner_internal18ToolBarEventFilter11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal18ToolBarEventFilter16withinHandleAreaERK6QPoint": [
+      "bool", "address", "address"
     ]
   }
 }

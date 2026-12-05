@@ -136,3 +136,78 @@ void ritual_set_13SatelliteInfo10validInUse(
     bool value) {
   self->validInUse = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>:
+//      QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>()
+extern "C" Q_DECL_EXPORT
+QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *ritual_map_make_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo() {
+  return new QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>();
+}
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo(
+    QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *self,
+    QGeoSatelliteInfo::SatelliteSystem key,
+    const SatelliteInfo *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo(
+    const QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *self) {
+  return self->size();
+}
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QGeoSatelliteInfo::SatelliteSystem ritual_map_key_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo(
+    const QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+SatelliteInfo *ritual_map_value_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo(
+    const QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *self,
+    long long index) {
+  return new SatelliteInfo(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>: contains(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo(
+    const QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *self,
+    QGeoSatelliteInfo::SatelliteSystem key) {
+  return self->contains(key);
+}
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+SatelliteInfo *ritual_map_get_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo(
+    const QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *self,
+    QGeoSatelliteInfo::SatelliteSystem key) {
+  return new SatelliteInfo(self->value(key));
+}
+
+//  QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo(
+    QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo> *self) {
+  delete self;
+}

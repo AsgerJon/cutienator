@@ -33,6 +33,28 @@
     "ritual_method_list_QQuickPackage": ["address"],
     "ritual_drop_QQuickPackage__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_map_make_QMultiHash_QObject_ptr_QQuickPackage_ptr": ["address"],
+    "ritual_map_put_QMultiHash_QObject_ptr_QQuickPackage_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMultiHash_QObject_ptr_QQuickPackage_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiHash_QObject_ptr_QQuickPackage_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QObject_ptr_QQuickPackage_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QObject_ptr_QQuickPackage_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMultiHash_QObject_ptr_QQuickPackage_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMultiHash_QObject_ptr_QQuickPackage_ptr": [
+      "nothing", "address"
     ]
   }
 }

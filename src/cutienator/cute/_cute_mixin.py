@@ -249,8 +249,8 @@ class CuteMixin(BaseObject):
     where : str
       Where its cute class or enum is found, as '_findNamed' reads it.
       Empty for a number and for text. For a number by reference: its
-      type of C, as 'int'. For a list or set: as '_findListKind' reads
-      it; for a map, as '_findMapKind' does.
+      type of C, as 'int'. For a list or set: as '_findListSpecialization'
+      reads it; for a map, as '_findMapSpecialization' does.
 
     handed : Any
       What C++ handed over: the number, the address of Qt's text, the
@@ -278,9 +278,9 @@ class CuteMixin(BaseObject):
       return CuteMixin.__reference_numbers__[where].from_address(
           handed).value
     if how == 'list':
-      wanted = CuteMixin._findListKind(where)
+      wanted = CuteMixin._findListSpecialization(where)
     elif how == 'map':
-      wanted = CuteMixin._findMapKind(where)
+      wanted = CuteMixin._findMapSpecialization(where)
     else:
       wanted = CuteMixin._findNamed(where)
     if how in ('enum', 'flags'):
@@ -374,7 +374,7 @@ class CuteMixin(BaseObject):
     return None if gives[1] == 'nothing' else given[0]
 
   @staticmethod
-  def _findListKind(where: str) -> type:
+  def _findListSpecialization(where: str) -> type:
     """
     Gives the specialization of a list or set found at a place written
     as 'QList|QtCore:QUrl': the container, 'QList' or 'QSet' of QtCore,
@@ -386,7 +386,7 @@ class CuteMixin(BaseObject):
     container, _, held = where.partition('|')
     root = CuteMixin._findNamed('QtCore:%s' % container)
     if held.startswith(('QList|', 'QSet|')):
-      return root[CuteMixin._findListKind(held)]
+      return root[CuteMixin._findListSpecialization(held)]
     if held == 'text':
       return root[str]
     if held.startswith('number:'):
@@ -394,7 +394,7 @@ class CuteMixin(BaseObject):
     return root[CuteMixin._findNamed(held)]
 
   @staticmethod
-  def _findMapKind(where: str) -> type:
+  def _findMapSpecialization(where: str) -> type:
     """Gives the specialization of a map found at a place written as
     'QMap|text|QtCore:QVariant': the pattern of QtCore, 'QMap', 'QHash',
     'QMultiMap' or 'QMultiHash', then the keys and the values, each
@@ -470,9 +470,9 @@ class CuteMixin(BaseObject):
       wanted, fits = str, isinstance(given, str)
     elif how in ('list', 'map'):
       if how == 'list':
-        wanted = CuteMixin._findListKind(where)
+        wanted = CuteMixin._findListSpecialization(where)
       else:
-        wanted = CuteMixin._findMapKind(where)
+        wanted = CuteMixin._findMapSpecialization(where)
       if not isinstance(given, wanted):
         cast = wanted.__cast_as__(given)
         given = given if cast is NotImplemented else cast

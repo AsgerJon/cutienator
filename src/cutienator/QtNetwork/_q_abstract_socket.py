@@ -257,7 +257,8 @@ class QAbstractSocket(QIODevice):
     #  QString QAbstractSocket::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN15QAbstractSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -981,7 +982,8 @@ class QAbstractSocket(QIODevice):
     self._noteCreation(QAbstractSocket, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeEP7QObject',
-        socketType.value, self._addressOf(parent, 'QObject')))
+        socketType.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(SocketType, QAbstractSocketPrivate)
   @overload(SocketType, QAbstractSocketPrivate, QObject)
@@ -1020,8 +1022,10 @@ class QAbstractSocket(QIODevice):
     self._noteCreation(QAbstractSocket, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QAbstractSocketC1ENS_10SocketTypeER22QAbstractSocketPri'
-        'vateP7QObject', socketType.value, self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'vateP7QObject',
+        socketType.value, self._addressOf(dd), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

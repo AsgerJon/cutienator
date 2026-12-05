@@ -398,7 +398,8 @@ class QStyleOptionToolButton(QStyleOptionComplex):
     """
     #  QStyleOptionToolButton::QStyleOptionToolButton()
     self._noteCreation(QStyleOptionToolButton, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QStyleOptionToolButtonC1Ev'))
+        'QtWidgets', 'ritual_ZN22QStyleOptionToolButtonC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionToolButton) -> None:
@@ -421,7 +422,8 @@ class QStyleOptionToolButton(QStyleOptionComplex):
     #      QStyleOptionToolButton &other)
     self._noteCreation(QStyleOptionToolButton, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QStyleOptionToolButtonC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -441,7 +443,8 @@ class QStyleOptionToolButton(QStyleOptionComplex):
     """
     #  QStyleOptionToolButton::QStyleOptionToolButton(int version)
     self._noteCreation(QStyleOptionToolButton, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QStyleOptionToolButtonC1Ei', version))
+        'QtWidgets', 'ritual_ZN22QStyleOptionToolButtonC1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

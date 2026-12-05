@@ -152,7 +152,8 @@ class QWaylandShellSurfacePrivate(QWaylandCompositorExtensionPrivate):
     """
     #  QWaylandShellSurfacePrivate::QWaylandShellSurfacePrivate()
     self._noteCreation(QWaylandShellSurfacePrivate, lambda: Rituals.callFrom(
-        'QtWaylandCompositor', 'ritual_ZN27QWaylandShellSurfacePrivateC1Ev'))
+        'QtWaylandCompositor', 'ritual_ZN27QWaylandShellSurfacePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

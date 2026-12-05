@@ -244,7 +244,8 @@ class ObjectOwnPropertyKeyIterator(QV4.OwnPropertyKeyIterator):
     #  QV4::ObjectOwnPropertyKeyIterator::ObjectOwnPropertyKeyIterator()
     self._noteCreation(
         ObjectOwnPropertyKeyIterator, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1Ev'))
+            'QtQml', 'ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ObjectOwnPropertyKeyIterator) -> None:
@@ -269,7 +270,8 @@ class ObjectOwnPropertyKeyIterator(QV4.OwnPropertyKeyIterator):
     self._noteCreation(
         ObjectOwnPropertyKeyIterator, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

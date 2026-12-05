@@ -96,7 +96,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QPrinterInfo::availablePrinterNames()
     address = Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrinterInfo21availablePrinterNamesEv')
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo21availablePrinterNamesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -115,7 +116,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QPrinterInfo> QPrinterInfo::availablePrinters()
     address = Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrinterInfo17availablePrintersEv')
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo17availablePrintersEv',
+    )
     return QList[QPrinterInfo]._cuteOwning(address)
 
   @staticmethod
@@ -134,7 +136,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QString QPrinterInfo::defaultPrinterName()
     return Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrinterInfo18defaultPrinterNameEv')
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo18defaultPrinterNameEv',
+    )
 
   @staticmethod
   def defaultPrinter() -> QPrinterInfo:
@@ -151,7 +154,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPrinterInfo QPrinterInfo::defaultPrinter()
     address = Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrinterInfo14defaultPrinterEv')
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfo14defaultPrinterEv',
+    )
     return QPrinterInfo._cuteOwning(address)
 
   @staticmethod
@@ -178,7 +182,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     #  QPrinterInfo QPrinterInfo::printerInfo(const QString &printerName)
     address = Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN12QPrinterInfo11printerInfoERK7QString',
-        printerName)
+        printerName,
+    )
     return QPrinterInfo._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,7 +552,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QPrinterInfo &a1)
     address = Rituals.callFrom(
         'QtPrintSupport', 'ritual_Zls6QDebugRK12QPrinterInfo',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -574,7 +580,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPrinterInfo::QPrinterInfo()
     self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1Ev'))
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPrinterInfo) -> None:
@@ -594,7 +601,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     #  QPrinterInfo::QPrinterInfo(const QPrinterInfo &other)
     self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QPrinter)
   def __init__(self, printer: QPrinter) -> None:
@@ -614,7 +622,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     #  QPrinterInfo::QPrinterInfo(const QPrinter &printer)
     self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERK8QPrinter',
-        self._addressOf(printer)))
+        self._addressOf(printer),
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -632,7 +641,8 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPrinterInfo::QPrinterInfo(const QString &name)
     self._noteCreation(QPrinterInfo, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERK7QString', name))
+        'QtPrintSupport', 'ritual_ZN12QPrinterInfoC1ERK7QString', name,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,7 +684,7 @@ class QPrinterInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPrinterInfo>': the list of QPrinterInfo, which
 #  'QList[QPrinterInfo]' gives. It is made here, so that there is one as soon
 #  as there can be a QPrinterInfo.
-QList.createKind(
+QList.createSpecialization(
     QPrinterInfo, 'value',
     make='ritual_list_make_QPrinterInfo',
     add='ritual_list_add_QPrinterInfo',

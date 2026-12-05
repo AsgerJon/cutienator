@@ -110,8 +110,9 @@ class QPropertyChangeTrigger(QPropertyObserver):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN22QPropertyChangeTrigger7triggerEP17QPropertyObserverP20Q'
-        'UntypedPropertyData', CuteMixin._addressOf(observer),
-        CuteMixin._addressOf(a1))
+        'UntypedPropertyData',
+        CuteMixin._addressOf(observer), CuteMixin._addressOf(a1),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,7 +261,8 @@ class QPropertyChangeTrigger(QPropertyObserver):
     self._noteCreation(QPropertyChangeTrigger, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN22QPropertyChangeTriggerC1EP24QQmlJavaScriptExpression',
-        self._addressOf(expression, 'QQmlJavaScriptExpression')))
+        self._addressOf(expression, 'QQmlJavaScriptExpression'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

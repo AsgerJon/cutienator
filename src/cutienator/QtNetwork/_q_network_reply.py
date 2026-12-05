@@ -197,7 +197,8 @@ class QNetworkReply(QIODevice):
     #  QString QNetworkReply::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN13QNetworkReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -935,7 +936,8 @@ class QNetworkReply(QIODevice):
     #  QNetworkReply::QNetworkReply(QObject *parent)
     self._noteCreation(QNetworkReply, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN13QNetworkReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QNetworkReplyPrivate, QObject)
   @overload(QNetworkReplyPrivate, NoneType)
@@ -967,7 +969,8 @@ class QNetworkReply(QIODevice):
     self._noteCreation(QNetworkReply, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN13QNetworkReplyC1ER20QNetworkReplyPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

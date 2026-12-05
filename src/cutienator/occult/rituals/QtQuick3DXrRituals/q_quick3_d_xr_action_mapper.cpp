@@ -286,3 +286,45 @@ void ritual_drop_QQuick3DXrActionMapper__QList_QPointer_QQuick3DXrHapticFeedback
     QList<QPointer<QQuick3DXrHapticFeedback>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMultiHash<quint32, QQuick3DXrInputAction *>
+//      QQuick3DXrActionMapper::m_actions
+extern "C" Q_DECL_EXPORT
+QMultiHash<unsigned int, QQuick3DXrInputAction *> *ritual_get_22QQuick3DXrActionMapper9m_actions(
+    QQuick3DXrActionMapper *self) {
+  return &self->m_actions;
+}
+
+//  writes the data member QMultiHash<quint32, QQuick3DXrInputAction *>
+//      QQuick3DXrActionMapper::m_actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrActionMapper9m_actions(
+    QQuick3DXrActionMapper *self,
+    const QMultiHash<unsigned int, QQuick3DXrInputAction *> *value) {
+  self->m_actions = *value;
+}
+
+//  reads the data member QMultiHash<QString, QQuick3DXrInputAction *>
+//      QQuick3DXrActionMapper::m_customActions
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQuick3DXrInputAction *> *ritual_get_22QQuick3DXrActionMapper15m_customActions(
+    QQuick3DXrActionMapper *self) {
+  return &self->m_customActions;
+}
+
+//  writes the data member QMultiHash<QString, QQuick3DXrInputAction *>
+//      QQuick3DXrActionMapper::m_customActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DXrActionMapper15m_customActions(
+    QQuick3DXrActionMapper *self,
+    const QMultiHash<QString, QQuick3DXrInputAction *> *value) {
+  self->m_customActions = *value;
+}

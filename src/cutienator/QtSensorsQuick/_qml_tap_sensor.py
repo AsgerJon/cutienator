@@ -128,7 +128,8 @@ class QmlTapSensor(QmlSensor):
     #  QString QmlTapSensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN12QmlTapSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,7 +316,8 @@ class QmlTapSensor(QmlSensor):
     #  QmlTapSensor::QmlTapSensor(QObject *parent)
     self._noteCreation(QmlTapSensor, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN12QmlTapSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

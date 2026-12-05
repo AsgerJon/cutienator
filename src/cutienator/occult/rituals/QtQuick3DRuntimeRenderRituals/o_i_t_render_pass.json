@@ -67,6 +67,9 @@
     "ritual_get_13OITRenderPass7results": ["address", "address"],
     "ritual_set_13OITRenderPass7results": ["nothing", "address", "address"],
     "ritual_get_13OITRenderPass3rub": ["address", "address"],
-    "ritual_set_13OITRenderPass3rub": ["nothing", "address", "address"]
+    "ritual_set_13OITRenderPass3rub": ["nothing", "address", "address"],
+    "ritual_ZN13OITRenderPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

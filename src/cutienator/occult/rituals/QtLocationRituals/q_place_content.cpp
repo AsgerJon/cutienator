@@ -318,3 +318,131 @@ void ritual_list_drop_QPlaceContent__DataTag(
     QList<QPlaceContent::DataTag> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QMap<QPlaceContent::DataTag, QVariant>: QMap<QPlaceContent::DataTag,
+//      QVariant>()
+extern "C" Q_DECL_EXPORT
+QMap<QPlaceContent::DataTag, QVariant> *ritual_map_make_QMap_QPlaceContent__DataTag_QVariant() {
+  return new QMap<QPlaceContent::DataTag, QVariant>();
+}
+
+//  QMap<QPlaceContent::DataTag, QVariant>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QPlaceContent__DataTag_QVariant(
+    QMap<QPlaceContent::DataTag, QVariant> *self,
+    QPlaceContent::DataTag key,
+    const QVariant *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<QPlaceContent::DataTag, QVariant>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QPlaceContent__DataTag_QVariant(
+    const QMap<QPlaceContent::DataTag, QVariant> *self) {
+  return self->size();
+}
+
+//  QMap<QPlaceContent::DataTag, QVariant>: the key at a place
+extern "C" Q_DECL_EXPORT
+QPlaceContent::DataTag ritual_map_key_QMap_QPlaceContent__DataTag_QVariant(
+    const QMap<QPlaceContent::DataTag, QVariant> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QPlaceContent::DataTag, QVariant>: the value at a place
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_value_QMap_QPlaceContent__DataTag_QVariant(
+    const QMap<QPlaceContent::DataTag, QVariant> *self,
+    long long index) {
+  return new QVariant(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QPlaceContent::DataTag, QVariant>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QPlaceContent__DataTag_QVariant(
+    const QMap<QPlaceContent::DataTag, QVariant> *self,
+    QPlaceContent::DataTag key) {
+  return self->contains(key);
+}
+
+//  QMap<QPlaceContent::DataTag, QVariant>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_map_get_QMap_QPlaceContent__DataTag_QVariant(
+    const QMap<QPlaceContent::DataTag, QVariant> *self,
+    QPlaceContent::DataTag key) {
+  return new QVariant(self->value(key));
+}
+
+//  QMap<QPlaceContent::DataTag, QVariant>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QPlaceContent__DataTag_QVariant(
+    QMap<QPlaceContent::DataTag, QVariant> *self) {
+  delete self;
+}
+
+//  QMap<QPlaceContent::Type, int>: QMap<QPlaceContent::Type, int>()
+extern "C" Q_DECL_EXPORT
+QMap<QPlaceContent::Type, int> *ritual_map_make_QMap_QPlaceContent__Type_int() {
+  return new QMap<QPlaceContent::Type, int>();
+}
+
+//  QMap<QPlaceContent::Type, int>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QPlaceContent__Type_int(
+    QMap<QPlaceContent::Type, int> *self,
+    QPlaceContent::Type key,
+    int value) {
+  self->insert(key, value);
+}
+
+//  QMap<QPlaceContent::Type, int>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QPlaceContent__Type_int(
+    const QMap<QPlaceContent::Type, int> *self) {
+  return self->size();
+}
+
+//  QMap<QPlaceContent::Type, int>: the key at a place
+extern "C" Q_DECL_EXPORT
+QPlaceContent::Type ritual_map_key_QMap_QPlaceContent__Type_int(
+    const QMap<QPlaceContent::Type, int> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QPlaceContent::Type, int>: the value at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_value_QMap_QPlaceContent__Type_int(
+    const QMap<QPlaceContent::Type, int> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QPlaceContent::Type, int>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QPlaceContent__Type_int(
+    const QMap<QPlaceContent::Type, int> *self,
+    QPlaceContent::Type key) {
+  return self->contains(key);
+}
+
+//  QMap<QPlaceContent::Type, int>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+int ritual_map_get_QMap_QPlaceContent__Type_int(
+    const QMap<QPlaceContent::Type, int> *self,
+    QPlaceContent::Type key) {
+  return self->value(key);
+}
+
+//  QMap<QPlaceContent::Type, int>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QPlaceContent__Type_int(
+    QMap<QPlaceContent::Type, int> *self) {
+  delete self;
+}

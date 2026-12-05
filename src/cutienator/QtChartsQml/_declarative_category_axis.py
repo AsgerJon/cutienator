@@ -146,8 +146,9 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN23DeclarativeCategoryAxis18appendAxisChildrenEP16QQmlList'
-        'PropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'PropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

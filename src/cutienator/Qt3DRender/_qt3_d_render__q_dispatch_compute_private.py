@@ -203,7 +203,8 @@ class QDispatchComputePrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QDispatchComputePrivate::QDispatchComputePrivate()
     self._noteCreation(QDispatchComputePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender23QDispatchComputePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QDispatchComputePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

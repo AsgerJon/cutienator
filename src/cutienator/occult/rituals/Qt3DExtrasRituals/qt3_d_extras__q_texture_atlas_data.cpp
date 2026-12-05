@@ -176,3 +176,26 @@ void ritual_set_10Qt3DExtras17QTextureAtlasData7m_image(
     const QImage *value) {
   self->m_image = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<Update>
+//      Qt3DExtras::QTextureAtlasData::m_updates
+extern "C" Q_DECL_EXPORT
+QList<Qt3DExtras::QTextureAtlasData::Update> *ritual_get_10Qt3DExtras17QTextureAtlasData9m_updates(
+    Qt3DExtras::QTextureAtlasData *self) {
+  return &self->m_updates;
+}
+
+//  writes the data member QList<Update>
+//      Qt3DExtras::QTextureAtlasData::m_updates
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17QTextureAtlasData9m_updates(
+    Qt3DExtras::QTextureAtlasData *self,
+    const QList<Qt3DExtras::QTextureAtlasData::Update> *value) {
+  self->m_updates = *value;
+}

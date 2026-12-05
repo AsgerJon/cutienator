@@ -192,8 +192,9 @@ class QTabBar(QWidget):
     """
     #  QString QTabBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN7QTabBar2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN7QTabBar2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1308,7 +1309,8 @@ class QTabBar(QWidget):
     #  QTabBar::QTabBar(QWidget *parent)
     self._noteCreation(QTabBar, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN7QTabBarC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1908,7 +1910,7 @@ class QTabBar(QWidget):
 
 #  Qt's 'QSet<QTabBar *>': the set of QTabBar, which 'QSet[QTabBar]' gives.
 #  It is made here, so that there is one as soon as there can be a QTabBar.
-QSet.createKind(
+QSet.createSpecialization(
     QTabBar, 'address',
     make='ritual_qset_make_QTabBar_ptr',
     add='ritual_qset_add_QTabBar_ptr',

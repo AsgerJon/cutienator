@@ -195,7 +195,8 @@ class ShaderManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::ShaderManager::ShaderManager()
     self._noteCreation(ShaderManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ShaderManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ShaderManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

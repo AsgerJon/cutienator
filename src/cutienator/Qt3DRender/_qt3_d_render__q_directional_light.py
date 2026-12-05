@@ -130,7 +130,8 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender17QDirectionalLight2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,7 +268,8 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     self._noteCreation(QDirectionalLight, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender17QDirectionalLightC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QDirectionalLightPrivate'])
   @overload(WAIT['Qt3DRender.QDirectionalLightPrivate'], Qt3DCore.QNode)
@@ -302,8 +304,9 @@ class QDirectionalLight(Qt3DRender.QAbstractLight):
     self._noteCreation(QDirectionalLight, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender17QDirectionalLightC1ERNS_24QDirectionalLight'
-        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'PrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

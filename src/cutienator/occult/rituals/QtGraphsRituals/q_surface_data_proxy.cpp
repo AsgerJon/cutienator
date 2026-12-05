@@ -492,3 +492,66 @@ void ritual_ZN17QSurfaceDataProxy18columnCountChangedEx(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  int QSurfaceDataProxy::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN17QSurfaceDataProxy11qt_metacallEN11QMetaObject4CallEiPPv(
+    QSurfaceDataProxy *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  void QSurfaceDataProxy::resetArray(QSurfaceDataArray newArray)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSurfaceDataProxy10resetArrayE5QListIS0_I16QSurfaceDataItemEE(
+    QSurfaceDataProxy *self,
+    const QList<QList<QSurfaceDataItem>> *newArray) {
+  self->resetArray(*newArray);
+}
+
+//  void QSurfaceDataProxy::setRows(qsizetype rowIndex, QSurfaceDataArray
+//      rows)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSurfaceDataProxy7setRowsEx5QListIS0_I16QSurfaceDataItemEE(
+    QSurfaceDataProxy *self,
+    qsizetype rowIndex,
+    const QList<QList<QSurfaceDataItem>> *rows) {
+  self->setRows(rowIndex, *rows);
+}
+
+//  qsizetype QSurfaceDataProxy::addRows(QSurfaceDataArray rows)
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_ZN17QSurfaceDataProxy7addRowsE5QListIS0_I16QSurfaceDataItemEE(
+    QSurfaceDataProxy *self,
+    const QList<QList<QSurfaceDataItem>> *rows) {
+  return self->addRows(*rows);
+}
+
+//  void QSurfaceDataProxy::insertRows(qsizetype rowIndex, QSurfaceDataArray
+//      rows)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSurfaceDataProxy10insertRowsEx5QListIS0_I16QSurfaceDataItemEE(
+    QSurfaceDataProxy *self,
+    qsizetype rowIndex,
+    const QList<QList<QSurfaceDataItem>> *rows) {
+  self->insertRows(rowIndex, *rows);
+}
+
+//  void QSurfaceDataProxy::seriesChanged(QSurface3DSeries *series)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSurfaceDataProxy13seriesChangedEP16QSurface3DSeries(
+    QSurfaceDataProxy *self,
+    QSurface3DSeries *series) {
+  self->seriesChanged(series);
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

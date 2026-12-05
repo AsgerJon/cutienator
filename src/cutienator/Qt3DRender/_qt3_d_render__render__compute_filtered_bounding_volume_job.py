@@ -310,7 +310,8 @@ class ComputeFilteredBoundingVolumeJob(Qt3DCore.QAspectJob):
         ComputeFilteredBoundingVolumeJob, lambda: Rituals.callFrom(
             'Qt3DRender',
             'ritual_ZN10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob'
-            'C1Ev'))
+            'C1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QHash
 from ..QtQml import QAbstractAnimationJob
 from . import QQuickSmoothedAnimation
 
@@ -911,3 +912,21 @@ class QSmoothedAnimation(QAbstractAnimationJob):
     """
     #  void QSmoothedAnimation::delayedStop()
     self.uglySide.call('ritual_ZN18QSmoothedAnimation11delayedStopEv')
+
+
+#  Qt's 'QHash<QQmlProperty, QSmoothedAnimation *>', which
+#  'QHash[QQmlProperty, QSmoothedAnimation]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from ..QtQml import QQmlProperty
+QHash.createSpecialization(
+    QQmlProperty, QSmoothedAnimation, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+    put='ritual_map_put_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+    size='ritual_map_size_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+    key='ritual_map_key_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+    value='ritual_map_value_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+    has='ritual_map_has_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+    get='ritual_map_get_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+    drop='ritual_map_drop_QHash_QQmlProperty_QSmoothedAnimation_ptr',
+)

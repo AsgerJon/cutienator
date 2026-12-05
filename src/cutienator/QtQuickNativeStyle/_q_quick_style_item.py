@@ -59,7 +59,7 @@ class QQuickStyleItem(QQuickItem):
   -----------
 
   Every function of Qt's QQuickStyleItem that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'contentWidth',
+  can call so far, 32 names in all: 'metaObject', 'contentWidth',
   'setContentWidth', 'contentHeight', 'setContentHeight', 'contentPadding',
   'layoutMargins', 'minimumSize', 'imageSize', 'focusFrameRadius',
   'styleFont', 'markGeometryDirty', 'markImageDirty', 'controlChanged',
@@ -67,13 +67,13 @@ class QQuickStyleItem(QQuickItem):
   'minimumSizeChanged', 'componentComplete', 'updatePaintNode',
   'geometryChange', 'itemChange', 'updatePolish', 'connectToControl',
   'paintEvent', 'calculateGeometry', 'controlSize', 'initStyleOptionBase',
-  'contentSize', 'event', 'paintControlToImage', 'dprAlignedSize',
-  'addDebugInfo'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QQuickStyleItem that Python can read are attributes, 10 in all:
-  'm_debugFlags', 'm_overrideState', 'm_paintedImage', 'm_styleItemGeometry',
-  'm_contentSize', 'm_dirty', 'm_useNinePatchImage', 'm_polishing',
-  'm_connectedWindow', 'm_transitionDuration'; see the section 'NAMESPACE'.
+  'contentSize', 'event', 'paintControlToImage', 'dprAlignedSize'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QQuickStyleItem that Python can
+  read are attributes, 9 in all: 'm_overrideState', 'm_paintedImage',
+  'm_styleItemGeometry', 'm_contentSize', 'm_dirty', 'm_useNinePatchImage',
+  'm_polishing', 'm_connectedWindow', 'm_transitionDuration'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,7 +90,7 @@ class QQuickStyleItem(QQuickItem):
   What has no ritual
   ------------------
 
-  7 of the 44 functions Qt declares: 3 leans on 'QQuickStyleItem; 2 not a
+  7 of the 43 functions Qt declares: 3 leans on 'QQuickStyleItem; 2 not a
   gap; 1 a template; 1 leans on 'QQC2.
 
   What to expect
@@ -114,27 +114,6 @@ class QQuickStyleItem(QQuickItem):
 
   #  The enums Qt writes inside QQuickStyleItem, each a class in here as in
   #  C++, and the names Qt has for the combinations of its flags enums.
-
-  class DebugFlag(CuteFlags):
-    """
-    The flags enum 'QQuickStyleItem::DebugFlag' of Qt, with the 11 names Qt
-    gives in it. Qt names the type of its combinations
-    'QQuickStyleItem::DebugFlags'.
-    """
-
-    NoDebug = 0x0
-    Debug = 0x1
-    Info = 0x2
-    ImageRect = 0x4
-    ContentRect = 0x8
-    LayoutRect = 0x10
-    Unscaled = 0x20
-    InputContentSize = 0x40
-    DontUseNinePatchImage = 0x80
-    NinePatchMargins = 0x100
-    SaveImage = 0x200
-
-  DebugFlags = DebugFlag
 
   class DirtyFlag(CuteFlags):
     """
@@ -201,7 +180,8 @@ class QQuickStyleItem(QQuickItem):
     return QStyle.State(Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN15QQuickStyleItem11controlSizeEP10QQuickItem',
-        CuteMixin._addressOf(item)))
+        CuteMixin._addressOf(item),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,7 +243,6 @@ class QQuickStyleItem(QQuickItem):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
-  m_debugFlags = Field()
   m_overrideState = Field()
   m_paintedImage = Field()
   m_styleItemGeometry = Field()
@@ -279,17 +258,6 @@ class QQuickStyleItem(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_debugFlags.GET
-  def _getM_debugFlags(self) -> DebugFlags:
-    """
-    Reads Qt's data member 'QQuickStyleItem::DebugFlags
-    QQuickStyleItem::m_debugFlags'.
-    """
-    #  reads the data member DebugFlags QQuickStyleItem::m_debugFlags
-    return QQuickStyleItem.DebugFlags(self.uglySide.call(
-        'ritual_get_15QQuickStyleItem12m_debugFlags',
-    ))
 
   @m_overrideState.GET
   def _getM_overrideState(self) -> OverrideState:
@@ -578,20 +546,6 @@ class QQuickStyleItem(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @m_debugFlags.SET
-  def _setM_debugFlags(self, value: DebugFlags) -> None:
-    """
-    Writes Qt's data member 'QQuickStyleItem::DebugFlags
-    QQuickStyleItem::m_debugFlags'. Anything but what the member holds is
-    refused with 'TypeException'.
-    """
-    if not isinstance(value, QQuickStyleItem.DebugFlags):
-      raise TypeException('m_debugFlags', value, QQuickStyleItem.DebugFlags)
-    #  writes the data member DebugFlags QQuickStyleItem::m_debugFlags
-    self.uglySide.call(
-        'ritual_set_15QQuickStyleItem12m_debugFlags', value.value,
-    )
 
   @m_overrideState.SET
   def _setM_overrideState(self, value: OverrideState) -> None:
@@ -1128,15 +1082,6 @@ class QQuickStyleItem(QQuickItem):
     """
     #  void QQuickStyleItem::paintControlToImage()
     self.uglySide.call('ritual_ZN15QQuickStyleItem19paintControlToImageEv')
-
-  def addDebugInfo(self) -> None:
-    """
-    Calls Qt's 'void QQuickStyleItem::addDebugInfo()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qquickstyleitem.html#addDebugInfo
-    """
-    #  void QQuickStyleItem::addDebugInfo()
-    self.uglySide.call('ritual_ZN15QQuickStyleItem12addDebugInfoEv')
 
   @staticmethod
   def control(*__, **_) -> Never:

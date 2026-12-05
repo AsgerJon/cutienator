@@ -164,7 +164,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificate8fromPathERK7QStringN4QSsl14EncodingForm'
-        'atENS_13PatternSyntaxE', path, format.value, syntax.value)
+        'atENS_13PatternSyntaxE',
+        path, format.value, syntax.value,
+    )
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -204,7 +206,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificate10fromDeviceEP9QIODeviceN4QSsl14Encoding'
-        'FormatE', CuteMixin._addressOf(device), format.value)
+        'FormatE',
+        CuteMixin._addressOf(device), format.value,
+    )
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -242,7 +246,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificate8fromDataERK10QByteArrayN4QSsl14Encoding'
-        'FormatE', CuteMixin._valueOf(data), format.value)
+        'FormatE',
+        CuteMixin._valueOf(data), format.value,
+    )
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -279,7 +285,9 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificate8fromFileERK7QStringN4QSsl14EncodingForm'
-        'atE', filePath, format.value)
+        'atE',
+        filePath, format.value,
+    )
     return QList[QSslCertificate]._cuteOwning(address)
 
   @staticmethod
@@ -318,7 +326,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificate6verifyERK5QListIS_ERK7QString',
-        CuteMixin._valueOf(certificateChain), hostName)
+        CuteMixin._valueOf(certificateChain), hostName,
+    )
     from . import QSslError
     return QList[QSslError]._cuteOwning(address)
 
@@ -410,9 +419,11 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificate12importPkcs12EP9QIODeviceP7QSslKeyPS_P5'
-        'QListIS_ERK10QByteArray', CuteMixin._addressOf(device),
-        CuteMixin._addressOf(key), CuteMixin._addressOf(cert),
-        caCertificates, CuteMixin._valueOf(passPhrase))
+        'QListIS_ERK10QByteArray',
+        CuteMixin._addressOf(device), CuteMixin._addressOf(key),
+        CuteMixin._addressOf(cert), caCertificates,
+        CuteMixin._valueOf(passPhrase),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -983,7 +994,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslCertificate, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificateC1EP9QIODeviceN4QSsl14EncodingFormatE',
-        self._addressOf(device), format.value))
+        self._addressOf(device), format.value,
+    ))
 
   @overload()
   @overload(QByteArray)
@@ -1020,7 +1032,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSslCertificate, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN15QSslCertificateC1ERK10QByteArrayN4QSsl14EncodingFormatE',
-        self._valueOf(data), format.value))
+        self._valueOf(data), format.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslCertificate) -> None:
@@ -1041,7 +1054,8 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
     #  QSslCertificate::QSslCertificate(const QSslCertificate &other)
     self._noteCreation(QSslCertificate, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN15QSslCertificateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1108,7 +1122,7 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSslCertificate>': the list of QSslCertificate, which
 #  'QList[QSslCertificate]' gives. It is made here, so that there is one as
 #  soon as there can be a QSslCertificate.
-QList.createKind(
+QList.createSpecialization(
     QSslCertificate, 'value',
     make='ritual_list_make_QSslCertificate',
     add='ritual_list_add_QSslCertificate',

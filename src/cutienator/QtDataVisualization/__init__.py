@@ -136,7 +136,9 @@ __all__ = (
     'SurfaceItemModelHandler',
     'AxisRenderCache',
     'QScatterDataArray',
+    'BarRenderItemArray',
     'ScatterRenderItemArray',
+    'CustomRenderItemArray',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -261,7 +263,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._surface_item_model_handler import SurfaceItemModelHandler
   from ._axis_render_cache import AxisRenderCache
   from ._q_scatter_data_item import QScatterDataArray
+  from ._bar_render_item import BarRenderItemArray
   from ._scatter_render_item import ScatterRenderItemArray
+  from ._custom_render_item import CustomRenderItemArray
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
@@ -385,14 +389,16 @@ else:
       'SurfaceItemModelHandler': '_surface_item_model_handler',
       'AxisRenderCache': '_axis_render_cache',
       'QScatterDataArray': '_q_scatter_data_item',
+      'BarRenderItemArray': '_bar_render_item',
       'ScatterRenderItemArray': '_scatter_render_item',
+      'CustomRenderItemArray': '_custom_render_item',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtDataVisualization import ScatterRenderItemArray'. Python calls
+    as by 'from cutienator.QtDataVisualization import CustomRenderItemArray'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

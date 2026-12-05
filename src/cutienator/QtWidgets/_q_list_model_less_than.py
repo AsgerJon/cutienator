@@ -173,7 +173,8 @@ class QListModelLessThan(CuteMixin, metaclass=MetaCute):
     """
     #  QListModelLessThan::QListModelLessThan()
     self._noteCreation(QListModelLessThan, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QListModelLessThanC1Ev'))
+        'QtWidgets', 'ritual_ZN18QListModelLessThanC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QListModelLessThan) -> None:
@@ -196,7 +197,8 @@ class QListModelLessThan(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QListModelLessThan, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QListModelLessThanC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

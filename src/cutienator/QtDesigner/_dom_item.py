@@ -439,7 +439,8 @@ class DomItem(CuteMixin, metaclass=MetaCute):
     """
     #  DomItem::DomItem()
     self._noteCreation(DomItem, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN7DomItemC1Ev'))
+        'QtDesigner', 'ritual_ZN7DomItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -530,7 +531,7 @@ class DomItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomItem *>': the list of DomItem, which 'QList[DomItem]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  DomItem.
-QList.createKind(
+QList.createSpecialization(
     DomItem, 'address',
     make='ritual_list_make_DomItem_ptr',
     add='ritual_list_add_DomItem_ptr',

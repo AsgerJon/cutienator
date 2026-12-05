@@ -181,7 +181,8 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
     #  QAccessibleAttributesInterface::QAccessibleAttributesInterface()
     self._noteCreation(
         QAccessibleAttributesInterface, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN30QAccessibleAttributesInterfaceC1Ev'))
+            'QtGui', 'ritual_ZN30QAccessibleAttributesInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

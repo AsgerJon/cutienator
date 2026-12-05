@@ -122,6 +122,10 @@
     ],
     "ritual_set_16QTextEditPrivate25cursorToRestoreAfterHover": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN16QTextEditPrivate4initERK7QString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN16QTextEditPrivate16adjustScrollbarsEv": ["nothing", "address"]
   }
 }

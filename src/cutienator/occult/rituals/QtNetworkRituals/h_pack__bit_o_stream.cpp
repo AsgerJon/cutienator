@@ -564,3 +564,22 @@ void ritual_set_5HPack10BitOStream7bitsSet(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearrayview.h>
+
+#if QT_CONFIG(http)
+
+//  void HPack::BitOStream::write(QByteArrayView src, bool compressed)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN5HPack10BitOStream5writeE14QByteArrayViewb(
+    HPack::BitOStream *self,
+    const QByteArrayView *src,
+    bool compressed) {
+  self->write(*src, compressed);
+}
+
+#endif  // QT_CONFIG(http)

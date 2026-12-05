@@ -120,7 +120,8 @@ class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlFinalizerHook::QQmlFinalizerHook()
     self._noteCreation(QQmlFinalizerHook, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlFinalizerHookC1Ev'))
+        'QtQml', 'ritual_ZN17QQmlFinalizerHookC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,7 +159,7 @@ class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlFinalizerHook *>': the list of QQmlFinalizerHook, which
 #  'QList[QQmlFinalizerHook]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlFinalizerHook.
-QList.createKind(
+QList.createSpecialization(
     QQmlFinalizerHook, 'address',
     make='ritual_list_make_QQmlFinalizerHook_ptr',
     add='ritual_list_add_QQmlFinalizerHook_ptr',

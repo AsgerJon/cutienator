@@ -925,3 +925,27 @@ void ritual_set_22QQuick3DCustomMaterial11m_lineWidth(
     float value) {
   self->m_lineWidth = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dshaderutils_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QQuick3DShaderUtilsTextureInput *>
+//      QQuick3DCustomMaterial::m_dynamicTextureMaps
+extern "C" Q_DECL_EXPORT
+QSet<QQuick3DShaderUtilsTextureInput *> *ritual_get_22QQuick3DCustomMaterial20m_dynamicTextureMaps(
+    QQuick3DCustomMaterial *self) {
+  return &self->m_dynamicTextureMaps;
+}
+
+//  writes the data member QSet<QQuick3DShaderUtilsTextureInput *>
+//      QQuick3DCustomMaterial::m_dynamicTextureMaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DCustomMaterial20m_dynamicTextureMaps(
+    QQuick3DCustomMaterial *self,
+    const QSet<QQuick3DShaderUtilsTextureInput *> *value) {
+  self->m_dynamicTextureMaps = *value;
+}

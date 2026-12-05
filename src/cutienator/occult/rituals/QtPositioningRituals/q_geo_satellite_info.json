@@ -71,6 +71,28 @@
     "ritual_list_add_QGeoSatelliteInfo": ["nothing", "address", "address"],
     "ritual_list_size_QGeoSatelliteInfo": ["long long", "address"],
     "ritual_list_at_QGeoSatelliteInfo": ["address", "address", "long long"],
-    "ritual_list_drop_QGeoSatelliteInfo": ["nothing", "address"]
+    "ritual_list_drop_QGeoSatelliteInfo": ["nothing", "address"],
+    "ritual_map_make_QHash_QGeoSatelliteInfo__Attribute_qreal": ["address"],
+    "ritual_map_put_QHash_QGeoSatelliteInfo__Attribute_qreal": [
+      "nothing", "address", "int", "double"
+    ],
+    "ritual_map_size_QHash_QGeoSatelliteInfo__Attribute_qreal": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QGeoSatelliteInfo__Attribute_qreal": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QGeoSatelliteInfo__Attribute_qreal": [
+      "double", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QGeoSatelliteInfo__Attribute_qreal": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QHash_QGeoSatelliteInfo__Attribute_qreal": [
+      "double", "address", "int"
+    ],
+    "ritual_map_drop_QHash_QGeoSatelliteInfo__Attribute_qreal": [
+      "nothing", "address"
+    ]
   }
 }

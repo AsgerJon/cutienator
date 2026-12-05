@@ -283,3 +283,23 @@ void ritual_set_3QV44Moth17BytecodeGenerator9lastInstr(
     const QV4::Moth::Instr *value) {
   self->lastInstr = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QList<I> QV4::Moth::BytecodeGenerator::instructions
+extern "C" Q_DECL_EXPORT
+QList<QV4::Moth::BytecodeGenerator::I> *ritual_get_3QV44Moth17BytecodeGenerator12instructions(
+    QV4::Moth::BytecodeGenerator *self) {
+  return &self->instructions;
+}
+
+//  writes the data member QList<I>
+//      QV4::Moth::BytecodeGenerator::instructions
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator12instructions(
+    QV4::Moth::BytecodeGenerator *self,
+    const QList<QV4::Moth::BytecodeGenerator::I> *value) {
+  self->instructions = *value;
+}

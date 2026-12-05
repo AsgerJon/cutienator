@@ -210,7 +210,8 @@ class QStyleOptionRubberBand(QStyleOption):
     """
     #  QStyleOptionRubberBand::QStyleOptionRubberBand()
     self._noteCreation(QStyleOptionRubberBand, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QStyleOptionRubberBandC1Ev'))
+        'QtWidgets', 'ritual_ZN22QStyleOptionRubberBandC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionRubberBand) -> None:
@@ -233,7 +234,8 @@ class QStyleOptionRubberBand(QStyleOption):
     #      QStyleOptionRubberBand &other)
     self._noteCreation(QStyleOptionRubberBand, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QStyleOptionRubberBandC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -253,7 +255,8 @@ class QStyleOptionRubberBand(QStyleOption):
     """
     #  QStyleOptionRubberBand::QStyleOptionRubberBand(int version)
     self._noteCreation(QStyleOptionRubberBand, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QStyleOptionRubberBandC1Ei', version))
+        'QtWidgets', 'ritual_ZN22QStyleOptionRubberBandC1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

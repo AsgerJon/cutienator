@@ -189,7 +189,8 @@ class QAlphaTestPrivate(Qt3DRender.QRenderStatePrivate):
     """
     #  Qt3DRender::QAlphaTestPrivate::QAlphaTestPrivate()
     self._noteCreation(QAlphaTestPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QAlphaTestPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QAlphaTestPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

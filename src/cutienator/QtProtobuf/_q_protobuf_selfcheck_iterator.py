@@ -145,7 +145,8 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN26QProtobufSelfcheckIterator8fromViewE14QByteArrayView',
-        CuteMixin._valueOf(container))
+        CuteMixin._valueOf(container),
+    )
     return QProtobufSelfcheckIterator._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,7 +361,8 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     #      QProtobufSelfcheckIterator &rhs)
     return Rituals.callFrom(
         'QtProtobuf', 'ritual_ZeqRK26QProtobufSelfcheckIteratorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -391,7 +393,8 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     #      QProtobufSelfcheckIterator &rhs)
     return Rituals.callFrom(
         'QtProtobuf', 'ritual_ZneRK26QProtobufSelfcheckIteratorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -422,7 +425,8 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     #      QProtobufSelfcheckIterator &rhs)
     return Rituals.callFrom(
         'QtProtobuf', 'ritual_ZmiRK26QProtobufSelfcheckIteratorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __sub__(self, *args: object) -> object:
@@ -449,7 +453,8 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QProtobufSelfcheckIterator::QProtobufSelfcheckIterator()
     self._noteCreation(QProtobufSelfcheckIterator, lambda: Rituals.callFrom(
-        'QtProtobuf', 'ritual_ZN26QProtobufSelfcheckIteratorC1Ev'))
+        'QtProtobuf', 'ritual_ZN26QProtobufSelfcheckIteratorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProtobufSelfcheckIterator) -> None:
@@ -472,7 +477,8 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     #      QProtobufSelfcheckIterator &other)
     self._noteCreation(QProtobufSelfcheckIterator, lambda: Rituals.callFrom(
         'QtProtobuf', 'ritual_ZN26QProtobufSelfcheckIteratorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QByteArrayView)
   def __init__(self, container: QByteArrayView) -> None:
@@ -496,7 +502,8 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QProtobufSelfcheckIterator, lambda: Rituals.callFrom(
         'QtProtobuf',
         'ritual_ZN26QProtobufSelfcheckIteratorC1E14QByteArrayView',
-        self._valueOf(container)))
+        self._valueOf(container),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

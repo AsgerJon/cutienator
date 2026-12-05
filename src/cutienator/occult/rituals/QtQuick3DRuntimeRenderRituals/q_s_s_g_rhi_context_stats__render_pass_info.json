@@ -47,6 +47,19 @@
     ],
     "ritual_set_19QSSGRhiContextStats14RenderPassInfo14instancedDraws": [
       "nothing", "address", "address"
+    ],
+    "ritual_list_make_QSSGRhiContextStats__RenderPassInfo": ["address"],
+    "ritual_list_add_QSSGRhiContextStats__RenderPassInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGRhiContextStats__RenderPassInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSSGRhiContextStats__RenderPassInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGRhiContextStats__RenderPassInfo": [
+      "nothing", "address"
     ]
   }
 }

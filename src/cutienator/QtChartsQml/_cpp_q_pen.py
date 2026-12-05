@@ -144,7 +144,8 @@ class CppQPen(CuteMixin, metaclass=MetaCute):
     """
     #  CppQPen::CppQPen()
     self._noteCreation(CppQPen, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN7CppQPenC1Ev'))
+        'QtChartsQml', 'ritual_ZN7CppQPenC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQPen) -> None:
@@ -163,7 +164,8 @@ class CppQPen(CuteMixin, metaclass=MetaCute):
     """
     #  CppQPen::CppQPen(const CppQPen &other)
     self._noteCreation(CppQPen, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN7CppQPenC1ERKS_', self._valueOf(other)))
+        'QtChartsQml', 'ritual_ZN7CppQPenC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

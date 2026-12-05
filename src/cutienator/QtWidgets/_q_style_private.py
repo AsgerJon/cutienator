@@ -105,7 +105,8 @@ class QStylePrivate(QObjectPrivate):
     #  QStylePrivate *QStylePrivate::get(QStyle *s)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QStylePrivate3getEP6QStyle',
-        CuteMixin._addressOf(s))
+        CuteMixin._addressOf(s),
+    )
     return QStylePrivate._cuteAt(address)
 
   @staticmethod
@@ -118,7 +119,8 @@ class QStylePrivate(QObjectPrivate):
     """
     #  bool QStylePrivate::useFullScreenForPopup()
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QStylePrivate21useFullScreenForPopupEv')
+        'QtWidgets', 'ritual_ZN13QStylePrivate21useFullScreenForPopupEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +223,8 @@ class QStylePrivate(QObjectPrivate):
     """
     #  QStylePrivate::QStylePrivate()
     self._noteCreation(QStylePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QStylePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN13QStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

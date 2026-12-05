@@ -1214,3 +1214,49 @@ QList<QV4::CompiledData::BindingPropertyData> *ritual_get_21QQmlPropertyValidato
     QQmlPropertyValidator *self) {
   return self->bindingPropertyDataPerObject;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQmlError> QQmlPropertyValidator::validate()
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_ZN21QQmlPropertyValidator8validateEv(
+    QQmlPropertyValidator *self) {
+  return new QList<QQmlError>(self->validate());
+}
+
+//  QList<QQmlError> QQmlPropertyValidator::validateObject(int objectIndex,
+//      const QV4::CompiledData::Binding *instantiatingBinding, bool
+//      populatingValueTypeGroupProperty, QQmlPropertyResolver::RevisionCheck
+//      checkRevision) const
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_ZNK21QQmlPropertyValidator14validateObjectEiPKN3QV412CompiledData7BindingEbN20QQmlPropertyResolver13RevisionCheckE(
+    const QQmlPropertyValidator *self,
+    int objectIndex,
+    const QV4::CompiledData::Binding *instantiatingBinding,
+    bool populatingValueTypeGroupProperty,
+    QQmlPropertyResolver::RevisionCheck checkRevision) {
+  return new QList<QQmlError>(
+      self->validateObject(
+          objectIndex,
+          instantiatingBinding,
+          populatingValueTypeGroupProperty,
+          checkRevision));
+}
+
+//  QQmlError QQmlPropertyValidator::validateLiteralBinding(const
+//      QQmlPropertyCache::ConstPtr &propertyCache, const QQmlPropertyData
+//      *property, const QV4::CompiledData::Binding *binding) const
+extern "C" Q_DECL_EXPORT
+QQmlError *ritual_ZNK21QQmlPropertyValidator22validateLiteralBindingERKN17QQmlPropertyCache8ConstPtrEPK16QQmlPropertyDataPKN3QV412CompiledData7BindingE(
+    const QQmlPropertyValidator *self,
+    const QQmlPropertyCache::ConstPtr *propertyCache,
+    const QQmlPropertyData *property,
+    const QV4::CompiledData::Binding *binding) {
+  return new QQmlError(
+      self->validateLiteralBinding(
+          *propertyCache,
+          property,
+          binding));
+}

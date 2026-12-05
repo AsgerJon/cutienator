@@ -207,7 +207,8 @@ class PrefixTableEntry(CuteMixin, metaclass=MetaCute):
     """
     #  HPack::PrefixTableEntry::PrefixTableEntry()
     self._noteCreation(PrefixTableEntry, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5HPack16PrefixTableEntryC1Ev'))
+        'QtNetwork', 'ritual_ZN5HPack16PrefixTableEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PrefixTableEntry) -> None:
@@ -230,7 +231,8 @@ class PrefixTableEntry(CuteMixin, metaclass=MetaCute):
     #      HPack::PrefixTableEntry &other)
     self._noteCreation(PrefixTableEntry, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN5HPack16PrefixTableEntryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -186,7 +186,8 @@ class QTriangleSet(CuteMixin, metaclass=MetaCute):
     """
     #  QTriangleSet::QTriangleSet()
     self._noteCreation(QTriangleSet, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QTriangleSetC1Ev'))
+        'QtGui', 'ritual_ZN12QTriangleSetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTriangleSet) -> None:
@@ -205,7 +206,8 @@ class QTriangleSet(CuteMixin, metaclass=MetaCute):
     """
     #  QTriangleSet::QTriangleSet(const QTriangleSet &other)
     self._noteCreation(QTriangleSet, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QTriangleSetC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QTriangleSetC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

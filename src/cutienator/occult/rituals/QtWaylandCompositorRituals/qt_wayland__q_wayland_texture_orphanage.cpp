@@ -338,3 +338,34 @@ const QMetaObject *ritual_method_list_QtWayland_QWaylandTextureOrphanage() {
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qopenglcontext.h>
+#include <QtOpenGL/qopengltexture.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QMultiHash<QOpenGLContext *, QOpenGLTexture *>
+//      QtWayland::QWaylandTextureOrphanage::m_orphanedTextures
+extern "C" Q_DECL_EXPORT
+QMultiHash<QOpenGLContext *, QOpenGLTexture *> *ritual_get_9QtWayland24QWaylandTextureOrphanage18m_orphanedTextures(
+    QtWayland::QWaylandTextureOrphanage *self) {
+  return &self->m_orphanedTextures;
+}
+
+//  writes the data member QMultiHash<QOpenGLContext *, QOpenGLTexture *>
+//      QtWayland::QWaylandTextureOrphanage::m_orphanedTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland24QWaylandTextureOrphanage18m_orphanedTextures(
+    QtWayland::QWaylandTextureOrphanage *self,
+    const QMultiHash<QOpenGLContext *, QOpenGLTexture *> *value) {
+  self->m_orphanedTextures = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

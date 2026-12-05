@@ -403,8 +403,10 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QAbstract3DInputHandlerPrivate, lambda: Rituals.callFrom(
             'QtDataVisualization',
-            'ritual_ZN30QAbstract3DInputHandlerPrivateC1EP23QAbstract3DInput'
-            'Han' 'dler', self._addressOf(q)))
+            'ritual_ZN30QAbstract3DInputHandlerPrivateC1EP23QAbstract3DInpu'
+            'tHandler',
+            self._addressOf(q),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QAbstract3DInputHandlerPrivate) -> None:
@@ -430,7 +432,8 @@ class QAbstract3DInputHandlerPrivate(CuteMixin, metaclass=MetaCute):
         QAbstract3DInputHandlerPrivate, lambda: Rituals.callFrom(
             'QtDataVisualization',
             'ritual_ZN30QAbstract3DInputHandlerPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

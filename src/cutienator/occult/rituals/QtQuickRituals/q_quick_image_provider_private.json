@@ -17,6 +17,10 @@
     ],
     "ritual_set_26QQuickImageProviderPrivate21isProviderWithOptions": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickImageProviderPrivate4type": ["int", "address"],
+    "ritual_set_26QQuickImageProviderPrivate4type": [
+      "nothing", "address", "int"
     ]
   }
 }

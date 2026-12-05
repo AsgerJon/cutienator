@@ -138,7 +138,8 @@ class QQuickDrawer(QQuickPopup):
     #  QString QQuickDrawer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickDrawer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,7 +332,8 @@ class QQuickDrawer(QQuickPopup):
     #  QQuickDrawer::QQuickDrawer(QObject *parent)
     self._noteCreation(QQuickDrawer, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickDrawerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

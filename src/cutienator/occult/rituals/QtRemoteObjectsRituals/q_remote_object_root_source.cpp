@@ -520,3 +520,73 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_QString_QRemoteObjectRootSource_ptr(QMap<QString, QRemoteObjectRootSource *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qhash.h>
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: QHash<QObject *,
+//      QRemoteObjectRootSource *>()
+extern "C" Q_DECL_EXPORT
+QHash<QObject *, QRemoteObjectRootSource *> *ritual_map_make_QHash_QObject_ptr_QRemoteObjectRootSource_ptr() {
+  return new QHash<QObject *, QRemoteObjectRootSource *>();
+}
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: insert(const Key &key, const
+//      T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QObject_ptr_QRemoteObjectRootSource_ptr(
+    QHash<QObject *, QRemoteObjectRootSource *> *self,
+    QObject *key,
+    QRemoteObjectRootSource *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QObject_ptr_QRemoteObjectRootSource_ptr(
+    const QHash<QObject *, QRemoteObjectRootSource *> *self) {
+  return self->size();
+}
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QObject *ritual_map_key_QHash_QObject_ptr_QRemoteObjectRootSource_ptr(
+    const QHash<QObject *, QRemoteObjectRootSource *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRemoteObjectRootSource *ritual_map_value_QHash_QObject_ptr_QRemoteObjectRootSource_ptr(
+    const QHash<QObject *, QRemoteObjectRootSource *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QObject_ptr_QRemoteObjectRootSource_ptr(
+    const QHash<QObject *, QRemoteObjectRootSource *> *self,
+    QObject *key) {
+  return self->contains(key);
+}
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectRootSource *ritual_map_get_QHash_QObject_ptr_QRemoteObjectRootSource_ptr(
+    const QHash<QObject *, QRemoteObjectRootSource *> *self,
+    QObject *key) {
+  return self->value(key);
+}
+
+//  QHash<QObject *, QRemoteObjectRootSource *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QObject_ptr_QRemoteObjectRootSource_ptr(
+    QHash<QObject *, QRemoteObjectRootSource *> *self) {
+  delete self;
+}

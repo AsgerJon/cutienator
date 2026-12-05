@@ -21,16 +21,17 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap, QMetaObject
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject
   from . import QPRand, QQuick3DParticle, QQuick3DParticleAffector
   from . import QQuick3DParticleData, QQuick3DParticleDataCurrent
-  from . import QQuick3DParticleEmitter, QQuick3DParticleSystemLogging
+  from . import QQuick3DParticleEmitter, QQuick3DParticleModelBlendParticle
+  from . import QQuick3DParticleModelParticle, QQuick3DParticleSpriteParticle
+  from . import QQuick3DParticleSystemLogging
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -40,6 +41,9 @@ else:
   QQuick3DParticleData = WAIT['QQuick3DParticleData']
   QQuick3DParticleDataCurrent = WAIT['QQuick3DParticleDataCurrent']
   QQuick3DParticleEmitter = WAIT['QQuick3DParticleEmitter']
+  QQuick3DParticleModelBlendParticle = WAIT['QQuick3DParticleModelBlendParticle']
+  QQuick3DParticleModelParticle = WAIT['QQuick3DParticleModelParticle']
+  QQuick3DParticleSpriteParticle = WAIT['QQuick3DParticleSpriteParticle']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -58,7 +62,7 @@ class QQuick3DParticleSystem(QQuick3DNode):
   -----------
 
   Every function of Qt's QQuick3DParticleSystem that has a ritual and that
-  Python can call so far, 49 names in all: 'metaObject', 'tr', 'isRunning',
+  Python can call so far, 52 names in all: 'metaObject', 'tr', 'isRunning',
   'isPaused', 'startTime', 'time', 'useRandomSeed', 'seed', 'particleCount',
   'logging', 'loggingData', 'registerParticle', 'unRegisterParticle',
   'registerParticleEmitter', 'unRegisterParticleEmitter',
@@ -69,17 +73,18 @@ class QQuick3DParticleSystem(QQuick3DNode):
   'pausedChanged', 'timeChanged', 'startTimeChanged', 'useRandomSeedChanged',
   'seedChanged', 'loggingChanged', 'loggingDataChanged', 'componentComplete',
   'updateLoggingData', 'resetLoggingVariables', 'doSeedRandomization',
-  'refresh', 'markDirty', 'processParticleCommon',
+  'refresh', 'markDirty', 'processModelParticle', 'processSpriteParticle',
+  'processModelBlendParticle', 'processParticleCommon',
   'processParticleFadeInOut', 'processParticleAlignment',
   'isGloballyDisabled', 'isEditorModeOn'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuick3DParticleSystem that
-  Python can read are attributes, 25 in all: 'm_running', 'm_paused',
+  Python can read are attributes, 26 in all: 'm_running', 'm_paused',
   'm_initialized', 'm_componentComplete', 'm_animation', 'm_updateAnimation',
   'm_particles', 'm_emitters', 'm_trailEmitters', 'm_affectors',
-  'm_startTime', 'm_time', 'm_currentTime', 'm_editorTime', 'm_perfTimer',
-  'm_timeAnimation', 'm_particlesMax', 'm_particlesUsed', 'm_updates',
-  'm_useRandomSeed', 'm_seed', 'm_logging', 'm_loggingData', 'm_rand',
-  'm_particleIdIndex'; see the section 'NAMESPACE'.
+  'm_connections', 'm_startTime', 'm_time', 'm_currentTime', 'm_editorTime',
+  'm_perfTimer', 'm_timeAnimation', 'm_particlesMax', 'm_particlesUsed',
+  'm_updates', 'm_useRandomSeed', 'm_seed', 'm_logging', 'm_loggingData',
+  'm_rand', 'm_particleIdIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,21 +95,6 @@ class QQuick3DParticleSystem(QQuick3DNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DParticleSystem::~QQuick3DParticleSystem()': the destructor:
     Python never removes a C++ QQuick3DParticleSystem.
-  - Qt's 'void QQuick3DParticleSystem::processModelParticle(
-    QQuick3DParticleModelParticle *modelParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': names
-    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DParticleSystem::processSpriteParticle(
-    QQuick3DParticleSpriteParticle *spriteParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': names
-    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
-    yet.
-  - Qt's 'void QQuick3DParticleSystem::processModelBlendParticle(
-    QQuick3DParticleModelBlendParticle *particle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': names
-    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -125,10 +115,6 @@ class QQuick3DParticleSystem(QQuick3DNode):
   - Qt tells when it has removed the C++ QQuick3DParticleSystem. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DParticleSystem that has no cute function yet,
-    'processModelBlendParticle', 'processModelParticle',
-    'processSpriteParticle', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuick3DParticleSystem, each a class in
@@ -311,7 +297,8 @@ class QQuick3DParticleSystem(QQuick3DNode):
       self._noteCreation(
           QQuick3DParticleSystem.TrailEmits, lambda: Rituals.callFrom(
               'QtQuick3DParticles',
-              'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1Ev'))
+              'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DParticleSystem.TrailEmits) -> None:
@@ -337,7 +324,8 @@ class QQuick3DParticleSystem(QQuick3DNode):
           QQuick3DParticleSystem.TrailEmits, lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,6 +346,19 @@ class QQuick3DParticleSystem(QQuick3DNode):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DParticleSystem::TrailEmits>': the list of
+  #  QQuick3DParticleSystem::TrailEmits, which 'QList[TrailEmits]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QQuick3DParticleSystem::TrailEmits.
+  QList.createSpecialization(
+      TrailEmits, 'value',
+      make='ritual_list_make_QQuick3DParticleSystem__TrailEmits',
+      add='ritual_list_add_QQuick3DParticleSystem__TrailEmits',
+      size='ritual_list_size_QQuick3DParticleSystem__TrailEmits',
+      at='ritual_list_at_QQuick3DParticleSystem__TrailEmits',
+      drop='ritual_list_drop_QQuick3DParticleSystem__TrailEmits',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +405,8 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #      n)
     return Rituals.callFrom(
         'QtQuick3DParticles', 'ritual_ZN22QQuick3DParticleSystem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def isGloballyDisabled() -> bool:
@@ -417,7 +419,8 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #  bool QQuick3DParticleSystem::isGloballyDisabled()
     return Rituals.callFrom(
         'QtQuick3DParticles',
-        'ritual_ZN22QQuick3DParticleSystem18isGloballyDisabledEv')
+        'ritual_ZN22QQuick3DParticleSystem18isGloballyDisabledEv',
+    )
 
   @staticmethod
   def isEditorModeOn() -> bool:
@@ -430,7 +433,8 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #  bool QQuick3DParticleSystem::isEditorModeOn()
     return Rituals.callFrom(
         'QtQuick3DParticles',
-        'ritual_ZN22QQuick3DParticleSystem14isEditorModeOnEv')
+        'ritual_ZN22QQuick3DParticleSystem14isEditorModeOnEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,6 +482,7 @@ class QQuick3DParticleSystem(QQuick3DNode):
   m_emitters = Field()
   m_trailEmitters = Field()
   m_affectors = Field()
+  m_connections = Field()
   m_startTime = Field()
   m_time = Field()
   m_currentTime = Field()
@@ -630,6 +635,24 @@ class QQuick3DParticleSystem(QQuick3DNode):
     )
     from . import QQuick3DParticleAffector
     return QList[QQuick3DParticleAffector]._cuteInside(address, self)
+
+  @m_connections.GET
+  def _getM_connections(
+      self,
+  ) -> QMap[QQuick3DParticleAffector, QMetaObject.Connection]:
+    """
+    Reads Qt's data member 'QMap<QQuick3DParticleAffector *,
+    QMetaObject::Connection> QQuick3DParticleSystem::m_connections' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DParticleSystem. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QMap<QQuick3DParticleAffector *,
+    #      QMetaObject::Connection> QQuick3DParticleSystem::m_connections
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem13m_connections',
+    )
+    return QMap[QQuick3DParticleAffector, QMetaObject.Connection]._cuteInside(address, self)
 
   @m_startTime.GET
   def _getM_startTime(self) -> int:
@@ -811,7 +834,6 @@ class QQuick3DParticleSystem(QQuick3DNode):
     address = self.uglySide.call(
         'ritual_ZNK22QQuick3DParticleSystem10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def isRunning(self) -> bool:
@@ -1135,6 +1157,28 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #      QQuick3DParticleSystem::m_affectors
     self.uglySide.call(
         'ritual_set_22QQuick3DParticleSystem11m_affectors',
+        self._valueOf(value),
+    )
+
+  @m_connections.SET
+  def _setM_connections(
+      self,
+      value: QMap[QQuick3DParticleAffector, QMetaObject.Connection],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QQuick3DParticleAffector *,
+    QMetaObject::Connection> QQuick3DParticleSystem::m_connections'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[QQuick3DParticleAffector, QMetaObject.Connection](value)
+    if not isinstance(value, QMap[QQuick3DParticleAffector, QMetaObject.Connection]):
+      raise TypeException(
+          'm_connections', value, QMap[QQuick3DParticleAffector, QMetaObject.Connection])
+    #  writes the data member QMap<QQuick3DParticleAffector *,
+    #      QMetaObject::Connection> QQuick3DParticleSystem::m_connections
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem13m_connections',
         self._valueOf(value),
     )
 
@@ -1523,7 +1567,8 @@ class QQuick3DParticleSystem(QQuick3DNode):
     self._noteCreation(QQuick3DParticleSystem, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN22QQuick3DParticleSystemC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1913,6 +1958,126 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #  void QQuick3DParticleSystem::markDirty()
     self.uglySide.call('ritual_ZN22QQuick3DParticleSystem9markDirtyEv')
 
+  @overload(QQuick3DParticleModelParticle, QList[TrailEmits], float)
+  @overload(NoneType, QList[TrailEmits], float)
+  def processModelParticle(
+      self,
+      modelParticle: Optional[QQuick3DParticleModelParticle],
+      trailEmits: QList[TrailEmits],
+      timeS: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleSystem::processModelParticle(
+    QQuick3DParticleModelParticle *modelParticle, const QVector<TrailEmits>
+    &trailEmits, float timeS)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlesystem.html#processModelParticle
+
+    Parameters
+    ----------
+
+    modelParticle : Optional[QQuick3DParticleModelParticle]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    trailEmits : QList[TrailEmits]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    timeS : float
+      Passed on as it is.
+    """
+    #  void QQuick3DParticleSystem::processModelParticle(
+    #      QQuick3DParticleModelParticle *modelParticle, const
+    #      QVector<TrailEmits> &trailEmits, float timeS)
+    self.uglySide.call(
+        'ritual_ZN22QQuick3DParticleSystem20processModelParticleEP29QQuick3'
+        'DParticleModelParticleRK5QListINS_10TrailEmitsEEf',
+        self._addressOf(modelParticle), self._valueOf(trailEmits), timeS,
+    )
+
+  @overload(QQuick3DParticleSpriteParticle, QList[TrailEmits], float)
+  @overload(NoneType, QList[TrailEmits], float)
+  def processSpriteParticle(
+      self,
+      spriteParticle: Optional[QQuick3DParticleSpriteParticle],
+      trailEmits: QList[TrailEmits],
+      timeS: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleSystem::processSpriteParticle(
+    QQuick3DParticleSpriteParticle *spriteParticle, const QVector<TrailEmits>
+    &trailEmits, float timeS)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlesystem.html#processSpriteParticle
+
+    Parameters
+    ----------
+
+    spriteParticle : Optional[QQuick3DParticleSpriteParticle]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    trailEmits : QList[TrailEmits]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    timeS : float
+      Passed on as it is.
+    """
+    #  void QQuick3DParticleSystem::processSpriteParticle(
+    #      QQuick3DParticleSpriteParticle *spriteParticle, const
+    #      QVector<TrailEmits> &trailEmits, float timeS)
+    self.uglySide.call(
+        'ritual_ZN22QQuick3DParticleSystem21processSpriteParticleEP30QQuick'
+        '3DParticleSpriteParticleRK5QListINS_10TrailEmitsEEf',
+        self._addressOf(spriteParticle), self._valueOf(trailEmits), timeS,
+    )
+
+  @overload(QQuick3DParticleModelBlendParticle, QList[TrailEmits], float)
+  @overload(NoneType, QList[TrailEmits], float)
+  def processModelBlendParticle(
+      self,
+      particle: Optional[QQuick3DParticleModelBlendParticle],
+      trailEmits: QList[TrailEmits],
+      timeS: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DParticleSystem::processModelBlendParticle(
+    QQuick3DParticleModelBlendParticle *particle, const QVector<TrailEmits>
+    &trailEmits, float timeS)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dparticlesystem.html
+
+    Parameters
+    ----------
+
+    particle : Optional[QQuick3DParticleModelBlendParticle]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    trailEmits : QList[TrailEmits]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    timeS : float
+      Passed on as it is.
+    """
+    #  void QQuick3DParticleSystem::processModelBlendParticle(
+    #      QQuick3DParticleModelBlendParticle *particle, const
+    #      QVector<TrailEmits> &trailEmits, float timeS)
+    self.uglySide.call(
+        'ritual_ZN22QQuick3DParticleSystem25processModelBlendParticleEP34QQ'
+        'uick3DParticleModelBlendParticleRK5QListINS_10TrailEmitsEEf',
+        self._addressOf(particle), self._valueOf(trailEmits), timeS,
+    )
+
   @overload(QQuick3DParticleDataCurrent, QQuick3DParticleData, float)
   @overload(QQuick3DParticleDataCurrent, NoneType, float)
   def processParticleCommon(
@@ -2041,57 +2206,3 @@ class QQuick3DParticleSystem(QQuick3DNode):
         self._addressOf(currentData), self._addressOf(particle),
         self._addressOf(d),
     )
-
-  @staticmethod
-  def processModelBlendParticle(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleSystem::processModelBlendParticle(
-    QQuick3DParticleModelBlendParticle *particle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': names
-    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSystem.processModelBlendParticle' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleSystem::processModelBlendParticle(QQuick3DParticleM"
-        "odelBlendParticle *particle, const QVector<TrailEmits> "
-        "&trailEmits, float timeS)': names "
-        "'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def processModelParticle(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleSystem::processModelParticle(
-    QQuick3DParticleModelParticle *modelParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': names
-    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSystem.processModelParticle' has no cute function "
-        "yet. Qt's 'void "
-        "QQuick3DParticleSystem::processModelParticle(QQuick3DParticleModelP"
-        "article *modelParticle, const QVector<TrailEmits> &trailEmits, "
-        "float timeS)': names "
-        "'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def processSpriteParticle(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DParticleSystem::processSpriteParticle(
-    QQuick3DParticleSpriteParticle *spriteParticle, const QVector<TrailEmits>
-    &trailEmits, float timeS)': names
-    'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DParticleSystem.processSpriteParticle' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DParticleSystem::processSpriteParticle(QQuick3DParticleSprit"
-        "eParticle *spriteParticle, const QVector<TrailEmits> &trailEmits, "
-        "float timeS)': names "
-        "'QVector<QQuick3DParticleSystem::TrailEmits>', which has no cute "
-        "class yet.")

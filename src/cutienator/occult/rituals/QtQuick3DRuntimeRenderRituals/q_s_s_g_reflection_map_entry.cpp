@@ -804,3 +804,24 @@ void ritual_set_22QSSGReflectionMapEntry11profilingId(
     int value) {
   self->profilingId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSSGRenderTextureCubeFace
+//      QSSGReflectionMapEntry::m_timeSliceFace
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureCubeFace ritual_get_22QSSGReflectionMapEntry15m_timeSliceFace(
+    QSSGReflectionMapEntry *self) {
+  return self->m_timeSliceFace;
+}
+
+//  writes the data member QSSGRenderTextureCubeFace
+//      QSSGReflectionMapEntry::m_timeSliceFace
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGReflectionMapEntry15m_timeSliceFace(
+    QSSGReflectionMapEntry *self,
+    QSSGRenderTextureCubeFace value) {
+  self->m_timeSliceFace = value;
+}

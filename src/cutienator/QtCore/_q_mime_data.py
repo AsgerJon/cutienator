@@ -126,8 +126,9 @@ class QMimeData(QObject):
     """
     #  QString QMimeData::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMimeData2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN9QMimeData2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,7 +572,8 @@ class QMimeData(QObject):
     """
     #  QMimeData::QMimeData()
     self._noteCreation(QMimeData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMimeDataC1Ev'))
+        'QtCore', 'ritual_ZN9QMimeDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

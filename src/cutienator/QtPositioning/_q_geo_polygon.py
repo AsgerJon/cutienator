@@ -400,7 +400,8 @@ class QGeoPolygon(QGeoShape):
     #      &polygon)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZlsR11QDataStreamRK11QGeoPolygon',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -427,7 +428,8 @@ class QGeoPolygon(QGeoShape):
     """
     #  QGeoPolygon::QGeoPolygon()
     self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN11QGeoPolygonC1Ev'))
+        'QtPositioning', 'ritual_ZN11QGeoPolygonC1Ev',
+    ))
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, path: QList[QGeoCoordinate]) -> None:
@@ -449,7 +451,8 @@ class QGeoPolygon(QGeoShape):
     self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN11QGeoPolygonC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(path)))
+        self._valueOf(path),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoPolygon) -> None:
@@ -469,7 +472,8 @@ class QGeoPolygon(QGeoShape):
     #  QGeoPolygon::QGeoPolygon(const QGeoPolygon &other)
     self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN11QGeoPolygonC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -489,7 +493,8 @@ class QGeoPolygon(QGeoShape):
     #  QGeoPolygon::QGeoPolygon(const QGeoShape &other)
     self._noteCreation(QGeoPolygon, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN11QGeoPolygonC1ERK9QGeoShape',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

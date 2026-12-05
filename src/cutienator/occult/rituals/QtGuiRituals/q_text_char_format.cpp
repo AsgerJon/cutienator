@@ -650,3 +650,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextCharFormat(QList<QTextCharFormat> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMap<QDate, QTextCharFormat>: QMap<QDate, QTextCharFormat>()
+extern "C" Q_DECL_EXPORT
+QMap<QDate, QTextCharFormat> *ritual_map_make_QMap_QDate_QTextCharFormat() {
+  return new QMap<QDate, QTextCharFormat>();
+}
+
+//  QMap<QDate, QTextCharFormat>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QDate_QTextCharFormat(
+    QMap<QDate, QTextCharFormat> *self,
+    const QDate *key,
+    const QTextCharFormat *value) {
+  self->insert(*key, *value);
+}
+
+//  QMap<QDate, QTextCharFormat>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QDate_QTextCharFormat(
+    const QMap<QDate, QTextCharFormat> *self) {
+  return self->size();
+}
+
+//  QMap<QDate, QTextCharFormat>: the key at a place
+extern "C" Q_DECL_EXPORT
+QDate *ritual_map_key_QMap_QDate_QTextCharFormat(
+    const QMap<QDate, QTextCharFormat> *self,
+    long long index) {
+  return new QDate(*std::next(self->keyBegin(), index));
+}
+
+//  QMap<QDate, QTextCharFormat>: the value at a place
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_map_value_QMap_QDate_QTextCharFormat(
+    const QMap<QDate, QTextCharFormat> *self,
+    long long index) {
+  return new QTextCharFormat(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QDate, QTextCharFormat>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QDate_QTextCharFormat(
+    const QMap<QDate, QTextCharFormat> *self,
+    const QDate *key) {
+  return self->contains(*key);
+}
+
+//  QMap<QDate, QTextCharFormat>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_map_get_QMap_QDate_QTextCharFormat(
+    const QMap<QDate, QTextCharFormat> *self,
+    const QDate *key) {
+  return new QTextCharFormat(self->value(*key));
+}
+
+//  QMap<QDate, QTextCharFormat>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QDate_QTextCharFormat(
+    QMap<QDate, QTextCharFormat> *self) {
+  delete self;
+}

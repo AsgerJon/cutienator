@@ -374,7 +374,8 @@ class State(DocumentModel.AbstractState, DocumentModel.StateOrTransition):
     #  DocumentModel::State::State(const XmlLocation &xmlLocation)
     self._noteCreation(State, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN13DocumentModel5StateC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

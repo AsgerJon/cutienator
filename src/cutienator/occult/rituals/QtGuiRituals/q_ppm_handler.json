@@ -41,6 +41,7 @@
     "ritual_get_11QPpmHandler3mcc": ["unsigned short", "address"],
     "ritual_set_11QPpmHandler3mcc": ["nothing", "address", "unsigned short"],
     "ritual_get_11QPpmHandler7subType": ["address", "address"],
-    "ritual_set_11QPpmHandler7subType": ["nothing", "address", "address"]
+    "ritual_set_11QPpmHandler7subType": ["nothing", "address", "address"],
+    "ritual_ZN11QPpmHandler10readHeaderEv": ["bool", "address"]
   }
 }

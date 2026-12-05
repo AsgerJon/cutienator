@@ -209,7 +209,8 @@ class QStatusTipEvent(QEvent):
     """
     #  QStatusTipEvent::QStatusTipEvent(const QStatusTipEvent &a0)
     self._noteCreation(QStatusTipEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QStatusTipEventC1ERKS_', self._valueOf(tip)))
+        'QtGui', 'ritual_ZN15QStatusTipEventC1ERKS_', self._valueOf(tip),
+    ))
 
   @overload(str)
   def __init__(self, tip: str) -> None:
@@ -228,7 +229,8 @@ class QStatusTipEvent(QEvent):
     """
     #  QStatusTipEvent::QStatusTipEvent(const QString &tip)
     self._noteCreation(QStatusTipEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QStatusTipEventC1ERK7QString', tip))
+        'QtGui', 'ritual_ZN15QStatusTipEventC1ERK7QString', tip,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -170,7 +170,8 @@ class PixmapEntry(QIconLoaderEngineEntry):
     """
     #  PixmapEntry::PixmapEntry()
     self._noteCreation(PixmapEntry, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11PixmapEntryC1Ev'))
+        'QtGui', 'ritual_ZN11PixmapEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PixmapEntry) -> None:
@@ -189,7 +190,8 @@ class PixmapEntry(QIconLoaderEngineEntry):
     """
     #  PixmapEntry::PixmapEntry(const PixmapEntry &other)
     self._noteCreation(PixmapEntry, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11PixmapEntryC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11PixmapEntryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

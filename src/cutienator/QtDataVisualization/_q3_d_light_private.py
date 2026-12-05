@@ -212,7 +212,8 @@ class Q3DLightPrivate(CuteMixin, metaclass=MetaCute):
     #  Q3DLightPrivate::Q3DLightPrivate(Q3DLight *q)
     self._noteCreation(Q3DLightPrivate, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15Q3DLightPrivateC1EP8Q3DLight',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   @overload(THIS)
   def __init__(self, other: Q3DLightPrivate) -> None:
@@ -233,7 +234,8 @@ class Q3DLightPrivate(CuteMixin, metaclass=MetaCute):
     #  Q3DLightPrivate::Q3DLightPrivate(const Q3DLightPrivate &other)
     self._noteCreation(Q3DLightPrivate, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15Q3DLightPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

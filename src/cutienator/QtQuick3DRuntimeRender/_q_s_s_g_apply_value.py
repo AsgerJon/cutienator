@@ -211,7 +211,9 @@ class QSSGApplyValue(QSSGCommand):
     #  QSSGApplyValue::QSSGApplyValue(const QByteArray &inName)
     self._noteCreation(QSSGApplyValue, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN14QSSGApplyValueC1ERK10QByteArray', self._valueOf(inName)))
+        'ritual_ZN14QSSGApplyValueC1ERK10QByteArray',
+        self._valueOf(inName),
+    ))
 
   @overload(THIS)
   def __init__(self, command: QSSGApplyValue) -> None:
@@ -231,7 +233,8 @@ class QSSGApplyValue(QSSGCommand):
     #  QSSGApplyValue::QSSGApplyValue(const QSSGApplyValue &command)
     self._noteCreation(QSSGApplyValue, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGApplyValueC1ERKS_',
-        self._valueOf(command)))
+        self._valueOf(command),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -243,7 +246,8 @@ class QSSGApplyValue(QSSGCommand):
     """
     #  QSSGApplyValue::QSSGApplyValue()
     self._noteCreation(QSSGApplyValue, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGApplyValueC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGApplyValueC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

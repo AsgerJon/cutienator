@@ -71,6 +71,10 @@
     ],
     "ritual_ZN10Qt3DRender6Render10CameraLens26computeSceneBoundingVolumeEN8Qt3DCore7QNodeIdES3_S3_": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render10CameraLensD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render10CameraLens19viewMatrixForCameraEPNS0_13EntityManagerEN8Qt3DCore7QNodeIdER10QMatrix4x4S7_": [
+      "bool", "address", "address", "address", "address"
     ]
   }
 }

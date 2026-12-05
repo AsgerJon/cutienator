@@ -435,7 +435,8 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     """
     #  QAudioDevice::QAudioDevice()
     self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN12QAudioDeviceC1Ev'))
+        'QtMultimedia', 'ritual_ZN12QAudioDeviceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAudioDevice) -> None:
@@ -455,7 +456,8 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     #  QAudioDevice::QAudioDevice(const QAudioDevice &other)
     self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QAudioDeviceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QAudioDevicePrivate)
   @overload(NoneType)
@@ -477,7 +479,8 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     #  QAudioDevice::QAudioDevice(QAudioDevicePrivate *p)
     self._noteCreation(QAudioDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QAudioDeviceC1EP19QAudioDevicePrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,7 +525,7 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QAudioDevice>': the list of QAudioDevice, which
 #  'QList[QAudioDevice]' gives. It is made here, so that there is one as soon
 #  as there can be a QAudioDevice.
-QList.createKind(
+QList.createSpecialization(
     QAudioDevice, 'value',
     make='ritual_list_make_QAudioDevice',
     add='ritual_list_add_QAudioDevice',

@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate, QStringList
+from ..QtCore import QMap, QObjectPrivate, QStringList
 from . import QOpcUaGdsClient
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -69,14 +69,14 @@ class QOpcUaGdsClientPrivate(QObjectPrivate):
   'setState', 'resolveMethodNodes', 'registrationDone',
   'createSigningRequest'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QOpcUaGdsClientPrivate that Python can
-  read are attributes, 21 in all: 'm_client', 'm_endpoint', 'm_pkiConfig',
+  read are attributes, 22 in all: 'm_client', 'm_endpoint', 'm_pkiConfig',
   'm_appIdentitiy', 'm_appRecord', 'm_backend', 'm_certificateGroups',
-  'm_error', 'm_state', 'm_directoryNode', 'm_certificateGroupNode',
-  'm_certificateTypesNodeId', 'm_gdsNamespaceIndex',
-  'm_certificateTypesNode', 'm_trustListNode', 'm_certificateFinishTimer',
-  'm_certificateCheckTimer', 'm_certificateRequestId',
-  'm_trustListUpdateTimer', 'm_restartRequired', 'm_configFilePath'; see the
-  section 'NAMESPACE'.
+  'm_error', 'm_state', 'm_directoryNodes', 'm_directoryNode',
+  'm_certificateGroupNode', 'm_certificateTypesNodeId',
+  'm_gdsNamespaceIndex', 'm_certificateTypesNode', 'm_trustListNode',
+  'm_certificateFinishTimer', 'm_certificateCheckTimer',
+  'm_certificateRequestId', 'm_trustListUpdateTimer', 'm_restartRequired',
+  'm_configFilePath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,6 +157,7 @@ class QOpcUaGdsClientPrivate(QObjectPrivate):
   m_certificateGroups = Field()
   m_error = Field()
   m_state = Field()
+  m_directoryNodes = Field()
   m_directoryNode = Field()
   m_certificateGroupNode = Field()
   m_certificateTypesNodeId = Field()
@@ -300,6 +301,21 @@ class QOpcUaGdsClientPrivate(QObjectPrivate):
     return QOpcUaGdsClient.State(self.uglySide.call(
         'ritual_get_22QOpcUaGdsClientPrivate7m_state',
     ))
+
+  @m_directoryNodes.GET
+  def _getM_directoryNodes(self) -> QMap[str, str]:
+    """
+    Reads Qt's data member 'QMap<QString, QString>
+    QOpcUaGdsClientPrivate::m_directoryNodes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QOpcUaGdsClientPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QString, QString>
+    #      QOpcUaGdsClientPrivate::m_directoryNodes
+    address = self.uglySide.call(
+        'ritual_get_22QOpcUaGdsClientPrivate16m_directoryNodes',
+    )
+    return QMap[str, str]._cuteInside(address, self)
 
   @m_directoryNode.GET
   def _getM_directoryNode(self) -> Optional[QOpcUaNode]:
@@ -866,6 +882,24 @@ class QOpcUaGdsClientPrivate(QObjectPrivate):
         'ritual_set_22QOpcUaGdsClientPrivate7m_state', value.value,
     )
 
+  @m_directoryNodes.SET
+  def _setM_directoryNodes(self, value: QMap[str, str]) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QString>
+    QOpcUaGdsClientPrivate::m_directoryNodes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, str](value)
+    if not isinstance(value, QMap[str, str]):
+      raise TypeException('m_directoryNodes', value, QMap[str, str])
+    #  writes the data member QMap<QString, QString>
+    #      QOpcUaGdsClientPrivate::m_directoryNodes
+    self.uglySide.call(
+        'ritual_set_22QOpcUaGdsClientPrivate16m_directoryNodes',
+        self._valueOf(value),
+    )
+
   @m_directoryNode.SET
   def _setM_directoryNode(self, value: QOpcUaNode) -> None:
     """
@@ -1324,7 +1358,8 @@ class QOpcUaGdsClientPrivate(QObjectPrivate):
     """
     #  QOpcUaGdsClientPrivate::QOpcUaGdsClientPrivate()
     self._noteCreation(QOpcUaGdsClientPrivate, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN22QOpcUaGdsClientPrivateC1Ev'))
+        'QtOpcUa', 'ritual_ZN22QOpcUaGdsClientPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

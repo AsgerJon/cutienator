@@ -14,6 +14,9 @@
     "ritual_ZN3QV46Symbol14virtualDestroyEPNS_4Heap4BaseE": [
       "nothing", "address"
     ],
-    "ritual_ZNK3QV46Symbol17descriptiveStringEv": ["text", "address"]
+    "ritual_ZNK3QV46Symbol17descriptiveStringEv": ["text", "address"],
+    "ritual_ZN3QV46Symbol6createEPNS_15ExecutionEngineERK7QString": [
+      "address", "address", "text"
+    ]
   }
 }

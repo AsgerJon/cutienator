@@ -35,6 +35,10 @@
     ],
     "ritual_ZNK10Qt3DRender15QRenderStateSet12renderStatesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender15QRenderStateSet11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN10Qt3DRender15QRenderStateSetD1Ev": ["nothing", "address"]
   }
 }

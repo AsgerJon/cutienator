@@ -296,7 +296,8 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderNodesLoader::QShaderNodesLoader()
     self._noteCreation(QShaderNodesLoader, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderNodesLoader) -> None:
@@ -320,7 +321,8 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QShaderNodesLoader &other)
     self._noteCreation(QShaderNodesLoader, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

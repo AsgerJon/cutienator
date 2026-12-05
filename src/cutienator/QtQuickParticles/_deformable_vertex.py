@@ -567,7 +567,8 @@ class DeformableVertex(CuteMixin, metaclass=MetaCute):
     """
     #  DeformableVertex::DeformableVertex()
     self._noteCreation(DeformableVertex, lambda: Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN16DeformableVertexC1Ev'))
+        'QtQuickParticles', 'ritual_ZN16DeformableVertexC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DeformableVertex) -> None:
@@ -588,7 +589,8 @@ class DeformableVertex(CuteMixin, metaclass=MetaCute):
     #  DeformableVertex::DeformableVertex(const DeformableVertex &other)
     self._noteCreation(DeformableVertex, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN16DeformableVertexC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

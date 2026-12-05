@@ -45,6 +45,7 @@
     "ritual_list_at_QQuickGraphsItem__MultiAxis": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickGraphsItem__MultiAxis": ["nothing", "address"]
+    "ritual_list_drop_QQuickGraphsItem__MultiAxis": ["nothing", "address"],
+    "ritual_ZN16QQuickGraphsItem9MultiAxisD1Ev": ["nothing", "address"]
   }
 }

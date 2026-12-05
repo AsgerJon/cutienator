@@ -84,6 +84,12 @@
     "ritual_take_QNearFieldTargetPrivateImpl": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QNearFieldTargetPrivateImpl": ["address"]
+    "ritual_method_list_QNearFieldTargetPrivateImpl": ["address"],
+    "ritual_ZN27QNearFieldTargetPrivateImpl11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN27QNearFieldTargetPrivateImpl11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

@@ -279,7 +279,8 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
     """
     #  QQuickAnimatorPrivate::QQuickAnimatorPrivate()
     self._noteCreation(QQuickAnimatorPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickAnimatorPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN21QQuickAnimatorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

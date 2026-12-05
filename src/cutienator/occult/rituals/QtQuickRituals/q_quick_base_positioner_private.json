@@ -121,6 +121,9 @@
     ],
     "ritual_set_27QQuickBasePositionerPrivate15layoutDirection": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN27QQuickBasePositionerPrivate14unwatchChangesEP10QQuickItem": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -185,7 +185,8 @@ class QDesignerMenuBar(QMenuBar):
     #  QString QDesignerMenuBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN16QDesignerMenuBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -612,7 +613,8 @@ class QDesignerMenuBar(QMenuBar):
     #  QDesignerMenuBar::QDesignerMenuBar(QWidget *parent)
     self._noteCreation(QDesignerMenuBar, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN16QDesignerMenuBarC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

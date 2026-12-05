@@ -291,7 +291,8 @@ class BasicSelector(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::BasicSelector::BasicSelector()
     self._noteCreation(BasicSelector, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss13BasicSelectorC1Ev'))
+        'QtGui', 'ritual_ZN4QCss13BasicSelectorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BasicSelector) -> None:
@@ -312,7 +313,8 @@ class BasicSelector(CuteMixin, metaclass=MetaCute):
     #  QCss::BasicSelector::BasicSelector(const QCss::BasicSelector &other)
     self._noteCreation(BasicSelector, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN4QCss13BasicSelectorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +340,7 @@ class BasicSelector(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::BasicSelector>': the list of QCss::BasicSelector, which
 #  'QList[BasicSelector]' gives. It is made here, so that there is one as
 #  soon as there can be a QCss::BasicSelector.
-QList.createKind(
+QList.createSpecialization(
     BasicSelector, 'value',
     make='ritual_list_make_QCss__BasicSelector',
     add='ritual_list_add_QCss__BasicSelector',

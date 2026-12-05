@@ -130,7 +130,8 @@ class QRegularExpressionValidator(QValidator):
     #      int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN27QRegularExpressionValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,7 +314,8 @@ class QRegularExpressionValidator(QValidator):
     #      *parent)
     self._noteCreation(QRegularExpressionValidator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN27QRegularExpressionValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QRegularExpression)
   @overload(QRegularExpression, QObject)
@@ -348,7 +350,9 @@ class QRegularExpressionValidator(QValidator):
     self._noteCreation(QRegularExpressionValidator, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN27QRegularExpressionValidatorC1ERK18QRegularExpressionP7Q'
-        'Object', self._valueOf(re), self._addressOf(parent, 'QObject')))
+        'Object',
+        self._valueOf(re), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

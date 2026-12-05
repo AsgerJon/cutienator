@@ -2414,3 +2414,44 @@ void ritual_ZN15QTextHtmlParser16importStyleSheetERK7QString(
 #endif  // QT_CONFIG(cssparser)
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#if !defined(QT_NO_CSSPARSER)
+//  void QTextHtmlParser::applyAttributes(const QStringList &attributes)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN15QTextHtmlParser15applyAttributesERK5QListI7QStringE(
+    QTextHtmlParser *self,
+    const QList<QString> *attributes) {
+  self->applyAttributes(*attributes);
+}
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+#if QT_CONFIG(cssparser)
+//  reads the data member QList<ExternalStyleSheet>
+//      QTextHtmlParser::externalStyleSheets
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlParser::ExternalStyleSheet> *ritual_get_15QTextHtmlParser19externalStyleSheets(
+    QTextHtmlParser *self) {
+  return &self->externalStyleSheets;
+}
+#endif  // QT_CONFIG(cssparser)
+
+#if QT_CONFIG(cssparser)
+//  writes the data member QList<ExternalStyleSheet>
+//      QTextHtmlParser::externalStyleSheets
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser19externalStyleSheets(
+    QTextHtmlParser *self,
+    const QList<QTextHtmlParser::ExternalStyleSheet> *value) {
+  self->externalStyleSheets = *value;
+}
+#endif  // QT_CONFIG(cssparser)
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

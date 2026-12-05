@@ -3049,3 +3049,178 @@ void ritual_qset_drop_QGraphicsItem_ptr(QSet<QGraphicsItem *> *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qhash.h>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QList<QList<QGraphicsItem *>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QGraphicsItem *>> *ritual_list_make_QList_QGraphicsItem_ptr() {
+  return new QList<QList<QGraphicsItem *>>();
+}
+
+//  void QList<QList<QGraphicsItem *>>::append(const QList<QGraphicsItem *>
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QGraphicsItem_ptr(
+    QList<QList<QGraphicsItem *>> *self,
+    const QList<QGraphicsItem *> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QGraphicsItem *>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QGraphicsItem_ptr(
+    const QList<QList<QGraphicsItem *>> *self) {
+  return self->size();
+}
+
+//  const QList<QGraphicsItem *> &QList<QList<QGraphicsItem *>>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_list_at_QList_QGraphicsItem_ptr(
+    const QList<QList<QGraphicsItem *>> *self,
+    long long index) {
+  return new QList<QGraphicsItem *>(self->at(index));
+}
+
+//  QList<QList<QGraphicsItem *>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QGraphicsItem_ptr(
+    QList<QList<QGraphicsItem *>> *self) {
+  delete self;
+}
+
+//  QHash<QGraphicsItem *, QPointF>: QHash<QGraphicsItem *, QPointF>()
+extern "C" Q_DECL_EXPORT
+QHash<QGraphicsItem *, QPointF> *ritual_map_make_QHash_QGraphicsItem_ptr_QPointF() {
+  return new QHash<QGraphicsItem *, QPointF>();
+}
+
+//  QHash<QGraphicsItem *, QPointF>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QGraphicsItem_ptr_QPointF(
+    QHash<QGraphicsItem *, QPointF> *self,
+    QGraphicsItem *key,
+    const QPointF *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QGraphicsItem *, QPointF>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QGraphicsItem_ptr_QPointF(
+    const QHash<QGraphicsItem *, QPointF> *self) {
+  return self->size();
+}
+
+//  QHash<QGraphicsItem *, QPointF>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_map_key_QHash_QGraphicsItem_ptr_QPointF(
+    const QHash<QGraphicsItem *, QPointF> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QGraphicsItem *, QPointF>: the value at a place
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_map_value_QHash_QGraphicsItem_ptr_QPointF(
+    const QHash<QGraphicsItem *, QPointF> *self,
+    long long index) {
+  return new QPointF(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QGraphicsItem *, QPointF>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QGraphicsItem_ptr_QPointF(
+    const QHash<QGraphicsItem *, QPointF> *self,
+    QGraphicsItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QGraphicsItem *, QPointF>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_map_get_QHash_QGraphicsItem_ptr_QPointF(
+    const QHash<QGraphicsItem *, QPointF> *self,
+    QGraphicsItem *key) {
+  return new QPointF(self->value(key));
+}
+
+//  QHash<QGraphicsItem *, QPointF>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QGraphicsItem_ptr_QPointF(
+    QHash<QGraphicsItem *, QPointF> *self) {
+  delete self;
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: QMultiMap<QGraphicsItem *,
+//      QGraphicsItem *>()
+extern "C" Q_DECL_EXPORT
+QMultiMap<QGraphicsItem *, QGraphicsItem *> *ritual_map_make_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr() {
+  return new QMultiMap<QGraphicsItem *, QGraphicsItem *>();
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: insert(const Key &key, const
+//      T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr(
+    QMultiMap<QGraphicsItem *, QGraphicsItem *> *self,
+    QGraphicsItem *key,
+    QGraphicsItem *value) {
+  self->insert(key, value);
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr(
+    const QMultiMap<QGraphicsItem *, QGraphicsItem *> *self) {
+  return self->size();
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_map_key_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr(
+    const QMultiMap<QGraphicsItem *, QGraphicsItem *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_map_value_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr(
+    const QMultiMap<QGraphicsItem *, QGraphicsItem *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr(
+    const QMultiMap<QGraphicsItem *, QGraphicsItem *> *self,
+    QGraphicsItem *key) {
+  return self->contains(key);
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_map_get_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr(
+    const QMultiMap<QGraphicsItem *, QGraphicsItem *> *self,
+    QGraphicsItem *key) {
+  return self->value(key);
+}
+
+//  QMultiMap<QGraphicsItem *, QGraphicsItem *>: ~QMultiMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr(
+    QMultiMap<QGraphicsItem *, QGraphicsItem *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

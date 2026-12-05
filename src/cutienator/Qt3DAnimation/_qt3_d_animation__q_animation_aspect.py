@@ -128,7 +128,8 @@ class QAnimationAspect(Qt3DCore.QAbstractAspect):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation16QAnimationAspect2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,7 +217,8 @@ class QAnimationAspect(Qt3DCore.QAbstractAspect):
     self._noteCreation(QAnimationAspect, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation16QAnimationAspectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(WAIT['Qt3DAnimation.QAnimationAspectPrivate'], QObject)
   @overload(WAIT['Qt3DAnimation.QAnimationAspectPrivate'], NoneType)
@@ -250,8 +252,9 @@ class QAnimationAspect(Qt3DCore.QAbstractAspect):
     self._noteCreation(QAnimationAspect, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation16QAnimationAspectC1ERNS_23QAnimationAspec'
-        'tPrivateEP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'tPrivateEP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -68,6 +68,15 @@
     "ritual_get_19QQuick3DMorphTarget12m_numAttribs": ["size_t", "address"],
     "ritual_set_19QQuick3DMorphTarget12m_numAttribs": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_list_make_QQuick3DMorphTarget_ptr": ["address"],
+    "ritual_list_add_QQuick3DMorphTarget_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DMorphTarget_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DMorphTarget_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DMorphTarget_ptr": ["nothing", "address"]
   }
 }

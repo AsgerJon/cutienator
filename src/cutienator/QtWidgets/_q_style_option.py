@@ -406,7 +406,8 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
     """
     #  QStyleOption::QStyleOption(int version, int type)
     self._noteCreation(QStyleOption, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QStyleOptionC1Eii', version, type))
+        'QtWidgets', 'ritual_ZN12QStyleOptionC1Eii', version, type,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOption) -> None:
@@ -425,7 +426,8 @@ class QStyleOption(CuteMixin, metaclass=MetaCute):
     """
     #  QStyleOption::QStyleOption(const QStyleOption &other)
     self._noteCreation(QStyleOption, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QStyleOptionC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN12QStyleOptionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

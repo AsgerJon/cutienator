@@ -202,7 +202,8 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
     self._noteCreation(
         QOpcUaX509ExtensionSubjectAlternativeName, lambda: Rituals.callFrom(
             'QtOpcUa',
-            'ritual_ZN41QOpcUaX509ExtensionSubjectAlternativeNameC1Ev'))
+            'ritual_ZN41QOpcUaX509ExtensionSubjectAlternativeNameC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509ExtensionSubjectAlternativeName) -> None:
@@ -230,7 +231,8 @@ class QOpcUaX509ExtensionSubjectAlternativeName(QOpcUaX509Extension):
         QOpcUaX509ExtensionSubjectAlternativeName, lambda: Rituals.callFrom(
             'QtOpcUa',
             'ritual_ZN41QOpcUaX509ExtensionSubjectAlternativeNameC1ERKS_',
-            self._valueOf(rhs)))
+            self._valueOf(rhs),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

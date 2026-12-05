@@ -134,7 +134,8 @@ class QQmlSynchronizer(QObject):
     #  QString QQmlSynchronizer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLabsSynchronizer', 'ritual_ZN16QQmlSynchronizer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,7 +413,8 @@ class QQmlSynchronizer(QObject):
     #  QQmlSynchronizer::QQmlSynchronizer(QObject *parent)
     self._noteCreation(QQmlSynchronizer, lambda: Rituals.callFrom(
         'QtLabsSynchronizer', 'ritual_ZN16QQmlSynchronizerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -101,3 +101,14 @@ void ritual_set_23QBackingStoreRhiSupport13SwapchainData13windowWatcher(
     QObject *value) {
   self->windowWatcher = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QBackingStoreRhiSupport::SwapchainData::~SwapchainData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QBackingStoreRhiSupport13SwapchainDataD1Ev(
+    QBackingStoreRhiSupport::SwapchainData *self) {
+  delete self;
+}

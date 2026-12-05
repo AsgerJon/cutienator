@@ -139,7 +139,8 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
     #  QString QQuickAnchorAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickAnchorAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +306,8 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
     #  QQuickAnchorAnimation::QQuickAnchorAnimation(QObject *parent)
     self._noteCreation(QQuickAnchorAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickAnchorAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

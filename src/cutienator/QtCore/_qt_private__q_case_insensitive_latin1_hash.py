@@ -98,7 +98,8 @@ class QCaseInsensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1Hash10differenceEcc',
-        lhs.encode('latin-1'), rhs.encode('latin-1'))
+        lhs.encode('latin-1'), rhs.encode('latin-1'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,7 +189,8 @@ class QCaseInsensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QCaseInsensitiveLatin1Hash::QCaseInsensitiveLatin1Hash()
     self._noteCreation(QCaseInsensitiveLatin1Hash, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCaseInsensitiveLatin1Hash) -> None:
@@ -212,7 +214,8 @@ class QCaseInsensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     #      const QtPrivate::QCaseInsensitiveLatin1Hash &other)
     self._noteCreation(QCaseInsensitiveLatin1Hash, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate26QCaseInsensitiveLatin1HashC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,17 +241,17 @@ class QCaseInsensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
   def matcher(*__, **_) -> Never:
     """
     Qt's '(lambda at
-    /home/builder/cutienator-build/step1/work/headers/QtCore/qlatin1stringmatcher.h:113:16)
+    /home/builder/cutienator-sample/work/headers/QtCore/qlatin1stringmatcher.h:113:16)
     QtPrivate::QCaseInsensitiveLatin1Hash::matcher(char ch)': takes or gives
     a type that cannot be passed yet: (lambda at
-    /home/builder/cutienator-build/step1/work/headers/QtCore/qlatin1stringmatcher.h:113:16).
+    /home/builder/cutienator-sample/work/headers/QtCore/qlatin1stringmatcher.h:113:16).
     """
     raise NotImplementedError(
         "'QtPrivate.QCaseInsensitiveLatin1Hash.matcher' has no cute "
         "function yet. Qt's '(lambda at "
-        "/home/builder/cutienator-build/step1/work/headers/QtCore/qlatin1str"
-        "ingmatcher.h:113:16) "
+        "/home/builder/cutienator-sample/work/headers/QtCore/qlatin1stringma"
+        "tcher.h:113:16) "
         "QtPrivate::QCaseInsensitiveLatin1Hash::matcher(char ch)': takes or "
         "gives a type that cannot be passed yet: (lambda at "
-        "/home/builder/cutienator-build/step1/work/headers/QtCore/qlatin1str"
-        "ingmatcher.h:113:16).")
+        "/home/builder/cutienator-sample/work/headers/QtCore/qlatin1stringma"
+        "tcher.h:113:16).")

@@ -178,6 +178,12 @@
     ],
     "ritual_drop_Qt3DRender_Render_AbstractRenderer__QSharedPointer_Qt3DRender_Render_RenderBackendResourceAccessor": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render16AbstractRenderer30m_cachedGeneratedShaderGraphes": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16AbstractRenderer30m_cachedGeneratedShaderGraphes": [
+      "nothing", "address", "address"
     ]
   }
 }

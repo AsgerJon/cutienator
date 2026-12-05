@@ -318,8 +318,9 @@ class QPaintedTextureImageDataGenerator(Qt3DRender.QTextureImageDataGenerator):
         QPaintedTextureImageDataGenerator, lambda: Rituals.callFrom(
             'Qt3DRender',
             'ritual_ZN10Qt3DRender33QPaintedTextureImageDataGeneratorC1ERK6'
-            'QImageiN8Qt3DCore7QNodeIdE', self._valueOf(image), gen,
-            self._valueOf(texId)))
+            'QImageiN8Qt3DCore7QNodeIdE',
+            self._valueOf(image), gen, self._valueOf(texId),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

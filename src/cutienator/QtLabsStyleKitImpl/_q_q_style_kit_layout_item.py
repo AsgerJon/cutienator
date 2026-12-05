@@ -706,7 +706,7 @@ class QQStyleKitLayoutItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQStyleKitLayoutItem *>': the list of QQStyleKitLayoutItem,
 #  which 'QList[QQStyleKitLayoutItem]' gives. It is made here, so that there
 #  is one as soon as there can be a QQStyleKitLayoutItem.
-QList.createKind(
+QList.createSpecialization(
     QQStyleKitLayoutItem, 'address',
     make='ritual_list_make_QQStyleKitLayoutItem_ptr',
     add='ritual_list_add_QQStyleKitLayoutItem_ptr',

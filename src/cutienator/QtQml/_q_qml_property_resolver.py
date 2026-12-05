@@ -314,7 +314,8 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlPropertyResolver, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlPropertyResolverC1ERKN17QQmlPropertyCache8ConstPtrE',
-        self._valueOf(cache)))
+        self._valueOf(cache),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyResolver) -> None:
@@ -337,7 +338,8 @@ class QQmlPropertyResolver(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlPropertyResolver, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlPropertyResolverC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

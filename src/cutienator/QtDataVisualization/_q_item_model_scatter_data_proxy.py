@@ -140,7 +140,8 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
     return Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN26QItemModelScatterDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -828,8 +829,9 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
     self._noteCreation(QItemModelScatterDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN26QItemModelScatterDataProxyC1EP18QAbstractItemModelP7QOb'
-        'ject', self._addressOf(itemModel),
-        self._addressOf(parent, 'QObject')))
+        'ject',
+        self._addressOf(itemModel), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -855,7 +857,8 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
     self._noteCreation(QItemModelScatterDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN26QItemModelScatterDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModel, str, str, str)
   @overload(NoneType, str, str, str)
@@ -907,8 +910,10 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
     self._noteCreation(QItemModelScatterDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN26QItemModelScatterDataProxyC1EP18QAbstractItemModelRK7QS'
-        'tringS4_S4_P7QObject', self._addressOf(itemModel), xPosRole,
-        yPosRole, zPosRole, self._addressOf(parent, 'QObject')))
+        'tringS4_S4_P7QObject',
+        self._addressOf(itemModel), xPosRole, yPosRole, zPosRole,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModel, str, str, str, str)
   @overload(NoneType, str, str, str, str)
@@ -965,9 +970,10 @@ class QItemModelScatterDataProxy(QScatterDataProxy):
     self._noteCreation(QItemModelScatterDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN26QItemModelScatterDataProxyC1EP18QAbstractItemModelRK7QS'
-        'tringS4_S4_S4_P7QObject', self._addressOf(itemModel), xPosRole,
-        yPosRole, zPosRole, rotationRole,
-        self._addressOf(parent, 'QObject')))
+        'tringS4_S4_S4_P7QObject',
+        self._addressOf(itemModel), xPosRole, yPosRole, zPosRole,
+        rotationRole, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -242,7 +242,9 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlIRLoader, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlIRLoaderC1EPKN3QV412CompiledData4UnitEPN5QmlIR8Docu'
-        'mentE', self._addressOf(unit), self._addressOf(output)))
+        'mentE',
+        self._addressOf(unit), self._addressOf(output),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlIRLoader) -> None:
@@ -261,7 +263,8 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlIRLoader::QQmlIRLoader(const QQmlIRLoader &other)
     self._noteCreation(QQmlIRLoader, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlIRLoaderC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN12QQmlIRLoaderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -146,7 +146,8 @@ class QVirtualKeyboardTrace(QObject):
     #  QString QVirtualKeyboardTrace::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtVirtualKeyboard', 'ritual_ZN21QVirtualKeyboardTrace2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,7 +507,8 @@ class QVirtualKeyboardTrace(QObject):
     #  QVirtualKeyboardTrace::QVirtualKeyboardTrace(QObject *parent)
     self._noteCreation(QVirtualKeyboardTrace, lambda: Rituals.callFrom(
         'QtVirtualKeyboard', 'ritual_ZN21QVirtualKeyboardTraceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -718,7 +720,7 @@ class QVirtualKeyboardTrace(QObject):
 #  Qt's 'QList<QVirtualKeyboardTrace *>': the list of QVirtualKeyboardTrace,
 #  which 'QList[QVirtualKeyboardTrace]' gives. It is made here, so that there
 #  is one as soon as there can be a QVirtualKeyboardTrace.
-QList.createKind(
+QList.createSpecialization(
     QVirtualKeyboardTrace, 'address',
     make='ritual_list_make_QVirtualKeyboardTrace_ptr',
     add='ritual_list_add_QVirtualKeyboardTrace_ptr',

@@ -1307,3 +1307,89 @@ void ritual_set_16QHttp2Connection25m_waitingForClientPreface(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(http)
+
+//  reads the data member QSet<quint32> QHttp2Connection::m_blockedStreams
+extern "C" Q_DECL_EXPORT
+QSet<unsigned int> *ritual_get_16QHttp2Connection16m_blockedStreams(
+    QHttp2Connection *self) {
+  return &self->m_blockedStreams;
+}
+
+//  writes the data member QSet<quint32> QHttp2Connection::m_blockedStreams
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection16m_blockedStreams(
+    QHttp2Connection *self,
+    const QSet<unsigned int> *value) {
+  self->m_blockedStreams = *value;
+}
+
+//  reads the data member QHash<QUrl, quint32>
+//      QHttp2Connection::m_promisedStreams
+extern "C" Q_DECL_EXPORT
+QHash<QUrl, unsigned int> *ritual_get_16QHttp2Connection17m_promisedStreams(
+    QHttp2Connection *self) {
+  return &self->m_promisedStreams;
+}
+
+//  writes the data member QHash<QUrl, quint32>
+//      QHttp2Connection::m_promisedStreams
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection17m_promisedStreams(
+    QHttp2Connection *self,
+    const QHash<QUrl, unsigned int> *value) {
+  self->m_promisedStreams = *value;
+}
+
+//  reads the data member std::optional<QByteArray>
+//      QHttp2Connection::m_lastPingSignature
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QHttp2Connection19m_lastPingSignature(
+    QHttp2Connection *self) {
+  return [](std::optional<QByteArray> given) -> QByteArray * {
+    return given ? new QByteArray(std::move(*given)) : nullptr;
+  }(self->m_lastPingSignature);
+}
+
+//  writes the data member std::optional<QByteArray>
+//      QHttp2Connection::m_lastPingSignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection19m_lastPingSignature(
+    QHttp2Connection *self,
+    const QByteArray *value) {
+  self->m_lastPingSignature = value ? std::optional<QByteArray>(*value) : std::optional<QByteArray>();
+}
+
+//  reads the data member std::optional<quint32>
+//      QHttp2Connection::m_lastGoAwayLastStreamID
+extern "C" Q_DECL_EXPORT
+unsigned long long *ritual_get_16QHttp2Connection24m_lastGoAwayLastStreamID(
+    QHttp2Connection *self) {
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint32> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(self->m_lastGoAwayLastStreamID);
+}
+
+//  writes the data member std::optional<quint32>
+//      QHttp2Connection::m_lastGoAwayLastStreamID
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHttp2Connection24m_lastGoAwayLastStreamID(
+    QHttp2Connection *self,
+    const unsigned long long *value) {
+  self->m_lastGoAwayLastStreamID = value ? std::optional<quint32>(static_cast<quint32>(*value)) : std::optional<quint32>();
+}
+
+#endif  // QT_CONFIG(http)

@@ -290,7 +290,9 @@ class IssueLocationWithContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(IssueLocationWithContext, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN24IssueLocationWithContextC1E11QStringViewRKN6QQmlJS14Sou'
-        'rceLocationE', code, self._valueOf(location)))
+        'rceLocationE',
+        code, self._valueOf(location),
+    ))
 
   @overload(THIS)
   def __init__(self, other: IssueLocationWithContext) -> None:
@@ -313,7 +315,8 @@ class IssueLocationWithContext(CuteMixin, metaclass=MetaCute):
     #      IssueLocationWithContext &other)
     self._noteCreation(IssueLocationWithContext, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN24IssueLocationWithContextC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -252,7 +252,8 @@ class Pragma(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Pragma::Pragma()
     self._noteCreation(Pragma, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR6PragmaC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR6PragmaC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Pragma) -> None:
@@ -271,7 +272,8 @@ class Pragma(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Pragma::Pragma(const QmlIR::Pragma &other)
     self._noteCreation(Pragma, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR6PragmaC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR6PragmaC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,7 +299,7 @@ class Pragma(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QmlIR::Pragma *>': the list of QmlIR::Pragma, which
 #  'QList[Pragma]' gives. It is made here, so that there is one as soon as
 #  there can be a QmlIR::Pragma.
-QList.createKind(
+QList.createSpecialization(
     Pragma, 'address',
     make='ritual_list_make_QmlIR__Pragma_ptr',
     add='ritual_list_add_QmlIR__Pragma_ptr',

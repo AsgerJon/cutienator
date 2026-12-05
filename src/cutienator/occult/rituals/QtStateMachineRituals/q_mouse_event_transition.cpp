@@ -405,3 +405,73 @@ void ritual_own_ZN21QMouseEventTransition12onTransitionEP6QEvent(
 }
 
 #endif  // QT_CONFIG(qeventtransition)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qeventtransition)
+
+//  void *QMouseEventTransition::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN21QMouseEventTransition11qt_metacastEPKc(
+    QMouseEventTransition *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QMouseEventTransition::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN21QMouseEventTransition11qt_metacallEN11QMetaObject4CallEiPPv(
+    QMouseEventTransition *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QBindable<Qt::MouseButton> QMouseEventTransition::bindableButton()
+extern "C" Q_DECL_EXPORT
+QBindable<Qt::MouseButton> *ritual_ZN21QMouseEventTransition14bindableButtonEv(
+    QMouseEventTransition *self) {
+  return new QBindable<Qt::MouseButton>(self->bindableButton());
+}
+
+//  QBindable<Qt::KeyboardModifiers>
+//      QMouseEventTransition::bindableModifierMask()
+extern "C" Q_DECL_EXPORT
+QBindable<Qt::KeyboardModifiers> *ritual_ZN21QMouseEventTransition20bindableModifierMaskEv(
+    QMouseEventTransition *self) {
+  return new QBindable<Qt::KeyboardModifiers>(self->bindableModifierMask());
+}
+
+//  QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
+extern "C" Q_DECL_EXPORT
+QMouseEventTransitionPrivate *ritual_ZN21QMouseEventTransition6d_funcEv(
+    QMouseEventTransition *self) {
+  return self->d_func();
+}
+
+//  const QMouseEventTransitionPrivate *QMouseEventTransition::d_func() const
+extern "C" Q_DECL_EXPORT
+const QMouseEventTransitionPrivate *ritual_ZNK21QMouseEventTransition6d_funcEv(
+    const QMouseEventTransition *self) {
+  return self->d_func();
+}
+
+//  a QBindable<Qt::MouseButton> a ritual of QMouseEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QMouseEventTransition__QBindable_Qt_MouseButton(
+    QBindable<Qt::MouseButton> *self) {
+  delete self;
+}
+
+//  a QBindable<Qt::KeyboardModifiers> a ritual of QMouseEventTransition gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QMouseEventTransition__QBindable_Qt_KeyboardModifiers(
+    QBindable<Qt::KeyboardModifiers> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qeventtransition)

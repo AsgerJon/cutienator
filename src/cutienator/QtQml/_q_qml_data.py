@@ -287,7 +287,8 @@ class QQmlData(QAbstractDeclarativeData):
       """
       #  QQmlData::DeferredData::DeferredData()
       self._noteCreation(QQmlData.DeferredData, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN8QQmlData12DeferredDataC1Ev'))
+          'QtQml', 'ritual_ZN8QQmlData12DeferredDataC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,7 +314,7 @@ class QQmlData(QAbstractDeclarativeData):
   #  QQmlData::DeferredData, which 'QList[DeferredData]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQmlData::DeferredData.
-  QList.createKind(
+  QList.createSpecialization(
       DeferredData, 'address',
       make='ritual_list_make_QQmlData__DeferredData_ptr',
       add='ritual_list_add_QQmlData__DeferredData_ptr',
@@ -366,7 +367,8 @@ class QQmlData(QAbstractDeclarativeData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN8QQmlData9destroyedEP24QAbstractDeclarativeDataP7QObject',
-        CuteMixin._addressOf(d), CuteMixin._addressOf(o, 'QObject'))
+        CuteMixin._addressOf(d), CuteMixin._addressOf(o, 'QObject'),
+    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -433,8 +435,10 @@ class QQmlData(QAbstractDeclarativeData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN8QQmlData13signalEmittedEP24QAbstractDeclarativeDataP7QOb'
-        'jectiPPv', CuteMixin._addressOf(a0),
-        CuteMixin._addressOf(object, 'QObject'), index, a[0])
+        'jectiPPv',
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(object, 'QObject'),
+        index, a[0],
+    )
 
   @staticmethod
   @overload(QAbstractDeclarativeData, QObject, int)
@@ -471,8 +475,9 @@ class QQmlData(QAbstractDeclarativeData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN8QQmlData9receiversEP24QAbstractDeclarativeDataPK7QObject'
-        'i', CuteMixin._addressOf(d), CuteMixin._addressOf(a1, 'QObject'),
-        index)
+        'i',
+        CuteMixin._addressOf(d), CuteMixin._addressOf(a1, 'QObject'), index,
+    )
 
   @staticmethod
   @overload(QAbstractDeclarativeData, QObject, int)
@@ -509,8 +514,9 @@ class QQmlData(QAbstractDeclarativeData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN8QQmlData17isSignalConnectedEP24QAbstractDeclarativeDataP'
-        'K7QObjecti', CuteMixin._addressOf(d),
-        CuteMixin._addressOf(a1, 'QObject'), index)
+        'K7QObjecti',
+        CuteMixin._addressOf(d), CuteMixin._addressOf(a1, 'QObject'), index,
+    )
 
   @staticmethod
   @overload(QQmlNotifierEndpoint, QObject, int, QQmlEngine)
@@ -572,7 +578,8 @@ class QQmlData(QAbstractDeclarativeData):
         'ctiP10QQmlEngineb',
         CuteMixin._addressOf(endPoint, 'QQmlNotifierEndpoint'),
         CuteMixin._addressOf(source, 'QObject'), sourceSignal,
-        CuteMixin._addressOf(engine), doNotify)
+        CuteMixin._addressOf(engine), doNotify,
+    )
 
   @staticmethod
   @overload(QObjectPrivate, bool)
@@ -606,7 +613,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  QQmlData *QQmlData::get(QObjectPrivate *priv, bool create)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData3getEP14QObjectPrivateb',
-        CuteMixin._addressOf(priv, 'QObjectPrivate'), create)
+        CuteMixin._addressOf(priv, 'QObjectPrivate'), create,
+    )
     return QQmlData._cuteAt(address)
 
   @staticmethod
@@ -635,7 +643,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  QQmlData *QQmlData::get(const QObjectPrivate *priv)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData3getEPK14QObjectPrivate',
-        CuteMixin._addressOf(priv, 'QObjectPrivate'))
+        CuteMixin._addressOf(priv, 'QObjectPrivate'),
+    )
     return QQmlData._cuteAt(address)
 
   @staticmethod
@@ -666,7 +675,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  QQmlData *QQmlData::get(QObject *object, bool create)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData3getEP7QObjectb',
-        CuteMixin._addressOf(object, 'QObject'), create)
+        CuteMixin._addressOf(object, 'QObject'), create,
+    )
     return QQmlData._cuteAt(address)
 
   @staticmethod
@@ -694,7 +704,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  QQmlData *QQmlData::get(const QObject *object)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData3getEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQmlData._cuteAt(address)
 
   @staticmethod
@@ -719,7 +730,8 @@ class QQmlData(QAbstractDeclarativeData):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN8QQmlData32keepAliveDuringGarbageCollectionEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -740,7 +752,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  bool QQmlData::wasDeleted(const QObject *a0)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData10wasDeletedEPK7QObject',
-        CuteMixin._addressOf(a0, 'QObject'))
+        CuteMixin._addressOf(a0, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObjectPrivate)
@@ -760,7 +773,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  bool QQmlData::wasDeleted(const QObjectPrivate *a0)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData10wasDeletedEPK14QObjectPrivate',
-        CuteMixin._addressOf(a0, 'QObjectPrivate'))
+        CuteMixin._addressOf(a0, 'QObjectPrivate'),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -781,7 +795,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  void QQmlData::markAsDeleted(QObject *a0)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData13markAsDeletedEP7QObject',
-        CuteMixin._addressOf(o, 'QObject'))
+        CuteMixin._addressOf(o, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -802,7 +817,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  void QQmlData::setQueuedForDeletion(QObject *a0)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData20setQueuedForDeletionEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject, int)
@@ -827,7 +843,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  void QQmlData::flushPendingBinding(QObject *object, int coreIndex)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData19flushPendingBindingEP7QObjecti',
-        CuteMixin._addressOf(object, 'QObject'), coreIndex)
+        CuteMixin._addressOf(object, 'QObject'), coreIndex,
+    )
 
   @overload(int)
   def flushPendingBinding(self, coreIndex: int) -> None:
@@ -877,7 +894,8 @@ class QQmlData(QAbstractDeclarativeData):
     #      *object)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData19ensurePropertyCacheEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   @staticmethod
@@ -896,7 +914,8 @@ class QQmlData(QAbstractDeclarativeData):
     """
     #  uint QQmlData::offsetForBit(int bit)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlData12offsetForBitEi', bit)
+        'QtQml', 'ritual_ZN8QQmlData12offsetForBitEi', bit,
+    )
 
   @staticmethod
   @overload(int)
@@ -914,7 +933,8 @@ class QQmlData(QAbstractDeclarativeData):
     """
     #  BindingBitsType QQmlData::bitFlagForBit(int bit)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlData13bitFlagForBitEi', bit)
+        'QtQml', 'ritual_ZN8QQmlData13bitFlagForBitEi', bit,
+    )
 
   @staticmethod
   @overload(QObjectPrivate)
@@ -942,7 +962,8 @@ class QQmlData(QAbstractDeclarativeData):
     #  QQmlData *QQmlData::createQQmlData(QObjectPrivate *priv)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData14createQQmlDataEP14QObjectPrivate',
-        CuteMixin._addressOf(priv, 'QObjectPrivate'))
+        CuteMixin._addressOf(priv, 'QObjectPrivate'),
+    )
     return QQmlData._cuteAt(address)
 
   @staticmethod
@@ -975,7 +996,8 @@ class QQmlData(QAbstractDeclarativeData):
     #      *object)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QQmlData19createPropertyCacheEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1800,7 +1822,8 @@ class QQmlData(QAbstractDeclarativeData):
     """
     #  QQmlData::QQmlData(Ownership ownership)
     self._noteCreation(QQmlData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlDataC1ENS_9OwnershipE', ownership.value))
+        'QtQml', 'ritual_ZN8QQmlDataC1ENS_9OwnershipE', ownership.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

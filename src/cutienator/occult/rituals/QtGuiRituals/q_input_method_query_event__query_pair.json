@@ -29,6 +29,7 @@
     ],
     "ritual_list_drop_QInputMethodQueryEvent__QueryPair": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN22QInputMethodQueryEvent9QueryPairD1Ev": ["nothing", "address"]
   }
 }

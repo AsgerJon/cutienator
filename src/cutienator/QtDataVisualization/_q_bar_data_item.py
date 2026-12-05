@@ -259,7 +259,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItem::QBarDataItem()
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Ev',
+    ))
 
   @overload(float)
   def __init__(self, value: float) -> None:
@@ -277,7 +278,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItem::QBarDataItem(float value)
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Ef', value))
+        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Ef', value,
+    ))
 
   @overload(float, float)
   def __init__(self, value: float, angle: float) -> None:
@@ -298,7 +300,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItem::QBarDataItem(float value, float angle)
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Eff', value, angle))
+        'QtDataVisualization', 'ritual_ZN12QBarDataItemC1Eff', value, angle,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBarDataItem) -> None:
@@ -318,7 +321,8 @@ class QBarDataItem(CuteMixin, metaclass=MetaCute):
     #  QBarDataItem::QBarDataItem(const QBarDataItem &other)
     self._noteCreation(QBarDataItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN12QBarDataItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

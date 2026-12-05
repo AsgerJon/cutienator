@@ -113,8 +113,10 @@ class BooleanCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411BooleanCtor24virtualCallAsConstructorEPKNS_14Functi'
-        'onObjectEPKNS_5ValueEiS6_', CuteMixin._addressOf(that),
-        CuteMixin._addressOf(argv), argc, CuteMixin._addressOf(newTarget))
+        'onObjectEPKNS_5ValueEiS6_',
+        CuteMixin._addressOf(that), CuteMixin._addressOf(argv), argc,
+        CuteMixin._addressOf(newTarget),
+    )
 
   @staticmethod
   @overload(QV4.FunctionObject, QV4.Value, QV4.Value, int)
@@ -161,8 +163,10 @@ class BooleanCtor(QV4.FunctionObject):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411BooleanCtor11virtualCallEPKNS_14FunctionObjectEPKNS'
-        '_5ValueES6_i', CuteMixin._addressOf(f),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        '_5ValueES6_i',
+        CuteMixin._addressOf(f), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

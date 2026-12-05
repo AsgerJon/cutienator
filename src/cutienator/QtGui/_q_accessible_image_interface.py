@@ -187,7 +187,8 @@ class QAccessibleImageInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleImageInterface::QAccessibleImageInterface()
     self._noteCreation(QAccessibleImageInterface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QAccessibleImageInterfaceC1Ev'))
+        'QtGui', 'ritual_ZN25QAccessibleImageInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

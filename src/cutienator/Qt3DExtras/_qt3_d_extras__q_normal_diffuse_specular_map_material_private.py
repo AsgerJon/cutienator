@@ -1123,7 +1123,8 @@ class QNormalDiffuseSpecularMapMaterialPrivate(Qt3DRender.QMaterialPrivate):
         QNormalDiffuseSpecularMapMaterialPrivate, lambda: Rituals.callFrom(
             'Qt3DExtras',
             'ritual_ZN10Qt3DExtras40QNormalDiffuseSpecularMapMaterialPrivat'
-            'eC1Ev'))
+            'eC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -49,6 +49,9 @@
     ],
     "ritual_set_30QBackingStoreDefaultCompositor11PerQuadData14lastUsedFilter": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN30QBackingStoreDefaultCompositor11PerQuadDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

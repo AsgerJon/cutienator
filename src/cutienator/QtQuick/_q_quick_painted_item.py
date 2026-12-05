@@ -176,7 +176,8 @@ class QQuickPaintedItem(QQuickItem):
     #  QString QQuickPaintedItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickPaintedItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -691,7 +692,8 @@ class QQuickPaintedItem(QQuickItem):
     #  QQuickPaintedItem::QQuickPaintedItem(QQuickItem *parent)
     self._noteCreation(QQuickPaintedItem, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickPaintedItemC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuickPaintedItemPrivate)
   @overload(QQuickPaintedItemPrivate, QQuickItem)
@@ -725,7 +727,9 @@ class QQuickPaintedItem(QQuickItem):
     self._noteCreation(QQuickPaintedItem, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN17QQuickPaintedItemC1ER24QQuickPaintedItemPrivateP10QQuic'
-        'kItem', self._addressOf(dd), self._addressOf(parent)))
+        'kItem',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

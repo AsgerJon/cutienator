@@ -144,7 +144,8 @@ class QQuickProfilerSceneGraphData(QQmlProfilerDefinitions):
     #  QQuickProfilerSceneGraphData::QQuickProfilerSceneGraphData()
     self._noteCreation(
         QQuickProfilerSceneGraphData, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN28QQuickProfilerSceneGraphDataC1Ev'))
+            'QtQuick', 'ritual_ZN28QQuickProfilerSceneGraphDataC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuickProfilerSceneGraphData) -> None:
@@ -168,7 +169,8 @@ class QQuickProfilerSceneGraphData(QQmlProfilerDefinitions):
     self._noteCreation(
         QQuickProfilerSceneGraphData, lambda: Rituals.callFrom(
             'QtQuick', 'ritual_ZN28QQuickProfilerSceneGraphDataC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

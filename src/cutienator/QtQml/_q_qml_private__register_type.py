@@ -778,7 +778,8 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlPrivate::RegisterType::RegisterType()
     self._noteCreation(RegisterType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlPrivate12RegisterTypeC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlPrivate12RegisterTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RegisterType) -> None:
@@ -801,7 +802,8 @@ class RegisterType(CuteMixin, metaclass=MetaCute):
     #      QQmlPrivate::RegisterType &other)
     self._noteCreation(RegisterType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlPrivate12RegisterTypeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -165,7 +165,8 @@ class QQuick3DDebugSettings(QObject):
     #  QString QQuick3DDebugSettings::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN21QQuick3DDebugSettings2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -926,7 +927,8 @@ class QQuick3DDebugSettings(QObject):
     #  QQuick3DDebugSettings::QQuick3DDebugSettings(QObject *parent)
     self._noteCreation(QQuick3DDebugSettings, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN21QQuick3DDebugSettingsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

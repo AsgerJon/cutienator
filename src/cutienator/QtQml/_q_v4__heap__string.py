@@ -107,7 +107,8 @@ class String(QV4.Heap.StringOrSymbol):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap6String11markObjectsEPNS0_4BaseEPNS_9MarkStackE',
-        CuteMixin._addressOf(that), CuteMixin._addressOf(markStack))
+        CuteMixin._addressOf(that), CuteMixin._addressOf(markStack),
+    )
 
   @staticmethod
   @overload(THIS, QChar)
@@ -135,7 +136,8 @@ class String(QV4.Heap.StringOrSymbol):
     #  void QV4::Heap::String::append(const String *data, QChar *ch)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap6String6appendEPKS1_P5QChar',
-        CuteMixin._addressOf(data), CuteMixin._addressOf(ch))
+        CuteMixin._addressOf(data), CuteMixin._addressOf(ch),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

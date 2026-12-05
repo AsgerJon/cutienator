@@ -310,7 +310,8 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelayedError::QQmlDelayedError()
     self._noteCreation(QQmlDelayedError, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlDelayedErrorC1Ev'))
+        'QtQml', 'ritual_ZN16QQmlDelayedErrorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlDelayedError) -> None:
@@ -330,7 +331,8 @@ class QQmlDelayedError(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlDelayedError::QQmlDelayedError(const QQmlDelayedError &other)
     self._noteCreation(QQmlDelayedError, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlDelayedErrorC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN16QQmlDelayedErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

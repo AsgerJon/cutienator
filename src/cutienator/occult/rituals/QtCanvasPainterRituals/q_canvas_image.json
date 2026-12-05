@@ -32,6 +32,42 @@
     "ritual_list_add_QCanvasImage": ["nothing", "address", "address"],
     "ritual_list_size_QCanvasImage": ["long long", "address"],
     "ritual_list_at_QCanvasImage": ["address", "address", "long long"],
-    "ritual_list_drop_QCanvasImage": ["nothing", "address"]
+    "ritual_list_drop_QCanvasImage": ["nothing", "address"],
+    "ritual_map_make_QHash_qint64_QCanvasImage": ["address"],
+    "ritual_map_put_QHash_qint64_QCanvasImage": [
+      "nothing", "address", "long long", "address"
+    ],
+    "ritual_map_size_QHash_qint64_QCanvasImage": ["long long", "address"],
+    "ritual_map_key_QHash_qint64_QCanvasImage": [
+      "long long", "address", "long long"
+    ],
+    "ritual_map_value_QHash_qint64_QCanvasImage": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_qint64_QCanvasImage": [
+      "bool", "address", "long long"
+    ],
+    "ritual_map_get_QHash_qint64_QCanvasImage": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_drop_QHash_qint64_QCanvasImage": ["nothing", "address"],
+    "ritual_map_make_QHash_quint64_QCanvasImage": ["address"],
+    "ritual_map_put_QHash_quint64_QCanvasImage": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_map_size_QHash_quint64_QCanvasImage": ["long long", "address"],
+    "ritual_map_key_QHash_quint64_QCanvasImage": [
+      "unsigned long long", "address", "long long"
+    ],
+    "ritual_map_value_QHash_quint64_QCanvasImage": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_quint64_QCanvasImage": [
+      "bool", "address", "unsigned long long"
+    ],
+    "ritual_map_get_QHash_quint64_QCanvasImage": [
+      "address", "address", "unsigned long long"
+    ],
+    "ritual_map_drop_QHash_quint64_QCanvasImage": ["nothing", "address"]
   }
 }

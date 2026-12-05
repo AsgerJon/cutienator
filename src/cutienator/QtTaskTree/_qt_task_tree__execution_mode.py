@@ -131,7 +131,8 @@ class ExecutionMode(QtTaskTree.GroupItem):
     """
     #  QtTaskTree::ExecutionMode::ExecutionMode(int limit)
     self._noteCreation(ExecutionMode, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree13ExecutionModeC1Ei', limit))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree13ExecutionModeC1Ei', limit,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ExecutionMode) -> None:
@@ -154,7 +155,8 @@ class ExecutionMode(QtTaskTree.GroupItem):
     #      QtTaskTree::ExecutionMode &other)
     self._noteCreation(ExecutionMode, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree13ExecutionModeC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

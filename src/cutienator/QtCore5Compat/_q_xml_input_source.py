@@ -264,7 +264,8 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlInputSource::QXmlInputSource()
     self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1Ev'))
+        'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1Ev',
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -287,7 +288,8 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     #  QXmlInputSource::QXmlInputSource(QIODevice *dev)
     self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1EP9QIODevice',
-        self._addressOf(dev)))
+        self._addressOf(dev),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QXmlInputSource) -> None:
@@ -308,7 +310,8 @@ class QXmlInputSource(CuteMixin, metaclass=MetaCute):
     #  QXmlInputSource::QXmlInputSource(const QXmlInputSource &other)
     self._noteCreation(QXmlInputSource, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN15QXmlInputSourceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

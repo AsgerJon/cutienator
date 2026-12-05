@@ -722,7 +722,7 @@ class TestCuteCuteMixin(BaseTest):
     list, or a list of Python the kind takes, handed back by its
     address, kept; anything else refused."""
     from cutienator.QtCore import QList, QSet, QStringList
-    find = CuteMixin._findListKind
+    find = CuteMixin._findListSpecialization
     self.assertIs(find('QList|text'), QStringList)
     self.assertIs(find('QList|number:quint32'), QList['quint32'])
     self.assertIs(find('QList|number:int'), QList[int])
@@ -755,17 +755,17 @@ class TestCuteCuteMixin(BaseTest):
     the kind takes, handed back by its address; anything else
     refused."""
     from cutienator.QtCore import QHash, QMap
-    patcher = mock.patch.object(QMap, '__map_kinds__', dict())
+    patcher = mock.patch.object(QMap, '__map_specializations__', dict())
     patcher.start()
     self.addCleanup(patcher.stop)
-    kind = QMap.createKind(
+    kind = QMap.createSpecialization(
         str, _Value, 'value',
         **{role: 'map_%s' % role for role in (
             'make', 'put', 'size', 'key', 'value', 'has', 'get', 'drop')})
     where = 'QMap|str|QtFake:Value'
-    self.assertIs(CuteMixin._findMapKind(where), kind)
+    self.assertIs(CuteMixin._findMapSpecialization(where), kind)
     with self.assertRaises(TypeError):
-      CuteMixin._findMapKind('QHash|int|QtFake:Value')
+      CuteMixin._findMapSpecialization('QHash|int|QtFake:Value')
     self.assertIs(QHash, CuteMixin._findNamed('QtCore:QHash'))
     made = kind()
     with mock.patch.object(kind, '_cuteAt', return_value=made):

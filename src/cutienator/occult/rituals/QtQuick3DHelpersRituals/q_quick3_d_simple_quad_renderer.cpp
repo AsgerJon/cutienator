@@ -235,3 +235,17 @@ void ritual_set_26QQuick3DSimpleQuadRenderer8m_source(
     QQuick3DTexture *value) {
   self->m_source = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSSGRenderGraphObject
+//      *QQuick3DSimpleQuadRenderer::updateSpatialNode(QSSGRenderGraphObject
+//      *node)
+extern "C" Q_DECL_EXPORT
+QSSGRenderGraphObject *ritual_ZN26QQuick3DSimpleQuadRenderer17updateSpatialNodeEP21QSSGRenderGraphObject(
+    QQuick3DSimpleQuadRenderer *self,
+    QSSGRenderGraphObject *node) {
+  return self->updateSpatialNode(node);
+}

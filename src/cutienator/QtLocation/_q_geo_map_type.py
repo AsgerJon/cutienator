@@ -325,7 +325,8 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QGeoMapType &lhs, const QGeoMapType &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK11QGeoMapTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -354,7 +355,8 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QGeoMapType &lhs, const QGeoMapType &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK11QGeoMapTypeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -379,7 +381,8 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoMapType::QGeoMapType()
     self._noteCreation(QGeoMapType, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN11QGeoMapTypeC1Ev'))
+        'QtLocation', 'ritual_ZN11QGeoMapTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoMapType) -> None:
@@ -398,7 +401,8 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoMapType::QGeoMapType(const QGeoMapType &other)
     self._noteCreation(QGeoMapType, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN11QGeoMapTypeC1ERKS_', self._valueOf(other)))
+        'QtLocation', 'ritual_ZN11QGeoMapTypeC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(
       MapStyle, str, str, bool, bool, int, QByteArray,
@@ -474,9 +478,11 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGeoMapType, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN11QGeoMapTypeC1ENS_8MapStyleERK7QStringS3_bbiRK10QByteArr'
-        'ayRK22QGeoCameraCapabilitiesRK4QMapIS1_8QVariantE', style.value,
-        name, description, mobile, night, mapId, self._valueOf(pluginName),
-        self._valueOf(cameraCapabilities), self._valueOf(metadata)))
+        'ayRK22QGeoCameraCapabilitiesRK4QMapIS1_8QVariantE',
+        style.value, name, description, mobile, night, mapId,
+        self._valueOf(pluginName), self._valueOf(cameraCapabilities),
+        self._valueOf(metadata),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,7 +527,7 @@ class QGeoMapType(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGeoMapType>': the list of QGeoMapType, which
 #  'QList[QGeoMapType]' gives. It is made here, so that there is one as soon
 #  as there can be a QGeoMapType.
-QList.createKind(
+QList.createSpecialization(
     QGeoMapType, 'value',
     make='ritual_list_make_QGeoMapType',
     add='ritual_list_add_QGeoMapType',

@@ -199,7 +199,8 @@ class QHttpServerRouterRulePrivate(CuteMixin, metaclass=MetaCute):
     #  QHttpServerRouterRulePrivate::QHttpServerRouterRulePrivate()
     self._noteCreation(
         QHttpServerRouterRulePrivate, lambda: Rituals.callFrom(
-            'QtHttpServer', 'ritual_ZN28QHttpServerRouterRulePrivateC1Ev'))
+            'QtHttpServer', 'ritual_ZN28QHttpServerRouterRulePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

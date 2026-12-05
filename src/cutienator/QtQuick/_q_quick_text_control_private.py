@@ -1220,7 +1220,8 @@ class QQuickTextControlPrivate(QObjectPrivate):
     """
     #  QQuickTextControlPrivate::QQuickTextControlPrivate()
     self._noteCreation(QQuickTextControlPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QQuickTextControlPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN24QQuickTextControlPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

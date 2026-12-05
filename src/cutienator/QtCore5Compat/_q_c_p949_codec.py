@@ -84,7 +84,8 @@ class QCP949Codec(QTextCodec):
     """
     #  QByteArray QCP949Codec::_name()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QCP949Codec5_nameEv')
+        'QtCore5Compat', 'ritual_ZN11QCP949Codec5_nameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -103,7 +104,8 @@ class QCP949Codec(QTextCodec):
     """
     #  QList<QByteArray> QCP949Codec::_aliases()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QCP949Codec8_aliasesEv')
+        'QtCore5Compat', 'ritual_ZN11QCP949Codec8_aliasesEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -116,7 +118,8 @@ class QCP949Codec(QTextCodec):
     """
     #  int QCP949Codec::_mibEnum()
     return Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QCP949Codec8_mibEnumEv')
+        'QtCore5Compat', 'ritual_ZN11QCP949Codec8_mibEnumEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +310,8 @@ class QCP949Codec(QTextCodec):
     """
     #  QCP949Codec::QCP949Codec()
     self._noteCreation(QCP949Codec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QCP949CodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN11QCP949CodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

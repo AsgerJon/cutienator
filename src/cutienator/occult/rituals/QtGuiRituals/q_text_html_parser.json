@@ -83,6 +83,15 @@
     ],
     "ritual_ZN15QTextHtmlParser16importStyleSheetERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN15QTextHtmlParser15applyAttributesERK5QListI7QStringE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QTextHtmlParser19externalStyleSheets": [
+      "address", "address"
+    ],
+    "ritual_set_15QTextHtmlParser19externalStyleSheets": [
+      "nothing", "address", "address"
     ]
   }
 }

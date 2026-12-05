@@ -265,7 +265,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       """
       #  QPixmapCache::Key::Key()
       self._noteCreation(QPixmapCache.Key, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN12QPixmapCache3KeyC1Ev'))
+          'QtGui', 'ritual_ZN12QPixmapCache3KeyC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QPixmapCache.Key) -> None:
@@ -285,7 +286,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       #  QPixmapCache::Key::Key(const Key &other)
       self._noteCreation(QPixmapCache.Key, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN12QPixmapCache3KeyC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,7 +523,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       """
       #  QPixmapCache::KeyData::KeyData()
       self._noteCreation(QPixmapCache.KeyData, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN12QPixmapCache7KeyDataC1Ev'))
+          'QtGui', 'ritual_ZN12QPixmapCache7KeyDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QPixmapCache.KeyData) -> None:
@@ -542,7 +545,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
       #  QPixmapCache::KeyData::KeyData(const KeyData &other)
       self._noteCreation(QPixmapCache.KeyData, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN12QPixmapCache7KeyDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -617,8 +621,9 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPixmapCache::find(const QString &key, QPixmap *pixmap)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixmapCache4findERK7QStringP7QPixmap', key,
-        CuteMixin._addressOf(pixmap))
+        'QtGui', 'ritual_ZN12QPixmapCache4findERK7QStringP7QPixmap',
+        key, CuteMixin._addressOf(pixmap),
+    )
 
   @staticmethod
   @overload(Key, QPixmap)
@@ -643,7 +648,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     #  bool QPixmapCache::find(const Key &key, QPixmap *pixmap)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPixmapCache4findERKNS_3KeyEP7QPixmap',
-        CuteMixin._valueOf(key), CuteMixin._addressOf(pixmap))
+        CuteMixin._valueOf(key), CuteMixin._addressOf(pixmap),
+    )
 
   @staticmethod
   @overload(str, QPixmap)
@@ -666,8 +672,9 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     """
     #  bool QPixmapCache::insert(const QString &key, const QPixmap &pixmap)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixmapCache6insertERK7QStringRK7QPixmap', key,
-        CuteMixin._valueOf(pixmap))
+        'QtGui', 'ritual_ZN12QPixmapCache6insertERK7QStringRK7QPixmap',
+        key, CuteMixin._valueOf(pixmap),
+    )
 
   @staticmethod
   @overload(QPixmap)
@@ -694,7 +701,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     #  Key QPixmapCache::insert(const QPixmap &pixmap)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPixmapCache6insertERK7QPixmap',
-        CuteMixin._valueOf(pixmap))
+        CuteMixin._valueOf(pixmap),
+    )
     return QPixmapCache.Key._cuteOwning(address)
 
   @staticmethod
@@ -720,7 +728,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     #  bool QPixmapCache::replace(const Key &key, const QPixmap &pixmap)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPixmapCache7replaceERKNS_3KeyERK7QPixmap',
-        CuteMixin._valueOf(key), CuteMixin._valueOf(pixmap))
+        CuteMixin._valueOf(key), CuteMixin._valueOf(pixmap),
+    )
 
   @staticmethod
   @overload(str)
@@ -738,7 +747,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     """
     #  void QPixmapCache::remove(const QString &key)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixmapCache6removeERK7QString', key)
+        'QtGui', 'ritual_ZN12QPixmapCache6removeERK7QString', key,
+    )
 
   @staticmethod
   @overload(Key)
@@ -758,7 +768,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     #  void QPixmapCache::remove(const Key &key)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN12QPixmapCache6removeERKNS_3KeyE',
-        CuteMixin._valueOf(key))
+        CuteMixin._valueOf(key),
+    )
 
   @staticmethod
   def clear() -> None:
@@ -831,7 +842,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapCache::QPixmapCache()
     self._noteCreation(QPixmapCache, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixmapCacheC1Ev'))
+        'QtGui', 'ritual_ZN12QPixmapCacheC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPixmapCache) -> None:
@@ -850,7 +862,8 @@ class QPixmapCache(CuteMixin, metaclass=MetaCute):
     """
     #  QPixmapCache::QPixmapCache(const QPixmapCache &other)
     self._noteCreation(QPixmapCache, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QPixmapCacheC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QPixmapCacheC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

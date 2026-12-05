@@ -91,7 +91,8 @@ class QQuickThemePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN18QQuickThemePrivate3getEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
     return QQuickThemePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,7 +143,8 @@ class QQuickThemePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickThemePrivate::QQuickThemePrivate()
     self._noteCreation(QQuickThemePrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN18QQuickThemePrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN18QQuickThemePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

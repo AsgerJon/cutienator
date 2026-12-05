@@ -165,7 +165,8 @@ class QFlag(CuteMixin, metaclass=MetaCute):
     """
     #  QFlag::QFlag(int value)
     self._noteCreation(QFlag, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QFlagC1Ei', value))
+        'QtCore', 'ritual_ZN5QFlagC1Ei', value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFlag) -> None:
@@ -183,7 +184,8 @@ class QFlag(CuteMixin, metaclass=MetaCute):
     """
     #  QFlag::QFlag(const QFlag &other)
     self._noteCreation(QFlag, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QFlagC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN5QFlagC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

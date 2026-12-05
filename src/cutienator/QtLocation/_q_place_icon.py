@@ -287,7 +287,8 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QPlaceIcon &lhs, const QPlaceIcon &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK10QPlaceIconS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -316,7 +317,8 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QPlaceIcon &lhs, const QPlaceIcon &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK10QPlaceIconS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -341,7 +343,8 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceIcon::QPlaceIcon()
     self._noteCreation(QPlaceIcon, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN10QPlaceIconC1Ev'))
+        'QtLocation', 'ritual_ZN10QPlaceIconC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceIcon) -> None:
@@ -360,7 +363,8 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceIcon::QPlaceIcon(const QPlaceIcon &other)
     self._noteCreation(QPlaceIcon, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN10QPlaceIconC1ERKS_', self._valueOf(other)))
+        'QtLocation', 'ritual_ZN10QPlaceIconC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,7 +409,7 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPlaceIcon>': the list of QPlaceIcon, which
 #  'QList[QPlaceIcon]' gives. It is made here, so that there is one as soon
 #  as there can be a QPlaceIcon.
-QList.createKind(
+QList.createSpecialization(
     QPlaceIcon, 'value',
     make='ritual_list_make_QPlaceIcon',
     add='ritual_list_add_QPlaceIcon',

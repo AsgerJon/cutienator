@@ -133,7 +133,8 @@ class QTorusGeometryForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QTorusGeometryForeign::QTorusGeometryForeign()
     self._noteCreation(QTorusGeometryForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickExtras', 'ritual_ZN21QTorusGeometryForeignC1Ev'))
+        'Qt3DQuickExtras', 'ritual_ZN21QTorusGeometryForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTorusGeometryForeign) -> None:
@@ -156,7 +157,8 @@ class QTorusGeometryForeign(CuteMixin, metaclass=MetaCute):
     #      QTorusGeometryForeign &other)
     self._noteCreation(QTorusGeometryForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras', 'ritual_ZN21QTorusGeometryForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

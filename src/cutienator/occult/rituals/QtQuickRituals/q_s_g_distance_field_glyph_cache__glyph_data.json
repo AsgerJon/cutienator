@@ -35,6 +35,9 @@
     ],
     "ritual_set_26QSGDistanceFieldGlyphCache9GlyphData3ref": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

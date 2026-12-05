@@ -185,7 +185,9 @@ class QEditorFormBuilder(qdesigner_internal.QSimpleResource):
     self._noteCreation(QEditorFormBuilder, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18QEditorFormBuilderC1EP28QDesignerFo'
-        'rmEditorInterface', self._addressOf(core)))
+        'rmEditorInterface',
+        self._addressOf(core),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

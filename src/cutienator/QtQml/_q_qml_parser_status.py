@@ -152,7 +152,8 @@ class QQmlParserStatus(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlParserStatus::QQmlParserStatus()
     self._noteCreation(QQmlParserStatus, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlParserStatusC1Ev'))
+        'QtQml', 'ritual_ZN16QQmlParserStatusC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

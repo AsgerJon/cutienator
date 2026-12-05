@@ -187,7 +187,8 @@ class QNmeaReader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNmeaReader, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN11QNmeaReaderC1EP30QNmeaPositionInfoSourcePrivate',
-        self._addressOf(sourcePrivate)))
+        self._addressOf(sourcePrivate),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

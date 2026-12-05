@@ -351,7 +351,8 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QRayCasterHit::QRayCasterHit()
     self._noteCreation(QRayCasterHit, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender13QRayCasterHitC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender13QRayCasterHitC1Ev',
+    ))
 
   @overload(
       HitType, WAIT['Qt3DCore.QNodeId'], float, QVector3D, QVector3D, int,
@@ -419,9 +420,11 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRayCasterHit, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QRayCasterHitC1ENS0_7HitTypeEN8Qt3DCore7QNo'
-        'deIdEfRK9QVector3DS6_jjjj', type.value, self._valueOf(id), distance,
+        'deIdEfRK9QVector3DS6_jjjj',
+        type.value, self._valueOf(id), distance,
         self._valueOf(localIntersect), self._valueOf(worldIntersect),
-        primitiveIndex, v1, v2, v3))
+        primitiveIndex, v1, v2, v3,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRayCasterHit) -> None:
@@ -443,7 +446,8 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::QRayCasterHit::QRayCasterHit(const QRayCasterHit &other)
     self._noteCreation(QRayCasterHit, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QRayCasterHitC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,7 +492,7 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::QRayCasterHit, which 'QList[QRayCasterHit]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DRender::QRayCasterHit.
-QList.createKind(
+QList.createSpecialization(
     QRayCasterHit, 'value',
     make='ritual_list_make_Qt3DRender__QRayCasterHit',
     add='ritual_list_add_Qt3DRender__QRayCasterHit',

@@ -139,6 +139,10 @@
     ],
     "ritual_set_17QDBusPlatformMenu20m_containingMenuItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17QDBusPlatformMenu12m_itemsByTag": ["address", "address"],
+    "ritual_set_17QDBusPlatformMenu12m_itemsByTag": [
+      "nothing", "address", "address"
     ]
   }
 }

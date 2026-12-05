@@ -173,6 +173,18 @@
     ],
     "ritual_set_24QQmlDelegateModelPrivate20m_waitingToFetchMore": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN24QQmlDelegateModelPrivate15emitInitPackageEP18QQDMIncubationTaskP13QQuickPackage": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN24QQmlDelegateModelPrivate21emitDestroyingPackageEP13QQuickPackage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN24QQmlDelegateModelPrivate13itemsInsertedERK5QListIN18QQmlListCompositor6InsertEEP15QVarLengthArrayIS0_IN13QQmlChangeSet6ChangeEELx11EEP5QHashIiS0_IP21QQmlDelegateModelItemEE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN24QQmlDelegateModelPrivate15setInitialStateEP18QQDMIncubationTaskP7QObject": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

@@ -52,12 +52,13 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuick3DPropertyChangedTracker that has a ritual and
-  that Python can call so far, 3 names in all: 'addPropertyWatcher',
-  'markTrackedPropertyDirty', 'createOrUpdateTrackedProperty'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QQuick3DPropertyChangedTracker that
-  Python can read are attributes, 4 in all: 'm_owner', 'm_superClassName',
-  'm_propertyList', 'm_extracted'; see the section 'NAMESPACE'.
+  that Python can call so far, 4 names in all: 'extractProperties',
+  'addPropertyWatcher', 'markTrackedPropertyDirty',
+  'createOrUpdateTrackedProperty'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuick3DPropertyChangedTracker that Python can read are attributes, 4
+  in all: 'm_owner', 'm_superClassName', 'm_propertyList', 'm_extracted'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +66,6 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuick3DPropertyChangedTracker::~QQuick3DPropertyChangedTracker()':
     the destructor: Python never removes a C++
     QQuick3DPropertyChangedTracker.
-  - Qt's 'QList<UniformProperty>
-    QQuick3DPropertyChangedTracker::extractProperties()': gives a type Python
-    has no way to take yet.
 
   What has no ritual
   ------------------
@@ -86,8 +84,8 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQuick3DPropertyChangedTracker.
   - Each name of Qt's QQuick3DPropertyChangedTracker that has no cute
-    function yet, '__init__', 'extractProperties', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DPropertyChangedTracker, each a class
@@ -289,7 +287,8 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.callFrom(
               'QtQuick3D',
-              'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1Ev'))
+              'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -318,7 +317,8 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
           QQuick3DPropertyChangedTracker.Tracked, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN30QQuick3DPropertyChangedTracker7TrackedC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -577,6 +577,29 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def extractProperties(self) -> QList[QSSGBaseTypeProperty]:
+    """
+    Calls Qt's 'QList<UniformProperty>
+    QQuick3DPropertyChangedTracker::extractProperties()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dpropertychangedtracker.html
+
+    Returns
+    -------
+
+    QList[QSSGBaseTypeProperty]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<UniformProperty>
+    #      QQuick3DPropertyChangedTracker::extractProperties()
+    address = self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_ZN30QQuick3DPropertyChangedTracker17extractPropertiesEv',
+    )
+    from ..QtQuick3DUtils import QSSGBaseTypeProperty
+    return QList[QSSGBaseTypeProperty]._cuteOwning(address)
+
   @overload(QMetaProperty, DirtyPropertyHint)
   @overload(QMetaProperty, DirtyPropertyHint, QQuick3DObject)
   @overload(QMetaProperty, DirtyPropertyHint, NoneType)
@@ -690,16 +713,3 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
       return None
     from ..QtQuick3DUtils import QSSGBaseTypeProperty
     return QSSGBaseTypeProperty._cuteOwning(address)
-
-  @staticmethod
-  def extractProperties(*__, **_) -> Never:
-    """
-    Qt's 'QList<UniformProperty>
-    QQuick3DPropertyChangedTracker::extractProperties()': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DPropertyChangedTracker.extractProperties' has no cute "
-        "function yet. Qt's 'QList<UniformProperty> "
-        "QQuick3DPropertyChangedTracker::extractProperties()': gives a type "
-        "Python has no way to take yet.")

@@ -195,7 +195,8 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::ScopedValue::ScopedValue(const ScopedValue &a0)
     self._noteCreation(ScopedValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV411ScopedValueC1ERKS0_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN3QV411ScopedValueC1ERKS0_', self._valueOf(a0),
+    ))
 
   @overload(WAIT['QV4.Scope'])
   def __init__(self, scope: QV4.Scope) -> None:
@@ -215,7 +216,8 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
     #  QV4::ScopedValue::ScopedValue(const Scope &scope)
     self._noteCreation(ScopedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeE',
-        self._addressOf(scope)))
+        self._addressOf(scope),
+    ))
 
   @overload(WAIT['QV4.Scope'], WAIT['QV4.Value'])
   def __init__(self, scope: QV4.Scope, v: QV4.Value) -> None:
@@ -239,7 +241,8 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
     #  QV4::ScopedValue::ScopedValue(const Scope &scope, const Value &v)
     self._noteCreation(ScopedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeERKNS_5ValueE',
-        self._addressOf(scope), self._valueOf(v)))
+        self._addressOf(scope), self._valueOf(v),
+    ))
 
   @overload(WAIT['QV4.Scope'], WAIT['QV4.Heap.Base'])
   @overload(WAIT['QV4.Scope'], NoneType)
@@ -264,7 +267,8 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
     #  QV4::ScopedValue::ScopedValue(const Scope &scope, Heap::Base *o)
     self._noteCreation(ScopedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeEPNS_4Heap4BaseE',
-        self._addressOf(scope), self._addressOf(o)))
+        self._addressOf(scope), self._addressOf(o),
+    ))
 
   @overload(WAIT['QV4.Scope'], WAIT['QV4.Managed'])
   def __init__(self, scope: QV4.Scope, m: Optional[QV4.Managed]) -> None:
@@ -288,7 +292,8 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
     #  QV4::ScopedValue::ScopedValue(const Scope &scope, Managed *m)
     self._noteCreation(ScopedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeEPNS_7ManagedE',
-        self._addressOf(scope), self._addressOf(m)))
+        self._addressOf(scope), self._addressOf(m),
+    ))
 
   @overload(WAIT['QV4.Scope'], int)
   def __init__(self, scope: QV4.Scope, v: int) -> None:
@@ -312,7 +317,8 @@ class ScopedValue(CuteMixin, metaclass=MetaCute):
     #      &v)
     self._noteCreation(ScopedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV411ScopedValueC1ERKNS_5ScopeERKy',
-        self._addressOf(scope), v))
+        self._addressOf(scope), v,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -644,7 +644,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
       """
       #  QQuickGraphsBars::BarModel::BarModel()
       self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.callFrom(
-          'QtGraphs', 'ritual_ZN16QQuickGraphsBars8BarModelC1Ev'))
+          'QtGraphs', 'ritual_ZN16QQuickGraphsBars8BarModelC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsBars.BarModel) -> None:
@@ -667,7 +668,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
       #      QQuickGraphsBars::BarModel &other)
       self._noteCreation(QQuickGraphsBars.BarModel, lambda: Rituals.callFrom(
           'QtGraphs', 'ritual_ZN16QQuickGraphsBars8BarModelC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -693,7 +695,7 @@ class QQuickGraphsBars(QQuickGraphsItem):
   #  QQuickGraphsBars::BarModel, which 'QList[BarModel]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQuickGraphsBars::BarModel.
-  QList.createKind(
+  QList.createSpecialization(
       BarModel, 'address',
       make='ritual_list_make_QQuickGraphsBars__BarModel_ptr',
       add='ritual_list_add_QQuickGraphsBars__BarModel_ptr',
@@ -880,7 +882,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
       #  QQuickGraphsBars::ChangeItem::ChangeItem()
       self._noteCreation(
           QQuickGraphsBars.ChangeItem, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN16QQuickGraphsBars10ChangeItemC1Ev'))
+              'QtGraphs', 'ritual_ZN16QQuickGraphsBars10ChangeItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsBars.ChangeItem) -> None:
@@ -905,7 +908,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
       self._noteCreation(
           QQuickGraphsBars.ChangeItem, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN16QQuickGraphsBars10ChangeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -931,7 +935,7 @@ class QQuickGraphsBars(QQuickGraphsItem):
   #  QQuickGraphsBars::ChangeItem, which 'QList[ChangeItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQuickGraphsBars::ChangeItem.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeItem, 'value',
       make='ritual_list_make_QQuickGraphsBars__ChangeItem',
       add='ritual_list_add_QQuickGraphsBars__ChangeItem',
@@ -1111,7 +1115,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
       #  QQuickGraphsBars::ChangeRow::ChangeRow()
       self._noteCreation(
           QQuickGraphsBars.ChangeRow, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN16QQuickGraphsBars9ChangeRowC1Ev'))
+              'QtGraphs', 'ritual_ZN16QQuickGraphsBars9ChangeRowC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsBars.ChangeRow) -> None:
@@ -1135,7 +1140,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
       self._noteCreation(
           QQuickGraphsBars.ChangeRow, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN16QQuickGraphsBars9ChangeRowC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1161,7 +1167,7 @@ class QQuickGraphsBars(QQuickGraphsItem):
   #  QQuickGraphsBars::ChangeRow, which 'QList[ChangeRow]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQuickGraphsBars::ChangeRow.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeRow, 'value',
       make='ritual_list_make_QQuickGraphsBars__ChangeRow',
       add='ritual_list_add_QQuickGraphsBars__ChangeRow',
@@ -1214,7 +1220,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  QString QQuickGraphsBars::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QQuickGraphsBars2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QBar3DSeries)
@@ -1250,7 +1257,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsBars16appendSeriesFuncEP16QQmlListPropertyI'
-        '12QBar3DSeriesEPS1_', list, CuteMixin._addressOf(series))
+        '12QBar3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
 
   @staticmethod
   @overload(int)
@@ -1277,7 +1286,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
     return Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsBars15countSeriesFuncEP16QQmlListPropertyI1'
-        '2QBar3DSeriesE', list)
+        '2QBar3DSeriesE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1317,7 +1328,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
     address = Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsBars12atSeriesFuncEP16QQmlListPropertyI12QB'
-        'ar3DSeriesEx', list, index)
+        'ar3DSeriesEx',
+        list, index,
+    )
     from . import QBar3DSeries
     return QBar3DSeries._cuteAt(address)
 
@@ -1345,7 +1358,9 @@ class QQuickGraphsBars(QQuickGraphsItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN16QQuickGraphsBars15clearSeriesFuncEP16QQmlListPropertyI1'
-        '2QBar3DSeriesE', list)
+        '2QBar3DSeriesE',
+        list,
+    )
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -1364,7 +1379,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  QPoint QQuickGraphsBars::invalidSelectionPosition()
     address = Rituals.callFrom(
         'QtGraphs',
-        'ritual_ZN16QQuickGraphsBars24invalidSelectionPositionEv')
+        'ritual_ZN16QQuickGraphsBars24invalidSelectionPositionEv',
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -3516,7 +3532,8 @@ class QQuickGraphsBars(QQuickGraphsItem):
     #  QQuickGraphsBars::QQuickGraphsBars(QQuickItem *parent)
     self._noteCreation(QQuickGraphsBars, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QQuickGraphsBarsC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

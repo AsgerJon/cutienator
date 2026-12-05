@@ -438,8 +438,9 @@ class QRemoteObjectSourceBase(QObject):
           QRemoteObjectSourceBase.Private, lambda: Rituals.callFrom(
               'QtRemoteObjects',
               'ritual_ZN23QRemoteObjectSourceBase7PrivateC1EP21QRemoteObjec'
-              'tSourceIoP23QRemoteObjectRootSource', self._addressOf(io),
-              self._addressOf(root)))
+              'tSourceIoP23QRemoteObjectRootSource',
+              self._addressOf(io), self._addressOf(root),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QRemoteObjectSourceBase.Private) -> None:
@@ -465,7 +466,8 @@ class QRemoteObjectSourceBase(QObject):
           QRemoteObjectSourceBase.Private, lambda: Rituals.callFrom(
               'QtRemoteObjects',
               'ritual_ZN23QRemoteObjectSourceBase7PrivateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -939,10 +941,10 @@ class QRemoteObjectSourceBase(QObject):
         "'qtro_is_cloned_method'.")
 
 
-#  Qt's 'QMap<QString, QRemoteObjectSourceBase *>': the QMap from text to
-#  QRemoteObjectSourceBase, which 'QMap[str, QRemoteObjectSourceBase]' gives.
-#  It is completed here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<QString, QRemoteObjectSourceBase *>', which 'QMap[str,
+#  QRemoteObjectSourceBase]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QMap.createSpecialization(
     str, QRemoteObjectSourceBase, 'address',
     make='ritual_map_make_QMap_QString_QRemoteObjectSourceBase_ptr',
     put='ritual_map_put_QMap_QString_QRemoteObjectSourceBase_ptr',

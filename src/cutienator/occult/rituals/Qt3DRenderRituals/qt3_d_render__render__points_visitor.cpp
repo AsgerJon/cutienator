@@ -327,3 +327,36 @@ Qt3DRender::Render::PointsVisitor *ritual_ZN10Qt3DRender6Render13PointsVisitorC1
     Qt3DRender::Render::NodeManagers *manager) {
   return new CuteQt3DRender_Render_PointsVisitor(manager);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DRender::Render::PointsVisitor::apply(const Qt3DCore::QEntity
+//      *entity)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render13PointsVisitor5applyEPKN8Qt3DCore7QEntityE(
+    Qt3DRender::Render::PointsVisitor *self,
+    const Qt3DCore::QEntity *entity) {
+  self->apply(entity);
+}
+
+//  void Qt3DRender::Render::PointsVisitor::apply(const GeometryRenderer
+//      *renderer, const Qt3DCore::QNodeId id)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render13PointsVisitor5applyEPKNS0_16GeometryRendererEN8Qt3DCore7QNodeIdE(
+    Qt3DRender::Render::PointsVisitor *self,
+    const Qt3DRender::Render::GeometryRenderer *renderer,
+    const Qt3DCore::QNodeId *id) {
+  self->apply(renderer, *id);
+}
+
+//  void Qt3DRender::Render::PointsVisitor::apply(const PickingProxy *proxy,
+//      const Qt3DCore::QNodeId id)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render13PointsVisitor5applyEPKNS0_12PickingProxyEN8Qt3DCore7QNodeIdE(
+    Qt3DRender::Render::PointsVisitor *self,
+    const Qt3DRender::Render::PickingProxy *proxy,
+    const Qt3DCore::QNodeId *id) {
+  self->apply(proxy, *id);
+}

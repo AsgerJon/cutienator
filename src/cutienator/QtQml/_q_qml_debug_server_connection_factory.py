@@ -126,7 +126,8 @@ class QQmlDebugServerConnectionFactory(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN32QQmlDebugServerConnectionFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,7 +220,8 @@ class QQmlDebugServerConnectionFactory(QObject):
     #  QQmlDebugServerConnectionFactory::QQmlDebugServerConnectionFactory()
     self._noteCreation(
         QQmlDebugServerConnectionFactory, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN32QQmlDebugServerConnectionFactoryC1Ev'))
+            'QtQml', 'ritual_ZN32QQmlDebugServerConnectionFactoryC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

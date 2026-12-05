@@ -125,7 +125,8 @@ class Scene3DSGMaterialShader(QSGMaterialShader):
     #  Qt3DRender::Scene3DSGMaterialShader::Scene3DSGMaterialShader()
     self._noteCreation(Scene3DSGMaterialShader, lambda: Rituals.callFrom(
         'Qt3DQuickScene3D',
-        'ritual_ZN10Qt3DRender23Scene3DSGMaterialShaderC1Ev'))
+        'ritual_ZN10Qt3DRender23Scene3DSGMaterialShaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

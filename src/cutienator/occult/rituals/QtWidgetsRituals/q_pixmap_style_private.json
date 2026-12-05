@@ -19,6 +19,14 @@
     "ritual_take_QPixmapStylePrivate": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN19QPixmapStylePrivateC1Ev": ["address"]
+    "ritual_ZN19QPixmapStylePrivateC1Ev": ["address"],
+    "ritual_get_19QPixmapStylePrivate11descriptors": ["address", "address"],
+    "ritual_set_19QPixmapStylePrivate11descriptors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPixmapStylePrivate7pixmaps": ["address", "address"],
+    "ritual_set_19QPixmapStylePrivate7pixmaps": [
+      "nothing", "address", "address"
+    ]
   }
 }

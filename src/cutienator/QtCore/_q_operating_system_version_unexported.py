@@ -147,7 +147,8 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
     self._noteCreation(
         QOperatingSystemVersionUnexported, lambda: Rituals.callFrom(
             'QtCore', 'ritual_ZN33QOperatingSystemVersionUnexportedC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   @overload(QOperatingSystemVersionBase)
   def __init__(self, other: QOperatingSystemVersionBase) -> None:
@@ -173,7 +174,9 @@ class QOperatingSystemVersionUnexported(QOperatingSystemVersionBase):
         QOperatingSystemVersionUnexported, lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN33QOperatingSystemVersionUnexportedC1E27QOperatingSys'
-            'temVersionBase', self._valueOf(other)))
+            'temVersionBase',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

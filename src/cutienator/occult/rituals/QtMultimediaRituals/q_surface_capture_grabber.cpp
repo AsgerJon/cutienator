@@ -480,3 +480,29 @@ void ritual_set_22QSurfaceCaptureGrabber6m_rate(
     qreal value) {
   self->m_rate = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<QPlatformSurfaceCapture::Error>
+//      QSurfaceCaptureGrabber::m_prevError
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_22QSurfaceCaptureGrabber11m_prevError(
+    QSurfaceCaptureGrabber *self) {
+  static thread_local long long held;
+  return [](const std::optional<QPlatformSurfaceCapture::Error> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_prevError);
+}
+
+//  writes the data member std::optional<QPlatformSurfaceCapture::Error>
+//      QSurfaceCaptureGrabber::m_prevError
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSurfaceCaptureGrabber11m_prevError(
+    QSurfaceCaptureGrabber *self,
+    const long long *value) {
+  self->m_prevError = value ? std::optional<QPlatformSurfaceCapture::Error>(static_cast<QPlatformSurfaceCapture::Error>(*value)) : std::optional<QPlatformSurfaceCapture::Error>();
+}

@@ -321,7 +321,8 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
     #  QQuickItemKeyFilter::QQuickItemKeyFilter(QQuickItem *a0)
     self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickItemKeyFilterC1EP10QQuickItem',
-        self._addressOf(item)))
+        self._addressOf(item),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickItemKeyFilter) -> None:
@@ -344,7 +345,8 @@ class QQuickItemKeyFilter(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickItemKeyFilter, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickItemKeyFilterC1ERKS_',
-        self._valueOf(other, 'QQuickItemKeyFilter')))
+        self._valueOf(other, 'QQuickItemKeyFilter'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

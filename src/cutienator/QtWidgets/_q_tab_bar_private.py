@@ -889,7 +889,8 @@ class QTabBarPrivate(QWidgetPrivate):
       #  QTabBarPrivate::Tab::Tab(const QIcon &ico, const QString &txt)
       self._noteCreation(QTabBarPrivate.Tab, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN14QTabBarPrivate3TabC1ERK5QIconRK7QString',
-          self._valueOf(ico), txt))
+          self._valueOf(ico), txt,
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -945,7 +946,7 @@ class QTabBarPrivate(QWidgetPrivate):
   #  Qt's 'QList<QTabBarPrivate::Tab *>': the list of QTabBarPrivate::Tab,
   #  which 'QList[Tab]' gives. It is made here, so that there is one as soon
   #  as there can be a QTabBarPrivate::Tab.
-  QList.createKind(
+  QList.createSpecialization(
       Tab, 'address',
       make='ritual_list_make_QTabBarPrivate__Tab_ptr',
       add='ritual_list_add_QTabBarPrivate__Tab_ptr',
@@ -995,8 +996,10 @@ class QTabBarPrivate(QWidgetPrivate):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN14QTabBarPrivate19initStyleBaseOptionEP22QStyleOptionTabB'
-        'arBaseP7QTabBar5QSize', CuteMixin._addressOf(optTabBase),
-        CuteMixin._addressOf(tabbar), CuteMixin._valueOf(size))
+        'arBaseP7QTabBar5QSize',
+        CuteMixin._addressOf(optTabBase), CuteMixin._addressOf(tabbar),
+        CuteMixin._valueOf(size),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2018,7 +2021,8 @@ class QTabBarPrivate(QWidgetPrivate):
     """
     #  QTabBarPrivate::QTabBarPrivate()
     self._noteCreation(QTabBarPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN14QTabBarPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN14QTabBarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

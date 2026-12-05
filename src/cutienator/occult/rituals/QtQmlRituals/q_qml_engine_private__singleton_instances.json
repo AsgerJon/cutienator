@@ -11,6 +11,9 @@
     "ritual_ZN17QQmlEnginePrivate18SingletonInstances5clearEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev": ["address"]
+    "ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev": ["address"],
+    "ritual_ZN17QQmlEnginePrivate18SingletonInstancesD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

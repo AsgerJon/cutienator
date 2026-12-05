@@ -289,7 +289,8 @@ class QClearBuffersPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QClearBuffersPrivate::QClearBuffersPrivate()
     self._noteCreation(QClearBuffersPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender20QClearBuffersPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender20QClearBuffersPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

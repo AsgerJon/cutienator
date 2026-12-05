@@ -501,7 +501,8 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
         QGraphicsItemEffectSourcePrivate, lambda: Rituals.callFrom(
             'QtWidgets',
             'ritual_ZN32QGraphicsItemEffectSourcePrivateC1EP13QGraphicsItem',
-            self._addressOf(i, 'QGraphicsItem')))
+            self._addressOf(i, 'QGraphicsItem'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

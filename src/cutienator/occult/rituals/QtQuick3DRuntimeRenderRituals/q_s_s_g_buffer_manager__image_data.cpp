@@ -65,3 +65,29 @@ void ritual_set_17QSSGBufferManager9ImageData7version(
     uint32_t value) {
   self->version = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderlayer_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QSSGRenderLayer *, uint32_t>
+//      QSSGBufferManager::ImageData::usageCounts
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRenderLayer *, unsigned int> *ritual_get_17QSSGBufferManager9ImageData11usageCounts(
+    QSSGBufferManager::ImageData *self) {
+  return &self->usageCounts;
+}
+
+//  writes the data member QHash<QSSGRenderLayer *, uint32_t>
+//      QSSGBufferManager::ImageData::usageCounts
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSSGBufferManager9ImageData11usageCounts(
+    QSSGBufferManager::ImageData *self,
+    const QHash<QSSGRenderLayer *, unsigned int> *value) {
+  self->usageCounts = *value;
+}

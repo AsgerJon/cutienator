@@ -341,7 +341,8 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
       self._noteCreation(
           QSGSoftwareThreadedRenderLoop.WindowData, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataC1Ev'))
+              'ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -370,7 +371,8 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
           QSGSoftwareThreadedRenderLoop.WindowData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,7 +398,7 @@ class QSGSoftwareThreadedRenderLoop(QSGRenderLoop):
   #  QSGSoftwareThreadedRenderLoop::WindowData, which 'QList[WindowData]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QSGSoftwareThreadedRenderLoop::WindowData.
-  QList.createKind(
+  QList.createSpecialization(
       WindowData, 'value',
       make='ritual_list_make_QSGSoftwareThreadedRenderLoop__WindowData',
       add='ritual_list_add_QSGSoftwareThreadedRenderLoop__WindowData',

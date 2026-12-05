@@ -164,7 +164,8 @@ class QSSGShaderKeySpecularModel(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderKeySpecularModel, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGShaderKeySpecularModelC1EPKc',
-        self._bytesOf(inName)))
+        self._bytesOf(inName),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeySpecularModel) -> None:
@@ -188,7 +189,8 @@ class QSSGShaderKeySpecularModel(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderKeySpecularModel, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN26QSSGShaderKeySpecularModelC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

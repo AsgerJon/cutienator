@@ -586,3 +586,41 @@ void ritual_set_19QNfcTagType4NdefFsm10m_ndefData(
 }
 
 #endif  // QT_CONFIG(pcsclite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(pcsclite)
+
+//  reads the data member State QNfcTagType4NdefFsm::m_currentState
+extern "C" Q_DECL_EXPORT
+QNfcTagType4NdefFsm::State ritual_get_19QNfcTagType4NdefFsm14m_currentState(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_currentState;
+}
+
+//  writes the data member State QNfcTagType4NdefFsm::m_currentState
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm14m_currentState(
+    QNfcTagType4NdefFsm *self,
+    QNfcTagType4NdefFsm::State value) {
+  self->m_currentState = value;
+}
+
+//  reads the data member State QNfcTagType4NdefFsm::m_targetState
+extern "C" Q_DECL_EXPORT
+QNfcTagType4NdefFsm::State ritual_get_19QNfcTagType4NdefFsm13m_targetState(
+    QNfcTagType4NdefFsm *self) {
+  return self->m_targetState;
+}
+
+//  writes the data member State QNfcTagType4NdefFsm::m_targetState
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QNfcTagType4NdefFsm13m_targetState(
+    QNfcTagType4NdefFsm *self,
+    QNfcTagType4NdefFsm::State value) {
+  self->m_targetState = value;
+}
+
+#endif  // QT_CONFIG(pcsclite)

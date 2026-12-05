@@ -25,6 +25,12 @@
     "ritual_get_17QAmbisonicDecoder13reverbFactors": ["address", "address"],
     "ritual_set_17QAmbisonicDecoder13reverbFactors": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17QAmbisonicDecoder13processBufferE5QSpanIPKfLm18446744073709551615EES0_IfLm18446744073709551615EE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN17QAmbisonicDecoder23processBufferWithReverbE5QSpanIPKfLm18446744073709551615EES0_IS2_Lm2EES0_IfLm18446744073709551615EE": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

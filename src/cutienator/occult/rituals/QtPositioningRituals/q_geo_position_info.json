@@ -76,6 +76,28 @@
     ],
     "ritual_ZN16QGeoPositionInfo12dataStreamInER11QDataStreamRNS_9AttributeE": [
       "address", "address", "address"
+    ],
+    "ritual_map_make_QHash_QGeoPositionInfo__Attribute_qreal": ["address"],
+    "ritual_map_put_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "nothing", "address", "int", "double"
+    ],
+    "ritual_map_size_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "double", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "double", "address", "int"
+    ],
+    "ritual_map_drop_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "nothing", "address"
     ]
   }
 }

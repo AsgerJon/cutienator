@@ -141,7 +141,9 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN28QQuickContext2DCommandBuffer7makePenERKN15QQuickContext'
-        '2D5StateE', CuteMixin._valueOf(state))
+        '2D5StateE',
+        CuteMixin._valueOf(state),
+    )
     from ..QtGui import QPen
     return QPen._cuteOwning(address)
 
@@ -1219,7 +1221,8 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
     #  QQuickContext2DCommandBuffer::QQuickContext2DCommandBuffer()
     self._noteCreation(
         QQuickContext2DCommandBuffer, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN28QQuickContext2DCommandBufferC1Ev'))
+            'QtQuick', 'ritual_ZN28QQuickContext2DCommandBufferC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

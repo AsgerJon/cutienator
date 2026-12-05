@@ -124,7 +124,8 @@ class QAxisSetting(Qt3DCore.QNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput12QAxisSetting2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +320,8 @@ class QAxisSetting(Qt3DCore.QNode):
     self._noteCreation(QAxisSetting, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput12QAxisSettingC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +431,7 @@ class QAxisSetting(Qt3DCore.QNode):
 #  Qt3DInput::QAxisSetting, which 'QList[QAxisSetting]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  Qt3DInput::QAxisSetting.
-QList.createKind(
+QList.createSpecialization(
     QAxisSetting, 'address',
     make='ritual_list_make_Qt3DInput__QAxisSetting_ptr',
     add='ritual_list_add_Qt3DInput__QAxisSetting_ptr',

@@ -175,7 +175,8 @@ class CallbackJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DLogic::Logic::CallbackJob::CallbackJob()
     self._noteCreation(CallbackJob, lambda: Rituals.callFrom(
-        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic11CallbackJobC1Ev'))
+        'Qt3DLogic', 'ritual_ZN9Qt3DLogic5Logic11CallbackJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

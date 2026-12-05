@@ -311,3 +311,21 @@ const QMetaObject *ritual_method_list_QDBusInterface() {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_DBUS)
+
+//  int QDBusInterface::qt_metacall(QMetaObject::Call a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN14QDBusInterface11qt_metacallEN11QMetaObject4CallEiPPv(
+    QDBusInterface *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // !defined(QT_NO_DBUS)

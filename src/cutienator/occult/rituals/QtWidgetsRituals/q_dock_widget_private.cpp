@@ -634,3 +634,28 @@ void ritual_set_18QDockWidgetPrivate7resizer(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+
+//  void QDockWidgetPrivate::updateButtons()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QDockWidgetPrivate13updateButtonsEv(
+    QDockWidgetPrivate *self) {
+  self->updateButtons();
+}
+
+//  bool QDockWidgetPrivate::mouseDoubleClickEvent(QMouseEvent *event)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN18QDockWidgetPrivate21mouseDoubleClickEventEP11QMouseEvent(
+    QDockWidgetPrivate *self,
+    QMouseEvent *event) {
+  return self->mouseDoubleClickEvent(event);
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

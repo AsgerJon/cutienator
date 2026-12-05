@@ -54,3 +54,18 @@ void ritual_set_29QQuick3DXrInputManagerPrivate10JointCache9rotations(
 }
 
 #endif  // defined(Q_OS_VISIONOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_VISIONOS)
+
+//  QQuick3DXrInputManagerPrivate::JointCache::~JointCache()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheD1Ev(
+    QQuick3DXrInputManagerPrivate::JointCache *self) {
+  delete self;
+}
+
+#endif  // defined(Q_OS_VISIONOS)

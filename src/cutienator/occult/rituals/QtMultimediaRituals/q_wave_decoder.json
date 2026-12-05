@@ -70,6 +70,9 @@
     "ritual_get_12QWaveDecoder10m_byteSwap": ["bool", "address"],
     "ritual_set_12QWaveDecoder10m_byteSwap": ["nothing", "address", "bool"],
     "ritual_ZN12QWaveDecoder11formatKnownEv": ["nothing", "address"],
-    "ritual_ZN12QWaveDecoder12parsingErrorEv": ["nothing", "address"]
+    "ritual_ZN12QWaveDecoder12parsingErrorEv": ["nothing", "address"],
+    "ritual_ZN12QWaveDecoder11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

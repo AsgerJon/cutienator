@@ -643,7 +643,8 @@ class QSGDistanceFieldTextMaterial(QSGMaterial):
     #  QSGDistanceFieldTextMaterial::QSGDistanceFieldTextMaterial()
     self._noteCreation(
         QSGDistanceFieldTextMaterial, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN28QSGDistanceFieldTextMaterialC1Ev'))
+            'QtQuick', 'ritual_ZN28QSGDistanceFieldTextMaterialC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

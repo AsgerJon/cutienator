@@ -152,7 +152,8 @@ class QColumnViewGripPrivate(QWidgetPrivate):
     """
     #  QColumnViewGripPrivate::QColumnViewGripPrivate()
     self._noteCreation(QColumnViewGripPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QColumnViewGripPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN22QColumnViewGripPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

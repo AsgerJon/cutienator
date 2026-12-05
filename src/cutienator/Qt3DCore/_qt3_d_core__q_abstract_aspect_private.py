@@ -138,7 +138,9 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore22QAbstractAspectPrivate3getEPNS_15QAbstractAspe'
-        'ctE', CuteMixin._addressOf(aspect))
+        'ctE',
+        CuteMixin._addressOf(aspect),
+    )
     return QAbstractAspectPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +506,8 @@ class QAbstractAspectPrivate(QObjectPrivate, Qt3DCore.QAspectJobProviderInterfac
     """
     #  Qt3DCore::QAbstractAspectPrivate::QAbstractAspectPrivate()
     self._noteCreation(QAbstractAspectPrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore22QAbstractAspectPrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore22QAbstractAspectPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

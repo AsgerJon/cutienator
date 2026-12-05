@@ -166,7 +166,8 @@ class QClipBlendValuePrivate(Qt3DAnimation.QAbstractClipBlendNodePrivate):
     #  Qt3DAnimation::QClipBlendValuePrivate::QClipBlendValuePrivate()
     self._noteCreation(QClipBlendValuePrivate, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation22QClipBlendValuePrivateC1Ev'))
+        'ritual_ZN13Qt3DAnimation22QClipBlendValuePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

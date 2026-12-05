@@ -52,10 +52,9 @@ class QOpenGLContextPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QOpenGLContextPrivate that has a ritual and that
-  Python can call so far, 8 names in all: 'q_func', 'adopt',
-  'setCurrentContext', 'maxTextureSize', 'get', 'toggleMakeCurrentTracker',
-  'cleanMakeCurrentTracker', '_q_screenDestroyed'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  Python can call so far, 6 names in all: 'q_func', 'adopt',
+  'setCurrentContext', 'maxTextureSize', 'get', '_q_screenDestroyed'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
   QOpenGLContextPrivate that Python can read are attributes, 20 in all:
   'requestedFormat', 'platformGLContext', 'shareContext', 'shareGroup',
   'screen', 'surface', 'functions', 'extensionNames', 'textureFunctions',
@@ -126,7 +125,9 @@ class QOpenGLContextPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QOpenGLContextPrivate17setCurrentContextEP14QOpenGLCont'
-        'ext', CuteMixin._addressOf(context))
+        'ext',
+        CuteMixin._addressOf(context),
+    )
     from . import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
 
@@ -160,65 +161,9 @@ class QOpenGLContextPrivate(QObjectPrivate):
     #      *context)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN21QOpenGLContextPrivate3getEP14QOpenGLContext',
-        CuteMixin._addressOf(context))
+        CuteMixin._addressOf(context),
+    )
     return QOpenGLContextPrivate._cuteAt(address)
-
-  @staticmethod
-  @overload(QOpenGLContext, bool)
-  @overload(NoneType, bool)
-  def toggleMakeCurrentTracker(
-      context: Optional[QOpenGLContext],
-      value: bool,
-  ) -> bool:
-    """
-    Calls Qt's 'bool
-    QOpenGLContextPrivate::toggleMakeCurrentTracker(QOpenGLContext *context,
-    bool value)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglcontextprivate.html
-
-    Parameters
-    ----------
-
-    context : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    value : bool
-      Passed on as it is.
-    """
-    #  bool QOpenGLContextPrivate::toggleMakeCurrentTracker(QOpenGLContext
-    #      *context, bool value)
-    return Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN21QOpenGLContextPrivate24toggleMakeCurrentTrackerEP14QOpe'
-        'nGLContextb', CuteMixin._addressOf(context), value)
-
-  @staticmethod
-  @overload(QOpenGLContext)
-  @overload(NoneType)
-  def cleanMakeCurrentTracker(context: Optional[QOpenGLContext]) -> None:
-    """
-    Calls Qt's 'void
-    QOpenGLContextPrivate::cleanMakeCurrentTracker(QOpenGLContext *context)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglcontextprivate.html#cleanMakeCurrentTracker
-
-    Parameters
-    ----------
-
-    context : Optional[QOpenGLContext]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QOpenGLContextPrivate::cleanMakeCurrentTracker(QOpenGLContext
-    #      *context)
-    Rituals.callFrom(
-        'QtGui',
-        'ritual_ZN21QOpenGLContextPrivate23cleanMakeCurrentTrackerEP14QOpen'
-        'GLContext', CuteMixin._addressOf(context))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -882,7 +827,8 @@ class QOpenGLContextPrivate(QObjectPrivate):
     """
     #  QOpenGLContextPrivate::QOpenGLContextPrivate()
     self._noteCreation(QOpenGLContextPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QOpenGLContextPrivateC1Ev'))
+        'QtGui', 'ritual_ZN21QOpenGLContextPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

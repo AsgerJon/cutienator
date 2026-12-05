@@ -591,3 +591,26 @@ void ritual_set_14QBarSetPrivate13m_labelsDirty(
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  reads the data member QSet<int> QBarSetPrivate::m_selectedBars
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_14QBarSetPrivate14m_selectedBars(
+    QBarSetPrivate *self) {
+  return &self->m_selectedBars;
+}
+
+//  writes the data member QSet<int> QBarSetPrivate::m_selectedBars
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate14m_selectedBars(
+    QBarSetPrivate *self,
+    const QSet<int> *value) {
+  self->m_selectedBars = *value;
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

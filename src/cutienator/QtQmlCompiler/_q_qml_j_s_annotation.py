@@ -197,7 +197,8 @@ class QQmlJSAnnotation(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSAnnotation::QQmlJSAnnotation()
     self._noteCreation(QQmlJSAnnotation, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN16QQmlJSAnnotationC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN16QQmlJSAnnotationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSAnnotation) -> None:
@@ -218,7 +219,8 @@ class QQmlJSAnnotation(CuteMixin, metaclass=MetaCute):
     #  QQmlJSAnnotation::QQmlJSAnnotation(const QQmlJSAnnotation &other)
     self._noteCreation(QQmlJSAnnotation, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN16QQmlJSAnnotationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,7 +246,7 @@ class QQmlJSAnnotation(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlJSAnnotation>': the list of QQmlJSAnnotation, which
 #  'QList[QQmlJSAnnotation]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlJSAnnotation.
-QList.createKind(
+QList.createSpecialization(
     QQmlJSAnnotation, 'value',
     make='ritual_list_make_QQmlJSAnnotation',
     add='ritual_list_add_QQmlJSAnnotation',

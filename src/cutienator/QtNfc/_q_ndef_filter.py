@@ -282,7 +282,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
       """
       #  QNdefFilter::Record::Record()
       self._noteCreation(QNdefFilter.Record, lambda: Rituals.callFrom(
-          'QtNfc', 'ritual_ZN11QNdefFilter6RecordC1Ev'))
+          'QtNfc', 'ritual_ZN11QNdefFilter6RecordC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QNdefFilter.Record) -> None:
@@ -302,7 +303,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
       #  QNdefFilter::Record::Record(const QNdefFilter::Record &other)
       self._noteCreation(QNdefFilter.Record, lambda: Rituals.callFrom(
           'QtNfc', 'ritual_ZN11QNdefFilter6RecordC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,7 +469,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefFilter::QNdefFilter()
     self._noteCreation(QNdefFilter, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN11QNdefFilterC1Ev'))
+        'QtNfc', 'ritual_ZN11QNdefFilterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNdefFilter) -> None:
@@ -486,7 +489,8 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     """
     #  QNdefFilter::QNdefFilter(const QNdefFilter &other)
     self._noteCreation(QNdefFilter, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN11QNdefFilterC1ERKS_', self._valueOf(other)))
+        'QtNfc', 'ritual_ZN11QNdefFilterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

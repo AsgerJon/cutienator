@@ -170,7 +170,8 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
       #  QNativeInterface::QX11Application::TypeInfo::TypeInfo()
       self._noteCreation(QX11Application.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
-          'ritual_ZN16QNativeInterface15QX11Application8TypeInfoC1Ev'))
+          'ritual_ZN16QNativeInterface15QX11Application8TypeInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QX11Application.TypeInfo) -> None:
@@ -196,7 +197,8 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QX11Application.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface15QX11Application8TypeInfoC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,7 +330,8 @@ class QX11Application(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeInterface::QX11Application::QX11Application()
     self._noteCreation(QX11Application, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QNativeInterface15QX11ApplicationC1Ev'))
+        'QtGui', 'ritual_ZN16QNativeInterface15QX11ApplicationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

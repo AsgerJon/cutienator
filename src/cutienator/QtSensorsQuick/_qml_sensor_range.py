@@ -139,7 +139,8 @@ class QmlSensorRange(QObject):
     #  QString QmlSensorRange::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN14QmlSensorRange2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,7 +316,8 @@ class QmlSensorRange(QObject):
     #  QmlSensorRange::QmlSensorRange(QObject *parent)
     self._noteCreation(QmlSensorRange, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN14QmlSensorRangeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

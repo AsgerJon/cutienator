@@ -466,3 +466,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QAbstractSeries_ptr(QList<QAbstractSeries *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QAbstractSeries *, int>: QHash<QAbstractSeries *, int>()
+extern "C" Q_DECL_EXPORT
+QHash<QAbstractSeries *, int> *ritual_map_make_QHash_QAbstractSeries_ptr_int() {
+  return new QHash<QAbstractSeries *, int>();
+}
+
+//  QHash<QAbstractSeries *, int>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QAbstractSeries_ptr_int(
+    QHash<QAbstractSeries *, int> *self,
+    QAbstractSeries *key,
+    int value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAbstractSeries *, int>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QAbstractSeries_ptr_int(
+    const QHash<QAbstractSeries *, int> *self) {
+  return self->size();
+}
+
+//  QHash<QAbstractSeries *, int>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAbstractSeries *ritual_map_key_QHash_QAbstractSeries_ptr_int(
+    const QHash<QAbstractSeries *, int> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAbstractSeries *, int>: the value at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_value_QHash_QAbstractSeries_ptr_int(
+    const QHash<QAbstractSeries *, int> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAbstractSeries *, int>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QAbstractSeries_ptr_int(
+    const QHash<QAbstractSeries *, int> *self,
+    QAbstractSeries *key) {
+  return self->contains(key);
+}
+
+//  QHash<QAbstractSeries *, int>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+int ritual_map_get_QHash_QAbstractSeries_ptr_int(
+    const QHash<QAbstractSeries *, int> *self,
+    QAbstractSeries *key) {
+  return self->value(key);
+}
+
+//  QHash<QAbstractSeries *, int>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QAbstractSeries_ptr_int(
+    QHash<QAbstractSeries *, int> *self) {
+  delete self;
+}

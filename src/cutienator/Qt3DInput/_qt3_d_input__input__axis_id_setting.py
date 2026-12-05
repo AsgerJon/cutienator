@@ -200,7 +200,8 @@ class AxisIdSetting(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::AxisIdSetting::AxisIdSetting()
     self._noteCreation(AxisIdSetting, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13AxisIdSettingC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13AxisIdSettingC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AxisIdSetting) -> None:
@@ -224,7 +225,8 @@ class AxisIdSetting(CuteMixin, metaclass=MetaCute):
     #      Qt3DInput::Input::AxisIdSetting &other)
     self._noteCreation(AxisIdSetting, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput5Input13AxisIdSettingC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,7 +253,7 @@ class AxisIdSetting(CuteMixin, metaclass=MetaCute):
 #  Qt3DInput::Input::AxisIdSetting, which 'QList[AxisIdSetting]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DInput::Input::AxisIdSetting.
-QList.createKind(
+QList.createSpecialization(
     AxisIdSetting, 'value',
     make='ritual_list_make_Qt3DInput__Input__AxisIdSetting',
     add='ritual_list_add_Qt3DInput__Input__AxisIdSetting',

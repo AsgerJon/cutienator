@@ -205,7 +205,8 @@ class QRenderSettingsPrivate(Qt3DCore.QComponentPrivate):
     """
     #  Qt3DRender::QRenderSettingsPrivate::QRenderSettingsPrivate()
     self._noteCreation(QRenderSettingsPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender22QRenderSettingsPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender22QRenderSettingsPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

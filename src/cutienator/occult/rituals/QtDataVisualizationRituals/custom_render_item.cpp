@@ -1341,3 +1341,75 @@ void ritual_set_16CustomRenderItem23m_sliceFrameThicknesses(
     const QVector3D *value) {
   self->m_sliceFrameThicknesses = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: QHash<QCustom3DItem *,
+//      CustomRenderItem *>()
+extern "C" Q_DECL_EXPORT
+QHash<QCustom3DItem *, CustomRenderItem *> *ritual_map_make_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr() {
+  return new QHash<QCustom3DItem *, CustomRenderItem *>();
+}
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: insert(const Key &key, const
+//      T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr(
+    QHash<QCustom3DItem *, CustomRenderItem *> *self,
+    QCustom3DItem *key,
+    CustomRenderItem *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr(
+    const QHash<QCustom3DItem *, CustomRenderItem *> *self) {
+  return self->size();
+}
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QCustom3DItem *ritual_map_key_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr(
+    const QHash<QCustom3DItem *, CustomRenderItem *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: the value at a place
+extern "C" Q_DECL_EXPORT
+CustomRenderItem *ritual_map_value_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr(
+    const QHash<QCustom3DItem *, CustomRenderItem *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr(
+    const QHash<QCustom3DItem *, CustomRenderItem *> *self,
+    QCustom3DItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+CustomRenderItem *ritual_map_get_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr(
+    const QHash<QCustom3DItem *, CustomRenderItem *> *self,
+    QCustom3DItem *key) {
+  return self->value(key);
+}
+
+//  QHash<QCustom3DItem *, CustomRenderItem *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr(
+    QHash<QCustom3DItem *, CustomRenderItem *> *self) {
+  delete self;
+}

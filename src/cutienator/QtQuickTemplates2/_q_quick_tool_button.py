@@ -123,7 +123,8 @@ class QQuickToolButton(QQuickButton):
     #  QString QQuickToolButton::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN16QQuickToolButton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,7 +224,8 @@ class QQuickToolButton(QQuickButton):
     #  QQuickToolButton::QQuickToolButton(QQuickItem *parent)
     self._noteCreation(QQuickToolButton, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN16QQuickToolButtonC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -148,7 +148,8 @@ class QAudioEngine(QObject):
     #  QString QAudioEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN12QAudioEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,7 +431,8 @@ class QAudioEngine(QObject):
     """
     #  QAudioEngine::QAudioEngine()
     self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
-        'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1Ev'))
+        'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -451,7 +453,8 @@ class QAudioEngine(QObject):
     #  QAudioEngine::QAudioEngine(QObject *parent)
     self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
         'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int)
   @overload(int, QObject)
@@ -479,8 +482,9 @@ class QAudioEngine(QObject):
     """
     #  QAudioEngine::QAudioEngine(int sampleRate, QObject *parent)
     self._noteCreation(QAudioEngine, lambda: Rituals.callFrom(
-        'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EiP7QObject', sampleRate,
-        self._addressOf(parent, 'QObject')))
+        'QtSpatialAudio', 'ritual_ZN12QAudioEngineC1EiP7QObject',
+        sampleRate, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

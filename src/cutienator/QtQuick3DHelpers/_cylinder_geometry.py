@@ -373,7 +373,8 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           CylinderGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
-              'ritual_ZN16CylinderGeometry12GeometryDataC1Ev'))
+              'ritual_ZN16CylinderGeometry12GeometryDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: CylinderGeometry.GeometryData) -> None:
@@ -399,7 +400,8 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
           CylinderGeometry.GeometryData, lambda: Rituals.callFrom(
               'QtQuick3DHelpers',
               'ritual_ZN16CylinderGeometry12GeometryDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,7 +467,8 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     #  QString CylinderGeometry::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN16CylinderGeometry2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(float, float, int, int)
@@ -510,8 +513,9 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     #      length, int rings, int slices)
     address = Rituals.callFrom(
         'QtQuick3DHelpers',
-        'ritual_ZN16CylinderGeometry24generateCylinderGeometryEffii', radius,
-        length, rings, slices)
+        'ritual_ZN16CylinderGeometry24generateCylinderGeometryEffii',
+        radius, length, rings, slices,
+    )
     return CylinderGeometry.GeometryData._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -937,7 +941,8 @@ class CylinderGeometry(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CylinderGeometry, lambda: Rituals.callFrom(
         'QtQuick3DHelpers',
         'ritual_ZN16CylinderGeometryC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

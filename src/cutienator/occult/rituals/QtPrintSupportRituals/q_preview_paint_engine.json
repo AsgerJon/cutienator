@@ -88,6 +88,11 @@
     ],
     "ritual_listed_ZN19QPreviewPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN19QPreviewPaintEngineD1Ev": ["nothing", "address"],
+    "ritual_ZN19QPreviewPaintEngine5pagesEv": ["address", "address"],
+    "ritual_ZN19QPreviewPaintEngine15setProxyEnginesEP12QPrintEngineP12QPaintEngine": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

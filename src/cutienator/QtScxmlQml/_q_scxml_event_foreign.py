@@ -147,7 +147,8 @@ class QScxmlEventForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QScxmlEventForeign::QScxmlEventForeign()
     self._noteCreation(QScxmlEventForeign, lambda: Rituals.callFrom(
-        'QtScxmlQml', 'ritual_ZN18QScxmlEventForeignC1Ev'))
+        'QtScxmlQml', 'ritual_ZN18QScxmlEventForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScxmlEventForeign) -> None:
@@ -170,7 +171,8 @@ class QScxmlEventForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QScxmlEventForeign, lambda: Rituals.callFrom(
         'QtScxmlQml', 'ritual_ZN18QScxmlEventForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

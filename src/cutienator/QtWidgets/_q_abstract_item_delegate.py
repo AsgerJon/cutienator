@@ -155,7 +155,8 @@ class QAbstractItemDelegate(QObject):
     #  QString QAbstractItemDelegate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QAbstractItemDelegate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,7 +544,8 @@ class QAbstractItemDelegate(QObject):
     #  QAbstractItemDelegate::QAbstractItemDelegate(QObject *parent)
     self._noteCreation(QAbstractItemDelegate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QAbstractItemDelegateC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -577,8 +579,9 @@ class QAbstractItemDelegate(QObject):
     self._noteCreation(QAbstractItemDelegate, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN21QAbstractItemDelegateC1ER14QObjectPrivateP7QObject',
-        self._addressOf(dd, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

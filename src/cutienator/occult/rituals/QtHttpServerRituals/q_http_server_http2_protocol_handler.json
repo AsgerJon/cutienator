@@ -106,6 +106,27 @@
     ],
     "ritual_set_31QHttpServerHttp2ProtocolHandler15lastActiveTimer": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN31QHttpServerHttp2ProtocolHandler12enqueueChunkERK10QByteArraybRK12QHttpHeadersj": [
+      "nothing", "address", "address", "bool", "address", "unsigned int"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler13m_streamQueue": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler13m_streamQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler12m_streamData": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler12m_streamData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QHttpServerHttp2ProtocolHandler12m_responders": [
+      "address", "address"
+    ],
+    "ritual_set_31QHttpServerHttp2ProtocolHandler12m_responders": [
+      "nothing", "address", "address"
     ]
   }
 }

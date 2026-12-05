@@ -278,7 +278,8 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
     """
     #  QRhiVulkanQueueSubmitParams::QRhiVulkanQueueSubmitParams()
     self._noteCreation(QRhiVulkanQueueSubmitParams, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN27QRhiVulkanQueueSubmitParamsC1Ev'))
+        'QtGui', 'ritual_ZN27QRhiVulkanQueueSubmitParamsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiVulkanQueueSubmitParams) -> None:
@@ -301,7 +302,8 @@ class QRhiVulkanQueueSubmitParams(QRhiNativeHandles):
     #      QRhiVulkanQueueSubmitParams &other)
     self._noteCreation(QRhiVulkanQueueSubmitParams, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN27QRhiVulkanQueueSubmitParamsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5682,3 +5682,312 @@ void ritual_set_23QXmlSimpleReaderPrivate5q_ptr(
     QXmlSimpleReader *value) {
   self->q_ptr = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <iterator>
+
+//  bool QXmlSimpleReaderPrivate::resumeSuspendedCall()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate19resumeSuspendedCallEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->resumeSuspendedCall();
+}
+
+//  void QXmlSimpleReaderPrivate::stringAddC(QChar a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QXmlSimpleReaderPrivate10stringAddCE5QChar(
+    QXmlSimpleReaderPrivate *self,
+    const QChar *a0) {
+  self->stringAddC(*a0);
+}
+
+//  const QString &QXmlSimpleReaderPrivate::name()
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN23QXmlSimpleReaderPrivate4nameEv(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->name());
+}
+
+//  void QXmlSimpleReaderPrivate::nameAddC(QChar a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QXmlSimpleReaderPrivate8nameAddCE5QChar(
+    QXmlSimpleReaderPrivate *self,
+    const QChar *a0) {
+  self->nameAddC(*a0);
+}
+
+//  const QString &QXmlSimpleReaderPrivate::ref()
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN23QXmlSimpleReaderPrivate3refEv(
+    QXmlSimpleReaderPrivate *self) {
+  return new QString(self->ref());
+}
+
+//  void QXmlSimpleReaderPrivate::refAddC(QChar a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QXmlSimpleReaderPrivate7refAddCE5QChar(
+    QXmlSimpleReaderPrivate *self,
+    const QChar *a0) {
+  self->refAddC(*a0);
+}
+
+//  bool QXmlSimpleReaderPrivate::eat_ws()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate6eat_wsEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->eat_ws();
+}
+
+//  bool QXmlSimpleReaderPrivate::next_eat_ws()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate11next_eat_wsEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->next_eat_ws();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseBeginOrContinue(int state, bool
+//      incremental)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate20parseBeginOrContinueEib(
+    QXmlSimpleReaderPrivate *self,
+    int state,
+    bool incremental) {
+  return self->parseBeginOrContinue(state, incremental);
+}
+
+//  bool QXmlSimpleReaderPrivate::parseNestedFrames(FrameType outermost)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate17parseNestedFramesENS_9FrameTypeE(
+    QXmlSimpleReaderPrivate *self,
+    QXmlSimpleReaderPrivate::FrameType outermost) {
+  return self->parseNestedFrames(outermost);
+}
+
+//  FrameParseResult QXmlSimpleReaderPrivate::parseElementFrame(int &state)
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReaderPrivate::FrameParseResult ritual_ZN23QXmlSimpleReaderPrivate17parseElementFrameERi(
+    QXmlSimpleReaderPrivate *self,
+    int *state) {
+  return self->parseElementFrame(*state);
+}
+
+//  FrameParseResult QXmlSimpleReaderPrivate::parseContentFrame(int &state)
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReaderPrivate::FrameParseResult ritual_ZN23QXmlSimpleReaderPrivate17parseContentFrameERi(
+    QXmlSimpleReaderPrivate *self,
+    int *state) {
+  return self->parseContentFrame(*state);
+}
+
+//  FrameParseResult QXmlSimpleReaderPrivate::parseChoiceSeqFrame(int &state)
+extern "C" Q_DECL_EXPORT
+QXmlSimpleReaderPrivate::FrameParseResult ritual_ZN23QXmlSimpleReaderPrivate19parseChoiceSeqFrameERi(
+    QXmlSimpleReaderPrivate *self,
+    int *state) {
+  return self->parseChoiceSeqFrame(*state);
+}
+
+//  bool QXmlSimpleReaderPrivate::parseProlog()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate11parsePrologEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseProlog();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseElement()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate12parseElementEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseElement();
+}
+
+//  bool QXmlSimpleReaderPrivate::processElementETagBegin2()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate24processElementETagBegin2Ev(
+    QXmlSimpleReaderPrivate *self) {
+  return self->processElementETagBegin2();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseMisc()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate9parseMiscEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseMisc();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseContent()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate12parseContentEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseContent();
+}
+
+//  bool QXmlSimpleReaderPrivate::parsePI()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate7parsePIEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parsePI();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseDoctype()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate12parseDoctypeEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseDoctype();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseComment()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate12parseCommentEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseComment();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseName()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate9parseNameEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseName();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseNmtoken()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate12parseNmtokenEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseNmtoken();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseAttribute()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate14parseAttributeEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseAttribute();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseReference()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate14parseReferenceEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseReference();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseExternalID()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate15parseExternalIDEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseExternalID();
+}
+
+//  bool QXmlSimpleReaderPrivate::parsePEReference()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate16parsePEReferenceEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parsePEReference();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseMarkupdecl()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate15parseMarkupdeclEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseMarkupdecl();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseAttlistDecl()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate16parseAttlistDeclEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseAttlistDecl();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseAttType()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate12parseAttTypeEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseAttType();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseAttValue()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate13parseAttValueEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseAttValue();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseElementDecl()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate16parseElementDeclEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseElementDecl();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseNotationDecl()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate17parseNotationDeclEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseNotationDecl();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseChoiceSeq()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate14parseChoiceSeqEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseChoiceSeq();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseEntityDecl()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate15parseEntityDeclEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseEntityDecl();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseEntityValue()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate16parseEntityValueEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseEntityValue();
+}
+
+//  bool QXmlSimpleReaderPrivate::parseString()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QXmlSimpleReaderPrivate11parseStringEv(
+    QXmlSimpleReaderPrivate *self) {
+  return self->parseString();
+}
+
+//  reads the data member QMap<QString, QString>
+//      QXmlSimpleReaderPrivate::parameterEntities
+extern "C" Q_DECL_EXPORT
+QMap<QString, QString> *ritual_get_23QXmlSimpleReaderPrivate17parameterEntities(
+    QXmlSimpleReaderPrivate *self) {
+  return &self->parameterEntities;
+}
+
+//  writes the data member QMap<QString, QString>
+//      QXmlSimpleReaderPrivate::parameterEntities
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate17parameterEntities(
+    QXmlSimpleReaderPrivate *self,
+    const QMap<QString, QString> *value) {
+  self->parameterEntities = *value;
+}
+
+//  reads the data member QMap<QString, QString>
+//      QXmlSimpleReaderPrivate::entities
+extern "C" Q_DECL_EXPORT
+QMap<QString, QString> *ritual_get_23QXmlSimpleReaderPrivate8entities(
+    QXmlSimpleReaderPrivate *self) {
+  return &self->entities;
+}
+
+//  writes the data member QMap<QString, QString>
+//      QXmlSimpleReaderPrivate::entities
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QXmlSimpleReaderPrivate8entities(
+    QXmlSimpleReaderPrivate *self,
+    const QMap<QString, QString> *value) {
+  self->entities = *value;
+}

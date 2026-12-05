@@ -95,7 +95,8 @@ class QQuickFusionTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Fusion',
         'ritual_ZN17QQuickFusionTheme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,7 +162,8 @@ class QQuickFusionTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickFusionTheme::QQuickFusionTheme()
     self._noteCreation(QQuickFusionTheme, lambda: Rituals.callFrom(
-        'QtQuickControls2Fusion', 'ritual_ZN17QQuickFusionThemeC1Ev'))
+        'QtQuickControls2Fusion', 'ritual_ZN17QQuickFusionThemeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickFusionTheme) -> None:
@@ -183,7 +185,8 @@ class QQuickFusionTheme(CuteMixin, metaclass=MetaCute):
     #  QQuickFusionTheme::QQuickFusionTheme(const QQuickFusionTheme &other)
     self._noteCreation(QQuickFusionTheme, lambda: Rituals.callFrom(
         'QtQuickControls2Fusion', 'ritual_ZN17QQuickFusionThemeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

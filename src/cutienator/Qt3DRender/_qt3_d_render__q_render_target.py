@@ -123,7 +123,8 @@ class QRenderTarget(Qt3DCore.QComponent):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender13QRenderTarget2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,7 +233,8 @@ class QRenderTarget(Qt3DCore.QComponent):
     self._noteCreation(QRenderTarget, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QRenderTargetC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QRenderTargetPrivate'])
   @overload(WAIT['Qt3DRender.QRenderTargetPrivate'], Qt3DCore.QNode)
@@ -266,7 +268,9 @@ class QRenderTarget(Qt3DCore.QComponent):
     self._noteCreation(QRenderTarget, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender13QRenderTargetC1ERNS_20QRenderTargetPrivateE'
-        'PN8Qt3DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'PN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

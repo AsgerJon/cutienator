@@ -1535,3 +1535,579 @@ QV4::ReturnedValue ritual_ZN3QV413DatePrototype24method_symbolToPrimitiveEPKNS_1
     int a3) {
   return QV4::DatePrototype::method_symbolToPrimitive(f, thisObject, a2, a3);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  double QV4::DatePrototype::getThisDate(ExecutionEngine *v4, const Value
+//      *thisObject)
+extern "C" Q_DECL_EXPORT
+double ritual_ZN3QV413DatePrototype11getThisDateEPNS_15ExecutionEngineEPKNS_5ValueE(
+    QV4::ExecutionEngine *v4,
+    const QV4::Value *thisObject) {
+  return QV4::DatePrototype::getThisDate(v4, thisObject);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toString(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype15method_toStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toString(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toDateString(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype19method_toDateStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toDateString(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toTimeString(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype19method_toTimeStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toTimeString(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toLocaleString(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype21method_toLocaleStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toLocaleString(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toLocaleDateString(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype25method_toLocaleDateStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toLocaleDateString(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toLocaleTimeString(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype25method_toLocaleTimeStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toLocaleTimeString(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_valueOf(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype14method_valueOfEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_valueOf(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getTime(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype14method_getTimeEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getTime(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getYear(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype14method_getYearEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getYear(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getFullYear(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_getFullYearEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getFullYear(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCFullYear(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype21method_getUTCFullYearEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCFullYear(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getMonth(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype15method_getMonthEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getMonth(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCMonth(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_getUTCMonthEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCMonth(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getDate(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype14method_getDateEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getDate(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCDate(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype17method_getUTCDateEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCDate(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getDay(const FunctionObject *a0,
+//      const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype13method_getDayEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getDay(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCDay(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype16method_getUTCDayEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCDay(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getHours(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype15method_getHoursEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getHours(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCHours(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_getUTCHoursEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCHours(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getMinutes(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype17method_getMinutesEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getMinutes(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCMinutes(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype20method_getUTCMinutesEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCMinutes(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getSeconds(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype17method_getSecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getSeconds(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCSeconds(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype20method_getUTCSecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCSeconds(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getMilliseconds(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype22method_getMillisecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getMilliseconds(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getUTCMilliseconds(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype25method_getUTCMillisecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getUTCMilliseconds(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_getTimezoneOffset(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype24method_getTimezoneOffsetEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_getTimezoneOffset(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setTime(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype14method_setTimeEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setTime(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setMilliseconds(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype22method_setMillisecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setMilliseconds(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setUTCMilliseconds(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype25method_setUTCMillisecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setUTCMilliseconds(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setSeconds(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype17method_setSecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setSeconds(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setUTCSeconds(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype20method_setUTCSecondsEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setUTCSeconds(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setMinutes(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype17method_setMinutesEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setMinutes(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setUTCMinutes(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype20method_setUTCMinutesEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setUTCMinutes(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setHours(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype15method_setHoursEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setHours(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setUTCHours(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_setUTCHoursEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setUTCHours(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setDate(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype14method_setDateEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setDate(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setUTCDate(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype17method_setUTCDateEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setUTCDate(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setMonth(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype15method_setMonthEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setMonth(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setUTCMonth(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_setUTCMonthEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setUTCMonth(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setYear(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype14method_setYearEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setYear(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setFullYear(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_setFullYearEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setFullYear(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_setUTCFullYear(const
+//      FunctionObject *a0, const Value *thisObject, const Value *argv, int
+//      argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype21method_setUTCFullYearEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_setUTCFullYear(
+      a0,
+      thisObject,
+      argv,
+      argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toUTCString(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_toUTCStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toUTCString(a0, thisObject, argv, argc);
+}
+
+//  ReturnedValue QV4::DatePrototype::method_toISOString(const FunctionObject
+//      *a0, const Value *thisObject, const Value *argv, int argc)
+extern "C" Q_DECL_EXPORT
+QV4::ReturnedValue ritual_ZN3QV413DatePrototype18method_toISOStringEPKNS_14FunctionObjectEPKNS_5ValueES6_i(
+    const QV4::FunctionObject *a0,
+    const QV4::Value *thisObject,
+    const QV4::Value *argv,
+    int argc) {
+  return QV4::DatePrototype::method_toISOString(a0, thisObject, argv, argc);
+}
+
+//  void QV4::DatePrototype::timezoneUpdated(ExecutionEngine *e)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV413DatePrototype15timezoneUpdatedEPNS_15ExecutionEngineE(
+    QV4::ExecutionEngine *e) {
+  QV4::DatePrototype::timezoneUpdated(e);
+}

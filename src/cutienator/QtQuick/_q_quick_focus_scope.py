@@ -118,7 +118,8 @@ class QQuickFocusScope(QQuickItem):
     #  QString QQuickFocusScope::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickFocusScope2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,7 +210,8 @@ class QQuickFocusScope(QQuickItem):
     #  QQuickFocusScope::QQuickFocusScope(QQuickItem *parent)
     self._noteCreation(QQuickFocusScope, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickFocusScopeC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

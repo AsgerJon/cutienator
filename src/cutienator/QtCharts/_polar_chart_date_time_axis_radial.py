@@ -134,7 +134,8 @@ class PolarChartDateTimeAxisRadial(PolarChartAxisRadial):
     #      int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN28PolarChartDateTimeAxisRadial2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,9 +255,10 @@ class PolarChartDateTimeAxisRadial(PolarChartAxisRadial):
     self._noteCreation(
         PolarChartDateTimeAxisRadial, lambda: Rituals.callFrom(
             'QtCharts',
-            'ritual_ZN28PolarChartDateTimeAxisRadialC1EP13QDateTimeAxisP13QG'
-            'rap' 'hicsItem', self._addressOf(axis),
-            self._addressOf(item, 'QGraphicsItem')))
+            'ritual_ZN28PolarChartDateTimeAxisRadialC1EP13QDateTimeAxisP13Q'
+            'GraphicsItem',
+            self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

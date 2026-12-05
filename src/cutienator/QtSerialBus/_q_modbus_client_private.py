@@ -448,7 +448,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
       self._noteCreation(
           QModbusClientPrivate.QueueElement, lambda: Rituals.callFrom(
               'QtSerialBus',
-              'ritual_ZN20QModbusClientPrivate12QueueElementC1Ev'))
+              'ritual_ZN20QModbusClientPrivate12QueueElementC1Ev',
+          ))
 
     @overload(QModbusReply, QModbusRequest, QModbusDataUnit, int)
     @overload(NoneType, QModbusRequest, QModbusDataUnit, int)
@@ -501,7 +502,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
               'ritual_ZN20QModbusClientPrivate12QueueElementC1EP12QModbusRe'
               'plyRK14QModbusRequestRK15QModbusDataUnitii',
               self._addressOf(r), self._valueOf(req), self._valueOf(u), num,
-              timeout))
+              timeout,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QModbusClientPrivate.QueueElement) -> None:
@@ -527,7 +529,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
           QModbusClientPrivate.QueueElement, lambda: Rituals.callFrom(
               'QtSerialBus',
               'ritual_ZN20QModbusClientPrivate12QueueElementC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -803,7 +806,8 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     """
     #  QModbusClientPrivate::QModbusClientPrivate()
     self._noteCreation(QModbusClientPrivate, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN20QModbusClientPrivateC1Ev'))
+        'QtSerialBus', 'ritual_ZN20QModbusClientPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

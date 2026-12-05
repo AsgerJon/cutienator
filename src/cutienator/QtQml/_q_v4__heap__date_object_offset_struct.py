@@ -129,7 +129,8 @@ class DateObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::DateObjectOffsetStruct::DateObjectOffsetStruct()
     self._noteCreation(DateObjectOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap22DateObjectOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap22DateObjectOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DateObjectOffsetStruct) -> None:
@@ -153,7 +154,8 @@ class DateObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::DateObjectOffsetStruct &other)
     self._noteCreation(DateObjectOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap22DateObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::DateObjectOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::DateObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

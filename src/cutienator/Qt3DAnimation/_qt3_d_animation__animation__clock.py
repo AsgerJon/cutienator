@@ -184,7 +184,8 @@ class Clock(Qt3DAnimation.Animation.BackendNode):
     """
     #  Qt3DAnimation::Animation::Clock::Clock()
     self._noteCreation(Clock, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation5ClockC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation9Animation5ClockC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

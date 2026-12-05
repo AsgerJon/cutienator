@@ -296,7 +296,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  bool operator==(It lhs, It rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -325,7 +326,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(It lhs, It rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -353,7 +355,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  bool operator<(It lhs, It rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -382,7 +385,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  bool operator<=(It lhs, It rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -410,7 +414,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  bool operator>(It lhs, It rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -439,7 +444,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  bool operator>=(It lhs, It rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -500,7 +506,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  It operator+(It it, difference_type n)
       address = Rituals.callFrom(
           'QtCore', 'ritual_ZplN14QVersionNumber2ItEx',
-          CuteMixin._valueOf(self), n)
+          CuteMixin._valueOf(self), n,
+      )
       return QVersionNumber.It._cuteOwning(address)
 
     @overload.fallback
@@ -534,8 +541,9 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       """
       #  It operator+(difference_type n, It it)
       address = Rituals.callFrom(
-          'QtCore', 'ritual_ZplxN14QVersionNumber2ItE', n,
-          CuteMixin._valueOf(self))
+          'QtCore', 'ritual_ZplxN14QVersionNumber2ItE',
+          n, CuteMixin._valueOf(self),
+      )
       return QVersionNumber.It._cuteOwning(address)
 
     @overload.fallback
@@ -597,7 +605,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  It operator-(It it, difference_type n)
       address = Rituals.callFrom(
           'QtCore', 'ritual_ZmiN14QVersionNumber2ItEx',
-          CuteMixin._valueOf(self), n)
+          CuteMixin._valueOf(self), n,
+      )
       return QVersionNumber.It._cuteOwning(address)
 
     @overload(THIS)
@@ -617,7 +626,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  difference_type operator-(It lhs, It rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZmiN14QVersionNumber2ItES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __sub__(self, *args: object) -> object:
@@ -672,7 +682,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  QVersionNumber::It::It(const QVersionNumber *vn, qsizetype idx)
       self._noteCreation(QVersionNumber.It, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN14QVersionNumber2ItC1EPKS_x',
-          self._addressOf(vn), idx))
+          self._addressOf(vn), idx,
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -684,7 +695,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       """
       #  QVersionNumber::It::It()
       self._noteCreation(QVersionNumber.It, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN14QVersionNumber2ItC1Ev'))
+          'QtCore', 'ritual_ZN14QVersionNumber2ItC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVersionNumber.It) -> None:
@@ -704,7 +716,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  QVersionNumber::It::It(const QVersionNumber::It &other)
       self._noteCreation(QVersionNumber.It, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN14QVersionNumber2ItC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -814,7 +827,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN14QVersionNumber14SegmentStorage14dataFitsInlineEPKix',
-          data[0], len)
+          data[0], len,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1107,7 +1121,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       #  QVersionNumber::SegmentStorage::SegmentStorage()
       self._noteCreation(
           QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN14QVersionNumber14SegmentStorageC1Ev'))
+              'QtCore', 'ritual_ZN14QVersionNumber14SegmentStorageC1Ev',
+          ))
 
     @overload(QList[int])
     def __init__(self, seg: QList[int]) -> None:
@@ -1133,7 +1148,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
           QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN14QVersionNumber14SegmentStorageC1ERK5QListIiE',
-              self._valueOf(seg)))
+              self._valueOf(seg),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QVersionNumber.SegmentStorage) -> None:
@@ -1157,7 +1173,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN14QVersionNumber14SegmentStorageC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     @overload(object, object)
     def __init__(self, first: object, last: object) -> None:
@@ -1193,7 +1210,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QVersionNumber.SegmentStorage, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN14QVersionNumber14SegmentStorageC1EPKiS2_',
-              first[0], last[0]))
+              first[0], last[0],
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1285,7 +1303,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #      QVersionNumber &v2)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN14QVersionNumber7compareERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -1317,7 +1336,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #      const QVersionNumber &v2)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QVersionNumber12commonPrefixERKS_S1_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
     return QVersionNumber._cuteOwning(address)
 
   @staticmethod
@@ -1347,7 +1367,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     suffixIndex = ctypes.c_longlong()
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QVersionNumber10fromStringE14QAnyStringViewPx',
-        string, ctypes.addressof(suffixIndex))
+        string, ctypes.addressof(suffixIndex),
+    )
     given = QVersionNumber._cuteOwning(address)
     return given, suffixIndex.value
 
@@ -1557,7 +1578,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QVersionNumber &lhs, const QVersionNumber &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1586,7 +1608,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QVersionNumber &lhs, const QVersionNumber &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1615,7 +1638,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QVersionNumber &lhs, const QVersionNumber &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1644,7 +1668,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  bool operator>(const QVersionNumber &lhs, const QVersionNumber &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -1673,7 +1698,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  bool operator<=(const QVersionNumber &lhs, const QVersionNumber &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -1702,7 +1728,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     #  bool operator>=(const QVersionNumber &lhs, const QVersionNumber &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK14QVersionNumberS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1727,7 +1754,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QVersionNumber::QVersionNumber()
     self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QVersionNumberC1Ev'))
+        'QtCore', 'ritual_ZN14QVersionNumberC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, maj: int) -> None:
@@ -1745,7 +1773,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QVersionNumber::QVersionNumber(int maj)
     self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QVersionNumberC1Ei', maj))
+        'QtCore', 'ritual_ZN14QVersionNumberC1Ei', maj,
+    ))
 
   @overload(int, int)
   def __init__(self, maj: int, min: int) -> None:
@@ -1766,7 +1795,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QVersionNumber::QVersionNumber(int maj, int min)
     self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QVersionNumberC1Eii', maj, min))
+        'QtCore', 'ritual_ZN14QVersionNumberC1Eii', maj, min,
+    ))
 
   @overload(int, int, int)
   def __init__(self, maj: int, min: int, mic: int) -> None:
@@ -1790,7 +1820,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QVersionNumber::QVersionNumber(int maj, int min, int mic)
     self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QVersionNumberC1Eiii', maj, min, mic))
+        'QtCore', 'ritual_ZN14QVersionNumberC1Eiii', maj, min, mic,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QVersionNumber) -> None:
@@ -1809,7 +1840,8 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QVersionNumber::QVersionNumber(const QVersionNumber &other)
     self._noteCreation(QVersionNumber, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QVersionNumberC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN14QVersionNumberC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1980,7 +2012,7 @@ class QVersionNumber(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QVersionNumber>': the list of QVersionNumber, which
 #  'QList[QVersionNumber]' gives. It is made here, so that there is one as
 #  soon as there can be a QVersionNumber.
-QList.createKind(
+QList.createSpecialization(
     QVersionNumber, 'value',
     make='ritual_list_make_QVersionNumber',
     add='ritual_list_add_QVersionNumber',
@@ -1990,10 +2022,10 @@ QList.createKind(
 )
 
 
-#  Qt's 'QMap<QString, QVersionNumber>': the QMap from text to
-#  QVersionNumber, which 'QMap[str, QVersionNumber]' gives. It is completed
-#  here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<QString, QVersionNumber>', which 'QMap[str, QVersionNumber]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QMap.createSpecialization(
     str, QVersionNumber, 'value',
     make='ritual_map_make_QMap_QString_QVersionNumber',
     put='ritual_map_put_QMap_QString_QVersionNumber',

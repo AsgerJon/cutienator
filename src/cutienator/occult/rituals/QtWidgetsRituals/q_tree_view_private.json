@@ -301,6 +301,18 @@
     "ritual_ZN16QTreeViewPrivateC1Ev": ["address"],
     "ritual_own_ZNK16QTreeViewPrivate19draggablePaintPairsERK5QListI11QModelIndexEP5QRect": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate15expandedIndexes": ["address", "address"],
+    "ritual_set_16QTreeViewPrivate15expandedIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate13hiddenIndexes": ["address", "address"],
+    "ritual_set_16QTreeViewPrivate13hiddenIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTreeViewPrivate15spanningIndexes": ["address", "address"],
+    "ritual_set_16QTreeViewPrivate15spanningIndexes": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -873,7 +873,8 @@ class DomFont(CuteMixin, metaclass=MetaCute):
     """
     #  DomFont::DomFont()
     self._noteCreation(DomFont, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN7DomFontC1Ev'))
+        'QtDesigner', 'ritual_ZN7DomFontC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

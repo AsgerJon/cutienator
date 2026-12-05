@@ -130,7 +130,8 @@ class QDesignerPropertyEditorInterface(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN32QDesignerPropertyEditorInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,7 +433,9 @@ class QDesignerPropertyEditorInterface(QWidget):
         QDesignerPropertyEditorInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN32QDesignerPropertyEditorInterfaceC1EP7QWidget6QFlags'
-            'IN2Qt10WindowTypeEE', self._addressOf(parent), flags.value))
+            'IN2Qt10WindowTypeEE',
+            self._addressOf(parent), flags.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

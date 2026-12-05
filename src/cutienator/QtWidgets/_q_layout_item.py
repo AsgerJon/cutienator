@@ -487,7 +487,8 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QLayoutItemC1E6QFlagsIN2Qt13AlignmentFlagEE',
-        alignment.value))
+        alignment.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,7 +568,7 @@ class QLayoutItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QLayoutItem *>': the list of QLayoutItem, which
 #  'QList[QLayoutItem]' gives. It is made here, so that there is one as soon
 #  as there can be a QLayoutItem.
-QList.createKind(
+QList.createSpecialization(
     QLayoutItem, 'address',
     make='ritual_list_make_QLayoutItem_ptr',
     add='ritual_list_add_QLayoutItem_ptr',

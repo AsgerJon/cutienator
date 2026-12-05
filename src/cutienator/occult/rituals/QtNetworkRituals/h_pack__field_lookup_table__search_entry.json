@@ -32,6 +32,9 @@
     ],
     "ritual_set_5HPack16FieldLookupTable11SearchEntry5table": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN5HPack16FieldLookupTable11SearchEntryD1Ev": [
+      "nothing", "address"
     ]
   }
 }

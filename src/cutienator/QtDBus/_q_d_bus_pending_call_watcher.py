@@ -121,7 +121,8 @@ class QDBusPendingCallWatcher(QObject, QDBusPendingCall):
     #      n)
     return Rituals.callFrom(
         'QtDBus', 'ritual_ZN23QDBusPendingCallWatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,8 +231,9 @@ class QDBusPendingCallWatcher(QObject, QDBusPendingCall):
     self._noteCreation(QDBusPendingCallWatcher, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN23QDBusPendingCallWatcherC1ERK16QDBusPendingCallP7QObject',
-        self._valueOf(call, 'QDBusPendingCall'),
-        self._addressOf(parent, 'QObject')))
+        self._valueOf(call, 'QDBusPendingCall'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

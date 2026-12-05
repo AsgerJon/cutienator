@@ -309,7 +309,8 @@ class QQmlEasingValueType(QEasingCurve):
     """
     #  QQmlEasingValueType::QQmlEasingValueType()
     self._noteCreation(QQmlEasingValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN19QQmlEasingValueTypeC1Ev'))
+        'QtQml', 'ritual_ZN19QQmlEasingValueTypeC1Ev',
+    ))
 
   @overload(QQmlEasing.Type)
   def __init__(self, type: QQmlEasing.Type) -> None:
@@ -330,7 +331,8 @@ class QQmlEasingValueType(QEasingCurve):
     #  QQmlEasingValueType::QQmlEasingValueType(QQmlEasing::Type type)
     self._noteCreation(QQmlEasingValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlEasingValueTypeC1EN10QQmlEasing4TypeE',
-        type.value))
+        type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlEasingValueType) -> None:
@@ -353,7 +355,8 @@ class QQmlEasingValueType(QEasingCurve):
     #      &other)
     self._noteCreation(QQmlEasingValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlEasingValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QEasingCurve)
   def __init__(self, easing: QEasingCurve) -> None:
@@ -375,7 +378,8 @@ class QQmlEasingValueType(QEasingCurve):
     #  QQmlEasingValueType::QQmlEasingValueType(const QEasingCurve &easing)
     self._noteCreation(QQmlEasingValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlEasingValueTypeC1ERK12QEasingCurve',
-        self._valueOf(easing)))
+        self._valueOf(easing),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

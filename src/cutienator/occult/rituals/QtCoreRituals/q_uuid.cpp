@@ -331,3 +331,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QUuid(QSet<QUuid> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(QT_SUPPORTS_INT128)
+//  QUuid QUuid::fromUInt128(quint128 uuid, QSysInfo::Endian order)
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_ZN5QUuid11fromUInt128EoN8QSysInfo6EndianE(
+    const quint128 *uuid,
+    QSysInfo::Endian order) {
+  return new QUuid(QUuid::fromUInt128(*uuid, order));
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+#if defined(QT_SUPPORTS_INT128)
+//  quint128 QUuid::toUInt128(QSysInfo::Endian order) const
+extern "C" Q_DECL_EXPORT
+quint128 *ritual_ZNK5QUuid9toUInt128EN8QSysInfo6EndianE(
+    const QUuid *self,
+    QSysInfo::Endian order) {
+  return new quint128(self->toUInt128(order));
+}
+#endif  // defined(QT_SUPPORTS_INT128)
+
+//  a quint128 a ritual of QUuid gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QUuid__quint128(quint128 *self) {
+  delete self;
+}

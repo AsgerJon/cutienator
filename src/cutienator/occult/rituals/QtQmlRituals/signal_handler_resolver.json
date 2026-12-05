@@ -30,6 +30,9 @@
     ],
     "ritual_get_21SignalHandlerResolver14propertyCaches": [
       "address", "address"
+    ],
+    "ritual_ZN21SignalHandlerResolver31resolveSignalHandlerExpressionsEPKN5QmlIR6ObjectERK7QStringRKN17QQmlPropertyCache8ConstPtrEN20QQmlPropertyResolver13RevisionCheckE": [
+      "bool", "address", "address", "text", "address", "int"
     ]
   }
 }

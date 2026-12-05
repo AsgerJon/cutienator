@@ -107,6 +107,19 @@
     ],
     "ritual_set_19QQuick3DRenderStats7Results8rhiStats": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuick3DRenderStats7ResultsD1Ev": ["nothing", "address"],
+    "ritual_get_19QQuick3DRenderStats7Results14activeTextures": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results14activeTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DRenderStats7Results12activeMeshes": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DRenderStats7Results12activeMeshes": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -20,12 +20,12 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QMap, QMultiHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject, QVariant
+  from ..QtCore import QByteArray, QMetaObject, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,10 +49,11 @@ class QQmlGrpcMetadata(QObject):
   -----------
 
   Every function of Qt's QQmlGrpcMetadata that has a ritual and that Python
-  can call so far, 5 names in all: 'metaObject', 'tr', 'data', 'setData',
-  'dataChanged'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QQmlGrpcMetadata that Python can read are attributes,
-  1 in all: 'm_variantdata'; see the section 'NAMESPACE'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'metadata', 'data',
+  'setData', 'dataChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQmlGrpcMetadata that Python can read
+  are attributes, 2 in all: 'm_variantdata', 'm_metadata'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +64,6 @@ class QQmlGrpcMetadata(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlGrpcMetadata::~QQmlGrpcMetadata()': the destructor: Python
     never removes a C++ QQmlGrpcMetadata.
-  - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QQmlGrpcMetadata::metadata() const': gives 'QMultiHash<QByteArray,
-    QByteArray>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -86,9 +84,6 @@ class QQmlGrpcMetadata(QObject):
   - Qt tells when it has removed the C++ QQmlGrpcMetadata. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlGrpcMetadata that has no cute function yet,
-    'metadata', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,7 +130,8 @@ class QQmlGrpcMetadata(QObject):
     #  QString QQmlGrpcMetadata::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN16QQmlGrpcMetadata2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +160,7 @@ class QQmlGrpcMetadata(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_variantdata = Field()
+  m_metadata = Field()
 
   #  Virtual Variables
 
@@ -186,6 +183,20 @@ class QQmlGrpcMetadata(QObject):
     from ..QtCore import QVariant
     return QMap[str, QVariant]._cuteInside(address, self)
 
+  @m_metadata.GET
+  def _getM_metadata(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QQmlGrpcMetadata::m_metadata' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlGrpcMetadata. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QByteArray, QByteArray>
+    #      QQmlGrpcMetadata::m_metadata
+    address = self.uglySide.call('ritual_get_16QQmlGrpcMetadata10m_metadata')
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteInside(address, self)
+
   def metaObject(self) -> Optional[QMetaObject]:
     """
     Calls Qt's 'const QMetaObject *QQmlGrpcMetadata::metaObject() const'.
@@ -205,6 +216,25 @@ class QQmlGrpcMetadata(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def metadata(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QMultiHash<QByteArray, QByteArray>
+    &QQmlGrpcMetadata::metadata() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlgrpcmetadata.html#metadata
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QMultiHash<QByteArray, QByteArray> &QQmlGrpcMetadata::metadata()
+    #      const
+    address = self.uglySide.call('ritual_ZNKR16QQmlGrpcMetadata8metadataEv')
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteOwning(address)
 
   def data(self) -> QMap[str, QVariant]:
     """
@@ -241,6 +271,28 @@ class QQmlGrpcMetadata(QObject):
     #  writes the data member QVariantMap QQmlGrpcMetadata::m_variantdata
     self.uglySide.call(
         'ritual_set_16QQmlGrpcMetadata13m_variantdata', self._valueOf(value),
+    )
+
+  @m_metadata.SET
+  def _setM_metadata(
+      self,
+      value: QMultiHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QQmlGrpcMetadata::m_metadata'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QMultiHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_metadata', value, QMultiHash[QByteArray, QByteArray])
+    #  writes the data member QMultiHash<QByteArray, QByteArray>
+    #      QQmlGrpcMetadata::m_metadata
+    self.uglySide.call(
+        'ritual_set_16QQmlGrpcMetadata10m_metadata', self._valueOf(value),
     )
 
   @overload(QMap[str, QVariant])
@@ -298,7 +350,8 @@ class QQmlGrpcMetadata(QObject):
     #  QQmlGrpcMetadata::QQmlGrpcMetadata(QObject *parent)
     self._noteCreation(QQmlGrpcMetadata, lambda: Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN16QQmlGrpcMetadataC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,16 +381,3 @@ class QQmlGrpcMetadata(QObject):
     """
     #  void QQmlGrpcMetadata::dataChanged()
     self.uglySide.call('ritual_ZN16QQmlGrpcMetadata11dataChangedEv')
-
-  @staticmethod
-  def metadata(*__, **_) -> Never:
-    """
-    Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QQmlGrpcMetadata::metadata() const': gives 'QMultiHash<QByteArray,
-    QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlGrpcMetadata.metadata' has no cute function yet. Qt's 'const "
-        "QMultiHash<QByteArray, QByteArray> &QQmlGrpcMetadata::metadata() "
-        "const': gives 'QMultiHash<QByteArray, QByteArray>', which has no "
-        "cute class yet.")

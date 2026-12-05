@@ -33,6 +33,12 @@
     ],
     "ritual_set_16QSGBatchRenderer13BatchRootInfo15availableOrders": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13BatchRootInfo8subRoots": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13BatchRootInfo8subRoots": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -183,7 +183,8 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     """
     #  QProtobufRepeatedIterator::QProtobufRepeatedIterator()
     self._noteCreation(QProtobufRepeatedIterator, lambda: Rituals.callFrom(
-        'QtProtobuf', 'ritual_ZN25QProtobufRepeatedIteratorC1Ev'))
+        'QtProtobuf', 'ritual_ZN25QProtobufRepeatedIteratorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

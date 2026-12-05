@@ -900,7 +900,7 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
 #  Qt's 'QList<QQuickStackElement *>': the list of QQuickStackElement, which
 #  'QList[QQuickStackElement]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuickStackElement.
-QList.createKind(
+QList.createSpecialization(
     QQuickStackElement, 'address',
     make='ritual_list_make_QQuickStackElement_ptr',
     add='ritual_list_add_QQuickStackElement_ptr',
@@ -913,7 +913,7 @@ QList.createKind(
 #  Qt's 'QSet<QQuickStackElement *>': the set of QQuickStackElement, which
 #  'QSet[QQuickStackElement]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickStackElement.
-QSet.createKind(
+QSet.createSpecialization(
     QQuickStackElement, 'address',
     make='ritual_qset_make_QQuickStackElement_ptr',
     add='ritual_qset_add_QQuickStackElement_ptr',

@@ -191,7 +191,9 @@ class LowerWidgetCommand(qdesigner_internal.ChangeZOrderCommand):
     self._noteCreation(LowerWidgetCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18LowerWidgetCommandC1EP28QDesignerFo'
-        'rmWindowInterface', self._addressOf(formWindow)))
+        'rmWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

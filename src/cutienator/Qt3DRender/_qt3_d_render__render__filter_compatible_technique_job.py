@@ -303,8 +303,8 @@ class FilterCompatibleTechniqueJob(Qt3DCore.QAspectJob):
     self._noteCreation(
         FilterCompatibleTechniqueJob, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender6Render28FilterCompatibleTechniqueJobC1E'
-            'v'))
+            'ritual_ZN10Qt3DRender6Render28FilterCompatibleTechniqueJobC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

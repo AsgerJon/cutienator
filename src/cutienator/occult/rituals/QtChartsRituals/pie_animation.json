@@ -43,6 +43,10 @@
     "ritual_get_12PieAnimation16m_animationCurve": ["address", "address"],
     "ritual_set_12PieAnimation16m_animationCurve": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12PieAnimation12m_animations": ["address", "address"],
+    "ritual_set_12PieAnimation12m_animations": [
+      "nothing", "address", "address"
     ]
   }
 }

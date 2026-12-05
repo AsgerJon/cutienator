@@ -139,7 +139,8 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     #  const QMetaObject *QQuickLabsPlatformMenu::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtLabsPlatform',
-        'ritual_ZN22QQuickLabsPlatformMenu20qmlExtendedNamespaceEv')
+        'ritual_ZN22QQuickLabsPlatformMenu20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -167,7 +168,9 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtLabsPlatform',
         'ritual_ZN22QQuickLabsPlatformMenu10data_countEP16QQmlListPropertyI'
-        '7QObjectE', property)
+        '7QObjectE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -204,7 +207,9 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLabsPlatform',
         'ritual_ZN22QQuickLabsPlatformMenu7data_atEP16QQmlListPropertyI7QOb'
-        'jectEx', property, index)
+        'jectEx',
+        property, index,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -232,7 +237,9 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtLabsPlatform',
         'ritual_ZN22QQuickLabsPlatformMenu10data_clearEP16QQmlListPropertyI'
-        '7QObjectE', property)
+        '7QObjectE',
+        property,
+    )
 
   @staticmethod
   @overload(int)
@@ -258,7 +265,9 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtLabsPlatform',
         'ritual_ZN22QQuickLabsPlatformMenu11items_countEP16QQmlListProperty'
-        'I26QQuickLabsPlatformMenuItemE', property)
+        'I26QQuickLabsPlatformMenuItemE',
+        property,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -299,7 +308,9 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLabsPlatform',
         'ritual_ZN22QQuickLabsPlatformMenu8items_atEP16QQmlListPropertyI26Q'
-        'QuickLabsPlatformMenuItemEx', property, index)
+        'QuickLabsPlatformMenuItemEx',
+        property, index,
+    )
     from . import QQuickLabsPlatformMenuItem
     return QQuickLabsPlatformMenuItem._cuteAt(address)
 
@@ -1742,7 +1753,7 @@ class QQuickLabsPlatformMenu(CuteMixin, metaclass=MetaCute):
 #  QQuickLabsPlatformMenu, which 'QList[QQuickLabsPlatformMenu]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QQuickLabsPlatformMenu.
-QList.createKind(
+QList.createSpecialization(
     QQuickLabsPlatformMenu, 'address',
     make='ritual_list_make_QQuickLabsPlatformMenu_ptr',
     add='ritual_list_add_QQuickLabsPlatformMenu_ptr',

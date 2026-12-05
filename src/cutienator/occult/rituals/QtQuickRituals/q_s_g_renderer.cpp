@@ -932,3 +932,42 @@ void ritual_set_11QSGRenderer18m_is_preprocessing(
     uint value) {
   self->m_is_preprocessing = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qsgnode.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QSGNode *> QSGRenderer::m_nodes_to_preprocess
+extern "C" Q_DECL_EXPORT
+QSet<QSGNode *> *ritual_get_11QSGRenderer21m_nodes_to_preprocess(
+    QSGRenderer *self) {
+  return &self->m_nodes_to_preprocess;
+}
+
+//  writes the data member QSet<QSGNode *> QSGRenderer::m_nodes_to_preprocess
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer21m_nodes_to_preprocess(
+    QSGRenderer *self,
+    const QSet<QSGNode *> *value) {
+  self->m_nodes_to_preprocess = *value;
+}
+
+//  reads the data member QSet<QSGNode *>
+//      QSGRenderer::m_nodes_dont_preprocess
+extern "C" Q_DECL_EXPORT
+QSet<QSGNode *> *ritual_get_11QSGRenderer23m_nodes_dont_preprocess(
+    QSGRenderer *self) {
+  return &self->m_nodes_dont_preprocess;
+}
+
+//  writes the data member QSet<QSGNode *>
+//      QSGRenderer::m_nodes_dont_preprocess
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer23m_nodes_dont_preprocess(
+    QSGRenderer *self,
+    const QSet<QSGNode *> *value) {
+  self->m_nodes_dont_preprocess = *value;
+}

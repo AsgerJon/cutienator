@@ -98,3 +98,27 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QTriggerBody21collisionCountChangedEv(QTriggerBody *self) {
   self->collisionCountChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qabstractphysicsnode_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QAbstractPhysicsNode *>
+//      QTriggerBody::m_collisions
+extern "C" Q_DECL_EXPORT
+QSet<QAbstractPhysicsNode *> *ritual_get_12QTriggerBody12m_collisions(
+    QTriggerBody *self) {
+  return &self->m_collisions;
+}
+
+//  writes the data member QSet<QAbstractPhysicsNode *>
+//      QTriggerBody::m_collisions
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTriggerBody12m_collisions(
+    QTriggerBody *self,
+    const QSet<QAbstractPhysicsNode *> *value) {
+  self->m_collisions = *value;
+}

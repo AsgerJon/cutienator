@@ -192,8 +192,9 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtSerialBus',
           'ritual_ZN21QCanSignalDescription19MultiplexValueRange14debugStre'
-          'amingE6QDebugRKS0_', CuteMixin._valueOf(dbg),
-          CuteMixin._valueOf(range))
+          'amingE6QDebugRKS0_',
+          CuteMixin._valueOf(dbg), CuteMixin._valueOf(range),
+      )
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -345,7 +346,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtSerialBus',
           'ritual_ZeqRKN21QCanSignalDescription19MultiplexValueRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -377,7 +379,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtSerialBus',
           'ritual_ZneRKN21QCanSignalDescription19MultiplexValueRangeES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -414,7 +417,9 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtSerialBus',
           'ritual_Zls6QDebugRKN21QCanSignalDescription19MultiplexValueRange'
-          'E', CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
+          'E',
+          CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
+      )
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -446,7 +451,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
           QCanSignalDescription.MultiplexValueRange,
           lambda: Rituals.callFrom(
               'QtSerialBus',
-              'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1Ev'))
+              'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -476,7 +482,9 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtSerialBus',
               'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,7 +511,7 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   #  'QList[MultiplexValueRange]' gives. It is made here, so that there is
   #  one as soon as there can be a
   #  QCanSignalDescription::MultiplexValueRange.
-  QList.createKind(
+  QList.createSpecialization(
       MultiplexValueRange, 'value',
       make='ritual_list_make_QCanSignalDescription__MultiplexValueRange',
       add='ritual_list_add_QCanSignalDescription__MultiplexValueRange',
@@ -548,7 +556,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN21QCanSignalDescription14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(sig))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(sig),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1133,7 +1142,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug dbg, const QCanSignalDescription &sig)
     address = Rituals.callFrom(
         'QtSerialBus', 'ritual_Zls6QDebugRK21QCanSignalDescription',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1162,7 +1172,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     """
     #  QCanSignalDescription::QCanSignalDescription()
     self._noteCreation(QCanSignalDescription, lambda: Rituals.callFrom(
-        'QtSerialBus', 'ritual_ZN21QCanSignalDescriptionC1Ev'))
+        'QtSerialBus', 'ritual_ZN21QCanSignalDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCanSignalDescription) -> None:
@@ -1185,7 +1196,8 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     #      QCanSignalDescription &other)
     self._noteCreation(QCanSignalDescription, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN21QCanSignalDescriptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1329,7 +1341,7 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCanSignalDescription>': the list of QCanSignalDescription,
 #  which 'QList[QCanSignalDescription]' gives. It is made here, so that there
 #  is one as soon as there can be a QCanSignalDescription.
-QList.createKind(
+QList.createSpecialization(
     QCanSignalDescription, 'value',
     make='ritual_list_make_QCanSignalDescription',
     add='ritual_list_add_QCanSignalDescription',
@@ -1339,10 +1351,10 @@ QList.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QCanSignalDescription>': the QHash from text to
-#  QCanSignalDescription, which 'QHash[str, QCanSignalDescription]' gives. It
-#  is completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QCanSignalDescription>', which 'QHash[str,
+#  QCanSignalDescription]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
     str, QCanSignalDescription, 'value',
     make='ritual_map_make_QHash_QString_QCanSignalDescription',
     put='ritual_map_put_QHash_QString_QCanSignalDescription',

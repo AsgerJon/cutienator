@@ -213,7 +213,8 @@ class QTextureAtlasPrivate(Qt3DRender.QAbstractTexturePrivate):
     """
     #  Qt3DExtras::QTextureAtlasPrivate::QTextureAtlasPrivate()
     self._noteCreation(QTextureAtlasPrivate, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras20QTextureAtlasPrivateC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras20QTextureAtlasPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

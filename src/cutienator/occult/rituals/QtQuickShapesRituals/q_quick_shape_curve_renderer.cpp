@@ -907,3 +907,39 @@ void ritual_own_ZN24QQuickShapeCurveRenderer14setStrokeStyleEiN15QQuickShapePath
       dashOffset,
       *dashPattern);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QList<PathData> QQuickShapeCurveRenderer::m_paths
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeCurveRenderer::PathData> *ritual_get_24QQuickShapeCurveRenderer7m_paths(
+    QQuickShapeCurveRenderer *self) {
+  return &self->m_paths;
+}
+
+//  writes the data member QList<PathData> QQuickShapeCurveRenderer::m_paths
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRenderer7m_paths(
+    QQuickShapeCurveRenderer *self,
+    const QList<QQuickShapeCurveRenderer::PathData> *value) {
+  self->m_paths = *value;
+}
+
+//  reads the data member QList<PathData>
+//      QQuickShapeCurveRenderer::m_removedPaths
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeCurveRenderer::PathData> *ritual_get_24QQuickShapeCurveRenderer14m_removedPaths(
+    QQuickShapeCurveRenderer *self) {
+  return &self->m_removedPaths;
+}
+
+//  writes the data member QList<PathData>
+//      QQuickShapeCurveRenderer::m_removedPaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRenderer14m_removedPaths(
+    QQuickShapeCurveRenderer *self,
+    const QList<QQuickShapeCurveRenderer::PathData> *value) {
+  self->m_removedPaths = *value;
+}

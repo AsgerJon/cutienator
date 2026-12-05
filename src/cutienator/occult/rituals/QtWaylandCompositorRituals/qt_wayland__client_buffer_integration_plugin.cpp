@@ -312,3 +312,32 @@ const QMetaObject *ritual_method_list_QtWayland_ClientBufferIntegrationPlugin() 
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  void *QtWayland::ClientBufferIntegrationPlugin::qt_metacast(const char
+//      *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN9QtWayland29ClientBufferIntegrationPlugin11qt_metacastEPKc(
+    QtWayland::ClientBufferIntegrationPlugin *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int
+//      QtWayland::ClientBufferIntegrationPlugin::qt_metacall(QMetaObject::Ca
+//      ll a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN9QtWayland29ClientBufferIntegrationPlugin11qt_metacallEN11QMetaObject4CallEiPPv(
+    QtWayland::ClientBufferIntegrationPlugin *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // QT_CONFIG(opengl)

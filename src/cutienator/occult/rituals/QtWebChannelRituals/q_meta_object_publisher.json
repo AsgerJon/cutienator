@@ -168,6 +168,12 @@
     ],
     "ritual_set_20QMetaObjectPublisher17registeredObjects": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QMetaObjectPublisher25transportedWrappedObjects": [
+      "address", "address"
+    ],
+    "ritual_set_20QMetaObjectPublisher25transportedWrappedObjects": [
+      "nothing", "address", "address"
     ]
   }
 }

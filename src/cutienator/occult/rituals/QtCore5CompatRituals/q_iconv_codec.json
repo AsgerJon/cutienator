@@ -27,6 +27,7 @@
     "ritual_own_ZNK11QIconvCodec7mibEnumEv": ["int", "address"],
     "ritual_drop_QIconvCodec__iconv_t": ["nothing", "address"],
     "ritual_get_11QIconvCodec10utf16Codec": ["address", "address"],
-    "ritual_set_11QIconvCodec10utf16Codec": ["nothing", "address", "address"]
+    "ritual_set_11QIconvCodec10utf16Codec": ["nothing", "address", "address"],
+    "ritual_drop_QIconvCodec__libiconv_t": ["nothing", "address"]
   }
 }

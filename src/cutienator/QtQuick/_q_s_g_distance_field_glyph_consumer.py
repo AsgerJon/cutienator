@@ -172,7 +172,8 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
     #  QSGDistanceFieldGlyphConsumer::QSGDistanceFieldGlyphConsumer()
     self._noteCreation(
         QSGDistanceFieldGlyphConsumer, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN29QSGDistanceFieldGlyphConsumerC1Ev'))
+            'QtQuick', 'ritual_ZN29QSGDistanceFieldGlyphConsumerC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -318,7 +318,8 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QWebEngineCookieStorePrivate.CookieData, lambda: Rituals.callFrom(
               'QtWebEngineCore',
-              'ritual_ZN28QWebEngineCookieStorePrivate10CookieDataC1Ev'))
+              'ritual_ZN28QWebEngineCookieStorePrivate10CookieDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -347,7 +348,8 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
           QWebEngineCookieStorePrivate.CookieData, lambda: Rituals.callFrom(
               'QtWebEngineCore',
               'ritual_ZN28QWebEngineCookieStorePrivate10CookieDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,7 +375,7 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
   #  QWebEngineCookieStorePrivate::CookieData, which 'QList[CookieData]'
   #  gives. It is made here, so that there is one as soon as there can be a
   #  QWebEngineCookieStorePrivate::CookieData.
-  QList.createKind(
+  QList.createSpecialization(
       CookieData, 'value',
       make='ritual_list_make_QWebEngineCookieStorePrivate__CookieData',
       add='ritual_list_add_QWebEngineCookieStorePrivate__CookieData',
@@ -699,8 +701,10 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QWebEngineCookieStorePrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
-            'ritual_ZN28QWebEngineCookieStorePrivateC1EP21QWebEngineCookieSt'
-            'ore', self._addressOf(q)))
+            'ritual_ZN28QWebEngineCookieStorePrivateC1EP21QWebEngineCookieS'
+            'tore',
+            self._addressOf(q),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineCookieStorePrivate) -> None:
@@ -725,7 +729,8 @@ class QWebEngineCookieStorePrivate(CuteMixin, metaclass=MetaCute):
         QWebEngineCookieStorePrivate, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN28QWebEngineCookieStorePrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

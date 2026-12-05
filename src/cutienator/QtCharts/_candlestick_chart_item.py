@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from ..QtWidgets import QGraphicsItem
 from . import ChartItem
 
@@ -69,9 +69,9 @@ class CandlestickChartItem(ChartItem):
   'updateCandlestickGeometry', 'updateCandlestickAppearance', 'addTimestamp',
   'removeTimestamp', 'updateTimePeriod'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's CandlestickChartItem that
-  Python can read are attributes, 7 in all: 'm_boundingRect', 'm_series',
-  'm_seriesIndex', 'm_seriesCount', 'm_timestamps', 'm_timePeriod',
-  'm_animation'; see the section 'NAMESPACE'.
+  Python can read are attributes, 8 in all: 'm_boundingRect', 'm_series',
+  'm_seriesIndex', 'm_seriesCount', 'm_candlesticks', 'm_timestamps',
+  'm_timePeriod', 'm_animation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,7 +148,8 @@ class CandlestickChartItem(ChartItem):
     #  QString CandlestickChartItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20CandlestickChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +184,7 @@ class CandlestickChartItem(ChartItem):
   m_series = Field()
   m_seriesIndex = Field()
   m_seriesCount = Field()
+  m_candlesticks = Field()
   m_timestamps = Field()
   m_timePeriod = Field()
   m_animation = Field()
@@ -241,6 +243,22 @@ class CandlestickChartItem(ChartItem):
     return self.uglySide.call(
         'ritual_get_20CandlestickChartItem13m_seriesCount',
     )
+
+  @m_candlesticks.GET
+  def _getM_candlesticks(self) -> QHash[QCandlestickSet, Candlestick]:
+    """
+    Reads Qt's data member 'QHash<QCandlestickSet *, Candlestick *>
+    CandlestickChartItem::m_candlesticks' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    CandlestickChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QCandlestickSet *, Candlestick *>
+    #      CandlestickChartItem::m_candlesticks
+    address = self.uglySide.call(
+        'ritual_get_20CandlestickChartItem14m_candlesticks',
+    )
+    from . import Candlestick
+    return QHash[QCandlestickSet, Candlestick]._cuteInside(address, self)
 
   @m_timestamps.GET
   def _getM_timestamps(self) -> QList[float]:
@@ -383,6 +401,29 @@ class CandlestickChartItem(ChartItem):
         'ritual_set_20CandlestickChartItem13m_seriesCount', value,
     )
 
+  @m_candlesticks.SET
+  def _setM_candlesticks(
+      self,
+      value: QHash[QCandlestickSet, Candlestick],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QCandlestickSet *, Candlestick *>
+    CandlestickChartItem::m_candlesticks'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import Candlestick
+    if isinstance(value, (list, tuple)):
+      value = QHash[QCandlestickSet, Candlestick](value)
+    if not isinstance(value, QHash[QCandlestickSet, Candlestick]):
+      raise TypeException(
+          'm_candlesticks', value, QHash[QCandlestickSet, Candlestick])
+    #  writes the data member QHash<QCandlestickSet *, Candlestick *>
+    #      CandlestickChartItem::m_candlesticks
+    self.uglySide.call(
+        'ritual_set_20CandlestickChartItem14m_candlesticks',
+        self._valueOf(value),
+    )
+
   @m_timestamps.SET
   def _setM_timestamps(self, value: QList[float]) -> None:
     """
@@ -503,8 +544,9 @@ class CandlestickChartItem(ChartItem):
     self._noteCreation(CandlestickChartItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN20CandlestickChartItemC1EP18QCandlestickSeriesP13QGraphic'
-        'sItem', self._addressOf(series),
-        self._addressOf(item, 'QGraphicsItem')))
+        'sItem',
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

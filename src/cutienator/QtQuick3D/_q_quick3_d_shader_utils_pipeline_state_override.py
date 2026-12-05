@@ -209,7 +209,8 @@ class QQuick3DShaderUtilsPipelineStateOverride(QQuick3DShaderUtilsRenderCommand)
     return Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN40QQuick3DShaderUtilsPipelineStateOverride2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1266,7 +1267,8 @@ class QQuick3DShaderUtilsPipelineStateOverride(QQuick3DShaderUtilsRenderCommand)
     self._noteCreation(
         QQuick3DShaderUtilsPipelineStateOverride, lambda: Rituals.callFrom(
             'QtQuick3D',
-            'ritual_ZN40QQuick3DShaderUtilsPipelineStateOverrideC1Ev'))
+            'ritual_ZN40QQuick3DShaderUtilsPipelineStateOverrideC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -804,7 +804,8 @@ class QQuick3DRenderStats(QObject):
       #  QQuick3DRenderStats::Results::Results()
       self._noteCreation(
           QQuick3DRenderStats.Results, lambda: Rituals.callFrom(
-              'QtQuick3D', 'ritual_ZN19QQuick3DRenderStats7ResultsC1Ev'))
+              'QtQuick3D', 'ritual_ZN19QQuick3DRenderStats7ResultsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DRenderStats.Results) -> None:
@@ -829,7 +830,8 @@ class QQuick3DRenderStats(QObject):
       self._noteCreation(
           QQuick3DRenderStats.Results, lambda: Rituals.callFrom(
               'QtQuick3D', 'ritual_ZN19QQuick3DRenderStats7ResultsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -895,7 +897,8 @@ class QQuick3DRenderStats(QObject):
     #  QString QQuick3DRenderStats::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DRenderStats2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1884,7 +1887,8 @@ class QQuick3DRenderStats(QObject):
     #  QQuick3DRenderStats::QQuick3DRenderStats(QObject *parent)
     self._noteCreation(QQuick3DRenderStats, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN19QQuick3DRenderStatsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

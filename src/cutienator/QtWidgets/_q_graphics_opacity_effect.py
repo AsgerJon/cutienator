@@ -130,7 +130,8 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
     #      n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsOpacityEffect2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,7 +298,8 @@ class QGraphicsOpacityEffect(QGraphicsEffect):
     #  QGraphicsOpacityEffect::QGraphicsOpacityEffect(QObject *parent)
     self._noteCreation(QGraphicsOpacityEffect, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QGraphicsOpacityEffectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

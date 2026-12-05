@@ -137,7 +137,8 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN37QQuickSaturationLightnessPickerCanvas2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,7 +407,9 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
         QQuickSaturationLightnessPickerCanvas, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
             'ritual_ZN37QQuickSaturationLightnessPickerCanvasC1EP10QQuickIt'
-            'em', self._addressOf(parent)))
+            'em',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

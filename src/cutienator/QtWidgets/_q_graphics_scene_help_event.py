@@ -223,7 +223,8 @@ class QGraphicsSceneHelpEvent(QGraphicsSceneEvent):
     #  QGraphicsSceneHelpEvent::QGraphicsSceneHelpEvent(Type type)
     self._noteCreation(QGraphicsSceneHelpEvent, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QGraphicsSceneHelpEventC1EN6QEvent4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

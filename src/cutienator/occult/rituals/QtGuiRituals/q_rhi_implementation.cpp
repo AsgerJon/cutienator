@@ -3002,3 +3002,130 @@ QList<QRhiAdapter *> *ritual_own_ZNK18QRhiImplementation29enumerateAdaptersBefor
       self->QRhiImplementation::enumerateAdaptersBeforeCreate(
           nativeHandles));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QRhi::FrameOpResult
+//      QRhiImplementation::beginOffscreenFrame(QRhiCommandBuffer **cb,
+//      QRhi::BeginFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN18QRhiImplementation19beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE(
+    QRhiImplementation *self,
+    QRhiCommandBuffer **cb,
+    int flags) {
+  return self->beginOffscreenFrame(
+      cb,
+      QFlags<QRhi::BeginFrameFlag>::fromInt(flags));
+}
+
+//  void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
+//      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+//      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE(
+    QRhiImplementation *self,
+    QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb,
+    int dynamicOffsetCount,
+    const QRhiCommandBuffer::DynamicOffset *dynamicOffsets) {
+  self->setShaderResources(cb, srb, dynamicOffsetCount, dynamicOffsets);
+}
+
+//  void QRhiImplementation::setVertexInput(QRhiCommandBuffer *cb, int
+//      startBinding, int bindingCount, const QRhiCommandBuffer::VertexInput
+//      *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
+//      QRhiCommandBuffer::IndexFormat indexFormat)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QRhiImplementation14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE(
+    QRhiImplementation *self,
+    QRhiCommandBuffer *cb,
+    int startBinding,
+    int bindingCount,
+    const QRhiCommandBuffer::VertexInput *bindings,
+    QRhiBuffer *indexBuf,
+    quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat) {
+  self->setVertexInput(
+      cb,
+      startBinding,
+      bindingCount,
+      bindings,
+      indexBuf,
+      indexOffset,
+      indexFormat);
+}
+
+//  void QRhiImplementation::addCleanupCallback(const QRhi::CleanupCallback
+//      &callback)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QRhiImplementation18addCleanupCallbackERKSt8functionIFvP4QRhiEE(
+    QRhiImplementation *self,
+    const QRhi::CleanupCallback *callback) {
+  self->addCleanupCallback(*callback);
+}
+
+//  void QRhiImplementation::addCleanupCallback(const void *key, const
+//      QRhi::CleanupCallback &callback)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QRhiImplementation18addCleanupCallbackEPKvRKSt8functionIFvP4QRhiEE(
+    QRhiImplementation *self,
+    const void *key,
+    const QRhi::CleanupCallback *callback) {
+  self->addCleanupCallback(key, *callback);
+}
+
+//  void QRhiImplementation::removeCleanupCallback(const void *key)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QRhiImplementation21removeCleanupCallbackEPKv(
+    QRhiImplementation *self,
+    const void *key) {
+  self->removeCleanupCallback(key);
+}
+
+//  QRhiShaderResourceBinding::Data
+//      *QRhiImplementation::shaderResourceBindingData(QRhiShaderResourceBind
+//      ing &binding)
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data *ritual_ZN18QRhiImplementation25shaderResourceBindingDataER25QRhiShaderResourceBinding(
+    QRhiShaderResourceBinding *binding) {
+  return QRhiImplementation::shaderResourceBindingData(*binding);
+}
+
+//  reads the data member QHash<QRhiResource *, bool>
+//      QRhiImplementation::resources
+extern "C" Q_DECL_EXPORT
+QHash<QRhiResource *, bool> *ritual_get_18QRhiImplementation9resources(
+    QRhiImplementation *self) {
+  return &self->resources;
+}
+
+//  writes the data member QHash<QRhiResource *, bool>
+//      QRhiImplementation::resources
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation9resources(
+    QRhiImplementation *self,
+    const QHash<QRhiResource *, bool> *value) {
+  self->resources = *value;
+}
+
+//  reads the data member QSet<QRhiResource *>
+//      QRhiImplementation::pendingDeleteResources
+extern "C" Q_DECL_EXPORT
+QSet<QRhiResource *> *ritual_get_18QRhiImplementation22pendingDeleteResources(
+    QRhiImplementation *self) {
+  return &self->pendingDeleteResources;
+}
+
+//  writes the data member QSet<QRhiResource *>
+//      QRhiImplementation::pendingDeleteResources
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation22pendingDeleteResources(
+    QRhiImplementation *self,
+    const QSet<QRhiResource *> *value) {
+  self->pendingDeleteResources = *value;
+}

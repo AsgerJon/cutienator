@@ -312,7 +312,8 @@ class QInputMethodEvent(QEvent):
       self._noteCreation(
           QInputMethodEvent.Attribute, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN17QInputMethodEvent9AttributeC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +339,7 @@ class QInputMethodEvent(QEvent):
   #  QInputMethodEvent::Attribute, which 'QList[Attribute]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QInputMethodEvent::Attribute.
-  QList.createKind(
+  QList.createSpecialization(
       Attribute, 'value',
       make='ritual_list_make_QInputMethodEvent__Attribute',
       add='ritual_list_add_QInputMethodEvent__Attribute',
@@ -688,7 +689,8 @@ class QInputMethodEvent(QEvent):
     """
     #  QInputMethodEvent::QInputMethodEvent(const QInputMethodEvent &a0)
     self._noteCreation(QInputMethodEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QInputMethodEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN17QInputMethodEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -701,7 +703,8 @@ class QInputMethodEvent(QEvent):
     """
     #  QInputMethodEvent::QInputMethodEvent()
     self._noteCreation(QInputMethodEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QInputMethodEventC1Ev'))
+        'QtGui', 'ritual_ZN17QInputMethodEventC1Ev',
+    ))
 
   @overload(str, QList[Attribute])
   def __init__(self, preeditText: str, attributes: QList[Attribute]) -> None:
@@ -729,7 +732,8 @@ class QInputMethodEvent(QEvent):
     self._noteCreation(QInputMethodEvent, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QInputMethodEventC1ERK7QStringRK5QListINS_9AttributeEE',
-        preeditText, self._valueOf(attributes)))
+        preeditText, self._valueOf(attributes),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

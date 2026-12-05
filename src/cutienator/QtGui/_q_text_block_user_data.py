@@ -120,7 +120,8 @@ class QTextBlockUserData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextBlockUserData::QTextBlockUserData()
     self._noteCreation(QTextBlockUserData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QTextBlockUserDataC1Ev'))
+        'QtGui', 'ritual_ZN18QTextBlockUserDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextBlockUserData) -> None:
@@ -143,7 +144,8 @@ class QTextBlockUserData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QTextBlockUserData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QTextBlockUserDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

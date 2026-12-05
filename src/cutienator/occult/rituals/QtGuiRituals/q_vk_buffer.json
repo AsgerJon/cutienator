@@ -21,6 +21,9 @@
     "ritual_ZN9QVkBuffer6createEv": ["bool", "address"],
     "ritual_ZN9QVkBuffer41endFullDynamicBufferUpdateForCurrentFrameEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QVkBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv": [
+      "address", "address"
     ]
   }
 }

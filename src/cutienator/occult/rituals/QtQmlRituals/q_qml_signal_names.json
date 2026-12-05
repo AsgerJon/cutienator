@@ -28,6 +28,33 @@
     ],
     "ritual_ZN15QQmlSignalNamesD1Ev": ["nothing", "address"],
     "ritual_ZN15QQmlSignalNamesC1Ev": ["address"],
-    "ritual_ZN15QQmlSignalNamesC1ERKS_": ["address", "address"]
+    "ritual_ZN15QQmlSignalNamesC1ERKS_": ["address", "address"],
+    "ritual_ZN15QQmlSignalNames31propertyNameToChangedSignalNameE20QBasicUtf8StringViewILb0EE": [
+      "address", "address"
+    ],
+    "ritual_ZN15QQmlSignalNames31changedSignalNameToPropertyNameE11QStringView": [
+      "address", "text"
+    ],
+    "ritual_ZN15QQmlSignalNames31changedSignalNameToPropertyNameE20QBasicUtf8StringViewILb0EE": [
+      "address", "address"
+    ],
+    "ritual_ZN15QQmlSignalNames32changedHandlerNameToPropertyNameE11QStringView": [
+      "address", "text"
+    ],
+    "ritual_ZN15QQmlSignalNames32changedHandlerNameToPropertyNameE20QBasicUtf8StringViewILb0EE": [
+      "address", "address"
+    ],
+    "ritual_ZN15QQmlSignalNames23handlerNameToSignalNameE11QStringView": [
+      "address", "text"
+    ],
+    "ritual_ZN15QQmlSignalNames30changedHandlerNameToSignalNameE11QStringView": [
+      "address", "text"
+    ],
+    "ritual_ZN15QQmlSignalNames26badHandlerNameToSignalNameE11QStringView": [
+      "address", "text"
+    ],
+    "ritual_drop_QQmlSignalNames__std_optional_QString": [
+      "nothing", "address"
+    ]
   }
 }

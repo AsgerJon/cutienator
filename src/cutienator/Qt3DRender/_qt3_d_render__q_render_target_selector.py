@@ -126,7 +126,8 @@ class QRenderTargetSelector(Qt3DRender.QFrameGraphNode):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QRenderTargetSelector2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,7 +266,8 @@ class QRenderTargetSelector(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QRenderTargetSelector, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QRenderTargetSelectorC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QRenderTargetSelectorPrivate'])
   @overload(WAIT['Qt3DRender.QRenderTargetSelectorPrivate'], Qt3DCore.QNode)
@@ -300,8 +302,9 @@ class QRenderTargetSelector(Qt3DRender.QFrameGraphNode):
     self._noteCreation(QRenderTargetSelector, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QRenderTargetSelectorC1ERNS_28QRenderTarget'
-        'SelectorPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'SelectorPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

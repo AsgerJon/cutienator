@@ -180,7 +180,8 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
       """
       #  QNativeInterface::QGLXContext::TypeInfo::TypeInfo()
       self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1Ev'))
+          'QtGui', 'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QGLXContext.TypeInfo) -> None:
@@ -205,7 +206,8 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QGLXContext.TypeInfo, lambda: Rituals.callFrom(
           'QtGui',
           'ritual_ZN16QNativeInterface11QGLXContext8TypeInfoC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,8 +276,9 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
-        'xtRecP14QOpenGLContext', configBasedContext,
-        CuteMixin._addressOf(shareContext))
+        'xtRecP14QOpenGLContext',
+        configBasedContext, CuteMixin._addressOf(shareContext),
+    )
     from . import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
 
@@ -332,8 +335,10 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QNativeInterface11QGLXContext10fromNativeEP15__GLXconte'
-        'xtRecPvP14QOpenGLContext', visualBasedContext, visualInfo[0],
-        CuteMixin._addressOf(shareContext))
+        'xtRecPvP14QOpenGLContext',
+        visualBasedContext, visualInfo[0],
+        CuteMixin._addressOf(shareContext),
+    )
     from . import QOpenGLContext
     return QOpenGLContext._cuteAt(address)
 
@@ -420,7 +425,8 @@ class QGLXContext(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeInterface::QGLXContext::QGLXContext()
     self._noteCreation(QGLXContext, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QNativeInterface11QGLXContextC1Ev'))
+        'QtGui', 'ritual_ZN16QNativeInterface11QGLXContextC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

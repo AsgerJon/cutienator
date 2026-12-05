@@ -17,7 +17,7 @@ from ..QtCore import QList, QObject
 from . import QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QScxmlInvokableService, QScxmlInvokableServiceFactoryPrivate
@@ -46,9 +46,9 @@ class QScxmlInvokableServiceFactory(QObject):
   -----------
 
   Every function of Qt's QScxmlInvokableServiceFactory that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'tr', 'd_func',
-  'invoke', 'invokeInfo', 'parameters'. It can be made from Python, in 1 way;
-  see '__init__'.
+  that Python can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
+  'invoke', 'invokeInfo', 'parameters', 'names'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,15 +61,6 @@ class QScxmlInvokableServiceFactory(QObject):
     *QScxmlInvokableServiceFactory::d_func() const': takes in Python what
     'QScxmlInvokableServiceFactoryPrivate
     *QScxmlInvokableServiceFactory::d_func()' takes.
-  - Qt's 'QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(const
-    QScxmlExecutableContent::InvokeInfo &invokeInfo, const
-    QList<QScxmlExecutableContent::StringId> &names, const
-    QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
-    *parent)': names 'QList<QScxmlExecutableContent::StringId>', which has no
-    cute class yet.
-  - Qt's 'const QList<QScxmlExecutableContent::StringId>
-    &QScxmlInvokableServiceFactory::names() const': gives
-    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -90,9 +81,6 @@ class QScxmlInvokableServiceFactory(QObject):
   - Qt tells when it has removed the C++ QScxmlInvokableServiceFactory. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QScxmlInvokableServiceFactory that has no cute function
-    yet, 'names', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,7 +129,8 @@ class QScxmlInvokableServiceFactory(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN29QScxmlInvokableServiceFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -247,6 +236,27 @@ class QScxmlInvokableServiceFactory(QObject):
     )
     return QList[QScxmlExecutableContent.ParameterInfo]._cuteOwning(address)
 
+  def names(self) -> QList[int]:
+    """
+    Calls Qt's 'const QList<QScxmlExecutableContent::StringId>
+    &QScxmlInvokableServiceFactory::names() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html#names
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<QScxmlExecutableContent::StringId>
+    #      &QScxmlInvokableServiceFactory::names() const
+    address = self.uglySide.call(
+        'ritual_ZNK29QScxmlInvokableServiceFactory5namesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,6 +272,72 @@ class QScxmlInvokableServiceFactory(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(
+      WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']],
+  )
+  @overload(
+      WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']], QObject,
+  )
+  @overload(
+      WAIT['QScxmlExecutableContent.InvokeInfo'], QList[int],
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']], NoneType,
+  )
+  def __init__(
+      self,
+      invokeInfo: QScxmlExecutableContent.InvokeInfo,
+      names: QList[int],
+      parameters: QList[QScxmlExecutableContent.ParameterInfo],
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(const
+    QScxmlExecutableContent::InvokeInfo &invokeInfo, const
+    QList<QScxmlExecutableContent::StringId> &names, const
+    QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinvokableservicefactory.html
+
+    Parameters
+    ----------
+
+    invokeInfo : QScxmlExecutableContent.InvokeInfo
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::InvokeInfo, which stays Python's own.
+
+    names : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    parameters : QList[QScxmlExecutableContent.ParameterInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QScxmlInvokableServiceFactory::QScxmlInvokableServiceFactory(const
+    #      QScxmlExecutableContent::InvokeInfo &invokeInfo, const
+    #      QList<QScxmlExecutableContent::StringId> &names, const
+    #      QList<QScxmlExecutableContent::ParameterInfo> &parameters, QObject
+    #      *parent)
+    self._noteCreation(
+        QScxmlInvokableServiceFactory, lambda: Rituals.callFrom(
+            'QtScxml',
+            'ritual_ZN29QScxmlInvokableServiceFactoryC1ERKN23QScxmlExecutab'
+            'leContent10InvokeInfoERK5QListIiERKS4_INS0_13ParameterInfoEEP7'
+            'QObject',
+            self._valueOf(invokeInfo), self._valueOf(names),
+            self._valueOf(parameters), self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(QScxmlInvokableServiceFactoryPrivate, QObject)
   @overload(QScxmlInvokableServiceFactoryPrivate, NoneType)
@@ -295,9 +371,10 @@ class QScxmlInvokableServiceFactory(QObject):
     self._noteCreation(
         QScxmlInvokableServiceFactory, lambda: Rituals.callFrom(
             'QtScxml',
-            'ritual_ZN29QScxmlInvokableServiceFactoryC1ER36QScxmlInvokableSe'
-            'rvi' 'ceFactoryPrivateP7QObject', self._addressOf(dd),
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN29QScxmlInvokableServiceFactoryC1ER36QScxmlInvokableS'
+            'erviceFactoryPrivateP7QObject',
+            self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,17 +451,3 @@ class QScxmlInvokableServiceFactory(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-
-  @staticmethod
-  def names(*__, **_) -> Never:
-    """
-    Qt's 'const QList<QScxmlExecutableContent::StringId>
-    &QScxmlInvokableServiceFactory::names() const': gives
-    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlInvokableServiceFactory.names' has no cute function yet. "
-        "Qt's 'const QList<QScxmlExecutableContent::StringId> "
-        "&QScxmlInvokableServiceFactory::names() const': gives "
-        "'QList<QScxmlExecutableContent::StringId>', which has no cute "
-        "class yet.")

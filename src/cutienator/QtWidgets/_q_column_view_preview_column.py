@@ -385,7 +385,8 @@ class QColumnViewPreviewColumn(QAbstractItemView):
     #  QColumnViewPreviewColumn::QColumnViewPreviewColumn(QWidget *parent)
     self._noteCreation(QColumnViewPreviewColumn, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN24QColumnViewPreviewColumnC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

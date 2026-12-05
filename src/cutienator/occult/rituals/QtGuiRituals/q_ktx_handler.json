@@ -18,6 +18,9 @@
       "nothing", "address"
     ],
     "ritual_get_11QKtxHandler13inverseEndian": ["bool", "address"],
-    "ritual_set_11QKtxHandler13inverseEndian": ["nothing", "address", "bool"]
+    "ritual_set_11QKtxHandler13inverseEndian": ["nothing", "address", "bool"],
+    "ritual_ZN11QKtxHandler11checkHeaderERK9KTXHeader": [
+      "bool", "address", "address"
+    ]
   }
 }

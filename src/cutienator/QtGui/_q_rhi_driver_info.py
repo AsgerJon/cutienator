@@ -237,7 +237,8 @@ class QRhiDriverInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiDriverInfo::QRhiDriverInfo()
     self._noteCreation(QRhiDriverInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QRhiDriverInfoC1Ev'))
+        'QtGui', 'ritual_ZN14QRhiDriverInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiDriverInfo) -> None:
@@ -256,7 +257,8 @@ class QRhiDriverInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiDriverInfo::QRhiDriverInfo(const QRhiDriverInfo &other)
     self._noteCreation(QRhiDriverInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QRhiDriverInfoC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN14QRhiDriverInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

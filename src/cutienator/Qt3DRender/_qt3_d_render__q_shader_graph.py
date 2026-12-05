@@ -352,7 +352,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DRender::QShaderGraph::Edge::Edge()
       self._noteCreation(QShaderGraph.Edge, lambda: Rituals.callFrom(
-          'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1Ev'))
+          'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QShaderGraph.Edge) -> None:
@@ -376,7 +377,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       #      Qt3DRender::QShaderGraph::Edge &other)
       self._noteCreation(QShaderGraph.Edge, lambda: Rituals.callFrom(
           'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,7 +404,7 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
   #  Qt3DRender::QShaderGraph::Edge, which 'QList[Edge]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  Qt3DRender::QShaderGraph::Edge.
-  QList.createKind(
+  QList.createSpecialization(
       Edge, 'value',
       make='ritual_list_make_Qt3DRender__QShaderGraph__Edge',
       add='ritual_list_add_Qt3DRender__QShaderGraph__Edge',
@@ -683,7 +685,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       """
       #  Qt3DRender::QShaderGraph::Statement::Statement()
       self._noteCreation(QShaderGraph.Statement, lambda: Rituals.callFrom(
-          'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph9StatementC1Ev'))
+          'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraph9StatementC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QShaderGraph.Statement) -> None:
@@ -708,7 +711,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QShaderGraph.Statement, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender12QShaderGraph9StatementC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -734,7 +738,7 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
   #  Qt3DRender::QShaderGraph::Statement, which 'QList[Statement]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  Qt3DRender::QShaderGraph::Statement.
-  QList.createKind(
+  QList.createSpecialization(
       Statement, 'value',
       make='ritual_list_make_Qt3DRender__QShaderGraph__Statement',
       add='ritual_list_add_Qt3DRender__QShaderGraph__Statement',
@@ -960,7 +964,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderGraph::QShaderGraph()
     self._noteCreation(QShaderGraph, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraphC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraphC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderGraph) -> None:
@@ -983,7 +988,8 @@ class QShaderGraph(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QShaderGraph, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender12QShaderGraphC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

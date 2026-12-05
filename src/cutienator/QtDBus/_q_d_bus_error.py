@@ -150,7 +150,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     #  QString QDBusError::errorString(ErrorType error)
     return Rituals.callFrom(
         'QtDBus', 'ritual_ZN10QDBusError11errorStringENS_9ErrorTypeE',
-        error.value)
+        error.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,7 +353,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusError::QDBusError()
     self._noteCreation(QDBusError, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN10QDBusErrorC1Ev'))
+        'QtDBus', 'ritual_ZN10QDBusErrorC1Ev',
+    ))
 
   @overload(QDBusMessage)
   def __init__(self, msg: QDBusMessage) -> None:
@@ -372,7 +374,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     #  QDBusError::QDBusError(const QDBusMessage &msg)
     self._noteCreation(QDBusError, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN10QDBusErrorC1ERK12QDBusMessage',
-        self._valueOf(msg)))
+        self._valueOf(msg),
+    ))
 
   @overload(ErrorType, str)
   def __init__(self, error: ErrorType, message: str) -> None:
@@ -394,7 +397,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     #  QDBusError::QDBusError(ErrorType error, const QString &message)
     self._noteCreation(QDBusError, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN10QDBusErrorC1ENS_9ErrorTypeERK7QString',
-        error.value, message))
+        error.value, message,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusError) -> None:
@@ -413,7 +417,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusError::QDBusError(const QDBusError &other)
     self._noteCreation(QDBusError, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN10QDBusErrorC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN10QDBusErrorC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -433,7 +438,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusError::QDBusError(const DBusError *error)
     self._noteCreation(QDBusError, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN10QDBusErrorC1EPK9DBusError', error))
+        'QtDBus', 'ritual_ZN10QDBusErrorC1EPK9DBusError', error,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

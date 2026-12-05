@@ -96,7 +96,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     """
     #  const QItemEditorFactory *QItemEditorFactory::defaultFactory()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QItemEditorFactory14defaultFactoryEv')
+        'QtWidgets', 'ritual_ZN18QItemEditorFactory14defaultFactoryEv',
+    )
     return QItemEditorFactory._cuteAt(address)
 
   @staticmethod
@@ -121,7 +122,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     #      *factory)
     Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QItemEditorFactory17setDefaultFactoryEPS_',
-        CuteMixin._addressOf(factory))
+        CuteMixin._addressOf(factory),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,7 +330,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QItemEditorFactory::QItemEditorFactory()
     self._noteCreation(QItemEditorFactory, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QItemEditorFactoryC1Ev'))
+        'QtWidgets', 'ritual_ZN18QItemEditorFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QItemEditorFactory) -> None:
@@ -351,7 +354,8 @@ class QItemEditorFactory(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QItemEditorFactory, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QItemEditorFactoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

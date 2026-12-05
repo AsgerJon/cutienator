@@ -161,7 +161,9 @@ class QSSGShaderKeyDiffuseModel(CuteMixin, metaclass=MetaCute):
     #      *inName)
     self._noteCreation(QSSGShaderKeyDiffuseModel, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGShaderKeyDiffuseModelC1EPKc', self._bytesOf(inName)))
+        'ritual_ZN25QSSGShaderKeyDiffuseModelC1EPKc',
+        self._bytesOf(inName),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyDiffuseModel) -> None:
@@ -184,7 +186,9 @@ class QSSGShaderKeyDiffuseModel(CuteMixin, metaclass=MetaCute):
     #      QSSGShaderKeyDiffuseModel &other)
     self._noteCreation(QSSGShaderKeyDiffuseModel, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGShaderKeyDiffuseModelC1ERKS_', self._valueOf(other)))
+        'ritual_ZN25QSSGShaderKeyDiffuseModelC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

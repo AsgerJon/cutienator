@@ -45,3 +45,25 @@ void ritual_ZN25QAssociativeConstIteratorD1Ev(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_DEPRECATED_SINCE(6, 15)
+
+//  QVariantConstPointer QAssociativeConstIterator::operator->() const
+extern "C" Q_DECL_EXPORT
+QVariantConstPointer *ritual_ZNK25QAssociativeConstIteratorptEv(
+    const QAssociativeConstIterator *self) {
+  return new QVariantConstPointer(self->operator->());
+}
+
+//  a QVariantConstPointer a ritual of QAssociativeConstIterator gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QAssociativeConstIterator__QVariantConstPointer(
+    QVariantConstPointer *self) {
+  delete self;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 15)

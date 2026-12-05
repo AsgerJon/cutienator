@@ -197,7 +197,8 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
     """
     #  QCocoaPrinterSupport::QCocoaPrinterSupport()
     self._noteCreation(QCocoaPrinterSupport, lambda: Rituals.callFrom(
-        'QtPrintSupport', 'ritual_ZN20QCocoaPrinterSupportC1Ev'))
+        'QtPrintSupport', 'ritual_ZN20QCocoaPrinterSupportC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCocoaPrinterSupport) -> None:
@@ -220,7 +221,8 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
     #      &other)
     self._noteCreation(QCocoaPrinterSupport, lambda: Rituals.callFrom(
         'QtPrintSupport', 'ritual_ZN20QCocoaPrinterSupportC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -294,7 +294,8 @@ class ItemData(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const ItemData &lhs, const ItemData &rhs)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internaleqERKNS_8ItemDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -323,7 +324,8 @@ class ItemData(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const ItemData &lhs, const ItemData &rhs)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internalneERKNS_8ItemDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -350,7 +352,8 @@ class ItemData(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::ItemData::ItemData()
     self._noteCreation(ItemData, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18qdesigner_internal8ItemDataC1Ev'))
+        'QtDesigner', 'ritual_ZN18qdesigner_internal8ItemDataC1Ev',
+    ))
 
   @overload(QListWidgetItem, bool)
   @overload(NoneType, bool)
@@ -378,7 +381,8 @@ class ItemData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ItemData, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal8ItemDataC1EPK15QListWidgetItemb',
-        self._addressOf(item), editor))
+        self._addressOf(item), editor,
+    ))
 
   @overload(QTableWidgetItem, bool)
   def __init__(self, item: Optional[QTableWidgetItem], editor: bool) -> None:
@@ -405,7 +409,8 @@ class ItemData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ItemData, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal8ItemDataC1EPK16QTableWidgetItemb',
-        self._addressOf(item), editor))
+        self._addressOf(item), editor,
+    ))
 
   @overload(QTreeWidgetItem, int)
   @overload(NoneType, int)
@@ -433,7 +438,8 @@ class ItemData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ItemData, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal8ItemDataC1EPK15QTreeWidgetItemi',
-        self._addressOf(item), column))
+        self._addressOf(item), column,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ItemData) -> None:
@@ -456,7 +462,8 @@ class ItemData(CuteMixin, metaclass=MetaCute):
     #      qdesigner_internal::ItemData &other)
     self._noteCreation(ItemData, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal8ItemDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,7 +532,7 @@ class ItemData(CuteMixin, metaclass=MetaCute):
 #  qdesigner_internal::ItemData, which 'QList[ItemData]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  qdesigner_internal::ItemData.
-QList.createKind(
+QList.createSpecialization(
     ItemData, 'value',
     make='ritual_list_make_qdesigner_internal__ItemData',
     add='ritual_list_add_qdesigner_internal__ItemData',

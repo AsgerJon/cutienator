@@ -39,6 +39,12 @@
     ],
     "ritual_take_QTableWidgetPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QTableWidgetPrivate20supportedDragActions": [
+      "address", "address"
+    ],
+    "ritual_set_19QTableWidgetPrivate20supportedDragActions": [
+      "nothing", "address", "address"
     ]
   }
 }

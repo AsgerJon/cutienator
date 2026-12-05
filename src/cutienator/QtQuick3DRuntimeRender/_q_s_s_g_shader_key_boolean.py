@@ -171,7 +171,8 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
     #  QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const char *inName)
     self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGShaderKeyBooleanC1EPKc',
-        self._bytesOf(inName)))
+        self._bytesOf(inName),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyBoolean) -> None:
@@ -194,7 +195,8 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
     #      &other)
     self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGShaderKeyBooleanC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -145,7 +145,9 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
     return QDateTimeEdit.Sections(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN20QDateTimeEditPrivate15convertSectionsE6QFlagsIN15QDateT'
-        'imeParser7SectionEE', s.value))
+        'imeParser7SectionEE',
+        s.value,
+    ))
 
   @staticmethod
   @overload(QDateTimeParser.Section)
@@ -176,7 +178,9 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
     return QDateTimeEdit.Section(Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN20QDateTimeEditPrivate15convertToPublicEN15QDateTimeParse'
-        'r7SectionE', s.value))
+        'r7SectionE',
+        s.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

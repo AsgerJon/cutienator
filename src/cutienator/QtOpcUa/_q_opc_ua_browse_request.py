@@ -296,7 +296,8 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaBrowseRequest::QOpcUaBrowseRequest()
     self._noteCreation(QOpcUaBrowseRequest, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaBrowseRequestC1Ev'))
+        'QtOpcUa', 'ritual_ZN19QOpcUaBrowseRequestC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaBrowseRequest) -> None:
@@ -319,7 +320,8 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpcUaBrowseRequest, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaBrowseRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

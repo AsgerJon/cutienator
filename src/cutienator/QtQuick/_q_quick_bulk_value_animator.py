@@ -380,7 +380,8 @@ class QQuickBulkValueAnimator(QAbstractAnimationJob):
     """
     #  QQuickBulkValueAnimator::QQuickBulkValueAnimator()
     self._noteCreation(QQuickBulkValueAnimator, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN23QQuickBulkValueAnimatorC1Ev'))
+        'QtQuick', 'ritual_ZN23QQuickBulkValueAnimatorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

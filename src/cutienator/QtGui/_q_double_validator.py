@@ -140,7 +140,8 @@ class QDoubleValidator(QValidator):
     #  QString QDoubleValidator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN16QDoubleValidator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -499,7 +500,8 @@ class QDoubleValidator(QValidator):
     #  QDoubleValidator::QDoubleValidator(QObject *parent)
     self._noteCreation(QDoubleValidator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN16QDoubleValidatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(float, float, int)
   @overload(float, float, int, QObject)
@@ -538,8 +540,9 @@ class QDoubleValidator(QValidator):
     #  QDoubleValidator::QDoubleValidator(double bottom, double top, int
     #      decimals, QObject *parent)
     self._noteCreation(QDoubleValidator, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QDoubleValidatorC1EddiP7QObject', bottom, top,
-        decimals, self._addressOf(parent, 'QObject')))
+        'QtGui', 'ritual_ZN16QDoubleValidatorC1EddiP7QObject',
+        bottom, top, decimals, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

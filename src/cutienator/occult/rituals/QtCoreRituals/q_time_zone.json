@@ -106,6 +106,7 @@
     "ritual_Zls6QDebugRK9QTimeZone": ["address", "address", "address"],
     "ritual_ZN9QTimeZoneC1ER16QTimeZonePrivate": ["address", "address"],
     "ritual_drop_QTimeZone__QLocale_Territory": ["nothing", "address"],
-    "ritual_drop_QTimeZone__QTimeZone_OffsetDataList": ["nothing", "address"]
+    "ritual_drop_QTimeZone__QTimeZone_OffsetDataList": ["nothing", "address"],
+    "ritual_get_9QTimeZone1d": ["address", "address"]
   }
 }

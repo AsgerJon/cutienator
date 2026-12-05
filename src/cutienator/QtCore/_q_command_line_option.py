@@ -341,7 +341,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     """
     #  QCommandLineOption::QCommandLineOption(const QString &name)
     self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK7QString', name))
+        'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK7QString', name,
+    ))
 
   @overload(QStringList)
   def __init__(self, names: QStringList) -> None:
@@ -364,7 +365,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     #  QCommandLineOption::QCommandLineOption(const QStringList &names)
     self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK5QListI7QStringE',
-        self._valueOf(names)))
+        self._valueOf(names),
+    ))
 
   @overload(str, str)
   @overload(str, str, str)
@@ -407,7 +409,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     #      &defaultValue)
     self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCommandLineOptionC1ERK7QStringS2_S2_S2_',
-        name, description, valueName, defaultValue))
+        name, description, valueName, defaultValue,
+    ))
 
   @overload(QStringList, str)
   @overload(QStringList, str, str)
@@ -453,7 +456,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCommandLineOptionC1ERK5QListI7QStringERKS1_S6_S6_',
-        self._valueOf(names), description, valueName, defaultValue))
+        self._valueOf(names), description, valueName, defaultValue,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCommandLineOption) -> None:
@@ -476,7 +480,8 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QCommandLineOption, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCommandLineOptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,7 +526,7 @@ class QCommandLineOption(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCommandLineOption>': the list of QCommandLineOption, which
 #  'QList[QCommandLineOption]' gives. It is made here, so that there is one
 #  as soon as there can be a QCommandLineOption.
-QList.createKind(
+QList.createSpecialization(
     QCommandLineOption, 'value',
     make='ritual_list_make_QCommandLineOption',
     add='ritual_list_add_QCommandLineOption',

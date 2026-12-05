@@ -406,7 +406,8 @@ class QGeoMapTypePrivate(QSharedData):
     """
     #  QGeoMapTypePrivate::QGeoMapTypePrivate()
     self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN18QGeoMapTypePrivateC1Ev'))
+        'QtLocation', 'ritual_ZN18QGeoMapTypePrivateC1Ev',
+    ))
 
   @overload(
       QGeoMapType.MapStyle, str, str, bool, bool, int, QByteArray,
@@ -478,9 +479,11 @@ class QGeoMapTypePrivate(QSharedData):
         'QtLocation',
         'ritual_ZN18QGeoMapTypePrivateC1EN11QGeoMapType8MapStyleERK7QString'
         'S4_bbiRK10QByteArrayRK22QGeoCameraCapabilitiesRK4QMapIS2_8QVariant'
-        'E', style.value, name, description, mobile, night, mapId,
+        'E',
+        style.value, name, description, mobile, night, mapId,
         self._valueOf(pluginName), self._valueOf(cameraCapabilities),
-        self._valueOf(metadata)))
+        self._valueOf(metadata),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoMapTypePrivate) -> None:
@@ -503,7 +506,8 @@ class QGeoMapTypePrivate(QSharedData):
     #      &other)
     self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN18QGeoMapTypePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -238,7 +238,8 @@ class DomConnections(CuteMixin, metaclass=MetaCute):
     """
     #  DomConnections::DomConnections()
     self._noteCreation(DomConnections, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN14DomConnectionsC1Ev'))
+        'QtDesigner', 'ritual_ZN14DomConnectionsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

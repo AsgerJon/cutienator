@@ -294,7 +294,8 @@ class QQmlListModelWorkerAgent(QObject):
           QQmlListModelWorkerAgent.Sync, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN24QQmlListModelWorkerAgent4SyncC1EP13QQmlListModel',
-              self._addressOf(l)))
+              self._addressOf(l),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlListModelWorkerAgent.Sync) -> None:
@@ -320,7 +321,8 @@ class QQmlListModelWorkerAgent(QObject):
           QQmlListModelWorkerAgent.Sync, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN24QQmlListModelWorkerAgent4SyncC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

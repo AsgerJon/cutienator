@@ -454,8 +454,9 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     self._noteCreation(HierarchicalEntityPicker, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPick'
-        'erC1ERKNS_10RayCasting6QRay3DEb', self._valueOf(ray),
-        requireObjectPicker))
+        'erC1ERKNS_10RayCasting6QRay3DEb',
+        self._valueOf(ray), requireObjectPicker,
+    ))
 
   @overload(THIS)
   def __init__(self, other: HierarchicalEntityPicker) -> None:
@@ -483,7 +484,9 @@ class HierarchicalEntityPicker(CuteMixin, metaclass=MetaCute):
     self._noteCreation(HierarchicalEntityPicker, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPick'
-        'erC1ERKS2_', self._valueOf(other)))
+        'erC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,7 +53,9 @@ class QAccessibleCache(QObject):
   can call so far, 12 names in all: 'metaObject', 'tr', 'instance',
   'interfaceForId', 'idForInterface', 'idForObject', 'containsObject',
   'insert', 'deleteInterface', 'sendObjectDestroyedEvent', 'objectDestroyed',
-  'acquireId'. It can be made from Python, in 1 way; see '__init__'.
+  'acquireId'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QAccessibleCache that Python can read are attributes, 2 in
+  all: 'idToInterface', 'interfaceToId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,7 +132,8 @@ class QAccessibleCache(QObject):
     #  QString QAccessibleCache::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN16QAccessibleCache2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QAccessibleCache]:
@@ -146,7 +151,8 @@ class QAccessibleCache(QObject):
     """
     #  QAccessibleCache *QAccessibleCache::instance()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QAccessibleCache8instanceEv')
+        'QtGui', 'ritual_ZN16QAccessibleCache8instanceEv',
+    )
     return QAccessibleCache._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,12 +173,51 @@ class QAccessibleCache(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  idToInterface = Field()
+  interfaceToId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @idToInterface.GET
+  def _getIdToInterface(self) -> QHash['quint32', QAccessibleInterface]:
+    """
+    Reads Qt's data member 'QHash<QAccessible::Id, QAccessibleInterface *>
+    QAccessibleCache::idToInterface' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAccessibleCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QAccessible::Id, QAccessibleInterface *>
+    #      QAccessibleCache::idToInterface
+    address = self.uglySide.call(
+        'ritual_get_16QAccessibleCache13idToInterface',
+    )
+    from . import QAccessibleInterface
+    return QHash['quint32', QAccessibleInterface]._cuteInside(address, self)
+
+  @interfaceToId.GET
+  def _getInterfaceToId(self) -> QHash[QAccessibleInterface, 'quint32']:
+    """
+    Reads Qt's data member 'QHash<QAccessibleInterface *, QAccessible::Id>
+    QAccessibleCache::interfaceToId' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QAccessibleCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QAccessibleInterface *, QAccessible::Id>
+    #      QAccessibleCache::interfaceToId
+    address = self.uglySide.call(
+        'ritual_get_16QAccessibleCache13interfaceToId',
+    )
+    from . import QAccessibleInterface
+    return QHash[QAccessibleInterface, 'quint32']._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -341,6 +386,50 @@ class QAccessibleCache(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @idToInterface.SET
+  def _setIdToInterface(
+      self,
+      value: QHash['quint32', QAccessibleInterface],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QAccessible::Id, QAccessibleInterface *>
+    QAccessibleCache::idToInterface'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAccessibleInterface
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QAccessibleInterface](value)
+    if not isinstance(value, QHash['quint32', QAccessibleInterface]):
+      raise TypeException(
+          'idToInterface', value, QHash['quint32', QAccessibleInterface])
+    #  writes the data member QHash<QAccessible::Id, QAccessibleInterface *>
+    #      QAccessibleCache::idToInterface
+    self.uglySide.call(
+        'ritual_set_16QAccessibleCache13idToInterface', self._valueOf(value),
+    )
+
+  @interfaceToId.SET
+  def _setInterfaceToId(
+      self,
+      value: QHash[QAccessibleInterface, 'quint32'],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QAccessibleInterface *, QAccessible::Id>
+    QAccessibleCache::interfaceToId'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAccessibleInterface
+    if isinstance(value, (list, tuple)):
+      value = QHash[QAccessibleInterface, 'quint32'](value)
+    if not isinstance(value, QHash[QAccessibleInterface, 'quint32']):
+      raise TypeException(
+          'interfaceToId', value, QHash[QAccessibleInterface, 'quint32'])
+    #  writes the data member QHash<QAccessibleInterface *, QAccessible::Id>
+    #      QAccessibleCache::interfaceToId
+    self.uglySide.call(
+        'ritual_set_16QAccessibleCache13interfaceToId', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,7 +453,8 @@ class QAccessibleCache(QObject):
     """
     #  QAccessibleCache::QAccessibleCache()
     self._noteCreation(QAccessibleCache, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QAccessibleCacheC1Ev'))
+        'QtGui', 'ritual_ZN16QAccessibleCacheC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

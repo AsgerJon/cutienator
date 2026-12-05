@@ -249,7 +249,8 @@ class QOAuthUriSchemeReplyHandlerPrivate(QOAuthOobReplyHandlerPrivate):
     self._noteCreation(
         QOAuthUriSchemeReplyHandlerPrivate, lambda: Rituals.callFrom(
             'QtNetworkAuth',
-            'ritual_ZN34QOAuthUriSchemeReplyHandlerPrivateC1Ev'))
+            'ritual_ZN34QOAuthUriSchemeReplyHandlerPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

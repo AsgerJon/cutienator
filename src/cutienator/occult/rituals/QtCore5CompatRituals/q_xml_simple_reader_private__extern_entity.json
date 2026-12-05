@@ -26,6 +26,9 @@
     ],
     "ritual_set_23QXmlSimpleReaderPrivate12ExternEntity8notation": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityD1Ev": [
+      "nothing", "address"
     ]
   }
 }

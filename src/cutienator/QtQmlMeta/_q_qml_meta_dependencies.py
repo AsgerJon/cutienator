@@ -71,7 +71,8 @@ class QQmlMetaDependencies(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlMetaDependencies::collect()
     return Rituals.callFrom(
-        'QtQmlMeta', 'ritual_ZN20QQmlMetaDependencies7collectEv')
+        'QtQmlMeta', 'ritual_ZN20QQmlMetaDependencies7collectEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,7 +139,8 @@ class QQmlMetaDependencies(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaDependencies::QQmlMetaDependencies()
     self._noteCreation(QQmlMetaDependencies, lambda: Rituals.callFrom(
-        'QtQmlMeta', 'ritual_ZN20QQmlMetaDependenciesC1Ev'))
+        'QtQmlMeta', 'ritual_ZN20QQmlMetaDependenciesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlMetaDependencies) -> None:
@@ -161,7 +163,8 @@ class QQmlMetaDependencies(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlMetaDependencies, lambda: Rituals.callFrom(
         'QtQmlMeta', 'ritual_ZN20QQmlMetaDependenciesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

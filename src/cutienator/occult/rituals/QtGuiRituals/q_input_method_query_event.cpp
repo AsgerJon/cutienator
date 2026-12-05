@@ -165,3 +165,28 @@ void ritual_set_22QInputMethodQueryEvent9m_queries(
 }
 
 #endif  // !defined(QT_NO_INPUTMETHOD)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if !defined(QT_NO_INPUTMETHOD)
+
+//  reads the data member QList<QueryPair> QInputMethodQueryEvent::m_values
+extern "C" Q_DECL_EXPORT
+QList<QInputMethodQueryEvent::QueryPair> *ritual_get_22QInputMethodQueryEvent8m_values(
+    QInputMethodQueryEvent *self) {
+  return &self->m_values;
+}
+
+//  writes the data member QList<QueryPair> QInputMethodQueryEvent::m_values
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QInputMethodQueryEvent8m_values(
+    QInputMethodQueryEvent *self,
+    const QList<QInputMethodQueryEvent::QueryPair> *value) {
+  self->m_values = *value;
+}
+
+#endif  // !defined(QT_NO_INPUTMETHOD)

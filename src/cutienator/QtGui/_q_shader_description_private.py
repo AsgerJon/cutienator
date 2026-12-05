@@ -121,7 +121,8 @@ class QShaderDescriptionPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN25QShaderDescriptionPrivate3getEP18QShaderDescription',
-        CuteMixin._addressOf(desc))
+        CuteMixin._addressOf(desc),
+    )
     return QShaderDescriptionPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -766,7 +767,8 @@ class QShaderDescriptionPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QShaderDescriptionPrivate::QShaderDescriptionPrivate()
     self._noteCreation(QShaderDescriptionPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QShaderDescriptionPrivateC1Ev'))
+        'QtGui', 'ritual_ZN25QShaderDescriptionPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderDescriptionPrivate) -> None:
@@ -789,7 +791,8 @@ class QShaderDescriptionPrivate(CuteMixin, metaclass=MetaCute):
     #      QShaderDescriptionPrivate &other)
     self._noteCreation(QShaderDescriptionPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN25QShaderDescriptionPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

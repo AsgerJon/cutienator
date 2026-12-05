@@ -165,7 +165,8 @@ class SignalSlotDialog(QDialog):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16SignalSlotDialog2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDesignerFormWindowInterface, QObject)
@@ -229,7 +230,8 @@ class SignalSlotDialog(QDialog):
         'ritual_ZN18qdesigner_internal16SignalSlotDialog16editMetaDataBaseE'
         'P28QDesignerFormWindowInterfaceP7QObjectP7QWidgetNS0_9FocusModeE',
         CuteMixin._addressOf(fw), CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(parent), m.value)
+        CuteMixin._addressOf(parent), m.value,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, str)
@@ -282,7 +284,8 @@ class SignalSlotDialog(QDialog):
         'ritual_ZN18qdesigner_internal16SignalSlotDialog17editPromotedClass'
         'EP28QDesignerFormEditorInterfaceRK7QStringP7QWidgetNS0_9FocusModeE',
         CuteMixin._addressOf(core), promotedClassName,
-        CuteMixin._addressOf(parent), m.value)
+        CuteMixin._addressOf(parent), m.value,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QObject)
@@ -345,9 +348,9 @@ class SignalSlotDialog(QDialog):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16SignalSlotDialog17editPromotedClass'
         'EP28QDesignerFormEditorInterfaceP7QObjectP7QWidgetNS0_9FocusModeE',
-        CuteMixin._addressOf(core),
-        CuteMixin._addressOf(baseObject, 'QObject'),
-        CuteMixin._addressOf(parent), m.value)
+        CuteMixin._addressOf(core), CuteMixin._addressOf(baseObject,
+        'QObject'), CuteMixin._addressOf(parent), m.value,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, str, QObject, QWidget, FocusMode)
@@ -402,9 +405,11 @@ class SignalSlotDialog(QDialog):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16SignalSlotDialog17editPromotedClass'
         'EP28QDesignerFormEditorInterfaceRK7QStringP7QObjectP7QWidgetNS0_9F'
-        'ocusModeE', CuteMixin._addressOf(core), promotedClassName,
+        'ocusModeE',
+        CuteMixin._addressOf(core), promotedClassName,
         CuteMixin._addressOf(baseObject, 'QObject'),
-        CuteMixin._addressOf(parent), m.value)
+        CuteMixin._addressOf(parent), m.value,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QObject, QStringList, QStringList)
@@ -459,9 +464,10 @@ class SignalSlotDialog(QDialog):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16SignalSlotDialog27fakeMethodsFromMe'
         'taDataBaseEP28QDesignerFormEditorInterfaceP7QObjectR5QListI7QStrin'
-        'gES8_', CuteMixin._addressOf(core),
-        CuteMixin._addressOf(o, 'QObject'), CuteMixin._valueOf(slotList),
-        CuteMixin._valueOf(signalList))
+        'gES8_',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(o, 'QObject'),
+        CuteMixin._valueOf(slotList), CuteMixin._valueOf(signalList),
+    )
     return slotList, signalList
 
   @staticmethod
@@ -512,9 +518,10 @@ class SignalSlotDialog(QDialog):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16SignalSlotDialog25fakeMethodsToMeta'
         'DataBaseEP28QDesignerFormEditorInterfaceP7QObjectRK5QListI7QString'
-        'ES9_', CuteMixin._addressOf(core),
-        CuteMixin._addressOf(o, 'QObject'), CuteMixin._valueOf(slotList),
-        CuteMixin._valueOf(signalList))
+        'ES9_',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(o, 'QObject'),
+        CuteMixin._valueOf(slotList), CuteMixin._valueOf(signalList),
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QObject, QStringList, QStringList)
@@ -568,9 +575,10 @@ class SignalSlotDialog(QDialog):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16SignalSlotDialog30existingMethodsFr'
         'omMemberSheetEP28QDesignerFormEditorInterfaceP7QObjectR5QListI7QSt'
-        'ringES8_', CuteMixin._addressOf(core),
-        CuteMixin._addressOf(o, 'QObject'), CuteMixin._valueOf(slotList),
-        CuteMixin._valueOf(signalList))
+        'ringES8_',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(o, 'QObject'),
+        CuteMixin._valueOf(slotList), CuteMixin._valueOf(signalList),
+    )
     return slotList, signalList
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -815,8 +823,9 @@ class SignalSlotDialog(QDialog):
     self._noteCreation(SignalSlotDialog, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16SignalSlotDialogC1EP27QDesignerDial'
-        'ogGuiInterfaceP7QWidgetNS0_9FocusModeE', self._addressOf(dialogGui),
-        self._addressOf(parent), m.value))
+        'ogGuiInterfaceP7QWidgetNS0_9FocusModeE',
+        self._addressOf(dialogGui), self._addressOf(parent), m.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

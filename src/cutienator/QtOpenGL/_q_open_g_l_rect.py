@@ -233,7 +233,8 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLRect::QOpenGLRect(const QRectF &r)
     self._noteCreation(QOpenGLRect, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN11QOpenGLRectC1ERK6QRectF', self._valueOf(r)))
+        'QtOpenGL', 'ritual_ZN11QOpenGLRectC1ERK6QRectF', self._valueOf(r),
+    ))
 
   @overload(float, float, float, float)
   def __init__(self, l: float, t: float, r: float, b: float) -> None:
@@ -260,7 +261,8 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLRect::QOpenGLRect(GLfloat l, GLfloat t, GLfloat r, GLfloat b)
     self._noteCreation(QOpenGLRect, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN11QOpenGLRectC1Effff', l, t, r, b))
+        'QtOpenGL', 'ritual_ZN11QOpenGLRectC1Effff', l, t, r, b,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLRect) -> None:
@@ -279,7 +281,8 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLRect::QOpenGLRect(const QOpenGLRect &other)
     self._noteCreation(QOpenGLRect, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN11QOpenGLRectC1ERKS_', self._valueOf(other)))
+        'QtOpenGL', 'ritual_ZN11QOpenGLRectC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

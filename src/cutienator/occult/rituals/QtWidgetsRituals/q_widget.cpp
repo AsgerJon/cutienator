@@ -3818,3 +3818,193 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QWidget_ptr(QSet<QWidget *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qhash.h>
+
+//  QHash<QWidget *, QRect>: QHash<QWidget *, QRect>()
+extern "C" Q_DECL_EXPORT
+QHash<QWidget *, QRect> *ritual_map_make_QHash_QWidget_ptr_QRect() {
+  return new QHash<QWidget *, QRect>();
+}
+
+//  QHash<QWidget *, QRect>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QWidget_ptr_QRect(
+    QHash<QWidget *, QRect> *self,
+    QWidget *key,
+    const QRect *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QWidget *, QRect>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QWidget_ptr_QRect(
+    const QHash<QWidget *, QRect> *self) {
+  return self->size();
+}
+
+//  QHash<QWidget *, QRect>: the key at a place
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_map_key_QHash_QWidget_ptr_QRect(
+    const QHash<QWidget *, QRect> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QWidget *, QRect>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRect *ritual_map_value_QHash_QWidget_ptr_QRect(
+    const QHash<QWidget *, QRect> *self,
+    long long index) {
+  return new QRect(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QWidget *, QRect>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QWidget_ptr_QRect(
+    const QHash<QWidget *, QRect> *self,
+    QWidget *key) {
+  return self->contains(key);
+}
+
+//  QHash<QWidget *, QRect>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRect *ritual_map_get_QHash_QWidget_ptr_QRect(
+    const QHash<QWidget *, QRect> *self,
+    QWidget *key) {
+  return new QRect(self->value(key));
+}
+
+//  QHash<QWidget *, QRect>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QWidget_ptr_QRect(QHash<QWidget *, QRect> *self) {
+  delete self;
+}
+
+//  QHash<QAction *, QWidget *>: QHash<QAction *, QWidget *>()
+extern "C" Q_DECL_EXPORT
+QHash<QAction *, QWidget *> *ritual_map_make_QHash_QAction_ptr_QWidget_ptr() {
+  return new QHash<QAction *, QWidget *>();
+}
+
+//  QHash<QAction *, QWidget *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QAction_ptr_QWidget_ptr(
+    QHash<QAction *, QWidget *> *self,
+    QAction *key,
+    QWidget *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAction *, QWidget *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QAction_ptr_QWidget_ptr(
+    const QHash<QAction *, QWidget *> *self) {
+  return self->size();
+}
+
+//  QHash<QAction *, QWidget *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAction *ritual_map_key_QHash_QAction_ptr_QWidget_ptr(
+    const QHash<QAction *, QWidget *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAction *, QWidget *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_map_value_QHash_QAction_ptr_QWidget_ptr(
+    const QHash<QAction *, QWidget *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAction *, QWidget *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QAction_ptr_QWidget_ptr(
+    const QHash<QAction *, QWidget *> *self,
+    QAction *key) {
+  return self->contains(key);
+}
+
+//  QHash<QAction *, QWidget *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_map_get_QHash_QAction_ptr_QWidget_ptr(
+    const QHash<QAction *, QWidget *> *self,
+    QAction *key) {
+  return self->value(key);
+}
+
+//  QHash<QAction *, QWidget *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QAction_ptr_QWidget_ptr(
+    QHash<QAction *, QWidget *> *self) {
+  delete self;
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: QHash<QWidget *,
+//      QPersistentModelIndex>()
+extern "C" Q_DECL_EXPORT
+QHash<QWidget *, QPersistentModelIndex> *ritual_map_make_QHash_QWidget_ptr_QPersistentModelIndex() {
+  return new QHash<QWidget *, QPersistentModelIndex>();
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QWidget_ptr_QPersistentModelIndex(
+    QHash<QWidget *, QPersistentModelIndex> *self,
+    QWidget *key,
+    const QPersistentModelIndex *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QWidget_ptr_QPersistentModelIndex(
+    const QHash<QWidget *, QPersistentModelIndex> *self) {
+  return self->size();
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: the key at a place
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_map_key_QHash_QWidget_ptr_QPersistentModelIndex(
+    const QHash<QWidget *, QPersistentModelIndex> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: the value at a place
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_map_value_QHash_QWidget_ptr_QPersistentModelIndex(
+    const QHash<QWidget *, QPersistentModelIndex> *self,
+    long long index) {
+  return new QPersistentModelIndex(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QWidget_ptr_QPersistentModelIndex(
+    const QHash<QWidget *, QPersistentModelIndex> *self,
+    QWidget *key) {
+  return self->contains(key);
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_map_get_QHash_QWidget_ptr_QPersistentModelIndex(
+    const QHash<QWidget *, QPersistentModelIndex> *self,
+    QWidget *key) {
+  return new QPersistentModelIndex(self->value(key));
+}
+
+//  QHash<QWidget *, QPersistentModelIndex>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QWidget_ptr_QPersistentModelIndex(
+    QHash<QWidget *, QPersistentModelIndex> *self) {
+  delete self;
+}

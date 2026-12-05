@@ -290,8 +290,10 @@ class QQmlPropertyToUnbindablePropertyBinding(QQmlAbstractBinding):
         QQmlPropertyToUnbindablePropertyBinding, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN39QQmlPropertyToUnbindablePropertyBindingC1EP10QQmlEn'
-            'gineRK12QQmlPropertyS4_', self._addressOf(engine),
-            self._valueOf(source), self._valueOf(target)))
+            'gineRK12QQmlPropertyS4_',
+            self._addressOf(engine), self._valueOf(source),
+            self._valueOf(target),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

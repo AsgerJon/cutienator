@@ -114,8 +114,9 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     Rituals.callFrom(
         'QtMultimediaQuick',
         'ritual_ZN26QQuickImagePreviewProvider15registerPreviewE5QUuid7QStr'
-        'ing6QImage', CuteMixin._valueOf(captureInstance), id,
-        CuteMixin._valueOf(preview))
+        'ing6QImage',
+        CuteMixin._valueOf(captureInstance), id, CuteMixin._valueOf(preview),
+    )
 
   @staticmethod
   @overload(QUuid)
@@ -138,7 +139,8 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     Rituals.callFrom(
         'QtMultimediaQuick',
         'ritual_ZN26QQuickImagePreviewProvider15cleanupInstanceE5QUuid',
-        CuteMixin._valueOf(captureInstance))
+        CuteMixin._valueOf(captureInstance),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,7 +195,8 @@ class QQuickImagePreviewProvider(QQuickImageProvider):
     """
     #  QQuickImagePreviewProvider::QQuickImagePreviewProvider()
     self._noteCreation(QQuickImagePreviewProvider, lambda: Rituals.callFrom(
-        'QtMultimediaQuick', 'ritual_ZN26QQuickImagePreviewProviderC1Ev'))
+        'QtMultimediaQuick', 'ritual_ZN26QQuickImagePreviewProviderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

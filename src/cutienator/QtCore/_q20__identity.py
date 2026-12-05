@@ -165,7 +165,8 @@ class identity(CuteMixin, metaclass=MetaCute):
       """
       #  q20::identity::is_transparent::is_transparent()
       self._noteCreation(identity.is_transparent, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN3q208identity14is_transparentC1Ev'))
+          'QtCore', 'ritual_ZN3q208identity14is_transparentC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: identity.is_transparent) -> None:
@@ -189,7 +190,8 @@ class identity(CuteMixin, metaclass=MetaCute):
       #      q20::identity::is_transparent &other)
       self._noteCreation(identity.is_transparent, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN3q208identity14is_transparentC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,7 +279,8 @@ class identity(CuteMixin, metaclass=MetaCute):
     """
     #  q20::identity::identity()
     self._noteCreation(identity, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q208identityC1Ev'))
+        'QtCore', 'ritual_ZN3q208identityC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: identity) -> None:
@@ -296,7 +299,8 @@ class identity(CuteMixin, metaclass=MetaCute):
     """
     #  q20::identity::identity(const q20::identity &other)
     self._noteCreation(identity, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN3q208identityC1ERKS0_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN3q208identityC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

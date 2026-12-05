@@ -274,8 +274,10 @@ class UiAnnotation(QQmlJS.AST.Node):
     self._noteCreation(UiAnnotation, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12UiAnnotationC1EPNS0_13UiQualifiedIdEPNS0_19U'
-        'iObjectInitializerE', self._addressOf(pool),
-        self._addressOf(qualifiedTypeNameId), self._addressOf(initializer)))
+        'iObjectInitializerE',
+        self._addressOf(pool), self._addressOf(qualifiedTypeNameId),
+        self._addressOf(initializer),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

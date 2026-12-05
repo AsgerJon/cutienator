@@ -543,3 +543,45 @@ void ritual_set_29QQuick3DShaderUtilsRenderPass12outputBuffer(
     QQuick3DShaderUtilsBuffer *value) {
   self->outputBuffer = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuick3DShaderUtilsRenderPass *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DShaderUtilsRenderPass *> *ritual_list_make_QQuick3DShaderUtilsRenderPass_ptr() {
+  return new QList<QQuick3DShaderUtilsRenderPass *>();
+}
+
+//  void QList<QQuick3DShaderUtilsRenderPass *>::append(const
+//      QQuick3DShaderUtilsRenderPass * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DShaderUtilsRenderPass_ptr(
+    QList<QQuick3DShaderUtilsRenderPass *> *self,
+    QQuick3DShaderUtilsRenderPass *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DShaderUtilsRenderPass *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DShaderUtilsRenderPass_ptr(
+    const QList<QQuick3DShaderUtilsRenderPass *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DShaderUtilsRenderPass *
+//      &QList<QQuick3DShaderUtilsRenderPass *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DShaderUtilsRenderPass *ritual_list_at_QQuick3DShaderUtilsRenderPass_ptr(
+    const QList<QQuick3DShaderUtilsRenderPass *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DShaderUtilsRenderPass *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DShaderUtilsRenderPass_ptr(
+    QList<QQuick3DShaderUtilsRenderPass *> *self) {
+  delete self;
+}

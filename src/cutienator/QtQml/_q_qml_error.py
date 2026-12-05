@@ -378,8 +378,9 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QQmlError &a, const QQmlError &b)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZeqRK9QQmlErrorS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(b))
+        'QtQml', 'ritual_ZeqRK9QQmlErrorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -404,7 +405,8 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlError::QQmlError()
     self._noteCreation(QQmlError, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN9QQmlErrorC1Ev'))
+        'QtQml', 'ritual_ZN9QQmlErrorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlError) -> None:
@@ -423,7 +425,8 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlError::QQmlError(const QQmlError &a0)
     self._noteCreation(QQmlError, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN9QQmlErrorC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN9QQmlErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,7 +471,7 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlError>': the list of QQmlError, which 'QList[QQmlError]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QQmlError.
-QList.createKind(
+QList.createSpecialization(
     QQmlError, 'value',
     make='ritual_list_make_QQmlError',
     add='ritual_list_add_QQmlError',

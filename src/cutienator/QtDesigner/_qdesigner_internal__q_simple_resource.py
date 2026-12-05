@@ -164,9 +164,10 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource21addExtensionDataTo'
         'DOMEP20QAbstractFormBuilderP28QDesignerFormEditorInterfaceP9DomWid'
-        'getP7QWidget', CuteMixin._addressOf(afb),
-        CuteMixin._addressOf(core), CuteMixin._addressOf(ui_widget),
-        CuteMixin._addressOf(widget))
+        'getP7QWidget',
+        CuteMixin._addressOf(afb), CuteMixin._addressOf(core),
+        CuteMixin._addressOf(ui_widget), CuteMixin._addressOf(widget),
+    )
 
   @staticmethod
   @overload(
@@ -235,9 +236,10 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource25applyExtensionData'
         'FromDOMEP20QAbstractFormBuilderP28QDesignerFormEditorInterfaceP9Do'
-        'mWidgetP7QWidget', CuteMixin._addressOf(afb),
-        CuteMixin._addressOf(core), CuteMixin._addressOf(ui_widget),
-        CuteMixin._addressOf(widget))
+        'mWidgetP7QWidget',
+        CuteMixin._addressOf(afb), CuteMixin._addressOf(core),
+        CuteMixin._addressOf(ui_widget), CuteMixin._addressOf(widget),
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QObject)
@@ -279,7 +281,8 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource18customWidgetScript'
         'EP28QDesignerFormEditorInterfaceP7QObject',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(core), CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, str)
@@ -318,7 +321,8 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource18customWidgetScript'
         'EP28QDesignerFormEditorInterfaceRK7QString',
-        CuteMixin._addressOf(core), className)
+        CuteMixin._addressOf(core), className,
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, QObject)
@@ -354,7 +358,8 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource21hasCustomWidgetScr'
         'iptEP28QDesignerFormEditorInterfaceP7QObject',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(core), CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QDesignerFormEditorInterface, DomCustomWidgets)
@@ -392,7 +397,8 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource22handleDomCustomWid'
         'getsEPK28QDesignerFormEditorInterfacePK16DomCustomWidgets',
-        CuteMixin._addressOf(core), CuteMixin._addressOf(dom_custom_widgets))
+        CuteMixin._addressOf(core), CuteMixin._addressOf(dom_custom_widgets),
+    )
 
   @staticmethod
   @overload(DomSlots, QStringList, QStringList)
@@ -437,8 +443,10 @@ class QSimpleResource(QAbstractFormBuilder):
     given = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource14addFakeMethodsEPK8'
-        'DomSlotsR5QListI7QStringES7_', CuteMixin._addressOf(domSlots),
-        CuteMixin._valueOf(fakeSlots), CuteMixin._valueOf(fakeSignals))
+        'DomSlotsR5QListI7QStringES7_',
+        CuteMixin._addressOf(domSlots), CuteMixin._valueOf(fakeSlots),
+        CuteMixin._valueOf(fakeSignals),
+    )
     return given, fakeSlots, fakeSignals
 
   @staticmethod
@@ -482,8 +490,9 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource32addCustomWidgetsTo'
         'WidgetDatabaseEPK28QDesignerFormEditorInterfaceR5QListIP15DomCusto'
-        'mWidgetE', CuteMixin._addressOf(core),
-        CuteMixin._valueOf(custom_widget_list))
+        'mWidgetE',
+        CuteMixin._addressOf(core), CuteMixin._valueOf(custom_widget_list),
+    )
     return custom_widget_list
 
   @staticmethod
@@ -521,7 +530,8 @@ class QSimpleResource(QAbstractFormBuilder):
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResource30addFakeMethodsToWi'
         'dgetDataBaseEPK15DomCustomWidgetPNS_18WidgetDataBaseItemE',
-        CuteMixin._addressOf(domCustomWidget), CuteMixin._addressOf(item))
+        CuteMixin._addressOf(domCustomWidget), CuteMixin._addressOf(item),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -648,7 +658,9 @@ class QSimpleResource(QAbstractFormBuilder):
     self._noteCreation(QSimpleResource, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal15QSimpleResourceC1EP28QDesignerFormE'
-        'ditorInterface', self._addressOf(core)))
+        'ditorInterface',
+        self._addressOf(core),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

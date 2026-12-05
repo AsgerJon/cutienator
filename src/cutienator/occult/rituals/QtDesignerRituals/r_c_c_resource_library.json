@@ -211,6 +211,14 @@
     ],
     "ritual_ZN18RCCResourceLibrary12writeNumber8Ey": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_ZN18RCCResourceLibraryD1Ev": ["nothing", "address"],
+    "ritual_ZNK18RCCResourceLibrary19resourceDataFileMapEv": [
+      "address", "address"
+    ],
+    "ritual_get_18RCCResourceLibrary9m_strings": ["address", "address"],
+    "ritual_drop_RCCResourceLibrary__RCCResourceLibrary_ResourceDataFileMap": [
+      "nothing", "address"
     ]
   }
 }

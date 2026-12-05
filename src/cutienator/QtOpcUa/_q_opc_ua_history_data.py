@@ -234,7 +234,8 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaHistoryData::QOpcUaHistoryData()
     self._noteCreation(QOpcUaHistoryData, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1Ev'))
+        'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, nodeId: str) -> None:
@@ -254,7 +255,8 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaHistoryData::QOpcUaHistoryData(const QString &nodeId)
     self._noteCreation(QOpcUaHistoryData, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1ERK7QString', nodeId))
+        'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1ERK7QString', nodeId,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaHistoryData) -> None:
@@ -276,7 +278,8 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
     #  QOpcUaHistoryData::QOpcUaHistoryData(const QOpcUaHistoryData &other)
     self._noteCreation(QOpcUaHistoryData, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN17QOpcUaHistoryDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,7 +345,7 @@ class QOpcUaHistoryData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaHistoryData>': the list of QOpcUaHistoryData, which
 #  'QList[QOpcUaHistoryData]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpcUaHistoryData.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaHistoryData, 'value',
     make='ritual_list_make_QOpcUaHistoryData',
     add='ritual_list_add_QOpcUaHistoryData',

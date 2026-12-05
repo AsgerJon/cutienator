@@ -44,3 +44,54 @@ void ritual_set_19QSSGDebugDrawSystem10VertexData5color(
     const QVector3D *value) {
   self->color = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QSSGDebugDrawSystem::VertexData::~VertexData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QSSGDebugDrawSystem10VertexDataD1Ev(
+    QSSGDebugDrawSystem::VertexData *self) {
+  delete self;
+}
+
+//  QList<QSSGDebugDrawSystem::VertexData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::VertexData> *ritual_list_make_QSSGDebugDrawSystem__VertexData() {
+  return new QList<QSSGDebugDrawSystem::VertexData>();
+}
+
+//  void QList<QSSGDebugDrawSystem::VertexData>::append(const
+//      QSSGDebugDrawSystem::VertexData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGDebugDrawSystem__VertexData(
+    QList<QSSGDebugDrawSystem::VertexData> *self,
+    const QSSGDebugDrawSystem::VertexData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGDebugDrawSystem::VertexData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGDebugDrawSystem__VertexData(
+    const QList<QSSGDebugDrawSystem::VertexData> *self) {
+  return self->size();
+}
+
+//  const QSSGDebugDrawSystem::VertexData
+//      &QList<QSSGDebugDrawSystem::VertexData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGDebugDrawSystem::VertexData *ritual_list_at_QSSGDebugDrawSystem__VertexData(
+    const QList<QSSGDebugDrawSystem::VertexData> *self,
+    long long index) {
+  return new QSSGDebugDrawSystem::VertexData(self->at(index));
+}
+
+//  QList<QSSGDebugDrawSystem::VertexData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGDebugDrawSystem__VertexData(
+    QList<QSSGDebugDrawSystem::VertexData> *self) {
+  delete self;
+}

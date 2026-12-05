@@ -110,8 +110,10 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN29QQuickDesignerSupportMetaInfo12isSubclassOfEP7QObjectRK'
-        '10QByteArray', CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._valueOf(superTypeName))
+        '10QByteArray',
+        CuteMixin._addressOf(object, 'QObject'),
+        CuteMixin._valueOf(superTypeName),
+    )
 
   @staticmethod
   @overload(int)
@@ -140,7 +142,9 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN29QQuickDesignerSupportMetaInfo36registerNotifyPropertyCh'
-        'angeCallBackEPFvP7QObjectRK10QByteArrayE', callback)
+        'angeCallBackEPFvP7QObjectRK10QByteArrayE',
+        callback,
+    )
 
   @staticmethod
   @overload(str, int, int, str)
@@ -181,8 +185,10 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN29QQuickDesignerSupportMetaInfo20registerMockupObjectEPKc'
-        'iiS1_', CuteMixin._bytesOf(uri), versionMajor, versionMinor,
-        CuteMixin._bytesOf(qmlName))
+        'iiS1_',
+        CuteMixin._bytesOf(uri), versionMajor, versionMinor,
+        CuteMixin._bytesOf(qmlName),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,7 +256,8 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
     #  QQuickDesignerSupportMetaInfo::QQuickDesignerSupportMetaInfo()
     self._noteCreation(
         QQuickDesignerSupportMetaInfo, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN29QQuickDesignerSupportMetaInfoC1Ev'))
+            'QtQuick', 'ritual_ZN29QQuickDesignerSupportMetaInfoC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuickDesignerSupportMetaInfo) -> None:
@@ -274,7 +281,8 @@ class QQuickDesignerSupportMetaInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickDesignerSupportMetaInfo, lambda: Rituals.callFrom(
             'QtQuick', 'ritual_ZN29QQuickDesignerSupportMetaInfoC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

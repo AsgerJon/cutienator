@@ -185,7 +185,8 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     #      int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsBuffer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(TextureFormat)
@@ -218,7 +219,9 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     return QSSGRenderTextureFormat.Format(Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN25QQuick3DShaderUtilsBuffer16mapTextureFormatENS_13Textur'
-        'eFormatE', fmt.value))
+        'eFormatE',
+        fmt.value,
+    ))
 
   @staticmethod
   @overload(QSSGRenderTextureFormat.Format)
@@ -253,7 +256,9 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     return QQuick3DShaderUtilsBuffer.TextureFormat(Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN25QQuick3DShaderUtilsBuffer22mapRenderTextureFormatEN23QS'
-        'SGRenderTextureFormat6FormatE', fmt.value))
+        'SGRenderTextureFormat6FormatE',
+        fmt.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -571,7 +576,8 @@ class QQuick3DShaderUtilsBuffer(QQuick3DObject):
     """
     #  QQuick3DShaderUtilsBuffer::QQuick3DShaderUtilsBuffer()
     self._noteCreation(QQuick3DShaderUtilsBuffer, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsBufferC1Ev'))
+        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsBufferC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

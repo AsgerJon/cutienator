@@ -95,6 +95,12 @@
     ],
     "ritual_set_3QV44Moth17BytecodeGenerator9lastInstr": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator12instructions": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator12instructions": [
+      "nothing", "address", "address"
     ]
   }
 }

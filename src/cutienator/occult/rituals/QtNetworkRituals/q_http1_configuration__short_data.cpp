@@ -30,3 +30,20 @@ void ritual_set_19QHttp1Configuration9ShortData21numConnectionsPerHost(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  QHttp1Configuration::ShortData::~ShortData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QHttp1Configuration9ShortDataD1Ev(
+    QHttp1Configuration::ShortData *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

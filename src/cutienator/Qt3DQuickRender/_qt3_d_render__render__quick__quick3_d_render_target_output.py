@@ -139,7 +139,9 @@ class Quick3DRenderTargetOutput(QObject):
     return Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick25Quick3DRenderTargetOutput2trEP'
-        'KcS4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'KcS4_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +259,9 @@ class Quick3DRenderTargetOutput(QObject):
     self._noteCreation(Quick3DRenderTargetOutput, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick25Quick3DRenderTargetOutputC1EP7'
-        'QObject', self._addressOf(parent, 'QObject')))
+        'QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

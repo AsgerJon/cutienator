@@ -338,7 +338,8 @@ class QProcess(QIODevice):
       #  QProcess::UnixProcessParameters::UnixProcessParameters()
       self._noteCreation(
           QProcess.UnixProcessParameters, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN8QProcess21UnixProcessParametersC1Ev'))
+              'QtCore', 'ritual_ZN8QProcess21UnixProcessParametersC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QProcess.UnixProcessParameters) -> None:
@@ -363,7 +364,8 @@ class QProcess(QIODevice):
       self._noteCreation(
           QProcess.UnixProcessParameters, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN8QProcess21UnixProcessParametersC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,7 +503,8 @@ class QProcess(QIODevice):
           QProcess.Use_setChildProcessModifier_Instead,
           lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1Ev'))
+              'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -534,7 +537,9 @@ class QProcess(QIODevice):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,8 +603,9 @@ class QProcess(QIODevice):
     """
     #  QString QProcess::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QProcess2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN8QProcess2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -629,7 +635,8 @@ class QProcess(QIODevice):
       arguments = QStringList()
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN8QProcess7executeERK7QStringRK5QListIS0_E',
-        program, CuteMixin._valueOf(arguments))
+        program, CuteMixin._valueOf(arguments),
+    )
 
   @staticmethod
   def systemEnvironment() -> QStringList:
@@ -646,7 +653,8 @@ class QProcess(QIODevice):
     """
     #  QStringList QProcess::systemEnvironment()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QProcess17systemEnvironmentEv')
+        'QtCore', 'ritual_ZN8QProcess17systemEnvironmentEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -687,7 +695,8 @@ class QProcess(QIODevice):
     """
     #  QStringList QProcess::splitCommand(QStringView command)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QProcess12splitCommandE11QStringView', command)
+        'QtCore', 'ritual_ZN8QProcess12splitCommandE11QStringView', command,
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1377,7 +1386,8 @@ class QProcess(QIODevice):
     #  QProcess::QProcess(QObject *parent)
     self._noteCreation(QProcess, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QProcessC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1560,7 +1570,8 @@ class QProcess(QIODevice):
         'QtCore',
         'ritual_ZN8QProcess13startDetachedERK7QStringRK5QListIS0_ES2_Px',
         program, CuteMixin._valueOf(arguments), workingDirectory,
-        ctypes.addressof(pid))
+        ctypes.addressof(pid),
+    )
     return given, pid.value
 
   @overload()

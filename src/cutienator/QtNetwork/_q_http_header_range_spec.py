@@ -193,7 +193,8 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QHttpHeaderRangeSpec &range)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_Zls6QDebugRK20QHttpHeaderRangeSpec',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -226,7 +227,8 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
     #      QHttpHeaderRangeSpec &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZeqRK20QHttpHeaderRangeSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -257,7 +259,8 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
     #      QHttpHeaderRangeSpec &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZneRK20QHttpHeaderRangeSpecS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -284,7 +287,8 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpHeaderRangeSpec::QHttpHeaderRangeSpec()
     self._noteCreation(QHttpHeaderRangeSpec, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN20QHttpHeaderRangeSpecC1Ev'))
+        'QtNetwork', 'ritual_ZN20QHttpHeaderRangeSpecC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpHeaderRangeSpec) -> None:
@@ -307,7 +311,8 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QHttpHeaderRangeSpec, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN20QHttpHeaderRangeSpecC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

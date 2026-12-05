@@ -273,7 +273,8 @@ class QSslCertificateExtensionPrivate(QSharedData):
     #  QSslCertificateExtensionPrivate::QSslCertificateExtensionPrivate()
     self._noteCreation(
         QSslCertificateExtensionPrivate, lambda: Rituals.callFrom(
-            'QtNetwork', 'ritual_ZN31QSslCertificateExtensionPrivateC1Ev'))
+            'QtNetwork', 'ritual_ZN31QSslCertificateExtensionPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSslCertificateExtensionPrivate) -> None:
@@ -298,7 +299,8 @@ class QSslCertificateExtensionPrivate(QSharedData):
     self._noteCreation(
         QSslCertificateExtensionPrivate, lambda: Rituals.callFrom(
             'QtNetwork', 'ritual_ZN31QSslCertificateExtensionPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

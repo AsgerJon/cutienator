@@ -337,7 +337,8 @@ class QDirPrivate(QSharedData):
       """
       #  QDirPrivate::FileCache::FileCache()
       self._noteCreation(QDirPrivate.FileCache, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QDirPrivate9FileCacheC1Ev'))
+          'QtCore', 'ritual_ZN11QDirPrivate9FileCacheC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,7 +390,8 @@ class QDirPrivate(QSharedData):
     return QDirListing.IteratorFlags(Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QDirPrivate17toDirListingFlagsE6QFlagsIN4QDir6FilterEE',
-        filters.value))
+        filters.value,
+    ))
 
   @staticmethod
   @overload(QDirListing.DirEntry, QDir.Filters)
@@ -419,8 +421,9 @@ class QDirPrivate(QSharedData):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QDirPrivate23checkNonDirListingFlagsERKN11QDirListing8D'
-        'irEntryE6QFlagsIN4QDir6FilterEE', CuteMixin._valueOf(dirEntry),
-        filters.value)
+        'irEntryE6QFlagsIN4QDir6FilterEE',
+        CuteMixin._valueOf(dirEntry), filters.value,
+    )
 
   @staticmethod
   @overload(QDir.SortFlags, QList[QFileInfo], int, int)
@@ -463,8 +466,9 @@ class QDirPrivate(QSharedData):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QDirPrivate12sortFileListE6QFlagsIN4QDir8SortFlagEERK5Q'
-        'ListI9QFileInfoEPS4_I7QStringEPS6_', sort.value,
-        CuteMixin._valueOf(l), names, infos)
+        'ListI9QFileInfoEPS4_I7QStringEPS6_',
+        sort.value, CuteMixin._valueOf(l), names, infos,
+    )
 
   @staticmethod
   @overload(str)
@@ -490,7 +494,8 @@ class QDirPrivate(QSharedData):
     #  QChar QDirPrivate::getFilterSepChar(const QString &nameFilter)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDirPrivate16getFilterSepCharERK7QString',
-        nameFilter)
+        nameFilter,
+    )
     from . import QChar
     return QChar._cuteOwning(address)
 
@@ -530,7 +535,8 @@ class QDirPrivate(QSharedData):
       sep = QChar()
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDirPrivate12splitFiltersERK7QString5QChar',
-        nameFilter, CuteMixin._valueOf(sep))
+        nameFilter, CuteMixin._valueOf(sep),
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -704,7 +710,8 @@ class QDirPrivate(QSharedData):
     """
     #  QDirPrivate::QDirPrivate(const QDirPrivate &copy)
     self._noteCreation(QDirPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QDirPrivateC1ERKS_', self._valueOf(copy)))
+        'QtCore', 'ritual_ZN11QDirPrivateC1ERKS_', self._valueOf(copy),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

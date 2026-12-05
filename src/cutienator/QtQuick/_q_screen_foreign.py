@@ -145,7 +145,8 @@ class QScreenForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QScreenForeign::QScreenForeign()
     self._noteCreation(QScreenForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QScreenForeignC1Ev'))
+        'QtQuick', 'ritual_ZN14QScreenForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScreenForeign) -> None:
@@ -164,7 +165,8 @@ class QScreenForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QScreenForeign::QScreenForeign(const QScreenForeign &other)
     self._noteCreation(QScreenForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QScreenForeignC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN14QScreenForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

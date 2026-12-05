@@ -245,7 +245,8 @@ class QWindowsLocalCodec(QTextCodec):
     """
     #  QWindowsLocalCodec::QWindowsLocalCodec()
     self._noteCreation(QWindowsLocalCodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN18QWindowsLocalCodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN18QWindowsLocalCodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

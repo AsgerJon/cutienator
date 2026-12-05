@@ -160,7 +160,8 @@ class QQuickViewSection(QObject):
     #  QString QQuickViewSection::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickViewSection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -508,7 +509,8 @@ class QQuickViewSection(QObject):
     #  QQuickViewSection::QQuickViewSection(QQuickListView *parent)
     self._noteCreation(QQuickViewSection, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickViewSectionC1EP14QQuickListView',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -239,7 +239,8 @@ class vec2(CuteMixin, metaclass=MetaCute):
     self._noteCreation(vec2, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1ERK15QDoubleVector2D',
-        self._valueOf(p)))
+        self._valueOf(p),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -253,7 +254,8 @@ class vec2(CuteMixin, metaclass=MetaCute):
     """
     #  QDeclarativeGeoMapItemUtils::vec2::vec2()
     self._noteCreation(vec2, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1Ev'))
+        'QtLocation', 'ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: vec2) -> None:
@@ -277,7 +279,8 @@ class vec2(CuteMixin, metaclass=MetaCute):
     #      QDeclarativeGeoMapItemUtils::vec2 &other)
     self._noteCreation(vec2, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

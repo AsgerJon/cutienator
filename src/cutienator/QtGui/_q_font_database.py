@@ -141,7 +141,7 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
   #  QFontDatabase::WritingSystem, which 'QList[WritingSystem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QFontDatabase::WritingSystem.
-  QList.createKind(
+  QList.createSpecialization(
       WritingSystem, 'enum',
       make='ritual_list_make_QFontDatabase__WritingSystem',
       add='ritual_list_add_QFontDatabase__WritingSystem',
@@ -169,7 +169,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QList<int> QFontDatabase::standardSizes()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase13standardSizesEv')
+        'QtGui', 'ritual_ZN13QFontDatabase13standardSizesEv',
+    )
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -188,7 +189,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QList<WritingSystem> QFontDatabase::writingSystems()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase14writingSystemsEv')
+        'QtGui', 'ritual_ZN13QFontDatabase14writingSystemsEv',
+    )
     return QList[QFontDatabase.WritingSystem]._cuteOwning(address)
 
   @staticmethod
@@ -216,7 +218,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #      &family)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase14writingSystemsERK7QString',
-        family)
+        family,
+    )
     return QList[QFontDatabase.WritingSystem]._cuteOwning(address)
 
   @staticmethod
@@ -247,7 +250,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QStringList QFontDatabase::families(WritingSystem writingSystem)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase8familiesENS_13WritingSystemE',
-        writingSystem.value)
+        writingSystem.value,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -272,7 +276,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QFontDatabase::styles(const QString &family)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase6stylesERK7QString', family)
+        'QtGui', 'ritual_ZN13QFontDatabase6stylesERK7QString', family,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -305,7 +310,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #      QString &style)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase10pointSizesERK7QStringS2_',
-        family, style)
+        family, style,
+    )
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -336,7 +342,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #      QString &style)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase11smoothSizesERK7QStringS2_',
-        family, style)
+        family, style,
+    )
     return QList[int]._cuteOwning(address)
 
   @staticmethod
@@ -362,7 +369,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QString QFontDatabase::styleString(const QFont &font)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase11styleStringERK5QFont',
-        CuteMixin._valueOf(font))
+        CuteMixin._valueOf(font),
+    )
 
   @staticmethod
   @overload(QFontInfo)
@@ -389,7 +397,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QString QFontDatabase::styleString(const QFontInfo &fontInfo)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase11styleStringERK9QFontInfo',
-        CuteMixin._valueOf(fontInfo))
+        CuteMixin._valueOf(fontInfo),
+    )
 
   @staticmethod
   @overload(str, str, int)
@@ -421,8 +430,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QFont QFontDatabase::font(const QString &family, const QString &style,
     #      int pointSize)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase4fontERK7QStringS2_i', family,
-        style, pointSize)
+        'QtGui', 'ritual_ZN13QFontDatabase4fontERK7QStringS2_i',
+        family, style, pointSize,
+    )
     from . import QFont
     return QFont._cuteOwning(address)
 
@@ -451,7 +461,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #      QString &style)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase16isBitmapScalableERK7QStringS2_',
-        family, style)
+        family, style,
+    )
 
   @staticmethod
   @overload(str)
@@ -478,8 +489,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #      QString &style)
     return Rituals.callFrom(
         'QtGui',
-        'ritual_ZN13QFontDatabase18isSmoothlyScalableERK7QStringS2_', family,
-        style)
+        'ritual_ZN13QFontDatabase18isSmoothlyScalableERK7QStringS2_',
+        family, style,
+    )
 
   @staticmethod
   @overload(str)
@@ -505,7 +517,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #      &style)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase10isScalableERK7QStringS2_',
-        family, style)
+        family, style,
+    )
 
   @staticmethod
   @overload(str)
@@ -531,7 +544,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #      &style)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase12isFixedPitchERK7QStringS2_',
-        family, style)
+        family, style,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -554,8 +568,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  bool QFontDatabase::italic(const QString &family, const QString
     #      &style)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase6italicERK7QStringS2_', family,
-        style)
+        'QtGui', 'ritual_ZN13QFontDatabase6italicERK7QStringS2_',
+        family, style,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -577,8 +592,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFontDatabase::bold(const QString &family, const QString &style)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase4boldERK7QStringS2_', family,
-        style)
+        'QtGui', 'ritual_ZN13QFontDatabase4boldERK7QStringS2_',
+        family, style,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -600,8 +616,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  int QFontDatabase::weight(const QString &family, const QString &style)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase6weightERK7QStringS2_', family,
-        style)
+        'QtGui', 'ritual_ZN13QFontDatabase6weightERK7QStringS2_',
+        family, style,
+    )
 
   @staticmethod
   @overload(str)
@@ -619,7 +636,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFontDatabase::hasFamily(const QString &family)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase9hasFamilyERK7QString', family)
+        'QtGui', 'ritual_ZN13QFontDatabase9hasFamilyERK7QString', family,
+    )
 
   @staticmethod
   @overload(str)
@@ -638,7 +656,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  bool QFontDatabase::isPrivateFamily(const QString &family)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase15isPrivateFamilyERK7QString',
-        family)
+        family,
+    )
 
   @staticmethod
   @overload(WritingSystem)
@@ -666,7 +685,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase17writingSystemNameENS_13WritingSystemE',
-        writingSystem.value)
+        writingSystem.value,
+    )
 
   @staticmethod
   @overload(WritingSystem)
@@ -695,7 +715,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase19writingSystemSampleENS_13WritingSystemE',
-        writingSystem.value)
+        writingSystem.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -716,7 +737,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  int QFontDatabase::addApplicationFont(const QString &fileName)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase18addApplicationFontERK7QString',
-        fileName)
+        fileName,
+    )
 
   @staticmethod
   @overload(QByteArray)
@@ -740,7 +762,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase26addApplicationFontFromDataERK10QByteArra'
-        'y', CuteMixin._valueOf(fontData))
+        'y',
+        CuteMixin._valueOf(fontData),
+    )
 
   @staticmethod
   @overload(int)
@@ -765,7 +789,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QFontDatabase::applicationFontFamilies(int id)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase23applicationFontFamiliesEi', id)
+        'QtGui', 'ritual_ZN13QFontDatabase23applicationFontFamiliesEi', id,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -785,7 +810,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFontDatabase::removeApplicationFont(int id)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase21removeApplicationFontEi', id)
+        'QtGui', 'ritual_ZN13QFontDatabase21removeApplicationFontEi', id,
+    )
 
   @staticmethod
   def removeAllApplicationFonts() -> bool:
@@ -797,7 +823,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFontDatabase::removeAllApplicationFonts()
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase25removeAllApplicationFontsEv')
+        'QtGui', 'ritual_ZN13QFontDatabase25removeAllApplicationFontsEv',
+    )
 
   @staticmethod
   @overload(QChar.Script, str)
@@ -827,7 +854,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase32addApplicationFallbackFontFamilyEN5QChar'
-        '6ScriptERK7QString', script.value, familyName)
+        '6ScriptERK7QString',
+        script.value, familyName,
+    )
 
   @staticmethod
   @overload(QChar.Script, str)
@@ -857,7 +886,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase35removeApplicationFallbackFontFamilyEN5QC'
-        'har6ScriptERK7QString', script.value, familyName)
+        'har6ScriptERK7QString',
+        script.value, familyName,
+    )
 
   @staticmethod
   @overload(QChar.Script, QStringList)
@@ -889,8 +920,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase34setApplicationFallbackFontFamiliesEN5QCh'
-        'ar6ScriptERK5QListI7QStringE', script.value,
-        CuteMixin._valueOf(familyNames))
+        'ar6ScriptERK5QListI7QStringE',
+        script.value, CuteMixin._valueOf(familyNames),
+    )
 
   @staticmethod
   @overload(QChar.Script)
@@ -920,7 +952,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase31applicationFallbackFontFamiliesEN5QChar6'
-        'ScriptE', script.value)
+        'ScriptE',
+        script.value,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -944,7 +978,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase29addApplicationEmojiFontFamilyERK7QString',
-        familyName)
+        familyName,
+    )
 
   @staticmethod
   @overload(str)
@@ -967,7 +1002,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase32removeApplicationEmojiFontFamilyERK7QStr'
-        'ing', familyName)
+        'ing',
+        familyName,
+    )
 
   @staticmethod
   @overload(QStringList)
@@ -992,7 +1029,9 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN13QFontDatabase31setApplicationEmojiFontFamiliesERK5QList'
-        'I7QStringE', CuteMixin._valueOf(familyNames))
+        'I7QStringE',
+        CuteMixin._valueOf(familyNames),
+    )
 
   @staticmethod
   def applicationEmojiFontFamilies() -> QStringList:
@@ -1010,7 +1049,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QFontDatabase::applicationEmojiFontFamilies()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabase28applicationEmojiFontFamiliesEv')
+        'QtGui', 'ritual_ZN13QFontDatabase28applicationEmojiFontFamiliesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -1036,7 +1076,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QFont QFontDatabase::systemFont(SystemFont type)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN13QFontDatabase10systemFontENS_10SystemFontE',
-        type.value)
+        type.value,
+    )
     from . import QFont
     return QFont._cuteOwning(address)
 
@@ -1102,7 +1143,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QFontDatabase::QFontDatabase()
     self._noteCreation(QFontDatabase, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabaseC1Ev'))
+        'QtGui', 'ritual_ZN13QFontDatabaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFontDatabase) -> None:
@@ -1121,7 +1163,8 @@ class QFontDatabase(CuteMixin, metaclass=MetaCute):
     """
     #  QFontDatabase::QFontDatabase(const QFontDatabase &other)
     self._noteCreation(QFontDatabase, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QFontDatabaseC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN13QFontDatabaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

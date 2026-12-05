@@ -186,3 +186,14 @@ void ritual_set_25QSSGRenderMotionVectorMap15MotionStoreData12cachedResult(
     const QSSGRenderMotionVectorMap::MotionResultData *value) {
   self->cachedResult = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSSGRenderMotionVectorMap::MotionStoreData::~MotionStoreData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QSSGRenderMotionVectorMap15MotionStoreDataD1Ev(
+    QSSGRenderMotionVectorMap::MotionStoreData *self) {
+  delete self;
+}

@@ -253,7 +253,8 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGClipPlane::BoxEdge::BoxEdge()
       self._noteCreation(QSSGClipPlane.BoxEdge, lambda: Rituals.callFrom(
-          'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlane7BoxEdgeC1Ev'))
+          'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlane7BoxEdgeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSSGClipPlane.BoxEdge) -> None:
@@ -274,7 +275,9 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
       #  QSSGClipPlane::BoxEdge::BoxEdge(const QSSGClipPlane::BoxEdge &other)
       self._noteCreation(QSSGClipPlane.BoxEdge, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender',
-          'ritual_ZN13QSSGClipPlane7BoxEdgeC1ERKS0_', self._valueOf(other)))
+          'ritual_ZN13QSSGClipPlane7BoxEdgeC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,7 +333,8 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGClipPlane6cornerERK11QSSGBounds3h',
-        CuteMixin._valueOf(bounds), edge)
+        CuteMixin._valueOf(bounds), edge,
+    )
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
@@ -570,7 +574,8 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGClipPlane::QSSGClipPlane()
     self._noteCreation(QSSGClipPlane, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlaneC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlaneC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGClipPlane) -> None:
@@ -590,7 +595,8 @@ class QSSGClipPlane(CuteMixin, metaclass=MetaCute):
     #  QSSGClipPlane::QSSGClipPlane(const QSSGClipPlane &other)
     self._noteCreation(QSSGClipPlane, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGClipPlaneC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

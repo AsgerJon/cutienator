@@ -173,7 +173,8 @@ class DeleteLaterDeleter(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::DeleteLaterDeleter::DeleteLaterDeleter()
     self._noteCreation(DeleteLaterDeleter, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DeleteLaterDeleter) -> None:
@@ -198,7 +199,8 @@ class DeleteLaterDeleter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DeleteLaterDeleter, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,7 +155,8 @@ class QMimeTypePrivate(QSharedData):
     """
     #  QMimeTypePrivate::QMimeTypePrivate()
     self._noteCreation(QMimeTypePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMimeTypePrivateC1Ev'))
+        'QtCore', 'ritual_ZN16QMimeTypePrivateC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -174,7 +175,8 @@ class QMimeTypePrivate(QSharedData):
     """
     #  QMimeTypePrivate::QMimeTypePrivate(const QString &name)
     self._noteCreation(QMimeTypePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMimeTypePrivateC1ERK7QString', name))
+        'QtCore', 'ritual_ZN16QMimeTypePrivateC1ERK7QString', name,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMimeTypePrivate) -> None:
@@ -194,8 +196,8 @@ class QMimeTypePrivate(QSharedData):
     """
     #  QMimeTypePrivate::QMimeTypePrivate(const QMimeTypePrivate &other)
     self._noteCreation(QMimeTypePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QMimeTypePrivateC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QMimeTypePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

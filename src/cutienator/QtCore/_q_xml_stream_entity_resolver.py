@@ -124,7 +124,8 @@ class QXmlStreamEntityResolver(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlStreamEntityResolver::QXmlStreamEntityResolver()
     self._noteCreation(QXmlStreamEntityResolver, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN24QXmlStreamEntityResolverC1Ev'))
+        'QtCore', 'ritual_ZN24QXmlStreamEntityResolverC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

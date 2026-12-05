@@ -142,7 +142,8 @@ class QAudioOutputForeign(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::QAudioOutputForeign::QAudioOutputForeign()
     self._noteCreation(QAudioOutputForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
-        'ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAudioOutputForeign) -> None:
@@ -167,7 +168,8 @@ class QAudioOutputForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAudioOutputForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate19QAudioOutputForeignC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

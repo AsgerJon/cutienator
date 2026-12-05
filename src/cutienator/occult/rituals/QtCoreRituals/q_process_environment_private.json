@@ -33,6 +33,10 @@
     "ritual_get_26QProcessEnvironmentPrivate7nameMap": ["address", "address"],
     "ritual_set_26QProcessEnvironmentPrivate7nameMap": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QProcessEnvironmentPrivate4vars": ["address", "address"],
+    "ritual_set_26QProcessEnvironmentPrivate4vars": [
+      "nothing", "address", "address"
     ]
   }
 }

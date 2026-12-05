@@ -11,6 +11,7 @@
     ],
     "ritual_set_16QQuick3DViewport12SubsceneInfo3obj": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN16QQuick3DViewport12SubsceneInfoD1Ev": ["nothing", "address"]
   }
 }

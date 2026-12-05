@@ -168,7 +168,8 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
     #  QString QDeclarativeCategory::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN20QDeclarativeCategory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -718,7 +719,8 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
     #  QDeclarativeCategory::QDeclarativeCategory(QObject *parent)
     self._noteCreation(QDeclarativeCategory, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN20QDeclarativeCategoryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QPlaceCategory, QDeclarativeGeoServiceProvider)
   @overload(QPlaceCategory, NoneType)
@@ -762,8 +764,10 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
     self._noteCreation(QDeclarativeCategory, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN20QDeclarativeCategoryC1ERK14QPlaceCategoryP30QDeclarativ'
-        'eGeoServiceProviderP7QObject', self._valueOf(category),
-        self._addressOf(plugin), self._addressOf(parent, 'QObject')))
+        'eGeoServiceProviderP7QObject',
+        self._valueOf(category), self._addressOf(plugin),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -965,7 +969,7 @@ class QDeclarativeCategory(QObject, QQmlParserStatus):
 #  Qt's 'QList<QDeclarativeCategory *>': the list of QDeclarativeCategory,
 #  which 'QList[QDeclarativeCategory]' gives. It is made here, so that there
 #  is one as soon as there can be a QDeclarativeCategory.
-QList.createKind(
+QList.createSpecialization(
     QDeclarativeCategory, 'address',
     make='ritual_list_make_QDeclarativeCategory_ptr',
     add='ritual_list_add_QDeclarativeCategory_ptr',

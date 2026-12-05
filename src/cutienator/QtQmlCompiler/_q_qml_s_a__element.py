@@ -658,7 +658,8 @@ class Element(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_7ElementES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -686,7 +687,8 @@ class Element(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const Element &lhs, const Element &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_7ElementES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -711,7 +713,8 @@ class Element(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSA::Element::Element()
     self._noteCreation(Element, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN6QQmlSA7ElementC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN6QQmlSA7ElementC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Element) -> None:
@@ -731,7 +734,8 @@ class Element(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::Element::Element(const Element &a0)
     self._noteCreation(Element, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA7ElementC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

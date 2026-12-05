@@ -246,7 +246,8 @@ class QSvgAnimationProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgAnimationProperty::QSvgAnimationProperty()
     self._noteCreation(QSvgAnimationProperty, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN21QSvgAnimationPropertyC1Ev'))
+        'QtSvg', 'ritual_ZN21QSvgAnimationPropertyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgAnimationProperty) -> None:
@@ -269,7 +270,8 @@ class QSvgAnimationProperty(CuteMixin, metaclass=MetaCute):
     #      QSvgAnimationProperty &other)
     self._noteCreation(QSvgAnimationProperty, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN21QSvgAnimationPropertyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +297,7 @@ class QSvgAnimationProperty(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSvgAnimationProperty>': the list of QSvgAnimationProperty,
 #  which 'QList[QSvgAnimationProperty]' gives. It is made here, so that there
 #  is one as soon as there can be a QSvgAnimationProperty.
-QList.createKind(
+QList.createSpecialization(
     QSvgAnimationProperty, 'value',
     make='ritual_list_make_QSvgAnimationProperty',
     add='ritual_list_add_QSvgAnimationProperty',

@@ -127,3 +127,78 @@ void ritual_list_drop_QSimplexVariable_ptr(QList<QSimplexVariable *> *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QHash<QSimplexVariable *, qreal>: QHash<QSimplexVariable *, qreal>()
+extern "C" Q_DECL_EXPORT
+QHash<QSimplexVariable *, qreal> *ritual_map_make_QHash_QSimplexVariable_ptr_qreal() {
+  return new QHash<QSimplexVariable *, qreal>();
+}
+
+//  QHash<QSimplexVariable *, qreal>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSimplexVariable_ptr_qreal(
+    QHash<QSimplexVariable *, qreal> *self,
+    QSimplexVariable *key,
+    qreal value) {
+  self->insert(key, value);
+}
+
+//  QHash<QSimplexVariable *, qreal>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSimplexVariable_ptr_qreal(
+    const QHash<QSimplexVariable *, qreal> *self) {
+  return self->size();
+}
+
+//  QHash<QSimplexVariable *, qreal>: the key at a place
+extern "C" Q_DECL_EXPORT
+QSimplexVariable *ritual_map_key_QHash_QSimplexVariable_ptr_qreal(
+    const QHash<QSimplexVariable *, qreal> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QSimplexVariable *, qreal>: the value at a place
+extern "C" Q_DECL_EXPORT
+qreal ritual_map_value_QHash_QSimplexVariable_ptr_qreal(
+    const QHash<QSimplexVariable *, qreal> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSimplexVariable *, qreal>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSimplexVariable_ptr_qreal(
+    const QHash<QSimplexVariable *, qreal> *self,
+    QSimplexVariable *key) {
+  return self->contains(key);
+}
+
+//  QHash<QSimplexVariable *, qreal>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+qreal ritual_map_get_QHash_QSimplexVariable_ptr_qreal(
+    const QHash<QSimplexVariable *, qreal> *self,
+    QSimplexVariable *key) {
+  return self->value(key);
+}
+
+//  QHash<QSimplexVariable *, qreal>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSimplexVariable_ptr_qreal(
+    QHash<QSimplexVariable *, qreal> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

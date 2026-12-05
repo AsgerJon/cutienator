@@ -250,7 +250,8 @@ class WanderData(CuteMixin, metaclass=MetaCute):
     """
     #  WanderData::WanderData()
     self._noteCreation(WanderData, lambda: Rituals.callFrom(
-        'QtQuickParticles', 'ritual_ZN10WanderDataC1Ev'))
+        'QtQuickParticles', 'ritual_ZN10WanderDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: WanderData) -> None:
@@ -270,7 +271,8 @@ class WanderData(CuteMixin, metaclass=MetaCute):
     #  WanderData::WanderData(const WanderData &other)
     self._noteCreation(WanderData, lambda: Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN10WanderDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,10 +295,9 @@ class WanderData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<int, WanderData *>': the QHash from a number to WanderData,
-#  which 'QHash[int, WanderData]' gives. It is completed here, in the file of
-#  the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, WanderData *>', which 'QHash[int, WanderData]' gives. It
+#  is completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     int, WanderData, 'address',
     make='ritual_map_make_QHash_int_WanderData_ptr',
     put='ritual_map_put_QHash_int_WanderData_ptr',

@@ -324,7 +324,8 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           VertexIndexer.PackedVertex, lambda: Rituals.callFrom(
               'QtDataVisualization',
-              'ritual_ZN13VertexIndexer12PackedVertexC1Ev'))
+              'ritual_ZN13VertexIndexer12PackedVertexC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: VertexIndexer.PackedVertex) -> None:
@@ -349,7 +350,8 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
           VertexIndexer.PackedVertex, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN13VertexIndexer12PackedVertexC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +439,8 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     """
     #  VertexIndexer::VertexIndexer()
     self._noteCreation(VertexIndexer, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN13VertexIndexerC1Ev'))
+        'QtDataVisualization', 'ritual_ZN13VertexIndexerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: VertexIndexer) -> None:
@@ -457,7 +460,8 @@ class VertexIndexer(CuteMixin, metaclass=MetaCute):
     #  VertexIndexer::VertexIndexer(const VertexIndexer &other)
     self._noteCreation(VertexIndexer, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN13VertexIndexerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

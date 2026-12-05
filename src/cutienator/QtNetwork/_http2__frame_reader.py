@@ -191,7 +191,8 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
     """
     #  Http2::FrameReader::FrameReader()
     self._noteCreation(FrameReader, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN5Http211FrameReaderC1Ev'))
+        'QtNetwork', 'ritual_ZN5Http211FrameReaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: FrameReader) -> None:
@@ -211,7 +212,8 @@ class FrameReader(CuteMixin, metaclass=MetaCute):
     #  Http2::FrameReader::FrameReader(const Http2::FrameReader &other)
     self._noteCreation(FrameReader, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN5Http211FrameReaderC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

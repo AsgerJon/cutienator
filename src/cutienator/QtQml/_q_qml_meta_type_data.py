@@ -82,9 +82,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': names
     'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
     class yet.
-  - Qt's 'reads the data member Ids QQmlMetaTypeData::idToType': a map to
-    'QQmlTypePrivate', whose class has no rituals of that map, so its cute
-    class makes no kind of map of it.
+  - Qt's 'reads the data member Ids QQmlMetaTypeData::idToType': a map of
+    'QHash<int, QQmlTypePrivate *>', whose class has no rituals of that map,
+    so its cute class makes no kind of map of it.
   - Qt's 'writes the data member QStringList *
     QQmlMetaTypeData::m_typeRegistrationFailures': a data member of a type
     Python has no way to hand over yet.
@@ -300,8 +300,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       #  QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes()
       self._noteCreation(
           QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1Ev'))
+              'QtQml', 'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlMetaTypeData.CompositeMetaTypes) -> None:
@@ -327,7 +327,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
           QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -486,7 +487,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlMetaTypeData::Type::Type()
       self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN16QQmlMetaTypeData4TypeC1Ev'))
+          'QtQml', 'ritual_ZN16QQmlMetaTypeData4TypeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlMetaTypeData.Type) -> None:
@@ -506,7 +508,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       #  QQmlMetaTypeData::Type::Type(const QQmlMetaTypeData::Type &other)
       self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN16QQmlMetaTypeData4TypeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,7 +534,7 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QQmlMetaTypeData::Type>': the list of
   #  QQmlMetaTypeData::Type, which 'QList[Type]' gives. It is made here, so
   #  that there is one as soon as there can be a QQmlMetaTypeData::Type.
-  QList.createKind(
+  QList.createSpecialization(
       Type, 'value',
       make='ritual_list_make_QQmlMetaTypeData__Type',
       add='ritual_list_add_QQmlMetaTypeData__Type',
@@ -720,7 +723,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const VersionedUri &a, const VersionedUri &b)
       return Rituals.callFrom(
           'QtQml', 'ritual_ZeqRKN16QQmlMetaTypeData12VersionedUriES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -751,7 +755,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       #      QQmlMetaTypeData::VersionedUri &b)
       return Rituals.callFrom(
           'QtQml', 'ritual_ZltRKN16QQmlMetaTypeData12VersionedUriES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+      )
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -779,7 +784,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       #  QQmlMetaTypeData::VersionedUri::VersionedUri()
       self._noteCreation(
           QQmlMetaTypeData.VersionedUri, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN16QQmlMetaTypeData12VersionedUriC1Ev'))
+              'QtQml', 'ritual_ZN16QQmlMetaTypeData12VersionedUriC1Ev',
+          ))
 
     @overload(str, QTypeRevision)
     def __init__(self, uri: str, version: QTypeRevision) -> None:
@@ -806,8 +812,10 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlMetaTypeData.VersionedUri, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERK7QString13QType'
-              'Rev' 'ision', uri, self._valueOf(version)))
+              'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERK7QString13QTyp'
+              'eRevision',
+              uri, self._valueOf(version),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlMetaTypeData.VersionedUri) -> None:
@@ -832,7 +840,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlMetaTypeData.VersionedUri, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1208,7 +1217,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaTypeData::QQmlMetaTypeData()
     self._noteCreation(QQmlMetaTypeData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlMetaTypeDataC1Ev'))
+        'QtQml', 'ritual_ZN16QQmlMetaTypeDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

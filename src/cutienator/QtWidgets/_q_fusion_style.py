@@ -148,7 +148,8 @@ class QFusionStyle(QCommonStyle):
     #  QString QFusionStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QFusionStyle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -842,7 +843,8 @@ class QFusionStyle(QCommonStyle):
     """
     #  QFusionStyle::QFusionStyle()
     self._noteCreation(QFusionStyle, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QFusionStyleC1Ev'))
+        'QtWidgets', 'ritual_ZN12QFusionStyleC1Ev',
+    ))
 
   @overload(QFusionStylePrivate)
   def __init__(self, dd: QFusionStylePrivate) -> None:
@@ -863,7 +865,8 @@ class QFusionStyle(QCommonStyle):
     #  QFusionStyle::QFusionStyle(QFusionStylePrivate &dd)
     self._noteCreation(QFusionStyle, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QFusionStyleC1ER19QFusionStylePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

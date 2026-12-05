@@ -109,7 +109,8 @@ class RefCount(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::RefCount::RefCount()
     self._noteCreation(RefCount, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate8RefCountC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate8RefCountC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

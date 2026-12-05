@@ -205,7 +205,8 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::QNodeIdTypePair::QNodeIdTypePair()
     self._noteCreation(QNodeIdTypePair, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore15QNodeIdTypePairC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore15QNodeIdTypePairC1Ev',
+    ))
 
   @overload(WAIT['Qt3DCore.QNodeId'], QMetaObject)
   @overload(WAIT['Qt3DCore.QNodeId'], NoneType)
@@ -238,7 +239,8 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QNodeIdTypePair, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QNodeIdTypePairC1ENS_7QNodeIdEPK11QMetaObject',
-        self._valueOf(_id), self._addressOf(_type, 'QMetaObject')))
+        self._valueOf(_id), self._addressOf(_type, 'QMetaObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNodeIdTypePair) -> None:
@@ -261,7 +263,8 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
     #      Qt3DCore::QNodeIdTypePair &other)
     self._noteCreation(QNodeIdTypePair, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore15QNodeIdTypePairC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +291,7 @@ class QNodeIdTypePair(CuteMixin, metaclass=MetaCute):
 #  Qt3DCore::QNodeIdTypePair, which 'QList[QNodeIdTypePair]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DCore::QNodeIdTypePair.
-QList.createKind(
+QList.createSpecialization(
     QNodeIdTypePair, 'value',
     make='ritual_list_make_Qt3DCore__QNodeIdTypePair',
     add='ritual_list_add_Qt3DCore__QNodeIdTypePair',

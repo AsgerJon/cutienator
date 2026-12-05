@@ -187,7 +187,8 @@ class QQuickComboBox(QQuickControl):
     #  QString QQuickComboBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN14QQuickComboBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1168,7 +1169,8 @@ class QQuickComboBox(QQuickControl):
     #  QQuickComboBox::QQuickComboBox(QQuickItem *parent)
     self._noteCreation(QQuickComboBox, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN14QQuickComboBoxC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

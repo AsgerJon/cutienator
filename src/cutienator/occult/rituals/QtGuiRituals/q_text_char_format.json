@@ -175,6 +175,24 @@
     "ritual_list_add_QTextCharFormat": ["nothing", "address", "address"],
     "ritual_list_size_QTextCharFormat": ["long long", "address"],
     "ritual_list_at_QTextCharFormat": ["address", "address", "long long"],
-    "ritual_list_drop_QTextCharFormat": ["nothing", "address"]
+    "ritual_list_drop_QTextCharFormat": ["nothing", "address"],
+    "ritual_map_make_QMap_QDate_QTextCharFormat": ["address"],
+    "ritual_map_put_QMap_QDate_QTextCharFormat": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMap_QDate_QTextCharFormat": ["long long", "address"],
+    "ritual_map_key_QMap_QDate_QTextCharFormat": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMap_QDate_QTextCharFormat": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMap_QDate_QTextCharFormat": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMap_QDate_QTextCharFormat": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMap_QDate_QTextCharFormat": ["nothing", "address"]
   }
 }

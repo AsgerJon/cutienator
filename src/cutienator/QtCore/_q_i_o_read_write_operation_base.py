@@ -178,7 +178,9 @@ class QIOReadWriteOperationBase(QIOOperation):
     self._noteCreation(QIOReadWriteOperationBase, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN25QIOReadWriteOperationBaseC1ER19QIOOperationPrivateP7QOb'
-        'ject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'ject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

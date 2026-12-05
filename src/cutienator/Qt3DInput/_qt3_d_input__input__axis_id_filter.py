@@ -199,7 +199,8 @@ class AxisIdFilter(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::Input::AxisIdFilter::AxisIdFilter()
     self._noteCreation(AxisIdFilter, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12AxisIdFilterC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12AxisIdFilterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AxisIdFilter) -> None:
@@ -223,7 +224,8 @@ class AxisIdFilter(CuteMixin, metaclass=MetaCute):
     #      Qt3DInput::Input::AxisIdFilter &other)
     self._noteCreation(AxisIdFilter, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12AxisIdFilterC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,7 +252,7 @@ class AxisIdFilter(CuteMixin, metaclass=MetaCute):
 #  Qt3DInput::Input::AxisIdFilter, which 'QList[AxisIdFilter]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DInput::Input::AxisIdFilter.
-QList.createKind(
+QList.createSpecialization(
     AxisIdFilter, 'value',
     make='ritual_list_make_Qt3DInput__Input__AxisIdFilter',
     add='ritual_list_add_Qt3DInput__Input__AxisIdFilter',

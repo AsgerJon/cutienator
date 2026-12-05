@@ -408,7 +408,8 @@ class QAuthenticator(CuteMixin, metaclass=MetaCute):
     """
     #  QAuthenticator::QAuthenticator()
     self._noteCreation(QAuthenticator, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN14QAuthenticatorC1Ev'))
+        'QtNetwork', 'ritual_ZN14QAuthenticatorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAuthenticator) -> None:
@@ -428,7 +429,8 @@ class QAuthenticator(CuteMixin, metaclass=MetaCute):
     #  QAuthenticator::QAuthenticator(const QAuthenticator &other)
     self._noteCreation(QAuthenticator, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN14QAuthenticatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,6 +5,9 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev": ["address"]
+    "ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev": ["address"],
+    "ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

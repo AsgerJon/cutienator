@@ -30,7 +30,7 @@ from ..QtQuick3D import QQuick3DViewport
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QPoint, QPointF, QUrl
+  from ..QtCore import QMetaObject, QPoint, QPointF, QRect, QUrl
   from ..QtGui import QImage, QVector3D
   from . import QSurface3DSeries, QSurfaceDataItem, QValue3DAxis
 else:
@@ -63,7 +63,7 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   -----------
 
   Every function of Qt's QQuickGraphsSurface that has a ritual and that
-  Python can call so far, 109 names in all: 'metaObject', 'tr', 'setAxisX',
+  Python can call so far, 111 names in all: 'metaObject', 'tr', 'setAxisX',
   'axisX', 'setAxisY', 'axisY', 'setAxisZ', 'axisZ', 'appendSeriesFunc',
   'countSeriesFunc', 'atSeriesFunc', 'clearSeriesFunc', 'addSeries',
   'removeSeries', 'clearSelection', 'setFlipHorizontalGrid',
@@ -94,22 +94,23 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   'handleRowsRemoved', 'handleRowsInserted', 'handleItemChanged',
   'handleFlatShadingSupportedChange', 'axisXChanged', 'axisYChanged',
   'axisZChanged', 'selectedSeriesChanged', 'flipHorizontalGridChanged',
-  'sliceImageChanged', 'getNormalizedVertex', 'mapCoordsToWorldSpace',
-  'mapCoordsToSampleSpace', 'createIndices', 'createLineIndices',
-  'createGridlineIndices', 'handleChangedSeries', 'updateModel',
-  'updateFill', 'updateLineFill', 'updateMaterial', 'updateSelectedPoint',
-  'addModel', 'addFillModel', 'addSliceModel', 'handleMeshTypeChanged',
-  'handlePointerChanged', 'changePointerMeshTypeForSeries',
-  'changePointerForSeries', 'changeSlicePointerMeshTypeForSeries',
-  'changeSlicePointerForSeries', 'getMeshFileName', 'intersectWithAABB'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickGraphsSurface that Python can read are attributes, 17 in all:
-  'm_model', 'm_isIndexDirty', 'm_selectionDirty', 'm_changeTracker',
-  'm_selectedPoint', 'm_selectedSeries', 'm_flatShadingSupported',
-  'm_changedItems', 'm_changedRows', 'm_flipHorizontalGrid',
-  'm_changedTextures', 'm_isSeriesVisibilityDirty', 'm_topGrid',
-  'm_topGridScale', 'm_topGridRotation', 'm_dataDimensions', 'm_grabresult';
-  see the section 'NAMESPACE'.
+  'sliceImageChanged', 'getNormalizedVertex', 'calculateSampleSpace',
+  'mapCoordsToWorldSpace', 'mapCoordsToSampleSpace', 'createIndices',
+  'createLineIndices', 'createGridlineIndices', 'handleChangedSeries',
+  'updateModel', 'updateFill', 'updateLineFill', 'updateMaterial',
+  'updateSelectedPoint', 'addModel', 'addFillModel', 'addSliceModel',
+  'removeNaNRows', 'handleMeshTypeChanged', 'handlePointerChanged',
+  'changePointerMeshTypeForSeries', 'changePointerForSeries',
+  'changeSlicePointerMeshTypeForSeries', 'changeSlicePointerForSeries',
+  'getMeshFileName', 'intersectWithAABB'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickGraphsSurface that
+  Python can read are attributes, 17 in all: 'm_model', 'm_isIndexDirty',
+  'm_selectionDirty', 'm_changeTracker', 'm_selectedPoint',
+  'm_selectedSeries', 'm_flatShadingSupported', 'm_changedItems',
+  'm_changedRows', 'm_flipHorizontalGrid', 'm_changedTextures',
+  'm_isSeriesVisibilityDirty', 'm_topGrid', 'm_topGridScale',
+  'm_topGridRotation', 'm_dataDimensions', 'm_grabresult'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +124,6 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   - Qt's 'QQmlListProperty<QSurface3DSeries>
     QQuickGraphsSurface::seriesList()': gives a type Python has no way to
     take yet.
-  - Qt's 'QRect QQuickGraphsSurface::calculateSampleSpace(SurfaceModel
-    *model, const QSurfaceDataArray &array)': names 'QSurfaceDataArray',
-    which has no cute class yet.
-  - Qt's 'QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const
-    QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has no cute
-    class yet.
   - Qt's 'QVector3D QQuickGraphsSurface::triangleIntersection(QVector3D
     origin, QVector3D dir, const std::array<QVector3D, 3> &triangle)': names
     'std::array<QVector3D, 3>', which has no cute class yet.
@@ -154,8 +149,7 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickGraphsSurface that has no cute function yet,
-    'calculateSampleSpace', 'pickSurfaces', 'removeNaNRows',
-    'triangleIntersection', holds a function that raises
+    'pickSurfaces', 'triangleIntersection', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -359,7 +353,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       #  QQuickGraphsSurface::ChangeItem::ChangeItem()
       self._noteCreation(
           QQuickGraphsSurface.ChangeItem, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface10ChangeItemC1Ev'))
+              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface10ChangeItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.ChangeItem) -> None:
@@ -385,7 +380,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
           QQuickGraphsSurface.ChangeItem, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsSurface10ChangeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,7 +407,7 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   #  QQuickGraphsSurface::ChangeItem, which 'QList[ChangeItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQuickGraphsSurface::ChangeItem.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeItem, 'value',
       make='ritual_list_make_QQuickGraphsSurface__ChangeItem',
       add='ritual_list_add_QQuickGraphsSurface__ChangeItem',
@@ -593,7 +589,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       #  QQuickGraphsSurface::ChangeRow::ChangeRow()
       self._noteCreation(
           QQuickGraphsSurface.ChangeRow, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface9ChangeRowC1Ev'))
+              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface9ChangeRowC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.ChangeRow) -> None:
@@ -618,7 +615,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       self._noteCreation(
           QQuickGraphsSurface.ChangeRow, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN19QQuickGraphsSurface9ChangeRowC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -644,7 +642,7 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   #  QQuickGraphsSurface::ChangeRow, which 'QList[ChangeRow]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQuickGraphsSurface::ChangeRow.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeRow, 'value',
       make='ritual_list_make_QQuickGraphsSurface__ChangeRow',
       add='ritual_list_add_QQuickGraphsSurface__ChangeRow',
@@ -1459,8 +1457,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       #  QQuickGraphsSurface::SurfaceModel::SurfaceModel()
       self._noteCreation(
           QQuickGraphsSurface.SurfaceModel, lambda: Rituals.callFrom(
-              'QtGraphs',
-              'ritual_ZN19QQuickGraphsSurface12SurfaceModelC1Ev'))
+              'QtGraphs', 'ritual_ZN19QQuickGraphsSurface12SurfaceModelC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.SurfaceModel) -> None:
@@ -1486,7 +1484,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
           QQuickGraphsSurface.SurfaceModel, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsSurface12SurfaceModelC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1512,7 +1511,7 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   #  QQuickGraphsSurface::SurfaceModel, which 'QList[SurfaceModel]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QQuickGraphsSurface::SurfaceModel.
-  QList.createKind(
+  QList.createSpecialization(
       SurfaceModel, 'address',
       make='ritual_list_make_QQuickGraphsSurface__SurfaceModel_ptr',
       add='ritual_list_add_QQuickGraphsSurface__SurfaceModel_ptr',
@@ -1743,7 +1742,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
       self._noteCreation(
           QQuickGraphsSurface.SurfaceVertex, lambda: Rituals.callFrom(
               'QtGraphs',
-              'ritual_ZN19QQuickGraphsSurface13SurfaceVertexC1Ev'))
+              'ritual_ZN19QQuickGraphsSurface13SurfaceVertexC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickGraphsSurface.SurfaceVertex) -> None:
@@ -1769,7 +1769,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
           QQuickGraphsSurface.SurfaceVertex, lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QQuickGraphsSurface13SurfaceVertexC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1795,7 +1796,7 @@ class QQuickGraphsSurface(QQuickGraphsItem):
   #  QQuickGraphsSurface::SurfaceVertex, which 'QList[SurfaceVertex]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QQuickGraphsSurface::SurfaceVertex.
-  QList.createKind(
+  QList.createSpecialization(
       SurfaceVertex, 'value',
       make='ritual_list_make_QQuickGraphsSurface__SurfaceVertex',
       add='ritual_list_add_QQuickGraphsSurface__SurfaceVertex',
@@ -1848,7 +1849,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  QString QQuickGraphsSurface::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN19QQuickGraphsSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QSurface3DSeries)
@@ -1885,7 +1887,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface16appendSeriesFuncEP16QQmlListProper'
-        'tyI16QSurface3DSeriesEPS1_', list, CuteMixin._addressOf(series))
+        'tyI16QSurface3DSeriesEPS1_',
+        list, CuteMixin._addressOf(series),
+    )
 
   @staticmethod
   @overload(int)
@@ -1912,7 +1916,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     return Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface15countSeriesFuncEP16QQmlListPropert'
-        'yI16QSurface3DSeriesE', list)
+        'yI16QSurface3DSeriesE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1952,7 +1958,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     address = Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface12atSeriesFuncEP16QQmlListPropertyI1'
-        '6QSurface3DSeriesEx', list, index)
+        '6QSurface3DSeriesEx',
+        list, index,
+    )
     from . import QSurface3DSeries
     return QSurface3DSeries._cuteAt(address)
 
@@ -1981,7 +1989,9 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN19QQuickGraphsSurface15clearSeriesFuncEP16QQmlListPropert'
-        'yI16QSurface3DSeriesE', list)
+        'yI16QSurface3DSeriesE',
+        list,
+    )
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -2000,7 +2010,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  QPoint QQuickGraphsSurface::invalidSelectionPosition()
     address = Rituals.callFrom(
         'QtGraphs',
-        'ritual_ZN19QQuickGraphsSurface24invalidSelectionPositionEv')
+        'ritual_ZN19QQuickGraphsSurface24invalidSelectionPositionEv',
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -3183,7 +3194,8 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     #  QQuickGraphsSurface::QQuickGraphsSurface(QQuickItem *parent)
     self._noteCreation(QQuickGraphsSurface, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN19QQuickGraphsSurfaceC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4410,6 +4422,48 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
+  @overload(SurfaceModel, QList[QList[QSurfaceDataItem]])
+  @overload(NoneType, QList[QList[QSurfaceDataItem]])
+  def calculateSampleSpace(
+      self,
+      model: Optional[SurfaceModel],
+      array: QList[QList[QSurfaceDataItem]],
+  ) -> QRect:
+    """
+    Calls Qt's 'QRect QQuickGraphsSurface::calculateSampleSpace(SurfaceModel
+    *model, const QSurfaceDataArray &array)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphssurface.html#calculateSampleSpace
+
+    Parameters
+    ----------
+
+    model : Optional[SurfaceModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    array : QList[QList[QSurfaceDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+    """
+    #  QRect QQuickGraphsSurface::calculateSampleSpace(SurfaceModel *model,
+    #      const QSurfaceDataArray &array)
+    address = self.uglySide.call(
+        'ritual_ZN19QQuickGraphsSurface20calculateSampleSpaceEPNS_12Surface'
+        'ModelERK5QListIS2_I16QSurfaceDataItemEE',
+        self._addressOf(model), self._valueOf(array),
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
+
   @overload(SurfaceModel, QPointF)
   @overload(NoneType, QPointF)
   def mapCoordsToWorldSpace(
@@ -4787,6 +4841,42 @@ class QQuickGraphsSurface(QQuickGraphsItem):
         self._addressOf(model),
     )
 
+  @overload(QList[QList[QSurfaceDataItem]])
+  def removeNaNRows(
+      self,
+      array: QList[QList[QSurfaceDataItem]],
+  ) -> QList[QList[QSurfaceDataItem]]:
+    """
+    Calls Qt's 'QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const
+    QSurfaceDataArray &array)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphssurface.html#removeNaNRows
+
+    Parameters
+    ----------
+
+    array : QList[QList[QSurfaceDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[QList[QSurfaceDataItem]]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const
+    #      QSurfaceDataArray &array)
+    address = self.uglySide.call(
+        'ritual_ZN19QQuickGraphsSurface13removeNaNRowsERK5QListIS0_I16QSurf'
+        'aceDataItemEE',
+        self._valueOf(array),
+    )
+    from . import QSurfaceDataItem
+    return QList[QList[QSurfaceDataItem]]._cuteOwning(address)
+
   @overload(QAbstract3DSeries.Mesh)
   def handleMeshTypeChanged(self, mesh: QAbstract3DSeries.Mesh) -> None:
     """
@@ -5008,20 +5098,6 @@ class QQuickGraphsSurface(QQuickGraphsItem):
     )
 
   @staticmethod
-  def calculateSampleSpace(*__, **_) -> Never:
-    """
-    Qt's 'QRect QQuickGraphsSurface::calculateSampleSpace(SurfaceModel
-    *model, const QSurfaceDataArray &array)': names 'QSurfaceDataArray',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsSurface.calculateSampleSpace' has no cute function "
-        "yet. Qt's 'QRect "
-        "QQuickGraphsSurface::calculateSampleSpace(SurfaceModel *model, "
-        "const QSurfaceDataArray &array)': names 'QSurfaceDataArray', which "
-        "has no cute class yet.")
-
-  @staticmethod
   def pickSurfaces(*__, **_) -> Never:
     """
     Qt's 'QVector3D QQuickGraphsSurface::pickSurfaces(QVector3D rayOrigin,
@@ -5034,19 +5110,6 @@ class QQuickGraphsSurface(QQuickGraphsItem):
         "QVector3D rayDir, SurfaceModel *&pickedModel)': takes or gives a "
         "type that cannot be passed yet: QQuickGraphsSurface::SurfaceModel "
         "*&.")
-
-  @staticmethod
-  def removeNaNRows(*__, **_) -> Never:
-    """
-    Qt's 'QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const
-    QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsSurface.removeNaNRows' has no cute function yet. Qt's "
-        "'QSurfaceDataArray QQuickGraphsSurface::removeNaNRows(const "
-        "QSurfaceDataArray &array)': names 'QSurfaceDataArray', which has "
-        "no cute class yet.")
 
   @staticmethod
   def triangleIntersection(*__, **_) -> Never:

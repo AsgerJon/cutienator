@@ -19,6 +19,15 @@
     ],
     "ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService17hasBatteryService": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN36QLowEnergyControllerPrivateBluezDBus11GattServiceD1Ev": [
+      "nothing", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus11GattService15characteristics": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus11GattService15characteristics": [
+      "nothing", "address", "address"
     ]
   }
 }

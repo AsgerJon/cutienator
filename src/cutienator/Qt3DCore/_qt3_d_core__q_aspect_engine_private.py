@@ -115,7 +115,8 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore20QAspectEnginePrivate3getEPNS_13QAspectEngineE',
-        CuteMixin._addressOf(engine))
+        CuteMixin._addressOf(engine),
+    )
     return QAspectEnginePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,14 +307,11 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
     """
     #  QList<QNode *> Qt3DCore::QAspectEnginePrivate::lookupNodes(const
     #      QList<QNodeId> &ids) const
-    ritual = (
+    address = self.uglySide.call(
         'ritual_ZNK8Qt3DCore20QAspectEnginePrivate11lookupNodesERK5QListINS'
-        '_7QNodeIdEE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK8Qt3DCore20QAspectEnginePrivate11lookupNodesERK5QL'
-          'istINS_7QNodeIdEE')
-    address = self.uglySide.call(ritual, self._valueOf(ids))
+        '_7QNodeIdEE',
+        self._valueOf(ids),
+    )
     return QList[Qt3DCore.QNode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,7 +440,8 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
     """
     #  Qt3DCore::QAspectEnginePrivate::QAspectEnginePrivate()
     self._noteCreation(QAspectEnginePrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore20QAspectEnginePrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore20QAspectEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

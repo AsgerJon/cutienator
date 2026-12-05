@@ -158,7 +158,8 @@ class QQuickParticlePainter(QQuickItem):
     #  QString QQuickParticlePainter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN21QQuickParticlePainter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -615,7 +616,8 @@ class QQuickParticlePainter(QQuickItem):
     self._noteCreation(QQuickParticlePainter, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN21QQuickParticlePainterC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

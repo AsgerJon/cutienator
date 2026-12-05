@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -30,6 +30,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QUrl
+  from ..QtGui import QMatrix4x4
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,32 +50,24 @@ class Skeleton(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Skeleton that has a ritual and
-  that Python can call so far, 18 names in all: 'setSkeletonManager',
+  that Python can call so far, 22 names in all: 'setSkeletonManager',
   'skeletonManager', 'setJointManager', 'jointManager', 'cleanup',
   'syncFromFrontEnd', 'setStatus', 'status', 'source', 'dataType',
-  'createJoints', 'setName', 'name', 'jointCount', 'rootJointId',
-  'clearData', 'setSkeletonData', 'skeletonData'. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's
-  Qt3DRender::Render::Skeleton that Python can read are attributes, 10 in
-  all: 'm_skinningPalette', 'm_source', 'm_status', 'm_createJoints',
-  'm_rootJointId', 'm_dataType', 'm_name', 'm_skeletonData',
-  'm_skeletonManager', 'm_jointManager'; see the section 'NAMESPACE'.
+  'createJoints', 'setName', 'name', 'jointCount', 'joints', 'jointNames',
+  'localPoses', 'rootJointId', 'calculateSkinningMatrixPalette', 'clearData',
+  'setSkeletonData', 'skeletonData'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's Qt3DRender::Render::Skeleton that
+  Python can read are attributes, 10 in all: 'm_skinningPalette', 'm_source',
+  'm_status', 'm_createJoints', 'm_rootJointId', 'm_dataType', 'm_name',
+  'm_skeletonData', 'm_skeletonManager', 'm_jointManager'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QVector<JointInfo> Qt3DRender::Render::Skeleton::joints() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QVector<QString> Qt3DRender::Render::Skeleton::jointNames() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QVector<Qt3DCore::Sqt> Qt3DRender::Render::Skeleton::localPoses()
-    const': gives a type Python has no way to take yet.
   - Qt's 'void Qt3DRender::Render::Skeleton::setLocalPose(HJoint jointHandle,
     const Qt3DCore::Sqt &localPose)': takes a type Python has no way to hand
     over yet.
-  - Qt's 'QVector<QMatrix4x4>
-    Qt3DRender::Render::Skeleton::calculateSkinningMatrixPalette()': gives a
-    type Python has no way to take yet.
   - Qt's 'SkeletonData Qt3DRender::Render::Skeleton::skeletonData()': takes
     in Python what 'const SkeletonData
     &Qt3DRender::Render::Skeleton::skeletonData() const' takes.
@@ -91,9 +84,8 @@ class Skeleton(Qt3DRender.Render.BackendNode):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::Skeleton.
   - Each name of Qt's Qt3DRender::Render::Skeleton that has no cute function
-    yet, 'calculateSkinningMatrixPalette', 'jointNames', 'joints',
-    'localPoses', 'setLocalPose', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'setLocalPose', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::Skeleton, each a class in
@@ -433,6 +425,67 @@ class Skeleton(Qt3DRender.Render.BackendNode):
     return self.uglySide.call(
         'ritual_ZNK10Qt3DRender6Render8Skeleton10jointCountEv',
     )
+
+  def joints(self) -> QList[Qt3DRender.Render.JointInfo]:
+    """
+    Calls Qt's 'QVector<JointInfo> Qt3DRender::Render::Skeleton::joints()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-skeleton.html#joints
+
+    Returns
+    -------
+
+    QList[Qt3DRender.Render.JointInfo]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<JointInfo> Qt3DRender::Render::Skeleton::joints() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render8Skeleton6jointsEv',
+    )
+    return QList[Qt3DRender.Render.JointInfo]._cuteOwning(address)
+
+  def jointNames(self) -> QStringList:
+    """
+    Calls Qt's 'QVector<QString> Qt3DRender::Render::Skeleton::jointNames()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-skeleton.html#jointNames
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<QString> Qt3DRender::Render::Skeleton::jointNames() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render8Skeleton10jointNamesEv',
+    )
+    return QStringList._cuteOwning(address)
+
+  def localPoses(self) -> QList[Qt3DCore.Sqt]:
+    """
+    Calls Qt's 'QVector<Qt3DCore::Sqt>
+    Qt3DRender::Render::Skeleton::localPoses() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-skeleton.html#localPoses
+
+    Returns
+    -------
+
+    QList[Qt3DCore.Sqt]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<Qt3DCore::Sqt> Qt3DRender::Render::Skeleton::localPoses()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render8Skeleton10localPosesEv',
+    )
+    return QList[Qt3DCore.Sqt]._cuteOwning(address)
 
   def rootJointId(self) -> Qt3DCore.QNodeId:
     """
@@ -798,7 +851,8 @@ class Skeleton(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Skeleton::Skeleton()
     self._noteCreation(Skeleton, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8SkeletonC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8SkeletonC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,6 +919,29 @@ class Skeleton(Qt3DRender.Render.BackendNode):
           'Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
 
+  def calculateSkinningMatrixPalette(self) -> QList[QMatrix4x4]:
+    """
+    Calls Qt's 'QVector<QMatrix4x4>
+    Qt3DRender::Render::Skeleton::calculateSkinningMatrixPalette()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-skeleton.html
+
+    Returns
+    -------
+
+    QList[QMatrix4x4]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QVector<QMatrix4x4>
+    #      Qt3DRender::Render::Skeleton::calculateSkinningMatrixPalette()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render8Skeleton30calculateSkinningMatrixPale'
+        'tteEv',
+    )
+    from ..QtGui import QMatrix4x4
+    return QList[QMatrix4x4]._cuteOwning(address)
+
   def clearData(self) -> None:
     """
     Calls Qt's 'void Qt3DRender::Render::Skeleton::clearData()'.
@@ -874,53 +951,6 @@ class Skeleton(Qt3DRender.Render.BackendNode):
     """
     #  void Qt3DRender::Render::Skeleton::clearData()
     self.uglySide.call('ritual_ZN10Qt3DRender6Render8Skeleton9clearDataEv')
-
-  @staticmethod
-  def calculateSkinningMatrixPalette(*__, **_) -> Never:
-    """
-    Qt's 'QVector<QMatrix4x4>
-    Qt3DRender::Render::Skeleton::calculateSkinningMatrixPalette()': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Skeleton.calculateSkinningMatrixPalette' has no "
-        "cute function yet. Qt's 'QVector<QMatrix4x4> "
-        "Qt3DRender::Render::Skeleton::calculateSkinningMatrixPalette()': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def jointNames(*__, **_) -> Never:
-    """
-    Qt's 'QVector<QString> Qt3DRender::Render::Skeleton::jointNames() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Skeleton.jointNames' has no cute function yet. "
-        "Qt's 'QVector<QString> Qt3DRender::Render::Skeleton::jointNames() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def joints(*__, **_) -> Never:
-    """
-    Qt's 'QVector<JointInfo> Qt3DRender::Render::Skeleton::joints() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Skeleton.joints' has no cute function yet. Qt's "
-        "'QVector<JointInfo> Qt3DRender::Render::Skeleton::joints() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def localPoses(*__, **_) -> Never:
-    """
-    Qt's 'QVector<Qt3DCore::Sqt> Qt3DRender::Render::Skeleton::localPoses()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Skeleton.localPoses' has no cute function yet. "
-        "Qt's 'QVector<Qt3DCore::Sqt> "
-        "Qt3DRender::Render::Skeleton::localPoses() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def setLocalPose(*__, **_) -> Never:

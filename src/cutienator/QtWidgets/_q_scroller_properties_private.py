@@ -785,7 +785,8 @@ class QScrollerPropertiesPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QScrollerPropertiesPrivate::QScrollerPropertiesPrivate()
     self._noteCreation(QScrollerPropertiesPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN26QScrollerPropertiesPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN26QScrollerPropertiesPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScrollerPropertiesPrivate) -> None:
@@ -808,7 +809,8 @@ class QScrollerPropertiesPrivate(CuteMixin, metaclass=MetaCute):
     #      QScrollerPropertiesPrivate &other)
     self._noteCreation(QScrollerPropertiesPrivate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN26QScrollerPropertiesPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

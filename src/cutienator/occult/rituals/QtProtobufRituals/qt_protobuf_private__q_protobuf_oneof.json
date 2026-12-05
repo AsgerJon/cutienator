@@ -92,6 +92,12 @@
     ],
     "ritual_ZNK17QtProtobufPrivate14QProtobufOneof7isEqualI10QByteArrayLb1EEEbRKT_i": [
       "bool", "address", "address", "int"
+    ],
+    "ritual_ZN17QtProtobufPrivate14QProtobufOneofaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate14QProtobufOneofaSEOS0_": [
+      "address", "address", "address"
     ]
   }
 }

@@ -1689,3 +1689,41 @@ void ritual_set_21QPlainTextEditPrivate20placeholderTextShown(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+
+#if QT_CONFIG(scrollbar)
+//  void QPlainTextEditPrivate::adjustScrollbars()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QPlainTextEditPrivate16adjustScrollbarsEv(
+    QPlainTextEditPrivate *self) {
+  self->adjustScrollbars();
+}
+#endif  // QT_CONFIG(scrollbar)
+
+//  void QPlainTextEditPrivate::relayoutDocument()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QPlainTextEditPrivate16relayoutDocumentEv(
+    QPlainTextEditPrivate *self) {
+  self->relayoutDocument();
+}
+
+#if QT_CONFIG(scrollbar)
+//  void QPlainTextEditPrivate::append(const QString &text, Qt::TextFormat
+//      format)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QPlainTextEditPrivate6appendERK7QStringN2Qt10TextFormatE(
+    QPlainTextEditPrivate *self,
+    const QString *text,
+    Qt::TextFormat format) {
+  self->append(*text, format);
+}
+#endif  // QT_CONFIG(scrollbar)
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

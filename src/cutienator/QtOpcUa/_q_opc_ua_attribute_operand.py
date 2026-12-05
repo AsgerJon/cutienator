@@ -354,7 +354,8 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaAttributeOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK22QOpcUaAttributeOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -385,7 +386,8 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaAttributeOperand &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK22QOpcUaAttributeOperandS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -412,7 +414,8 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaAttributeOperand::QOpcUaAttributeOperand()
     self._noteCreation(QOpcUaAttributeOperand, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN22QOpcUaAttributeOperandC1Ev'))
+        'QtOpcUa', 'ritual_ZN22QOpcUaAttributeOperandC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaAttributeOperand) -> None:
@@ -435,7 +438,8 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
     #      QOpcUaAttributeOperand &a0)
     self._noteCreation(QOpcUaAttributeOperand, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN22QOpcUaAttributeOperandC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

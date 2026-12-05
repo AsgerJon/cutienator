@@ -177,7 +177,8 @@ class QSSGRenderJoint(QSSGRenderNode):
     """
     #  QSSGRenderJoint::QSSGRenderJoint()
     self._noteCreation(QSSGRenderJoint, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRenderJointC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRenderJointC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

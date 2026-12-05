@@ -57,3 +57,14 @@ void ritual_set_3QV425ExecutableCompilationUnit15ResolveSetEntry10exportName(
     QV4::String *value) {
   self->exportName = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QV4::ExecutableCompilationUnit::ResolveSetEntry::~ResolveSetEntry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryD1Ev(
+    QV4::ExecutableCompilationUnit::ResolveSetEntry *self) {
+  delete self;
+}

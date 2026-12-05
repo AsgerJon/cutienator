@@ -53,6 +53,9 @@
     ],
     "ritual_ZN19QLocalSocketPrivate33_qt_property_socketOptions_offsetEv": [
       "size_t"
+    ],
+    "ritual_ZN19QLocalSocketPrivate13parseSockaddrERK11sockaddr_unjR7QStringS4_Rb": [
+      "bool", "address", "unsigned int", "address", "address", "address"
     ]
   }
 }

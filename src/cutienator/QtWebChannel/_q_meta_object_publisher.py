@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QMap, QObject, QSet
+from ..QtCore import QHash, QList, QMap, QMultiHash, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -76,9 +76,9 @@ class QMetaObjectPublisher(QObject):
   '_qt_property_blockUpdatesStatus_offset',
   '_qt_property_propertyUpdateIntervalTime_offset'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QMetaObjectPublisher that Python can read are attributes, 3 in all:
-  'webChannel', 'propertyUpdatesInitialized', 'registeredObjects'; see the
-  section 'NAMESPACE'.
+  QMetaObjectPublisher that Python can read are attributes, 4 in all:
+  'webChannel', 'propertyUpdatesInitialized', 'registeredObjects',
+  'transportedWrappedObjects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -357,7 +357,8 @@ class QMetaObjectPublisher(QObject):
           QMetaObjectPublisher.ObjectInfo, lambda: Rituals.callFrom(
               'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher10ObjectInfoC1EP7QObject',
-              self._addressOf(o, 'QObject')))
+              self._addressOf(o, 'QObject'),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QMetaObjectPublisher.ObjectInfo) -> None:
@@ -383,7 +384,8 @@ class QMetaObjectPublisher(QObject):
           QMetaObjectPublisher.ObjectInfo, lambda: Rituals.callFrom(
               'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher10ObjectInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +571,8 @@ class QMetaObjectPublisher(QObject):
       self._noteCreation(
           QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.callFrom(
               'QtWebChannel',
-              'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1Ev'))
+              'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QMetaObjectPublisher.PropertyUpdate) -> None:
@@ -595,7 +598,8 @@ class QMetaObjectPublisher(QObject):
           QMetaObjectPublisher.PropertyUpdate, lambda: Rituals.callFrom(
               'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher14PropertyUpdateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -782,7 +786,8 @@ class QMetaObjectPublisher(QObject):
       self._noteCreation(
           QMetaObjectPublisher.TransportState, lambda: Rituals.callFrom(
               'QtWebChannel',
-              'ritual_ZN20QMetaObjectPublisher14TransportStateC1Ev'))
+              'ritual_ZN20QMetaObjectPublisher14TransportStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QMetaObjectPublisher.TransportState) -> None:
@@ -808,7 +813,8 @@ class QMetaObjectPublisher(QObject):
           QMetaObjectPublisher.TransportState, lambda: Rituals.callFrom(
               'QtWebChannel',
               'ritual_ZN20QMetaObjectPublisher14TransportStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -874,7 +880,8 @@ class QMetaObjectPublisher(QObject):
     #  QString QMetaObjectPublisher::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebChannel', 'ritual_ZN20QMetaObjectPublisher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_blockUpdatesStatus_offset() -> int:
@@ -889,7 +896,8 @@ class QMetaObjectPublisher(QObject):
     return Rituals.callFrom(
         'QtWebChannel',
         'ritual_ZN20QMetaObjectPublisher38_qt_property_blockUpdatesStatus_o'
-        'ffsetEv')
+        'ffsetEv',
+    )
 
   @staticmethod
   def _qt_property_propertyUpdateIntervalTime_offset() -> int:
@@ -905,7 +913,8 @@ class QMetaObjectPublisher(QObject):
     return Rituals.callFrom(
         'QtWebChannel',
         'ritual_ZN20QMetaObjectPublisher46_qt_property_propertyUpdateInterv'
-        'alTime_offsetEv')
+        'alTime_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -936,6 +945,7 @@ class QMetaObjectPublisher(QObject):
   webChannel = Field()
   propertyUpdatesInitialized = Field()
   registeredObjects = Field()
+  transportedWrappedObjects = Field()
 
   #  Virtual Variables
 
@@ -981,6 +991,25 @@ class QMetaObjectPublisher(QObject):
         'ritual_get_20QMetaObjectPublisher17registeredObjects',
     )
     return QHash[str, QObject]._cuteInside(address, self)
+
+  @transportedWrappedObjects.GET
+  def _getTransportedWrappedObjects(
+      self,
+  ) -> QMultiHash[QWebChannelAbstractTransport, str]:
+    """
+    Reads Qt's data member 'QMultiHash<QWebChannelAbstractTransport *,
+    QString> QMetaObjectPublisher::transportedWrappedObjects' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QMetaObjectPublisher. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMultiHash<QWebChannelAbstractTransport *,
+    #      QString> QMetaObjectPublisher::transportedWrappedObjects
+    address = self.uglySide.call(
+        'ritual_get_20QMetaObjectPublisher25transportedWrappedObjects',
+    )
+    from . import QWebChannelAbstractTransport
+    return QMultiHash[QWebChannelAbstractTransport, str]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1284,6 +1313,29 @@ class QMetaObjectPublisher(QObject):
         self._valueOf(value),
     )
 
+  @transportedWrappedObjects.SET
+  def _setTransportedWrappedObjects(
+      self,
+      value: QMultiHash[QWebChannelAbstractTransport, str],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QWebChannelAbstractTransport *,
+    QString> QMetaObjectPublisher::transportedWrappedObjects'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWebChannelAbstractTransport
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QWebChannelAbstractTransport, str](value)
+    if not isinstance(value, QMultiHash[QWebChannelAbstractTransport, str]):
+      raise TypeException(
+          'transportedWrappedObjects', value, QMultiHash[QWebChannelAbstractTransport, str])
+    #  writes the data member QMultiHash<QWebChannelAbstractTransport *,
+    #      QString> QMetaObjectPublisher::transportedWrappedObjects
+    self.uglySide.call(
+        'ritual_set_20QMetaObjectPublisher25transportedWrappedObjects',
+        self._valueOf(value),
+    )
+
   @overload(bool, QWebChannelAbstractTransport)
   @overload(bool, NoneType)
   def setClientIsIdle(
@@ -1426,7 +1478,8 @@ class QMetaObjectPublisher(QObject):
     #  QMetaObjectPublisher::QMetaObjectPublisher(QWebChannel *webChannel)
     self._noteCreation(QMetaObjectPublisher, lambda: Rituals.callFrom(
         'QtWebChannel', 'ritual_ZN20QMetaObjectPublisherC1EP11QWebChannel',
-        self._addressOf(webChannel)))
+        self._addressOf(webChannel),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

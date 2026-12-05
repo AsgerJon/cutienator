@@ -232,7 +232,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QKeySequence10fromStringERK7QStringNS_14SequenceFormatE',
-        str, format.value)
+        str, format.value,
+    )
     return QKeySequence._cuteOwning(address)
 
   @staticmethod
@@ -269,7 +270,9 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QKeySequence14listFromStringERK7QStringNS_14SequenceFor'
-        'matE', str, format.value)
+        'matE',
+        str, format.value,
+    )
     return QList[QKeySequence]._cuteOwning(address)
 
   @staticmethod
@@ -308,7 +311,9 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QKeySequence12listToStringERK5QListIS_ENS_14SequenceFor'
-        'matE', CuteMixin._valueOf(list), format.value)
+        'matE',
+        CuteMixin._valueOf(list), format.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -332,7 +337,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     """
     #  QKeySequence QKeySequence::mnemonic(const QString &text)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QKeySequence8mnemonicERK7QString', text)
+        'QtGui', 'ritual_ZN12QKeySequence8mnemonicERK7QString', text,
+    )
     return QKeySequence._cuteOwning(address)
 
   @staticmethod
@@ -359,7 +365,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     #  QList<QKeySequence> QKeySequence::keyBindings(StandardKey key)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QKeySequence11keyBindingsENS_11StandardKeyE',
-        key.value)
+        key.value,
+    )
     return QList[QKeySequence]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -776,7 +783,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &in, const QKeySequence &ks)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK12QKeySequence',
-        CuteMixin._addressOf(in_), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(in_), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -803,7 +811,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     """
     #  QKeySequence::QKeySequence()
     self._noteCreation(QKeySequence, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QKeySequenceC1Ev'))
+        'QtGui', 'ritual_ZN12QKeySequenceC1Ev',
+    ))
 
   @overload(str)
   @overload(str, SequenceFormat)
@@ -831,7 +840,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     #  QKeySequence::QKeySequence(const QString &key, SequenceFormat format)
     self._noteCreation(QKeySequence, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QKeySequenceC1ERK7QStringNS_14SequenceFormatE',
-        key, format.value))
+        key, format.value,
+    ))
 
   @overload(int)
   @overload(int, int)
@@ -861,7 +871,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     """
     #  QKeySequence::QKeySequence(int k1, int k2, int k3, int k4)
     self._noteCreation(QKeySequence, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QKeySequenceC1Eiiii', k1, k2, k3, k4))
+        'QtGui', 'ritual_ZN12QKeySequenceC1Eiiii', k1, k2, k3, k4,
+    ))
 
   @overload(QKeyCombination)
   @overload(QKeyCombination, QKeyCombination)
@@ -920,7 +931,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QKeySequence, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QKeySequenceC1E15QKeyCombinationS0_S0_S0_',
         self._valueOf(k1), self._valueOf(k2), self._valueOf(k3),
-        self._valueOf(k4)))
+        self._valueOf(k4),
+    ))
 
   @overload(THIS)
   def __init__(self, ks: QKeySequence) -> None:
@@ -939,7 +951,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     """
     #  QKeySequence::QKeySequence(const QKeySequence &ks)
     self._noteCreation(QKeySequence, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QKeySequenceC1ERKS_', self._valueOf(ks)))
+        'QtGui', 'ritual_ZN12QKeySequenceC1ERKS_', self._valueOf(ks),
+    ))
 
   @overload(StandardKey)
   def __init__(self, key: StandardKey) -> None:
@@ -957,7 +970,8 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
     """
     #  QKeySequence::QKeySequence(StandardKey key)
     self._noteCreation(QKeySequence, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QKeySequenceC1ENS_11StandardKeyE', key.value))
+        'QtGui', 'ritual_ZN12QKeySequenceC1ENS_11StandardKeyE', key.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1054,7 +1068,7 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QKeySequence>': the list of QKeySequence, which
 #  'QList[QKeySequence]' gives. It is made here, so that there is one as soon
 #  as there can be a QKeySequence.
-QList.createKind(
+QList.createSpecialization(
     QKeySequence, 'value',
     make='ritual_list_make_QKeySequence',
     add='ritual_list_add_QKeySequence',

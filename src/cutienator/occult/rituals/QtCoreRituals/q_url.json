@@ -155,6 +155,32 @@
     "ritual_qset_add_QUrl": ["nothing", "address", "address"],
     "ritual_qset_size_QUrl": ["long long", "address"],
     "ritual_qset_at_QUrl": ["address", "address", "long long"],
-    "ritual_qset_drop_QUrl": ["nothing", "address"]
+    "ritual_qset_drop_QUrl": ["nothing", "address"],
+    "ritual_map_make_QMultiMap_QString_QUrl": ["address"],
+    "ritual_map_put_QMultiMap_QString_QUrl": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_map_size_QMultiMap_QString_QUrl": ["long long", "address"],
+    "ritual_map_key_QMultiMap_QString_QUrl": ["text", "address", "long long"],
+    "ritual_map_value_QMultiMap_QString_QUrl": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiMap_QString_QUrl": ["bool", "address", "text"],
+    "ritual_map_get_QMultiMap_QString_QUrl": ["address", "address", "text"],
+    "ritual_map_drop_QMultiMap_QString_QUrl": ["nothing", "address"],
+    "ritual_map_make_QHash_QUrl_quint32": ["address"],
+    "ritual_map_put_QHash_QUrl_quint32": [
+      "nothing", "address", "address", "unsigned int"
+    ],
+    "ritual_map_size_QHash_QUrl_quint32": ["long long", "address"],
+    "ritual_map_key_QHash_QUrl_quint32": ["address", "address", "long long"],
+    "ritual_map_value_QHash_QUrl_quint32": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QUrl_quint32": ["bool", "address", "address"],
+    "ritual_map_get_QHash_QUrl_quint32": [
+      "unsigned int", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QUrl_quint32": ["nothing", "address"]
   }
 }

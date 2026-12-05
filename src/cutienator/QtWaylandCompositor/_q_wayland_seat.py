@@ -174,7 +174,8 @@ class QWaylandSeat(QWaylandObject):
     #  QString QWaylandSeat::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN12QWaylandSeat2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -205,7 +206,9 @@ class QWaylandSeat(QWaylandObject):
     #      *resource)
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN12QWaylandSeat16fromSeatResourceEP11wl_resource', resource)
+        'ritual_ZN12QWaylandSeat16fromSeatResourceEP11wl_resource',
+        resource,
+    )
     return QWaylandSeat._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -547,7 +550,9 @@ class QWaylandSeat(QWaylandObject):
     self._noteCreation(QWaylandSeat, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN12QWaylandSeatC1EP18QWaylandCompositor6QFlagsINS_14Capabi'
-        'lityFlagEE', self._addressOf(compositor), capabilityFlags.value))
+        'lityFlagEE',
+        self._addressOf(compositor), capabilityFlags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1269,7 +1274,7 @@ class QWaylandSeat(QWaylandObject):
 #  Qt's 'QList<QWaylandSeat *>': the list of QWaylandSeat, which
 #  'QList[QWaylandSeat]' gives. It is made here, so that there is one as soon
 #  as there can be a QWaylandSeat.
-QList.createKind(
+QList.createSpecialization(
     QWaylandSeat, 'address',
     make='ritual_list_make_QWaylandSeat_ptr',
     add='ritual_list_add_QWaylandSeat_ptr',

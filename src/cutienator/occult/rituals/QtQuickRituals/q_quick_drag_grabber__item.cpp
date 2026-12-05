@@ -46,3 +46,19 @@ void ritual_set_17QQuickDragGrabber4Item4node(
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+
+//  QQuickDragGrabber::Item::~Item()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickDragGrabber4ItemD1Ev(QQuickDragGrabber::Item *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_draganddrop)

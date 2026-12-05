@@ -369,3 +369,13 @@ QDebug *ritual_Zls6QDebugRK19QCanvasImagePattern(
   return new QDebug(operator<<(*a0, *a1));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QCanvasImagePattern::detach()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QCanvasImagePattern6detachEv(QCanvasImagePattern *self) {
+  self->detach();
+}

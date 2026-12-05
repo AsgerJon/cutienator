@@ -83,7 +83,8 @@ class AbstractActionInput(Qt3DInput.Input.BackendNode):
     return Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput5Input19AbstractActionInput11milliToNanoEx',
-        milli)
+        milli,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,7 +156,8 @@ class AbstractActionInput(Qt3DInput.Input.BackendNode):
     """
     #  Qt3DInput::Input::AbstractActionInput::AbstractActionInput()
     self._noteCreation(AbstractActionInput, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input19AbstractActionInputC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input19AbstractActionInputC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -230,7 +230,8 @@ class Symbol(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Symbol::Symbol()
     self._noteCreation(Symbol, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss6SymbolC1Ev'))
+        'QtGui', 'ritual_ZN4QCss6SymbolC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Symbol) -> None:
@@ -249,7 +250,8 @@ class Symbol(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Symbol::Symbol(const QCss::Symbol &other)
     self._noteCreation(Symbol, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss6SymbolC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss6SymbolC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,7 +277,7 @@ class Symbol(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::Symbol>': the list of QCss::Symbol, which
 #  'QList[Symbol]' gives. It is made here, so that there is one as soon as
 #  there can be a QCss::Symbol.
-QList.createKind(
+QList.createSpecialization(
     Symbol, 'value',
     make='ritual_list_make_QCss__Symbol',
     add='ritual_list_add_QCss__Symbol',

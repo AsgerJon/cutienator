@@ -723,7 +723,8 @@ class QDialogPrivate(QWidgetPrivate):
     """
     #  QDialogPrivate::QDialogPrivate()
     self._noteCreation(QDialogPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN14QDialogPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN14QDialogPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

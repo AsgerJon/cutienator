@@ -106,7 +106,9 @@ class ResolveWrapper(QV4.Heap.FunctionObject, QV4.Heap.ResolveWrapperData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap14ResolveWrapper11markObjectsEPNS0_4BaseEPNS_9Ma'
-        'rkStackE', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'rkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

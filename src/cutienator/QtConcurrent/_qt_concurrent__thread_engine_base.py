@@ -338,7 +338,8 @@ class ThreadEngineBase(QRunnable):
     self._noteCreation(ThreadEngineBase, lambda: Rituals.callFrom(
         'QtConcurrent',
         'ritual_ZN12QtConcurrent16ThreadEngineBaseC1EP11QThreadPool',
-        self._addressOf(pool)))
+        self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

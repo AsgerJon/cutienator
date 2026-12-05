@@ -242,7 +242,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfSelection::QPdfSelection(const QPdfSelection &other)
     self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN13QPdfSelectionC1ERKS_', self._valueOf(other)))
+        'QtPdf', 'ritual_ZN13QPdfSelectionC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -254,7 +255,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfSelection::QPdfSelection()
     self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
-        'QtPdf', 'ritual_ZN13QPdfSelectionC1Ev'))
+        'QtPdf', 'ritual_ZN13QPdfSelectionC1Ev',
+    ))
 
   @overload(str, QList[QPolygonF], QRectF, int, int)
   def __init__(
@@ -299,7 +301,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
         'QtPdf',
         'ritual_ZN13QPdfSelectionC1ERK7QString5QListI9QPolygonFE6QRectFii',
         text, self._valueOf(bounds), self._valueOf(boundingRect), startIndex,
-        endIndex))
+        endIndex,
+    ))
 
   @overload(QPdfSelectionPrivate)
   @overload(NoneType)
@@ -321,7 +324,8 @@ class QPdfSelection(CuteMixin, metaclass=MetaCute):
     #  QPdfSelection::QPdfSelection(QPdfSelectionPrivate *d)
     self._noteCreation(QPdfSelection, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN13QPdfSelectionC1EP20QPdfSelectionPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

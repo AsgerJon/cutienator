@@ -202,12 +202,10 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
     """
     #  QList<QNode *> Qt3DCore::QScene::lookupNodes(const QList<QNodeId>
     #      &ids) const
-    ritual = 'ritual_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeId'
-          'EE')
-    address = self.uglySide.call(ritual, self._valueOf(ids))
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE',
+        self._valueOf(ids),
+    )
     return QList[Qt3DCore.QNode]._cuteOwning(address)
 
   def rootNode(self) -> Optional[Qt3DCore.QNode]:
@@ -381,7 +379,8 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
     #  Qt3DCore::QScene::QScene(QAspectEngine *engine)
     self._noteCreation(QScene, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore6QSceneC1EPNS_13QAspectEngineE',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

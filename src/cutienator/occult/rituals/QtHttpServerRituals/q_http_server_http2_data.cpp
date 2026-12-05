@@ -107,3 +107,82 @@ void ritual_set_20QHttpServerHttp2Data4done(
 #endif  // QT_CONFIG(ssl)
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(http) && QT_CONFIG(ssl)
+#if QT_CONFIG(http)
+#if QT_CONFIG(ssl)
+
+//  QHash<quint32, QHttpServerHttp2Data>: QHash<quint32,
+//      QHttpServerHttp2Data>()
+extern "C" Q_DECL_EXPORT
+QHash<quint32, QHttpServerHttp2Data> *ritual_map_make_QHash_quint32_QHttpServerHttp2Data() {
+  return new QHash<quint32, QHttpServerHttp2Data>();
+}
+
+//  QHash<quint32, QHttpServerHttp2Data>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint32_QHttpServerHttp2Data(
+    QHash<quint32, QHttpServerHttp2Data> *self,
+    quint32 key,
+    const QHttpServerHttp2Data *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<quint32, QHttpServerHttp2Data>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint32_QHttpServerHttp2Data(
+    const QHash<quint32, QHttpServerHttp2Data> *self) {
+  return self->size();
+}
+
+//  QHash<quint32, QHttpServerHttp2Data>: the key at a place
+extern "C" Q_DECL_EXPORT
+quint32 ritual_map_key_QHash_quint32_QHttpServerHttp2Data(
+    const QHash<quint32, QHttpServerHttp2Data> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<quint32, QHttpServerHttp2Data>: the value at a place
+extern "C" Q_DECL_EXPORT
+QHttpServerHttp2Data *ritual_map_value_QHash_quint32_QHttpServerHttp2Data(
+    const QHash<quint32, QHttpServerHttp2Data> *self,
+    long long index) {
+  return new QHttpServerHttp2Data(*std::next(self->constBegin(), index));
+}
+
+//  QHash<quint32, QHttpServerHttp2Data>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint32_QHttpServerHttp2Data(
+    const QHash<quint32, QHttpServerHttp2Data> *self,
+    quint32 key) {
+  return self->contains(key);
+}
+
+//  QHash<quint32, QHttpServerHttp2Data>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QHttpServerHttp2Data *ritual_map_get_QHash_quint32_QHttpServerHttp2Data(
+    const QHash<quint32, QHttpServerHttp2Data> *self,
+    quint32 key) {
+  return new QHttpServerHttp2Data(self->value(key));
+}
+
+//  QHash<quint32, QHttpServerHttp2Data>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint32_QHttpServerHttp2Data(
+    QHash<quint32, QHttpServerHttp2Data> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(ssl)
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http) && QT_CONFIG(ssl)

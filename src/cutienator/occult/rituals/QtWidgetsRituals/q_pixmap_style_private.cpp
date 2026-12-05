@@ -234,3 +234,45 @@ extern "C" Q_DECL_EXPORT
 QPixmapStylePrivate *ritual_ZN19QPixmapStylePrivateC1Ev() {
   return new CuteQPixmapStylePrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QPixmapStyle::ControlDescriptor,
+//      QPixmapStyleDescriptor> QPixmapStylePrivate::descriptors
+extern "C" Q_DECL_EXPORT
+QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *ritual_get_19QPixmapStylePrivate11descriptors(
+    QPixmapStylePrivate *self) {
+  return &self->descriptors;
+}
+
+//  writes the data member QHash<QPixmapStyle::ControlDescriptor,
+//      QPixmapStyleDescriptor> QPixmapStylePrivate::descriptors
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPixmapStylePrivate11descriptors(
+    QPixmapStylePrivate *self,
+    const QHash<QPixmapStyle::ControlDescriptor, QPixmapStyleDescriptor> *value) {
+  self->descriptors = *value;
+}
+
+//  reads the data member QHash<QPixmapStyle::ControlPixmap,
+//      QPixmapStylePixmap> QPixmapStylePrivate::pixmaps
+extern "C" Q_DECL_EXPORT
+QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *ritual_get_19QPixmapStylePrivate7pixmaps(
+    QPixmapStylePrivate *self) {
+  return &self->pixmaps;
+}
+
+//  writes the data member QHash<QPixmapStyle::ControlPixmap,
+//      QPixmapStylePixmap> QPixmapStylePrivate::pixmaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPixmapStylePrivate7pixmaps(
+    QPixmapStylePrivate *self,
+    const QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *value) {
+  self->pixmaps = *value;
+}

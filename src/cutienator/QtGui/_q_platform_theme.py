@@ -378,7 +378,8 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN14QPlatformTheme16defaultThemeHintENS_9ThemeHintE',
-        hint.value)
+        hint.value,
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -407,7 +408,8 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
     #  QString QPlatformTheme::defaultStandardButtonText(int button)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QPlatformTheme25defaultStandardButtonTextEi',
-        button)
+        button,
+    )
 
   @staticmethod
   @overload(str)
@@ -434,7 +436,8 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
     #  QString QPlatformTheme::removeMnemonics(const QString &original)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN14QPlatformTheme15removeMnemonicsERK7QString',
-        original)
+        original,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1153,7 +1156,8 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformTheme::QPlatformTheme()
     self._noteCreation(QPlatformTheme, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QPlatformThemeC1Ev'))
+        'QtGui', 'ritual_ZN14QPlatformThemeC1Ev',
+    ))
 
   @overload(QPlatformThemePrivate)
   @overload(NoneType)
@@ -1175,7 +1179,8 @@ class QPlatformTheme(CuteMixin, metaclass=MetaCute):
     #  QPlatformTheme::QPlatformTheme(QPlatformThemePrivate *priv)
     self._noteCreation(QPlatformTheme, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN14QPlatformThemeC1EP21QPlatformThemePrivate',
-        self._addressOf(priv)))
+        self._addressOf(priv),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,8 +57,9 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQStyleKitPropertyResolver that has a ritual and
-  that Python can call so far, 1 name in all: 'addVariationToReader'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 2 names in all: 'baseTypesForType',
+  'addVariationToReader'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +70,6 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QQStyleKitPropertyResolver::hasLocalStyleProperty(const
     QQStyleKitPropertyGroup *group, const QQSK::Property property)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'const QList<QQStyleKitExtendableControlType>
-    QQStyleKitPropertyResolver::baseTypesForType(
-    QQStyleKitExtendableControlType exactType)': gives a type Python has no
-    way to take yet.
   - Qt's 'void QQStyleKitPropertyResolver::addInstanceVariationsToReader(
     QQStyleKitReader *styleReader, QQStyleKitStyleAndThemeBase *styleOrTheme,
     const AttachedVariationList &attachedVariations)': names
@@ -101,10 +99,10 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     ritual made for Python, in a new cute QQStyleKitPropertyResolver.
   - Each name of Qt's QQStyleKitPropertyResolver that has no cute function
     yet, 'addInstanceVariationsToReader', 'addTypeVariationsToReader',
-    'baseTypesForType', 'cacheReaderState', 'hasLocalStyleProperty',
-    'readPropertyInControl', 'readPropertyInControlForStates',
-    'readPropertyInRelevantControls', 'readPropertyInStorageForState',
-    'readPropertyInStyle', 'readPropertyInVariations', 'readStyleProperty',
+    'cacheReaderState', 'hasLocalStyleProperty', 'readPropertyInControl',
+    'readPropertyInControlForStates', 'readPropertyInRelevantControls',
+    'readPropertyInStorageForState', 'readPropertyInStyle',
+    'readPropertyInVariations', 'readStyleProperty',
     'rebuildVariationsForReader', 'writeStyleProperty', holds a function that
     raises 'NotImplementedError', and its docstring says why.
   """
@@ -397,7 +395,8 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
           QQStyleKitPropertyResolver.PropertyPathIds,
           lambda: Rituals.callFrom(
               'QtLabsStyleKit',
-              'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1Ev'))
+              'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -428,7 +427,9 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtLabsStyleKit',
               'ritual_ZN26QQStyleKitPropertyResolver15PropertyPathIdsC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,6 +454,39 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(int)
+  def baseTypesForType(exactType: int) -> QList['quint32']:
+    """
+    Calls Qt's 'const QList<QQStyleKitExtendableControlType>
+    QQStyleKitPropertyResolver::baseTypesForType(
+    QQStyleKitExtendableControlType exactType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqstylekitpropertyresolver.html#baseTypesForType
+
+    Parameters
+    ----------
+
+    exactType : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<QQStyleKitExtendableControlType>
+    #      QQStyleKitPropertyResolver::baseTypesForType(
+    #      QQStyleKitExtendableControlType exactType)
+    address = Rituals.callFrom(
+        'QtLabsStyleKit',
+        'ritual_ZN26QQStyleKitPropertyResolver16baseTypesForTypeEj',
+        exactType,
+    )
+    return QList['quint32']._cuteOwning(address)
 
   @staticmethod
   @overload(
@@ -502,7 +536,8 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QQStyleKitPropertyResolver20addVariationToReaderEP16QQS'
         'tyleKitReaderP27QQStyleKitStyleAndThemeBaseP19QQStyleKitVariation',
         CuteMixin._addressOf(styleReader),
-        CuteMixin._addressOf(styleOrTheme), CuteMixin._addressOf(variation))
+        CuteMixin._addressOf(styleOrTheme), CuteMixin._addressOf(variation),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +604,8 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     """
     #  QQStyleKitPropertyResolver::QQStyleKitPropertyResolver()
     self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.callFrom(
-        'QtLabsStyleKit', 'ritual_ZN26QQStyleKitPropertyResolverC1Ev'))
+        'QtLabsStyleKit', 'ritual_ZN26QQStyleKitPropertyResolverC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQStyleKitPropertyResolver) -> None:
@@ -592,7 +628,8 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
     #      QQStyleKitPropertyResolver &other)
     self._noteCreation(QQStyleKitPropertyResolver, lambda: Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN26QQStyleKitPropertyResolverC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -649,20 +686,6 @@ class QQStyleKitPropertyResolver(CuteMixin, metaclass=MetaCute):
         "'QQStyleKitPropertyResolver::s_cachedState', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def baseTypesForType(*__, **_) -> Never:
-    """
-    Qt's 'const QList<QQStyleKitExtendableControlType>
-    QQStyleKitPropertyResolver::baseTypesForType(
-    QQStyleKitExtendableControlType exactType)': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQStyleKitPropertyResolver.baseTypesForType' has no cute function "
-        "yet. Qt's 'const QList<QQStyleKitExtendableControlType> "
-        "QQStyleKitPropertyResolver::baseTypesForType(QQStyleKitExtendableCo"
-        "ntrolType exactType)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def cacheReaderState(*__, **_) -> Never:

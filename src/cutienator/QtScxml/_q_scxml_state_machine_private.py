@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate, QSet
+from ..QtCore import QHash, QList, QObjectPrivate, QSet
 from . import QScxmlCompilerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -79,11 +79,12 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   '_qt_property_m_invokedServicesComputedProperty_offset', 'isRunnable',
   'isPaused', 'isFinished'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QScxmlStateMachinePrivate that Python
-  can read are attributes, 13 in all: 'm_sessionId', 'm_isInvoked',
+  can read are attributes, 14 in all: 'm_sessionId', 'm_isInvoked',
   'm_isProcessingEvents', 'm_defaultLoader', 'm_executionEngine',
   'm_stateTable', 'm_parentStateMachine', 'm_metaObject', 'm_configuration',
   'm_internalQueue', 'm_externalQueue', 'm_statesToInvoke',
-  'm_infoSignalProxy'; see the section 'NAMESPACE'.
+  'm_infoSignalProxy', 'm_stateIndexToSignalIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,7 +158,9 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
 
     Every function of Qt's QScxmlStateMachinePrivate::HistoryContent that has
     a ritual and that Python can call so far, 1 name in all: 'value'. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QScxmlStateMachinePrivate::HistoryContent that Python can read are
+    attributes, 1 in all: 'storage'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -212,12 +215,35 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QScxmlStateMachinePrivate::HistoryContent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    storage = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @storage.GET
+    def _getStorage(self) -> QHash[int, int]:
+      """
+      Reads Qt's data member 'QHash<int, int>
+      QScxmlStateMachinePrivate::HistoryContent::storage' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QScxmlStateMachinePrivate::HistoryContent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QHash<int, int>
+      #      QScxmlStateMachinePrivate::HistoryContent::storage
+      address = self.uglySide.call(
+          'ritual_get_25QScxmlStateMachinePrivate14HistoryContent7storage',
+      )
+      return QHash[int, int]._cuteInside(address, self)
 
     @overload(int)
     def value(self, idx: int) -> int:
@@ -243,6 +269,24 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @storage.SET
+    def _setStorage(self, value: QHash[int, int]) -> None:
+      """
+      Writes Qt's data member 'QHash<int, int>
+      QScxmlStateMachinePrivate::HistoryContent::storage'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QHash[int, int](value)
+      if not isinstance(value, QHash[int, int]):
+        raise TypeException('storage', value, QHash[int, int])
+      #  writes the data member QHash<int, int>
+      #      QScxmlStateMachinePrivate::HistoryContent::storage
+      self.uglySide.call(
+          'ritual_set_25QScxmlStateMachinePrivate14HistoryContent7storage',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,7 +326,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       self._noteCreation(
           QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.callFrom(
               'QtScxml',
-              'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1Ev'))
+              'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -311,7 +356,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
           QScxmlStateMachinePrivate.HistoryContent, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate14HistoryContentC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -550,7 +596,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       self._noteCreation(
           QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.callFrom(
               'QtScxml',
-              'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1Ev'))
+              'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -579,7 +626,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
           QScxmlStateMachinePrivate.InvokedService, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate14InvokedServiceC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -799,7 +847,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       self._noteCreation(
           QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.callFrom(
               'QtScxml',
-              'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1Ev'))
+              'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QScxmlStateMachinePrivate.OrderedSet) -> None:
@@ -825,7 +874,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
           QScxmlStateMachinePrivate.OrderedSet, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1095,7 +1145,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       self._noteCreation(
           QScxmlStateMachinePrivate.ParserData, lambda: Rituals.callFrom(
               'QtScxml',
-              'ritual_ZN25QScxmlStateMachinePrivate10ParserDataC1Ev'))
+              'ritual_ZN25QScxmlStateMachinePrivate10ParserDataC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1289,7 +1340,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
       #  QScxmlStateMachinePrivate::Queue::Queue()
       self._noteCreation(
           QScxmlStateMachinePrivate.Queue, lambda: Rituals.callFrom(
-              'QtScxml', 'ritual_ZN25QScxmlStateMachinePrivate5QueueC1Ev'))
+              'QtScxml', 'ritual_ZN25QScxmlStateMachinePrivate5QueueC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QScxmlStateMachinePrivate.Queue) -> None:
@@ -1315,7 +1367,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
           QScxmlStateMachinePrivate.Queue, lambda: Rituals.callFrom(
               'QtScxml',
               'ritual_ZN25QScxmlStateMachinePrivate5QueueC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1417,7 +1470,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate3getEP18QScxmlStateMachine',
-        CuteMixin._addressOf(t))
+        CuteMixin._addressOf(t),
+    )
     return QScxmlStateMachinePrivate._cuteAt(address)
 
   @staticmethod
@@ -1447,7 +1501,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate17generateSessionIdERK7QString',
-        prefix)
+        prefix,
+    )
 
   @staticmethod
   def _qt_property_m_isInitialized_offset() -> int:
@@ -1463,7 +1518,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_isInitialized'
-        '_offsetEv')
+        '_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_initialValues_offset() -> int:
@@ -1479,7 +1535,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate35_qt_property_m_initialValues'
-        '_offsetEv')
+        '_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_loader_offset() -> int:
@@ -1494,7 +1551,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate28_qt_property_m_loader_offset'
-        'Ev')
+        'Ev',
+    )
 
   @staticmethod
   def _qt_property_m_dataModel_offset() -> int:
@@ -1509,7 +1567,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_dataModel_off'
-        'setEv')
+        'setEv',
+    )
 
   @staticmethod
   def _qt_property_m_tableData_offset() -> int:
@@ -1524,7 +1583,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate31_qt_property_m_tableData_off'
-        'setEv')
+        'setEv',
+    )
 
   @staticmethod
   def _qt_property_m_invokedServicesComputedProperty_offset() -> int:
@@ -1540,7 +1600,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtScxml',
         'ritual_ZN25QScxmlStateMachinePrivate53_qt_property_m_invokedServic'
-        'esComputedProperty_offsetEv')
+        'esComputedProperty_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1584,6 +1645,7 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   m_externalQueue = Field()
   m_statesToInvoke = Field()
   m_infoSignalProxy = Field()
+  m_stateIndexToSignalIndex = Field()
 
   #  Virtual Variables
 
@@ -1765,6 +1827,22 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
         'ritual_get_25QScxmlStateMachinePrivate17m_infoSignalProxy',
     )
     return QScxmlInternal.StateMachineInfoProxy._cuteAt(address)
+
+  @m_stateIndexToSignalIndex.GET
+  def _getM_stateIndexToSignalIndex(self) -> QHash[int, int]:
+    """
+    Reads Qt's data member 'QHash<int, int>
+    QScxmlStateMachinePrivate::m_stateIndexToSignalIndex' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QScxmlStateMachinePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<int, int>
+    #      QScxmlStateMachinePrivate::m_stateIndexToSignalIndex
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate25m_stateIndexToSignalIndex',
+    )
+    return QHash[int, int]._cuteInside(address, self)
 
   def configuration(self) -> OrderedSet:
     """
@@ -2179,6 +2257,25 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
         self._addressOf(value),
     )
 
+  @m_stateIndexToSignalIndex.SET
+  def _setM_stateIndexToSignalIndex(self, value: QHash[int, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, int>
+    QScxmlStateMachinePrivate::m_stateIndexToSignalIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, int](value)
+    if not isinstance(value, QHash[int, int]):
+      raise TypeException(
+          'm_stateIndexToSignalIndex', value, QHash[int, int])
+    #  writes the data member QHash<int, int>
+    #      QScxmlStateMachinePrivate::m_stateIndexToSignalIndex
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate25m_stateIndexToSignalIndex',
+        self._valueOf(value),
+    )
+
   @overload(bool)
   def setIsInvoked(self, invoked: bool) -> None:
     """
@@ -2304,7 +2401,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #      *qMetaObject)
     self._noteCreation(QScxmlStateMachinePrivate, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN25QScxmlStateMachinePrivateC1EPK11QMetaObject',
-        self._addressOf(qMetaObject, 'QMetaObject')))
+        self._addressOf(qMetaObject, 'QMetaObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

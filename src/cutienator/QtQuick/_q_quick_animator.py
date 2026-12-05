@@ -153,7 +153,8 @@ class QQuickAnimator(QQuickAbstractAnimation):
     #  QString QQuickAnimator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickAnimator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -480,7 +481,8 @@ class QQuickAnimator(QQuickAbstractAnimation):
     self._noteCreation(QQuickAnimator, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickAnimatorC1ER21QQuickAnimatorPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -502,7 +504,8 @@ class QQuickAnimator(QQuickAbstractAnimation):
     #  QQuickAnimator::QQuickAnimator(QObject *parent)
     self._noteCreation(QQuickAnimator, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickAnimatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

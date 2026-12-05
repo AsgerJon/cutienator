@@ -325,7 +325,8 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDistanceFieldGlyphCache.Glyph, lambda: Rituals.callFrom(
               'Qt3DExtras',
-              'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphC1Ev'))
+              'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDistanceFieldGlyphCache.Glyph) -> None:
@@ -352,7 +353,9 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           QDistanceFieldGlyphCache.Glyph, lambda: Rituals.callFrom(
               'Qt3DExtras',
               'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphC1ERKS1'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,7 +381,7 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  Qt3DExtras::QDistanceFieldGlyphCache::Glyph, which 'QList[Glyph]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  Qt3DExtras::QDistanceFieldGlyphCache::Glyph.
-  QList.createKind(
+  QList.createSpecialization(
       Glyph, 'value',
       make='ritual_list_make_Qt3DExtras__QDistanceFieldGlyphCache__Glyph',
       add='ritual_list_add_Qt3DExtras__QDistanceFieldGlyphCache__Glyph',
@@ -419,7 +422,9 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache7fontKeyERK8QRawFon'
-        't', CuteMixin._valueOf(font))
+        't',
+        CuteMixin._valueOf(font),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +574,8 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DExtras::QDistanceFieldGlyphCache::QDistanceFieldGlyphCache()
     self._noteCreation(QDistanceFieldGlyphCache, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCacheC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCacheC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDistanceFieldGlyphCache) -> None:
@@ -594,7 +600,8 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDistanceFieldGlyphCache, lambda: Rituals.callFrom(
         'Qt3DExtras',
         'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCacheC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

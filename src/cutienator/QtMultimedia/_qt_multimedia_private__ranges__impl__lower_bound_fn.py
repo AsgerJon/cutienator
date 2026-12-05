@@ -142,7 +142,8 @@ class lower_bound_fn(CuteMixin, metaclass=MetaCute):
     #  QtMultimediaPrivate::ranges::impl::lower_bound_fn::lower_bound_fn()
     self._noteCreation(lower_bound_fn, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN19QtMultimediaPrivate6ranges4impl14lower_bound_fnC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl14lower_bound_fnC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: lower_bound_fn) -> None:
@@ -168,7 +169,8 @@ class lower_bound_fn(CuteMixin, metaclass=MetaCute):
     self._noteCreation(lower_bound_fn, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QtMultimediaPrivate6ranges4impl14lower_bound_fnC1ERKS2_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

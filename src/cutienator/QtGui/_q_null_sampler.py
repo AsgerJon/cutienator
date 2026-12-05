@@ -173,9 +173,10 @@ class QNullSampler(QRhiSampler):
     self._noteCreation(QNullSampler, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QNullSamplerC1EP18QRhiImplementationN11QRhiSampler6Filt'
-        'erES3_S3_NS2_11AddressModeES4_S4_', self._addressOf(rhi),
-        magFilter.value, minFilter.value, mipmapMode.value, u.value, v.value,
-        w.value))
+        'erES3_S3_NS2_11AddressModeES4_S4_',
+        self._addressOf(rhi), magFilter.value, minFilter.value,
+        mipmapMode.value, u.value, v.value, w.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

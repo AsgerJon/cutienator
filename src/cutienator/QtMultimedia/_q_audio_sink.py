@@ -135,7 +135,8 @@ class QAudioSink(QObject):
     #  QString QAudioSink::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN10QAudioSink2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,7 +467,8 @@ class QAudioSink(QObject):
       format = QAudioFormat()
     self._noteCreation(QAudioSink, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN10QAudioSinkC1ERK12QAudioFormatP7QObject',
-        self._valueOf(format), self._addressOf(parent, 'QObject')))
+        self._valueOf(format), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAudioDevice)
   @overload(QAudioDevice, QAudioFormat)
@@ -510,7 +512,8 @@ class QAudioSink(QObject):
         'QtMultimedia',
         'ritual_ZN10QAudioSinkC1ERK12QAudioDeviceRK12QAudioFormatP7QObject',
         self._valueOf(audioDeviceInfo), self._valueOf(format),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

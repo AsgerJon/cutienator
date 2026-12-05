@@ -129,7 +129,8 @@ class SeamlessCubemap(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::SeamlessCubemap::SeamlessCubemap()
     self._noteCreation(SeamlessCubemap, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15SeamlessCubemapC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15SeamlessCubemapC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SeamlessCubemap) -> None:
@@ -154,7 +155,8 @@ class SeamlessCubemap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SeamlessCubemap, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render15SeamlessCubemapC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

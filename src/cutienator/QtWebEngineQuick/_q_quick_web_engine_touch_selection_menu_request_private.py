@@ -301,7 +301,9 @@ class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaC
         lambda: Rituals.callFrom(
             'QtWebEngineQuick',
             'ritual_ZN47QQuickWebEngineTouchSelectionMenuRequestPrivateC1ER'
-            'KS_', self._valueOf(other)))
+            'KS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -35,6 +35,7 @@
     "ritual_get_14QBatchRenderer5Entry10frameCache": ["address", "address"],
     "ritual_set_14QBatchRenderer5Entry10frameCache": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN14QBatchRenderer5EntryD1Ev": ["nothing", "address"]
   }
 }

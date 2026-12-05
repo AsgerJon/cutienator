@@ -50,6 +50,18 @@
       "address", "address", "address"
     ],
     "ritual_ZNK10Qt3DRender6Render6Sphere2idEv": ["address", "address"],
-    "ritual_ZNK10Qt3DRender6Render6Sphere4typeEv": ["int", "address"]
+    "ritual_ZNK10Qt3DRender6Render6Sphere4typeEv": ["int", "address"],
+    "ritual_ZN10Qt3DRender6Render6Sphere20initializeFromPointsERK5QListI9QVector3DE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render6Sphere15expandToContainERK5QListI9QVector3DE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK10Qt3DRender6Render6Sphere10intersectsERKNS_10RayCasting6QRay3DEP9QVector3DS7_": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render6Sphere10fromPointsERK5QListI9QVector3DE": [
+      "address", "address"
+    ]
   }
 }

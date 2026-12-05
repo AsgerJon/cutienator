@@ -147,8 +147,9 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN28DeclarativeCandlestickSeries20appendSeriesChildrenEP16Q'
-        'QmlListPropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'QmlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

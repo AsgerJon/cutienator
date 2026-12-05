@@ -129,7 +129,8 @@ class PromiseCapabilityData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::PromiseCapabilityData::PromiseCapabilityData()
     self._noteCreation(PromiseCapabilityData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap21PromiseCapabilityDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap21PromiseCapabilityDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PromiseCapabilityData) -> None:
@@ -153,7 +154,8 @@ class PromiseCapabilityData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::PromiseCapabilityData &other)
     self._noteCreation(PromiseCapabilityData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap21PromiseCapabilityDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::PromiseCapabilityData')))
+        self._valueOf(other, 'QV4::Heap::PromiseCapabilityData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 __all__ = (
     'QQuick3D',
     'QQuick3DTextureInternalChange',
+    'QQuick3DSGRenderNode',
     'QQuick3DBakedLightmap',
     'QQuick3DBounds3',
     'QQuick3DContentLayer',
@@ -25,7 +26,6 @@ __all__ = (
     'QQuick3DFog',
     'QQuick3DLightmapper',
     'QQuick3DRenderPassTargetBlend',
-    'QQuick3DSGRenderNode',
     'QQuick3DQuaternionUtils',
     'QQuick3DObject',
     'QQuick3DNode',
@@ -114,6 +114,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._q_quick3_d import QQuick3D
   from ._q_quick3_d_texture_internal_change import QQuick3DTextureInternalChange
+  from ._q_quick3_d_s_g_render_node import QQuick3DSGRenderNode
   from ._q_quick3_d_baked_lightmap import QQuick3DBakedLightmap
   from ._q_quick3_d_bounds3 import QQuick3DBounds3
   from ._q_quick3_d_content_layer import QQuick3DContentLayer
@@ -121,7 +122,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_quick3_d_fog import QQuick3DFog
   from ._q_quick3_d_lightmapper import QQuick3DLightmapper
   from ._q_quick3_d_render_pass_target_blend import QQuick3DRenderPassTargetBlend
-  from ._q_quick3_d_s_g_render_node import QQuick3DSGRenderNode
   from ._q_quick3_d_quaternion_utils import QQuick3DQuaternionUtils
   from ._q_quick3_d_object import QQuick3DObject
   from ._q_quick3_d_node import QQuick3DNode
@@ -209,6 +209,7 @@ else:
   __class_files__ = {
       'QQuick3D': '_q_quick3_d',
       'QQuick3DTextureInternalChange': '_q_quick3_d_texture_internal_change',
+      'QQuick3DSGRenderNode': '_q_quick3_d_s_g_render_node',
       'QQuick3DBakedLightmap': '_q_quick3_d_baked_lightmap',
       'QQuick3DBounds3': '_q_quick3_d_bounds3',
       'QQuick3DContentLayer': '_q_quick3_d_content_layer',
@@ -216,7 +217,6 @@ else:
       'QQuick3DFog': '_q_quick3_d_fog',
       'QQuick3DLightmapper': '_q_quick3_d_lightmapper',
       'QQuick3DRenderPassTargetBlend': '_q_quick3_d_render_pass_target_blend',
-      'QQuick3DSGRenderNode': '_q_quick3_d_s_g_render_node',
       'QQuick3DQuaternionUtils': '_q_quick3_d_quaternion_utils',
       'QQuick3DObject': '_q_quick3_d_object',
       'QQuick3DNode': '_q_quick3_d_node',

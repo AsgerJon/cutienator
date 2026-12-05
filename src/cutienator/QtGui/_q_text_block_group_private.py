@@ -186,7 +186,8 @@ class QTextBlockGroupPrivate(QTextObjectPrivate):
     #  QTextBlockGroupPrivate::QTextBlockGroupPrivate(QTextDocument *doc)
     self._noteCreation(QTextBlockGroupPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QTextBlockGroupPrivateC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

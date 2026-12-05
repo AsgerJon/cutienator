@@ -481,7 +481,8 @@ class QQmlInfo(QDebug):
     """
     #  QQmlInfo::QQmlInfo(const QQmlInfo &a0)
     self._noteCreation(QQmlInfo, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlInfoC1ERKS_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN8QQmlInfoC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -501,7 +502,8 @@ class QQmlInfo(QDebug):
     """
     #  QQmlInfo::QQmlInfo(QQmlInfoPrivate *a0)
     self._noteCreation(QQmlInfo, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QQmlInfoC1EP15QQmlInfoPrivate', a0))
+        'QtQml', 'ritual_ZN8QQmlInfoC1EP15QQmlInfoPrivate', a0,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

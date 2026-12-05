@@ -355,3 +355,15 @@ void ritual_set_22QLoggingSettingsParser6_rules(
     const QList<QLoggingRule> *value) {
   self->_rules = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QLoggingSettingsParser::parseNextLine(QStringView line)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QLoggingSettingsParser13parseNextLineE11QStringView(
+    QLoggingSettingsParser *self,
+    const QString *line) {
+  self->parseNextLine(QStringView(*line));
+}

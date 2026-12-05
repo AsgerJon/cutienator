@@ -95,7 +95,8 @@ class QQuickIOSTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2IOS',
         'ritual_ZN14QQuickIOSTheme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,7 +161,8 @@ class QQuickIOSTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickIOSTheme::QQuickIOSTheme()
     self._noteCreation(QQuickIOSTheme, lambda: Rituals.callFrom(
-        'QtQuickControls2IOS', 'ritual_ZN14QQuickIOSThemeC1Ev'))
+        'QtQuickControls2IOS', 'ritual_ZN14QQuickIOSThemeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickIOSTheme) -> None:
@@ -180,7 +182,8 @@ class QQuickIOSTheme(CuteMixin, metaclass=MetaCute):
     #  QQuickIOSTheme::QQuickIOSTheme(const QQuickIOSTheme &other)
     self._noteCreation(QQuickIOSTheme, lambda: Rituals.callFrom(
         'QtQuickControls2IOS', 'ritual_ZN14QQuickIOSThemeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

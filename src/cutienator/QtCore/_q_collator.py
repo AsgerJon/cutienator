@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -72,6 +71,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QCollator::operator()(QStringView s1, QStringView s2) const':
     takes in Python what 'bool QCollator::operator()(const QString &s1, const
     QString &s2) const' takes.
+  - Qt's 'writes the data member QCollatorPrivate * QCollator::d': a data
+    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -110,8 +111,9 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  int QCollator::defaultCompare(QStringView s1, QStringView s2)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCollator14defaultCompareE11QStringViewS0_', s1,
-        s2)
+        'QtCore', 'ritual_ZN9QCollator14defaultCompareE11QStringViewS0_',
+        s1, s2,
+    )
 
   @staticmethod
   @overload(str)
@@ -136,7 +138,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  QCollatorSortKey QCollator::defaultSortKey(QStringView key)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCollator14defaultSortKeyE11QStringView', key)
+        'QtCore', 'ritual_ZN9QCollator14defaultSortKeyE11QStringView', key,
+    )
     from . import QCollatorSortKey
     return QCollatorSortKey._cuteOwning(address)
 
@@ -171,14 +174,12 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @d.GET
-  def _getD(self) -> Optional[QCollatorPrivate]:
+  def _getD(self) -> Optional[int]:
     """
     Reads Qt's data member 'QCollatorPrivate * QCollator::d'.
     """
     #  reads the data member QCollatorPrivate * QCollator::d
-    address = self.uglySide.call('ritual_get_9QCollator1d')
-    from . import QCollatorPrivate
-    return QCollatorPrivate._cuteAt(address)
+    return self.uglySide.call('ritual_get_9QCollator1d')
 
   def locale(self) -> QLocale:
     """
@@ -329,18 +330,6 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @d.SET
-  def _setD(self, value: QCollatorPrivate) -> None:
-    """
-    Writes Qt's data member 'QCollatorPrivate * QCollator::d'. Anything but
-    what the member holds is refused with 'TypeException'.
-    """
-    from . import QCollatorPrivate
-    if not isinstance(value, (QCollatorPrivate, NoneType)):
-      raise TypeException('d', value, QCollatorPrivate, NoneType)
-    #  writes the data member QCollatorPrivate * QCollator::d
-    self.uglySide.call('ritual_set_9QCollator1d', self._addressOf(value))
-
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:
     """
@@ -467,8 +456,9 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCollator &lhs, const QCollator &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK9QCollatorS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK9QCollatorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -495,8 +485,9 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCollator &lhs, const QCollator &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK9QCollatorS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK9QCollatorS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -521,7 +512,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  QCollator::QCollator()
     self._noteCreation(QCollator, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCollatorC1Ev'))
+        'QtCore', 'ritual_ZN9QCollatorC1Ev',
+    ))
 
   @overload(QLocale)
   def __init__(self, locale: QLocale) -> None:
@@ -540,7 +532,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  QCollator::QCollator(const QLocale &locale)
     self._noteCreation(QCollator, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCollatorC1ERK7QLocale', self._valueOf(locale)))
+        'QtCore', 'ritual_ZN9QCollatorC1ERK7QLocale', self._valueOf(locale),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QCollator) -> None:
@@ -559,7 +552,8 @@ class QCollator(CuteMixin, metaclass=MetaCute):
     """
     #  QCollator::QCollator(const QCollator &a0)
     self._noteCreation(QCollator, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QCollatorC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN9QCollatorC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

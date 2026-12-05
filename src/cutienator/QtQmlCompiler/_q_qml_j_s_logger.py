@@ -126,7 +126,8 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
     """
     #  const QList<QQmlJS::LoggerCategory> &QQmlJSLogger::builtinCategories()
     address = Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN12QQmlJSLogger17builtinCategoriesEv')
+        'QtQmlCompiler', 'ritual_ZN12QQmlJSLogger17builtinCategoriesEv',
+    )
     return QList[QQmlJS.LoggerCategory]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1078,7 +1079,8 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSLogger::QQmlJSLogger()
     self._noteCreation(QQmlJSLogger, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN12QQmlJSLoggerC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN12QQmlJSLoggerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

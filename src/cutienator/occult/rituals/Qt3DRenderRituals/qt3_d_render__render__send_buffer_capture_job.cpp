@@ -123,3 +123,16 @@ void ritual_set_10Qt3DRender6Render20SendBufferCaptureJob14m_nodeManagers(
     Qt3DRender::Render::NodeManagers *value) {
   self->m_nodeManagers = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DRender::Render::SendBufferCaptureJob::addRequest(QPair<Qt3DCore:
+//      :QNodeId, QByteArray> request)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render20SendBufferCaptureJob10addRequestESt4pairIN8Qt3DCore7QNodeIdE10QByteArrayE(
+    Qt3DRender::Render::SendBufferCaptureJob *self,
+    const QPair<Qt3DCore::QNodeId, QByteArray> *request) {
+  self->addRequest(*request);
+}

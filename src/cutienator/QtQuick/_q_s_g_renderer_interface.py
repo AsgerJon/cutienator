@@ -179,7 +179,8 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QSGRendererInterface13isApiRhiBasedENS_11GraphicsApiE',
-        api.value)
+        api.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,7 +439,8 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QSGRendererInterface::QSGRendererInterface()
     self._noteCreation(QSGRendererInterface, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QSGRendererInterfaceC1Ev'))
+        'QtQuick', 'ritual_ZN20QSGRendererInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

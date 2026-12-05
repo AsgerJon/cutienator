@@ -217,7 +217,8 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
       #  QGrpcInterceptorChainPrivate::Entry::Entry()
       self._noteCreation(
           QGrpcInterceptorChainPrivate.Entry, lambda: Rituals.callFrom(
-              'QtGrpc', 'ritual_ZN28QGrpcInterceptorChainPrivate5EntryC1Ev'))
+              'QtGrpc', 'ritual_ZN28QGrpcInterceptorChainPrivate5EntryC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,7 +344,8 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
     #  QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()
     self._noteCreation(
         QGrpcInterceptorChainPrivate, lambda: Rituals.callFrom(
-            'QtGrpc', 'ritual_ZN28QGrpcInterceptorChainPrivateC1Ev'))
+            'QtGrpc', 'ritual_ZN28QGrpcInterceptorChainPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

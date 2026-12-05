@@ -291,7 +291,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerResponse, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN19QHttpServerResponseC1EN20QHttpServerResponder10StatusCo'
-        'deE', statusCode.value))
+        'deE',
+        statusCode.value,
+    ))
 
   @overload(str)
   @overload(NoneType)
@@ -326,7 +328,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerResponse, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN19QHttpServerResponseC1EPKcN20QHttpServerResponder10Statu'
-        'sCodeE', self._bytesOf(data), status.value))
+        'sCodeE',
+        self._bytesOf(data), status.value,
+    ))
 
   @overload(QByteArray)
   @overload(QByteArray, QHttpServerResponder.StatusCode)
@@ -360,7 +364,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerResponse, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN19QHttpServerResponseC1ERK10QByteArrayN20QHttpServerRespo'
-        'nder10StatusCodeE', self._valueOf(data), status.value))
+        'nder10StatusCodeE',
+        self._valueOf(data), status.value,
+    ))
 
   @overload(QJsonObject)
   @overload(QJsonObject, QHttpServerResponder.StatusCode)
@@ -394,7 +400,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerResponse, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN19QHttpServerResponseC1ERK11QJsonObjectN20QHttpServerResp'
-        'onder10StatusCodeE', self._valueOf(data), status.value))
+        'onder10StatusCodeE',
+        self._valueOf(data), status.value,
+    ))
 
   @overload(QJsonArray)
   @overload(QJsonArray, QHttpServerResponder.StatusCode)
@@ -428,7 +436,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerResponse, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN19QHttpServerResponseC1ERK10QJsonArrayN20QHttpServerRespo'
-        'nder10StatusCodeE', self._valueOf(data), status.value))
+        'nder10StatusCodeE',
+        self._valueOf(data), status.value,
+    ))
 
   @overload(QByteArray, QByteArray)
   @overload(QByteArray, QByteArray, QHttpServerResponder.StatusCode)
@@ -468,8 +478,9 @@ class QHttpServerResponse(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerResponse, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN19QHttpServerResponseC1ERK10QByteArrayS2_N20QHttpServerRe'
-        'sponder10StatusCodeE', self._valueOf(mimeType), self._valueOf(data),
-        status.value))
+        'sponder10StatusCodeE',
+        self._valueOf(mimeType), self._valueOf(data), status.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

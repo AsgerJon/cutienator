@@ -173,7 +173,8 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
     #  LeCmacCalculator::LeCmacCalculator(const LeCmacCalculator &other)
     self._noteCreation(LeCmacCalculator, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN16LeCmacCalculatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -221,9 +221,10 @@ class QNullTexture(QRhiTexture):
     self._noteCreation(QNullTexture, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QNullTextureC1EP18QRhiImplementationN11QRhiTexture6Form'
-        'atERK5QSizeiii6QFlagsINS2_4FlagEE', self._addressOf(rhi),
-        format.value, self._valueOf(pixelSize), depth, arraySize,
-        sampleCount, flags.value))
+        'atERK5QSizeiii6QFlagsINS2_4FlagEE',
+        self._addressOf(rhi), format.value, self._valueOf(pixelSize), depth,
+        arraySize, sampleCount, flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

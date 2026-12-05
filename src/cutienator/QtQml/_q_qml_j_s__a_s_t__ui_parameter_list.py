@@ -433,7 +433,8 @@ class UiParameterList(QQmlJS.AST.Node):
     self._noteCreation(UiParameterList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15UiParameterListC1EPNS0_4TypeE11QStringView',
-        self._addressOf(pool), self._addressOf(t), n))
+        self._addressOf(pool), self._addressOf(t), n,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, WAIT['QQmlJS.AST.Type'], str)
   @overload(WAIT['QQmlJS.MemoryPool'], THIS, NoneType, str)
@@ -483,8 +484,10 @@ class UiParameterList(QQmlJS.AST.Node):
     self._noteCreation(UiParameterList, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15UiParameterListC1EPS1_PNS0_4TypeE11QStringVi'
-        'ew', self._addressOf(pool), self._addressOf(previous),
-        self._addressOf(t), n))
+        'ew',
+        self._addressOf(pool), self._addressOf(previous), self._addressOf(t),
+        n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

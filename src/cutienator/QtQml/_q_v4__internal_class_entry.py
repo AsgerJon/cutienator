@@ -222,7 +222,8 @@ class InternalClassEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::InternalClassEntry::InternalClassEntry()
     self._noteCreation(InternalClassEntry, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV418InternalClassEntryC1Ev'))
+        'QtQml', 'ritual_ZN3QV418InternalClassEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: InternalClassEntry) -> None:
@@ -245,7 +246,8 @@ class InternalClassEntry(CuteMixin, metaclass=MetaCute):
     #      QV4::InternalClassEntry &other)
     self._noteCreation(InternalClassEntry, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV418InternalClassEntryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -287,7 +287,8 @@ class ThrowStatement(QQmlJS.AST.Statement):
     self._noteCreation(ThrowStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST14ThrowStatementC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e)))
+        self._addressOf(pool), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

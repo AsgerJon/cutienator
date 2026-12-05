@@ -186,7 +186,8 @@ class IdentifierHashEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::IdentifierHashEntry::IdentifierHashEntry()
     self._noteCreation(IdentifierHashEntry, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV419IdentifierHashEntryC1Ev'))
+        'QtQml', 'ritual_ZN3QV419IdentifierHashEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: IdentifierHashEntry) -> None:
@@ -209,7 +210,8 @@ class IdentifierHashEntry(CuteMixin, metaclass=MetaCute):
     #      QV4::IdentifierHashEntry &other)
     self._noteCreation(IdentifierHashEntry, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV419IdentifierHashEntryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

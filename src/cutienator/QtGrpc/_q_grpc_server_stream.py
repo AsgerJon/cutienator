@@ -201,7 +201,8 @@ class QGrpcServerStream(QGrpcOperation):
       self._noteCreation(
           QGrpcServerStream.PrivateConstructor, lambda: Rituals.callFrom(
               'QtGrpc',
-              'ritual_ZN17QGrpcServerStream18PrivateConstructorC1Ev'))
+              'ritual_ZN17QGrpcServerStream18PrivateConstructorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGrpcServerStream.PrivateConstructor) -> None:
@@ -227,7 +228,8 @@ class QGrpcServerStream(QGrpcOperation):
           QGrpcServerStream.PrivateConstructor, lambda: Rituals.callFrom(
               'QtGrpc',
               'ritual_ZN17QGrpcServerStream18PrivateConstructorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +295,8 @@ class QGrpcServerStream(QGrpcOperation):
     #  QString QGrpcServerStream::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN17QGrpcServerStream2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

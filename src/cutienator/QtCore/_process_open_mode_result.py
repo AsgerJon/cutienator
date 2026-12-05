@@ -204,7 +204,8 @@ class ProcessOpenModeResult(CuteMixin, metaclass=MetaCute):
     """
     #  ProcessOpenModeResult::ProcessOpenModeResult()
     self._noteCreation(ProcessOpenModeResult, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21ProcessOpenModeResultC1Ev'))
+        'QtCore', 'ritual_ZN21ProcessOpenModeResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ProcessOpenModeResult) -> None:
@@ -227,7 +228,8 @@ class ProcessOpenModeResult(CuteMixin, metaclass=MetaCute):
     #      ProcessOpenModeResult &other)
     self._noteCreation(ProcessOpenModeResult, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21ProcessOpenModeResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

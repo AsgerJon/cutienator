@@ -387,7 +387,8 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
       #  RCCResourceLibrary::Strings::Strings()
       self._noteCreation(
           RCCResourceLibrary.Strings, lambda: Rituals.callFrom(
-              'QtDesigner', 'ritual_ZN18RCCResourceLibrary7StringsC1Ev'))
+              'QtDesigner', 'ritual_ZN18RCCResourceLibrary7StringsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: RCCResourceLibrary.Strings) -> None:
@@ -411,7 +412,8 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           RCCResourceLibrary.Strings, lambda: Rituals.callFrom(
               'QtDesigner', 'ritual_ZN18RCCResourceLibrary7StringsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -476,7 +478,9 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     return RCCResourceLibrary.CompressionAlgorithm(Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18RCCResourceLibrary25parseCompressionAlgorithmE11QString'
-        'ViewP7QString', algo, CuteMixin._addressOf(errorMsg)))
+        'ViewP7QString',
+        algo, CuteMixin._addressOf(errorMsg),
+    ))
 
   @staticmethod
   @overload(CompressionAlgorithm, str, QString)
@@ -512,8 +516,9 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18RCCResourceLibrary21parseCompressionLevelENS_20Compress'
-        'ionAlgorithmERK7QStringPS1_', algo.value, level,
-        CuteMixin._addressOf(errorMsg))
+        'ionAlgorithmERK7QStringPS1_',
+        algo.value, level, CuteMixin._addressOf(errorMsg),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1534,7 +1539,8 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     """
     #  RCCResourceLibrary::RCCResourceLibrary(quint8 formatVersion)
     self._noteCreation(RCCResourceLibrary, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18RCCResourceLibraryC1Eh', formatVersion))
+        'QtDesigner', 'ritual_ZN18RCCResourceLibraryC1Eh', formatVersion,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

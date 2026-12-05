@@ -254,7 +254,8 @@ class NewExpression(QQmlJS.AST.LeftHandSideExpression):
     self._noteCreation(NewExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST13NewExpressionC1EPNS0_14ExpressionNodeE',
-        self._addressOf(pool), self._addressOf(e)))
+        self._addressOf(pool), self._addressOf(e),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -365,3 +365,25 @@ void ritual_set_32QBluetoothSocketPrivateBluezDBus11localSocket(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(bluez)
+
+//  quint16 QBluetoothSocketPrivateBluezDBus::localPort() const
+extern "C" Q_DECL_EXPORT
+quint16 ritual_ZNK32QBluetoothSocketPrivateBluezDBus9localPortEv(
+    const QBluetoothSocketPrivateBluezDBus *self) {
+  return self->localPort();
+}
+
+//  quint16 QBluetoothSocketPrivateBluezDBus::peerPort() const
+extern "C" Q_DECL_EXPORT
+quint16 ritual_ZNK32QBluetoothSocketPrivateBluezDBus8peerPortEv(
+    const QBluetoothSocketPrivateBluezDBus *self) {
+  return self->peerPort();
+}
+
+#endif  // QT_CONFIG(bluez)

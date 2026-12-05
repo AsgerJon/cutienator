@@ -1772,3 +1772,28 @@ QHash<int, QByteArray> *ritual_own_ZNK23QQmlAbstractColumnModel9roleNamesEv(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_table_model)
+
+//  reads the data member QList<ColumnMetadata>
+//      QQmlAbstractColumnModel::mColumnMetadata
+extern "C" Q_DECL_EXPORT
+QList<QQmlAbstractColumnModel::ColumnMetadata> *ritual_get_23QQmlAbstractColumnModel15mColumnMetadata(
+    QQmlAbstractColumnModel *self) {
+  return &self->mColumnMetadata;
+}
+
+//  writes the data member QList<ColumnMetadata>
+//      QQmlAbstractColumnModel::mColumnMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlAbstractColumnModel15mColumnMetadata(
+    QQmlAbstractColumnModel *self,
+    const QList<QQmlAbstractColumnModel::ColumnMetadata> *value) {
+  self->mColumnMetadata = *value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)

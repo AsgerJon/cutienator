@@ -1254,3 +1254,45 @@ void ritual_set_21QStyleKitStylePrivate9stylePath(
 }
 
 #endif  // 1
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitreader_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if 1
+
+//  void QStyleKitStylePrivate::drawStyledItemRect(const
+//      QQStyleKitDelegateProperties *a0, const QRectF &rect, QPainter *p)
+//      const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK21QStyleKitStylePrivate18drawStyledItemRectEPK28QQStyleKitDelegatePropertiesRK6QRectFP8QPainter(
+    const QStyleKitStylePrivate *self,
+    const QQStyleKitDelegateProperties *a0,
+    const QRectF *rect,
+    QPainter *p) {
+  self->drawStyledItemRect(a0, *rect, p);
+}
+
+//  reads the data member QHash<SubElementKey, QQStyleKitReader *>
+//      QStyleKitStylePrivate::subElementAnimationReaders
+extern "C" Q_DECL_EXPORT
+QHash<QStyleKitStylePrivate::SubElementKey, QQStyleKitReader *> *ritual_get_21QStyleKitStylePrivate26subElementAnimationReaders(
+    QStyleKitStylePrivate *self) {
+  return &self->subElementAnimationReaders;
+}
+
+//  writes the data member QHash<SubElementKey, QQStyleKitReader *>
+//      QStyleKitStylePrivate::subElementAnimationReaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate26subElementAnimationReaders(
+    QStyleKitStylePrivate *self,
+    const QHash<QStyleKitStylePrivate::SubElementKey, QQStyleKitReader *> *value) {
+  self->subElementAnimationReaders = *value;
+}
+
+#endif  // 1

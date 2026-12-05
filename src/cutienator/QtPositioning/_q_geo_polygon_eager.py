@@ -148,7 +148,8 @@ class QGeoPolygonEager(QGeoPolygon):
     """
     #  QGeoPolygonEager::QGeoPolygonEager()
     self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1Ev'))
+        'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1Ev',
+    ))
 
   @overload(QList[QGeoCoordinate])
   def __init__(self, path: QList[QGeoCoordinate]) -> None:
@@ -171,7 +172,8 @@ class QGeoPolygonEager(QGeoPolygon):
     self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN16QGeoPolygonEagerC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(path)))
+        self._valueOf(path),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoPolygonEager) -> None:
@@ -192,7 +194,8 @@ class QGeoPolygonEager(QGeoPolygon):
     #  QGeoPolygonEager::QGeoPolygonEager(const QGeoPolygonEager &other)
     self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QGeoPolygon)
   def __init__(self, other: QGeoPolygon) -> None:
@@ -213,7 +216,8 @@ class QGeoPolygonEager(QGeoPolygon):
     #  QGeoPolygonEager::QGeoPolygonEager(const QGeoPolygon &other)
     self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1ERK11QGeoPolygon',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -234,7 +238,8 @@ class QGeoPolygonEager(QGeoPolygon):
     #  QGeoPolygonEager::QGeoPolygonEager(const QGeoShape &other)
     self._noteCreation(QGeoPolygonEager, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN16QGeoPolygonEagerC1ERK9QGeoShape',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

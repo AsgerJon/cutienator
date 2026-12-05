@@ -134,7 +134,8 @@ class QDesignerWidgetDataBaseInterface(QObject):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN32QDesignerWidgetDataBaseInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -587,7 +588,8 @@ class QDesignerWidgetDataBaseInterface(QObject):
         QDesignerWidgetDataBaseInterface, lambda: Rituals.callFrom(
             'QtDesigner',
             'ritual_ZN32QDesignerWidgetDataBaseInterfaceC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -304,7 +304,9 @@ class QQuickShapeRadialGradientRhiShader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickShapeRadialGradientRhiShader, lambda: Rituals.callFrom(
             'QtQuickShapes',
-            'ritual_ZN34QQuickShapeRadialGradientRhiShaderC1Ei', viewCount))
+            'ritual_ZN34QQuickShapeRadialGradientRhiShaderC1Ei',
+            viewCount,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

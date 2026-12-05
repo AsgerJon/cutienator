@@ -285,7 +285,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
       #  QQmlEnginePrivate::Incubator::Incubator()
       self._noteCreation(
           QQmlEnginePrivate.Incubator, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN17QQmlEnginePrivate9IncubatorC1Ev'))
+              'QtQml', 'ritual_ZN17QQmlEnginePrivate9IncubatorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlEnginePrivate.Incubator) -> None:
@@ -310,7 +311,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
       self._noteCreation(
           QQmlEnginePrivate.Incubator, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN17QQmlEnginePrivate9IncubatorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,7 +457,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
       self._noteCreation(
           QQmlEnginePrivate.SingletonInstances, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev'))
+              'ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlEnginePrivate.SingletonInstances) -> None:
@@ -481,7 +484,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
           QQmlEnginePrivate.SingletonInstances, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,7 +555,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN17QQmlEnginePrivate39_qt_property_translationLanguage_off'
-        'setEv')
+        'setEv',
+    )
 
   @staticmethod
   @overload(QQmlEngine)
@@ -579,7 +584,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #  QQmlEnginePrivate *QQmlEnginePrivate::get(QQmlEngine *e)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlEnginePrivate3getEP10QQmlEngine',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QQmlEnginePrivate._cuteAt(address)
 
   @staticmethod
@@ -607,7 +613,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #  QQmlEngine *QQmlEnginePrivate::get(QQmlEnginePrivate *p)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlEnginePrivate3getEPS_',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
     from . import QQmlEngine
     return QQmlEngine._cuteAt(address)
 
@@ -637,7 +644,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #  QQmlEnginePrivate *QQmlEnginePrivate::get(QV4::ExecutionEngine *e)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlEnginePrivate3getEPN3QV415ExecutionEngineE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QQmlEnginePrivate._cuteAt(address)
 
   @staticmethod
@@ -665,7 +673,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #  QQmlEnginePrivate *QQmlEnginePrivate::get(QQmlContext *c)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlEnginePrivate3getEP11QQmlContext',
-        CuteMixin._addressOf(c))
+        CuteMixin._addressOf(c),
+    )
     return QQmlEnginePrivate._cuteAt(address)
 
   @staticmethod
@@ -705,8 +714,9 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN17QQmlEnginePrivate23qmlErrorFromDiagnosticsERK7QStringRK'
-        '5QListIN6QQmlJS17DiagnosticMessageEE', fileName,
-        CuteMixin._valueOf(diagnosticMessages))
+        '5QListIN6QQmlJS17DiagnosticMessageEE',
+        fileName, CuteMixin._valueOf(diagnosticMessages),
+    )
     from . import QQmlError
     return QList[QQmlError]._cuteOwning(address)
 
@@ -720,7 +730,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     """
     #  bool QQmlEnginePrivate::designerMode()
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlEnginePrivate12designerModeEv')
+        'QtQml', 'ritual_ZN17QQmlEnginePrivate12designerModeEv',
+    )
 
   @staticmethod
   def activateDesignerMode() -> None:
@@ -732,7 +743,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     """
     #  void QQmlEnginePrivate::activateDesignerMode()
     Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlEnginePrivate20activateDesignerModeEv')
+        'QtQml', 'ritual_ZN17QQmlEnginePrivate20activateDesignerModeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1248,7 +1260,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     """
     #  QQmlEnginePrivate::QQmlEnginePrivate()
     self._noteCreation(QQmlEnginePrivate, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlEnginePrivateC1Ev'))
+        'QtQml', 'ritual_ZN17QQmlEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1413,7 +1426,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN17QQmlEnginePrivate7warningEP10QQmlEngineRK9QQmlError',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(error))
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
+    )
 
   @staticmethod
   @overload(QQmlEngine, QList[QQmlError])
@@ -1442,7 +1456,9 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN17QQmlEnginePrivate7warningEP10QQmlEngineRK5QListI9QQmlEr'
-        'rorE', CuteMixin._addressOf(engine), CuteMixin._valueOf(error))
+        'rorE',
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
+    )
 
   @staticmethod
   @overload(THIS, QQmlError)
@@ -1468,7 +1484,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #      &a1)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlEnginePrivate7warningEPS_RK9QQmlError',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(error))
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
+    )
 
   @staticmethod
   @overload(THIS, QList[QQmlError])
@@ -1499,7 +1516,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN17QQmlEnginePrivate7warningEPS_RK5QListI9QQmlErrorE',
-        CuteMixin._addressOf(engine), CuteMixin._valueOf(error))
+        CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
+    )
 
   @overload(QMetaType)
   def valueTypeInstance(

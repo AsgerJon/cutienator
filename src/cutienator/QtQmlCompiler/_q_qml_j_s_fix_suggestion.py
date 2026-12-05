@@ -503,7 +503,8 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSFixSuggestion::QQmlJSFixSuggestion()
     self._noteCreation(QQmlJSFixSuggestion, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN19QQmlJSFixSuggestionC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN19QQmlJSFixSuggestionC1Ev',
+    ))
 
   @overload(str, WAIT['QQmlJS.SourceLocation'], QQmlJSDocumentEdit)
   def __init__(
@@ -541,8 +542,9 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlJSFixSuggestion, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN19QQmlJSFixSuggestionC1ERK7QStringRKN6QQmlJS14SourceLocat'
-        'ionERK18QQmlJSDocumentEdit', description, self._valueOf(location),
-        self._valueOf(a2)))
+        'ionERK18QQmlJSDocumentEdit',
+        description, self._valueOf(location), self._valueOf(a2),
+    ))
 
   @overload(str, WAIT['QQmlJS.SourceLocation'])
   @overload(str, WAIT['QQmlJS.SourceLocation'], QList[QQmlJSDocumentEdit])
@@ -586,8 +588,9 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlJSFixSuggestion, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN19QQmlJSFixSuggestionC1ERK7QStringRKN6QQmlJS14SourceLocat'
-        'ionERK5QListI18QQmlJSDocumentEditE', description,
-        self._valueOf(location), self._valueOf(a2)))
+        'ionERK5QListI18QQmlJSDocumentEditE',
+        description, self._valueOf(location), self._valueOf(a2),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSFixSuggestion) -> None:
@@ -610,7 +613,8 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlJSFixSuggestion, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN19QQmlJSFixSuggestionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

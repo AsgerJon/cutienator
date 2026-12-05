@@ -8,6 +8,9 @@
     "ritual_ZNK19QSSGLayerRenderData13CameraKeyHashclERKSt4pairIPK16QSSGRenderCamerajE": [
       "size_t", "address", "address"
     ],
-    "ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1Ev": ["address"]
+    "ritual_ZN19QSSGLayerRenderData13CameraKeyHashC1Ev": ["address"],
+    "ritual_ZN19QSSGLayerRenderData13CameraKeyHashD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

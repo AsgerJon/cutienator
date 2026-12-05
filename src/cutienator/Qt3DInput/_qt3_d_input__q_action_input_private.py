@@ -195,7 +195,8 @@ class QActionInputPrivate(Qt3DInput.QAbstractActionInputPrivate):
     """
     #  Qt3DInput::QActionInputPrivate::QActionInputPrivate()
     self._noteCreation(QActionInputPrivate, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput19QActionInputPrivateC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput19QActionInputPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

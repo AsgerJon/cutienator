@@ -449,3 +449,48 @@ void ritual_set_28QBluetoothServiceInfoPrivate10registered(
 }
 
 #endif  // !defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  void *QBluetoothServiceInfoPrivate::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN28QBluetoothServiceInfoPrivate11qt_metacastEPKc(
+    QBluetoothServiceInfoPrivate *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QBluetoothServiceInfoPrivate::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN28QBluetoothServiceInfoPrivate11qt_metacallEN11QMetaObject4CallEiPPv(
+    QBluetoothServiceInfoPrivate *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  reads the data member QMap<quint16, QVariant>
+//      QBluetoothServiceInfoPrivate::attributes
+extern "C" Q_DECL_EXPORT
+QMap<unsigned short, QVariant> *ritual_get_28QBluetoothServiceInfoPrivate10attributes(
+    QBluetoothServiceInfoPrivate *self) {
+  return &self->attributes;
+}
+
+//  writes the data member QMap<quint16, QVariant>
+//      QBluetoothServiceInfoPrivate::attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBluetoothServiceInfoPrivate10attributes(
+    QBluetoothServiceInfoPrivate *self,
+    const QMap<unsigned short, QVariant> *value) {
+  self->attributes = *value;
+}

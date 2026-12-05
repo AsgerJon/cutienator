@@ -811,7 +811,8 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickHandlerPoint::QQuickHandlerPoint()
     self._noteCreation(QQuickHandlerPoint, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QQuickHandlerPointC1Ev'))
+        'QtQuick', 'ritual_ZN18QQuickHandlerPointC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickHandlerPoint) -> None:
@@ -834,7 +835,8 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickHandlerPoint, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickHandlerPointC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -946,7 +948,7 @@ class QQuickHandlerPoint(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickHandlerPoint>': the list of QQuickHandlerPoint, which
 #  'QList[QQuickHandlerPoint]' gives. It is made here, so that there is one
 #  as soon as there can be a QQuickHandlerPoint.
-QList.createKind(
+QList.createSpecialization(
     QQuickHandlerPoint, 'value',
     make='ritual_list_make_QQuickHandlerPoint',
     add='ritual_list_add_QQuickHandlerPoint',

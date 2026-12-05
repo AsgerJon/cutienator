@@ -34,6 +34,31 @@
     ],
     "ritual_set_27QHttpServerResponderPrivate10m_streamId": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QHttpServerResponderPrivate6stream": ["address", "address"],
+    "ritual_map_make_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "address"
+    ],
+    "ritual_map_put_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "nothing", "address", "unsigned int", "address"
+    ],
+    "ritual_map_size_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_map_get_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "address", "address", "unsigned int"
+    ],
+    "ritual_map_drop_QHash_quint32_QHttpServerResponderPrivate_ptr": [
+      "nothing", "address"
     ]
   }
 }

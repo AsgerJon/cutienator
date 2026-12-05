@@ -99,7 +99,9 @@ class DataView(QV4.Heap.Object, QV4.Heap.DataViewData):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap8DataView11markObjectsEPNS0_4BaseEPNS_9MarkStack'
-        'E', CuteMixin._addressOf(b), CuteMixin._addressOf(stack))
+        'E',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

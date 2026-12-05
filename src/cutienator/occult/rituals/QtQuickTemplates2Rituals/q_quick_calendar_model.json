@@ -42,6 +42,13 @@
     ],
     "ritual_own_ZN19QQuickCalendarModel10classBeginEv": [
       "nothing", "address"
+    ],
+    "ritual_ZNK19QQuickCalendarModel4fromEv": ["address", "address"],
+    "ritual_ZNK19QQuickCalendarModel2toEv": ["address", "address"],
+    "ritual_ZNK19QQuickCalendarModel7monthAtEi": ["int", "address", "int"],
+    "ritual_ZNK19QQuickCalendarModel6yearAtEi": ["int", "address", "int"],
+    "ritual_ZNK19QQuickCalendarModel7indexOfE5QDate": [
+      "int", "address", "address"
     ]
   }
 }

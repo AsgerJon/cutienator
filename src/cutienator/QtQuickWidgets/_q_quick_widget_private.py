@@ -142,7 +142,8 @@ class QQuickWidgetPrivate(QWidgetPrivate):
     address = Rituals.callFrom(
         'QtQuickWidgets',
         'ritual_ZN19QQuickWidgetPrivate3getEP12QQuickWidget',
-        CuteMixin._addressOf(view))
+        CuteMixin._addressOf(view),
+    )
     return QQuickWidgetPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

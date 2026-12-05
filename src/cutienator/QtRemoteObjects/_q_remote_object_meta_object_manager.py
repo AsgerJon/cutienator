@@ -201,7 +201,8 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QRemoteObjectMetaObjectManager, lambda: Rituals.callFrom(
             'QtRemoteObjects',
-            'ritual_ZN30QRemoteObjectMetaObjectManagerC1Ev'))
+            'ritual_ZN30QRemoteObjectMetaObjectManagerC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QRemoteObjectMetaObjectManager) -> None:
@@ -227,7 +228,8 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
         QRemoteObjectMetaObjectManager, lambda: Rituals.callFrom(
             'QtRemoteObjects',
             'ritual_ZN30QRemoteObjectMetaObjectManagerC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

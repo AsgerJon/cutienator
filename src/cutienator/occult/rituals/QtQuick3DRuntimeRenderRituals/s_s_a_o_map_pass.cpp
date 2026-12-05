@@ -264,3 +264,17 @@ void ritual_set_11SSAOMapPass12rhiAoTexture(
     QSSGRhiRenderableTexture *value) {
   self->rhiAoTexture = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void SSAOMapPass::renderPrep(QSSGRenderer &renderer, QSSGLayerRenderData
+//      &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN11SSAOMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
+    SSAOMapPass *self,
+    QSSGRenderer *renderer,
+    QSSGLayerRenderData *data) {
+  self->renderPrep(*renderer, *data);
+}

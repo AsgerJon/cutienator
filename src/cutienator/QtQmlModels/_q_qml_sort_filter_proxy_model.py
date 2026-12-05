@@ -165,7 +165,8 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
     #      n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN24QQmlSortFilterProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1168,7 +1169,8 @@ class QQmlSortFilterProxyModel(QAbstractProxyModel, QQmlParserStatus):
     #  QQmlSortFilterProxyModel::QQmlSortFilterProxyModel(QObject *parent)
     self._noteCreation(QQmlSortFilterProxyModel, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN24QQmlSortFilterProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

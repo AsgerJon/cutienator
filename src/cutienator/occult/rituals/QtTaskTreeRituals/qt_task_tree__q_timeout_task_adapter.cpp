@@ -25,3 +25,29 @@ void ritual_ZN10QtTaskTree19QTimeoutTaskAdapterclEPNSt6chrono8durationIlSt5ratio
     QtTaskTree::QTaskInterface *iface) {
   self->operator()(task, iface);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<size_t>
+//      QtTaskTree::QTimeoutTaskAdapter::m_timerId
+extern "C" Q_DECL_EXPORT
+unsigned long long *ritual_get_10QtTaskTree19QTimeoutTaskAdapter9m_timerId(
+    QtTaskTree::QTimeoutTaskAdapter *self) {
+  static thread_local unsigned long long held;
+  return [](const std::optional<size_t> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(self->m_timerId);
+}
+
+//  writes the data member std::optional<size_t>
+//      QtTaskTree::QTimeoutTaskAdapter::m_timerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QtTaskTree19QTimeoutTaskAdapter9m_timerId(
+    QtTaskTree::QTimeoutTaskAdapter *self,
+    const unsigned long long *value) {
+  self->m_timerId = value ? std::optional<size_t>(static_cast<size_t>(*value)) : std::optional<size_t>();
+}

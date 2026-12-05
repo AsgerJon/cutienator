@@ -148,7 +148,8 @@ class QQuickWindowAttached(QObject):
     #  QString QQuickWindowAttached::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickWindowAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -408,7 +409,8 @@ class QQuickWindowAttached(QObject):
     #  QQuickWindowAttached::QQuickWindowAttached(QObject *attachee)
     self._noteCreation(QQuickWindowAttached, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickWindowAttachedC1EP7QObject',
-        self._addressOf(attachee, 'QObject')))
+        self._addressOf(attachee, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

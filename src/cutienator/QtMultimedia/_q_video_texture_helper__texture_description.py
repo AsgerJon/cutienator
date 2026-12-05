@@ -306,8 +306,9 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           TextureDescription.SizeScale, lambda: Rituals.callFrom(
               'QtMultimedia',
-              'ritual_ZN19QVideoTextureHelper18TextureDescription9SizeScaleC'
-              '1Ev'))
+              'ritual_ZN19QVideoTextureHelper18TextureDescription9SizeScale'
+              'C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: TextureDescription.SizeScale) -> None:
@@ -333,8 +334,10 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           TextureDescription.SizeScale, lambda: Rituals.callFrom(
               'QtMultimedia',
-              'ritual_ZN19QVideoTextureHelper18TextureDescription9SizeScaleC'
-              '1ER' 'KS1_', self._valueOf(other)))
+              'ritual_ZN19QVideoTextureHelper18TextureDescription9SizeScale'
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -763,7 +766,8 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     #  QVideoTextureHelper::TextureDescription::TextureDescription()
     self._noteCreation(TextureDescription, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN19QVideoTextureHelper18TextureDescriptionC1Ev'))
+        'ritual_ZN19QVideoTextureHelper18TextureDescriptionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TextureDescription) -> None:
@@ -788,7 +792,8 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     self._noteCreation(TextureDescription, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN19QVideoTextureHelper18TextureDescriptionC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

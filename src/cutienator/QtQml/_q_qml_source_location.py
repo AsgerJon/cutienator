@@ -194,7 +194,8 @@ class QQmlSourceLocation(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSourceLocation::QQmlSourceLocation()
     self._noteCreation(QQmlSourceLocation, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlSourceLocationC1Ev'))
+        'QtQml', 'ritual_ZN18QQmlSourceLocationC1Ev',
+    ))
 
   @overload(str, int, int)
   def __init__(self, sourceFile: str, line: int, column: int) -> None:
@@ -221,8 +222,9 @@ class QQmlSourceLocation(CuteMixin, metaclass=MetaCute):
     #  QQmlSourceLocation::QQmlSourceLocation(const QString &sourceFile,
     #      quint16 line, quint16 column)
     self._noteCreation(QQmlSourceLocation, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN18QQmlSourceLocationC1ERK7QStringtt', sourceFile,
-        line, column))
+        'QtQml', 'ritual_ZN18QQmlSourceLocationC1ERK7QStringtt',
+        sourceFile, line, column,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlSourceLocation) -> None:
@@ -245,7 +247,8 @@ class QQmlSourceLocation(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlSourceLocation, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlSourceLocationC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -190,3 +190,81 @@ void ritual_qset_drop_QAbstractOpenGLFunctions_ptr(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+#if !defined(QT_NO_OPENGL)
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>:
+//      QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>()
+extern "C" Q_DECL_EXPORT
+QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *ritual_map_make_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr() {
+  return new QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>();
+}
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>: insert(const
+//      Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
+    QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *self,
+    const QOpenGLVersionProfile *key,
+    QAbstractOpenGLFunctions *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
+    const QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *self) {
+  return self->size();
+}
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionProfile *ritual_map_key_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
+    const QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *self,
+    long long index) {
+  return new QOpenGLVersionProfile(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QAbstractOpenGLFunctions *ritual_map_value_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
+    const QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>: contains(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
+    const QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *self,
+    const QOpenGLVersionProfile *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QAbstractOpenGLFunctions *ritual_map_get_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
+    const QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *self,
+    const QOpenGLVersionProfile *key) {
+  return self->value(*key);
+}
+
+//  QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
+    QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_OPENGL)

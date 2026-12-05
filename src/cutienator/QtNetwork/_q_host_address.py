@@ -654,7 +654,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QHostAddress::QHostAddress()
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHostAddressC1Ev'))
+        'QtNetwork', 'ritual_ZN12QHostAddressC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, ip4Addr: int) -> None:
@@ -672,7 +673,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QHostAddress::QHostAddress(quint32 ip4Addr)
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHostAddressC1Ej', ip4Addr))
+        'QtNetwork', 'ritual_ZN12QHostAddressC1Ej', ip4Addr,
+    ))
 
   @overload(QIPv6Address)
   def __init__(self, ip6Addr: QIPv6Address) -> None:
@@ -692,7 +694,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     #  QHostAddress::QHostAddress(const Q_IPV6ADDR &ip6Addr)
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHostAddressC1ERK12QIPv6Address',
-        self._valueOf(ip6Addr)))
+        self._valueOf(ip6Addr),
+    ))
 
   @overload(str)
   def __init__(self, address: str) -> None:
@@ -710,7 +713,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QHostAddress::QHostAddress(const QString &address)
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHostAddressC1ERK7QString', address))
+        'QtNetwork', 'ritual_ZN12QHostAddressC1ERK7QString', address,
+    ))
 
   @overload(THIS)
   def __init__(self, copy: QHostAddress) -> None:
@@ -729,7 +733,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QHostAddress::QHostAddress(const QHostAddress &copy)
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHostAddressC1ERKS_', self._valueOf(copy)))
+        'QtNetwork', 'ritual_ZN12QHostAddressC1ERKS_', self._valueOf(copy),
+    ))
 
   @overload(SpecialAddress)
   def __init__(self, address: SpecialAddress) -> None:
@@ -748,7 +753,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     #  QHostAddress::QHostAddress(SpecialAddress address)
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QHostAddressC1ENS_14SpecialAddressE',
-        address.value))
+        address.value,
+    ))
 
   @overload(NoneType)
   def __init__(self, address: Optional[int]) -> None:
@@ -767,7 +773,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     """
     #  QHostAddress::QHostAddress(const sockaddr *address)
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHostAddressC1EPK8sockaddr', address))
+        'QtNetwork', 'ritual_ZN12QHostAddressC1EPK8sockaddr', address,
+    ))
 
   @overload(object)
   def __init__(self, ip6Addr: object) -> None:
@@ -790,7 +797,8 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
     #  QHostAddress::QHostAddress(const quint8 *ip6Addr)
     ip6Addr = self._memoryOf(ip6Addr, ctypes.c_ubyte, False)
     self._noteCreation(QHostAddress, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHostAddressC1EPKh', ip6Addr[0]))
+        'QtNetwork', 'ritual_ZN12QHostAddressC1EPKh', ip6Addr[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -855,7 +863,7 @@ class QHostAddress(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QHostAddress>': the list of QHostAddress, which
 #  'QList[QHostAddress]' gives. It is made here, so that there is one as soon
 #  as there can be a QHostAddress.
-QList.createKind(
+QList.createSpecialization(
     QHostAddress, 'value',
     make='ritual_list_make_QHostAddress',
     add='ritual_list_add_QHostAddress',

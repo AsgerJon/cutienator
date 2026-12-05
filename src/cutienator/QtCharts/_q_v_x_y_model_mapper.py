@@ -124,7 +124,8 @@ class QVXYModelMapper(QXYModelMapper):
     #  QString QVXYModelMapper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QVXYModelMapper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +391,8 @@ class QVXYModelMapper(QXYModelMapper):
     #  QVXYModelMapper::QVXYModelMapper(QObject *parent)
     self._noteCreation(QVXYModelMapper, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QVXYModelMapperC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -920,3 +920,26 @@ void ritual_set_19QBar3DSeriesPrivate12m_columnAxis(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  reads the data member QBarDataArray QBar3DSeriesPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+QList<QList<QBarDataItem>> *ritual_get_19QBar3DSeriesPrivate11m_dataArray(
+    QBar3DSeriesPrivate *self) {
+  return &self->m_dataArray;
+}
+
+//  writes the data member QBarDataArray QBar3DSeriesPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QBar3DSeriesPrivate11m_dataArray(
+    QBar3DSeriesPrivate *self,
+    const QList<QList<QBarDataItem>> *value) {
+  self->m_dataArray = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

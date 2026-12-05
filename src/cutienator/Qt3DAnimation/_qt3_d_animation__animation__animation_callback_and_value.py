@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -258,7 +259,8 @@ class AnimationCallbackAndValue(CuteMixin, metaclass=MetaCute):
     #      AnimationCallbackAndValue()
     self._noteCreation(AnimationCallbackAndValue, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AnimationCallbackAndValue) -> None:
@@ -286,7 +288,9 @@ class AnimationCallbackAndValue(CuteMixin, metaclass=MetaCute):
     self._noteCreation(AnimationCallbackAndValue, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1ERK'
-        'S1_', self._valueOf(other)))
+        'S1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,3 +311,18 @@ class AnimationCallbackAndValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DAnimation::Animation::AnimationCallbackAndValue>': the
+#  list of Qt3DAnimation::Animation::AnimationCallbackAndValue, which
+#  'QList[AnimationCallbackAndValue]' gives. It is made here, so that there
+#  is one as soon as there can be a
+#  Qt3DAnimation::Animation::AnimationCallbackAndValue.
+QList.createSpecialization(
+    AnimationCallbackAndValue, 'value',
+    make='ritual_list_make_Qt3DAnimation__Animation__AnimationCallbackAndValue',
+    add='ritual_list_add_Qt3DAnimation__Animation__AnimationCallbackAndValue',
+    size='ritual_list_size_Qt3DAnimation__Animation__AnimationCallbackAndValue',
+    at='ritual_list_at_Qt3DAnimation__Animation__AnimationCallbackAndValue',
+    drop='ritual_list_drop_Qt3DAnimation__Animation__AnimationCallbackAndValue',
+)

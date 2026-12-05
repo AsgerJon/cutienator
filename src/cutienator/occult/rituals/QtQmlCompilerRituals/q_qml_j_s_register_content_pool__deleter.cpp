@@ -12,3 +12,14 @@ extern "C" Q_DECL_EXPORT
 QQmlJSRegisterContentPool::Deleter *ritual_ZN25QQmlJSRegisterContentPool7DeleterC1Ev() {
   return new QQmlJSRegisterContentPool::Deleter();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSRegisterContentPool::Deleter::~Deleter()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QQmlJSRegisterContentPool7DeleterD1Ev(
+    QQmlJSRegisterContentPool::Deleter *self) {
+  delete self;
+}

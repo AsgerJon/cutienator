@@ -1399,3 +1399,21 @@ void ritual_set_10QDomParser10domBuilder(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  bool QDomParser::parseMarkupDecl()
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10QDomParser15parseMarkupDeclEv(QDomParser *self) {
+  return self->parseMarkupDecl();
+}
+#endif  // QT_CONFIG(dom)
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

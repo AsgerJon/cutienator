@@ -1900,3 +1900,29 @@ void ritual_set_18QQStyleKitControls6m_data(
     const QList<QObject *> *value) {
   self->m_data = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrol_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QQStyleKitExtendableControlType,
+//      QQStyleKitControl *> QQStyleKitControls::m_controls
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QQStyleKitControl *> *ritual_get_18QQStyleKitControls10m_controls(
+    QQStyleKitControls *self) {
+  return &self->m_controls;
+}
+
+//  writes the data member QHash<QQStyleKitExtendableControlType,
+//      QQStyleKitControl *> QQStyleKitControls::m_controls
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQStyleKitControls10m_controls(
+    QQStyleKitControls *self,
+    const QHash<unsigned int, QQStyleKitControl *> *value) {
+  self->m_controls = *value;
+}

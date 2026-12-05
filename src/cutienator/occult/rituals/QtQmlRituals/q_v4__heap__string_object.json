@@ -22,6 +22,7 @@
     ],
     "ritual_cast_QV4_Heap_StringObject_QV4_Heap_StringObjectData": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN3QV44Heap12StringObject4initEv": ["nothing", "address"]
   }
 }

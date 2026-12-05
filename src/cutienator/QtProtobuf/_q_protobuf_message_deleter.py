@@ -159,7 +159,8 @@ class QProtobufMessageDeleter(CuteMixin, metaclass=MetaCute):
     """
     #  QProtobufMessageDeleter::QProtobufMessageDeleter()
     self._noteCreation(QProtobufMessageDeleter, lambda: Rituals.callFrom(
-        'QtProtobuf', 'ritual_ZN23QProtobufMessageDeleterC1Ev'))
+        'QtProtobuf', 'ritual_ZN23QProtobufMessageDeleterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProtobufMessageDeleter) -> None:
@@ -182,7 +183,8 @@ class QProtobufMessageDeleter(CuteMixin, metaclass=MetaCute):
     #      QProtobufMessageDeleter &other)
     self._noteCreation(QProtobufMessageDeleter, lambda: Rituals.callFrom(
         'QtProtobuf', 'ritual_ZN23QProtobufMessageDeleterC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..QtCore import QMap
+from ..QtCore import QHash, QMap
 from . import QRemoteObjectSourceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -250,10 +250,28 @@ class QRemoteObjectRootSource(QRemoteObjectSourceBase):
         "for that could be taken.")
 
 
-#  Qt's 'QMap<QString, QRemoteObjectRootSource *>': the QMap from text to
-#  QRemoteObjectRootSource, which 'QMap[str, QRemoteObjectRootSource]' gives.
-#  It is completed here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QHash<QObject *, QRemoteObjectRootSource *>', which 'QHash[QObject,
+#  QRemoteObjectRootSource]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+from ..QtCore import QObject
+QHash.createSpecialization(
+    QObject, QRemoteObjectRootSource, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+    put='ritual_map_put_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+    size='ritual_map_size_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+    key='ritual_map_key_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+    value='ritual_map_value_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+    has='ritual_map_has_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+    get='ritual_map_get_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+    drop='ritual_map_drop_QHash_QObject_ptr_QRemoteObjectRootSource_ptr',
+)
+
+
+#  Qt's 'QMap<QString, QRemoteObjectRootSource *>', which 'QMap[str,
+#  QRemoteObjectRootSource]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QMap.createSpecialization(
     str, QRemoteObjectRootSource, 'address',
     make='ritual_map_make_QMap_QString_QRemoteObjectRootSource_ptr',
     put='ritual_map_put_QMap_QString_QRemoteObjectRootSource_ptr',

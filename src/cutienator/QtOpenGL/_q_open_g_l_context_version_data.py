@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QHash, QSet
 from ..QtGui import QOpenGLContextVersionFunctionHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,8 +58,9 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   Every function of Qt's QOpenGLContextVersionData that has a ritual and that
   Python can call so far, 1 name in all: 'forContext'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QOpenGLContextVersionData that Python can read are attributes, 2 in all:
-  'functionsStorage', 'externalFunctions'; see the section 'NAMESPACE'.
+  QOpenGLContextVersionData that Python can read are attributes, 3 in all:
+  'functions', 'functionsStorage', 'externalFunctions'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,7 +119,8 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN25QOpenGLContextVersionData10forContextEP14QOpenGLContext',
-        CuteMixin._addressOf(context))
+        CuteMixin._addressOf(context),
+    )
     return QOpenGLContextVersionData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +146,7 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  functions = Field()
   functionsStorage = Field()
   externalFunctions = Field()
 
@@ -152,6 +155,25 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @functions.GET
+  def _getFunctions(
+      self,
+  ) -> QHash[QOpenGLVersionProfile, QAbstractOpenGLFunctions]:
+    """
+    Reads Qt's data member 'QHash<QOpenGLVersionProfile,
+    QAbstractOpenGLFunctions *> QOpenGLContextVersionData::functions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLContextVersionData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QHash<QOpenGLVersionProfile,
+    #      QAbstractOpenGLFunctions *> QOpenGLContextVersionData::functions
+    address = self.uglySide.call(
+        'ritual_get_25QOpenGLContextVersionData9functions',
+    )
+    from . import QAbstractOpenGLFunctions
+    return QHash[QOpenGLVersionProfile, QAbstractOpenGLFunctions]._cuteInside(address, self)
 
   @functionsStorage.GET
   def _getFunctionsStorage(self) -> QOpenGLVersionFunctionsStorage:
@@ -188,6 +210,29 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @functions.SET
+  def _setFunctions(
+      self,
+      value: QHash[QOpenGLVersionProfile, QAbstractOpenGLFunctions],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QOpenGLVersionProfile,
+    QAbstractOpenGLFunctions *> QOpenGLContextVersionData::functions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractOpenGLFunctions
+    if isinstance(value, (list, tuple)):
+      value = QHash[QOpenGLVersionProfile, QAbstractOpenGLFunctions](value)
+    if not isinstance(value, QHash[QOpenGLVersionProfile, QAbstractOpenGLFunctions]):
+      raise TypeException(
+          'functions', value, QHash[QOpenGLVersionProfile, QAbstractOpenGLFunctions])
+    #  writes the data member QHash<QOpenGLVersionProfile,
+    #      QAbstractOpenGLFunctions *> QOpenGLContextVersionData::functions
+    self.uglySide.call(
+        'ritual_set_25QOpenGLContextVersionData9functions',
+        self._valueOf(value),
+    )
 
   @functionsStorage.SET
   def _setFunctionsStorage(
@@ -269,7 +314,8 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     """
     #  QOpenGLContextVersionData::QOpenGLContextVersionData()
     self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN25QOpenGLContextVersionDataC1Ev'))
+        'QtOpenGL', 'ritual_ZN25QOpenGLContextVersionDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLContextVersionData) -> None:
@@ -292,7 +338,8 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     #      QOpenGLContextVersionData &other)
     self._noteCreation(QOpenGLContextVersionData, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN25QOpenGLContextVersionDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

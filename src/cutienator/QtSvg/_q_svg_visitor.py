@@ -430,7 +430,8 @@ class QSvgVisitor(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgVisitor::QSvgVisitor()
     self._noteCreation(QSvgVisitor, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN11QSvgVisitorC1Ev'))
+        'QtSvg', 'ritual_ZN11QSvgVisitorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

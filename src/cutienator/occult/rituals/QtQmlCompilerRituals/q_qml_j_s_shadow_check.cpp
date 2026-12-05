@@ -2511,3 +2511,41 @@ QV4::Moth::ByteCodeHandler::Verdict ritual_own_ZN17QQmlJSShadowCheck16startInstr
     QV4::Moth::Instr::Type a0) {
   return self->QQmlJSShadowCheck::startInstruction(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QList<ResettableStore>
+//      QQmlJSShadowCheck::m_resettableStores
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSShadowCheck::ResettableStore> *ritual_get_17QQmlJSShadowCheck18m_resettableStores(
+    QQmlJSShadowCheck *self) {
+  return &self->m_resettableStores;
+}
+
+//  writes the data member QList<ResettableStore>
+//      QQmlJSShadowCheck::m_resettableStores
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSShadowCheck18m_resettableStores(
+    QQmlJSShadowCheck *self,
+    const QList<QQmlJSShadowCheck::ResettableStore> *value) {
+  self->m_resettableStores = *value;
+}
+
+//  reads the data member QSet<QQmlJSRegisterContent>
+//      QQmlJSShadowCheck::m_adjustedTypes
+extern "C" Q_DECL_EXPORT
+QSet<QQmlJSRegisterContent> *ritual_get_17QQmlJSShadowCheck15m_adjustedTypes(
+    QQmlJSShadowCheck *self) {
+  return &self->m_adjustedTypes;
+}
+
+//  writes the data member QSet<QQmlJSRegisterContent>
+//      QQmlJSShadowCheck::m_adjustedTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSShadowCheck15m_adjustedTypes(
+    QQmlJSShadowCheck *self,
+    const QSet<QQmlJSRegisterContent> *value) {
+  self->m_adjustedTypes = *value;
+}

@@ -403,7 +403,8 @@ class AreaRenderer(QQuickItem):
       #  AreaRenderer::AreaPaintData::AreaPaintData()
       self._noteCreation(
           AreaRenderer.AreaPaintData, lambda: Rituals.callFrom(
-              'QtGraphs', 'ritual_ZN12AreaRenderer13AreaPaintDataC1Ev'))
+              'QtGraphs', 'ritual_ZN12AreaRenderer13AreaPaintDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: AreaRenderer.AreaPaintData) -> None:
@@ -427,7 +428,8 @@ class AreaRenderer(QQuickItem):
       self._noteCreation(
           AreaRenderer.AreaPaintData, lambda: Rituals.callFrom(
               'QtGraphs', 'ritual_ZN12AreaRenderer13AreaPaintDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -740,7 +742,8 @@ class AreaRenderer(QQuickItem):
       """
       #  AreaRenderer::PointGroup::PointGroup()
       self._noteCreation(AreaRenderer.PointGroup, lambda: Rituals.callFrom(
-          'QtGraphs', 'ritual_ZN12AreaRenderer10PointGroupC1Ev'))
+          'QtGraphs', 'ritual_ZN12AreaRenderer10PointGroupC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: AreaRenderer.PointGroup) -> None:
@@ -763,7 +766,8 @@ class AreaRenderer(QQuickItem):
       #      &other)
       self._noteCreation(AreaRenderer.PointGroup, lambda: Rituals.callFrom(
           'QtGraphs', 'ritual_ZN12AreaRenderer10PointGroupC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1019,7 +1023,8 @@ class AreaRenderer(QQuickItem):
       """
       #  AreaRenderer::SeriesStyle::SeriesStyle()
       self._noteCreation(AreaRenderer.SeriesStyle, lambda: Rituals.callFrom(
-          'QtGraphs', 'ritual_ZN12AreaRenderer11SeriesStyleC1Ev'))
+          'QtGraphs', 'ritual_ZN12AreaRenderer11SeriesStyleC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: AreaRenderer.SeriesStyle) -> None:
@@ -1042,7 +1047,8 @@ class AreaRenderer(QQuickItem):
       #      AreaRenderer::SeriesStyle &other)
       self._noteCreation(AreaRenderer.SeriesStyle, lambda: Rituals.callFrom(
           'QtGraphs', 'ritual_ZN12AreaRenderer11SeriesStyleC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

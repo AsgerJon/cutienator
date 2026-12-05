@@ -359,6 +359,9 @@
     ],
     "ritual_own_ZN19QQuickWebEngineView9dropEventEP10QDropEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickWebEngineView13runJavaScriptERK7QStringPN9QtPrivate15QSlotObjectBaseE": [
+      "nothing", "address", "text", "address"
     ]
   }
 }

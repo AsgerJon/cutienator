@@ -620,3 +620,18 @@ void ritual_set_14QOutlineMapper18m_in_clip_elements(
     bool value) {
   self->m_in_clip_elements = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QOutlineMapper::convertElements(const QPointF *points, const
+//      QPainterPath::ElementType *types, int count)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QOutlineMapper15convertElementsEPK7QPointFPKN12QPainterPath11ElementTypeEi(
+    QOutlineMapper *self,
+    const QPointF *points,
+    const QPainterPath::ElementType *types,
+    int count) {
+  self->convertElements(points, types, count);
+}

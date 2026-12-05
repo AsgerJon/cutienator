@@ -243,7 +243,8 @@ class LineArrowItem(QGraphicsLineItem):
     self._noteCreation(LineArrowItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN13LineArrowItemC1EP16ChartAxisElementP13QGraphicsItem',
-        self._addressOf(axis), self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(axis), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

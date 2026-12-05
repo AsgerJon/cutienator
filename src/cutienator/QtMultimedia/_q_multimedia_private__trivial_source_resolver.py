@@ -180,7 +180,8 @@ class TrivialSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
     #  QMultimediaPrivate::TrivialSourceResolver::TrivialSourceResolver()
     self._noteCreation(TrivialSourceResolver, lambda: Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN18QMultimediaPrivate21TrivialSourceResolverC1Ev'))
+        'ritual_ZN18QMultimediaPrivate21TrivialSourceResolverC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TrivialSourceResolver) -> None:
@@ -205,7 +206,8 @@ class TrivialSourceResolver(QMultimediaPrivate.AbstractSourceResolver):
     self._noteCreation(TrivialSourceResolver, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN18QMultimediaPrivate21TrivialSourceResolverC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

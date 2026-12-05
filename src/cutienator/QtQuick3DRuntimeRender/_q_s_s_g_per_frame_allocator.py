@@ -268,7 +268,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
             QSSGPerFrameAllocator.FastAllocator.Slab,
             lambda: Rituals.callFrom(
                 'QtQuick3DRuntimeRender',
-                'ritual_ZN21QSSGPerFrameAllocator13FastAllocator4SlabC1Ev'))
+                'ritual_ZN21QSSGPerFrameAllocator13FastAllocator4SlabC1Ev',
+            ))
 
       @overload(THIS)
       @overload(NoneType)
@@ -297,7 +298,9 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
             lambda: Rituals.callFrom(
                 'QtQuick3DRuntimeRender',
                 'ritual_ZN21QSSGPerFrameAllocator13FastAllocator4SlabC1EPS1'
-                '_', self._addressOf(previous)))
+                '_',
+                self._addressOf(previous),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,7 +490,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGPerFrameAllocator.FastAllocator, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN21QSSGPerFrameAllocator13FastAllocatorC1Ev'))
+              'ritual_ZN21QSSGPerFrameAllocator13FastAllocatorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGPerFrameAllocator.FastAllocator) -> None:
@@ -513,7 +517,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
           QSSGPerFrameAllocator.FastAllocator, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN21QSSGPerFrameAllocator13FastAllocatorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -780,7 +785,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
             QSSGPerFrameAllocator.LargeAllocator.Slab,
             lambda: Rituals.callFrom(
                 'QtQuick3DRuntimeRender',
-                'ritual_ZN21QSSGPerFrameAllocator14LargeAllocator4SlabC1Ev'))
+                'ritual_ZN21QSSGPerFrameAllocator14LargeAllocator4SlabC1Ev',
+            ))
 
       @overload(THIS)
       def __init__(
@@ -811,7 +817,9 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
             lambda: Rituals.callFrom(
                 'QtQuick3DRuntimeRender',
                 'ritual_ZN21QSSGPerFrameAllocator14LargeAllocator4SlabC1ERK'
-                'S1_', self._valueOf(other)))
+                'S1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -943,7 +951,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGPerFrameAllocator.LargeAllocator, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN21QSSGPerFrameAllocator14LargeAllocatorC1Ev'))
+              'ritual_ZN21QSSGPerFrameAllocator14LargeAllocatorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGPerFrameAllocator.LargeAllocator) -> None:
@@ -969,7 +978,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
           QSSGPerFrameAllocator.LargeAllocator, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN21QSSGPerFrameAllocator14LargeAllocatorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1173,7 +1183,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGPerFrameAllocator::QSSGPerFrameAllocator()
     self._noteCreation(QSSGPerFrameAllocator, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGPerFrameAllocatorC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGPerFrameAllocatorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGPerFrameAllocator) -> None:
@@ -1196,7 +1207,8 @@ class QSSGPerFrameAllocator(CuteMixin, metaclass=MetaCute):
     #      QSSGPerFrameAllocator &other)
     self._noteCreation(QSSGPerFrameAllocator, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGPerFrameAllocatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

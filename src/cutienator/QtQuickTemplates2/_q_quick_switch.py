@@ -131,7 +131,8 @@ class QQuickSwitch(QQuickAbstractButton):
     #  QString QQuickSwitch::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickSwitch2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,7 +265,8 @@ class QQuickSwitch(QQuickAbstractButton):
     #  QQuickSwitch::QQuickSwitch(QQuickItem *parent)
     self._noteCreation(QQuickSwitch, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN12QQuickSwitchC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

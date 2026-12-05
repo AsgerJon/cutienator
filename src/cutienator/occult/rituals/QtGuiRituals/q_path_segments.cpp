@@ -425,3 +425,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_13QPathSegments8m_pathId(QPathSegments *self, int value) {
   self->m_pathId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qpainterpath.h>
+
+//  void QPathSegments::setPath(const QPainterPath &path)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QPathSegments7setPathERK12QPainterPath(
+    QPathSegments *self,
+    const QPainterPath *path) {
+  self->setPath(*path);
+}
+
+//  void QPathSegments::addPath(const QPainterPath &path)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13QPathSegments7addPathERK12QPainterPath(
+    QPathSegments *self,
+    const QPainterPath *path) {
+  self->addPath(*path);
+}

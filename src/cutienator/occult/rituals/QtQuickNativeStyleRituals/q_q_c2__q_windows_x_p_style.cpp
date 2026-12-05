@@ -5091,3 +5091,30 @@ QMargins *ritual_own_ZNK4QQC215QWindowsXPStyle16ninePatchMarginsENS_6QStyle14Com
 }
 
 #endif  // defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_WIN)
+
+//  void *QQC2::QWindowsXPStyle::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN4QQC215QWindowsXPStyle11qt_metacastEPKc(
+    QQC2::QWindowsXPStyle *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QQC2::QWindowsXPStyle::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN4QQC215QWindowsXPStyle11qt_metacallEN11QMetaObject4CallEiPPv(
+    QQC2::QWindowsXPStyle *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // defined(Q_OS_WIN)

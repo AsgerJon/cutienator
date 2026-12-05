@@ -637,7 +637,8 @@ class Element(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::Element::Element()
     self._noteCreation(Element, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGBatchRenderer7ElementC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer7ElementC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Element) -> None:
@@ -659,7 +660,8 @@ class Element(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(Element, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QSGBatchRenderer7ElementC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

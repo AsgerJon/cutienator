@@ -56,3 +56,18 @@ void ritual_set_25QOpenGLProgramBinaryCache13MemCacheEntry6format(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  QOpenGLProgramBinaryCache::MemCacheEntry::~MemCacheEntry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryD1Ev(
+    QOpenGLProgramBinaryCache::MemCacheEntry *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(opengl)

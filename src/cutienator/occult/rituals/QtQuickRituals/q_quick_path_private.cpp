@@ -356,3 +356,30 @@ void ritual_set_17QQuickPathPrivate13useCustomPath(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QList<QQuickPath::AttributePoint>
+//      QQuickPathPrivate::_attributePoints
+extern "C" Q_DECL_EXPORT
+QList<QQuickPath::AttributePoint> *ritual_get_17QQuickPathPrivate16_attributePoints(
+    QQuickPathPrivate *self) {
+  return &self->_attributePoints;
+}
+
+//  writes the data member QList<QQuickPath::AttributePoint>
+//      QQuickPathPrivate::_attributePoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate16_attributePoints(
+    QQuickPathPrivate *self,
+    const QList<QQuickPath::AttributePoint> *value) {
+  self->_attributePoints = *value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

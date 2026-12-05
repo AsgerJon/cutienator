@@ -521,7 +521,8 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1Ev'))
+              'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -550,7 +551,8 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
           QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -807,7 +809,9 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1Eii', r, rt))
+              'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1Eii',
+              r, rt,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QFutureInterfaceBasePrivate.RefCount) -> None:
@@ -833,7 +837,8 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
           QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1542,7 +1547,9 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFutureInterfaceBasePrivate, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN27QFutureInterfaceBasePrivateC1EN20QFutureInterfaceBase5S'
-        'tateE', initialState.value))
+        'tateE',
+        initialState.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

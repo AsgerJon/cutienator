@@ -250,7 +250,8 @@ class QSvgCompOpStyle(QSvgStyleProperty):
     #  QSvgCompOpStyle::QSvgCompOpStyle(QPainter::CompositionMode mode)
     self._noteCreation(QSvgCompOpStyle, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN15QSvgCompOpStyleC1EN8QPainter15CompositionModeE',
-        mode.value))
+        mode.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgCompOpStyle) -> None:
@@ -270,7 +271,8 @@ class QSvgCompOpStyle(QSvgStyleProperty):
     """
     #  QSvgCompOpStyle::QSvgCompOpStyle(const QSvgCompOpStyle &other)
     self._noteCreation(QSvgCompOpStyle, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN15QSvgCompOpStyleC1ERKS_', self._valueOf(other)))
+        'QtSvg', 'ritual_ZN15QSvgCompOpStyleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

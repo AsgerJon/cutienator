@@ -142,10 +142,11 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint13withTimeStampEmiN11QEventPoint5Stat'
-        'eE7QPointFS2_S2_', timestamp, pointId, state.value,
-        CuteMixin._valueOf(position, 'QPointF'),
-        CuteMixin._valueOf(scenePosition, 'QPointF'),
-        CuteMixin._valueOf(globalPosition, 'QPointF'))
+        'eE7QPointFS2_S2_',
+        timestamp, pointId, state.value, CuteMixin._valueOf(position,
+        'QPointF'), CuteMixin._valueOf(scenePosition, 'QPointF'),
+        CuteMixin._valueOf(globalPosition, 'QPointF'),
+    )
     return QEventPoint._cuteOwning(address)
 
   @staticmethod
@@ -172,7 +173,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     #      &to)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN18QMutableEventPoint6updateERK11QEventPointRS0_',
-        CuteMixin._valueOf(from_), CuteMixin._addressOf(to))
+        CuteMixin._valueOf(from_), CuteMixin._addressOf(to),
+    )
 
   @staticmethod
   @overload(QEventPoint)
@@ -192,7 +194,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     #  void QMutableEventPoint::detach(QEventPoint &p)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN18QMutableEventPoint6detachER11QEventPoint',
-        CuteMixin._addressOf(p))
+        CuteMixin._addressOf(p),
+    )
 
   @staticmethod
   @overload(QEventPoint, int)
@@ -215,7 +218,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     #  void QMutableEventPoint::setId(QEventPoint &p, int arg)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN18QMutableEventPoint5setIdER11QEventPointi',
-        CuteMixin._addressOf(p), arg)
+        CuteMixin._addressOf(p), arg,
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointingDevice)
@@ -243,7 +247,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint9setDeviceER11QEventPointPK15QPointin'
-        'gDevice', CuteMixin._addressOf(p), CuteMixin._addressOf(arg))
+        'gDevice',
+        CuteMixin._addressOf(p), CuteMixin._addressOf(arg),
+    )
 
   @staticmethod
   @overload(QEventPoint, int)
@@ -269,7 +275,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint12setTimestampER11QEventPointm',
-        CuteMixin._addressOf(p), t)
+        CuteMixin._addressOf(p), t,
+    )
 
   @staticmethod
   @overload(QEventPoint, int)
@@ -295,7 +302,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint17setPressTimestampER11QEventPointm',
-        CuteMixin._addressOf(p), arg)
+        CuteMixin._addressOf(p), arg,
+    )
 
   @staticmethod
   @overload(QEventPoint, QEventPoint.State)
@@ -321,7 +329,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint8setStateER11QEventPointNS0_5StateE',
-        CuteMixin._addressOf(p), arg.value)
+        CuteMixin._addressOf(p), arg.value,
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointingDeviceUniqueId)
@@ -349,7 +358,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint11setUniqueIdER11QEventPoint23QPointi'
-        'ngDeviceUniqueId', CuteMixin._addressOf(p), CuteMixin._valueOf(arg))
+        'ngDeviceUniqueId',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg),
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointF)
@@ -376,7 +387,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint11setPositionER11QEventPoint7QPointF',
-        CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'))
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'),
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointF)
@@ -403,7 +415,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint16setScenePositionER11QEventPoint7QPo'
-        'intF', CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'))
+        'intF',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'),
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointF)
@@ -431,7 +445,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint17setGlobalPositionER11QEventPoint7QP'
-        'ointF', CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'))
+        'ointF',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'),
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointF)
@@ -459,8 +475,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint22setGlobalPressPositionER11QEventPoi'
-        'nt7QPointF', CuteMixin._addressOf(p),
-        CuteMixin._valueOf(arg, 'QPointF'))
+        'nt7QPointF',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'),
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointF)
@@ -488,8 +505,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint21setGlobalGrabPositionER11QEventPoin'
-        't7QPointF', CuteMixin._addressOf(p),
-        CuteMixin._valueOf(arg, 'QPointF'))
+        't7QPointF',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'),
+    )
 
   @staticmethod
   @overload(QEventPoint, QPointF)
@@ -517,8 +535,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint21setGlobalLastPositionER11QEventPoin'
-        't7QPointF', CuteMixin._addressOf(p),
-        CuteMixin._valueOf(arg, 'QPointF'))
+        't7QPointF',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg, 'QPointF'),
+    )
 
   @staticmethod
   @overload(QEventPoint, QSizeF)
@@ -546,7 +565,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint19setEllipseDiametersER11QEventPoint6'
-        'QSizeF', CuteMixin._addressOf(p), CuteMixin._valueOf(arg))
+        'QSizeF',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg),
+    )
 
   @staticmethod
   @overload(QEventPoint, float)
@@ -572,7 +593,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint11setPressureER11QEventPointd',
-        CuteMixin._addressOf(p), arg)
+        CuteMixin._addressOf(p), arg,
+    )
 
   @staticmethod
   @overload(QEventPoint, float)
@@ -598,7 +620,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint11setRotationER11QEventPointd',
-        CuteMixin._addressOf(p), arg)
+        CuteMixin._addressOf(p), arg,
+    )
 
   @staticmethod
   @overload(QEventPoint, QVector2D)
@@ -625,7 +648,9 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint11setVelocityER11QEventPoint9QVector2'
-        'D', CuteMixin._addressOf(p), CuteMixin._valueOf(arg))
+        'D',
+        CuteMixin._addressOf(p), CuteMixin._valueOf(arg),
+    )
 
   @staticmethod
   @overload(QEventPoint)
@@ -652,7 +677,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     #  QWindow *QMutableEventPoint::window(const QEventPoint &p)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN18QMutableEventPoint6windowERK11QEventPoint',
-        CuteMixin._valueOf(p))
+        CuteMixin._valueOf(p),
+    )
     from . import QWindow
     return QWindow._cuteAt(address)
 
@@ -681,7 +707,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint9setWindowER11QEventPointP7QWindow',
-        CuteMixin._addressOf(p), CuteMixin._addressOf(arg))
+        CuteMixin._addressOf(p), CuteMixin._addressOf(arg),
+    )
 
   @staticmethod
   @overload(QEventPoint)
@@ -708,7 +735,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     #  QObject *QMutableEventPoint::target(const QEventPoint &p)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN18QMutableEventPoint6targetERK11QEventPoint',
-        CuteMixin._valueOf(p))
+        CuteMixin._valueOf(p),
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -737,7 +765,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QMutableEventPoint9setTargetER11QEventPointP7QObject',
-        CuteMixin._addressOf(p), CuteMixin._addressOf(arg, 'QObject'))
+        CuteMixin._addressOf(p), CuteMixin._addressOf(arg, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -804,7 +833,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QMutableEventPoint::QMutableEventPoint()
     self._noteCreation(QMutableEventPoint, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QMutableEventPointC1Ev'))
+        'QtGui', 'ritual_ZN18QMutableEventPointC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMutableEventPoint) -> None:
@@ -827,7 +857,8 @@ class QMutableEventPoint(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QMutableEventPoint, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QMutableEventPointC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

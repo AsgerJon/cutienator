@@ -97,7 +97,8 @@ class CameraManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::CameraManager::CameraManager()
     self._noteCreation(CameraManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13CameraManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13CameraManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

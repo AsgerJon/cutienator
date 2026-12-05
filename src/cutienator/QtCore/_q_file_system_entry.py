@@ -197,7 +197,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
       #  QFileSystemEntry::FromInternalPath::FromInternalPath()
       self._noteCreation(
           QFileSystemEntry.FromInternalPath, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN16QFileSystemEntry16FromInternalPathC1Ev'))
+              'QtCore', 'ritual_ZN16QFileSystemEntry16FromInternalPathC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QFileSystemEntry.FromInternalPath) -> None:
@@ -223,7 +224,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
           QFileSystemEntry.FromInternalPath, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN16QFileSystemEntry16FromInternalPathC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +355,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
       #  QFileSystemEntry::FromNativePath::FromNativePath()
       self._noteCreation(
           QFileSystemEntry.FromNativePath, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN16QFileSystemEntry14FromNativePathC1Ev'))
+              'QtCore', 'ritual_ZN16QFileSystemEntry14FromNativePathC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QFileSystemEntry.FromNativePath) -> None:
@@ -379,7 +382,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
           QFileSystemEntry.FromNativePath, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN16QFileSystemEntry14FromNativePathC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,7 +425,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     """
     #  bool QFileSystemEntry::isRootPath(const QString &path)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QFileSystemEntry10isRootPathERK7QString', path)
+        'QtCore', 'ritual_ZN16QFileSystemEntry10isRootPathERK7QString', path,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -763,7 +768,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QFileSystemEntry::QFileSystemEntry()
     self._noteCreation(QFileSystemEntry, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QFileSystemEntryC1Ev'))
+        'QtCore', 'ritual_ZN16QFileSystemEntryC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, filePath: str) -> None:
@@ -782,7 +788,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QFileSystemEntry::QFileSystemEntry(const QString &filePath)
     self._noteCreation(QFileSystemEntry, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QFileSystemEntryC1ERK7QString', filePath))
+        'QtCore', 'ritual_ZN16QFileSystemEntryC1ERK7QString', filePath,
+    ))
 
   @overload(str, FromInternalPath)
   def __init__(self, filePath: str, dummy: FromInternalPath) -> None:
@@ -809,7 +816,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFileSystemEntry, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QFileSystemEntryC1ERK7QStringNS_16FromInternalPathE',
-        filePath, self._valueOf(dummy)))
+        filePath, self._valueOf(dummy),
+    ))
 
   @overload(QByteArray, FromNativePath)
   def __init__(
@@ -841,7 +849,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFileSystemEntry, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QFileSystemEntryC1ERK10QByteArrayNS_14FromNativePathE',
-        self._valueOf(nativeFilePath), self._valueOf(dummy)))
+        self._valueOf(nativeFilePath), self._valueOf(dummy),
+    ))
 
   @overload(str, QByteArray)
   def __init__(self, filePath: str, nativeFilePath: QByteArray) -> None:
@@ -867,7 +876,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     #      NativePath &nativeFilePath)
     self._noteCreation(QFileSystemEntry, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QFileSystemEntryC1ERK7QStringRK10QByteArray',
-        filePath, self._valueOf(nativeFilePath)))
+        filePath, self._valueOf(nativeFilePath),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFileSystemEntry) -> None:
@@ -887,8 +897,8 @@ class QFileSystemEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QFileSystemEntry::QFileSystemEntry(const QFileSystemEntry &other)
     self._noteCreation(QFileSystemEntry, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QFileSystemEntryC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QFileSystemEntryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

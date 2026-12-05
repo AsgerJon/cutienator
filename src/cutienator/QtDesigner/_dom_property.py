@@ -2370,7 +2370,8 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
     """
     #  DomProperty::DomProperty()
     self._noteCreation(DomProperty, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN11DomPropertyC1Ev'))
+        'QtDesigner', 'ritual_ZN11DomPropertyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2883,7 +2884,7 @@ class DomProperty(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomProperty *>': the list of DomProperty, which
 #  'QList[DomProperty]' gives. It is made here, so that there is one as soon
 #  as there can be a DomProperty.
-QList.createKind(
+QList.createSpecialization(
     DomProperty, 'address',
     make='ritual_list_make_DomProperty_ptr',
     add='ritual_list_add_DomProperty_ptr',

@@ -145,7 +145,8 @@ class QQuickTouchPoint(QObject):
     #  QString QQuickTouchPoint::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickTouchPoint2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1121,7 +1122,8 @@ class QQuickTouchPoint(QObject):
     """
     #  QQuickTouchPoint::QQuickTouchPoint(bool qmlDefined)
     self._noteCreation(QQuickTouchPoint, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QQuickTouchPointC1Eb', qmlDefined))
+        'QtQuick', 'ritual_ZN16QQuickTouchPointC1Eb', qmlDefined,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1303,10 +1305,10 @@ class QQuickTouchPoint(QObject):
     self.uglySide.call('ritual_ZN16QQuickTouchPoint13sceneYChangedEv')
 
 
-#  Qt's 'QMap<int, QQuickTouchPoint *>': the QMap from a number to
-#  QQuickTouchPoint, which 'QMap[int, QQuickTouchPoint]' gives. It is
-#  completed here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<int, QQuickTouchPoint *>', which 'QMap[int, QQuickTouchPoint]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QMap.createSpecialization(
     int, QQuickTouchPoint, 'address',
     make='ritual_map_make_QMap_int_QQuickTouchPoint_ptr',
     put='ritual_map_put_QMap_int_QQuickTouchPoint_ptr',

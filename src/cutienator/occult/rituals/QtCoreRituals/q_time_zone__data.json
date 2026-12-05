@@ -13,6 +13,8 @@
     "ritual_ZNK9QTimeZone4DataptEv": ["address", "address"],
     "ritual_ZN9QTimeZone4DataptEv": ["address", "address"],
     "ritual_get_9QTimeZone4Data1d": ["address", "address"],
-    "ritual_set_9QTimeZone4Data1d": ["nothing", "address", "address"]
+    "ritual_set_9QTimeZone4Data1d": ["nothing", "address", "address"],
+    "ritual_get_9QTimeZone4Data1s": ["address", "address"],
+    "ritual_set_9QTimeZone4Data1s": ["nothing", "address", "address"]
   }
 }

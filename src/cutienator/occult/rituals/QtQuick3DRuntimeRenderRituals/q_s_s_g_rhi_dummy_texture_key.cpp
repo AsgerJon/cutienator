@@ -92,3 +92,75 @@ void ritual_set_22QSSGRhiDummyTextureKey9arraySize(
     int value) {
   self->arraySize = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>:
+//      QHash<QSSGRhiDummyTextureKey, QRhiTexture *>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *ritual_map_make_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr() {
+  return new QHash<QSSGRhiDummyTextureKey, QRhiTexture *>();
+}
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr(
+    QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *self,
+    const QSSGRhiDummyTextureKey *key,
+    QRhiTexture *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr(
+    const QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QSSGRhiDummyTextureKey *ritual_map_key_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr(
+    const QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *self,
+    long long index) {
+  return new QSSGRhiDummyTextureKey(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_map_value_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr(
+    const QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr(
+    const QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *self,
+    const QSSGRhiDummyTextureKey *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_map_get_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr(
+    const QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *self,
+    const QSSGRhiDummyTextureKey *key) {
+  return self->value(*key);
+}
+
+//  QHash<QSSGRhiDummyTextureKey, QRhiTexture *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGRhiDummyTextureKey_QRhiTexture_ptr(
+    QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *self) {
+  delete self;
+}

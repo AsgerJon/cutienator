@@ -27,6 +27,10 @@
     "ritual_get_22QInputMethodQueryEvent9m_queries": ["int", "address"],
     "ritual_set_22QInputMethodQueryEvent9m_queries": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_22QInputMethodQueryEvent8m_values": ["address", "address"],
+    "ritual_set_22QInputMethodQueryEvent8m_values": [
+      "nothing", "address", "address"
     ]
   }
 }

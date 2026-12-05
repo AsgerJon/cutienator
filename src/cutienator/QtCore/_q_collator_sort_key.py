@@ -12,18 +12,11 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QCollatorSortKeyPrivate
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QCollatorSortKeyPrivate = WAIT['QCollatorSortKeyPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -90,12 +83,6 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCollatorSortKey'
-
-  #  What C++ makes a QCollatorSortKey of, unasked, where a QCollatorSortKey
-  #  is taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QCollatorSortKey is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QCollatorSortKeyPrivate',)
 
   #  Qt's '~QCollatorSortKey()'. Naming it makes this a value class: Python
   #  owns every C++ QCollatorSortKey behind a cute one, and removes it by
@@ -177,7 +164,8 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -207,7 +195,8 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -237,7 +226,8 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -267,7 +257,8 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -297,7 +288,8 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -327,7 +319,8 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK16QCollatorSortKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -360,12 +353,12 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     """
     #  QCollatorSortKey::QCollatorSortKey(const QCollatorSortKey &other)
     self._noteCreation(QCollatorSortKey, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QCollatorSortKeyC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QCollatorSortKeyC1ERKS_', self._valueOf(other),
+    ))
 
-  @overload(QCollatorSortKeyPrivate)
+  @overload(int)
   @overload(NoneType)
-  def __init__(self, a0: Optional[QCollatorSortKeyPrivate]) -> None:
+  def __init__(self, a0: Optional[int]) -> None:
     """
     Notes what was given, for Qt's
     'QCollatorSortKey::QCollatorSortKey(QCollatorSortKeyPrivate *a0)', which
@@ -377,14 +370,16 @@ class QCollatorSortKey(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QCollatorSortKeyPrivate]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    a0 : Optional[int]
+      The address of a 'QCollatorSortKeyPrivate', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
     """
     #  QCollatorSortKey::QCollatorSortKey(QCollatorSortKeyPrivate *a0)
     self._noteCreation(QCollatorSortKey, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QCollatorSortKeyC1EP23QCollatorSortKeyPrivate',
-        self._addressOf(a0)))
+        a0,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

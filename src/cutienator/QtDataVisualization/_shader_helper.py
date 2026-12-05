@@ -1300,7 +1300,8 @@ class ShaderHelper(CuteMixin, metaclass=MetaCute):
         'QtDataVisualization',
         'ritual_ZN12ShaderHelperC1EP7QObjectRK7QStringS4_S4_S4_',
         self._addressOf(parent, 'QObject'), vertexShader, fragmentShader,
-        texture, depthTexture))
+        texture, depthTexture,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ShaderHelper) -> None:
@@ -1320,7 +1321,8 @@ class ShaderHelper(CuteMixin, metaclass=MetaCute):
     #  ShaderHelper::ShaderHelper(const ShaderHelper &other)
     self._noteCreation(ShaderHelper, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN12ShaderHelperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

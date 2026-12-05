@@ -44,3 +44,14 @@ void ritual_set_12LegendLayout17LegendWidthStruct5width(
     qreal value) {
   self->width = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  LegendLayout::LegendWidthStruct::~LegendWidthStruct()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12LegendLayout17LegendWidthStructD1Ev(
+    LegendLayout::LegendWidthStruct *self) {
+  delete self;
+}

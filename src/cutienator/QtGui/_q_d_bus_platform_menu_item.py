@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from . import QPlatformMenuItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -988,11 +988,27 @@ class QDBusPlatformMenuItem(QPlatformMenuItem):
 #  Qt's 'QList<QDBusPlatformMenuItem *>': the list of QDBusPlatformMenuItem,
 #  which 'QList[QDBusPlatformMenuItem]' gives. It is made here, so that there
 #  is one as soon as there can be a QDBusPlatformMenuItem.
-QList.createKind(
+QList.createSpecialization(
     QDBusPlatformMenuItem, 'address',
     make='ritual_list_make_QDBusPlatformMenuItem_ptr',
     add='ritual_list_add_QDBusPlatformMenuItem_ptr',
     size='ritual_list_size_QDBusPlatformMenuItem_ptr',
     at='ritual_list_at_QDBusPlatformMenuItem_ptr',
     drop='ritual_list_drop_QDBusPlatformMenuItem_ptr',
+)
+
+
+#  Qt's 'QHash<quintptr, QDBusPlatformMenuItem *>', which 'QHash['quint64',
+#  QDBusPlatformMenuItem]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
+    'quint64', QDBusPlatformMenuItem, 'address',
+    make='ritual_map_make_QHash_quint64_QDBusPlatformMenuItem_ptr',
+    put='ritual_map_put_QHash_quint64_QDBusPlatformMenuItem_ptr',
+    size='ritual_map_size_QHash_quint64_QDBusPlatformMenuItem_ptr',
+    key='ritual_map_key_QHash_quint64_QDBusPlatformMenuItem_ptr',
+    value='ritual_map_value_QHash_quint64_QDBusPlatformMenuItem_ptr',
+    has='ritual_map_has_QHash_quint64_QDBusPlatformMenuItem_ptr',
+    get='ritual_map_get_QHash_quint64_QDBusPlatformMenuItem_ptr',
+    drop='ritual_map_drop_QHash_quint64_QDBusPlatformMenuItem_ptr',
 )

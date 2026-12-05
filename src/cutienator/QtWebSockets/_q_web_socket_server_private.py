@@ -902,7 +902,8 @@ class QWebSocketServerPrivate(QObjectPrivate):
     self._noteCreation(QWebSocketServerPrivate, lambda: Rituals.callFrom(
         'QtWebSockets',
         'ritual_ZN23QWebSocketServerPrivateC1ERK7QStringNS_7SslModeE',
-        serverName, secureMode.value))
+        serverName, secureMode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

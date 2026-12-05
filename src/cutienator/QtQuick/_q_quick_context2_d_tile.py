@@ -284,7 +284,8 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickContext2DTile::QQuickContext2DTile()
     self._noteCreation(QQuickContext2DTile, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN19QQuickContext2DTileC1Ev'))
+        'QtQuick', 'ritual_ZN19QQuickContext2DTileC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +391,7 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickContext2DTile *>': the list of QQuickContext2DTile,
 #  which 'QList[QQuickContext2DTile]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickContext2DTile.
-QList.createKind(
+QList.createSpecialization(
     QQuickContext2DTile, 'address',
     make='ritual_list_make_QQuickContext2DTile_ptr',
     add='ritual_list_add_QQuickContext2DTile_ptr',

@@ -125,7 +125,8 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
     #      int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput16QButtonAxisInput2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,7 +360,8 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
     self._noteCreation(QButtonAxisInput, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput16QButtonAxisInputC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -106,7 +106,8 @@ class BufferCapture(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::BufferCapture::BufferCapture()
     self._noteCreation(BufferCapture, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13BufferCaptureC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13BufferCaptureC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

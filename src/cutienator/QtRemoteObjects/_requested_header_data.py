@@ -203,7 +203,8 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
     """
     #  RequestedHeaderData::RequestedHeaderData()
     self._noteCreation(RequestedHeaderData, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN19RequestedHeaderDataC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN19RequestedHeaderDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RequestedHeaderData) -> None:
@@ -226,7 +227,8 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(RequestedHeaderData, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN19RequestedHeaderDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,7 +254,7 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<RequestedHeaderData>': the list of RequestedHeaderData, which
 #  'QList[RequestedHeaderData]' gives. It is made here, so that there is one
 #  as soon as there can be a RequestedHeaderData.
-QList.createKind(
+QList.createSpecialization(
     RequestedHeaderData, 'value',
     make='ritual_list_make_RequestedHeaderData',
     add='ritual_list_add_RequestedHeaderData',

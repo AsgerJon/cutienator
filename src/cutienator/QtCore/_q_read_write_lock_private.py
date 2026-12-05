@@ -249,7 +249,8 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
       #  QReadWriteLockPrivate::Reader::Reader()
       self._noteCreation(
           QReadWriteLockPrivate.Reader, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN21QReadWriteLockPrivate6ReaderC1Ev'))
+              'QtCore', 'ritual_ZN21QReadWriteLockPrivate6ReaderC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QReadWriteLockPrivate.Reader) -> None:
@@ -274,7 +275,8 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QReadWriteLockPrivate.Reader, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN21QReadWriteLockPrivate6ReaderC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +325,8 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     dd = CuteMixin._memoryOf(dd, None, True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN21QReadWriteLockPrivate13describeStateEPv',
-        dd[0])
+        dd[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,7 +524,8 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QReadWriteLockPrivate::QReadWriteLockPrivate(bool isRecursive)
     self._noteCreation(QReadWriteLockPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QReadWriteLockPrivateC1Eb', isRecursive))
+        'QtCore', 'ritual_ZN21QReadWriteLockPrivateC1Eb', isRecursive,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

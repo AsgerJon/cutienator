@@ -29,3 +29,14 @@ void ritual_set_28QQuickUntypedDeferredPointer13DeferredState5value(
     void *value) {
   self->value = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickUntypedDeferredPointer::DeferredState::~DeferredState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateD1Ev(
+    QQuickUntypedDeferredPointer::DeferredState *self) {
+  delete self;
+}

@@ -126,7 +126,8 @@ class QPixmapIconEngine(QIconEngine):
     #      size)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN17QPixmapIconEngine10adjustSizeERK5QSizeS0_',
-        CuteMixin._valueOf(expectedSize), CuteMixin._valueOf(size))
+        CuteMixin._valueOf(expectedSize), CuteMixin._valueOf(size),
+    )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -295,7 +296,8 @@ class QPixmapIconEngine(QIconEngine):
     """
     #  QPixmapIconEngine::QPixmapIconEngine()
     self._noteCreation(QPixmapIconEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QPixmapIconEngineC1Ev'))
+        'QtGui', 'ritual_ZN17QPixmapIconEngineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPixmapIconEngine) -> None:
@@ -316,8 +318,8 @@ class QPixmapIconEngine(QIconEngine):
     """
     #  QPixmapIconEngine::QPixmapIconEngine(const QPixmapIconEngine &a0)
     self._noteCreation(QPixmapIconEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QPixmapIconEngineC1ERKS_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN17QPixmapIconEngineC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -279,7 +279,9 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
     self._noteCreation(QQmlValueTypeProxyBinding, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN25QQmlValueTypeProxyBindingC1EP7QObject17QQmlPropertyInde'
-        'x', self._addressOf(o, 'QObject'), self._valueOf(coreIndex)))
+        'x',
+        self._addressOf(o, 'QObject'), self._valueOf(coreIndex),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlValueTypeProxyBinding) -> None:
@@ -302,7 +304,8 @@ class QQmlValueTypeProxyBinding(QQmlAbstractBinding):
     #      QQmlValueTypeProxyBinding &other)
     self._noteCreation(QQmlValueTypeProxyBinding, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN25QQmlValueTypeProxyBindingC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

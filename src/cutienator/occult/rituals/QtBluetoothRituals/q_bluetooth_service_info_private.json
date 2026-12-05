@@ -53,6 +53,18 @@
     ],
     "ritual_set_28QBluetoothServiceInfoPrivate10registered": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN28QBluetoothServiceInfoPrivate11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN28QBluetoothServiceInfoPrivate11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_get_28QBluetoothServiceInfoPrivate10attributes": [
+      "address", "address"
+    ],
+    "ritual_set_28QBluetoothServiceInfoPrivate10attributes": [
+      "nothing", "address", "address"
     ]
   }
 }

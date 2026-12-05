@@ -141,7 +141,8 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
     #      int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsShader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,7 +284,8 @@ class QQuick3DShaderUtilsShader(QQuick3DObject):
     """
     #  QQuick3DShaderUtilsShader::QQuick3DShaderUtilsShader()
     self._noteCreation(QQuick3DShaderUtilsShader, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsShaderC1Ev'))
+        'QtQuick3D', 'ritual_ZN25QQuick3DShaderUtilsShaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

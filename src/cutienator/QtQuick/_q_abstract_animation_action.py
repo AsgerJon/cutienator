@@ -136,7 +136,8 @@ class QAbstractAnimationAction(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractAnimationAction::QAbstractAnimationAction()
     self._noteCreation(QAbstractAnimationAction, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QAbstractAnimationActionC1Ev'))
+        'QtQuick', 'ritual_ZN24QAbstractAnimationActionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

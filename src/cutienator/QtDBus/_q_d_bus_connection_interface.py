@@ -115,9 +115,11 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
   - Qt tells when it has removed the C++ QDBusConnectionInterface. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDBusConnectionInterface that has no cute function
-    yet, 'NotImplementedError', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QDBusConnectionInterface that has no cute function yet,
+    'activatableServiceNames', 'isServiceRegistered', 'registerService',
+    'registeredServiceNames', 'serviceCredentials', 'serviceOwner',
+    'servicePid', 'serviceUid', 'startService', 'unregisterService', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDBusConnectionInterface, each a class in
@@ -198,7 +200,8 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     #      n)
     return Rituals.callFrom(
         'QtDBus', 'ritual_ZN24QDBusConnectionInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def staticInterfaceName() -> Optional[str]:
@@ -217,7 +220,8 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     #  const char *QDBusConnectionInterface::staticInterfaceName()
     chars = Rituals.callFrom(
         'QtDBus',
-        'ritual_ZN24QDBusConnectionInterface19staticInterfaceNameEv')
+        'ritual_ZN24QDBusConnectionInterface19staticInterfaceNameEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +320,8 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     self._noteCreation(QDBusConnectionInterface, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN24QDBusConnectionInterfaceC1ERK15QDBusConnectionP7QObject',
-        self._valueOf(connection), self._addressOf(parent, 'QObject')))
+        self._valueOf(connection), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -749,4 +754,3 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
     reply = QDBusError._cuteOwning(error)
     got = bool(value.value)
     return QDBusReply(got, reply)
-

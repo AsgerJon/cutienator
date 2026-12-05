@@ -285,7 +285,8 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK15QOpcUaEnumFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -315,7 +316,8 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK15QOpcUaEnumFieldS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -341,7 +343,8 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEnumField::QOpcUaEnumField()
     self._noteCreation(QOpcUaEnumField, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN15QOpcUaEnumFieldC1Ev'))
+        'QtOpcUa', 'ritual_ZN15QOpcUaEnumFieldC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaEnumField) -> None:
@@ -361,8 +364,8 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEnumField::QOpcUaEnumField(const QOpcUaEnumField &other)
     self._noteCreation(QOpcUaEnumField, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN15QOpcUaEnumFieldC1ERKS_',
-        self._valueOf(other)))
+        'QtOpcUa', 'ritual_ZN15QOpcUaEnumFieldC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,7 +410,7 @@ class QOpcUaEnumField(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaEnumField>': the list of QOpcUaEnumField, which
 #  'QList[QOpcUaEnumField]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpcUaEnumField.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaEnumField, 'value',
     make='ritual_list_make_QOpcUaEnumField',
     add='ritual_list_add_QOpcUaEnumField',

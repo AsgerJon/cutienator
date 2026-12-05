@@ -144,7 +144,8 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     #  QString QWaylandShellSurface::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN20QWaylandShellSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,7 +311,8 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShellSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandShellSurfaceC1EP14QWaylandObject',
-        self._addressOf(waylandObject)))
+        self._addressOf(waylandObject),
+    ))
 
   @overload(QWaylandShellSurfacePrivate)
   def __init__(self, dd: QWaylandShellSurfacePrivate) -> None:
@@ -334,7 +336,8 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShellSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandShellSurfaceC1ER27QWaylandShellSurfacePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   @overload(QWaylandObject, QWaylandShellSurfacePrivate)
   @overload(NoneType, QWaylandShellSurfacePrivate)
@@ -367,7 +370,9 @@ class QWaylandShellSurface(QWaylandCompositorExtension):
     self._noteCreation(QWaylandShellSurface, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN20QWaylandShellSurfaceC1EP14QWaylandObjectR27QWaylandShel'
-        'lSurfacePrivate', self._addressOf(container), self._addressOf(dd)))
+        'lSurfacePrivate',
+        self._addressOf(container), self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

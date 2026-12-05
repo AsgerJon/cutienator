@@ -129,8 +129,9 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems15createPrimitiveERK7QString1'
-        '3QTypeRevisionP11QQmlContext', typeName,
-        CuteMixin._valueOf(version), CuteMixin._addressOf(context))
+        '3QTypeRevisionP11QQmlContext',
+        typeName, CuteMixin._valueOf(version), CuteMixin._addressOf(context),
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -170,8 +171,9 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems15createComponentERK4QUrlP11Q'
-        'QmlContext', CuteMixin._valueOf(componentUrl),
-        CuteMixin._addressOf(context))
+        'QmlContext',
+        CuteMixin._valueOf(componentUrl), CuteMixin._addressOf(context),
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -197,7 +199,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems12tweakObjectsEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -221,7 +224,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems16objectWasDeletedEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -247,7 +251,9 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems26disableNativeTextRenderingE'
-        'P10QQuickItem', CuteMixin._addressOf(item))
+        'P10QQuickItem',
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -271,7 +277,9 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems17disableTextCursorEP10QQuick'
-        'Item', CuteMixin._addressOf(item))
+        'Item',
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -295,7 +303,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems17disableTransitionEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QObject)
@@ -319,7 +328,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems16disableBehaivourEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   def stopUnifiedTimer() -> None:
@@ -332,7 +342,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupportItems::stopUnifiedTimer()
     Rituals.callFrom(
         'QtQuick',
-        'ritual_ZN26QQuickDesignerSupportItems16stopUnifiedTimerEv')
+        'ritual_ZN26QQuickDesignerSupportItems16stopUnifiedTimerEv',
+    )
 
   @staticmethod
   @overload(int)
@@ -362,7 +373,9 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDesignerSupportItems41registerFixResourcePathsFor'
-        'ObjectCallBackEPFvP7QObjectE', callback)
+        'ObjectCallBackEPFvP7QObjectE',
+        callback,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +442,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickDesignerSupportItems::QQuickDesignerSupportItems()
     self._noteCreation(QQuickDesignerSupportItems, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN26QQuickDesignerSupportItemsC1Ev'))
+        'QtQuick', 'ritual_ZN26QQuickDesignerSupportItemsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickDesignerSupportItems) -> None:
@@ -452,7 +466,8 @@ class QQuickDesignerSupportItems(CuteMixin, metaclass=MetaCute):
     #      QQuickDesignerSupportItems &other)
     self._noteCreation(QQuickDesignerSupportItems, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QQuickDesignerSupportItemsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

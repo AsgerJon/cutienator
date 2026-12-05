@@ -79,7 +79,8 @@ class QSqlDatabaseDefaultConnectionName(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtSql',
         'ritual_ZN33QSqlDatabaseDefaultConnectionName21defaultConnectionNam'
-        'eEv')
+        'eEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,7 +148,8 @@ class QSqlDatabaseDefaultConnectionName(CuteMixin, metaclass=MetaCute):
     #  QSqlDatabaseDefaultConnectionName::QSqlDatabaseDefaultConnectionName()
     self._noteCreation(
         QSqlDatabaseDefaultConnectionName, lambda: Rituals.callFrom(
-            'QtSql', 'ritual_ZN33QSqlDatabaseDefaultConnectionNameC1Ev'))
+            'QtSql', 'ritual_ZN33QSqlDatabaseDefaultConnectionNameC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSqlDatabaseDefaultConnectionName) -> None:
@@ -173,7 +175,8 @@ class QSqlDatabaseDefaultConnectionName(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSqlDatabaseDefaultConnectionName, lambda: Rituals.callFrom(
             'QtSql', 'ritual_ZN33QSqlDatabaseDefaultConnectionNameC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

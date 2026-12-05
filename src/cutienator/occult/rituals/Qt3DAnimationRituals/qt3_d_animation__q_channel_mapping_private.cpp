@@ -346,3 +346,15 @@ void ritual_set_13Qt3DAnimation22QChannelMappingPrivate16m_componentCount(
     int value) {
   self->m_componentCount = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DAnimation::QChannelMappingPrivate::updatePropertyNameTypeAndComp
+//      onentCount()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13Qt3DAnimation22QChannelMappingPrivate39updatePropertyNameTypeAndComponentCountEv(
+    Qt3DAnimation::QChannelMappingPrivate *self) {
+  self->updatePropertyNameTypeAndComponentCount();
+}

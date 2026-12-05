@@ -135,7 +135,8 @@ class QQuickPlanarTransform(QObject):
     #  QString QQuickPlanarTransform::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickPlanarTransform2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def identity() -> QMatrix4x4:
@@ -153,7 +154,8 @@ class QQuickPlanarTransform(QObject):
     """
     #  QMatrix4x4 QQuickPlanarTransform::identity()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickPlanarTransform8identityEv')
+        'QtQuick', 'ritual_ZN21QQuickPlanarTransform8identityEv',
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -207,8 +209,9 @@ class QQuickPlanarTransform(QObject):
     #      translateY)
     address = Rituals.callFrom(
         'QtQuick',
-        'ritual_ZN21QQuickPlanarTransform16fromAffineMatrixEffffff', scaleX,
-        shearY, shearX, scaleY, translateX, translateY)
+        'ritual_ZN21QQuickPlanarTransform16fromAffineMatrixEffffff',
+        scaleX, shearY, shearX, scaleY, translateX, translateY,
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -241,7 +244,8 @@ class QQuickPlanarTransform(QObject):
     #      float translateY)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickPlanarTransform13fromTranslateEff',
-        translateX, translateY)
+        translateX, translateY,
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -286,8 +290,9 @@ class QQuickPlanarTransform(QObject):
     #  QMatrix4x4 QQuickPlanarTransform::fromScale(float scaleX, float
     #      scaleY, float originX, float originY)
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickPlanarTransform9fromScaleEffff', scaleX,
-        scaleY, originX, originY)
+        'QtQuick', 'ritual_ZN21QQuickPlanarTransform9fromScaleEffff',
+        scaleX, scaleY, originX, originY,
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -328,8 +333,9 @@ class QQuickPlanarTransform(QObject):
     #  QMatrix4x4 QQuickPlanarTransform::fromRotate(float angle, float
     #      originX, float originY)
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickPlanarTransform10fromRotateEfff', angle,
-        originX, originY)
+        'QtQuick', 'ritual_ZN21QQuickPlanarTransform10fromRotateEfff',
+        angle, originX, originY,
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -374,8 +380,9 @@ class QQuickPlanarTransform(QObject):
     #  QMatrix4x4 QQuickPlanarTransform::fromShear(float shearX, float
     #      shearY, float originX, float originY)
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickPlanarTransform9fromShearEffff', shearX,
-        shearY, originX, originY)
+        'QtQuick', 'ritual_ZN21QQuickPlanarTransform9fromShearEffff',
+        shearX, shearY, originX, originY,
+    )
     from ..QtGui import QMatrix4x4
     return QMatrix4x4._cuteOwning(address)
 
@@ -464,7 +471,8 @@ class QQuickPlanarTransform(QObject):
     #  QQuickPlanarTransform::QQuickPlanarTransform(QObject *parent)
     self._noteCreation(QQuickPlanarTransform, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickPlanarTransformC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

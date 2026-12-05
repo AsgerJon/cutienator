@@ -120,7 +120,8 @@ class QFileSystemWatcher(QObject):
     #  QString QFileSystemWatcher::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QFileSystemWatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,7 +250,8 @@ class QFileSystemWatcher(QObject):
     #  QFileSystemWatcher::QFileSystemWatcher(QObject *parent)
     self._noteCreation(QFileSystemWatcher, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QFileSystemWatcherC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QStringList)
   @overload(QStringList, QObject)
@@ -284,7 +286,8 @@ class QFileSystemWatcher(QObject):
     self._noteCreation(QFileSystemWatcher, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QFileSystemWatcherC1ERK5QListI7QStringEP7QObject',
-        self._valueOf(paths), self._addressOf(parent, 'QObject')))
+        self._valueOf(paths), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -165,7 +165,8 @@ class QDragLeaveEvent(QEvent):
     """
     #  QDragLeaveEvent::QDragLeaveEvent(const QDragLeaveEvent &a0)
     self._noteCreation(QDragLeaveEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QDragLeaveEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN15QDragLeaveEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -178,7 +179,8 @@ class QDragLeaveEvent(QEvent):
     """
     #  QDragLeaveEvent::QDragLeaveEvent()
     self._noteCreation(QDragLeaveEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QDragLeaveEventC1Ev'))
+        'QtGui', 'ritual_ZN15QDragLeaveEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

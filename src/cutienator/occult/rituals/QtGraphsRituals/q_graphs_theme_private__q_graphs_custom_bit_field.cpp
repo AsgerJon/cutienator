@@ -260,3 +260,14 @@ void ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisZLabelFontCust
     bool value) {
   self->axisZLabelFontCustom = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QGraphsThemePrivate::QGraphsCustomBitField::~QGraphsCustomBitField()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldD1Ev(
+    QGraphsThemePrivate::QGraphsCustomBitField *self) {
+  delete self;
+}

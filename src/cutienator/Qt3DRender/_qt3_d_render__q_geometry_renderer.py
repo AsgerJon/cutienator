@@ -163,7 +163,8 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender17QGeometryRenderer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -726,7 +727,8 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
     self._noteCreation(QGeometryRenderer, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender17QGeometryRendererC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QGeometryRendererPrivate'])
   @overload(WAIT['Qt3DRender.QGeometryRendererPrivate'], Qt3DCore.QNode)
@@ -761,8 +763,9 @@ class QGeometryRenderer(Qt3DCore.QBoundingVolume):
     self._noteCreation(QGeometryRenderer, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender17QGeometryRendererC1ERNS_24QGeometryRenderer'
-        'PrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'PrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

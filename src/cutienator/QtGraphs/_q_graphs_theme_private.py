@@ -673,7 +673,8 @@ class QGraphsThemePrivate(QObjectPrivate):
           QGraphsThemePrivate.QGraphsCustomBitField,
           lambda: Rituals.callFrom(
               'QtGraphs',
-              'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1Ev'))
+              'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -704,7 +705,9 @@ class QGraphsThemePrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2402,7 +2405,8 @@ class QGraphsThemePrivate(QObjectPrivate):
     """
     #  QGraphsThemePrivate::QGraphsThemePrivate()
     self._noteCreation(QGraphsThemePrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN19QGraphsThemePrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN19QGraphsThemePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

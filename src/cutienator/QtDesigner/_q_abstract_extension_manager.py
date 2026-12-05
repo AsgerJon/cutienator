@@ -191,7 +191,8 @@ class QAbstractExtensionManager(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractExtensionManager::QAbstractExtensionManager()
     self._noteCreation(QAbstractExtensionManager, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN25QAbstractExtensionManagerC1Ev'))
+        'QtDesigner', 'ritual_ZN25QAbstractExtensionManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

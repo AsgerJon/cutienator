@@ -42,8 +42,22 @@ class QConfFile(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'ParsedSettingsMap QConfFile::mergedKeyMap() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'ParsedSettingsMap QConfFile::mergedKeyMap() const': gives a map of
+    'QMap<QSettingsKey, QVariant>', whose class has no rituals of that map,
+    so its cute class makes no kind of map of it.
+  - Qt's 'reads the data member UnparsedSettingsMap
+    QConfFile::unparsedIniSections': a map of 'QMap<QSettingsKey,
+    QByteArray>', whose class has no rituals of that map, so its cute class
+    makes no kind of map of it.
+  - Qt's 'reads the data member ParsedSettingsMap QConfFile::originalKeys': a
+    map of 'QMap<QSettingsKey, QVariant>', whose class has no rituals of that
+    map, so its cute class makes no kind of map of it.
+  - Qt's 'reads the data member ParsedSettingsMap QConfFile::addedKeys': a
+    map of 'QMap<QSettingsKey, QVariant>', whose class has no rituals of that
+    map, so its cute class makes no kind of map of it.
+  - Qt's 'reads the data member ParsedSettingsMap QConfFile::removedKeys': a
+    map of 'QMap<QSettingsKey, QVariant>', whose class has no rituals of that
+    map, so its cute class makes no kind of map of it.
 
   What has no ritual
   ------------------
@@ -314,19 +328,21 @@ class QConfFile(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def mergedKeyMap(*__, **_) -> Never:
     """
-    Qt's 'ParsedSettingsMap QConfFile::mergedKeyMap() const': gives a type
-    Python has no way to take yet.
+    Qt's 'ParsedSettingsMap QConfFile::mergedKeyMap() const': gives a map of
+    'QMap<QSettingsKey, QVariant>', whose class has no rituals of that map,
+    so its cute class makes no kind of map of it.
     """
     raise NotImplementedError(
         "'QConfFile.mergedKeyMap' has no cute function yet. Qt's "
-        "'ParsedSettingsMap QConfFile::mergedKeyMap() const': gives a type "
-        "Python has no way to take yet.")
+        "'ParsedSettingsMap QConfFile::mergedKeyMap() const': gives a map "
+        "of 'QMap<QSettingsKey, QVariant>', whose class has no rituals of "
+        "that map, so its cute class makes no kind of map of it.")
 
 
 #  Qt's 'QList<QConfFile *>': the list of QConfFile, which 'QList[QConfFile]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QConfFile.
-QList.createKind(
+QList.createSpecialization(
     QConfFile, 'address',
     make='ritual_list_make_QConfFile_ptr',
     add='ritual_list_add_QConfFile_ptr',

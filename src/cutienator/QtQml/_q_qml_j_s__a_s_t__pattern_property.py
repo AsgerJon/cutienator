@@ -301,8 +301,9 @@ class PatternProperty(QQmlJS.AST.PatternElement):
     self._noteCreation(PatternProperty, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15PatternPropertyC1EPNS0_12PropertyNameE11QStr'
-        'ingViewPNS0_14ExpressionNodeE', self._addressOf(pool),
-        self._addressOf(name), n, self._addressOf(i)))
+        'ingViewPNS0_14ExpressionNodeE',
+        self._addressOf(pool), self._addressOf(name), n, self._addressOf(i),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PropertyName'],
@@ -407,8 +408,10 @@ class PatternProperty(QQmlJS.AST.PatternElement):
     self._noteCreation(PatternProperty, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15PatternPropertyC1EPNS0_12PropertyNameEPNS0_7'
-        'PatternEPNS0_14ExpressionNodeE', self._addressOf(pool),
-        self._addressOf(name), self._addressOf(pattern), self._addressOf(i)))
+        'PatternEPNS0_14ExpressionNodeE',
+        self._addressOf(pool), self._addressOf(name),
+        self._addressOf(pattern), self._addressOf(i),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

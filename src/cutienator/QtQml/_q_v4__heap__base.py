@@ -105,7 +105,8 @@ class Base(CuteMixin, metaclass=MetaCute):
     #  void QV4::Heap::Base::markObjects(Base *a0, MarkStack *a1)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap4Base11markObjectsEPS1_PNS_9MarkStackE',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1))
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(a1),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

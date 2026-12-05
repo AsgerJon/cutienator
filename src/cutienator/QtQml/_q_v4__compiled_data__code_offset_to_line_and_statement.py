@@ -137,7 +137,8 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         CodeOffsetToLineAndStatement, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1Ev'))
+            'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: CodeOffsetToLineAndStatement) -> None:
@@ -165,8 +166,10 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         CodeOffsetToLineAndStatement, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1ERKS'
-            '1_', self._valueOf(other)))
+            'ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1ERK'
+            'S1_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,7 +197,7 @@ class CodeOffsetToLineAndStatement(CuteMixin, metaclass=MetaCute):
 #  'QList[CodeOffsetToLineAndStatement]' gives. It is made here, so that
 #  there is one as soon as there can be a
 #  QV4::CompiledData::CodeOffsetToLineAndStatement.
-QList.createKind(
+QList.createSpecialization(
     CodeOffsetToLineAndStatement, 'value',
     make='ritual_list_make_QV4__CompiledData__CodeOffsetToLineAndStatement',
     add='ritual_list_add_QV4__CompiledData__CodeOffsetToLineAndStatement',

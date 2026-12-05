@@ -522,7 +522,8 @@ class QObjectPrivate(QObjectData):
       """
       #  QObjectPrivate::Connection::Connection()
       self._noteCreation(QObjectPrivate.Connection, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN14QObjectPrivate10ConnectionC1Ev'))
+          'QtCore', 'ritual_ZN14QObjectPrivate10ConnectionC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QObjectPrivate.Connection) -> None:
@@ -545,7 +546,8 @@ class QObjectPrivate(QObjectData):
       #      QObjectPrivate::Connection &other)
       self._noteCreation(QObjectPrivate.Connection, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN14QObjectPrivate10ConnectionC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -777,7 +779,8 @@ class QObjectPrivate(QObjectData):
       #  QObjectPrivate::ConnectionData::ConnectionData()
       self._noteCreation(
           QObjectPrivate.ConnectionData, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN14QObjectPrivate14ConnectionDataC1Ev'))
+              'QtCore', 'ritual_ZN14QObjectPrivate14ConnectionDataC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1015,7 +1018,8 @@ class QObjectPrivate(QObjectData):
       #  QObjectPrivate::ConnectionList::ConnectionList()
       self._noteCreation(
           QObjectPrivate.ConnectionList, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN14QObjectPrivate14ConnectionListC1Ev'))
+              'QtCore', 'ritual_ZN14QObjectPrivate14ConnectionListC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QObjectPrivate.ConnectionList) -> None:
@@ -1040,7 +1044,8 @@ class QObjectPrivate(QObjectData):
       self._noteCreation(
           QObjectPrivate.ConnectionList, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN14QObjectPrivate14ConnectionListC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1176,7 +1181,8 @@ class QObjectPrivate(QObjectData):
       self._noteCreation(
           QObjectPrivate.ConnectionOrSignalVector, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1Ev'))
+              'ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1206,7 +1212,8 @@ class QObjectPrivate(QObjectData):
           QObjectPrivate.ConnectionOrSignalVector, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN14QObjectPrivate24ConnectionOrSignalVectorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1296,7 +1303,8 @@ class QObjectPrivate(QObjectData):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN14QObjectPrivate9ExtraData30_qt_property_objectName_off'
-          'setEv')
+          'setEv',
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1511,7 +1519,8 @@ class QObjectPrivate(QObjectData):
       #  QObjectPrivate::ExtraData::ExtraData(QObjectPrivate *ptr)
       self._noteCreation(QObjectPrivate.ExtraData, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN14QObjectPrivate9ExtraDataC1EPS_',
-          self._addressOf(ptr, 'QObjectPrivate')))
+          self._addressOf(ptr, 'QObjectPrivate'),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QObjectPrivate.ExtraData) -> None:
@@ -1534,7 +1543,8 @@ class QObjectPrivate(QObjectData):
       #      &other)
       self._noteCreation(QObjectPrivate.ExtraData, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN14QObjectPrivate9ExtraDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1808,7 +1818,8 @@ class QObjectPrivate(QObjectData):
       #  QObjectPrivate::Sender::Sender(const QObjectPrivate::Sender &other)
       self._noteCreation(QObjectPrivate.Sender, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN14QObjectPrivate6SenderC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2007,7 +2018,8 @@ class QObjectPrivate(QObjectData):
       #  QObjectPrivate::SignalVector::SignalVector()
       self._noteCreation(
           QObjectPrivate.SignalVector, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN14QObjectPrivate12SignalVectorC1Ev'))
+              'QtCore', 'ritual_ZN14QObjectPrivate12SignalVectorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QObjectPrivate.SignalVector) -> None:
@@ -2032,7 +2044,8 @@ class QObjectPrivate(QObjectData):
       self._noteCreation(
           QObjectPrivate.SignalVector, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN14QObjectPrivate12SignalVectorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2236,7 +2249,8 @@ class QObjectPrivate(QObjectData):
       #  QObjectPrivate::TaggedSignalVector::TaggedSignalVector()
       self._noteCreation(
           QObjectPrivate.TaggedSignalVector, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN14QObjectPrivate18TaggedSignalVectorC1Ev'))
+              'QtCore', 'ritual_ZN14QObjectPrivate18TaggedSignalVectorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QObjectPrivate.TaggedSignalVector) -> None:
@@ -2262,7 +2276,8 @@ class QObjectPrivate(QObjectData):
           QObjectPrivate.TaggedSignalVector, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN14QObjectPrivate18TaggedSignalVectorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2314,7 +2329,8 @@ class QObjectPrivate(QObjectData):
     #  QObjectPrivate *QObjectPrivate::get(QObject *o)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QObjectPrivate3getEP7QObject',
-        CuteMixin._addressOf(o, 'QObject'))
+        CuteMixin._addressOf(o, 'QObject'),
+    )
     return QObjectPrivate._cuteAt(address)
 
   @staticmethod
@@ -2337,7 +2353,8 @@ class QObjectPrivate(QObjectData):
     #  void QObjectPrivate::deleteInOwnThread(QObject *object)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN14QObjectPrivate17deleteInOwnThreadEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(
@@ -2465,7 +2482,8 @@ class QObjectPrivate(QObjectData):
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
         CuteMixin._addressOf(receiver, 'QObject'), slot[0],
         CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'), type,
-        types[0], CuteMixin._addressOf(senderMetaObject, 'QMetaObject'))
+        types[0], CuteMixin._addressOf(senderMetaObject, 'QMetaObject'),
+    )
     return QMetaObject.Connection._cuteOwning(address)
 
   @staticmethod
@@ -2523,7 +2541,8 @@ class QObjectPrivate(QObjectData):
         'jectBaseEN2Qt14ConnectionTypeE',
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
         CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-        type.value)
+        type.value,
+    )
     return QMetaObject.Connection._cuteOwning(address)
 
   @staticmethod
@@ -2599,7 +2618,8 @@ class QObjectPrivate(QObjectData):
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
         CuteMixin._addressOf(receiver, 'QObject'),
         CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
-        type.value)
+        type.value,
+    )
     return QMetaObject.Connection._cuteOwning(address)
 
   @staticmethod
@@ -2638,7 +2658,8 @@ class QObjectPrivate(QObjectData):
     slot = CuteMixin._memoryOf(slot, ctypes.c_void_p, True)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN14QObjectPrivate10disconnectEPK7QObjectiPPv',
-        CuteMixin._addressOf(sender, 'QObject'), signal_index, slot[0])
+        CuteMixin._addressOf(sender, 'QObject'), signal_index, slot[0],
+    )
 
   @staticmethod
   @overload(QObject, int, QObject, object)
@@ -2684,7 +2705,8 @@ class QObjectPrivate(QObjectData):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN14QObjectPrivate10disconnectEPK7QObjectiS2_PPv',
         CuteMixin._addressOf(sender, 'QObject'), signal_index,
-        CuteMixin._addressOf(receiver, 'QObject'), slot[0])
+        CuteMixin._addressOf(receiver, 'QObject'), slot[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3047,7 +3069,8 @@ class QObjectPrivate(QObjectData):
     #      version)
     self._noteCreation(QObjectPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QObjectPrivateC1E16QtPrivate_6_12_0',
-        version.value))
+        version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

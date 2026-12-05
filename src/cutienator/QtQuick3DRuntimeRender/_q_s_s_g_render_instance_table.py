@@ -613,7 +613,8 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
     """
     #  QSSGRenderInstanceTable::QSSGRenderInstanceTable()
     self._noteCreation(QSSGRenderInstanceTable, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN23QSSGRenderInstanceTableC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN23QSSGRenderInstanceTableC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

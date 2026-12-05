@@ -136,7 +136,8 @@ class QQmlDelegateModelGroup(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN22QQmlDelegateModelGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +333,8 @@ class QQmlDelegateModelGroup(QObject):
     #  QQmlDelegateModelGroup::QQmlDelegateModelGroup(QObject *parent)
     self._noteCreation(QQmlDelegateModelGroup, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN22QQmlDelegateModelGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, QQmlDelegateModel, int)
   @overload(str, NoneType, int)
@@ -378,8 +380,10 @@ class QQmlDelegateModelGroup(QObject):
     self._noteCreation(QQmlDelegateModelGroup, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN22QQmlDelegateModelGroupC1ERK7QStringP17QQmlDelegateModel'
-        'iP7QObject', name, self._addressOf(model), compositorType,
-        self._addressOf(parent, 'QObject')))
+        'iP7QObject',
+        name, self._addressOf(model), compositorType, self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

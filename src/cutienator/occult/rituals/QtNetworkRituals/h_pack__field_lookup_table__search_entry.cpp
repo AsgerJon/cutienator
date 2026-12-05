@@ -209,3 +209,18 @@ void ritual_set_5HPack16FieldLookupTable11SearchEntry5table(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+
+//  HPack::FieldLookupTable::SearchEntry::~SearchEntry()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN5HPack16FieldLookupTable11SearchEntryD1Ev(
+    HPack::FieldLookupTable::SearchEntry *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(http)

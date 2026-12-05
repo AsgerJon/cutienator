@@ -300,7 +300,8 @@ class QPdfOutputIntent(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfOutputIntent::QPdfOutputIntent()
     self._noteCreation(QPdfOutputIntent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QPdfOutputIntentC1Ev'))
+        'QtGui', 'ritual_ZN16QPdfOutputIntentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPdfOutputIntent) -> None:
@@ -320,7 +321,8 @@ class QPdfOutputIntent(CuteMixin, metaclass=MetaCute):
     """
     #  QPdfOutputIntent::QPdfOutputIntent(const QPdfOutputIntent &other)
     self._noteCreation(QPdfOutputIntent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QPdfOutputIntentC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QPdfOutputIntentC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

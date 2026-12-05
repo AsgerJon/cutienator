@@ -242,3 +242,26 @@ void ritual_set_13QNativeIpcKey3key(
 }
 
 #endif  // QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)
+
+//  reads the data member TypeAndFlags QNativeIpcKey::typeAndFlags
+extern "C" Q_DECL_EXPORT
+QNativeIpcKey::TypeAndFlags *ritual_get_13QNativeIpcKey12typeAndFlags(
+    QNativeIpcKey *self) {
+  return &self->typeAndFlags;
+}
+
+//  writes the data member TypeAndFlags QNativeIpcKey::typeAndFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QNativeIpcKey12typeAndFlags(
+    QNativeIpcKey *self,
+    const QNativeIpcKey::TypeAndFlags *value) {
+  self->typeAndFlags = *value;
+}
+
+#endif  // QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)

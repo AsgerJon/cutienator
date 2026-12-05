@@ -19,7 +19,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QMultiHash, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -150,7 +150,7 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
   #  QQuick3DXrInputAction::Action, which 'QList[Action]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQuick3DXrInputAction::Action.
-  QList.createKind(
+  QList.createSpecialization(
       Action, 'enum',
       make='ritual_list_make_QQuick3DXrInputAction__Action',
       add='ritual_list_add_QQuick3DXrInputAction__Action',
@@ -766,3 +766,35 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
         "'QQuick3DXrInputAction::valueChanged()', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
+
+
+#  Qt's 'QMultiHash<quint32, QQuick3DXrInputAction *>', which
+#  'QMultiHash['quint32', QQuick3DXrInputAction]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+QMultiHash.createSpecialization(
+    'quint32', QQuick3DXrInputAction, 'address',
+    make='ritual_map_make_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+    put='ritual_map_put_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+    size='ritual_map_size_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+    key='ritual_map_key_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+    value='ritual_map_value_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+    has='ritual_map_has_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+    get='ritual_map_get_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+    drop='ritual_map_drop_QMultiHash_quint32_QQuick3DXrInputAction_ptr',
+)
+
+
+#  Qt's 'QMultiHash<QString, QQuick3DXrInputAction *>', which
+#  'QMultiHash[str, QQuick3DXrInputAction]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+QMultiHash.createSpecialization(
+    str, QQuick3DXrInputAction, 'address',
+    make='ritual_map_make_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+    put='ritual_map_put_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+    size='ritual_map_size_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+    key='ritual_map_key_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+    value='ritual_map_value_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+    has='ritual_map_has_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+    get='ritual_map_get_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+    drop='ritual_map_drop_QMultiHash_QString_QQuick3DXrInputAction_ptr',
+)

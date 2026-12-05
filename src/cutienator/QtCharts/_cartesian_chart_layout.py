@@ -245,7 +245,8 @@ class CartesianChartLayout(AbstractChartLayout):
     #  CartesianChartLayout::CartesianChartLayout(ChartPresenter *presenter)
     self._noteCreation(CartesianChartLayout, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN20CartesianChartLayoutC1EP14ChartPresenter',
-        self._addressOf(presenter)))
+        self._addressOf(presenter),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

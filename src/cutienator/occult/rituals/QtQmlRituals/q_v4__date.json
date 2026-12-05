@@ -28,6 +28,9 @@
     "ritual_get_3QV44Date7storage": ["unsigned long long", "address"],
     "ritual_set_3QV44Date7storage": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_ZN3QV44Date4initE5QTimePNS_15ExecutionEngineE": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

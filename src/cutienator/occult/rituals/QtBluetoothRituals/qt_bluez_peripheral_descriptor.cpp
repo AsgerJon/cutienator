@@ -219,3 +219,81 @@ void ritual_set_27QtBluezPeripheralDescriptor22m_characteristicHandle(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(bluez)
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>:
+//      QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>()
+extern "C" Q_DECL_EXPORT
+QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *ritual_map_make_QMap_quint16_QtBluezPeripheralDescriptor_ptr() {
+  return new QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>();
+}
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_quint16_QtBluezPeripheralDescriptor_ptr(
+    QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *self,
+    QLowEnergyHandle key,
+    QtBluezPeripheralDescriptor *value) {
+  self->insert(key, value);
+}
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_quint16_QtBluezPeripheralDescriptor_ptr(
+    const QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *self) {
+  return self->size();
+}
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_map_key_QMap_quint16_QtBluezPeripheralDescriptor_ptr(
+    const QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>: the value at a
+//      place
+extern "C" Q_DECL_EXPORT
+QtBluezPeripheralDescriptor *ritual_map_value_QMap_quint16_QtBluezPeripheralDescriptor_ptr(
+    const QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_quint16_QtBluezPeripheralDescriptor_ptr(
+    const QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *self,
+    QLowEnergyHandle key) {
+  return self->contains(key);
+}
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>: value(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+QtBluezPeripheralDescriptor *ritual_map_get_QMap_quint16_QtBluezPeripheralDescriptor_ptr(
+    const QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *self,
+    QLowEnergyHandle key) {
+  return self->value(key);
+}
+
+//  QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_quint16_QtBluezPeripheralDescriptor_ptr(
+    QMap<QLowEnergyHandle, QtBluezPeripheralDescriptor *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(bluez)

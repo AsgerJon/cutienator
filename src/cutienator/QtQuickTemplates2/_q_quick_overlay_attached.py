@@ -130,7 +130,8 @@ class QQuickOverlayAttached(QObject):
     #  QString QQuickOverlayAttached::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickOverlayAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,7 +323,8 @@ class QQuickOverlayAttached(QObject):
     #  QQuickOverlayAttached::QQuickOverlayAttached(QObject *parent)
     self._noteCreation(QQuickOverlayAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickOverlayAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

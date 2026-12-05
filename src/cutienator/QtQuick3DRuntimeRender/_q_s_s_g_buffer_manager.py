@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QList
 from ..QtGui import QRhiTexture
 from ..QtQuick3DUtils import QSSGMesh
 
@@ -72,21 +73,22 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGBufferManager that has a ritual and that Python
-  can call so far, 40 names in all: 'setRenderContextInterface',
+  can call so far, 41 names in all: 'setRenderContextInterface',
   'releaseCachedResources', 'releaseResourcesForLayer', 'loadRenderImage',
   'loadTextureData', 'loadLightmap', 'loadSkinmap', 'getMeshForPicking',
   'getModelBounds', 'loadMesh', 'loadLightmapMesh',
   'cleanupUnreferencedBuffers', 'resetUsageCounters', 'releaseGeometry',
   'releaseTextureData', 'releaseExtensionResult', 'releaseUserRenderPass',
   'commitBufferResourceUpdates', 'processResourceLoader', 'loadMeshData',
-  'registerExtensionResult', 'toRhiFormat', 'unregisterMeshData',
-  'runtimeMeshSourceName', 'primitivePath', 'meshUpdateMutex',
-  'increaseMemoryStat', 'decreaseMemoryStat', 'setLightmapSource',
-  'setCurrentlyLightmapBaking', 'clear', 'meshBufferUpdateBatch',
-  'loadPrimitive', 'setRhiTexture', 'loadRenderMesh', 'createRenderMesh',
-  'createEnvironmentMap', 'releaseMesh', 'releaseImage', 'validateLightmap'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QSSGBufferManager that Python can read are attributes, 10 in all:
+  'registerExtensionResult', 'toRhiFormat', 'registerMeshData',
+  'unregisterMeshData', 'runtimeMeshSourceName', 'primitivePath',
+  'meshUpdateMutex', 'increaseMemoryStat', 'decreaseMemoryStat',
+  'setLightmapSource', 'setCurrentlyLightmapBaking', 'clear',
+  'meshBufferUpdateBatch', 'loadPrimitive', 'setRhiTexture',
+  'loadRenderMesh', 'createRenderMesh', 'createEnvironmentMap',
+  'releaseMesh', 'releaseImage', 'validateLightmap'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGBufferManager that Python can read are attributes, 10 in all:
   'm_contextInterface', 'meshBufferUpdates', 'frameCleanupIndex',
   'frameResetIndex', 'currentLayer', 'stats', 'lightmapSource',
   'lightmapFileValid', 'lightmapSourceDirty', 'currentlyLightmapBaking'; see
@@ -105,9 +107,6 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     type Python has no way to take yet.
   - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const
     QSSGMesh::Mesh &mesh)': gives a type Python has no way to take yet.
-  - Qt's 'void QSSGBufferManager::registerMeshData(const QString &assetId,
-    const QVector<QSSGMesh::Mesh> &meshData)': names
-    'QVector<QSSGMesh::Mesh>', which has no cute class yet.
   - Qt's 'const QHash<ImageCacheKey, ImageData>
     &QSSGBufferManager::getImageMap() const': gives
     'QHash<QSSGBufferManager::ImageCacheKey, QSSGBufferManager::ImageData>',
@@ -149,9 +148,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QSSGBufferManager.
   - Each name of Qt's QSSGBufferManager that has no cute function yet,
     'getCustomMeshMap', 'getCustomTextureMap', 'getImageMap', 'getMeshMap',
-    'getSGImageMap', 'loadMeshBVH', 'registerMeshData',
-    'registerUserRenderPassManager', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getSGImageMap', 'loadMeshBVH', 'registerUserRenderPassManager', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGBufferManager, each a class in here as in
@@ -386,7 +384,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1Ev'))
+              'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.CustomImageCacheKey) -> None:
@@ -412,7 +411,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
           QSSGBufferManager.CustomImageCacheKey, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN17QSSGBufferManager19CustomImageCacheKeyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,7 +660,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGBufferManager.ImageCacheKey, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1Ev'))
+              'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.ImageCacheKey) -> None:
@@ -686,7 +687,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
           QSSGBufferManager.ImageCacheKey, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN17QSSGBufferManager13ImageCacheKeyC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,8 +725,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QSSGBufferManager::ImageData yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QSSGBufferManager::ImageData that Python can read are attributes, 2 in
-    all: 'renderImageTexture', 'version'; see the section 'NAMESPACE'.
+    QSSGBufferManager::ImageData that Python can read are attributes, 3 in
+    all: 'renderImageTexture', 'usageCounts', 'version'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -776,6 +779,7 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     renderImageTexture = Field()
+    usageCounts = Field()
     version = Field()
 
     #  Virtual Variables
@@ -800,6 +804,23 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       )
       from . import QSSGRenderImageTexture
       return QSSGRenderImageTexture._cuteInside(address, self)
+
+    @usageCounts.GET
+    def _getUsageCounts(self) -> QHash[QSSGRenderLayer, 'quint32']:
+      """
+      Reads Qt's data member 'QHash<QSSGRenderLayer *, uint32_t>
+      QSSGBufferManager::ImageData::usageCounts' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGBufferManager::ImageData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QHash<QSSGRenderLayer *, uint32_t>
+      #      QSSGBufferManager::ImageData::usageCounts
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager9ImageData11usageCounts',
+      )
+      from . import QSSGRenderLayer
+      return QHash[QSSGRenderLayer, 'quint32']._cuteInside(address, self)
 
     @version.GET
     def _getVersion(self) -> int:
@@ -831,6 +852,29 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       #      QSSGBufferManager::ImageData::renderImageTexture
       self.uglySide.call(
           'ritual_set_17QSSGBufferManager9ImageData18renderImageTexture',
+          self._valueOf(value),
+      )
+
+    @usageCounts.SET
+    def _setUsageCounts(
+        self,
+        value: QHash[QSSGRenderLayer, 'quint32'],
+    ) -> None:
+      """
+      Writes Qt's data member 'QHash<QSSGRenderLayer *, uint32_t>
+      QSSGBufferManager::ImageData::usageCounts'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSSGRenderLayer
+      if isinstance(value, (list, tuple)):
+        value = QHash[QSSGRenderLayer, 'quint32'](value)
+      if not isinstance(value, QHash[QSSGRenderLayer, 'quint32']):
+        raise TypeException(
+            'usageCounts', value, QHash[QSSGRenderLayer, 'quint32'])
+      #  writes the data member QHash<QSSGRenderLayer *, uint32_t>
+      #      QSSGBufferManager::ImageData::usageCounts
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager9ImageData11usageCounts',
           self._valueOf(value),
       )
 
@@ -887,7 +931,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGBufferManager.ImageData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN17QSSGBufferManager9ImageDataC1Ev'))
+              'ritual_ZN17QSSGBufferManager9ImageDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.ImageData) -> None:
@@ -913,7 +958,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
           QSSGBufferManager.ImageData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN17QSSGBufferManager9ImageDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1109,7 +1155,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGBufferManager.MemoryStats, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN17QSSGBufferManager11MemoryStatsC1Ev'))
+              'ritual_ZN17QSSGBufferManager11MemoryStatsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.MemoryStats) -> None:
@@ -1135,7 +1182,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
           QSSGBufferManager.MemoryStats, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN17QSSGBufferManager11MemoryStatsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1172,8 +1220,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QSSGBufferManager::MeshData yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QSSGBufferManager::MeshData that Python can read are attributes, 3 in
-    all: 'mesh', 'generationId', 'options'; see the section 'NAMESPACE'.
+    QSSGBufferManager::MeshData that Python can read are attributes, 4 in
+    all: 'mesh', 'usageCounts', 'generationId', 'options'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1225,6 +1274,7 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
     mesh = Field()
+    usageCounts = Field()
     generationId = Field()
     options = Field()
 
@@ -1247,6 +1297,23 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       )
       from . import QSSGRenderMesh
       return QSSGRenderMesh._cuteAt(address)
+
+    @usageCounts.GET
+    def _getUsageCounts(self) -> QHash[QSSGRenderLayer, 'quint32']:
+      """
+      Reads Qt's data member 'QHash<QSSGRenderLayer *, uint32_t>
+      QSSGBufferManager::MeshData::usageCounts' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QSSGBufferManager::MeshData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QHash<QSSGRenderLayer *, uint32_t>
+      #      QSSGBufferManager::MeshData::usageCounts
+      address = self.uglySide.call(
+          'ritual_get_17QSSGBufferManager8MeshData11usageCounts',
+      )
+      from . import QSSGRenderLayer
+      return QHash[QSSGRenderLayer, 'quint32']._cuteInside(address, self)
 
     @generationId.GET
     def _getGenerationId(self) -> int:
@@ -1296,6 +1363,29 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_set_17QSSGBufferManager8MeshData4mesh',
           self._addressOf(value),
+      )
+
+    @usageCounts.SET
+    def _setUsageCounts(
+        self,
+        value: QHash[QSSGRenderLayer, 'quint32'],
+    ) -> None:
+      """
+      Writes Qt's data member 'QHash<QSSGRenderLayer *, uint32_t>
+      QSSGBufferManager::MeshData::usageCounts'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSSGRenderLayer
+      if isinstance(value, (list, tuple)):
+        value = QHash[QSSGRenderLayer, 'quint32'](value)
+      if not isinstance(value, QHash[QSSGRenderLayer, 'quint32']):
+        raise TypeException(
+            'usageCounts', value, QHash[QSSGRenderLayer, 'quint32'])
+      #  writes the data member QHash<QSSGRenderLayer *, uint32_t>
+      #      QSSGBufferManager::MeshData::usageCounts
+      self.uglySide.call(
+          'ritual_set_17QSSGBufferManager8MeshData11usageCounts',
+          self._valueOf(value),
       )
 
     @generationId.SET
@@ -1368,7 +1458,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSSGBufferManager.MeshData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN17QSSGBufferManager8MeshDataC1Ev'))
+              'ritual_ZN17QSSGBufferManager8MeshDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGBufferManager.MeshData) -> None:
@@ -1393,7 +1484,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
           QSSGBufferManager.MeshData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN17QSSGBufferManager8MeshDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1447,7 +1539,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager12loadMeshDataERK14QSSGRenderPath',
-        CuteMixin._valueOf(inSourcePath))
+        CuteMixin._valueOf(inSourcePath),
+    )
     return QSSGMesh.Mesh._cuteOwning(address)
 
   @overload(QSSGRenderGeometry)
@@ -1513,7 +1606,39 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     return QRhiTexture.Format(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager11toRhiFormatE23QSSGRenderTextureForma'
-        't', CuteMixin._valueOf(format)))
+        't',
+        CuteMixin._valueOf(format),
+    ))
+
+  @staticmethod
+  @overload(str, QList[WAIT['QSSGMesh.Mesh']])
+  def registerMeshData(assetId: str, meshData: QList[QSSGMesh.Mesh]) -> None:
+    """
+    Calls Qt's 'void QSSGBufferManager::registerMeshData(const QString
+    &assetId, const QVector<QSSGMesh::Mesh> &meshData)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbuffermanager.html#registerMeshData
+
+    Parameters
+    ----------
+
+    assetId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    meshData : QList[QSSGMesh.Mesh]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSSGBufferManager::registerMeshData(const QString &assetId, const
+    #      QVector<QSSGMesh::Mesh> &meshData)
+    Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN17QSSGBufferManager16registerMeshDataERK7QStringRK5QListI'
+        'N8QSSGMesh4MeshEE',
+        assetId, CuteMixin._valueOf(meshData),
+    )
 
   @staticmethod
   @overload(str)
@@ -1535,7 +1660,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager18unregisterMeshDataERK7QString',
-        assetId)
+        assetId,
+    )
 
   @staticmethod
   @overload(str, int)
@@ -1567,7 +1693,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager21runtimeMeshSourceNameERK7QStringx',
-        assetId, meshId)
+        assetId, meshId,
+    )
 
   @staticmethod
   @overload(str)
@@ -1594,7 +1721,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     #  QString QSSGBufferManager::primitivePath(const QString &primitive)
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN17QSSGBufferManager13primitivePathERK7QString', primitive)
+        'ritual_ZN17QSSGBufferManager13primitivePathERK7QString',
+        primitive,
+    )
 
   @staticmethod
   @overload(str)
@@ -1623,7 +1752,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN17QSSGBufferManager13loadPrimitiveERK7QString',
-        inRelativePath)
+        inRelativePath,
+    )
     return QSSGMesh.Mesh._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2125,7 +2255,8 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBufferManager::QSSGBufferManager()
     self._noteCreation(QSSGBufferManager, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGBufferManagerC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN17QSSGBufferManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3177,19 +3308,6 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
         "'std::unique_ptr<QSSGMeshBVH> QSSGBufferManager::loadMeshBVH(const "
         "QSSGMesh::Mesh &mesh)': gives a type Python has no way to take yet."
     )
-
-  @staticmethod
-  def registerMeshData(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGBufferManager::registerMeshData(const QString &assetId,
-    const QVector<QSSGMesh::Mesh> &meshData)': names
-    'QVector<QSSGMesh::Mesh>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGBufferManager.registerMeshData' has no cute function yet. "
-        "Qt's 'void QSSGBufferManager::registerMeshData(const QString "
-        "&assetId, const QVector<QSSGMesh::Mesh> &meshData)': names "
-        "'QVector<QSSGMesh::Mesh>', which has no cute class yet.")
 
   @staticmethod
   def registerUserRenderPassManager(*__, **_) -> Never:

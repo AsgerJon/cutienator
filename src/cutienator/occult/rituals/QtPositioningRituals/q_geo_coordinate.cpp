@@ -296,3 +296,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoCoordinate(QList<QGeoCoordinate> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QList<QGeoCoordinate>>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QList<QGeoCoordinate>> *ritual_list_make_QList_QGeoCoordinate() {
+  return new QList<QList<QGeoCoordinate>>();
+}
+
+//  void QList<QList<QGeoCoordinate>>::append(const QList<QGeoCoordinate>
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QList_QGeoCoordinate(
+    QList<QList<QGeoCoordinate>> *self,
+    const QList<QGeoCoordinate> *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QList<QGeoCoordinate>>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QList_QGeoCoordinate(
+    const QList<QList<QGeoCoordinate>> *self) {
+  return self->size();
+}
+
+//  const QList<QGeoCoordinate> &QList<QList<QGeoCoordinate>>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QList<QGeoCoordinate> *ritual_list_at_QList_QGeoCoordinate(
+    const QList<QList<QGeoCoordinate>> *self,
+    long long index) {
+  return new QList<QGeoCoordinate>(self->at(index));
+}
+
+//  QList<QList<QGeoCoordinate>>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QList_QGeoCoordinate(
+    QList<QList<QGeoCoordinate>> *self) {
+  delete self;
+}

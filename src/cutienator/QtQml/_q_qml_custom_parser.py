@@ -401,7 +401,8 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlCustomParser::QQmlCustomParser()
     self._noteCreation(QQmlCustomParser, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlCustomParserC1Ev'))
+        'QtQml', 'ritual_ZN16QQmlCustomParserC1Ev',
+    ))
 
   @overload(Flags)
   def __init__(self, f: Flags) -> None:
@@ -420,8 +421,8 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlCustomParser::QQmlCustomParser(Flags f)
     self._noteCreation(QQmlCustomParser, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlCustomParserC1E6QFlagsINS_4FlagEE',
-        f.value))
+        'QtQml', 'ritual_ZN16QQmlCustomParserC1E6QFlagsINS_4FlagEE', f.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,10 +579,10 @@ class QQmlCustomParser(CuteMixin, metaclass=MetaCute):
         "cute class yet.")
 
 
-#  Qt's 'QHash<int, QQmlCustomParser *>': the QHash from a number to
-#  QQmlCustomParser, which 'QHash[int, QQmlCustomParser]' gives. It is
-#  completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QQmlCustomParser *>', which 'QHash[int,
+#  QQmlCustomParser]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+QHash.createSpecialization(
     int, QQmlCustomParser, 'address',
     make='ritual_map_make_QHash_int_QQmlCustomParser_ptr',
     put='ritual_map_put_QHash_int_QQmlCustomParser_ptr',

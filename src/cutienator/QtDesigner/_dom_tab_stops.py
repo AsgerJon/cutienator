@@ -220,7 +220,8 @@ class DomTabStops(CuteMixin, metaclass=MetaCute):
     """
     #  DomTabStops::DomTabStops()
     self._noteCreation(DomTabStops, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN11DomTabStopsC1Ev'))
+        'QtDesigner', 'ritual_ZN11DomTabStopsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

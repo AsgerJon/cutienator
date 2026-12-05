@@ -685,3 +685,62 @@ void ritual_set_19QDBusMenuConnection19m_watcherRegistered(
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+//  bool QDBusMenuConnection::registerTrayIconMenu(QDBusTrayIcon *item)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN19QDBusMenuConnection20registerTrayIconMenuEP13QDBusTrayIcon(
+    QDBusMenuConnection *self,
+    QDBusTrayIcon *item) {
+  return self->registerTrayIconMenu(item);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+//  void QDBusMenuConnection::unregisterTrayIconMenu(QDBusTrayIcon *item)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDBusMenuConnection22unregisterTrayIconMenuEP13QDBusTrayIcon(
+    QDBusMenuConnection *self,
+    QDBusTrayIcon *item) {
+  self->unregisterTrayIconMenu(item);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+//  bool QDBusMenuConnection::registerTrayIcon(QDBusTrayIcon *item)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN19QDBusMenuConnection16registerTrayIconEP13QDBusTrayIcon(
+    QDBusMenuConnection *self,
+    QDBusTrayIcon *item) {
+  return self->registerTrayIcon(item);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+//  bool QDBusMenuConnection::registerTrayIconWithWatcher(QDBusTrayIcon
+//      *item)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN19QDBusMenuConnection27registerTrayIconWithWatcherEP13QDBusTrayIcon(
+    QDBusMenuConnection *self,
+    QDBusTrayIcon *item) {
+  return self->registerTrayIconWithWatcher(item);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+//  void QDBusMenuConnection::unregisterTrayIcon(QDBusTrayIcon *item)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDBusMenuConnection18unregisterTrayIconEP13QDBusTrayIcon(
+    QDBusMenuConnection *self,
+    QDBusTrayIcon *item) {
+  self->unregisterTrayIcon(item);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

@@ -130,7 +130,8 @@ class QQmlProfilerService(QQmlDebugService):
     #  QString QQmlProfilerService::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN19QQmlProfilerService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,8 +270,9 @@ class QQmlProfilerService(QQmlDebugService):
     #  QQmlProfilerService::QQmlProfilerService(float version, QObject
     #      *parent)
     self._noteCreation(QQmlProfilerService, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN19QQmlProfilerServiceC1EfP7QObject', version,
-        self._addressOf(parent, 'QObject')))
+        'QtQml', 'ritual_ZN19QQmlProfilerServiceC1EfP7QObject',
+        version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -156,6 +156,10 @@
     "ritual_get_16QXYSeriesPrivate13m_colorByData": ["address", "address"],
     "ritual_set_16QXYSeriesPrivate13m_colorByData": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate16m_selectedPoints": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate16m_selectedPoints": [
+      "nothing", "address", "address"
     ]
   }
 }

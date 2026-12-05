@@ -125,7 +125,8 @@ class StateOrTransition(DocumentModel.Node):
     self._noteCreation(StateOrTransition, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN13DocumentModel17StateOrTransitionC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,7 +153,7 @@ class StateOrTransition(DocumentModel.Node):
 #  DocumentModel::StateOrTransition, which 'QList[StateOrTransition]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  DocumentModel::StateOrTransition.
-QList.createKind(
+QList.createSpecialization(
     StateOrTransition, 'address',
     make='ritual_list_make_DocumentModel__StateOrTransition_ptr',
     add='ritual_list_add_DocumentModel__StateOrTransition_ptr',

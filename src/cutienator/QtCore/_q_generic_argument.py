@@ -210,8 +210,8 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
     """
     #  QGenericArgument::QGenericArgument(const QGenericArgument &other)
     self._noteCreation(QGenericArgument, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QGenericArgumentC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QGenericArgumentC1ERKS_', self._valueOf(other),
+    ))
 
   @overload()
   @overload(str)
@@ -249,7 +249,8 @@ class QGenericArgument(CuteMixin, metaclass=MetaCute):
     aData = self._memoryOf(aData, None, False)
     self._noteCreation(QGenericArgument, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN16QGenericArgumentC1EPKcPKv',
-        self._bytesOf(aName), aData[0]))
+        self._bytesOf(aName), aData[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

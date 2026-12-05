@@ -454,7 +454,8 @@ class QSGGuiThreadShaderEffectManager(QObject):
             lambda: Rituals.callFrom(
                 'QtQuick',
                 'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8Var'
-                'iableC1Ev'))
+                'iableC1Ev',
+            ))
 
       @overload(THIS)
       def __init__(
@@ -486,7 +487,9 @@ class QSGGuiThreadShaderEffectManager(QObject):
             lambda: Rituals.callFrom(
                 'QtQuick',
                 'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8Var'
-                'iableC1ERKS1_', self._valueOf(other)))
+                'iableC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,7 +516,7 @@ class QSGGuiThreadShaderEffectManager(QObject):
     #  which 'QList[Variable]' gives. It is made here, so that there is one
     #  as soon as there can be a
     #  QSGGuiThreadShaderEffectManager::ShaderInfo::Variable.
-    QList.createKind(
+    QList.createSpecialization(
         Variable, 'value',
         make='ritual_list_make_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable',
         add='ritual_list_add_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable',
@@ -742,7 +745,8 @@ class QSGGuiThreadShaderEffectManager(QObject):
           QSGGuiThreadShaderEffectManager.ShaderInfo,
           lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1Ev'))
+              'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -773,7 +777,9 @@ class QSGGuiThreadShaderEffectManager(QObject):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -841,7 +847,8 @@ class QSGGuiThreadShaderEffectManager(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN31QSGGuiThreadShaderEffectManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1008,7 +1015,8 @@ class QSGGuiThreadShaderEffectManager(QObject):
     #  QSGGuiThreadShaderEffectManager::QSGGuiThreadShaderEffectManager()
     self._noteCreation(
         QSGGuiThreadShaderEffectManager, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN31QSGGuiThreadShaderEffectManagerC1Ev'))
+            'QtQuick', 'ritual_ZN31QSGGuiThreadShaderEffectManagerC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

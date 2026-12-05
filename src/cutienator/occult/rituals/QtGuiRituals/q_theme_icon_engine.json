@@ -22,6 +22,7 @@
     "ritual_get_16QThemeIconEngine10m_themeKey": ["unsigned int", "address"],
     "ritual_set_16QThemeIconEngine10m_themeKey": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN16QThemeIconEngineD1Ev": ["nothing", "address"]
   }
 }

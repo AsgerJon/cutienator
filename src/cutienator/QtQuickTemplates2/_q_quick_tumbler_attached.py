@@ -123,7 +123,8 @@ class QQuickTumblerAttached(QObject):
     #  QString QQuickTumblerAttached::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickTumblerAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,7 +241,8 @@ class QQuickTumblerAttached(QObject):
     #  QQuickTumblerAttached::QQuickTumblerAttached(QObject *parent)
     self._noteCreation(QQuickTumblerAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickTumblerAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

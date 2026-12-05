@@ -107,6 +107,30 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_nodes": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4loadEP9QIODevice": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter5parseEv": [
+      "bool", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10parseGLTF2Ev": [
+      "bool", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter21processJSONBufferViewERK11QJsonObject": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter19processJSONAccessorERK11QJsonObject": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter15processJSONSkinERK11QJsonObject": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter20processJSONAnimationERK11QJsonObject": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter15processJSONNodeERK11QJsonObject": [
+      "bool", "address", "address"
     ]
   }
 }

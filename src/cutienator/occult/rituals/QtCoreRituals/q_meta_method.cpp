@@ -493,3 +493,21 @@ void ritual_set_11QMetaMethod4mobj(
     const QMetaObject *value) {
   self->mobj = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member Data QMetaMethod::data
+extern "C" Q_DECL_EXPORT
+QMetaMethod::Data *ritual_get_11QMetaMethod4data(QMetaMethod *self) {
+  return &self->data;
+}
+
+//  writes the data member Data QMetaMethod::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QMetaMethod4data(
+    QMetaMethod *self,
+    const QMetaMethod::Data *value) {
+  self->data = *value;
+}

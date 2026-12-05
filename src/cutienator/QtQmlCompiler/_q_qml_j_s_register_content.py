@@ -721,7 +721,8 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     #  bool operator==(QQmlJSRegisterContent a, QQmlJSRegisterContent b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_Zeq21QQmlJSRegisterContentS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -751,7 +752,8 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(QQmlJSRegisterContent a, QQmlJSRegisterContent b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_Zne21QQmlJSRegisterContentS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -778,7 +780,8 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSRegisterContent::QQmlJSRegisterContent()
     self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN21QQmlJSRegisterContentC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN21QQmlJSRegisterContentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSRegisterContent) -> None:
@@ -801,7 +804,8 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     #      QQmlJSRegisterContent &other)
     self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN21QQmlJSRegisterContentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -827,7 +831,8 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN21QQmlJSRegisterContentC1EP28QQmlJSRegisterContentPrivate',
-        dd))
+        dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -958,7 +963,7 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlJSRegisterContent>': the list of QQmlJSRegisterContent,
 #  which 'QList[QQmlJSRegisterContent]' gives. It is made here, so that there
 #  is one as soon as there can be a QQmlJSRegisterContent.
-QList.createKind(
+QList.createSpecialization(
     QQmlJSRegisterContent, 'value',
     make='ritual_list_make_QQmlJSRegisterContent',
     add='ritual_list_add_QQmlJSRegisterContent',
@@ -971,7 +976,7 @@ QList.createKind(
 #  Qt's 'QSet<QQmlJSRegisterContent>': the set of QQmlJSRegisterContent,
 #  which 'QSet[QQmlJSRegisterContent]' gives. It is made here, so that there
 #  is one as soon as there can be a QQmlJSRegisterContent.
-QSet.createKind(
+QSet.createSpecialization(
     QQmlJSRegisterContent, 'value',
     make='ritual_qset_make_QQmlJSRegisterContent',
     add='ritual_qset_add_QQmlJSRegisterContent',
@@ -981,10 +986,10 @@ QSet.createKind(
 )
 
 
-#  Qt's 'QHash<int, QQmlJSRegisterContent>': the QHash from a number to
-#  QQmlJSRegisterContent, which 'QHash[int, QQmlJSRegisterContent]' gives. It
-#  is completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QQmlJSRegisterContent>', which 'QHash[int,
+#  QQmlJSRegisterContent]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
     int, QQmlJSRegisterContent, 'value',
     make='ritual_map_make_QHash_int_QQmlJSRegisterContent',
     put='ritual_map_put_QHash_int_QQmlJSRegisterContent',

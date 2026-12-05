@@ -196,7 +196,8 @@ class ColorData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::ColorData::ColorData()
     self._noteCreation(ColorData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9ColorDataC1Ev'))
+        'QtGui', 'ritual_ZN4QCss9ColorDataC1Ev',
+    ))
 
   @overload(QColor)
   def __init__(self, col: QColor) -> None:
@@ -215,7 +216,8 @@ class ColorData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::ColorData::ColorData(const QColor &col)
     self._noteCreation(ColorData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9ColorDataC1ERK6QColor', self._valueOf(col)))
+        'QtGui', 'ritual_ZN4QCss9ColorDataC1ERK6QColor', self._valueOf(col),
+    ))
 
   @overload(QPalette.ColorRole)
   def __init__(self, r: QPalette.ColorRole) -> None:
@@ -234,8 +236,8 @@ class ColorData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::ColorData::ColorData(QPalette::ColorRole r)
     self._noteCreation(ColorData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9ColorDataC1EN8QPalette9ColorRoleE',
-        r.value))
+        'QtGui', 'ritual_ZN4QCss9ColorDataC1EN8QPalette9ColorRoleE', r.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: ColorData) -> None:
@@ -254,7 +256,8 @@ class ColorData(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::ColorData::ColorData(const QCss::ColorData &other)
     self._noteCreation(ColorData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9ColorDataC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss9ColorDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

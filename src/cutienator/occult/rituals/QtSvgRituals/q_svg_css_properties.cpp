@@ -462,3 +462,19 @@ void ritual_set_17QSvgCssProperties14m_offsetRotate(
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(cssparser)
+
+//  void QSvgCssProperties::shortHandtoLonghandForm(QStringView value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QSvgCssProperties23shortHandtoLonghandFormE11QStringView(
+    QSvgCssProperties *self,
+    const QString *value) {
+  self->shortHandtoLonghandForm(QStringView(*value));
+}
+
+#endif  // QT_CONFIG(cssparser)

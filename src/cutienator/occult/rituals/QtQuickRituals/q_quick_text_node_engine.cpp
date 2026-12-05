@@ -1595,3 +1595,23 @@ void ritual_set_20QQuickTextNodeEngine13m_hasContents(
     bool value) {
   self->m_hasContents = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QList<TextDecoration> QQuickTextNodeEngine::m_lines
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextNodeEngine::TextDecoration> *ritual_get_20QQuickTextNodeEngine7m_lines(
+    QQuickTextNodeEngine *self) {
+  return &self->m_lines;
+}
+
+//  writes the data member QList<TextDecoration>
+//      QQuickTextNodeEngine::m_lines
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine7m_lines(
+    QQuickTextNodeEngine *self,
+    const QList<QQuickTextNodeEngine::TextDecoration> *value) {
+  self->m_lines = *value;
+}

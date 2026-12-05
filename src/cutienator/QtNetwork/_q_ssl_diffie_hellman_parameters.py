@@ -125,7 +125,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     #      QSslDiffieHellmanParameters::defaultParameters()
     address = Rituals.callFrom(
         'QtNetwork',
-        'ritual_ZN27QSslDiffieHellmanParameters17defaultParametersEv')
+        'ritual_ZN27QSslDiffieHellmanParameters17defaultParametersEv',
+    )
     return QSslDiffieHellmanParameters._cuteOwning(address)
 
   @staticmethod
@@ -167,7 +168,9 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN27QSslDiffieHellmanParameters11fromEncodedERK10QByteArray'
-        'N4QSsl14EncodingFormatE', CuteMixin._valueOf(encoded), format.value)
+        'N4QSsl14EncodingFormatE',
+        CuteMixin._valueOf(encoded), format.value,
+    )
     return QSslDiffieHellmanParameters._cuteOwning(address)
 
   @staticmethod
@@ -211,7 +214,9 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN27QSslDiffieHellmanParameters11fromEncodedEP9QIODeviceN4Q'
-        'Ssl14EncodingFormatE', CuteMixin._addressOf(device), format.value)
+        'Ssl14EncodingFormatE',
+        CuteMixin._addressOf(device), format.value,
+    )
     return QSslDiffieHellmanParameters._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +409,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     #      QSslDiffieHellmanParameters &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZeqRK27QSslDiffieHellmanParametersS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -435,7 +441,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     #      QSslDiffieHellmanParameters &rhs)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZneRK27QSslDiffieHellmanParametersS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -472,7 +479,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     #      &dhparam)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_Zls6QDebugRK27QSslDiffieHellmanParameters',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -501,7 +509,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     """
     #  QSslDiffieHellmanParameters::QSslDiffieHellmanParameters()
     self._noteCreation(QSslDiffieHellmanParameters, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN27QSslDiffieHellmanParametersC1Ev'))
+        'QtNetwork', 'ritual_ZN27QSslDiffieHellmanParametersC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSslDiffieHellmanParameters) -> None:
@@ -524,7 +533,8 @@ class QSslDiffieHellmanParameters(CuteMixin, metaclass=MetaCute):
     #      QSslDiffieHellmanParameters &other)
     self._noteCreation(QSslDiffieHellmanParameters, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN27QSslDiffieHellmanParametersC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

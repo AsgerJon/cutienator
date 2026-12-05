@@ -66,6 +66,10 @@
     ],
     "ritual_set_18QGeoPolygonPrivate18m_leftBoundWrapped": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_18QGeoPolygonPrivate11m_holesList": ["address", "address"],
+    "ritual_set_18QGeoPolygonPrivate11m_holesList": [
+      "nothing", "address", "address"
     ]
   }
 }

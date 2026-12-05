@@ -287,7 +287,8 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
       """
       #  QXmlAttributes::Attribute::Attribute()
       self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.callFrom(
-          'QtCore5Compat', 'ritual_ZN14QXmlAttributes9AttributeC1Ev'))
+          'QtCore5Compat', 'ritual_ZN14QXmlAttributes9AttributeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QXmlAttributes.Attribute) -> None:
@@ -310,7 +311,8 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QXmlAttributes.Attribute, lambda: Rituals.callFrom(
           'QtCore5Compat', 'ritual_ZN14QXmlAttributes9AttributeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -736,7 +738,8 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     """
     #  QXmlAttributes::QXmlAttributes()
     self._noteCreation(QXmlAttributes, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN14QXmlAttributesC1Ev'))
+        'QtCore5Compat', 'ritual_ZN14QXmlAttributesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QXmlAttributes) -> None:
@@ -756,7 +759,8 @@ class QXmlAttributes(CuteMixin, metaclass=MetaCute):
     #  QXmlAttributes::QXmlAttributes(const QXmlAttributes &a0)
     self._noteCreation(QXmlAttributes, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN14QXmlAttributesC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

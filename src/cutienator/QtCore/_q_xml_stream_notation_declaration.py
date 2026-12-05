@@ -291,7 +291,8 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     #      QXmlStreamNotationDeclaration &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK29QXmlStreamNotationDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -322,7 +323,8 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     #      QXmlStreamNotationDeclaration &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK29QXmlStreamNotationDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -350,7 +352,8 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamNotationDeclaration::QXmlStreamNotationDeclaration()
     self._noteCreation(
         QXmlStreamNotationDeclaration, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN29QXmlStreamNotationDeclarationC1Ev'))
+            'QtCore', 'ritual_ZN29QXmlStreamNotationDeclarationC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamNotationDeclaration) -> None:
@@ -374,7 +377,8 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QXmlStreamNotationDeclaration, lambda: Rituals.callFrom(
             'QtCore', 'ritual_ZN29QXmlStreamNotationDeclarationC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,7 +406,7 @@ class QXmlStreamNotationDeclaration(CuteMixin, metaclass=MetaCute):
 #  'QList[QXmlStreamNotationDeclaration]' gives. It is made here, so that
 #  there is one as soon as there can be a QXmlStreamNotationDeclaration. Qt
 #  has a name of its own for it.
-QXmlStreamNotationDeclarations = QList.createKind(
+QXmlStreamNotationDeclarations = QList.createSpecialization(
     QXmlStreamNotationDeclaration, 'value',
     name='QXmlStreamNotationDeclarations',
     make='ritual_list_make_QXmlStreamNotationDeclaration',

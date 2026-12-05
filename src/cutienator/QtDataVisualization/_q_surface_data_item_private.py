@@ -126,7 +126,8 @@ class QSurfaceDataItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceDataItemPrivate::QSurfaceDataItemPrivate()
     self._noteCreation(QSurfaceDataItemPrivate, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN23QSurfaceDataItemPrivateC1Ev'))
+        'QtDataVisualization', 'ritual_ZN23QSurfaceDataItemPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSurfaceDataItemPrivate) -> None:
@@ -149,7 +150,8 @@ class QSurfaceDataItemPrivate(CuteMixin, metaclass=MetaCute):
     #      QSurfaceDataItemPrivate &other)
     self._noteCreation(QSurfaceDataItemPrivate, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN23QSurfaceDataItemPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

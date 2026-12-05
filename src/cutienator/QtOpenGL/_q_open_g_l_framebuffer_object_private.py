@@ -334,7 +334,8 @@ class QOpenGLFramebufferObjectPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN31QOpenGLFramebufferObjectPrivate15ColorAttachmentC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(QSize, int)
     def __init__(self, size: QSize, internalFormat: int) -> None:
@@ -364,7 +365,9 @@ class QOpenGLFramebufferObjectPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN31QOpenGLFramebufferObjectPrivate15ColorAttachmentC'
-              '1ERK5QSizej', self._valueOf(size), internalFormat))
+              '1ERK5QSizej',
+              self._valueOf(size), internalFormat,
+          ))
 
     @overload(THIS)
     def __init__(
@@ -396,7 +399,9 @@ class QOpenGLFramebufferObjectPrivate(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN31QOpenGLFramebufferObjectPrivate15ColorAttachmentC'
-              '1ERKS0_', self._valueOf(other)))
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -847,7 +852,8 @@ class QOpenGLFramebufferObjectPrivate(CuteMixin, metaclass=MetaCute):
     #  QOpenGLFramebufferObjectPrivate::QOpenGLFramebufferObjectPrivate()
     self._noteCreation(
         QOpenGLFramebufferObjectPrivate, lambda: Rituals.callFrom(
-            'QtOpenGL', 'ritual_ZN31QOpenGLFramebufferObjectPrivateC1Ev'))
+            'QtOpenGL', 'ritual_ZN31QOpenGLFramebufferObjectPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLFramebufferObjectPrivate) -> None:
@@ -872,7 +878,8 @@ class QOpenGLFramebufferObjectPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpenGLFramebufferObjectPrivate, lambda: Rituals.callFrom(
             'QtOpenGL', 'ritual_ZN31QOpenGLFramebufferObjectPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

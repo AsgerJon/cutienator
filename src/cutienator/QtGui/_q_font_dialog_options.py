@@ -289,7 +289,9 @@ class QFontDialogOptions(CuteMixin, metaclass=MetaCute):
     #  QFontDialogOptions::QFontDialogOptions(QFontDialogOptionsPrivate *dd)
     self._noteCreation(QFontDialogOptions, lambda: Rituals.callFrom(
         'QtGui',
-        'ritual_ZN18QFontDialogOptionsC1EP25QFontDialogOptionsPrivate', dd))
+        'ritual_ZN18QFontDialogOptionsC1EP25QFontDialogOptionsPrivate',
+        dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

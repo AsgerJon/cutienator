@@ -110,3 +110,18 @@ void ritual_list_drop_QPdfEnginePrivate__DestInfo(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_PDF)
+
+//  QPdfEnginePrivate::DestInfo::~DestInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QPdfEnginePrivate8DestInfoD1Ev(
+    QPdfEnginePrivate::DestInfo *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_PDF)

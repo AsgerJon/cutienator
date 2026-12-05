@@ -135,8 +135,9 @@ class QWebView(QWindow):
     """
     #  QString QWebView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWebView', 'ritual_ZN8QWebView2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWebView', 'ritual_ZN8QWebView2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,7 +390,8 @@ class QWebView(QWindow):
     #  QWebView::QWebView(QScreen *screen)
     self._noteCreation(QWebView, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN8QWebViewC1EP7QScreen',
-        self._addressOf(screen)))
+        self._addressOf(screen),
+    ))
 
   @overload(QWindow)
   def __init__(self, parent: Optional[QWindow]) -> None:
@@ -409,7 +411,8 @@ class QWebView(QWindow):
     #  QWebView::QWebView(QWindow *parent)
     self._noteCreation(QWebView, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN8QWebViewC1EP7QWindow',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QWebViewFactory.Hint)
   def __init__(self, a0: QWebViewFactory.Hint) -> None:
@@ -428,7 +431,8 @@ class QWebView(QWindow):
     #  QWebView::QWebView(QWebViewFactory::Hint a0)
     self._noteCreation(QWebView, lambda: Rituals.callFrom(
         'QtWebView', 'ritual_ZN8QWebViewC1EN15QWebViewFactory4HintE',
-        a0.value))
+        a0.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

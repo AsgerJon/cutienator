@@ -131,7 +131,8 @@ class QQuickButtonGroupAttached(QObject):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QQuickButtonGroupAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,7 +262,8 @@ class QQuickButtonGroupAttached(QObject):
     self._noteCreation(QQuickButtonGroupAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QQuickButtonGroupAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

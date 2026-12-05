@@ -19,10 +19,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,12 +42,12 @@ class UrlSearchParamsObject(QV4.Object):
   -----------
 
   Every function of Qt's QV4::UrlSearchParamsObject that has a ritual and
-  that Python can call so far, 18 names in all: '__dataTest', 'd_unchecked',
-  'd', 'defaultPrototype', 'initializeParams', 'urlObject', 'setUrlObject',
-  'searchString', 'nameAt', 'nameAtRaw', 'valueAt', 'valueAtRaw', 'append',
-  'indexOf', 'length', 'virtualGetOwnProperty', 'stringAt', 'stringAtRaw'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that Python can call so far, 20 names in all: '__dataTest', 'd_unchecked',
+  'd', 'defaultPrototype', 'initializeParams', 'params', 'setParams',
+  'urlObject', 'setUrlObject', 'searchString', 'nameAt', 'nameAtRaw',
+  'valueAt', 'valueAtRaw', 'append', 'indexOf', 'length',
+  'virtualGetOwnProperty', 'stringAt', 'stringAtRaw'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +56,6 @@ class UrlSearchParamsObject(QV4.Object):
     &params)': names 'QV4::ScopedArrayObject', which has no cute class yet.
   - Qt's 'void QV4::UrlSearchParamsObject::initializeParams(ScopedObject
     &params)': names 'QV4::ScopedObject', which has no cute class yet.
-  - Qt's 'QList<QStringList> QV4::UrlSearchParamsObject::params() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QV4::UrlSearchParamsObject::setParams(const QList<QStringList>
-    &params)': names 'QList<QStringList>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -78,9 +75,6 @@ class UrlSearchParamsObject(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::UrlSearchParamsObject.
-  - Each name of Qt's QV4::UrlSearchParamsObject that has no cute function
-    yet, 'params', 'setParams', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,7 +114,9 @@ class UrlSearchParamsObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421UrlSearchParamsObject16defaultPrototypeEPNS_15Execu'
-        'tionEngineE', CuteMixin._addressOf(e))
+        'tionEngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -169,8 +165,10 @@ class UrlSearchParamsObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV421UrlSearchParamsObject21virtualGetOwnPropertyEPKNS_7'
-        'ManagedENS_11PropertyKeyEPNS_8PropertyE', CuteMixin._addressOf(m),
-        CuteMixin._valueOf(id), CuteMixin._addressOf(p))
+        'ManagedENS_11PropertyKeyEPNS_8PropertyE',
+        CuteMixin._addressOf(m), CuteMixin._valueOf(id),
+        CuteMixin._addressOf(p),
+    )
     return QV4.PropertyAttributes._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +231,26 @@ class UrlSearchParamsObject(QV4.Object):
     #      const
     address = self.uglySide.call('ritual_ZNK3QV421UrlSearchParamsObject1dEv')
     return QV4.Heap.UrlSearchParamsObject._cuteAt(address)
+
+  def params(self) -> QList[QStringList]:
+    """
+    Calls Qt's 'QList<QStringList> QV4::UrlSearchParamsObject::params()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-urlsearchparamsobject.html#params
+
+    Returns
+    -------
+
+    QList[QStringList]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QStringList> QV4::UrlSearchParamsObject::params() const
+    address = self.uglySide.call(
+        'ritual_ZNK3QV421UrlSearchParamsObject6paramsEv',
+    )
+    return QList[QStringList]._cuteOwning(address)
 
   def urlObject(self) -> Optional[QV4.Heap.UrlObject]:
     """
@@ -489,6 +507,31 @@ class UrlSearchParamsObject(QV4.Object):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[QStringList])
+  def setParams(self, params: QList[QStringList]) -> None:
+    """
+    Calls Qt's 'void QV4::UrlSearchParamsObject::setParams(const
+    QList<QStringList> &params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-urlsearchparamsobject.html#setParams
+
+    Parameters
+    ----------
+
+    params : QList[QStringList]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QV4::UrlSearchParamsObject::setParams(const QList<QStringList>
+    #      &params)
+    self.uglySide.call(
+        'ritual_ZN3QV421UrlSearchParamsObject9setParamsERK5QListIS1_I7QStri'
+        'ngEE',
+        self._valueOf(params),
+    )
+
   @overload(WAIT['QV4.UrlObject'])
   @overload(NoneType)
   def setUrlObject(self, url: Optional[QV4.UrlObject]) -> None:
@@ -622,26 +665,3 @@ class UrlSearchParamsObject(QV4.Object):
         'ritual_ZN3QV421UrlSearchParamsObject6appendEPNS_4Heap6StringES3_',
         self._addressOf(name), self._addressOf(value),
     )
-
-  @staticmethod
-  def params(*__, **_) -> Never:
-    """
-    Qt's 'QList<QStringList> QV4::UrlSearchParamsObject::params() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QV4.UrlSearchParamsObject.params' has no cute function yet. Qt's "
-        "'QList<QStringList> QV4::UrlSearchParamsObject::params() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setParams(*__, **_) -> Never:
-    """
-    Qt's 'void QV4::UrlSearchParamsObject::setParams(const QList<QStringList>
-    &params)': names 'QList<QStringList>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QV4.UrlSearchParamsObject.setParams' has no cute function yet. "
-        "Qt's 'void QV4::UrlSearchParamsObject::setParams(const "
-        "QList<QStringList> &params)': names 'QList<QStringList>', which "
-        "has no cute class yet.")

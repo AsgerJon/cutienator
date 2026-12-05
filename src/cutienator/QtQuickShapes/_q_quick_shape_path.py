@@ -205,7 +205,8 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
     #  QString QQuickShapePath::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN15QQuickShapePath2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -892,7 +893,8 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
     #  QQuickShapePath::QQuickShapePath(QObject *parent)
     self._noteCreation(QQuickShapePath, lambda: Rituals.callFrom(
         'QtQuickShapes', 'ritual_ZN15QQuickShapePathC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1144,7 +1146,7 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQuickShapePath *>': the list of QQuickShapePath, which
 #  'QList[QQuickShapePath]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickShapePath.
-QList.createKind(
+QList.createSpecialization(
     QQuickShapePath, 'address',
     make='ritual_list_make_QQuickShapePath_ptr',
     add='ritual_list_add_QQuickShapePath_ptr',

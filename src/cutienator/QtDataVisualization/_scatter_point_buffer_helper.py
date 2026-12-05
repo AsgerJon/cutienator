@@ -301,7 +301,8 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
     """
     #  ScatterPointBufferHelper::ScatterPointBufferHelper()
     self._noteCreation(ScatterPointBufferHelper, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN24ScatterPointBufferHelperC1Ev'))
+        'QtDataVisualization', 'ritual_ZN24ScatterPointBufferHelperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ScatterPointBufferHelper) -> None:
@@ -324,7 +325,8 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
     #      ScatterPointBufferHelper &other)
     self._noteCreation(ScatterPointBufferHelper, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN24ScatterPointBufferHelperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

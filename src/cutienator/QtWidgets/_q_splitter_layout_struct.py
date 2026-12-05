@@ -295,7 +295,8 @@ class QSplitterLayoutStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QSplitterLayoutStruct::QSplitterLayoutStruct()
     self._noteCreation(QSplitterLayoutStruct, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN21QSplitterLayoutStructC1Ev'))
+        'QtWidgets', 'ritual_ZN21QSplitterLayoutStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSplitterLayoutStruct) -> None:
@@ -318,7 +319,8 @@ class QSplitterLayoutStruct(CuteMixin, metaclass=MetaCute):
     #      QSplitterLayoutStruct &other)
     self._noteCreation(QSplitterLayoutStruct, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN21QSplitterLayoutStructC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,7 +412,7 @@ class QSplitterLayoutStruct(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSplitterLayoutStruct *>': the list of QSplitterLayoutStruct,
 #  which 'QList[QSplitterLayoutStruct]' gives. It is made here, so that there
 #  is one as soon as there can be a QSplitterLayoutStruct.
-QList.createKind(
+QList.createSpecialization(
     QSplitterLayoutStruct, 'address',
     make='ritual_list_make_QSplitterLayoutStruct_ptr',
     add='ritual_list_add_QSplitterLayoutStruct_ptr',

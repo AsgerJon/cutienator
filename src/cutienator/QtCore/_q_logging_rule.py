@@ -264,7 +264,8 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
     """
     #  QLoggingRule::QLoggingRule()
     self._noteCreation(QLoggingRule, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLoggingRuleC1Ev'))
+        'QtCore', 'ritual_ZN12QLoggingRuleC1Ev',
+    ))
 
   @overload(str, bool)
   def __init__(self, pattern: str, enabled: bool) -> None:
@@ -285,8 +286,9 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
     """
     #  QLoggingRule::QLoggingRule(QStringView pattern, bool enabled)
     self._noteCreation(QLoggingRule, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLoggingRuleC1E11QStringViewb', pattern,
-        enabled))
+        'QtCore', 'ritual_ZN12QLoggingRuleC1E11QStringViewb',
+        pattern, enabled,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLoggingRule) -> None:
@@ -305,7 +307,8 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
     """
     #  QLoggingRule::QLoggingRule(const QLoggingRule &other)
     self._noteCreation(QLoggingRule, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QLoggingRuleC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN12QLoggingRuleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,7 +352,7 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QLoggingRule>': the list of QLoggingRule, which
 #  'QList[QLoggingRule]' gives. It is made here, so that there is one as soon
 #  as there can be a QLoggingRule.
-QList.createKind(
+QList.createSpecialization(
     QLoggingRule, 'value',
     make='ritual_list_make_QLoggingRule',
     add='ritual_list_add_QLoggingRule',

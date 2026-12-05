@@ -146,3 +146,20 @@ void ritual_set_18QDockWidgetPrivate9DragState8ctrlDrag(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+
+//  QDockWidgetPrivate::DragState::~DragState()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QDockWidgetPrivate9DragStateD1Ev(
+    QDockWidgetPrivate::DragState *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

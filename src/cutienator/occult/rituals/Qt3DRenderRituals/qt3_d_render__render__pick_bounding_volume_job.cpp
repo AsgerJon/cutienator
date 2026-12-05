@@ -239,3 +239,57 @@ bool ritual_ZN10Qt3DRender6Render21PickBoundingVolumeJob9runHelperEv(
     Qt3DRender::Render::PickBoundingVolumeJob *self) {
   return self->runHelper();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<HObjectPicker>
+//      Qt3DRender::Render::PickBoundingVolumeJob::hoveredPickers() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::Render::HObjectPicker> *ritual_ZNK10Qt3DRender6Render21PickBoundingVolumeJob14hoveredPickersEv(
+    const Qt3DRender::Render::PickBoundingVolumeJob *self) {
+  return new QList<Qt3DRender::Render::HObjectPicker>(
+      self->hoveredPickers());
+}
+
+//  void Qt3DRender::Render::PickBoundingVolumeJob::dispatchPickEvents(const
+//      QMouseEvent *event, const PickingUtils::HitList &sphereHits,
+//      QPickEvent::Buttons eventButton, int eventButtons, int
+//      eventModifiers, bool allHitsRequested, Qt3DCore::QNodeId
+//      viewportNodeId)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render21PickBoundingVolumeJob18dispatchPickEventsEPK11QMouseEventRKSt6vectorINS_10RayCasting21QCollisionQueryResult3HitESaIS8_EENS_10QPickEvent7ButtonsEiibN8Qt3DCore7QNodeIdE(
+    Qt3DRender::Render::PickBoundingVolumeJob *self,
+    const QMouseEvent *event,
+    const Qt3DRender::Render::PickingUtils::HitList *sphereHits,
+    Qt3DRender::QPickEvent::Buttons eventButton,
+    int eventButtons,
+    int eventModifiers,
+    bool allHitsRequested,
+    const Qt3DCore::QNodeId *viewportNodeId) {
+  self->dispatchPickEvents(
+      event,
+      *sphereHits,
+      eventButton,
+      eventButtons,
+      eventModifiers,
+      allHitsRequested,
+      *viewportNodeId);
+}
+
+//  a Qt3DRender::Render::HObjectPicker a ritual of
+//      Qt3DRender::Render::PickBoundingVolumeJob gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__Qt3DRender_Render_HObjectPicker(
+    Qt3DRender::Render::HObjectPicker *self) {
+  delete self;
+}
+
+//  a QList<Qt3DRender::Render::HObjectPicker> a ritual of
+//      Qt3DRender::Render::PickBoundingVolumeJob gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__QList_Qt3DRender_Render_HObjectPicker(
+    QList<Qt3DRender::Render::HObjectPicker> *self) {
+  delete self;
+}

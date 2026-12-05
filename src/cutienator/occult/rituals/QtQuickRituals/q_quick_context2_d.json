@@ -195,6 +195,12 @@
       "int", "address", "long long"
     ],
     "ritual_list_drop_QQuickContext2D__PaintCommand": ["nothing", "address"],
-    "ritual_own_ZNK15QQuickContext2D12contextNamesEv": ["address", "address"]
+    "ritual_own_ZNK15QQuickContext2D12contextNamesEv": ["address", "address"],
+    "ritual_ZNK15QQuickContext2D13isPointInPathEdd": [
+      "bool", "address", "double", "double"
+    ],
+    "ritual_ZN15QQuickContext2D12createPixmapERK4QUrl6QSizeF": [
+      "address", "address", "address", "address"
+    ]
   }
 }

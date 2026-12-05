@@ -721,3 +721,37 @@ void ritual_set_21QScxmlCompilerPrivate8m_errors(
     const QList<QScxmlError> *value) {
   self->m_errors = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QString> QScxmlCompilerPrivate::m_allIds
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_21QScxmlCompilerPrivate8m_allIds(
+    QScxmlCompilerPrivate *self) {
+  return &self->m_allIds;
+}
+
+//  writes the data member QSet<QString> QScxmlCompilerPrivate::m_allIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate8m_allIds(
+    QScxmlCompilerPrivate *self,
+    const QSet<QString> *value) {
+  self->m_allIds = *value;
+}
+
+//  reads the data member QList<ParserState> QScxmlCompilerPrivate::m_stack
+extern "C" Q_DECL_EXPORT
+QList<QScxmlCompilerPrivate::ParserState> *ritual_get_21QScxmlCompilerPrivate7m_stack(
+    QScxmlCompilerPrivate *self) {
+  return &self->m_stack;
+}
+
+//  writes the data member QList<ParserState> QScxmlCompilerPrivate::m_stack
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate7m_stack(
+    QScxmlCompilerPrivate *self,
+    const QList<QScxmlCompilerPrivate::ParserState> *value) {
+  self->m_stack = *value;
+}

@@ -115,7 +115,8 @@ class QPlaceSearchRequestPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN26QPlaceSearchRequestPrivate3getERK19QPlaceSearchRequest',
-        CuteMixin._valueOf(request))
+        CuteMixin._valueOf(request),
+    )
     return QPlaceSearchRequestPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,7 +541,8 @@ class QPlaceSearchRequestPrivate(QSharedData):
     """
     #  QPlaceSearchRequestPrivate::QPlaceSearchRequestPrivate()
     self._noteCreation(QPlaceSearchRequestPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN26QPlaceSearchRequestPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN26QPlaceSearchRequestPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceSearchRequestPrivate) -> None:
@@ -563,7 +565,8 @@ class QPlaceSearchRequestPrivate(QSharedData):
     #      QPlaceSearchRequestPrivate &other)
     self._noteCreation(QPlaceSearchRequestPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QPlaceSearchRequestPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

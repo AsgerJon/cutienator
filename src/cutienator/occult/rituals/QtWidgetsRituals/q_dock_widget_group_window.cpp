@@ -1134,3 +1134,26 @@ void ritual_set_22QDockWidgetGroupWindow18m_removedFrameSize(
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(mainwindow)
 #endif  // QT_CONFIG(mainwindow)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(tabbar)
+//  void QDockWidgetGroupWindow::adjustFlags()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QDockWidgetGroupWindow11adjustFlagsEv(
+    QDockWidgetGroupWindow *self) {
+  self->adjustFlags();
+}
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(dockwidget)
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(mainwindow)
+#endif  // QT_CONFIG(mainwindow)

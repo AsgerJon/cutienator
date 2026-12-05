@@ -24,3 +24,14 @@ void ritual_set_10QtTaskTree9GroupItem11TaskHandler15m_callDoneFlags(
     int value) {
   self->m_callDoneFlags = QFlags<QtTaskTree::CallDoneFlag>::fromInt(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QtTaskTree::GroupItem::TaskHandler::~TaskHandler()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9GroupItem11TaskHandlerD1Ev(
+    QtTaskTree::GroupItem::TaskHandler *self) {
+  delete self;
+}

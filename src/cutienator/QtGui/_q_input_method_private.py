@@ -119,7 +119,8 @@ class QInputMethodPrivate(QObjectPrivate):
     #      *inputMethod)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN19QInputMethodPrivate3getEP12QInputMethod',
-        CuteMixin._addressOf(inputMethod))
+        CuteMixin._addressOf(inputMethod),
+    )
     return QInputMethodPrivate._cuteAt(address)
 
   @staticmethod
@@ -144,7 +145,8 @@ class QInputMethodPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QInputMethodPrivate24objectAcceptsInputMethodEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,7 +327,8 @@ class QInputMethodPrivate(QObjectPrivate):
     """
     #  QInputMethodPrivate::QInputMethodPrivate()
     self._noteCreation(QInputMethodPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QInputMethodPrivateC1Ev'))
+        'QtGui', 'ritual_ZN19QInputMethodPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

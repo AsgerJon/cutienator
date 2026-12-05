@@ -290,7 +290,9 @@ class QDeclarativeCircleMapItemPrivateCPU(QDeclarativeCircleMapItemPrivate):
         QDeclarativeCircleMapItemPrivateCPU, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN35QDeclarativeCircleMapItemPrivateCPUC1ER25QDeclarati'
-            'veCircleMapItem', self._addressOf(circle)))
+            'veCircleMapItem',
+            self._addressOf(circle),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

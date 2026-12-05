@@ -1613,3 +1613,56 @@ void ritual_set_24QQmlDelegateModelPrivate20m_waitingToFetchMore(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  void QQmlDelegateModelPrivate::emitInitPackage(QQDMIncubationTask
+//      *incubationTask, QQuickPackage *package)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QQmlDelegateModelPrivate15emitInitPackageEP18QQDMIncubationTaskP13QQuickPackage(
+    QQmlDelegateModelPrivate *self,
+    QQDMIncubationTask *incubationTask,
+    QQuickPackage *package) {
+  self->emitInitPackage(incubationTask, package);
+}
+
+//  void QQmlDelegateModelPrivate::emitDestroyingPackage(QQuickPackage
+//      *package)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QQmlDelegateModelPrivate21emitDestroyingPackageEP13QQuickPackage(
+    QQmlDelegateModelPrivate *self,
+    QQuickPackage *package) {
+  self->emitDestroyingPackage(package);
+}
+
+//  void QQmlDelegateModelPrivate::itemsInserted(const
+//      QList<Compositor::Insert> &inserts,
+//      QVarLengthArray<QList<QQmlChangeSet::Change>,
+//      Compositor::MaximumGroupCount> *translatedInserts, QHash<int,
+//      QList<QQmlDelegateModelItem *>> *movedItems)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QQmlDelegateModelPrivate13itemsInsertedERK5QListIN18QQmlListCompositor6InsertEEP15QVarLengthArrayIS0_IN13QQmlChangeSet6ChangeEELx11EEP5QHashIiS0_IP21QQmlDelegateModelItemEE(
+    QQmlDelegateModelPrivate *self,
+    const QList<Compositor::Insert> *inserts,
+    QVarLengthArray<QList<QQmlChangeSet::Change>, Compositor::MaximumGroupCount> *translatedInserts,
+    QHash<int, QList<QQmlDelegateModelItem *>> *movedItems) {
+  self->itemsInserted(*inserts, translatedInserts, movedItems);
+}
+
+//  void QQmlDelegateModelPrivate::setInitialState(QQDMIncubationTask
+//      *incubationTask, QObject *o)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QQmlDelegateModelPrivate15setInitialStateEP18QQDMIncubationTaskP7QObject(
+    QQmlDelegateModelPrivate *self,
+    QQDMIncubationTask *incubationTask,
+    QObject *o) {
+  self->setInitialState(incubationTask, o);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

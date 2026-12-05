@@ -81,7 +81,8 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceFormat QQuick3D::idealSurfaceFormat(int samples)
     address = Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN8QQuick3D18idealSurfaceFormatEi', samples)
+        'QtQuick3D', 'ritual_ZN8QQuick3D18idealSurfaceFormatEi', samples,
+    )
     from ..QtGui import QSurfaceFormat
     return QSurfaceFormat._cuteOwning(address)
 
@@ -146,7 +147,8 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3D::QQuick3D()
     self._noteCreation(QQuick3D, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN8QQuick3DC1Ev'))
+        'QtQuick3D', 'ritual_ZN8QQuick3DC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3D) -> None:
@@ -165,7 +167,8 @@ class QQuick3D(CuteMixin, metaclass=MetaCute):
     """
     #  QQuick3D::QQuick3D(const QQuick3D &other)
     self._noteCreation(QQuick3D, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN8QQuick3DC1ERKS_', self._valueOf(other)))
+        'QtQuick3D', 'ritual_ZN8QQuick3DC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

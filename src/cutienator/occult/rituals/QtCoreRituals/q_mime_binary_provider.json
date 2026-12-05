@@ -41,6 +41,12 @@
     ],
     "ritual_set_19QMimeBinaryProvider20m_mimetypeListLoaded": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19QMimeBinaryProvider15m_mimetypeNames": [
+      "address", "address"
+    ],
+    "ritual_set_19QMimeBinaryProvider15m_mimetypeNames": [
+      "nothing", "address", "address"
     ]
   }
 }

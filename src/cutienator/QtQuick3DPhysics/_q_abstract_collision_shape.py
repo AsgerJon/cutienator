@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -144,7 +144,8 @@ class QAbstractCollisionShape(QQuick3DNode):
     #      n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN23QAbstractCollisionShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,7 +388,8 @@ class QAbstractCollisionShape(QQuick3DNode):
     self._noteCreation(QAbstractCollisionShape, lambda: Rituals.callFrom(
         'QtQuick3DPhysics',
         'ritual_ZN23QAbstractCollisionShapeC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,3 +485,17 @@ class QAbstractCollisionShape(QQuick3DNode):
     self.uglySide.call(
         'ritual_ZN23QAbstractCollisionShape17handleScaleChangeEv',
     )
+
+
+#  Qt's 'QList<QAbstractCollisionShape *>': the list of
+#  QAbstractCollisionShape, which 'QList[QAbstractCollisionShape]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QAbstractCollisionShape.
+QList.createSpecialization(
+    QAbstractCollisionShape, 'address',
+    make='ritual_list_make_QAbstractCollisionShape_ptr',
+    add='ritual_list_add_QAbstractCollisionShape_ptr',
+    size='ritual_list_size_QAbstractCollisionShape_ptr',
+    at='ritual_list_at_QAbstractCollisionShape_ptr',
+    drop='ritual_list_drop_QAbstractCollisionShape_ptr',
+)

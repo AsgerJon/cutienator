@@ -556,7 +556,8 @@ class QQuickTextFieldPrivate(QQuickTextInputPrivate, QQuickItemChangeListener):
       self._noteCreation(
           QQuickTextFieldPrivate.ExtraData, lambda: Rituals.callFrom(
               'QtQuickTemplates2',
-              'ritual_ZN22QQuickTextFieldPrivate9ExtraDataC1Ev'))
+              'ritual_ZN22QQuickTextFieldPrivate9ExtraDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickTextFieldPrivate.ExtraData) -> None:
@@ -582,7 +583,8 @@ class QQuickTextFieldPrivate(QQuickTextInputPrivate, QQuickItemChangeListener):
           QQuickTextFieldPrivate.ExtraData, lambda: Rituals.callFrom(
               'QtQuickTemplates2',
               'ritual_ZN22QQuickTextFieldPrivate9ExtraDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,7 +641,8 @@ class QQuickTextFieldPrivate(QQuickTextInputPrivate, QQuickItemChangeListener):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN22QQuickTextFieldPrivate3getEP15QQuickTextField',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     return QQuickTextFieldPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

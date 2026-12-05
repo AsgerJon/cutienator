@@ -301,7 +301,8 @@ class CommaExpression(QQmlJS.AST.ExpressionNode):
     self._noteCreation(CommaExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST15CommaExpressionC1EPNS0_14ExpressionNodeES3_',
-        self._addressOf(pool), self._addressOf(l), self._addressOf(r)))
+        self._addressOf(pool), self._addressOf(l), self._addressOf(r),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

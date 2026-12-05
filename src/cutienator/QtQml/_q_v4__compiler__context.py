@@ -311,7 +311,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::KeyValuePair::KeyValuePair()
       self._noteCreation(Context.KeyValuePair, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ev'))
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ev',
+      ))
 
     @overload(int, int)
     def __init__(self, key: int, value: int) -> None:
@@ -335,8 +336,9 @@ class Context(CuteMixin, metaclass=MetaCute):
       #  QV4::Compiler::Context::KeyValuePair::KeyValuePair(quint32 key,
       #      quint32 value)
       self._noteCreation(Context.KeyValuePair, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ejj', key,
-          value))
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1Ejj',
+          key, value,
+      ))
 
     @overload(THIS)
     def __init__(self, other: Context.KeyValuePair) -> None:
@@ -360,7 +362,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       #      QV4::Compiler::Context::KeyValuePair &other)
       self._noteCreation(Context.KeyValuePair, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Context12KeyValuePairC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -721,7 +724,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::Member::Member()
       self._noteCreation(Context.Member, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Compiler7Context6MemberC1Ev'))
+          'QtQml', 'ritual_ZN3QV48Compiler7Context6MemberC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Context.Member) -> None:
@@ -745,7 +749,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       #      QV4::Compiler::Context::Member &other)
       self._noteCreation(Context.Member, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Context6MemberC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -883,7 +888,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Context.PropertyDependencyMap, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1Ev'))
+              'ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Context.PropertyDependencyMap) -> None:
@@ -911,7 +917,9 @@ class Context(CuteMixin, metaclass=MetaCute):
           Context.PropertyDependencyMap, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1ERKS2'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1347,7 +1355,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Compiler::Context::ResolvedName::ResolvedName()
       self._noteCreation(Context.ResolvedName, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV48Compiler7Context12ResolvedNameC1Ev'))
+          'QtQml', 'ritual_ZN3QV48Compiler7Context12ResolvedNameC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Context.ResolvedName) -> None:
@@ -1371,7 +1380,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       #      QV4::Compiler::Context::ResolvedName &other)
       self._noteCreation(Context.ResolvedName, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV48Compiler7Context12ResolvedNameC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1636,7 +1646,8 @@ class Context(CuteMixin, metaclass=MetaCute):
             Context.SourceLocationTable.Entry, lambda: Rituals.callFrom(
                 'QtQml',
                 'ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryC'
-                '1Ev'))
+                '1Ev',
+            ))
 
       @overload(THIS)
       def __init__(self, other: Context.SourceLocationTable.Entry) -> None:
@@ -1663,7 +1674,9 @@ class Context(CuteMixin, metaclass=MetaCute):
             Context.SourceLocationTable.Entry, lambda: Rituals.callFrom(
                 'QtQml',
                 'ritual_ZN3QV48Compiler7Context19SourceLocationTable5EntryC'
-                '1ERKS3_', self._valueOf(other)))
+                '1ERKS3_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1689,7 +1702,7 @@ class Context(CuteMixin, metaclass=MetaCute):
     #  list of QV4::Compiler::Context::SourceLocationTable::Entry, which
     #  'QList[Entry]' gives. It is made here, so that there is one as soon as
     #  there can be a QV4::Compiler::Context::SourceLocationTable::Entry.
-    QList.createKind(
+    QList.createSpecialization(
         Entry, 'value',
         make='ritual_list_make_QV4__Compiler__Context__SourceLocationTable__Entry',
         add='ritual_list_add_QV4__Compiler__Context__SourceLocationTable__Entry',
@@ -1815,7 +1828,8 @@ class Context(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           Context.SourceLocationTable, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN3QV48Compiler7Context19SourceLocationTableC1Ev'))
+              'ritual_ZN3QV48Compiler7Context19SourceLocationTableC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Context.SourceLocationTable) -> None:
@@ -1843,7 +1857,8 @@ class Context(CuteMixin, metaclass=MetaCute):
           Context.SourceLocationTable, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN3QV48Compiler7Context19SourceLocationTableC1ERKS2_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3254,7 +3269,8 @@ class Context(CuteMixin, metaclass=MetaCute):
     #  QV4::Compiler::Context::Context(Context *parent, ContextType type)
     self._noteCreation(Context, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Compiler7ContextC1EPS1_NS0_11ContextTypeE',
-        self._addressOf(parent), type.value))
+        self._addressOf(parent), type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3463,7 +3479,7 @@ class Context(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QV4::Compiler::Context *>': the list of
 #  QV4::Compiler::Context, which 'QList[Context]' gives. It is made here, so
 #  that there is one as soon as there can be a QV4::Compiler::Context.
-QList.createKind(
+QList.createSpecialization(
     Context, 'address',
     make='ritual_list_make_QV4__Compiler__Context_ptr',
     add='ritual_list_add_QV4__Compiler__Context_ptr',

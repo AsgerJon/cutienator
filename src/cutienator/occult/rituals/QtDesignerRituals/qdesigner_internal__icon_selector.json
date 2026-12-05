@@ -51,6 +51,12 @@
     "ritual_take_qdesigner_internal_IconSelector": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_qdesigner_internal_IconSelector": ["address"]
+    "ritual_method_list_qdesigner_internal_IconSelector": ["address"],
+    "ritual_ZN18qdesigner_internal12IconSelector11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN18qdesigner_internal12IconSelector11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ]
   }
 }

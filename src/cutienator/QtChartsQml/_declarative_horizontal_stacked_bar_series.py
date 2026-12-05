@@ -155,7 +155,8 @@ class DeclarativeHorizontalStackedBarSeries(QHorizontalStackedBarSeries, QQmlPar
     return Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN37DeclarativeHorizontalStackedBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -191,8 +192,9 @@ class DeclarativeHorizontalStackedBarSeries(QHorizontalStackedBarSeries, QQmlPar
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN37DeclarativeHorizontalStackedBarSeries20appendSeriesChil'
-        'drenEP16QQmlListPropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'drenEP16QQmlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,7 +440,9 @@ class DeclarativeHorizontalStackedBarSeries(QHorizontalStackedBarSeries, QQmlPar
         DeclarativeHorizontalStackedBarSeries, lambda: Rituals.callFrom(
             'QtChartsQml',
             'ritual_ZN37DeclarativeHorizontalStackedBarSeriesC1EP10QQuickIt'
-            'em', self._addressOf(parent)))
+            'em',
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,8 +150,9 @@ class QQmlEngine(QJSEngine):
     """
     #  QString QQmlEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN10QQmlEngine2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQml', 'ritual_ZN10QQmlEngine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -180,7 +181,8 @@ class QQmlEngine(QJSEngine):
     #  QQmlContext *QQmlEngine::contextForObject(const QObject *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN10QQmlEngine16contextForObjectEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQmlContext
     return QQmlContext._cuteAt(address)
 
@@ -216,7 +218,8 @@ class QQmlEngine(QJSEngine):
         'QtQml',
         'ritual_ZN10QQmlEngine19setContextForObjectEP7QObjectP11QQmlContext',
         CuteMixin._addressOf(object, 'QObject'),
-        CuteMixin._addressOf(context))
+        CuteMixin._addressOf(context),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -811,7 +814,8 @@ class QQmlEngine(QJSEngine):
     #  QQmlEngine::QQmlEngine(QObject *p)
     self._noteCreation(QQmlEngine, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN10QQmlEngineC1EP7QObject',
-        self._addressOf(p, 'QObject')))
+        self._addressOf(p, 'QObject'),
+    ))
 
   @overload(QQmlEnginePrivate, QObject)
   @overload(QQmlEnginePrivate, NoneType)
@@ -836,7 +840,8 @@ class QQmlEngine(QJSEngine):
     #  QQmlEngine::QQmlEngine(QQmlEnginePrivate &dd, QObject *p)
     self._noteCreation(QQmlEngine, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN10QQmlEngineC1ER17QQmlEnginePrivateP7QObject',
-        self._addressOf(dd), self._addressOf(p, 'QObject')))
+        self._addressOf(dd), self._addressOf(p, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,7 +127,9 @@ class CurrentCompatPropertyThief(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CurrentCompatPropertyThief, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN9QtPrivate26CurrentCompatPropertyThiefC1EP14QBindingStatu'
-        's', self._addressOf(status)))
+        's',
+        self._addressOf(status),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

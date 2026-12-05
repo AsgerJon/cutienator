@@ -141,8 +141,9 @@ class QCoapClient(QObject):
     """
     #  QString QCoapClient::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCoap', 'ritual_ZN11QCoapClient2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCoap', 'ritual_ZN11QCoapClient2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,7 +453,8 @@ class QCoapClient(QObject):
     self._noteCreation(QCoapClient, lambda: Rituals.callFrom(
         'QtCoap',
         'ritual_ZN11QCoapClientC1EN6QtCoap12SecurityModeEP7QObject',
-        securityMode.value, self._addressOf(parent, 'QObject')))
+        securityMode.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

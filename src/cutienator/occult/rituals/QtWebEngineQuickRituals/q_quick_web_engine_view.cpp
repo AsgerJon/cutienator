@@ -2040,3 +2040,17 @@ void ritual_own_ZN19QQuickWebEngineView9dropEventEP10QDropEvent(
       e);
 }
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQuickWebEngineView::runJavaScript(const QString &script,
+//      QtPrivate::QSlotObjectBase *resultCallback)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QQuickWebEngineView13runJavaScriptERK7QStringPN9QtPrivate15QSlotObjectBaseE(
+    QQuickWebEngineView *self,
+    const QString *script,
+    QtPrivate::QSlotObjectBase *resultCallback) {
+  self->runJavaScript(*script, resultCallback);
+}

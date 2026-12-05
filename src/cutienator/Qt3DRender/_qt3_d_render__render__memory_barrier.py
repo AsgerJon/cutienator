@@ -185,7 +185,8 @@ class MemoryBarrier(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::MemoryBarrier::MemoryBarrier()
     self._noteCreation(MemoryBarrier, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13MemoryBarrierC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13MemoryBarrierC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

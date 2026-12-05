@@ -361,7 +361,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
       #  QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument()
       self._noteCreation(
           QIconEngine.ScaledPixmapArgument, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1Ev'))
+              'QtGui', 'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QIconEngine.ScaledPixmapArgument) -> None:
@@ -387,7 +388,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
           QIconEngine.ScaledPixmapArgument, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -639,7 +641,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QIconEngine::QIconEngine()
     self._noteCreation(QIconEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QIconEngineC1Ev'))
+        'QtGui', 'ritual_ZN11QIconEngineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIconEngine) -> None:
@@ -658,7 +661,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QIconEngine::QIconEngine(const QIconEngine &other)
     self._noteCreation(QIconEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QIconEngineC1ERKS_', self._addressOf(other)))
+        'QtGui', 'ritual_ZN11QIconEngineC1ERKS_', self._addressOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

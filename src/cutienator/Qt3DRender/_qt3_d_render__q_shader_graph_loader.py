@@ -353,7 +353,8 @@ class QShaderGraphLoader(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QShaderGraphLoader::QShaderGraphLoader()
     self._noteCreation(QShaderGraphLoader, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderGraphLoaderC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderGraphLoaderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QShaderGraphLoader) -> None:
@@ -377,7 +378,8 @@ class QShaderGraphLoader(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QShaderGraphLoader &other)
     self._noteCreation(QShaderGraphLoader, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender18QShaderGraphLoaderC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

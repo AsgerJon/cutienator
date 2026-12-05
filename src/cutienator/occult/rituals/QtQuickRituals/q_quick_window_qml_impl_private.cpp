@@ -395,3 +395,24 @@ void ritual_set_26QQuickWindowQmlImplPrivate10screenInfo(
     QQuickScreenInfo *value) {
   self->screenInfo = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QQuickWindow::Visibility
+//      QQuickWindowQmlImplPrivate::visibility
+extern "C" Q_DECL_EXPORT
+QQuickWindow::Visibility ritual_get_26QQuickWindowQmlImplPrivate10visibility(
+    QQuickWindowQmlImplPrivate *self) {
+  return self->visibility;
+}
+
+//  writes the data member QQuickWindow::Visibility
+//      QQuickWindowQmlImplPrivate::visibility
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickWindowQmlImplPrivate10visibility(
+    QQuickWindowQmlImplPrivate *self,
+    QQuickWindow::Visibility value) {
+  self->visibility = value;
+}

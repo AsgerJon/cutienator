@@ -174,7 +174,8 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QAudioDevicePrivateAllMembersEqual, lambda: Rituals.callFrom(
             'QtMultimedia',
-            'ritual_ZN34QAudioDevicePrivateAllMembersEqualC1Ev'))
+            'ritual_ZN34QAudioDevicePrivateAllMembersEqualC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QAudioDevicePrivateAllMembersEqual) -> None:
@@ -201,7 +202,8 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
         QAudioDevicePrivateAllMembersEqual, lambda: Rituals.callFrom(
             'QtMultimedia',
             'ritual_ZN34QAudioDevicePrivateAllMembersEqualC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

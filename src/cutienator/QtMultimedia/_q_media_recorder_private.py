@@ -96,7 +96,8 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
     #  QString QMediaRecorderPrivate::msgFailedStartRecording()
     return Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN21QMediaRecorderPrivate23msgFailedStartRecordingEv')
+        'ritual_ZN21QMediaRecorderPrivate23msgFailedStartRecordingEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,7 +361,8 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMediaRecorderPrivate::QMediaRecorderPrivate()
     self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN21QMediaRecorderPrivateC1Ev'))
+        'QtMultimedia', 'ritual_ZN21QMediaRecorderPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMediaRecorderPrivate) -> None:
@@ -383,7 +385,8 @@ class QMediaRecorderPrivate(CuteMixin, metaclass=MetaCute):
     #      QMediaRecorderPrivate &other)
     self._noteCreation(QMediaRecorderPrivate, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN21QMediaRecorderPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

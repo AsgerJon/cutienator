@@ -127,7 +127,8 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
     #  bool QDBusArgumentPrivate::checkRead(QDBusArgumentPrivate *d)
     return Rituals.callFrom(
         'QtDBus', 'ritual_ZN20QDBusArgumentPrivate9checkReadEPS_',
-        CuteMixin._addressOf(d))
+        CuteMixin._addressOf(d),
+    )
 
   @staticmethod
   @overload(THIS)
@@ -155,7 +156,8 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
     #  QDBusArgument QDBusArgumentPrivate::create(QDBusArgumentPrivate *d)
     address = Rituals.callFrom(
         'QtDBus', 'ritual_ZN20QDBusArgumentPrivate6createEPS_',
-        CuteMixin._addressOf(d))
+        CuteMixin._addressOf(d),
+    )
     from . import QDBusArgument
     return QDBusArgument._cuteOwning(address)
 
@@ -185,7 +187,8 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
     #  QDBusArgumentPrivate *QDBusArgumentPrivate::d(QDBusArgument &q)
     address = Rituals.callFrom(
         'QtDBus', 'ritual_ZN20QDBusArgumentPrivate1dER13QDBusArgument',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QDBusArgumentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

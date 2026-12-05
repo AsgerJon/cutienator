@@ -207,7 +207,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QLibraryPrivate::Deleter::Deleter()
       self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN15QLibraryPrivate7DeleterC1Ev'))
+          'QtCore', 'ritual_ZN15QLibraryPrivate7DeleterC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QLibraryPrivate.Deleter) -> None:
@@ -229,7 +230,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN15QLibraryPrivate7DeleterC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,7 +272,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QStringView QLibraryPrivate::prefix_sys()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QLibraryPrivate10prefix_sysEv')
+        'QtCore', 'ritual_ZN15QLibraryPrivate10prefix_sysEv',
+    )
 
   @staticmethod
   @overload(QLibrary)
@@ -298,7 +301,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     #  QLibraryPrivate *QLibraryPrivate::get(QLibrary *lib)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN15QLibraryPrivate3getEP8QLibrary',
-        CuteMixin._addressOf(lib))
+        CuteMixin._addressOf(lib),
+    )
     return QLibraryPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,7 +578,9 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLibraryPrivate, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN15QLibraryPrivateC1ERK7QStringS2_6QFlagsIN8QLibrary8LoadH'
-        'intEE', canonicalFileName, version, loadHints.value))
+        'intEE',
+        canonicalFileName, version, loadHints.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

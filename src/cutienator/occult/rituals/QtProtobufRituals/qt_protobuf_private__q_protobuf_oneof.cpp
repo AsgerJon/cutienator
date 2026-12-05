@@ -263,3 +263,25 @@ bool ritual_ZNK17QtProtobufPrivate14QProtobufOneof7isEqualI10QByteArrayLb1EEEbRK
     int fieldNumber) {
   return self->isEqual<QByteArray>(*otherValue, fieldNumber);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QProtobufOneof &QtProtobufPrivate::QProtobufOneof::operator=(const
+//      QProtobufOneof &other)
+extern "C" Q_DECL_EXPORT
+QtProtobufPrivate::QProtobufOneof *ritual_ZN17QtProtobufPrivate14QProtobufOneofaSERKS0_(
+    QtProtobufPrivate::QProtobufOneof *self,
+    const QtProtobufPrivate::QProtobufOneof *other) {
+  return &(self->operator=(*other));
+}
+
+//  QProtobufOneof
+//      &QtProtobufPrivate::QProtobufOneof::operator=(QProtobufOneof &&other)
+extern "C" Q_DECL_EXPORT
+QtProtobufPrivate::QProtobufOneof *ritual_ZN17QtProtobufPrivate14QProtobufOneofaSEOS0_(
+    QtProtobufPrivate::QProtobufOneof *self,
+    QtProtobufPrivate::QProtobufOneof *other) {
+  return &(self->operator=(std::move(*other)));
+}

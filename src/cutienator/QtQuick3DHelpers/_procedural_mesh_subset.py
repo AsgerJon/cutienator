@@ -124,7 +124,8 @@ class ProceduralMeshSubset(QObject):
     #  QString ProceduralMeshSubset::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN20ProceduralMeshSubset2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +354,8 @@ class ProceduralMeshSubset(QObject):
     """
     #  ProceduralMeshSubset::ProceduralMeshSubset()
     self._noteCreation(ProceduralMeshSubset, lambda: Rituals.callFrom(
-        'QtQuick3DHelpers', 'ritual_ZN20ProceduralMeshSubsetC1Ev'))
+        'QtQuick3DHelpers', 'ritual_ZN20ProceduralMeshSubsetC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -418,7 +420,7 @@ class ProceduralMeshSubset(QObject):
 #  Qt's 'QList<ProceduralMeshSubset *>': the list of ProceduralMeshSubset,
 #  which 'QList[ProceduralMeshSubset]' gives. It is made here, so that there
 #  is one as soon as there can be a ProceduralMeshSubset.
-QList.createKind(
+QList.createSpecialization(
     ProceduralMeshSubset, 'address',
     make='ritual_list_make_ProceduralMeshSubset_ptr',
     add='ritual_list_add_ProceduralMeshSubset_ptr',

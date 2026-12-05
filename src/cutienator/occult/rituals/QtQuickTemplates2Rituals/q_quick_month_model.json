@@ -27,6 +27,14 @@
     "ritual_ZNK16QQuickMonthModel6d_funcEv": ["address", "address"],
     "ritual_own_ZNK16QQuickMonthModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
+    ],
+    "ritual_ZNK16QQuickMonthModel5monthEv": ["int", "address"],
+    "ritual_ZNK16QQuickMonthModel4yearEv": ["int", "address"],
+    "ritual_ZNK16QQuickMonthModel6localeEv": ["address", "address"],
+    "ritual_ZNK16QQuickMonthModel5titleEv": ["text", "address"],
+    "ritual_ZNK16QQuickMonthModel6dateAtEi": ["address", "address", "int"],
+    "ritual_ZNK16QQuickMonthModel7indexOfE9QDateTime": [
+      "int", "address", "address"
     ]
   }
 }

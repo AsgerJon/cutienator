@@ -128,7 +128,8 @@ class QQuickPathCatmullRomCurve(QQuickCurve):
     #      int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickPathCatmullRomCurve2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +222,8 @@ class QQuickPathCatmullRomCurve(QQuickCurve):
     #  QQuickPathCatmullRomCurve::QQuickPathCatmullRomCurve(QObject *parent)
     self._noteCreation(QQuickPathCatmullRomCurve, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN25QQuickPathCatmullRomCurveC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

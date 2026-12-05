@@ -184,7 +184,8 @@ class QFilterKeyPrivate(Qt3DCore.QNodePrivate):
     """
     #  Qt3DRender::QFilterKeyPrivate::QFilterKeyPrivate()
     self._noteCreation(QFilterKeyPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QFilterKeyPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QFilterKeyPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

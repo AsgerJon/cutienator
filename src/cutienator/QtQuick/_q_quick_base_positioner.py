@@ -567,7 +567,9 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
           QQuickBasePositioner.PositionedItem, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN20QQuickBasePositioner14PositionedItemC1EP10QQuickI'
-              'tem', self._addressOf(i)))
+              'tem',
+              self._addressOf(i),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -801,7 +803,8 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     #  QString QQuickBasePositioner::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickBasePositioner2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -835,7 +838,8 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickBasePositioner21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQuickPositionerAttached
     return QQuickPositionerAttached._cuteAt(address)
 
@@ -1256,7 +1260,9 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     self._noteCreation(QQuickBasePositioner, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickBasePositionerC1ENS_14PositionerTypeEP10QQuickIte'
-        'm', at.value, self._addressOf(parent)))
+        'm',
+        at.value, self._addressOf(parent),
+    ))
 
   @overload(QQuickBasePositionerPrivate, PositionerType, QQuickItem)
   @overload(QQuickBasePositionerPrivate, PositionerType, NoneType)
@@ -1294,8 +1300,9 @@ class QQuickBasePositioner(QQuickImplicitSizeItem):
     self._noteCreation(QQuickBasePositioner, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickBasePositionerC1ER27QQuickBasePositionerPrivateNS'
-        '_14PositionerTypeEP10QQuickItem', self._addressOf(dd), at.value,
-        self._addressOf(parent)))
+        '_14PositionerTypeEP10QQuickItem',
+        self._addressOf(dd), at.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

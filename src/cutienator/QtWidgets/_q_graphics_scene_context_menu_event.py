@@ -370,7 +370,8 @@ class QGraphicsSceneContextMenuEvent(QGraphicsSceneEvent):
         QGraphicsSceneContextMenuEvent, lambda: Rituals.callFrom(
             'QtWidgets',
             'ritual_ZN30QGraphicsSceneContextMenuEventC1EN6QEvent4TypeE',
-            type.value))
+            type.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -201,7 +201,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       #  QContactsPermission::ShortData::ShortData()
       self._noteCreation(
           QContactsPermission.ShortData, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN19QContactsPermission9ShortDataC1Ev'))
+              'QtCore', 'ritual_ZN19QContactsPermission9ShortDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QContactsPermission.ShortData) -> None:
@@ -226,7 +227,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QContactsPermission.ShortData, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN19QContactsPermission9ShortDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +379,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       """
       #  QContactsPermission::U::U()
       self._noteCreation(QContactsPermission.U, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN19QContactsPermission1UC1Ev'))
+          'QtCore', 'ritual_ZN19QContactsPermission1UC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QContactsPermission.U) -> None:
@@ -397,7 +400,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       #  QContactsPermission::U::U(const QContactsPermission::U &other)
       self._noteCreation(QContactsPermission.U, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN19QContactsPermission1UC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload(int)
     @overload(NoneType)
@@ -421,7 +425,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QContactsPermission.U, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN19QContactsPermission1UC1EP26QContactsPermissionPrivate',
-          _d))
+          _d,
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -552,7 +557,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QContactsPermission::QContactsPermission()
     self._noteCreation(QContactsPermission, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QContactsPermissionC1Ev'))
+        'QtCore', 'ritual_ZN19QContactsPermissionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QContactsPermission) -> None:
@@ -575,7 +581,8 @@ class QContactsPermission(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QContactsPermission, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QContactsPermissionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

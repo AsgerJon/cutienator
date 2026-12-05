@@ -833,7 +833,8 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoProjection::QGeoProjection()
     self._noteCreation(QGeoProjection, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN14QGeoProjectionC1Ev'))
+        'QtLocation', 'ritual_ZN14QGeoProjectionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

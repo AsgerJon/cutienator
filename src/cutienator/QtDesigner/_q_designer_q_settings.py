@@ -82,7 +82,8 @@ class QDesignerQSettings(QDesignerSettingsInterface):
     #  QString QDesignerQSettings::settingsApplicationName()
     return Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18QDesignerQSettings23settingsApplicationNameEv')
+        'ritual_ZN18QDesignerQSettings23settingsApplicationNameEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,7 +220,8 @@ class QDesignerQSettings(QDesignerSettingsInterface):
     """
     #  QDesignerQSettings::QDesignerQSettings()
     self._noteCreation(QDesignerQSettings, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18QDesignerQSettingsC1Ev'))
+        'QtDesigner', 'ritual_ZN18QDesignerQSettingsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

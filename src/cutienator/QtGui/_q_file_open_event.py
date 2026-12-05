@@ -287,7 +287,8 @@ class QFileOpenEvent(QEvent):
     """
     #  QFileOpenEvent::QFileOpenEvent(const QFileOpenEvent &a0)
     self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QFileOpenEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN14QFileOpenEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(str)
   def __init__(self, file: str) -> None:
@@ -305,7 +306,8 @@ class QFileOpenEvent(QEvent):
     """
     #  QFileOpenEvent::QFileOpenEvent(const QString &file)
     self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QFileOpenEventC1ERK7QString', file))
+        'QtGui', 'ritual_ZN14QFileOpenEventC1ERK7QString', file,
+    ))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -323,7 +325,8 @@ class QFileOpenEvent(QEvent):
     """
     #  QFileOpenEvent::QFileOpenEvent(const QUrl &url)
     self._noteCreation(QFileOpenEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QFileOpenEventC1ERK4QUrl', self._valueOf(url)))
+        'QtGui', 'ritual_ZN14QFileOpenEventC1ERK4QUrl', self._valueOf(url),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

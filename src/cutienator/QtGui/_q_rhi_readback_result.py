@@ -209,7 +209,8 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiReadbackResult::QRhiReadbackResult()
     self._noteCreation(QRhiReadbackResult, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QRhiReadbackResultC1Ev'))
+        'QtGui', 'ritual_ZN18QRhiReadbackResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiReadbackResult) -> None:
@@ -232,7 +233,8 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QRhiReadbackResult, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QRhiReadbackResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +260,7 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QRhiReadbackResult *>': the list of QRhiReadbackResult, which
 #  'QList[QRhiReadbackResult]' gives. It is made here, so that there is one
 #  as soon as there can be a QRhiReadbackResult.
-QList.createKind(
+QList.createSpecialization(
     QRhiReadbackResult, 'address',
     make='ritual_list_make_QRhiReadbackResult_ptr',
     add='ritual_list_add_QRhiReadbackResult_ptr',

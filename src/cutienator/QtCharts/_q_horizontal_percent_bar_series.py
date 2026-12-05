@@ -125,7 +125,8 @@ class QHorizontalPercentBarSeries(QAbstractBarSeries):
     #      int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN27QHorizontalPercentBarSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,7 +236,8 @@ class QHorizontalPercentBarSeries(QAbstractBarSeries):
     #      *parent)
     self._noteCreation(QHorizontalPercentBarSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN27QHorizontalPercentBarSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

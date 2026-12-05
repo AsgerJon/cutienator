@@ -152,7 +152,7 @@ class TestCuteCuteMap(BaseTest):
       Brought.__name__ = name
       type.__setattr__(Brought, '__module__', 'cutienator.QtFake._brought')
       if name == 'Later':
-        test.root.createKind(int, Brought, 'value', **_RITUALS)
+        test.root.createSpecialization(int, Brought, 'value', **_RITUALS)
       setattr(part, name, Brought)
       return Brought
 
@@ -168,7 +168,8 @@ class TestCuteCuteMap(BaseTest):
 
   def _items(self) -> type:
     """The kind of maps from 'int' to 'Item', completed."""
-    return self.root.createKind(int, self.Item, 'value', **_RITUALS)
+    return self.root.createSpecialization(
+        int, self.Item, 'value', **_RITUALS)
 
   def _made(self, cls: type) -> Any:
     """An object of a value class, its C++ object made at a made-up
@@ -200,13 +201,13 @@ class TestCuteCuteMap(BaseTest):
     class OtherMap(CuteMap):
       __map_pattern__ = 'QOtherMap'
 
-    kinds = self.root._getKinds()
+    kinds = self.root._getSpecializations()
     self.assertEqual(kinds, {})
-    self.assertIs(self.root._getKinds(), kinds)
+    self.assertIs(self.root._getSpecializations(), kinds)
     kind = self._items()
-    self.assertIs(kind._getKinds(), kinds)
+    self.assertIs(kind._getSpecializations(), kinds)
     self.assertEqual(kinds, {('int', 'Item'): kind})
-    self.assertEqual(OtherMap._getKinds(), {})
+    self.assertEqual(OtherMap._getSpecializations(), {})
 
   def test_the_kind_of_a_class(self) -> None:
     """A kind is its own, and a class built on it is of it; a root is
@@ -216,15 +217,15 @@ class TestCuteCuteMap(BaseTest):
     class Mine(kind):
       pass
 
-    self.assertIs(kind._getKind(), kind)
-    self.assertIs(Mine._getKind(), kind)
+    self.assertIs(kind._getSpecialization(), kind)
+    self.assertIs(Mine._getSpecialization(), kind)
     with self.assertRaises(TypeError) as caught:
-      self.root._getKind()
+      self.root._getSpecialization()
     self.assertIn("'FakeMap' alone says nothing", str(caught.exception))
 
   def test_a_kind_by_its_classes(self) -> None:
-    """'createKind' makes the class of a kind, named as it is asked for,
-    standing for the class of Qt with Qt's name of the key class; the
+    """'createSpecialization' makes the class of a kind, named as it is asked
+    for, standing for the class of Qt with Qt's name of the key class; the
     root gives it by its classes."""
     kind = self._items()
     self.assertIs(self.root[int, self.Item], kind)
@@ -235,13 +236,14 @@ class TestCuteCuteMap(BaseTest):
     self.assertEqual(kind.__value_crossing__, 'value')
     self.assertEqual(kind.__map_rituals__, _RITUALS)
     self.assertEqual(kind.__delete_ritual__, 'map_drop')
-    texts = self.root.createKind(str, self.Item, 'value', **_RITUALS)
+    texts = self.root.createSpecialization(
+        str, self.Item, 'value', **_RITUALS)
     self.assertEqual(texts.__qt_class__, 'QFakeMap<QString, Item>')
     self.assertIs(self.root[str, self.Item], texts)
 
   def test_a_kind_with_the_name_qt_has_for_it(self) -> None:
     """A kind Qt has a name for is called by it."""
-    kind = self.root.createKind(
+    kind = self.root.createSpecialization(
         str, self.Item, 'value', name='QItemMap', **_RITUALS)
     self.assertEqual(kind.__name__, 'QItemMap')
     self.assertEqual(kind.__qualname__, 'QItemMap')
@@ -249,8 +251,8 @@ class TestCuteCuteMap(BaseTest):
 
   def test_a_kind_named_before_its_class(self) -> None:
     """A 'WAIT' for the class of the values gives the class of the kind
-    by the name alone, the same each time; 'createKind' completes that
-    class."""
+    by the name alone, the same each time; 'createSpecialization' completes
+    that class."""
     named = self.root[int, WAIT['Item']]
     self.assertIs(self.root[int, WAIT['Item']], named)
     self.assertIsNone(named.__value_class__)
@@ -283,9 +285,9 @@ class TestCuteCuteMap(BaseTest):
     """A kind named by its class's name alone brings that class in from
     the first part that has it, which completes it."""
     named = self.root[int, WAIT['Later']]
-    self.assertIs(named._getMadeKind(), named)
+    self.assertIs(named._getMadeSpecialization(), named)
     self.assertEqual(named.__value_class__.__name__, 'Later')
-    self.assertIs(named._getMadeKind(), named)
+    self.assertIs(named._getMadeSpecialization(), named)
 
   def test_a_kind_nothing_completes(self) -> None:
     """A kind whose class no part has, or whose class's file completes
@@ -294,7 +296,7 @@ class TestCuteCuteMap(BaseTest):
       with self.subTest(name=name):
         named = self.root[int, WAIT[name]]
         with self.assertRaises(TypeError) as caught:
-          named._getMadeKind()
+          named._getMadeSpecialization()
         self.assertIn("Qt has no 'FakeMap[int, %s]'" % name,
                       str(caught.exception))
 
@@ -377,7 +379,8 @@ class TestCuteCuteMap(BaseTest):
   def test_values_crossing_by_their_address(self) -> None:
     """A value crossing by its address is handed over by it, Python
     owning it no more, and read back as the object itself."""
-    kind = self.root.createKind(int, self.Thing, 'address', **_RITUALS)
+    kind = self.root.createSpecialization(
+        int, self.Thing, 'address', **_RITUALS)
     thing = self._made(self.Thing)
     things = kind({1: thing})
     self.assertIs(things[1], thing)

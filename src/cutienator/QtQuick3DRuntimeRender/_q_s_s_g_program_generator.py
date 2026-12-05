@@ -110,7 +110,8 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     #  QSSGShaderGeneratorStageFlags QSSGProgramGenerator::defaultFlags()
     return QSSGShaderGeneratorStageFlags(Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN20QSSGProgramGenerator12defaultFlagsEv'))
+        'ritual_ZN20QSSGProgramGenerator12defaultFlagsEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,8 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGProgramGenerator::QSSGProgramGenerator()
     self._noteCreation(QSSGProgramGenerator, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGProgramGeneratorC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGProgramGeneratorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

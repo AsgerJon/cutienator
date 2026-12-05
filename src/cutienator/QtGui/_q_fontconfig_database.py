@@ -282,7 +282,8 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
     """
     #  QFontconfigDatabase::QFontconfigDatabase()
     self._noteCreation(QFontconfigDatabase, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QFontconfigDatabaseC1Ev'))
+        'QtGui', 'ritual_ZN19QFontconfigDatabaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFontconfigDatabase) -> None:
@@ -305,7 +306,8 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
     #      &other)
     self._noteCreation(QFontconfigDatabase, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QFontconfigDatabaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

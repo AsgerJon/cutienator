@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DParticleSpriteParticle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -77,9 +78,10 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   'commitParticles', 'nextCurrentIndex', 'saveLineSegment',
   'setParticleData', 'resetParticleData'. It can be made from Python, in 1
   way; see '__init__'. The data members of Qt's QQuick3DParticleLineParticle
-  that Python can read are attributes, 9 in all: 'm_alphaFade',
-  'm_scaleMultiplier', 'm_texcoordMultiplier', 'm_lengthDeltaMin',
-  'm_length', 'm_lengthVariation', 'm_segmentCount', 'm_eolFadeOutDuration',
+  that Python can read are attributes, 12 in all: 'm_lineHeaderData',
+  'm_lineData', 'm_fadeOutData', 'm_alphaFade', 'm_scaleMultiplier',
+  'm_texcoordMultiplier', 'm_lengthDeltaMin', 'm_length',
+  'm_lengthVariation', 'm_segmentCount', 'm_eolFadeOutDuration',
   'm_texcoordMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -91,18 +93,6 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DParticleLineParticle::~QQuick3DParticleLineParticle()': the
     destructor: Python never removes a C++ QQuick3DParticleLineParticle.
-  - Qt's 'reads the data member QVector<LineDataHeader>
-    QQuick3DParticleLineParticle::m_lineHeaderData': a list of
-    'QQuick3DParticleLineParticle::LineDataHeader', whose class has no
-    rituals of that list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<LineData>
-    QQuick3DParticleLineParticle::m_lineData': a list of
-    'QQuick3DParticleLineParticle::LineData', whose class has no rituals of
-    that list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QVector<FadeOutLineData>
-    QQuick3DParticleLineParticle::m_fadeOutData': a list of
-    'QQuick3DParticleLineParticle::FadeOutLineData', whose class has no
-    rituals of that list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -401,8 +391,8 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
           QQuick3DParticleLineParticle.FadeOutLineData,
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
-              'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1E'
-              'v'))
+              'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -433,7 +423,9 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle15FadeOutLineDataC1ER'
-              'KS0_', self._valueOf(other)))
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,6 +446,19 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DParticleLineParticle::FadeOutLineData>': the list of
+  #  QQuick3DParticleLineParticle::FadeOutLineData, which
+  #  'QList[FadeOutLineData]' gives. It is made here, so that there is one as
+  #  soon as there can be a QQuick3DParticleLineParticle::FadeOutLineData.
+  QList.createSpecialization(
+      FadeOutLineData, 'value',
+      make='ritual_list_make_QQuick3DParticleLineParticle__FadeOutLineData',
+      add='ritual_list_add_QQuick3DParticleLineParticle__FadeOutLineData',
+      size='ritual_list_size_QQuick3DParticleLineParticle__FadeOutLineData',
+      at='ritual_list_at_QQuick3DParticleLineParticle__FadeOutLineData',
+      drop='ritual_list_drop_QQuick3DParticleLineParticle__FadeOutLineData',
+  )
 
   class LineData(CuteMixin, metaclass=MetaCute):
     """
@@ -808,7 +813,8 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
       self._noteCreation(
           QQuick3DParticleLineParticle.LineData, lambda: Rituals.callFrom(
               'QtQuick3DParticles',
-              'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1Ev'))
+              'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DParticleLineParticle.LineData) -> None:
@@ -834,7 +840,8 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
           QQuick3DParticleLineParticle.LineData, lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle8LineDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -855,6 +862,19 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DParticleLineParticle::LineData>': the list of
+  #  QQuick3DParticleLineParticle::LineData, which 'QList[LineData]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QQuick3DParticleLineParticle::LineData.
+  QList.createSpecialization(
+      LineData, 'value',
+      make='ritual_list_make_QQuick3DParticleLineParticle__LineData',
+      add='ritual_list_add_QQuick3DParticleLineParticle__LineData',
+      size='ritual_list_size_QQuick3DParticleLineParticle__LineData',
+      at='ritual_list_at_QQuick3DParticleLineParticle__LineData',
+      drop='ritual_list_drop_QQuick3DParticleLineParticle__LineData',
+  )
 
   class LineDataHeader(CuteMixin, metaclass=MetaCute):
     """
@@ -1101,7 +1121,8 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
           QQuick3DParticleLineParticle.LineDataHeader,
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
-              'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1Ev'))
+              'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1132,7 +1153,9 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle14LineDataHeaderC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1153,6 +1176,19 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DParticleLineParticle::LineDataHeader>': the list of
+  #  QQuick3DParticleLineParticle::LineDataHeader, which
+  #  'QList[LineDataHeader]' gives. It is made here, so that there is one as
+  #  soon as there can be a QQuick3DParticleLineParticle::LineDataHeader.
+  QList.createSpecialization(
+      LineDataHeader, 'value',
+      make='ritual_list_make_QQuick3DParticleLineParticle__LineDataHeader',
+      add='ritual_list_add_QQuick3DParticleLineParticle__LineDataHeader',
+      size='ritual_list_size_QQuick3DParticleLineParticle__LineDataHeader',
+      at='ritual_list_at_QQuick3DParticleLineParticle__LineDataHeader',
+      drop='ritual_list_drop_QQuick3DParticleLineParticle__LineDataHeader',
+  )
 
   class LineParticleUpdateNode(CuteMixin, metaclass=MetaCute):
     """
@@ -1290,7 +1326,9 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
           lambda: Rituals.callFrom(
               'QtQuick3DParticles',
               'ritual_ZN28QQuick3DParticleLineParticle22LineParticleUpdateN'
-              'odeC1EP12QQuick3DNode', self._addressOf(parent)))
+              'odeC1EP12QQuick3DNode',
+              self._addressOf(parent),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1401,7 +1439,8 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN28QQuick3DParticleLineParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1441,6 +1480,9 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  m_lineHeaderData = Field()
+  m_lineData = Field()
+  m_fadeOutData = Field()
   m_alphaFade = Field()
   m_scaleMultiplier = Field()
   m_texcoordMultiplier = Field()
@@ -1456,6 +1498,56 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lineHeaderData.GET
+  def _getM_lineHeaderData(self) -> QList[LineDataHeader]:
+    """
+    Reads Qt's data member
+    'QVector<QQuick3DParticleLineParticle::LineDataHeader>
+    QQuick3DParticleLineParticle::m_lineHeaderData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleLineParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<LineDataHeader>
+    #      QQuick3DParticleLineParticle::m_lineHeaderData
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle16m_lineHeaderData',
+    )
+    return QList[QQuick3DParticleLineParticle.LineDataHeader]._cuteInside(address, self)
+
+  @m_lineData.GET
+  def _getM_lineData(self) -> QList[LineData]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DParticleLineParticle::LineData>
+    QQuick3DParticleLineParticle::m_lineData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleLineParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<LineData>
+    #      QQuick3DParticleLineParticle::m_lineData
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle10m_lineData',
+    )
+    return QList[QQuick3DParticleLineParticle.LineData]._cuteInside(address, self)
+
+  @m_fadeOutData.GET
+  def _getM_fadeOutData(self) -> QList[FadeOutLineData]:
+    """
+    Reads Qt's data member
+    'QVector<QQuick3DParticleLineParticle::FadeOutLineData>
+    QQuick3DParticleLineParticle::m_fadeOutData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleLineParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<FadeOutLineData>
+    #      QQuick3DParticleLineParticle::m_fadeOutData
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticleLineParticle13m_fadeOutData',
+    )
+    return QList[QQuick3DParticleLineParticle.FadeOutLineData]._cuteInside(address, self)
 
   @m_alphaFade.GET
   def _getM_alphaFade(self) -> float:
@@ -1704,6 +1796,65 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lineHeaderData.SET
+  def _setM_lineHeaderData(self, value: QList[LineDataHeader]) -> None:
+    """
+    Writes Qt's data member
+    'QVector<QQuick3DParticleLineParticle::LineDataHeader>
+    QQuick3DParticleLineParticle::m_lineHeaderData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleLineParticle.LineDataHeader](value)
+    if not isinstance(value, QList[QQuick3DParticleLineParticle.LineDataHeader]):
+      raise TypeException(
+          'm_lineHeaderData', value, QList[QQuick3DParticleLineParticle.LineDataHeader])
+    #  writes the data member QVector<LineDataHeader>
+    #      QQuick3DParticleLineParticle::m_lineHeaderData
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle16m_lineHeaderData',
+        self._valueOf(value),
+    )
+
+  @m_lineData.SET
+  def _setM_lineData(self, value: QList[LineData]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DParticleLineParticle::LineData>
+    QQuick3DParticleLineParticle::m_lineData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleLineParticle.LineData](value)
+    if not isinstance(value, QList[QQuick3DParticleLineParticle.LineData]):
+      raise TypeException(
+          'm_lineData', value, QList[QQuick3DParticleLineParticle.LineData])
+    #  writes the data member QVector<LineData>
+    #      QQuick3DParticleLineParticle::m_lineData
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle10m_lineData',
+        self._valueOf(value),
+    )
+
+  @m_fadeOutData.SET
+  def _setM_fadeOutData(self, value: QList[FadeOutLineData]) -> None:
+    """
+    Writes Qt's data member
+    'QVector<QQuick3DParticleLineParticle::FadeOutLineData>
+    QQuick3DParticleLineParticle::m_fadeOutData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleLineParticle.FadeOutLineData](value)
+    if not isinstance(value, QList[QQuick3DParticleLineParticle.FadeOutLineData]):
+      raise TypeException(
+          'm_fadeOutData', value, QList[QQuick3DParticleLineParticle.FadeOutLineData])
+    #  writes the data member QVector<FadeOutLineData>
+    #      QQuick3DParticleLineParticle::m_fadeOutData
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleLineParticle13m_fadeOutData',
+        self._valueOf(value),
+    )
 
   @m_alphaFade.SET
   def _setM_alphaFade(self, value: float) -> None:
@@ -2129,7 +2280,8 @@ class QQuick3DParticleLineParticle(QQuick3DParticleSpriteParticle):
         QQuick3DParticleLineParticle, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN28QQuick3DParticleLineParticleC1EP12QQuick3DNode',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

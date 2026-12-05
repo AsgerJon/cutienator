@@ -149,7 +149,8 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramBuilder2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -774,7 +775,8 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     self._noteCreation(QShaderProgramBuilder, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramBuilderC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QShaderProgramBuilderPrivate'])
   @overload(WAIT['Qt3DRender.QShaderProgramBuilderPrivate'], Qt3DCore.QNode)
@@ -809,8 +811,9 @@ class QShaderProgramBuilder(Qt3DCore.QNode):
     self._noteCreation(QShaderProgramBuilder, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QShaderProgramBuilderC1ERNS_28QShaderProgra'
-        'mBuilderPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'mBuilderPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

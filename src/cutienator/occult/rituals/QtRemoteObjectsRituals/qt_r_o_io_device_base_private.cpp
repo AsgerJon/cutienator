@@ -62,3 +62,27 @@ void ritual_set_23QtROIoDeviceBasePrivate13m_curReadSize(
     quint32 value) {
   self->m_curReadSize = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<QString>
+//      QtROIoDeviceBasePrivate::m_remoteObjects
+extern "C" Q_DECL_EXPORT
+QSet<QString> *ritual_get_23QtROIoDeviceBasePrivate15m_remoteObjects(
+    QtROIoDeviceBasePrivate *self) {
+  return &self->m_remoteObjects;
+}
+
+//  writes the data member QSet<QString>
+//      QtROIoDeviceBasePrivate::m_remoteObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QtROIoDeviceBasePrivate15m_remoteObjects(
+    QtROIoDeviceBasePrivate *self,
+    const QSet<QString> *value) {
+  self->m_remoteObjects = *value;
+}

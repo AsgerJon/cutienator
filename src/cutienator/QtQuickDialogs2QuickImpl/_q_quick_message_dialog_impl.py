@@ -143,7 +143,8 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN23QQuickMessageDialogImpl2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -177,7 +178,9 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN23QQuickMessageDialogImpl21qmlAttachedPropertiesEP7QObjec'
-        't', CuteMixin._addressOf(object, 'QObject'))
+        't',
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickMessageDialogImplAttached
     return QQuickMessageDialogImplAttached._cuteAt(address)
 
@@ -330,7 +333,8 @@ class QQuickMessageDialogImpl(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickMessageDialogImpl, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN23QQuickMessageDialogImplC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

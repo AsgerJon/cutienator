@@ -19,12 +19,20 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from . import QSSGRenderModel, QSSGRenderableObjectHandle
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QSSGRenderModel = WAIT['QSSGRenderModel']
+  QSSGRenderableObjectHandle = WAIT['QSSGRenderableObjectHandle']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,17 +52,13 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGBakedLightingModel yet. It can be made from Python,
-  in 1 way; see '__init__'. The data members of Qt's QSSGBakedLightingModel
+  in 2 ways; see '__init__'. The data members of Qt's QSSGBakedLightingModel
   that Python can read are attributes, 2 in all: 'model', 'renderables'; see
   the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGBakedLightingModel::QSSGBakedLightingModel(const
-    QSSGRenderModel *model, const QVector<QSSGRenderableObjectHandle>
-    &renderables)': names 'QVector<QSSGRenderableObjectHandle>', which has no
-    cute class yet.
   - Qt's 'QSSGBakedLightingModel::~QSSGBakedLightingModel()': the destructor:
     Python removes its C++ QSSGBakedLightingModel by it, and has no other use
     for it.
@@ -204,6 +208,43 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGRenderModel, QList[QSSGRenderableObjectHandle])
+  @overload(NoneType, QList[QSSGRenderableObjectHandle])
+  def __init__(
+      self,
+      model: Optional[QSSGRenderModel],
+      renderables: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGBakedLightingModel::QSSGBakedLightingModel(const QSSGRenderModel
+    *model, const QVector<QSSGRenderableObjectHandle> &renderables)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbakedlightingmodel.html#QSSGBakedLightingModel
+
+    Parameters
+    ----------
+
+    model : Optional[QSSGRenderModel]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderables : QList[QSSGRenderableObjectHandle]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QSSGBakedLightingModel::QSSGBakedLightingModel(const QSSGRenderModel
+    #      *model, const QVector<QSSGRenderableObjectHandle> &renderables)
+    self._noteCreation(QSSGBakedLightingModel, lambda: Rituals.callFrom(
+        'QtQuick3DRuntimeRender',
+        'ritual_ZN22QSSGBakedLightingModelC1EPK15QSSGRenderModelRK5QListI26'
+        'QSSGRenderableObjectHandleE',
+        self._addressOf(model), self._valueOf(renderables),
+    ))
+
   @overload(THIS)
   def __init__(self, other: QSSGBakedLightingModel) -> None:
     """
@@ -225,7 +266,8 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
     #      QSSGBakedLightingModel &other)
     self._noteCreation(QSSGBakedLightingModel, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGBakedLightingModelC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,3 +288,16 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGBakedLightingModel>': the list of QSSGBakedLightingModel,
+#  which 'QList[QSSGBakedLightingModel]' gives. It is made here, so that
+#  there is one as soon as there can be a QSSGBakedLightingModel.
+QList.createSpecialization(
+    QSSGBakedLightingModel, 'value',
+    make='ritual_list_make_QSSGBakedLightingModel',
+    add='ritual_list_add_QSSGBakedLightingModel',
+    size='ritual_list_size_QSSGBakedLightingModel',
+    at='ritual_list_at_QSSGBakedLightingModel',
+    drop='ritual_list_drop_QSSGBakedLightingModel',
+)

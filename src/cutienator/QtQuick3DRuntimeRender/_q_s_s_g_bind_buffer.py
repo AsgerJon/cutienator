@@ -189,7 +189,8 @@ class QSSGBindBuffer(QSSGCommand):
     self._noteCreation(QSSGBindBuffer, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN14QSSGBindBufferC1ERK10QByteArray',
-        self._valueOf(inBufName)))
+        self._valueOf(inBufName),
+    ))
 
   @overload(THIS)
   def __init__(self, command: QSSGBindBuffer) -> None:
@@ -209,7 +210,8 @@ class QSSGBindBuffer(QSSGCommand):
     #  QSSGBindBuffer::QSSGBindBuffer(const QSSGBindBuffer &command)
     self._noteCreation(QSSGBindBuffer, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGBindBufferC1ERKS_',
-        self._valueOf(command)))
+        self._valueOf(command),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

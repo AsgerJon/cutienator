@@ -237,7 +237,8 @@ class ArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ArgumentsObjectOffsetStruct::ArgumentsObjectOffsetStruct()
     self._noteCreation(ArgumentsObjectOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ArgumentsObjectOffsetStruct) -> None:
@@ -262,7 +263,8 @@ class ArgumentsObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ArgumentsObjectOffsetStruct &other)
     self._noteCreation(ArgumentsObjectOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap27ArgumentsObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ArgumentsObjectOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::ArgumentsObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

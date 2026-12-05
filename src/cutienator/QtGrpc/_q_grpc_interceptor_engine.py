@@ -19,6 +19,7 @@ from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMultiHash
 from . import QtGrpc, QGrpcStartInterceptor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,24 +50,16 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorEngine that has a ritual and that
-  Python can call so far, 8 names in all: 'interceptorChain',
-  'hasHandlerFor', 'onStart', 'onMessageReceived', 'onWriteMessage',
-  'onWritesDone', 'onFinished', 'onCancel'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QGrpcInterceptorEngine that
-  Python can read are attributes, 1 in all: 'm_parentChannel'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 10 names in all: 'interceptorChain',
+  'hasHandlerFor', 'onStart', 'onInitialMetadata', 'onMessageReceived',
+  'onWriteMessage', 'onWritesDone', 'onTrailingMetadata', 'onFinished',
+  'onCancel'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QGrpcInterceptorEngine that Python can read are attributes,
+  1 in all: 'm_parentChannel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext &context,
-    QMultiHash<QByteArray, QByteArray> &metadata)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-  - Qt's 'void
-    QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext
-    &context, QMultiHash<QByteArray, QByteArray> &metadata)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'void QGrpcInterceptorEngine::addInterceptor(QSpan<const
     QtGrpcPrivate::InterceptorCapabilityBinding> bindings)': takes a type
     Python has no way to hand over yet.
@@ -89,9 +82,8 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QGrpcInterceptorEngine.
   - Each name of Qt's QGrpcInterceptorEngine that has no cute function yet,
-    'addInterceptor', 'invoke', 'onInitialMetadata', 'onTrailingMetadata',
-    'setInterceptorChain', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addInterceptor', 'invoke', 'setInterceptorChain', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,7 +215,8 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGrpcInterceptorEngine, lambda: Rituals.callFrom(
         'QtGrpc',
         'ritual_ZN22QGrpcInterceptorEngineC1ERK20QAbstractGrpcChannel',
-        self._addressOf(parentChannel)))
+        self._addressOf(parentChannel),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,6 +285,46 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
         self._addressOf(context), self._addressOf(message),
         self._addressOf(callOptions),
     ))
+
+  @overload(QGrpcOperationContext, QMultiHash[QByteArray, QByteArray])
+  def onInitialMetadata(
+      self,
+      context: QGrpcOperationContext,
+      metadata: QMultiHash[QByteArray, QByteArray],
+  ) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'void
+    QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext &context,
+    QMultiHash<QByteArray, QByteArray> &metadata)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onInitialMetadata
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    metadata : QMultiHash[QByteArray, QByteArray]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      What Qt left in 'metadata', in that order.
+    """
+    #  void QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext
+    #      &context, QMultiHash<QByteArray, QByteArray> &metadata)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine17onInitialMetadataER21QGrpcOpera'
+        'tionContextR10QMultiHashI10QByteArrayS3_E',
+        self._addressOf(context), self._valueOf(metadata),
+    )
+    return metadata
 
   @overload(QGrpcOperationContext, QByteArray)
   def onMessageReceived(
@@ -383,6 +416,46 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
         self._addressOf(context),
     )
 
+  @overload(QGrpcOperationContext, QMultiHash[QByteArray, QByteArray])
+  def onTrailingMetadata(
+      self,
+      context: QGrpcOperationContext,
+      metadata: QMultiHash[QByteArray, QByteArray],
+  ) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'void
+    QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext
+    &context, QMultiHash<QByteArray, QByteArray> &metadata)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpcinterceptorengine.html#onTrailingMetadata
+
+    Parameters
+    ----------
+
+    context : QGrpcOperationContext
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    metadata : QMultiHash[QByteArray, QByteArray]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      What Qt left in 'metadata', in that order.
+    """
+    #  void QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext
+    #      &context, QMultiHash<QByteArray, QByteArray> &metadata)
+    self.uglySide.call(
+        'ritual_ZN22QGrpcInterceptorEngine18onTrailingMetadataER21QGrpcOper'
+        'ationContextR10QMultiHashI10QByteArrayS3_E',
+        self._addressOf(context), self._valueOf(metadata),
+    )
+    return metadata
+
   @overload(QGrpcOperationContext, QGrpcStatus)
   def onFinished(
       self,
@@ -461,36 +534,6 @@ class QGrpcInterceptorEngine(CuteMixin, metaclass=MetaCute):
         "'QGrpcInterceptorEngine.invoke' has no cute function yet. Qt's "
         "'QGrpcInterceptorEngine::invoke': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def onInitialMetadata(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext &context,
-    QMultiHash<QByteArray, QByteArray> &metadata)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onInitialMetadata' has no cute function "
-        "yet. Qt's 'void "
-        "QGrpcInterceptorEngine::onInitialMetadata(QGrpcOperationContext "
-        "&context, QMultiHash<QByteArray, QByteArray> &metadata)': names "
-        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
-
-  @staticmethod
-  def onTrailingMetadata(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext
-    &context, QMultiHash<QByteArray, QByteArray> &metadata)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorEngine.onTrailingMetadata' has no cute function "
-        "yet. Qt's 'void "
-        "QGrpcInterceptorEngine::onTrailingMetadata(QGrpcOperationContext "
-        "&context, QMultiHash<QByteArray, QByteArray> &metadata)': names "
-        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
 
   @staticmethod
   def setInterceptorChain(*__, **_) -> Never:

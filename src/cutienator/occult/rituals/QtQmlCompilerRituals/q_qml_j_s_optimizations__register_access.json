@@ -23,6 +23,9 @@
     ],
     "ritual_set_19QQmlJSOptimizations14RegisterAccess15trackedRegister": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN19QQmlJSOptimizations14RegisterAccessD1Ev": [
+      "nothing", "address"
     ]
   }
 }

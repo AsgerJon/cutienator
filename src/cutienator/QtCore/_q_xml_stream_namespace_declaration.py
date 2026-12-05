@@ -241,7 +241,8 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     #      QXmlStreamNamespaceDeclaration &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK30QXmlStreamNamespaceDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -272,7 +273,8 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     #      QXmlStreamNamespaceDeclaration &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK30QXmlStreamNamespaceDeclarationS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -300,7 +302,8 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     #  QXmlStreamNamespaceDeclaration::QXmlStreamNamespaceDeclaration()
     self._noteCreation(
         QXmlStreamNamespaceDeclaration, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN30QXmlStreamNamespaceDeclarationC1Ev'))
+            'QtCore', 'ritual_ZN30QXmlStreamNamespaceDeclarationC1Ev',
+        ))
 
   @overload(str, str)
   def __init__(self, prefix: str, namespaceUri: str) -> None:
@@ -328,7 +331,8 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
         QXmlStreamNamespaceDeclaration, lambda: Rituals.callFrom(
             'QtCore',
             'ritual_ZN30QXmlStreamNamespaceDeclarationC1ERK7QStringS2_',
-            prefix, namespaceUri))
+            prefix, namespaceUri,
+        ))
 
   @overload(THIS)
   def __init__(self, other: QXmlStreamNamespaceDeclaration) -> None:
@@ -353,7 +357,8 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QXmlStreamNamespaceDeclaration, lambda: Rituals.callFrom(
             'QtCore', 'ritual_ZN30QXmlStreamNamespaceDeclarationC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -381,7 +386,7 @@ class QXmlStreamNamespaceDeclaration(CuteMixin, metaclass=MetaCute):
 #  'QList[QXmlStreamNamespaceDeclaration]' gives. It is made here, so that
 #  there is one as soon as there can be a QXmlStreamNamespaceDeclaration. Qt
 #  has a name of its own for it.
-QXmlStreamNamespaceDeclarations = QList.createKind(
+QXmlStreamNamespaceDeclarations = QList.createSpecialization(
     QXmlStreamNamespaceDeclaration, 'value',
     name='QXmlStreamNamespaceDeclarations',
     make='ritual_list_make_QXmlStreamNamespaceDeclaration',

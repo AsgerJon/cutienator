@@ -135,7 +135,8 @@ class QQmlFunctionFilter(QQmlFilterBase, QQmlParserStatus):
     #  QString QQmlFunctionFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN18QQmlFunctionFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,8 @@ class QQmlFunctionFilter(QQmlFilterBase, QQmlParserStatus):
     #  QQmlFunctionFilter::QQmlFunctionFilter(QObject *parent)
     self._noteCreation(QQmlFunctionFilter, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN18QQmlFunctionFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

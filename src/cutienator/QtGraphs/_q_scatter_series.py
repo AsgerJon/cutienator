@@ -125,7 +125,8 @@ class QScatterSeries(QXYSeries):
     #  QString QScatterSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN14QScatterSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,7 +246,8 @@ class QScatterSeries(QXYSeries):
     self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN14QScatterSeriesC1ER21QScatterSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -267,7 +269,8 @@ class QScatterSeries(QXYSeries):
     #  QScatterSeries::QScatterSeries(QObject *parent)
     self._noteCreation(QScatterSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN14QScatterSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

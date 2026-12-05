@@ -288,7 +288,8 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QWebEngineExtensionInfo::QWebEngineExtensionInfo()
     self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
-        'QtWebEngineCore', 'ritual_ZN23QWebEngineExtensionInfoC1Ev'))
+        'QtWebEngineCore', 'ritual_ZN23QWebEngineExtensionInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebEngineExtensionInfo) -> None:
@@ -311,7 +312,8 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     #      QWebEngineExtensionInfo &other)
     self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN23QWebEngineExtensionInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QWebEngineExtensionInfoPrivate)
   @overload(NoneType)
@@ -336,7 +338,9 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineExtensionInfo, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN23QWebEngineExtensionInfoC1EP30QWebEngineExtensionInfoPri'
-        'vate', self._addressOf(d)))
+        'vate',
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,7 +388,7 @@ class QWebEngineExtensionInfo(CuteMixin, metaclass=MetaCute):
 #  QWebEngineExtensionInfo, which 'QList[QWebEngineExtensionInfo]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QWebEngineExtensionInfo.
-QList.createKind(
+QList.createSpecialization(
     QWebEngineExtensionInfo, 'value',
     make='ritual_list_make_QWebEngineExtensionInfo',
     add='ritual_list_add_QWebEngineExtensionInfo',

@@ -425,3 +425,25 @@ void ritual_set_23QDBusPendingCallPrivate22expectedReplySignature(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_DBUS)
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+//  bool QDBusPendingCallPrivate::setReplyCallback(QObject *target, const
+//      char *member)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN23QDBusPendingCallPrivate16setReplyCallbackEP7QObjectPKc(
+    QDBusPendingCallPrivate *self,
+    QObject *target,
+    const char *member) {
+  return self->setReplyCallback(target, member);
+}
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)
+
+#endif  // !defined(QT_NO_DBUS)

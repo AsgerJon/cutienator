@@ -117,7 +117,8 @@ class QNoDraw(Qt3DRender.QFrameGraphNode):
     #  QString Qt3DRender::QNoDraw::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender7QNoDraw2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,7 +202,8 @@ class QNoDraw(Qt3DRender.QFrameGraphNode):
     #  Qt3DRender::QNoDraw::QNoDraw(Qt3DCore::QNode *parent)
     self._noteCreation(QNoDraw, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender7QNoDrawC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

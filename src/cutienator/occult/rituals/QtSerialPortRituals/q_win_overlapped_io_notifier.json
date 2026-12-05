@@ -20,6 +20,27 @@
     "ritual_take_QWinOverlappedIoNotifier": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QWinOverlappedIoNotifier": ["address"]
+    "ritual_method_list_QWinOverlappedIoNotifier": ["address"],
+    "ritual_ZN24QWinOverlappedIoNotifier11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN24QWinOverlappedIoNotifier11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN24QWinOverlappedIoNotifier6d_funcEv": ["address", "address"],
+    "ritual_ZNK24QWinOverlappedIoNotifier6d_funcEv": ["address", "address"],
+    "ritual_ZN24QWinOverlappedIoNotifier9setHandleEPv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZNK24QWinOverlappedIoNotifier6handleEv": ["address", "address"],
+    "ritual_ZN24QWinOverlappedIoNotifier18waitForAnyNotifiedE14QDeadlineTimer": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN24QWinOverlappedIoNotifier15waitForNotifiedE14QDeadlineTimerP11_OVERLAPPED": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN24QWinOverlappedIoNotifier8notifiedEjjP11_OVERLAPPED": [
+      "nothing", "address", "unsigned int", "unsigned int", "address"
+    ]
   }
 }

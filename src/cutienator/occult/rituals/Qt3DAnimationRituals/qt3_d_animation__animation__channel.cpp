@@ -267,3 +267,45 @@ void ritual_set_13Qt3DAnimation9Animation7Channel17channelComponents(
     const QList<Qt3DAnimation::Animation::ChannelComponent> *value) {
   self->channelComponents = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<Qt3DAnimation::Animation::Channel>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::Channel> *ritual_list_make_Qt3DAnimation__Animation__Channel() {
+  return new QList<Qt3DAnimation::Animation::Channel>();
+}
+
+//  void QList<Qt3DAnimation::Animation::Channel>::append(const
+//      Qt3DAnimation::Animation::Channel &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__Animation__Channel(
+    QList<Qt3DAnimation::Animation::Channel> *self,
+    const Qt3DAnimation::Animation::Channel *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DAnimation::Animation::Channel>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__Animation__Channel(
+    const QList<Qt3DAnimation::Animation::Channel> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::Animation::Channel
+//      &QList<Qt3DAnimation::Animation::Channel>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::Channel *ritual_list_at_Qt3DAnimation__Animation__Channel(
+    const QList<Qt3DAnimation::Animation::Channel> *self,
+    long long index) {
+  return new Qt3DAnimation::Animation::Channel(self->at(index));
+}
+
+//  QList<Qt3DAnimation::Animation::Channel>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__Animation__Channel(
+    QList<Qt3DAnimation::Animation::Channel> *self) {
+  delete self;
+}

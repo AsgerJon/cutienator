@@ -128,7 +128,8 @@ class QPlaceSearchReply(QPlaceReply):
     #  QString QPlaceSearchReply::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QPlaceSearchReply2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,7 +407,8 @@ class QPlaceSearchReply(QPlaceReply):
     #  QPlaceSearchReply::QPlaceSearchReply(QObject *parent)
     self._noteCreation(QPlaceSearchReply, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN17QPlaceSearchReplyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -185,7 +185,8 @@ class CaseConversion(CuteMixin, metaclass=MetaCute):
     """
     #  QUnicodeTables::CaseConversion::CaseConversion()
     self._noteCreation(CaseConversion, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN14QUnicodeTables14CaseConversionC1Ev'))
+        'QtCore', 'ritual_ZN14QUnicodeTables14CaseConversionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CaseConversion) -> None:
@@ -209,7 +210,8 @@ class CaseConversion(CuteMixin, metaclass=MetaCute):
     #      QUnicodeTables::CaseConversion &other)
     self._noteCreation(CaseConversion, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN14QUnicodeTables14CaseConversionC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

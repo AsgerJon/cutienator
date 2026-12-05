@@ -116,7 +116,9 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN28QQuickTumblerAttachedPrivate3getEP21QQuickTumblerAttach'
-        'ed', CuteMixin._addressOf(attached))
+        'ed',
+        CuteMixin._addressOf(attached),
+    )
     return QQuickTumblerAttachedPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,7 +232,8 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
     self._noteCreation(
         QQuickTumblerAttachedPrivate, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
-            'ritual_ZN28QQuickTumblerAttachedPrivateC1Ev'))
+            'ritual_ZN28QQuickTumblerAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

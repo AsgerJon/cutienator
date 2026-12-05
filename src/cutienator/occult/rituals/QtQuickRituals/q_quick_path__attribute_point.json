@@ -32,6 +32,7 @@
     "ritual_list_at_QQuickPath__AttributePoint": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickPath__AttributePoint": ["nothing", "address"]
+    "ritual_list_drop_QQuickPath__AttributePoint": ["nothing", "address"],
+    "ritual_ZN10QQuickPath14AttributePointD1Ev": ["nothing", "address"]
   }
 }

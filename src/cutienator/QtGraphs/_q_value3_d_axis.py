@@ -130,7 +130,8 @@ class QValue3DAxis(QAbstract3DAxis):
     #  QString QValue3DAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QValue3DAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,7 +371,8 @@ class QValue3DAxis(QAbstract3DAxis):
     #  QValue3DAxis::QValue3DAxis(QObject *parent)
     self._noteCreation(QValue3DAxis, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN12QValue3DAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,7 +644,7 @@ class QValue3DAxis(QAbstract3DAxis):
 #  Qt's 'QList<QValue3DAxis *>': the list of QValue3DAxis, which
 #  'QList[QValue3DAxis]' gives. It is made here, so that there is one as soon
 #  as there can be a QValue3DAxis.
-QList.createKind(
+QList.createSpecialization(
     QValue3DAxis, 'address',
     make='ritual_list_make_QValue3DAxis_ptr',
     add='ritual_list_add_QValue3DAxis_ptr',

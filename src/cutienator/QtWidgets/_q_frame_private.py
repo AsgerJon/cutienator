@@ -314,7 +314,8 @@ class QFramePrivate(QWidgetPrivate):
     """
     #  QFramePrivate::QFramePrivate()
     self._noteCreation(QFramePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QFramePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN13QFramePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

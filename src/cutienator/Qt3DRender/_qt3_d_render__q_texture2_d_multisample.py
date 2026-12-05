@@ -121,7 +121,8 @@ class QTexture2DMultisample(Qt3DRender.QAbstractTexture):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QTexture2DMultisample2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,7 +212,8 @@ class QTexture2DMultisample(Qt3DRender.QAbstractTexture):
     self._noteCreation(QTexture2DMultisample, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QTexture2DMultisampleC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

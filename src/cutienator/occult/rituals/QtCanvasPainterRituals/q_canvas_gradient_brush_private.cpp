@@ -439,3 +439,16 @@ bool ritual_own_ZNK27QCanvasGradientBrushPrivate6equalsERK19QCanvasBrushPrivate(
     const QCanvasBrushPrivate *other) {
   return self->QCanvasGradientBrushPrivate::equals(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QCanvasGradientBrushPrivate::updateGradientTexture(QCanvasPainter
+//      *painter)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QCanvasGradientBrushPrivate21updateGradientTextureEP14QCanvasPainter(
+    QCanvasGradientBrushPrivate *self,
+    QCanvasPainter *painter) {
+  self->updateGradientTexture(painter);
+}

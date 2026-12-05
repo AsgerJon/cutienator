@@ -288,7 +288,8 @@ class QGeoPathPrivateEager(QGeoPathPrivate):
     """
     #  QGeoPathPrivateEager::QGeoPathPrivateEager()
     self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN20QGeoPathPrivateEagerC1Ev'))
+        'QtPositioning', 'ritual_ZN20QGeoPathPrivateEagerC1Ev',
+    ))
 
   @overload(QList[QGeoCoordinate])
   @overload(QList[QGeoCoordinate], float)
@@ -321,7 +322,8 @@ class QGeoPathPrivateEager(QGeoPathPrivate):
     self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN20QGeoPathPrivateEagerC1ERK5QListI14QGeoCoordinateEd',
-        self._valueOf(path), width))
+        self._valueOf(path), width,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoPathPrivateEager) -> None:
@@ -344,7 +346,8 @@ class QGeoPathPrivateEager(QGeoPathPrivate):
     #      &other)
     self._noteCreation(QGeoPathPrivateEager, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN20QGeoPathPrivateEagerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

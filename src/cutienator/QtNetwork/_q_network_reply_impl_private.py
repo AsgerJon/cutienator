@@ -763,7 +763,8 @@ class QNetworkReplyImplPrivate(QNetworkReplyPrivate):
     """
     #  QNetworkReplyImplPrivate::QNetworkReplyImplPrivate()
     self._noteCreation(QNetworkReplyImplPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN24QNetworkReplyImplPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN24QNetworkReplyImplPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

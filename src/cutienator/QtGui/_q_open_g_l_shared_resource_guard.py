@@ -209,7 +209,9 @@ class QOpenGLSharedResourceGuard(QOpenGLSharedResource):
     self._noteCreation(QOpenGLSharedResourceGuard, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN26QOpenGLSharedResourceGuardC1EP14QOpenGLContextjPFvP16QO'
-        'penGLFunctionsjE', self._addressOf(context), id, func))
+        'penGLFunctionsjE',
+        self._addressOf(context), id, func,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

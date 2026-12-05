@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QHash, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -86,9 +86,11 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   'cleanupDrawCallData', 'instanceBufferData', 'releaseInstanceBuffer',
   'particleData'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QSSGRhiContextPrivate that Python can read are
-  attributes, 10 in all: 'q_ptr', 'm_rhi', 'm_mainRpDesc', 'm_cb', 'm_rt',
-  'm_textures', 'm_meshes', 'm_mainSamples', 'm_mainViewCount', 'm_stats';
-  see the section 'NAMESPACE'.
+  attributes, 16 in all: 'q_ptr', 'm_rhi', 'm_mainRpDesc', 'm_cb', 'm_rt',
+  'm_textures', 'm_meshes', 'm_mainSamples', 'm_mainViewCount',
+  'm_drawCallData', 'm_srbCache', 'm_pipelines', 'm_computePipelines',
+  'm_dummyTextures', 'm_instanceBuffers', 'm_stats'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,7 +150,8 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRhiContextPrivate3getEP14QSSGRhiContext',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QSSGRhiContextPrivate._cuteAt(address)
 
   @staticmethod
@@ -162,7 +165,8 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     #  bool QSSGRhiContextPrivate::shaderDebuggingEnabled()
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN21QSSGRhiContextPrivate22shaderDebuggingEnabledEv')
+        'ritual_ZN21QSSGRhiContextPrivate22shaderDebuggingEnabledEv',
+    )
 
   @staticmethod
   def editorMode() -> bool:
@@ -175,7 +179,8 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     #  bool QSSGRhiContextPrivate::editorMode()
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN21QSSGRhiContextPrivate10editorModeEv')
+        'ritual_ZN21QSSGRhiContextPrivate10editorModeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +214,12 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   m_meshes = Field()
   m_mainSamples = Field()
   m_mainViewCount = Field()
+  m_drawCallData = Field()
+  m_srbCache = Field()
+  m_pipelines = Field()
+  m_computePipelines = Field()
+  m_dummyTextures = Field()
+  m_instanceBuffers = Field()
   m_stats = Field()
 
   #  Virtual Variables
@@ -320,6 +331,120 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_21QSSGRhiContextPrivate15m_mainViewCount',
     )
+
+  @m_drawCallData.GET
+  def _getM_drawCallData(
+      self,
+  ) -> QHash[QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData]:
+    """
+    Reads Qt's data member 'QHash<QSSGRhiDrawCallDataKey,
+    QSSGRhiDrawCallData> QSSGRhiContextPrivate::m_drawCallData' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRhiContextPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QHash<QSSGRhiDrawCallDataKey,
+    #      QSSGRhiDrawCallData> QSSGRhiContextPrivate::m_drawCallData
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate14m_drawCallData',
+    )
+    from . import QSSGRhiDrawCallData
+    return QHash[QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData]._cuteInside(address, self)
+
+  @m_srbCache.GET
+  def _getM_srbCache(
+      self,
+  ) -> QHash[QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QHash<QSSGRhiShaderResourceBindingList,
+    QRhiShaderResourceBindings *> QSSGRhiContextPrivate::m_srbCache' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRhiContextPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHash<QSSGRhiShaderResourceBindingList,
+    #      QRhiShaderResourceBindings *> QSSGRhiContextPrivate::m_srbCache
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate10m_srbCache',
+    )
+    from ..QtGui import QRhiShaderResourceBindings
+    return QHash[QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings]._cuteInside(address, self)
+
+  @m_pipelines.GET
+  def _getM_pipelines(
+      self,
+  ) -> QHash[QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline]:
+    """
+    Reads Qt's data member 'QHash<QSSGGraphicsPipelineStateKey,
+    QRhiGraphicsPipeline *> QSSGRhiContextPrivate::m_pipelines' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRhiContextPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QHash<QSSGGraphicsPipelineStateKey,
+    #      QRhiGraphicsPipeline *> QSSGRhiContextPrivate::m_pipelines
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate11m_pipelines',
+    )
+    from ..QtGui import QRhiGraphicsPipeline
+    return QHash[QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline]._cuteInside(address, self)
+
+  @m_computePipelines.GET
+  def _getM_computePipelines(
+      self,
+  ) -> QHash[QSSGComputePipelineStateKey, QRhiComputePipeline]:
+    """
+    Reads Qt's data member 'QHash<QSSGComputePipelineStateKey,
+    QRhiComputePipeline *> QSSGRhiContextPrivate::m_computePipelines' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRhiContextPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHash<QSSGComputePipelineStateKey,
+    #      QRhiComputePipeline *> QSSGRhiContextPrivate::m_computePipelines
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate18m_computePipelines',
+    )
+    from ..QtGui import QRhiComputePipeline
+    return QHash[QSSGComputePipelineStateKey, QRhiComputePipeline]._cuteInside(address, self)
+
+  @m_dummyTextures.GET
+  def _getM_dummyTextures(
+      self,
+  ) -> QHash[QSSGRhiDummyTextureKey, QRhiTexture]:
+    """
+    Reads Qt's data member 'QHash<QSSGRhiDummyTextureKey, QRhiTexture *>
+    QSSGRhiContextPrivate::m_dummyTextures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGRhiContextPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QSSGRhiDummyTextureKey, QRhiTexture *>
+    #      QSSGRhiContextPrivate::m_dummyTextures
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate15m_dummyTextures',
+    )
+    from ..QtGui import QRhiTexture
+    return QHash[QSSGRhiDummyTextureKey, QRhiTexture]._cuteInside(address, self)
+
+  @m_instanceBuffers.GET
+  def _getM_instanceBuffers(
+      self,
+  ) -> QHash[QSSGRenderInstanceTable, QSSGRhiInstanceBufferData]:
+    """
+    Reads Qt's data member 'QHash<QSSGRenderInstanceTable *,
+    QSSGRhiInstanceBufferData> QSSGRhiContextPrivate::m_instanceBuffers' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRhiContextPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHash<QSSGRenderInstanceTable *,
+    #      QSSGRhiInstanceBufferData>
+    #      QSSGRhiContextPrivate::m_instanceBuffers
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate17m_instanceBuffers',
+    )
+    from . import QSSGRhiInstanceBufferData
+    return QHash[QSSGRenderInstanceTable, QSSGRhiInstanceBufferData]._cuteInside(address, self)
 
   @m_stats.GET
   def _getM_stats(self) -> QSSGRhiContextStats:
@@ -475,6 +600,145 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QSSGRhiContextPrivate::m_mainViewCount
     self.uglySide.call(
         'ritual_set_21QSSGRhiContextPrivate15m_mainViewCount', value,
+    )
+
+  @m_drawCallData.SET
+  def _setM_drawCallData(
+      self,
+      value: QHash[QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSSGRhiDrawCallDataKey,
+    QSSGRhiDrawCallData> QSSGRhiContextPrivate::m_drawCallData'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiDrawCallData
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData](value)
+    if not isinstance(value, QHash[QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData]):
+      raise TypeException(
+          'm_drawCallData', value, QHash[QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData])
+    #  writes the data member QHash<QSSGRhiDrawCallDataKey,
+    #      QSSGRhiDrawCallData> QSSGRhiContextPrivate::m_drawCallData
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate14m_drawCallData',
+        self._valueOf(value),
+    )
+
+  @m_srbCache.SET
+  def _setM_srbCache(
+      self,
+      value: QHash[QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSSGRhiShaderResourceBindingList,
+    QRhiShaderResourceBindings *> QSSGRhiContextPrivate::m_srbCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiShaderResourceBindings
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings](value)
+    if not isinstance(value, QHash[QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings]):
+      raise TypeException(
+          'm_srbCache', value, QHash[QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings])
+    #  writes the data member QHash<QSSGRhiShaderResourceBindingList,
+    #      QRhiShaderResourceBindings *> QSSGRhiContextPrivate::m_srbCache
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate10m_srbCache',
+        self._valueOf(value),
+    )
+
+  @m_pipelines.SET
+  def _setM_pipelines(
+      self,
+      value: QHash[QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSSGGraphicsPipelineStateKey,
+    QRhiGraphicsPipeline *> QSSGRhiContextPrivate::m_pipelines'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiGraphicsPipeline
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline](value)
+    if not isinstance(value, QHash[QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline]):
+      raise TypeException(
+          'm_pipelines', value, QHash[QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline])
+    #  writes the data member QHash<QSSGGraphicsPipelineStateKey,
+    #      QRhiGraphicsPipeline *> QSSGRhiContextPrivate::m_pipelines
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate11m_pipelines',
+        self._valueOf(value),
+    )
+
+  @m_computePipelines.SET
+  def _setM_computePipelines(
+      self,
+      value: QHash[QSSGComputePipelineStateKey, QRhiComputePipeline],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSSGComputePipelineStateKey,
+    QRhiComputePipeline *> QSSGRhiContextPrivate::m_computePipelines'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiComputePipeline
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSSGComputePipelineStateKey, QRhiComputePipeline](value)
+    if not isinstance(value, QHash[QSSGComputePipelineStateKey, QRhiComputePipeline]):
+      raise TypeException(
+          'm_computePipelines', value, QHash[QSSGComputePipelineStateKey, QRhiComputePipeline])
+    #  writes the data member QHash<QSSGComputePipelineStateKey,
+    #      QRhiComputePipeline *> QSSGRhiContextPrivate::m_computePipelines
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate18m_computePipelines',
+        self._valueOf(value),
+    )
+
+  @m_dummyTextures.SET
+  def _setM_dummyTextures(
+      self,
+      value: QHash[QSSGRhiDummyTextureKey, QRhiTexture],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSSGRhiDummyTextureKey, QRhiTexture *>
+    QSSGRhiContextPrivate::m_dummyTextures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSSGRhiDummyTextureKey, QRhiTexture](value)
+    if not isinstance(value, QHash[QSSGRhiDummyTextureKey, QRhiTexture]):
+      raise TypeException(
+          'm_dummyTextures', value, QHash[QSSGRhiDummyTextureKey, QRhiTexture])
+    #  writes the data member QHash<QSSGRhiDummyTextureKey, QRhiTexture *>
+    #      QSSGRhiContextPrivate::m_dummyTextures
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate15m_dummyTextures',
+        self._valueOf(value),
+    )
+
+  @m_instanceBuffers.SET
+  def _setM_instanceBuffers(
+      self,
+      value: QHash[QSSGRenderInstanceTable, QSSGRhiInstanceBufferData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QSSGRenderInstanceTable *,
+    QSSGRhiInstanceBufferData> QSSGRhiContextPrivate::m_instanceBuffers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiInstanceBufferData
+    if isinstance(value, (list, tuple)):
+      value = QHash[QSSGRenderInstanceTable, QSSGRhiInstanceBufferData](value)
+    if not isinstance(value, QHash[QSSGRenderInstanceTable, QSSGRhiInstanceBufferData]):
+      raise TypeException(
+          'm_instanceBuffers', value, QHash[QSSGRenderInstanceTable, QSSGRhiInstanceBufferData])
+    #  writes the data member QHash<QSSGRenderInstanceTable *,
+    #      QSSGRhiInstanceBufferData>
+    #      QSSGRhiContextPrivate::m_instanceBuffers
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate17m_instanceBuffers',
+        self._valueOf(value),
     )
 
   @m_stats.SET
@@ -662,7 +926,8 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN21QSSGRhiContextPrivateC1ER14QSSGRhiContextP4QRhi',
-        self._addressOf(rhiCtx), self._addressOf(rhi_)))
+        self._addressOf(rhiCtx), self._addressOf(rhi_),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiContextPrivate) -> None:
@@ -685,7 +950,8 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiContextPrivate &other)
     self._noteCreation(QSSGRhiContextPrivate, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN21QSSGRhiContextPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

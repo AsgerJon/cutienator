@@ -31,6 +31,9 @@
     ],
     "ritual_set_28QCRhiDistanceFieldGlyphCache13ReferenceFont10glyphCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache13ReferenceFontD1Ev": [
+      "nothing", "address"
     ]
   }
 }

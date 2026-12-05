@@ -112,6 +112,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_19QQuickLoaderPrivate6status": ["char", "address"],
-    "ritual_set_19QQuickLoaderPrivate6status": ["nothing", "address", "char"]
+    "ritual_set_19QQuickLoaderPrivate6status": ["nothing", "address", "char"],
+    "ritual_ZN19QQuickLoaderPrivate10initResizeEv": ["nothing", "address"]
   }
 }

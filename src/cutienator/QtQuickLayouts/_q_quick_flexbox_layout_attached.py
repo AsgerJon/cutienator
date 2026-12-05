@@ -134,7 +134,8 @@ class QQuickFlexboxLayoutAttached(QObject):
     return Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN27QQuickFlexboxLayoutAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,7 +287,8 @@ class QQuickFlexboxLayoutAttached(QObject):
     self._noteCreation(QQuickFlexboxLayoutAttached, lambda: Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN27QQuickFlexboxLayoutAttachedC1EP7QObject',
-        self._addressOf(object, 'QObject')))
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

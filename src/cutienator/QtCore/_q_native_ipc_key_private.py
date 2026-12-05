@@ -104,7 +104,8 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate9legacyKeyERK13QNativeIpcKey',
-        CuteMixin._valueOf(key))
+        CuteMixin._valueOf(key),
+    )
 
   @staticmethod
   @overload(QNativeIpcKey, str)
@@ -131,7 +132,9 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate12setLegacyKeyER13QNativeIpcKeyRK7Q'
-        'String', CuteMixin._addressOf(key), legacyKey)
+        'String',
+        CuteMixin._addressOf(key), legacyKey,
+    )
 
   @staticmethod
   @overload(QNativeIpcKey, str, str)
@@ -166,8 +169,9 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate22setNativeAndLegacyKeysER13QNative'
-        'IpcKeyRK7QStringS4_', CuteMixin._addressOf(key), nativeKey,
-        legacyKey)
+        'IpcKeyRK7QStringS4_',
+        CuteMixin._addressOf(key), nativeKey, legacyKey,
+    )
 
   @staticmethod
   @overload(QNativeIpcKey)
@@ -198,7 +202,8 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QNativeIpcKeyPrivate12makeExtendedER13QNativeIpcKey',
-        CuteMixin._addressOf(key))
+        CuteMixin._addressOf(key),
+    )
     return QNativeIpcKeyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +300,8 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QNativeIpcKeyPrivate::QNativeIpcKeyPrivate()
     self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QNativeIpcKeyPrivateC1Ev'))
+        'QtCore', 'ritual_ZN20QNativeIpcKeyPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNativeIpcKeyPrivate) -> None:
@@ -318,7 +324,8 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QNativeIpcKeyPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

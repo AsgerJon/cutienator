@@ -323,6 +323,18 @@
     ],
     "ritual_set_35QVirtualKeyboardInputContextPrivate28cursorRectIntersectsClipRect": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate20activeNavigationKeys": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate20activeNavigationKeys": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate10activeKeys": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate10activeKeys": [
+      "nothing", "address", "address"
     ]
   }
 }

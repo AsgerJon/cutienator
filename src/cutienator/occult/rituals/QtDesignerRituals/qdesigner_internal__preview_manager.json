@@ -80,6 +80,12 @@
     ],
     "ritual_ZN18qdesigner_internal14PreviewManager19updatePreviewClosedEP7QWidget": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManager11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PreviewManagerD1Ev": [
+      "nothing", "address"
     ]
   }
 }

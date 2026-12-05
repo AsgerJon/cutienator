@@ -93,7 +93,8 @@ class QSjisCodec(QTextCodec):
     """
     #  QByteArray QSjisCodec::_name()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QSjisCodec5_nameEv')
+        'QtCore5Compat', 'ritual_ZN10QSjisCodec5_nameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -112,7 +113,8 @@ class QSjisCodec(QTextCodec):
     """
     #  QList<QByteArray> QSjisCodec::_aliases()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QSjisCodec8_aliasesEv')
+        'QtCore5Compat', 'ritual_ZN10QSjisCodec8_aliasesEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -125,7 +127,8 @@ class QSjisCodec(QTextCodec):
     """
     #  int QSjisCodec::_mibEnum()
     return Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QSjisCodec8_mibEnumEv')
+        'QtCore5Compat', 'ritual_ZN10QSjisCodec8_mibEnumEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,7 +348,8 @@ class QSjisCodec(QTextCodec):
     """
     #  QSjisCodec::QSjisCodec()
     self._noteCreation(QSjisCodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN10QSjisCodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN10QSjisCodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -177,6 +177,28 @@
     "ritual_get_21QDBusPlatformMenuItem10m_shortcut": ["address", "address"],
     "ritual_set_21QDBusPlatformMenuItem10m_shortcut": [
       "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_quint64_QDBusPlatformMenuItem_ptr": ["address"],
+    "ritual_map_put_QHash_quint64_QDBusPlatformMenuItem_ptr": [
+      "nothing", "address", "unsigned long long", "address"
+    ],
+    "ritual_map_size_QHash_quint64_QDBusPlatformMenuItem_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_quint64_QDBusPlatformMenuItem_ptr": [
+      "unsigned long long", "address", "long long"
+    ],
+    "ritual_map_value_QHash_quint64_QDBusPlatformMenuItem_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_quint64_QDBusPlatformMenuItem_ptr": [
+      "bool", "address", "unsigned long long"
+    ],
+    "ritual_map_get_QHash_quint64_QDBusPlatformMenuItem_ptr": [
+      "address", "address", "unsigned long long"
+    ],
+    "ritual_map_drop_QHash_quint64_QDBusPlatformMenuItem_ptr": [
+      "nothing", "address"
     ]
   }
 }

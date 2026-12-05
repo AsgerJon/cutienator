@@ -194,7 +194,8 @@ class QLottieFillEffect(QLottieBase):
     """
     #  QLottieFillEffect::QLottieFillEffect()
     self._noteCreation(QLottieFillEffect, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN17QLottieFillEffectC1Ev'))
+        'QtLottie', 'ritual_ZN17QLottieFillEffectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieFillEffect) -> None:
@@ -216,7 +217,8 @@ class QLottieFillEffect(QLottieBase):
     #  QLottieFillEffect::QLottieFillEffect(const QLottieFillEffect &other)
     self._noteCreation(QLottieFillEffect, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN17QLottieFillEffectC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

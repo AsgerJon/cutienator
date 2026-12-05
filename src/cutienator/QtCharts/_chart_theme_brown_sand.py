@@ -129,7 +129,8 @@ class ChartThemeBrownSand(ChartTheme):
     """
     #  ChartThemeBrownSand::ChartThemeBrownSand()
     self._noteCreation(ChartThemeBrownSand, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN19ChartThemeBrownSandC1Ev'))
+        'QtCharts', 'ritual_ZN19ChartThemeBrownSandC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ChartThemeBrownSand) -> None:
@@ -152,7 +153,8 @@ class ChartThemeBrownSand(ChartTheme):
     #      &other)
     self._noteCreation(ChartThemeBrownSand, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN19ChartThemeBrownSandC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

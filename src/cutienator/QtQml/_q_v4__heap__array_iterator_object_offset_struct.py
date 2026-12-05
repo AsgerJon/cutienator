@@ -212,7 +212,8 @@ class ArrayIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         ArrayIteratorObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
-            'ritual_ZN3QV44Heap31ArrayIteratorObjectOffsetStructC1Ev'))
+            'ritual_ZN3QV44Heap31ArrayIteratorObjectOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ArrayIteratorObjectOffsetStruct) -> None:
@@ -240,7 +241,9 @@ class ArrayIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
         ArrayIteratorObjectOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap31ArrayIteratorObjectOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::ArrayIteratorObjectOffsetStruct')))
+            self._valueOf(other,
+            'QV4::Heap::ArrayIteratorObjectOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

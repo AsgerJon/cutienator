@@ -129,7 +129,8 @@ class QWaylandObject(QObject):
     #  QString QWaylandObject::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN14QWaylandObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,7 +281,8 @@ class QWaylandObject(QObject):
     #  QWaylandObject::QWaylandObject(QObject *parent)
     self._noteCreation(QWaylandObject, lambda: Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN14QWaylandObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, QObject)
@@ -312,8 +314,9 @@ class QWaylandObject(QObject):
     self._noteCreation(QWaylandObject, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandObjectC1ER14QObjectPrivateP7QObject',
-        self._addressOf(d, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(d, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

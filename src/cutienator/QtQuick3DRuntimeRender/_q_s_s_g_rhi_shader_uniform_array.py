@@ -252,8 +252,8 @@ class QSSGRhiShaderUniformArray(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiShaderUniformArray::QSSGRhiShaderUniformArray()
     self._noteCreation(QSSGRhiShaderUniformArray, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGRhiShaderUniformArrayC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN25QSSGRhiShaderUniformArrayC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiShaderUniformArray) -> None:
@@ -276,7 +276,9 @@ class QSSGRhiShaderUniformArray(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiShaderUniformArray &other)
     self._noteCreation(QSSGRhiShaderUniformArray, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGRhiShaderUniformArrayC1ERKS_', self._valueOf(other)))
+        'ritual_ZN25QSSGRhiShaderUniformArrayC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

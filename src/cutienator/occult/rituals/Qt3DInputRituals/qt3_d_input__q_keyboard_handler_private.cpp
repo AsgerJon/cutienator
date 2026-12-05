@@ -278,3 +278,15 @@ void ritual_set_9Qt3DInput23QKeyboardHandlerPrivate7m_focus(
     bool value) {
   self->m_focus = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DInput::QKeyboardHandlerPrivate::keyEvent(QKeyEvent *event)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9Qt3DInput23QKeyboardHandlerPrivate8keyEventEPNS_9QKeyEventE(
+    Qt3DInput::QKeyboardHandlerPrivate *self,
+    Qt3DInput::QKeyEvent *event) {
+  self->keyEvent(event);
+}

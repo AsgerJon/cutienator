@@ -121,7 +121,8 @@ class QVirtualKeyboardObserver(QObject):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN24QVirtualKeyboardObserver2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,7 +208,8 @@ class QVirtualKeyboardObserver(QObject):
     self._noteCreation(QVirtualKeyboardObserver, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN24QVirtualKeyboardObserverC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

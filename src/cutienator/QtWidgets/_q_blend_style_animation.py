@@ -144,7 +144,8 @@ class QBlendStyleAnimation(QStyleAnimation):
     #  QString QBlendStyleAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QBlendStyleAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,7 +447,8 @@ class QBlendStyleAnimation(QStyleAnimation):
     #  QBlendStyleAnimation::QBlendStyleAnimation(Type type, QObject *target)
     self._noteCreation(QBlendStyleAnimation, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QBlendStyleAnimationC1ENS_4TypeEP7QObject',
-        type.value, self._addressOf(target, 'QObject')))
+        type.value, self._addressOf(target, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

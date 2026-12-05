@@ -172,7 +172,8 @@ class Q3DTheme(QObject):
     #  QString Q3DTheme::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN8Q3DTheme2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1035,7 +1036,8 @@ class Q3DTheme(QObject):
     #  Q3DTheme::Q3DTheme(QObject *parent)
     self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN8Q3DThemeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Theme)
   @overload(Theme, QObject)
@@ -1064,7 +1066,8 @@ class Q3DTheme(QObject):
     #  Q3DTheme::Q3DTheme(Theme themeType, QObject *parent)
     self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN8Q3DThemeC1ENS_5ThemeEP7QObject',
-        themeType.value, self._addressOf(parent, 'QObject')))
+        themeType.value, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Q3DThemePrivate, Theme)
   @overload(NoneType, Theme)
@@ -1103,8 +1106,9 @@ class Q3DTheme(QObject):
     self._noteCreation(Q3DTheme, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN8Q3DThemeC1EP15Q3DThemePrivateNS_5ThemeEP7QObject',
-        self._addressOf(d), themeType.value,
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(d), themeType.value, self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1581,7 +1585,7 @@ class Q3DTheme(QObject):
 #  Qt's 'QList<Q3DTheme *>': the list of Q3DTheme, which 'QList[Q3DTheme]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Q3DTheme.
-QList.createKind(
+QList.createSpecialization(
     Q3DTheme, 'address',
     make='ritual_list_make_Q3DTheme_ptr',
     add='ritual_list_add_Q3DTheme_ptr',

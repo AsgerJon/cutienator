@@ -199,7 +199,8 @@ class QRhiResourceUpdateBatch(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRhiResourceUpdateBatch, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN23QRhiResourceUpdateBatchC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

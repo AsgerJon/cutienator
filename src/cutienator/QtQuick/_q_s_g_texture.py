@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QSet
+from ..QtCore import QHash, QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -167,8 +167,9 @@ class QSGTexture(QObject):
     """
     #  QString QSGTexture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QSGTexture2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQuick', 'ritual_ZN10QSGTexture2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -700,7 +701,8 @@ class QSGTexture(QObject):
     """
     #  QSGTexture::QSGTexture()
     self._noteCreation(QSGTexture, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QSGTextureC1Ev'))
+        'QtQuick', 'ritual_ZN10QSGTextureC1Ev',
+    ))
 
   @overload(QSGTexturePrivate)
   def __init__(self, dd: QSGTexturePrivate) -> None:
@@ -720,7 +722,8 @@ class QSGTexture(QObject):
     #  QSGTexture::QSGTexture(QSGTexturePrivate &dd)
     self._noteCreation(QSGTexture, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN10QSGTextureC1ER17QSGTexturePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -815,7 +818,7 @@ class QSGTexture(QObject):
 #  Qt's 'QList<QSGTexture *>': the list of QSGTexture, which
 #  'QList[QSGTexture]' gives. It is made here, so that there is one as soon
 #  as there can be a QSGTexture.
-QList.createKind(
+QList.createSpecialization(
     QSGTexture, 'address',
     make='ritual_list_make_QSGTexture_ptr',
     add='ritual_list_add_QSGTexture_ptr',
@@ -828,11 +831,29 @@ QList.createKind(
 #  Qt's 'QSet<QSGTexture *>': the set of QSGTexture, which 'QSet[QSGTexture]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QSGTexture.
-QSet.createKind(
+QSet.createSpecialization(
     QSGTexture, 'address',
     make='ritual_qset_make_QSGTexture_ptr',
     add='ritual_qset_add_QSGTexture_ptr',
     size='ritual_qset_size_QSGTexture_ptr',
     at='ritual_qset_at_QSGTexture_ptr',
     drop='ritual_qset_drop_QSGTexture_ptr',
+)
+
+
+#  Qt's 'QHash<QObject *, QSGTexture *>', which 'QHash[QObject, QSGTexture]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+from ..QtCore import QObject
+QHash.createSpecialization(
+    QObject, QSGTexture, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QObject_ptr_QSGTexture_ptr',
+    put='ritual_map_put_QHash_QObject_ptr_QSGTexture_ptr',
+    size='ritual_map_size_QHash_QObject_ptr_QSGTexture_ptr',
+    key='ritual_map_key_QHash_QObject_ptr_QSGTexture_ptr',
+    value='ritual_map_value_QHash_QObject_ptr_QSGTexture_ptr',
+    has='ritual_map_has_QHash_QObject_ptr_QSGTexture_ptr',
+    get='ritual_map_get_QHash_QObject_ptr_QSGTexture_ptr',
+    drop='ritual_map_drop_QHash_QObject_ptr_QSGTexture_ptr',
 )

@@ -214,7 +214,8 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     #      QQmlJSDocumentEdit &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZeqRK18QQmlJSDocumentEditS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -244,7 +245,8 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     #      QQmlJSDocumentEdit &rhs)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZneRK18QQmlJSDocumentEditS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -271,7 +273,8 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlJSDocumentEdit::QQmlJSDocumentEdit()
     self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.callFrom(
-        'QtQmlCompiler', 'ritual_ZN18QQmlJSDocumentEditC1Ev'))
+        'QtQmlCompiler', 'ritual_ZN18QQmlJSDocumentEditC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSDocumentEdit) -> None:
@@ -294,7 +297,8 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQmlJSDocumentEdit, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN18QQmlJSDocumentEditC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,7 +324,7 @@ class QQmlJSDocumentEdit(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlJSDocumentEdit>': the list of QQmlJSDocumentEdit, which
 #  'QList[QQmlJSDocumentEdit]' gives. It is made here, so that there is one
 #  as soon as there can be a QQmlJSDocumentEdit.
-QList.createKind(
+QList.createSpecialization(
     QQmlJSDocumentEdit, 'value',
     make='ritual_list_make_QQmlJSDocumentEdit',
     add='ritual_list_add_QQmlJSDocumentEdit',

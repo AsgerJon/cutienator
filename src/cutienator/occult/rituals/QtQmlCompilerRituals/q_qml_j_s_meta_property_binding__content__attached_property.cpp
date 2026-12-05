@@ -28,3 +28,14 @@ extern "C" Q_DECL_EXPORT
 QQmlJSMetaPropertyBinding::Content::AttachedProperty *ritual_ZN25QQmlJSMetaPropertyBinding7Content16AttachedPropertyC1Ev() {
   return new QQmlJSMetaPropertyBinding::Content::AttachedProperty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSMetaPropertyBinding::Content::AttachedProperty::~AttachedProperty()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QQmlJSMetaPropertyBinding7Content16AttachedPropertyD1Ev(
+    QQmlJSMetaPropertyBinding::Content::AttachedProperty *self) {
+  delete self;
+}

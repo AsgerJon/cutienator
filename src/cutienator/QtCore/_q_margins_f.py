@@ -495,8 +495,9 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QMarginsF &lhs, const QMarginsF &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK9QMarginsFS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK9QMarginsFS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QMargins)
   def __eq__(self, rhs: QMargins) -> bool:
@@ -515,7 +516,8 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QMarginsF &lhs, const QMargins &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK9QMarginsFRK8QMargins',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs, 'QMargins'))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs, 'QMargins'),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -542,8 +544,9 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QMarginsF &lhs, const QMarginsF &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK9QMarginsFS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK9QMarginsFS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QMargins)
   def __ne__(self, rhs: QMargins) -> bool:
@@ -562,7 +565,8 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QMarginsF &lhs, const QMargins &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK9QMarginsFRK8QMargins',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs, 'QMargins'))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs, 'QMargins'),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -587,7 +591,8 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     """
     #  QMarginsF::QMarginsF()
     self._noteCreation(QMarginsF, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMarginsFC1Ev'))
+        'QtCore', 'ritual_ZN9QMarginsFC1Ev',
+    ))
 
   @overload(float, float, float, float)
   def __init__(
@@ -620,7 +625,8 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     """
     #  QMarginsF::QMarginsF(qreal left, qreal top, qreal right, qreal bottom)
     self._noteCreation(QMarginsF, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMarginsFC1Edddd', left, top, right, bottom))
+        'QtCore', 'ritual_ZN9QMarginsFC1Edddd', left, top, right, bottom,
+    ))
 
   @overload(QMargins)
   def __init__(self, margins: QMargins) -> None:
@@ -640,7 +646,8 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     #  QMarginsF::QMarginsF(const QMargins &margins)
     self._noteCreation(QMarginsF, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QMarginsFC1ERK8QMargins',
-        self._valueOf(margins, 'QMargins')))
+        self._valueOf(margins, 'QMargins'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMarginsF) -> None:
@@ -659,7 +666,8 @@ class QMarginsF(CuteMixin, metaclass=MetaCute):
     """
     #  QMarginsF::QMarginsF(const QMarginsF &other)
     self._noteCreation(QMarginsF, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QMarginsFC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QMarginsFC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

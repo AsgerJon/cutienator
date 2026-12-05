@@ -143,7 +143,8 @@ class QQuickSplitHandleAttached(QObject):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QQuickSplitHandleAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -177,7 +178,9 @@ class QQuickSplitHandleAttached(QObject):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QQuickSplitHandleAttached21qmlAttachedPropertiesEP7QObj'
-        'ect', CuteMixin._addressOf(object, 'QObject'))
+        'ect',
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQuickSplitHandleAttached._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +291,8 @@ class QQuickSplitHandleAttached(QObject):
     self._noteCreation(QQuickSplitHandleAttached, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN25QQuickSplitHandleAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

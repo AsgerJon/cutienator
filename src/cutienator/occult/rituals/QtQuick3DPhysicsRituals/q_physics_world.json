@@ -273,6 +273,18 @@
     "ritual_get_13QPhysicsWorld14m_frameFetched": ["bool", "address"],
     "ritual_set_13QPhysicsWorld14m_frameFetched": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsWorld21m_removedPhysicsNodes": [
+      "address", "address"
+    ],
+    "ritual_set_13QPhysicsWorld21m_removedPhysicsNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld20m_registeredContacts": [
+      "address", "address"
+    ],
+    "ritual_set_13QPhysicsWorld20m_registeredContacts": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -135,7 +135,8 @@ class QRemoteObjectAbstractPersistedStore(QObject):
     return Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN35QRemoteObjectAbstractPersistedStore2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,7 +260,8 @@ class QRemoteObjectAbstractPersistedStore(QObject):
         QRemoteObjectAbstractPersistedStore, lambda: Rituals.callFrom(
             'QtRemoteObjects',
             'ritual_ZN35QRemoteObjectAbstractPersistedStoreC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   @overload(QRemoteObjectAbstractPersistedStorePrivate, QObject)
   @overload(QRemoteObjectAbstractPersistedStorePrivate, NoneType)
@@ -296,7 +298,8 @@ class QRemoteObjectAbstractPersistedStore(QObject):
             'QtRemoteObjects',
             'ritual_ZN35QRemoteObjectAbstractPersistedStoreC1ER42QRemoteObj'
             'ectAbstractPersistedStorePrivateP7QObject',
-            self._addressOf(dptr), self._addressOf(parent, 'QObject')))
+            self._addressOf(dptr), self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

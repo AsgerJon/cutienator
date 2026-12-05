@@ -261,6 +261,30 @@
     ],
     "ritual_drop_QXYSeries__QXYSeries_PointsConfigurationHash": [
       "nothing", "address"
+    ],
+    "ritual_map_make_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "address"
+    ],
+    "ritual_map_put_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "address", "address", "int"
+    ],
+    "ritual_map_drop_QHash_QXYSeries__PointConfiguration_QVariant": [
+      "nothing", "address"
     ]
   }
 }

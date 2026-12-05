@@ -1691,3 +1691,21 @@ void ritual_set_16QMenuSloppyState18m_use_reset_action(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+#if defined(Q_OS_LINUX)
+//  void QMenuSloppyState::timeout()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QMenuSloppyState7timeoutEv(QMenuSloppyState *self) {
+  self->timeout();
+}
+#endif  // defined(Q_OS_LINUX)
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

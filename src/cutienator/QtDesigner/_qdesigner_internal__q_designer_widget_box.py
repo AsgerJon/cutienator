@@ -159,7 +159,8 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18QDesignerWidgetBox2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(
@@ -208,7 +209,8 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
         'ritual_ZN18qdesigner_internal18QDesignerWidgetBox10findWidgetEPK27'
         'QDesignerWidgetBoxInterfaceRK7QStringS6_PNS1_6WidgetE',
         CuteMixin._addressOf(wbox), className, category,
-        CuteMixin._addressOf(widgetData))
+        CuteMixin._addressOf(widgetData),
+    )
 
   @staticmethod
   @overload(str, str, bool, QString)
@@ -256,8 +258,9 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18QDesignerWidgetBox7xmlToUiERK7QStri'
-        'ngS3_bPS1_', name, xml, insertFakeTopLevel,
-        CuteMixin._addressOf(errorMessage))
+        'ngS3_bPS1_',
+        name, xml, insertFakeTopLevel, CuteMixin._addressOf(errorMessage),
+    )
     from . import DomUI
     return DomUI._cuteAt(address)
 
@@ -299,7 +302,9 @@ class QDesignerWidgetBox(QDesignerWidgetBoxInterface):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18QDesignerWidgetBox7xmlToUiERK7QStri'
-        'ngS3_b', name, xml, insertFakeTopLevel)
+        'ngS3_b',
+        name, xml, insertFakeTopLevel,
+    )
     from . import DomUI
     return DomUI._cuteAt(address)
 

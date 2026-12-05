@@ -287,7 +287,8 @@ class NameSpaceImport(QQmlJS.AST.Node):
     #      importedBinding)
     self._noteCreation(NameSpaceImport, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST15NameSpaceImportC1E11QStringView',
-        self._addressOf(pool), importedBinding))
+        self._addressOf(pool), importedBinding,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

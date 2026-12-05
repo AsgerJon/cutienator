@@ -77,7 +77,8 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QStyleFactory::keys()
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QStyleFactory4keysEv')
+        'QtWidgets', 'ritual_ZN13QStyleFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -103,7 +104,8 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStyle *QStyleFactory::create(const QString &a0)
     address = Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QStyleFactory6createERK7QString', key)
+        'QtWidgets', 'ritual_ZN13QStyleFactory6createERK7QString', key,
+    )
     from . import QStyle
     return QStyle._cuteAt(address)
 
@@ -169,7 +171,8 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStyleFactory::QStyleFactory()
     self._noteCreation(QStyleFactory, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QStyleFactoryC1Ev'))
+        'QtWidgets', 'ritual_ZN13QStyleFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleFactory) -> None:
@@ -188,8 +191,8 @@ class QStyleFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStyleFactory::QStyleFactory(const QStyleFactory &other)
     self._noteCreation(QStyleFactory, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QStyleFactoryC1ERKS_',
-        self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN13QStyleFactoryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

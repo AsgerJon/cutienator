@@ -133,7 +133,8 @@ class QChannelMappingForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QChannelMappingForeign::QChannelMappingForeign()
     self._noteCreation(QChannelMappingForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickAnimation', 'ritual_ZN22QChannelMappingForeignC1Ev'))
+        'Qt3DQuickAnimation', 'ritual_ZN22QChannelMappingForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QChannelMappingForeign) -> None:
@@ -156,7 +157,8 @@ class QChannelMappingForeign(CuteMixin, metaclass=MetaCute):
     #      QChannelMappingForeign &other)
     self._noteCreation(QChannelMappingForeign, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation', 'ritual_ZN22QChannelMappingForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

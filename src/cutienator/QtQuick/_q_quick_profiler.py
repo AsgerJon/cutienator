@@ -242,7 +242,8 @@ class QQuickProfiler(QObject, QQmlProfilerDefinitions):
     #  QString QQuickProfiler::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickProfiler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, AnimationThread)
@@ -267,7 +268,8 @@ class QQuickProfiler(QObject, QQmlProfilerDefinitions):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickProfiler14animationFrameExNS_15AnimationThreadE',
-        delta, threadId.value)
+        delta, threadId.value,
+    )
 
   @staticmethod
   @overload(QUrl, QSize)
@@ -293,7 +295,8 @@ class QQuickProfiler(QObject, QQmlProfilerDefinitions):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN14QQuickProfiler21pixmapLoadingFinishedERK4QUrlRK5QSize',
-        CuteMixin._valueOf(url), CuteMixin._valueOf(size))
+        CuteMixin._valueOf(url), CuteMixin._valueOf(size),
+    )
 
   @staticmethod
   def registerAnimationCallback() -> None:
@@ -305,7 +308,8 @@ class QQuickProfiler(QObject, QQmlProfilerDefinitions):
     """
     #  void QQuickProfiler::registerAnimationCallback()
     Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QQuickProfiler25registerAnimationCallbackEv')
+        'QtQuick', 'ritual_ZN14QQuickProfiler25registerAnimationCallbackEv',
+    )
 
   @staticmethod
   @overload(QObject)
@@ -326,7 +330,8 @@ class QQuickProfiler(QObject, QQmlProfilerDefinitions):
     #  void QQuickProfiler::initialize(QObject *parent)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickProfiler10initializeEP7QObject',
-        CuteMixin._addressOf(parent, 'QObject'))
+        CuteMixin._addressOf(parent, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,7 +551,8 @@ class QQuickProfiler(QObject, QQmlProfilerDefinitions):
     #  QQuickProfiler::QQuickProfiler(QObject *parent)
     self._noteCreation(QQuickProfiler, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN14QQuickProfilerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

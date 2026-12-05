@@ -16,7 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMultiHash, QMultiMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -28,6 +28,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
   QDataStream = WAIT['QDataStream']
   QDateTime = WAIT['QDateTime']
@@ -48,11 +49,12 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaders that has a ritual and that Python can
-  call so far, 27 names in all: 'swap', 'append', 'insert', 'replace',
+  call so far, 31 names in all: 'swap', 'append', 'insert', 'replace',
   'replaceOrAppend', 'contains', 'clear', 'removeAll', 'removeAt', 'value',
   'values', 'valueAt', 'nameAt', 'combinedValue', 'intValue', 'intValueAt',
   'dateTimeValue', 'dateTimeValueAt', 'setDateTimeValue', 'rangeValues',
   'setRangeValues', 'size', 'reserve', 'isEmpty', 'wellKnownHeaderName',
+  'fromMultiMap', 'fromMultiHash', 'toMultiMap', 'toMultiHash',
   '__rlshift__', 'verify'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -81,19 +83,9 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   - Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
     QList<std::pair<QByteArray, QByteArray>> &headers)': names
     'QList<std::pair<QByteArray, QByteArray>>', which has no cute class yet.
-  - Qt's 'QHttpHeaders QHttpHeaders::fromMultiMap(const QMultiMap<QByteArray,
-    QByteArray> &headers)': names 'QMultiMap<QByteArray, QByteArray>', which
-    has no cute class yet.
-  - Qt's 'QHttpHeaders QHttpHeaders::fromMultiHash(const
-    QMultiHash<QByteArray, QByteArray> &headers)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'QList<std::pair<QByteArray, QByteArray>>
     QHttpHeaders::toListOfPairs() const': gives a type Python has no way to
     take yet.
-  - Qt's 'QMultiMap<QByteArray, QByteArray> QHttpHeaders::toMultiMap()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QMultiHash<QByteArray, QByteArray> QHttpHeaders::toMultiHash()
-    const': gives a type Python has no way to take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &stream, QHttpHeaders
     &headers)': an operator between other classes, written inside this one.
 
@@ -115,9 +107,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   - A function giving a QHttpHeaders back gives a copy the ritual made for
     Python, in a new cute QHttpHeaders.
   - Each name of Qt's QHttpHeaders that has no cute function yet,
-    'dateTimeValues', 'fromListOfPairs', 'fromMultiHash', 'fromMultiMap',
-    'intValues', 'toListOfPairs', 'toMultiHash', 'toMultiMap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'dateTimeValues', 'fromListOfPairs', 'intValues', 'toListOfPairs', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHttpHeaders, each a class in here as in C++,
@@ -312,7 +303,7 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   #  QHttpHeaders::WellKnownHeader, which 'QList[WellKnownHeader]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QHttpHeaders::WellKnownHeader.
-  QList.createKind(
+  QList.createSpecialization(
       WellKnownHeader, 'enum',
       make='ritual_list_make_QHttpHeaders__WellKnownHeader',
       add='ritual_list_add_QHttpHeaders__WellKnownHeader',
@@ -351,9 +342,80 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN12QHttpHeaders19wellKnownHeaderNameENS_15WellKnownHeaderE',
-        name.value)
+        name.value,
+    )
     from ..QtCore import QByteArrayView
     return QByteArrayView._cuteOwning(address)
+
+  @staticmethod
+  @overload(QMultiMap[QByteArray, QByteArray])
+  def fromMultiMap(
+      headers: QMultiMap[QByteArray, QByteArray],
+  ) -> QHttpHeaders:
+    """
+    Calls Qt's 'QHttpHeaders QHttpHeaders::fromMultiMap(const
+    QMultiMap<QByteArray, QByteArray> &headers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#fromMultiMap
+
+    Parameters
+    ----------
+
+    headers : QMultiMap[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    QHttpHeaders
+      A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
+    """
+    #  QHttpHeaders QHttpHeaders::fromMultiMap(const QMultiMap<QByteArray,
+    #      QByteArray> &headers)
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN12QHttpHeaders12fromMultiMapERK9QMultiMapI10QByteArrayS1_'
+        'E',
+        CuteMixin._valueOf(headers),
+    )
+    return QHttpHeaders._cuteOwning(address)
+
+  @staticmethod
+  @overload(QMultiHash[QByteArray, QByteArray])
+  def fromMultiHash(
+      headers: QMultiHash[QByteArray, QByteArray],
+  ) -> QHttpHeaders:
+    """
+    Calls Qt's 'QHttpHeaders QHttpHeaders::fromMultiHash(const
+    QMultiHash<QByteArray, QByteArray> &headers)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#fromMultiHash
+
+    Parameters
+    ----------
+
+    headers : QMultiHash[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    Returns
+    -------
+
+    QHttpHeaders
+      A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
+    """
+    #  QHttpHeaders QHttpHeaders::fromMultiHash(const QMultiHash<QByteArray,
+    #      QByteArray> &headers)
+    address = Rituals.callFrom(
+        'QtNetwork',
+        'ritual_ZN12QHttpHeaders13fromMultiHashERK10QMultiHashI10QByteArray'
+        'S1_E',
+        CuteMixin._valueOf(headers),
+    )
+    return QHttpHeaders._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -879,6 +941,42 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     #  bool QHttpHeaders::isEmpty() const
     return self.uglySide.call('ritual_ZNK12QHttpHeaders7isEmptyEv')
 
+  def toMultiMap(self) -> QMultiMap[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'QMultiMap<QByteArray, QByteArray> QHttpHeaders::toMultiMap()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#toMultiMap
+
+    Returns
+    -------
+
+    QMultiMap[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiMap<QByteArray, QByteArray> QHttpHeaders::toMultiMap() const
+    address = self.uglySide.call('ritual_ZNK12QHttpHeaders10toMultiMapEv')
+    from ..QtCore import QByteArray
+    return QMultiMap[QByteArray, QByteArray]._cuteOwning(address)
+
+  def toMultiHash(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'QMultiHash<QByteArray, QByteArray>
+    QHttpHeaders::toMultiHash() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhttpheaders.html#toMultiHash
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMultiHash<QByteArray, QByteArray> QHttpHeaders::toMultiHash() const
+    address = self.uglySide.call('ritual_ZNK12QHttpHeaders11toMultiHashEv')
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1003,7 +1101,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QHttpHeaders &headers)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_Zls6QDebugRK12QHttpHeaders',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1033,7 +1132,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     #      &headers)
     address = Rituals.callFrom(
         'QtNetwork', 'ritual_ZlsR11QDataStreamRK12QHttpHeaders',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1060,7 +1160,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpHeaders::QHttpHeaders()
     self._noteCreation(QHttpHeaders, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHttpHeadersC1Ev'))
+        'QtNetwork', 'ritual_ZN12QHttpHeadersC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpHeaders) -> None:
@@ -1079,7 +1180,8 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpHeaders::QHttpHeaders(const QHttpHeaders &other)
     self._noteCreation(QHttpHeaders, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN12QHttpHeadersC1ERKS_', self._valueOf(other)))
+        'QtNetwork', 'ritual_ZN12QHttpHeadersC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1458,32 +1560,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
         "class yet.")
 
   @staticmethod
-  def fromMultiHash(*__, **_) -> Never:
-    """
-    Qt's 'QHttpHeaders QHttpHeaders::fromMultiHash(const
-    QMultiHash<QByteArray, QByteArray> &headers)': names
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.fromMultiHash' has no cute function yet. Qt's "
-        "'QHttpHeaders QHttpHeaders::fromMultiHash(const "
-        "QMultiHash<QByteArray, QByteArray> &headers)': names "
-        "'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.")
-
-  @staticmethod
-  def fromMultiMap(*__, **_) -> Never:
-    """
-    Qt's 'QHttpHeaders QHttpHeaders::fromMultiMap(const QMultiMap<QByteArray,
-    QByteArray> &headers)': names 'QMultiMap<QByteArray, QByteArray>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.fromMultiMap' has no cute function yet. Qt's "
-        "'QHttpHeaders QHttpHeaders::fromMultiMap(const "
-        "QMultiMap<QByteArray, QByteArray> &headers)': names "
-        "'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.")
-
-  @staticmethod
   def intValues(*__, **_) -> Never:
     """
     - Qt's 'std::optional<QList<qint64>>
@@ -1513,25 +1589,3 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
         "'QList<std::pair<QByteArray, QByteArray>> "
         "QHttpHeaders::toListOfPairs() const': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def toMultiHash(*__, **_) -> Never:
-    """
-    Qt's 'QMultiHash<QByteArray, QByteArray> QHttpHeaders::toMultiHash()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.toMultiHash' has no cute function yet. Qt's "
-        "'QMultiHash<QByteArray, QByteArray> QHttpHeaders::toMultiHash() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def toMultiMap(*__, **_) -> Never:
-    """
-    Qt's 'QMultiMap<QByteArray, QByteArray> QHttpHeaders::toMultiMap()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QHttpHeaders.toMultiMap' has no cute function yet. Qt's "
-        "'QMultiMap<QByteArray, QByteArray> QHttpHeaders::toMultiMap() "
-        "const': gives a type Python has no way to take yet.")

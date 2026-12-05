@@ -22,6 +22,9 @@
     ],
     "ritual_list_drop_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
       "nothing", "address"
+    ],
+    "ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharacteristicD1Ev": [
+      "nothing", "address"
     ]
   }
 }

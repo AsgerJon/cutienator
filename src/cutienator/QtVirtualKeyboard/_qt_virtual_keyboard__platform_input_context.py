@@ -152,7 +152,8 @@ class PlatformInputContext(QPlatformInputContext):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard20PlatformInputContext2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,7 +675,8 @@ class PlatformInputContext(QPlatformInputContext):
     #  QtVirtualKeyboard::PlatformInputContext::PlatformInputContext()
     self._noteCreation(PlatformInputContext, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
-        'ritual_ZN17QtVirtualKeyboard20PlatformInputContextC1Ev'))
+        'ritual_ZN17QtVirtualKeyboard20PlatformInputContextC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

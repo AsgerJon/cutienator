@@ -123,7 +123,8 @@ class QFormBuilder(QAbstractFormBuilder):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN12QFormBuilder12widgetByNameEP7QWidgetRK7QString',
-        CuteMixin._addressOf(topLevel), name)
+        CuteMixin._addressOf(topLevel), name,
+    )
     from ..QtWidgets import QWidget
     return QWidget._cuteAt(address)
 
@@ -247,7 +248,8 @@ class QFormBuilder(QAbstractFormBuilder):
     """
     #  QFormBuilder::QFormBuilder()
     self._noteCreation(QFormBuilder, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN12QFormBuilderC1Ev'))
+        'QtDesigner', 'ritual_ZN12QFormBuilderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

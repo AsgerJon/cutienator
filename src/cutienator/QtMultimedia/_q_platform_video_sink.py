@@ -140,7 +140,8 @@ class QPlatformVideoSink(QObject):
     #  QString QPlatformVideoSink::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN18QPlatformVideoSink2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -714,7 +715,8 @@ class QPlatformVideoSink(QObject):
     #  QPlatformVideoSink::QPlatformVideoSink(QVideoSink *parent)
     self._noteCreation(QPlatformVideoSink, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN18QPlatformVideoSinkC1EP10QVideoSink',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

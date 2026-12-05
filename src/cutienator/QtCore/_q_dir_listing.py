@@ -712,7 +712,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       """
       #  QDirListing::DirEntry::DirEntry()
       self._noteCreation(QDirListing.DirEntry, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QDirListing8DirEntryC1Ev'))
+          'QtCore', 'ritual_ZN11QDirListing8DirEntryC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDirListing.DirEntry) -> None:
@@ -733,7 +734,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       #  QDirListing::DirEntry::DirEntry(const QDirListing::DirEntry &other)
       self._noteCreation(QDirListing.DirEntry, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QDirListing8DirEntryC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -878,7 +880,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       #  QDirListing::const_iterator::const_iterator()
       self._noteCreation(
           QDirListing.const_iterator, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN11QDirListing14const_iteratorC1Ev'))
+              'QtCore', 'ritual_ZN11QDirListing14const_iteratorC1Ev',
+          ))
 
     @overload(int)
     @overload(NoneType)
@@ -903,8 +906,10 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QDirListing.const_iterator, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN11QDirListing14const_iteratorC1EP18QDirListingPrivat'
-              'e', dp))
+              'ritual_ZN11QDirListing14const_iteratorC1EP18QDirListingPriva'
+              'te',
+              dp,
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1034,7 +1039,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       #  bool operator==(sentinel a0, sentinel a1)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqN11QDirListing8sentinelES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -1063,7 +1069,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(sentinel a0, sentinel a1)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneN11QDirListing8sentinelES0_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -1089,7 +1096,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       """
       #  QDirListing::sentinel::sentinel()
       self._noteCreation(QDirListing.sentinel, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QDirListing8sentinelC1Ev'))
+          'QtCore', 'ritual_ZN11QDirListing8sentinelC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QDirListing.sentinel) -> None:
@@ -1110,7 +1118,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       #  QDirListing::sentinel::sentinel(const QDirListing::sentinel &other)
       self._noteCreation(QDirListing.sentinel, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QDirListing8sentinelC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1161,7 +1170,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  DirEntry QDirListing::next(DirEntry a0)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDirListing4nextENS_8DirEntryE',
-        CuteMixin._valueOf(dirEntry))
+        CuteMixin._valueOf(dirEntry),
+    )
     return QDirListing.DirEntry._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1340,7 +1350,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDirListing, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QDirListingC1ERK7QString6QFlagsINS_12IteratorFlagEE',
-        path, flags.value))
+        path, flags.value,
+    ))
 
   @overload(str, QStringList)
   @overload(str, QStringList, IteratorFlags)
@@ -1377,7 +1388,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDirListing, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QDirListingC1ERK7QStringRK5QListIS0_E6QFlagsINS_12Itera'
-        'torFlagEE', path, self._valueOf(nameFilters), flags.value))
+        'torFlagEE',
+        path, self._valueOf(nameFilters), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -188,7 +188,8 @@ class QQmlObjectOrGadget(QQmlMetaObject):
     #  QQmlObjectOrGadget::QQmlObjectOrGadget(QObject *obj)
     self._noteCreation(QQmlObjectOrGadget, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlObjectOrGadgetC1EP7QObject',
-        self._addressOf(obj, 'QObject')))
+        self._addressOf(obj, 'QObject'),
+    ))
 
   @overload(QMetaObject)
   def __init__(self, metaObject: Optional[QMetaObject]) -> None:
@@ -210,7 +211,8 @@ class QQmlObjectOrGadget(QQmlMetaObject):
     #  QQmlObjectOrGadget::QQmlObjectOrGadget(const QMetaObject *metaObject)
     self._noteCreation(QQmlObjectOrGadget, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlObjectOrGadgetC1EPK11QMetaObject',
-        self._addressOf(metaObject, 'QMetaObject')))
+        self._addressOf(metaObject, 'QMetaObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlObjectOrGadget) -> None:
@@ -233,7 +235,8 @@ class QQmlObjectOrGadget(QQmlMetaObject):
     #      &other)
     self._noteCreation(QQmlObjectOrGadget, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlObjectOrGadgetC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QMetaObject, object)
   @overload(NoneType, object)
@@ -269,7 +272,8 @@ class QQmlObjectOrGadget(QQmlMetaObject):
     gadget = self._memoryOf(gadget, None, True)
     self._noteCreation(QQmlObjectOrGadget, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN18QQmlObjectOrGadgetC1EPK11QMetaObjectPv',
-        self._addressOf(metaObject, 'QMetaObject'), gadget[0]))
+        self._addressOf(metaObject, 'QMetaObject'), gadget[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

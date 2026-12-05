@@ -198,7 +198,8 @@ class QQuickWebEngineProfile(QObject):
     #      n)
     return Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN22QQuickWebEngineProfile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def defaultProfile() -> Optional[QQuickWebEngineProfile]:
@@ -219,7 +220,8 @@ class QQuickWebEngineProfile(QObject):
     #  QQuickWebEngineProfile *QQuickWebEngineProfile::defaultProfile()
     address = Rituals.callFrom(
         'QtWebEngineQuick',
-        'ritual_ZN22QQuickWebEngineProfile14defaultProfileEv')
+        'ritual_ZN22QQuickWebEngineProfile14defaultProfileEv',
+    )
     return QQuickWebEngineProfile._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1165,7 +1167,8 @@ class QQuickWebEngineProfile(QObject):
     #  QQuickWebEngineProfile::QQuickWebEngineProfile(QObject *parent)
     self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineQuick', 'ritual_ZN22QQuickWebEngineProfileC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -1198,7 +1201,8 @@ class QQuickWebEngineProfile(QObject):
     self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN22QQuickWebEngineProfileC1ERK7QStringP7QObject',
-        storageName, self._addressOf(parent, 'QObject')))
+        storageName, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int)
   @overload(int, QObject)
@@ -1236,7 +1240,9 @@ class QQuickWebEngineProfile(QObject):
     self._noteCreation(QQuickWebEngineProfile, lambda: Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN22QQuickWebEngineProfileC1EP29QQuickWebEngineProfilePriva'
-        'teP7QObject', a0, self._addressOf(parent, 'QObject')))
+        'teP7QObject',
+        a0, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

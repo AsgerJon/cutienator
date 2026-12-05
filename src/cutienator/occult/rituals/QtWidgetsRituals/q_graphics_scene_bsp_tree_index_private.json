@@ -109,6 +109,12 @@
     ],
     "ritual_set_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_33QGraphicsSceneBspTreeIndexPrivate12removedItems": [
+      "address", "address"
+    ],
+    "ritual_set_33QGraphicsSceneBspTreeIndexPrivate12removedItems": [
+      "nothing", "address", "address"
     ]
   }
 }

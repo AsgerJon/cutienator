@@ -174,7 +174,8 @@ class QAccessibleSlider(QAccessibleAbstractSlider):
     #  QAccessibleSlider::QAccessibleSlider(QWidget *w)
     self._noteCreation(QAccessibleSlider, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QAccessibleSliderC1EP7QWidget',
-        self._addressOf(w)))
+        self._addressOf(w),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

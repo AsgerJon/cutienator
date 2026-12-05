@@ -442,7 +442,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlListReference::QQmlListReference()
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlListReferenceC1Ev'))
+        'QtQml', 'ritual_ZN17QQmlListReferenceC1Ev',
+    ))
 
   @overload(QVariant, QQmlEngine)
   @overload(QVariant, NoneType)
@@ -474,7 +475,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     #      QQmlEngine *engine)
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1ERK8QVariantP10QQmlEngine',
-        self._valueOf(variant), self._addressOf(engine)))
+        self._valueOf(variant), self._addressOf(engine),
+    ))
 
   @overload(QObject, str, QQmlEngine)
   @overload(QObject, str, NoneType)
@@ -517,7 +519,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1EP7QObjectPKcP10QQmlEngine',
         self._addressOf(o, 'QObject'), self._bytesOf(property),
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   @overload(QVariant)
   def __init__(self, variant: QVariant) -> None:
@@ -539,7 +542,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     #  QQmlListReference::QQmlListReference(const QVariant &variant)
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1ERK8QVariant',
-        self._valueOf(variant)))
+        self._valueOf(variant),
+    ))
 
   @overload(QObject, str)
   @overload(QObject, NoneType)
@@ -567,7 +571,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     #  QQmlListReference::QQmlListReference(QObject *o, const char *property)
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QQmlListReferenceC1EP7QObjectPKc',
-        self._addressOf(o, 'QObject'), self._bytesOf(property)))
+        self._addressOf(o, 'QObject'), self._bytesOf(property),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QQmlListReference) -> None:
@@ -588,7 +593,8 @@ class QQmlListReference(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlListReference::QQmlListReference(const QQmlListReference &a0)
     self._noteCreation(QQmlListReference, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlListReferenceC1ERKS_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN17QQmlListReferenceC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

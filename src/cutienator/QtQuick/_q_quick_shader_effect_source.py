@@ -194,7 +194,8 @@ class QQuickShaderEffectSource(QQuickItem):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QQuickShaderEffectSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1104,7 +1105,8 @@ class QQuickShaderEffectSource(QQuickItem):
     #  QQuickShaderEffectSource::QQuickShaderEffectSource(QQuickItem *parent)
     self._noteCreation(QQuickShaderEffectSource, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QQuickShaderEffectSourceC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -23,6 +23,7 @@
     ],
     "ritual_own_ZNK15QDomTextPrivate4saveER11QTextStreamii": [
       "nothing", "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_ZN15QDomTextPrivate9splitTextEi": ["address", "address", "int"]
   }
 }

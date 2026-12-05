@@ -110,7 +110,8 @@ class Parameter(QV4.CompiledData.Parameter):
     #      QmlIR::Parameter::stringToBuiltinType(const QString &typeName)
     return QV4.CompiledData.CommonType(Rituals.callFrom(
         'QtQml', 'ritual_ZN5QmlIR9Parameter19stringToBuiltinTypeERK7QString',
-        typeName))
+        typeName,
+    ))
 
   @staticmethod
   @overload(
@@ -154,8 +155,10 @@ class Parameter(QV4.CompiledData.Parameter):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN5QmlIR9Parameter8initTypeEPN3QV412CompiledData13Parameter'
-        'TypeERK7QStringiNS3_4FlagE', CuteMixin._addressOf(paramType),
-        typeName, typeNameIndex, listFlag.value)
+        'TypeERK7QStringiNS3_4FlagE',
+        CuteMixin._addressOf(paramType), typeName, typeNameIndex,
+        listFlag.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,7 +251,8 @@ class Parameter(QV4.CompiledData.Parameter):
     """
     #  QmlIR::Parameter::Parameter()
     self._noteCreation(Parameter, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR9ParameterC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR9ParameterC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Parameter) -> None:
@@ -267,7 +271,8 @@ class Parameter(QV4.CompiledData.Parameter):
     """
     #  QmlIR::Parameter::Parameter(const QmlIR::Parameter &other)
     self._noteCreation(Parameter, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR9ParameterC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR9ParameterC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

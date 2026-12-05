@@ -205,7 +205,8 @@ class QGraphicsSceneEvent(QEvent):
     #  QGraphicsSceneEvent::QGraphicsSceneEvent(Type type)
     self._noteCreation(QGraphicsSceneEvent, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QGraphicsSceneEventC1EN6QEvent4TypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

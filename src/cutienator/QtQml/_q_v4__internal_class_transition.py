@@ -263,7 +263,8 @@ class InternalClassTransition(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::InternalClassTransition::InternalClassTransition()
     self._noteCreation(InternalClassTransition, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV423InternalClassTransitionC1Ev'))
+        'QtQml', 'ritual_ZN3QV423InternalClassTransitionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: InternalClassTransition) -> None:
@@ -286,7 +287,8 @@ class InternalClassTransition(CuteMixin, metaclass=MetaCute):
     #      QV4::InternalClassTransition &other)
     self._noteCreation(InternalClassTransition, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV423InternalClassTransitionC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

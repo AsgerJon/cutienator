@@ -176,7 +176,8 @@ class QServiceLocator(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QServiceLocator, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore15QServiceLocatorC1EPNS_13QAspectEngineE',
-        self._addressOf(aspectEngine)))
+        self._addressOf(aspectEngine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

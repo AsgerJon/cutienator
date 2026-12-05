@@ -116,8 +116,9 @@ class QSaveFile(QFileDevice):
     """
     #  QString QSaveFile::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QSaveFile2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN9QSaveFile2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,7 +278,8 @@ class QSaveFile(QFileDevice):
     #  QSaveFile::QSaveFile(QObject *parent)
     self._noteCreation(QSaveFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QSaveFileC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -301,8 +303,9 @@ class QSaveFile(QFileDevice):
     """
     #  QSaveFile::QSaveFile(const QString &name, QObject *parent)
     self._noteCreation(QSaveFile, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QSaveFileC1ERK7QStringP7QObject', name,
-        self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN9QSaveFileC1ERK7QStringP7QObject',
+        name, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

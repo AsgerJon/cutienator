@@ -323,7 +323,8 @@ class QCursorData(CuteMixin, metaclass=MetaCute):
     """
     #  QCursorData::QCursorData(Qt::CursorShape s)
     self._noteCreation(QCursorData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QCursorDataC1EN2Qt11CursorShapeE', s.value))
+        'QtGui', 'ritual_ZN11QCursorDataC1EN2Qt11CursorShapeE', s.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCursorData) -> None:
@@ -342,7 +343,8 @@ class QCursorData(CuteMixin, metaclass=MetaCute):
     """
     #  QCursorData::QCursorData(const QCursorData &other)
     self._noteCreation(QCursorData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QCursorDataC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QCursorDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

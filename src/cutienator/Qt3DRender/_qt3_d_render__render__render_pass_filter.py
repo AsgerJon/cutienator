@@ -236,7 +236,8 @@ class RenderPassFilter(Qt3DRender.Render.FrameGraphNode):
     """
     #  Qt3DRender::Render::RenderPassFilter::RenderPassFilter()
     self._noteCreation(RenderPassFilter, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16RenderPassFilterC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16RenderPassFilterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

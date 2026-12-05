@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QDoubleVector2D
 else:
@@ -47,20 +47,17 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QClipperUtils that has a ritual and that Python can
-  call so far, 6 names in all: 'clipperScaleFactor', 'pointInPolygon',
-  'clearClipper', 'addSubjectPath', 'addClipPolygon', 'setPolygon'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QClipperUtils that Python can read are attributes, 1 in all: 'd_ptr'; see
-  the section 'NAMESPACE'.
+  call so far, 7 names in all: 'clipperScaleFactor', 'pointInPolygon',
+  'clearClipper', 'addSubjectPath', 'addClipPolygon', 'execute',
+  'setPolygon'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QClipperUtils that Python can read are attributes, 1
+  in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QClipperUtils::~QClipperUtils()': the destructor: Python removes
     its C++ QClipperUtils by it, and has no other use for it.
-  - Qt's 'QList<QList<QDoubleVector2D>> QClipperUtils::execute(Operation op,
-    PolyFillType subjFillType, PolyFillType clipFillType)': gives a type
-    Python has no way to take yet.
   - Qt's 'writes the data member QClipperUtilsPrivate *
     QClipperUtils::d_ptr': a data member of a type Python has no way to hand
     over yet.
@@ -77,9 +74,6 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QClipperUtils back gives a copy the ritual made for
     Python, in a new cute QClipperUtils.
-  - Each name of Qt's QClipperUtils that has no cute function yet, 'execute',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QClipperUtils, each a class in here as in
@@ -121,7 +115,8 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     """
     #  double QClipperUtils::clipperScaleFactor()
     return Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN13QClipperUtils18clipperScaleFactorEv')
+        'QtPositioning', 'ritual_ZN13QClipperUtils18clipperScaleFactorEv',
+    )
 
   @staticmethod
   @overload(QDoubleVector2D, QList[QDoubleVector2D])
@@ -152,7 +147,9 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN13QClipperUtils14pointInPolygonERK15QDoubleVector2DRK5QLi'
-        'stIS0_E', CuteMixin._valueOf(point), CuteMixin._valueOf(polygon))
+        'stIS0_E',
+        CuteMixin._valueOf(point), CuteMixin._valueOf(polygon),
+    )
 
   @overload(QDoubleVector2D)
   def pointInPolygon(self, point: QDoubleVector2D) -> int:
@@ -273,7 +270,8 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     """
     #  QClipperUtils::QClipperUtils()
     self._noteCreation(QClipperUtils, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN13QClipperUtilsC1Ev'))
+        'QtPositioning', 'ritual_ZN13QClipperUtilsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QClipperUtils) -> None:
@@ -293,7 +291,8 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     #  QClipperUtils::QClipperUtils(const QClipperUtils &other)
     self._noteCreation(QClipperUtils, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN13QClipperUtilsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,15 +377,48 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
         self._valueOf(path),
     )
 
-  @staticmethod
-  def execute(*__, **_) -> Never:
+  @overload(Operation)
+  @overload(Operation, PolyFillType)
+  @overload(Operation, PolyFillType, PolyFillType)
+  def execute(
+      self,
+      op: Operation,
+      subjFillType: PolyFillType = PolyFillType.pftNonZero,
+      clipFillType: PolyFillType = PolyFillType.pftNonZero,
+  ) -> QList[QList[QDoubleVector2D]]:
     """
-    Qt's 'QList<QList<QDoubleVector2D>> QClipperUtils::execute(Operation op,
-    PolyFillType subjFillType, PolyFillType clipFillType)': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QList<QList<QDoubleVector2D>>
+    QClipperUtils::execute(Operation op, PolyFillType subjFillType,
+    PolyFillType clipFillType)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qclipperutils.html#execute
+
+    Parameters
+    ----------
+
+    op : Operation
+      Passed on as its number.
+
+    subjFillType : PolyFillType
+      Passed on as its number. May be left out, as in Qt: it is then
+      PolyFillType.pftNonZero.
+
+    clipFillType : PolyFillType
+      Passed on as its number. May be left out, as in Qt: it is then
+      PolyFillType.pftNonZero.
+
+    Returns
+    -------
+
+    QList[QList[QDoubleVector2D]]
+      A new cute list around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QClipperUtils.execute' has no cute function yet. Qt's "
-        "'QList<QList<QDoubleVector2D>> QClipperUtils::execute(Operation "
-        "op, PolyFillType subjFillType, PolyFillType clipFillType)': gives "
-        "a type Python has no way to take yet.")
+    #  QList<QList<QDoubleVector2D>> QClipperUtils::execute(Operation op,
+    #      PolyFillType subjFillType, PolyFillType clipFillType)
+    address = self.uglySide.call(
+        'ritual_ZN13QClipperUtils7executeENS_9OperationENS_12PolyFillTypeES'
+        '1_',
+        op.value, subjFillType.value, clipFillType.value,
+    )
+    from . import QDoubleVector2D
+    return QList[QList[QDoubleVector2D]]._cuteOwning(address)

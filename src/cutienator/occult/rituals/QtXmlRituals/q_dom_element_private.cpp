@@ -1927,3 +1927,38 @@ void ritual_own_ZNK18QDomElementPrivate9afterSaveER11QTextStreamii(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  void QDomElementPrivate::setAttribute(const QString &name, const QString
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QDomElementPrivate12setAttributeERK7QStringS2_(
+    QDomElementPrivate *self,
+    const QString *name,
+    const QString *value) {
+  self->setAttribute(*name, *value);
+}
+#endif  // QT_CONFIG(dom)
+
+#if QT_CONFIG(dom)
+//  void QDomElementPrivate::setAttributeNS(const QString &nsURI, const
+//      QString &qName, const QString &newValue)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QDomElementPrivate14setAttributeNSERK7QStringS2_S2_(
+    QDomElementPrivate *self,
+    const QString *nsURI,
+    const QString *qName,
+    const QString *newValue) {
+  self->setAttributeNS(*nsURI, *qName, *newValue);
+}
+#endif  // QT_CONFIG(dom)
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

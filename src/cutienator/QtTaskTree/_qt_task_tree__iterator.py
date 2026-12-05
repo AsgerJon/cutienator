@@ -212,7 +212,8 @@ class Iterator(CuteMixin, metaclass=MetaCute):
       """
       #  QtTaskTree::Iterator::LazyList::LazyList()
       self._noteCreation(Iterator.LazyList, lambda: Rituals.callFrom(
-          'QtTaskTree', 'ritual_ZN10QtTaskTree8Iterator8LazyListC1Ev'))
+          'QtTaskTree', 'ritual_ZN10QtTaskTree8Iterator8LazyListC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: Iterator.LazyList) -> None:
@@ -236,7 +237,8 @@ class Iterator(CuteMixin, metaclass=MetaCute):
       #      QtTaskTree::Iterator::LazyList &other)
       self._noteCreation(Iterator.LazyList, lambda: Rituals.callFrom(
           'QtTaskTree', 'ritual_ZN10QtTaskTree8Iterator8LazyListC1ERKS1_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,7 +343,8 @@ class Iterator(CuteMixin, metaclass=MetaCute):
     #  QtTaskTree::Iterator::Iterator(const Iterator &other)
     self._noteCreation(Iterator, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree8IteratorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -353,7 +356,8 @@ class Iterator(CuteMixin, metaclass=MetaCute):
     """
     #  QtTaskTree::Iterator::Iterator()
     self._noteCreation(Iterator, lambda: Rituals.callFrom(
-        'QtTaskTree', 'ritual_ZN10QtTaskTree8IteratorC1Ev'))
+        'QtTaskTree', 'ritual_ZN10QtTaskTree8IteratorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -210,7 +210,8 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
     """
     #  Color4ub::Color4ub()
     self._noteCreation(Color4ub, lambda: Rituals.callFrom(
-        'QtQuick3DParticles', 'ritual_ZN8Color4ubC1Ev'))
+        'QtQuick3DParticles', 'ritual_ZN8Color4ubC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Color4ub) -> None:
@@ -230,7 +231,8 @@ class Color4ub(CuteMixin, metaclass=MetaCute):
     #  Color4ub::Color4ub(const Color4ub &other)
     self._noteCreation(Color4ub, lambda: Rituals.callFrom(
         'QtQuick3DParticles', 'ritual_ZN8Color4ubC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

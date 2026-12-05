@@ -249,7 +249,8 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLCompositorWindow::QOpenGLCompositorWindow()
     self._noteCreation(QOpenGLCompositorWindow, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN23QOpenGLCompositorWindowC1Ev'))
+        'QtOpenGL', 'ritual_ZN23QOpenGLCompositorWindowC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,7 +303,7 @@ class QOpenGLCompositorWindow(CuteMixin, metaclass=MetaCute):
 #  QOpenGLCompositorWindow, which 'QList[QOpenGLCompositorWindow]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QOpenGLCompositorWindow.
-QList.createKind(
+QList.createSpecialization(
     QOpenGLCompositorWindow, 'address',
     make='ritual_list_make_QOpenGLCompositorWindow_ptr',
     add='ritual_list_add_QOpenGLCompositorWindow_ptr',

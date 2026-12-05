@@ -131,7 +131,8 @@ class QSvgCssAnimation(QSvgAbstractAnimation):
     """
     #  QSvgCssAnimation::QSvgCssAnimation()
     self._noteCreation(QSvgCssAnimation, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN16QSvgCssAnimationC1Ev'))
+        'QtSvg', 'ritual_ZN16QSvgCssAnimationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

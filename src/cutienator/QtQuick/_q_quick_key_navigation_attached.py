@@ -169,7 +169,8 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     #      int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN27QQuickKeyNavigationAttached2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -203,7 +204,9 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickKeyNavigationAttached21qmlAttachedPropertiesEP7QO'
-        'bject', CuteMixin._addressOf(obj, 'QObject'))
+        'bject',
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     return QQuickKeyNavigationAttached._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -650,7 +653,8 @@ class QQuickKeyNavigationAttached(QObject, QQuickItemKeyFilter):
     #  QQuickKeyNavigationAttached::QQuickKeyNavigationAttached(QObject *a0)
     self._noteCreation(QQuickKeyNavigationAttached, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN27QQuickKeyNavigationAttachedC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

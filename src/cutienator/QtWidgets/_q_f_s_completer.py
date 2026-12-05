@@ -260,7 +260,8 @@ class QFSCompleter(QCompleter):
     self._noteCreation(QFSCompleter, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN12QFSCompleterC1EP16QFileSystemModelP7QObject',
-        self._addressOf(model), self._addressOf(parent, 'QObject')))
+        self._addressOf(model), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

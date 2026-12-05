@@ -181,7 +181,8 @@ class ImportRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::ImportRule::ImportRule()
     self._noteCreation(ImportRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10ImportRuleC1Ev'))
+        'QtGui', 'ritual_ZN4QCss10ImportRuleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ImportRule) -> None:
@@ -200,7 +201,8 @@ class ImportRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::ImportRule::ImportRule(const QCss::ImportRule &other)
     self._noteCreation(ImportRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10ImportRuleC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss10ImportRuleC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,7 +228,7 @@ class ImportRule(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::ImportRule>': the list of QCss::ImportRule, which
 #  'QList[ImportRule]' gives. It is made here, so that there is one as soon
 #  as there can be a QCss::ImportRule.
-QList.createKind(
+QList.createSpecialization(
     ImportRule, 'value',
     make='ritual_list_make_QCss__ImportRule',
     add='ritual_list_add_QCss__ImportRule',

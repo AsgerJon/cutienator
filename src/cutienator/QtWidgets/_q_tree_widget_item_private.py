@@ -326,7 +326,8 @@ class QTreeWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTreeWidgetItemPrivate, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN22QTreeWidgetItemPrivateC1EP15QTreeWidgetItem',
-        self._addressOf(item)))
+        self._addressOf(item),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTreeWidgetItemPrivate) -> None:
@@ -349,7 +350,8 @@ class QTreeWidgetItemPrivate(CuteMixin, metaclass=MetaCute):
     #      QTreeWidgetItemPrivate &other)
     self._noteCreation(QTreeWidgetItemPrivate, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QTreeWidgetItemPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

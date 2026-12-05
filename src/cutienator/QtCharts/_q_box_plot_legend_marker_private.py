@@ -142,7 +142,8 @@ class QBoxPlotLegendMarkerPrivate(QLegendMarkerPrivate):
     #      int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN27QBoxPlotLegendMarkerPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,8 +320,9 @@ class QBoxPlotLegendMarkerPrivate(QLegendMarkerPrivate):
     self._noteCreation(QBoxPlotLegendMarkerPrivate, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN27QBoxPlotLegendMarkerPrivateC1EP20QBoxPlotLegendMarkerP1'
-        '4QBoxPlotSeriesP7QLegend', self._addressOf(q),
-        self._addressOf(series), self._addressOf(legend)))
+        '4QBoxPlotSeriesP7QLegend',
+        self._addressOf(q), self._addressOf(series), self._addressOf(legend),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

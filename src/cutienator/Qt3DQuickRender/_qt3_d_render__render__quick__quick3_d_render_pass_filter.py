@@ -142,7 +142,9 @@ class Quick3DRenderPassFilter(QObject):
     return Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick23Quick3DRenderPassFilter2trEPKc'
-        'S4_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'S4_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,7 +262,9 @@ class Quick3DRenderPassFilter(QObject):
     self._noteCreation(Quick3DRenderPassFilter, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick23Quick3DRenderPassFilterC1EP7QO'
-        'bject', self._addressOf(parent, 'QObject')))
+        'bject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

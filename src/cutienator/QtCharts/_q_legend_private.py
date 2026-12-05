@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject
+from ..QtCore import Qt, QHash, QList, QObject
 from . import QLegend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,12 +62,12 @@ class QLegendPrivate(QObject):
   'handleCountChanged', 'insertMarkerHelper', 'addMarkers',
   'removeMarkerHelper', 'removeMarkers', 'decorateMarker', 'decorateMarkers',
   'updateToolTips'. It can be made from Python, in 1 way; see '__init__'. The
-  data members of Qt's QLegendPrivate that Python can read are attributes, 20
+  data members of Qt's QLegendPrivate that Python can read are attributes, 21
   in all: 'q_ptr', 'm_presenter', 'm_layout', 'm_resizer', 'm_chart',
   'm_items', 'm_alignment', 'm_brush', 'm_pen', 'm_font', 'm_labelBrush',
   'm_diameter', 'm_attachedToChart', 'm_backgroundVisible',
   'm_reverseMarkers', 'm_showToolTips', 'm_interactive', 'm_markerShape',
-  'm_markers', 'm_series'; see the section 'NAMESPACE'.
+  'm_markers', 'm_series', 'm_markerHash'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,7 +144,8 @@ class QLegendPrivate(QObject):
     #  QString QLegendPrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14QLegendPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QLegendMarker)
@@ -174,7 +175,8 @@ class QLegendPrivate(QObject):
     address = Rituals.callFrom(
         'QtCharts',
         'ritual_ZN14QLegendPrivate13relatedObjectEPK13QLegendMarker',
-        CuteMixin._addressOf(l))
+        CuteMixin._addressOf(l),
+    )
     return QObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +222,7 @@ class QLegendPrivate(QObject):
   m_markerShape = Field()
   m_markers = Field()
   m_series = Field()
+  m_markerHash = Field()
 
   #  Virtual Variables
 
@@ -438,6 +441,20 @@ class QLegendPrivate(QObject):
     address = self.uglySide.call('ritual_get_14QLegendPrivate8m_series')
     from . import QAbstractSeries
     return QList[QAbstractSeries]._cuteInside(address, self)
+
+  @m_markerHash.GET
+  def _getM_markerHash(self) -> QHash[QGraphicsItem, QLegendMarker]:
+    """
+    Reads Qt's data member 'QHash<QGraphicsItem *, QLegendMarker *>
+    QLegendPrivate::m_markerHash' in place: what it gives stands for the
+    member itself, and a change made through it changes this QLegendPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGraphicsItem *, QLegendMarker *>
+    #      QLegendPrivate::m_markerHash
+    address = self.uglySide.call('ritual_get_14QLegendPrivate12m_markerHash')
+    from . import QLegendMarker
+    return QHash[QGraphicsItem, QLegendMarker]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -765,6 +782,28 @@ class QLegendPrivate(QObject):
         'ritual_set_14QLegendPrivate8m_series', self._valueOf(value),
     )
 
+  @m_markerHash.SET
+  def _setM_markerHash(
+      self,
+      value: QHash[QGraphicsItem, QLegendMarker],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGraphicsItem *, QLegendMarker *>
+    QLegendPrivate::m_markerHash'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLegendMarker
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGraphicsItem, QLegendMarker](value)
+    if not isinstance(value, QHash[QGraphicsItem, QLegendMarker]):
+      raise TypeException(
+          'm_markerHash', value, QHash[QGraphicsItem, QLegendMarker])
+    #  writes the data member QHash<QGraphicsItem *, QLegendMarker *>
+    #      QLegendPrivate::m_markerHash
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate12m_markerHash', self._valueOf(value),
+    )
+
   @overload(QPointF)
   def setOffset(self, offset: QPointF) -> None:
     """
@@ -839,7 +878,8 @@ class QLegendPrivate(QObject):
         'QtCharts',
         'ritual_ZN14QLegendPrivateC1EP14ChartPresenterP6QChartP7QLegend',
         self._addressOf(presenter), self._addressOf(chart),
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

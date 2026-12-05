@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 from ..QtQuick3D import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -205,7 +205,8 @@ class QQuick3DParticle(QQuick3DObject):
     #  QString QQuick3DParticle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DParticles', 'ritual_ZN16QQuick3DParticle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1347,7 +1348,8 @@ class QQuick3DParticle(QQuick3DObject):
     self._noteCreation(QQuick3DParticle, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN16QQuick3DParticleC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuick3DObjectPrivate)
   @overload(QQuick3DObjectPrivate, QQuick3DNode)
@@ -1381,7 +1383,9 @@ class QQuick3DParticle(QQuick3DObject):
     self._noteCreation(QQuick3DParticle, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN16QQuick3DParticleC1ER21QQuick3DObjectPrivateP12QQuick3DN'
-        'ode', self._addressOf(dd), self._addressOf(parent)))
+        'ode',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1705,11 +1709,29 @@ class QQuick3DParticle(QQuick3DObject):
 #  Qt's 'QList<QQuick3DParticle *>': the list of QQuick3DParticle, which
 #  'QList[QQuick3DParticle]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuick3DParticle.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DParticle, 'address',
     make='ritual_list_make_QQuick3DParticle_ptr',
     add='ritual_list_add_QQuick3DParticle_ptr',
     size='ritual_list_size_QQuick3DParticle_ptr',
     at='ritual_list_at_QQuick3DParticle_ptr',
     drop='ritual_list_drop_QQuick3DParticle_ptr',
+)
+
+
+#  Qt's 'QMap<QQuick3DParticle *, QMetaObject::Connection>', which
+#  'QMap[QQuick3DParticle, QMetaObject.Connection]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+from ..QtCore import QMetaObject
+QMap.createSpecialization(
+    QQuick3DParticle, QMetaObject.Connection, 'value',
+    keyCrossing='address',
+    make='ritual_map_make_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
+    put='ritual_map_put_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
+    size='ritual_map_size_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
+    key='ritual_map_key_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
+    value='ritual_map_value_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
+    has='ritual_map_has_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
+    get='ritual_map_get_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
+    drop='ritual_map_drop_QMap_QQuick3DParticle_ptr_QMetaObject__Connection',
 )

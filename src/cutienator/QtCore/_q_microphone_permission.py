@@ -180,7 +180,8 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
       #  QMicrophonePermission::ShortData::ShortData()
       self._noteCreation(
           QMicrophonePermission.ShortData, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN21QMicrophonePermission9ShortDataC1Ev'))
+              'QtCore', 'ritual_ZN21QMicrophonePermission9ShortDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QMicrophonePermission.ShortData) -> None:
@@ -205,7 +206,8 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QMicrophonePermission.ShortData, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN21QMicrophonePermission9ShortDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,7 +360,8 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
       """
       #  QMicrophonePermission::U::U()
       self._noteCreation(QMicrophonePermission.U, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN21QMicrophonePermission1UC1Ev'))
+          'QtCore', 'ritual_ZN21QMicrophonePermission1UC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QMicrophonePermission.U) -> None:
@@ -378,7 +381,8 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
       #  QMicrophonePermission::U::U(const QMicrophonePermission::U &other)
       self._noteCreation(QMicrophonePermission.U, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN21QMicrophonePermission1UC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload(int)
     @overload(NoneType)
@@ -402,7 +406,9 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QMicrophonePermission.U, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN21QMicrophonePermission1UC1EP28QMicrophonePermissionPri'
-          'vate', _d))
+          'vate',
+          _d,
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,7 +499,8 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
     """
     #  QMicrophonePermission::QMicrophonePermission()
     self._noteCreation(QMicrophonePermission, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QMicrophonePermissionC1Ev'))
+        'QtCore', 'ritual_ZN21QMicrophonePermissionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMicrophonePermission) -> None:
@@ -516,7 +523,8 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
     #      QMicrophonePermission &other)
     self._noteCreation(QMicrophonePermission, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QMicrophonePermissionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

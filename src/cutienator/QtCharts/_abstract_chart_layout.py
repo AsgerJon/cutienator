@@ -944,7 +944,8 @@ class AbstractChartLayout(QGraphicsLayout):
     #  AbstractChartLayout::AbstractChartLayout(ChartPresenter *presenter)
     self._noteCreation(AbstractChartLayout, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN19AbstractChartLayoutC1EP14ChartPresenter',
-        self._addressOf(presenter)))
+        self._addressOf(presenter),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

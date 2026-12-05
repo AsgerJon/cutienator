@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -373,7 +373,8 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
     #  QFontSubset::QFontSubset(QFontEngine *fe, uint obj_id)
     self._noteCreation(QFontSubset, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QFontSubsetC1EP11QFontEnginej',
-        self._addressOf(fe), obj_id))
+        self._addressOf(fe), obj_id,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QFontSubset) -> None:
@@ -392,7 +393,8 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
     """
     #  QFontSubset::QFontSubset(const QFontSubset &other)
     self._noteCreation(QFontSubset, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QFontSubsetC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QFontSubsetC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,3 +485,21 @@ class QFontSubset(CuteMixin, metaclass=MetaCute):
         "'QPdf::ByteStream::operator<<(char const*)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
+
+
+#  Qt's 'QHash<QFontEngine::FaceId, QFontSubset *>', which
+#  'QHash[QFontEngine.FaceId, QFontSubset]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from . import QFontEngine
+QHash.createSpecialization(
+    QFontEngine.FaceId, QFontSubset, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+    put='ritual_map_put_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+    size='ritual_map_size_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+    key='ritual_map_key_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+    value='ritual_map_value_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+    has='ritual_map_has_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+    get='ritual_map_get_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+    drop='ritual_map_drop_QHash_QFontEngine__FaceId_QFontSubset_ptr',
+)

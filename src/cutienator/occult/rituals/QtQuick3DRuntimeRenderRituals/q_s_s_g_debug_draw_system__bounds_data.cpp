@@ -48,3 +48,54 @@ void ritual_set_19QSSGDebugDrawSystem10BoundsData5color(
     const QColor *value) {
   self->color = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QSSGDebugDrawSystem::BoundsData::~BoundsData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QSSGDebugDrawSystem10BoundsDataD1Ev(
+    QSSGDebugDrawSystem::BoundsData *self) {
+  delete self;
+}
+
+//  QList<QSSGDebugDrawSystem::BoundsData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGDebugDrawSystem::BoundsData> *ritual_list_make_QSSGDebugDrawSystem__BoundsData() {
+  return new QList<QSSGDebugDrawSystem::BoundsData>();
+}
+
+//  void QList<QSSGDebugDrawSystem::BoundsData>::append(const
+//      QSSGDebugDrawSystem::BoundsData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGDebugDrawSystem__BoundsData(
+    QList<QSSGDebugDrawSystem::BoundsData> *self,
+    const QSSGDebugDrawSystem::BoundsData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGDebugDrawSystem::BoundsData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGDebugDrawSystem__BoundsData(
+    const QList<QSSGDebugDrawSystem::BoundsData> *self) {
+  return self->size();
+}
+
+//  const QSSGDebugDrawSystem::BoundsData
+//      &QList<QSSGDebugDrawSystem::BoundsData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGDebugDrawSystem::BoundsData *ritual_list_at_QSSGDebugDrawSystem__BoundsData(
+    const QList<QSSGDebugDrawSystem::BoundsData> *self,
+    long long index) {
+  return new QSSGDebugDrawSystem::BoundsData(self->at(index));
+}
+
+//  QList<QSSGDebugDrawSystem::BoundsData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGDebugDrawSystem__BoundsData(
+    QList<QSSGDebugDrawSystem::BoundsData> *self) {
+  delete self;
+}

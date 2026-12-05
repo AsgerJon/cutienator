@@ -127,7 +127,8 @@ class QnxClientIo(QtROClientIoDevice):
     #  QString QnxClientIo::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN11QnxClientIo2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,7 +261,8 @@ class QnxClientIo(QtROClientIoDevice):
     #  QnxClientIo::QnxClientIo(QObject *parent)
     self._noteCreation(QnxClientIo, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN11QnxClientIoC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

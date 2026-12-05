@@ -244,7 +244,8 @@ class QPainterDummyState(CuteMixin, metaclass=MetaCute):
     """
     #  QPainterDummyState::QPainterDummyState()
     self._noteCreation(QPainterDummyState, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QPainterDummyStateC1Ev'))
+        'QtGui', 'ritual_ZN18QPainterDummyStateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPainterDummyState) -> None:
@@ -267,7 +268,8 @@ class QPainterDummyState(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPainterDummyState, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QPainterDummyStateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

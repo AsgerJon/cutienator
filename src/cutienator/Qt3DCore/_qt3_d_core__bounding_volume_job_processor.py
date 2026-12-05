@@ -129,7 +129,8 @@ class BoundingVolumeJobProcessor(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DCore::BoundingVolumeJobProcessor::BoundingVolumeJobProcessor()
     self._noteCreation(BoundingVolumeJobProcessor, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore26BoundingVolumeJobProcessorC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore26BoundingVolumeJobProcessorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

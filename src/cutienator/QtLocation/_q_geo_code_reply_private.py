@@ -99,7 +99,8 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN20QGeoCodeReplyPrivate3getERK13QGeoCodeReply',
-        CuteMixin._addressOf(reply))
+        CuteMixin._addressOf(reply),
+    )
     return QGeoCodeReplyPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,7 +336,8 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCodeReplyPrivate::QGeoCodeReplyPrivate()
     self._noteCreation(QGeoCodeReplyPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN20QGeoCodeReplyPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN20QGeoCodeReplyPrivateC1Ev',
+    ))
 
   @overload(QGeoCodeReply.Error, str)
   def __init__(self, error: QGeoCodeReply.Error, errorString: str) -> None:
@@ -361,7 +363,9 @@ class QGeoCodeReplyPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGeoCodeReplyPrivate, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN20QGeoCodeReplyPrivateC1EN13QGeoCodeReply5ErrorERK7QStrin'
-        'g', error.value, errorString))
+        'g',
+        error.value, errorString,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,7 +126,8 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     Rituals.callFrom(
         'QtQuickControls2Impl',
         'ritual_ZN22QQuickIconLabelPrivate10beginClassEP10QQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -150,7 +151,8 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     Rituals.callFrom(
         'QtQuickControls2Impl',
         'ritual_ZN22QQuickIconLabelPrivate17completeComponentEP10QQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(bool, Qt.Alignment, QSizeF, QRectF)
@@ -196,8 +198,10 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     address = Rituals.callFrom(
         'QtQuickControls2Impl',
         'ritual_ZN22QQuickIconLabelPrivate11alignedRectEb6QFlagsIN2Qt13Alig'
-        'nmentFlagEERK6QSizeFRK6QRectF', mirrored, alignment.value,
-        CuteMixin._valueOf(size), CuteMixin._valueOf(rectangle))
+        'nmentFlagEERK6QSizeFRK6QRectF',
+        mirrored, alignment.value, CuteMixin._valueOf(size),
+        CuteMixin._valueOf(rectangle),
+    )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -709,7 +713,8 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     """
     #  QQuickIconLabelPrivate::QQuickIconLabelPrivate()
     self._noteCreation(QQuickIconLabelPrivate, lambda: Rituals.callFrom(
-        'QtQuickControls2Impl', 'ritual_ZN22QQuickIconLabelPrivateC1Ev'))
+        'QtQuickControls2Impl', 'ritual_ZN22QQuickIconLabelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

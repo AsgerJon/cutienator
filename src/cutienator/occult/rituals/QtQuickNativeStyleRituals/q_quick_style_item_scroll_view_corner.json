@@ -24,6 +24,12 @@
     ],
     "ritual_own_ZNK31QQuickStyleItemScrollViewCorner10paintEventEP8QPainter": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN31QQuickStyleItemScrollViewCorner11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN31QQuickStyleItemScrollViewCorner11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

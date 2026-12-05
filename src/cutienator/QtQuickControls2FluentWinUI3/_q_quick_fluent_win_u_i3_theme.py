@@ -100,7 +100,8 @@ class QQuickFluentWinUI3Theme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2FluentWinUI3',
         'ritual_ZN23QQuickFluentWinUI3Theme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
 
   @staticmethod
   def initializeDefaultPalette() -> QPalette:
@@ -120,7 +121,8 @@ class QQuickFluentWinUI3Theme(CuteMixin, metaclass=MetaCute):
     #  QPalette QQuickFluentWinUI3Theme::initializeDefaultPalette()
     address = Rituals.callFrom(
         'QtQuickControls2FluentWinUI3',
-        'ritual_ZN23QQuickFluentWinUI3Theme24initializeDefaultPaletteEv')
+        'ritual_ZN23QQuickFluentWinUI3Theme24initializeDefaultPaletteEv',
+    )
     from ..QtGui import QPalette
     return QPalette._cuteOwning(address)
 
@@ -190,7 +192,8 @@ class QQuickFluentWinUI3Theme(CuteMixin, metaclass=MetaCute):
     #  QQuickFluentWinUI3Theme::QQuickFluentWinUI3Theme()
     self._noteCreation(QQuickFluentWinUI3Theme, lambda: Rituals.callFrom(
         'QtQuickControls2FluentWinUI3',
-        'ritual_ZN23QQuickFluentWinUI3ThemeC1Ev'))
+        'ritual_ZN23QQuickFluentWinUI3ThemeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickFluentWinUI3Theme) -> None:
@@ -213,7 +216,9 @@ class QQuickFluentWinUI3Theme(CuteMixin, metaclass=MetaCute):
     #      QQuickFluentWinUI3Theme &other)
     self._noteCreation(QQuickFluentWinUI3Theme, lambda: Rituals.callFrom(
         'QtQuickControls2FluentWinUI3',
-        'ritual_ZN23QQuickFluentWinUI3ThemeC1ERKS_', self._valueOf(other)))
+        'ritual_ZN23QQuickFluentWinUI3ThemeC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -117,7 +117,8 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
     """
     #  QJpUnicodeConv *QJpUnicodeConv::newConverter(int rule)
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN14QJpUnicodeConv12newConverterEi', rule)
+        'QtCore5Compat', 'ritual_ZN14QJpUnicodeConv12newConverterEi', rule,
+    )
     return QJpUnicodeConv._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -964,7 +965,8 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
     """
     #  QJpUnicodeConv::QJpUnicodeConv(int r)
     self._noteCreation(QJpUnicodeConv, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN14QJpUnicodeConvC1Ei', r))
+        'QtCore5Compat', 'ritual_ZN14QJpUnicodeConvC1Ei', r,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJpUnicodeConv) -> None:
@@ -984,7 +986,8 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
     #  QJpUnicodeConv::QJpUnicodeConv(const QJpUnicodeConv &other)
     self._noteCreation(QJpUnicodeConv, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN14QJpUnicodeConvC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

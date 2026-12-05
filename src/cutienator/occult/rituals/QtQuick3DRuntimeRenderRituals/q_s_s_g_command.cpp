@@ -62,3 +62,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QSSGCommand6m_type(QSSGCommand *self, CommandType value) {
   self->m_type = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGCommand *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGCommand *> *ritual_list_make_QSSGCommand_ptr() {
+  return new QList<QSSGCommand *>();
+}
+
+//  void QList<QSSGCommand *>::append(const QSSGCommand * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGCommand_ptr(
+    QList<QSSGCommand *> *self,
+    QSSGCommand *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSSGCommand *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGCommand_ptr(
+    const QList<QSSGCommand *> *self) {
+  return self->size();
+}
+
+//  const QSSGCommand * &QList<QSSGCommand *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGCommand *ritual_list_at_QSSGCommand_ptr(
+    const QList<QSSGCommand *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSSGCommand *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGCommand_ptr(QList<QSSGCommand *> *self) {
+  delete self;
+}

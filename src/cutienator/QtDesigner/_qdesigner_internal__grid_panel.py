@@ -126,7 +126,8 @@ class GridPanel(QWidget):
     #      *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal9GridPanel2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,7 +365,8 @@ class GridPanel(QWidget):
     #  qdesigner_internal::GridPanel::GridPanel(QWidget *parent)
     self._noteCreation(GridPanel, lambda: Rituals.callFrom(
         'QtDesigner', 'ritual_ZN18qdesigner_internal9GridPanelC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

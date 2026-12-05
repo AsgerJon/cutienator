@@ -236,7 +236,8 @@ class QDBusInterface(QDBusAbstractInterface):
     #  QDBusInterface::QDBusInterface(QDBusInterfacePrivate *p)
     self._noteCreation(QDBusInterface, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN14QDBusInterfaceC1EP21QDBusInterfacePrivate',
-        self._addressOf(p)))
+        self._addressOf(p),
+    ))
 
   @overload(str, str)
   @overload(str, str, str)
@@ -290,8 +291,10 @@ class QDBusInterface(QDBusAbstractInterface):
     self._noteCreation(QDBusInterface, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN14QDBusInterfaceC1ERK7QStringS2_S2_RK15QDBusConnectionP7Q'
-        'Object', service, path, interface, self._valueOf(connection),
-        self._addressOf(parent, 'QObject')))
+        'Object',
+        service, path, interface, self._valueOf(connection),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

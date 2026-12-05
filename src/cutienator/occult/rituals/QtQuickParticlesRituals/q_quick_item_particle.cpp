@@ -1358,3 +1358,38 @@ void ritual_set_18QQuickItemParticle30m_parentEnabledStateConnection(
     const QMetaObject::Connection *value) {
   self->m_parentEnabledStateConnection = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QQuickItem *> QQuickItemParticle::m_deletables
+extern "C" Q_DECL_EXPORT
+QSet<QQuickItem *> *ritual_get_18QQuickItemParticle12m_deletables(
+    QQuickItemParticle *self) {
+  return &self->m_deletables;
+}
+
+//  writes the data member QSet<QQuickItem *>
+//      QQuickItemParticle::m_deletables
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle12m_deletables(
+    QQuickItemParticle *self,
+    const QSet<QQuickItem *> *value) {
+  self->m_deletables = *value;
+}
+
+//  reads the data member QSet<QQuickItem *> QQuickItemParticle::m_stasis
+extern "C" Q_DECL_EXPORT
+QSet<QQuickItem *> *ritual_get_18QQuickItemParticle8m_stasis(
+    QQuickItemParticle *self) {
+  return &self->m_stasis;
+}
+
+//  writes the data member QSet<QQuickItem *> QQuickItemParticle::m_stasis
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickItemParticle8m_stasis(
+    QQuickItemParticle *self,
+    const QSet<QQuickItem *> *value) {
+  self->m_stasis = *value;
+}

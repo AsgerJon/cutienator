@@ -2799,3 +2799,135 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QQuickItem_ptr(QSet<QQuickItem *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: QHash<QQuickItem *,
+//      QMetaObject::Connection>()
+extern "C" Q_DECL_EXPORT
+QHash<QQuickItem *, QMetaObject::Connection> *ritual_map_make_QHash_QQuickItem_ptr_QMetaObject__Connection() {
+  return new QHash<QQuickItem *, QMetaObject::Connection>();
+}
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQuickItem_ptr_QMetaObject__Connection(
+    QHash<QQuickItem *, QMetaObject::Connection> *self,
+    QQuickItem *key,
+    const QMetaObject::Connection *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQuickItem_ptr_QMetaObject__Connection(
+    const QHash<QQuickItem *, QMetaObject::Connection> *self) {
+  return self->size();
+}
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_map_key_QHash_QQuickItem_ptr_QMetaObject__Connection(
+    const QHash<QQuickItem *, QMetaObject::Connection> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: the value at a place
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_value_QHash_QQuickItem_ptr_QMetaObject__Connection(
+    const QHash<QQuickItem *, QMetaObject::Connection> *self,
+    long long index) {
+  return new QMetaObject::Connection(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQuickItem_ptr_QMetaObject__Connection(
+    const QHash<QQuickItem *, QMetaObject::Connection> *self,
+    QQuickItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_get_QHash_QQuickItem_ptr_QMetaObject__Connection(
+    const QHash<QQuickItem *, QMetaObject::Connection> *self,
+    QQuickItem *key) {
+  return new QMetaObject::Connection(self->value(key));
+}
+
+//  QHash<QQuickItem *, QMetaObject::Connection>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQuickItem_ptr_QMetaObject__Connection(
+    QHash<QQuickItem *, QMetaObject::Connection> *self) {
+  delete self;
+}
+
+//  QHash<QQuickItem *, int>: QHash<QQuickItem *, int>()
+extern "C" Q_DECL_EXPORT
+QHash<QQuickItem *, int> *ritual_map_make_QHash_QQuickItem_ptr_int() {
+  return new QHash<QQuickItem *, int>();
+}
+
+//  QHash<QQuickItem *, int>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQuickItem_ptr_int(
+    QHash<QQuickItem *, int> *self,
+    QQuickItem *key,
+    int value) {
+  self->insert(key, value);
+}
+
+//  QHash<QQuickItem *, int>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQuickItem_ptr_int(
+    const QHash<QQuickItem *, int> *self) {
+  return self->size();
+}
+
+//  QHash<QQuickItem *, int>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_map_key_QHash_QQuickItem_ptr_int(
+    const QHash<QQuickItem *, int> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QQuickItem *, int>: the value at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_value_QHash_QQuickItem_ptr_int(
+    const QHash<QQuickItem *, int> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QQuickItem *, int>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQuickItem_ptr_int(
+    const QHash<QQuickItem *, int> *self,
+    QQuickItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QQuickItem *, int>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+int ritual_map_get_QHash_QQuickItem_ptr_int(
+    const QHash<QQuickItem *, int> *self,
+    QQuickItem *key) {
+  return self->value(key);
+}
+
+//  QHash<QQuickItem *, int>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQuickItem_ptr_int(
+    QHash<QQuickItem *, int> *self) {
+  delete self;
+}

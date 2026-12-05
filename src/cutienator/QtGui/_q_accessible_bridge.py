@@ -161,7 +161,8 @@ class QAccessibleBridge(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleBridge::QAccessibleBridge()
     self._noteCreation(QAccessibleBridge, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN17QAccessibleBridgeC1Ev'))
+        'QtGui', 'ritual_ZN17QAccessibleBridgeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

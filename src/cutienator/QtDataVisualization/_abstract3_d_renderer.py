@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QStringList
+from ..QtCore import QHash, QList, QObject, QStringList
 from ..QtGui import QOpenGLFunctions
 from . import QAbstract3DAxis, QAbstract3DGraph, QAbstract3DSeries
 
@@ -94,23 +94,24 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   'recalculateCustomItemScalingAndPos', 'getVisibleItemBounds'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's Abstract3DRenderer that Python can read
-  are attributes, 74 in all: 'm_hasNegativeValues', 'm_cachedTheme',
+  are attributes, 76 in all: 'm_hasNegativeValues', 'm_cachedTheme',
   'm_drawer', 'm_viewport', 'm_cachedShadowQuality', 'm_autoScaleAdjustment',
   'm_cachedSelectionMode', 'm_cachedOptimizationHint', 'm_textureHelper',
   'm_depthTexture', 'm_cachedScene', 'm_selectionDirty', 'm_selectionState',
-  'm_inputPosition', 'm_customItemDrawOrder', 'm_primarySubViewport',
-  'm_secondarySubViewport', 'm_devicePixelRatio', 'm_selectionLabelDirty',
-  'm_clickResolved', 'm_graphPositionQueryPending',
-  'm_graphPositionQueryResolved', 'm_clickedSeries', 'm_clickedType',
-  'm_selectedLabelIndex', 'm_selectedCustomItemIndex',
-  'm_queriedGraphPosition', 'm_graphPositionQuery', 'm_selectionLabel',
-  'm_selectionLabelItem', 'm_visibleSeriesCount', 'm_customItemShader',
-  'm_volumeTextureShader', 'm_volumeTextureLowDefShader',
-  'm_volumeTextureSliceShader', 'm_volumeSliceFrameShader', 'm_labelShader',
-  'm_cursorPositionShader', 'm_cursorPositionFrameBuffer',
-  'm_cursorPositionTexture', 'm_useOrthoProjection', 'm_xFlipped',
-  'm_yFlipped', 'm_zFlipped', 'm_yFlippedForGrid', 'm_backgroundObj',
-  'm_gridLineObj', 'm_labelObj', 'm_positionMapperObj', 'm_graphAspectRatio',
+  'm_inputPosition', 'm_renderCacheList', 'm_customRenderCache',
+  'm_customItemDrawOrder', 'm_primarySubViewport', 'm_secondarySubViewport',
+  'm_devicePixelRatio', 'm_selectionLabelDirty', 'm_clickResolved',
+  'm_graphPositionQueryPending', 'm_graphPositionQueryResolved',
+  'm_clickedSeries', 'm_clickedType', 'm_selectedLabelIndex',
+  'm_selectedCustomItemIndex', 'm_queriedGraphPosition',
+  'm_graphPositionQuery', 'm_selectionLabel', 'm_selectionLabelItem',
+  'm_visibleSeriesCount', 'm_customItemShader', 'm_volumeTextureShader',
+  'm_volumeTextureLowDefShader', 'm_volumeTextureSliceShader',
+  'm_volumeSliceFrameShader', 'm_labelShader', 'm_cursorPositionShader',
+  'm_cursorPositionFrameBuffer', 'm_cursorPositionTexture',
+  'm_useOrthoProjection', 'm_xFlipped', 'm_yFlipped', 'm_zFlipped',
+  'm_yFlippedForGrid', 'm_backgroundObj', 'm_gridLineObj', 'm_labelObj',
+  'm_positionMapperObj', 'm_graphAspectRatio',
   'm_graphHorizontalAspectRatio', 'm_polarGraph', 'm_radialLabelOffset',
   'm_polarRadius', 'm_xRightAngleRotation', 'm_yRightAngleRotation',
   'm_zRightAngleRotation', 'm_xRightAngleRotationNeg',
@@ -686,6 +687,8 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
   m_selectionDirty = Field()
   m_selectionState = Field()
   m_inputPosition = Field()
+  m_renderCacheList = Field()
+  m_customRenderCache = Field()
   m_customItemDrawOrder = Field()
   m_primarySubViewport = Field()
   m_secondarySubViewport = Field()
@@ -922,6 +925,42 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     )
     from ..QtCore import QPoint
     return QPoint._cuteInside(address, self)
+
+  @m_renderCacheList.GET
+  def _getM_renderCacheList(
+      self,
+  ) -> QHash[QAbstract3DSeries, SeriesRenderCache]:
+    """
+    Reads Qt's data member 'QHash<QAbstract3DSeries *, SeriesRenderCache *>
+    Abstract3DRenderer::m_renderCacheList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QAbstract3DSeries *, SeriesRenderCache *>
+    #      Abstract3DRenderer::m_renderCacheList
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer17m_renderCacheList',
+    )
+    from . import SeriesRenderCache
+    return QHash[QAbstract3DSeries, SeriesRenderCache]._cuteInside(address, self)
+
+  @m_customRenderCache.GET
+  def _getM_customRenderCache(
+      self,
+  ) -> QHash[QCustom3DItem, CustomRenderItem]:
+    """
+    Reads Qt's data member 'CustomRenderItemArray
+    Abstract3DRenderer::m_customRenderCache' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Abstract3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member CustomRenderItemArray
+    #      Abstract3DRenderer::m_customRenderCache
+    address = self.uglySide.call(
+        'ritual_get_18Abstract3DRenderer19m_customRenderCache',
+    )
+    from . import CustomRenderItem
+    return QHash[QCustom3DItem, CustomRenderItem]._cuteInside(address, self)
 
   @m_customItemDrawOrder.GET
   def _getM_customItemDrawOrder(self) -> QList[QCustom3DItem]:
@@ -2013,6 +2052,52 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     #  writes the data member QPoint Abstract3DRenderer::m_inputPosition
     self.uglySide.call(
         'ritual_set_18Abstract3DRenderer15m_inputPosition',
+        self._valueOf(value),
+    )
+
+  @m_renderCacheList.SET
+  def _setM_renderCacheList(
+      self,
+      value: QHash[QAbstract3DSeries, SeriesRenderCache],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QAbstract3DSeries *, SeriesRenderCache *>
+    Abstract3DRenderer::m_renderCacheList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import SeriesRenderCache
+    if isinstance(value, (list, tuple)):
+      value = QHash[QAbstract3DSeries, SeriesRenderCache](value)
+    if not isinstance(value, QHash[QAbstract3DSeries, SeriesRenderCache]):
+      raise TypeException(
+          'm_renderCacheList', value, QHash[QAbstract3DSeries, SeriesRenderCache])
+    #  writes the data member QHash<QAbstract3DSeries *, SeriesRenderCache *>
+    #      Abstract3DRenderer::m_renderCacheList
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer17m_renderCacheList',
+        self._valueOf(value),
+    )
+
+  @m_customRenderCache.SET
+  def _setM_customRenderCache(
+      self,
+      value: QHash[QCustom3DItem, CustomRenderItem],
+  ) -> None:
+    """
+    Writes Qt's data member 'CustomRenderItemArray
+    Abstract3DRenderer::m_customRenderCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import CustomRenderItem
+    if isinstance(value, (list, tuple)):
+      value = QHash[QCustom3DItem, CustomRenderItem](value)
+    if not isinstance(value, QHash[QCustom3DItem, CustomRenderItem]):
+      raise TypeException(
+          'm_customRenderCache', value, QHash[QCustom3DItem, CustomRenderItem])
+    #  writes the data member CustomRenderItemArray
+    #      Abstract3DRenderer::m_customRenderCache
+    self.uglySide.call(
+        'ritual_set_18Abstract3DRenderer19m_customRenderCache',
         self._valueOf(value),
     )
 

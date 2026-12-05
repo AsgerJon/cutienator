@@ -381,7 +381,8 @@ class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
           QOpenGLFunctions_1_3_CoreBackend.Functions,
           lambda: Rituals.callFrom(
               'QtOpenGL',
-              'ritual_ZN32QOpenGLFunctions_1_3_CoreBackend9FunctionsC1Ev'))
+              'ritual_ZN32QOpenGLFunctions_1_3_CoreBackend9FunctionsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -412,7 +413,9 @@ class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
           lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN32QOpenGLFunctions_1_3_CoreBackend9FunctionsC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,7 +460,8 @@ class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Version QOpenGLFunctions_1_3_CoreBackend::versionStatus()
     return QOpenGLVersionFunctionsBackend.Version(Rituals.callFrom(
         'QtOpenGL',
-        'ritual_ZN32QOpenGLFunctions_1_3_CoreBackend13versionStatusEv'))
+        'ritual_ZN32QOpenGLFunctions_1_3_CoreBackend13versionStatusEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -536,7 +540,8 @@ class QOpenGLFunctions_1_3_CoreBackend(QOpenGLVersionFunctionsBackend):
     self._noteCreation(
         QOpenGLFunctions_1_3_CoreBackend, lambda: Rituals.callFrom(
             'QtOpenGL', 'ritual_ZN32QOpenGLFunctions_1_3_CoreBackendC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

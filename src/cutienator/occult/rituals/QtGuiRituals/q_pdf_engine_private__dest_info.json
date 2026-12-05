@@ -28,6 +28,7 @@
     "ritual_list_at_QPdfEnginePrivate__DestInfo": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QPdfEnginePrivate__DestInfo": ["nothing", "address"]
+    "ritual_list_drop_QPdfEnginePrivate__DestInfo": ["nothing", "address"],
+    "ritual_ZN17QPdfEnginePrivate8DestInfoD1Ev": ["nothing", "address"]
   }
 }

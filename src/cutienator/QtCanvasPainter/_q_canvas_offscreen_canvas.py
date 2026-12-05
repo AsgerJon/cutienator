@@ -296,7 +296,8 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     #      QCanvasOffscreenCanvas &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZeqRK22QCanvasOffscreenCanvasS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -327,7 +328,8 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     #      QCanvasOffscreenCanvas &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZneRK22QCanvasOffscreenCanvasS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -354,7 +356,8 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasOffscreenCanvas::QCanvasOffscreenCanvas()
     self._noteCreation(QCanvasOffscreenCanvas, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN22QCanvasOffscreenCanvasC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN22QCanvasOffscreenCanvasC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, canvas: QCanvasOffscreenCanvas) -> None:
@@ -377,7 +380,8 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     #      QCanvasOffscreenCanvas &canvas)
     self._noteCreation(QCanvasOffscreenCanvas, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN22QCanvasOffscreenCanvasC1ERKS_',
-        self._valueOf(canvas)))
+        self._valueOf(canvas),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

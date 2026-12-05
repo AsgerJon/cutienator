@@ -133,7 +133,8 @@ class QExtrudedTextMeshForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QExtrudedTextMeshForeign::QExtrudedTextMeshForeign()
     self._noteCreation(QExtrudedTextMeshForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickExtras', 'ritual_ZN24QExtrudedTextMeshForeignC1Ev'))
+        'Qt3DQuickExtras', 'ritual_ZN24QExtrudedTextMeshForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QExtrudedTextMeshForeign) -> None:
@@ -156,7 +157,8 @@ class QExtrudedTextMeshForeign(CuteMixin, metaclass=MetaCute):
     #      QExtrudedTextMeshForeign &other)
     self._noteCreation(QExtrudedTextMeshForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras', 'ritual_ZN24QExtrudedTextMeshForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

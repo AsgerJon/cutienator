@@ -407,3 +407,147 @@ void ritual_set_21QSSGRhiContextPrivate7m_stats(
     const QSSGRhiContextStats *value) {
   self->m_stats = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermesh_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderinstancetable_p.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member Textures QSSGRhiContextPrivate::m_textures
+extern "C" Q_DECL_EXPORT
+QSet<QRhiTexture *> *ritual_get_21QSSGRhiContextPrivate10m_textures(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member Textures QSSGRhiContextPrivate::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate10m_textures(
+    QSSGRhiContextPrivate *self,
+    const QSet<QRhiTexture *> *value) {
+  self->m_textures = *value;
+}
+
+//  reads the data member Meshes QSSGRhiContextPrivate::m_meshes
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderMesh *> *ritual_get_21QSSGRhiContextPrivate8m_meshes(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_meshes;
+}
+
+//  writes the data member Meshes QSSGRhiContextPrivate::m_meshes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate8m_meshes(
+    QSSGRhiContextPrivate *self,
+    const QSet<QSSGRenderMesh *> *value) {
+  self->m_meshes = *value;
+}
+
+//  reads the data member QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>
+//      QSSGRhiContextPrivate::m_drawCallData
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *ritual_get_21QSSGRhiContextPrivate14m_drawCallData(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_drawCallData;
+}
+
+//  writes the data member QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>
+//      QSSGRhiContextPrivate::m_drawCallData
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate14m_drawCallData(
+    QSSGRhiContextPrivate *self,
+    const QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *value) {
+  self->m_drawCallData = *value;
+}
+
+//  reads the data member QHash<QSSGRhiShaderResourceBindingList,
+//      QRhiShaderResourceBindings *> QSSGRhiContextPrivate::m_srbCache
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *ritual_get_21QSSGRhiContextPrivate10m_srbCache(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_srbCache;
+}
+
+//  writes the data member QHash<QSSGRhiShaderResourceBindingList,
+//      QRhiShaderResourceBindings *> QSSGRhiContextPrivate::m_srbCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate10m_srbCache(
+    QSSGRhiContextPrivate *self,
+    const QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *value) {
+  self->m_srbCache = *value;
+}
+
+//  reads the data member QHash<QSSGGraphicsPipelineStateKey,
+//      QRhiGraphicsPipeline *> QSSGRhiContextPrivate::m_pipelines
+extern "C" Q_DECL_EXPORT
+QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *ritual_get_21QSSGRhiContextPrivate11m_pipelines(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_pipelines;
+}
+
+//  writes the data member QHash<QSSGGraphicsPipelineStateKey,
+//      QRhiGraphicsPipeline *> QSSGRhiContextPrivate::m_pipelines
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate11m_pipelines(
+    QSSGRhiContextPrivate *self,
+    const QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *value) {
+  self->m_pipelines = *value;
+}
+
+//  reads the data member QHash<QSSGComputePipelineStateKey,
+//      QRhiComputePipeline *> QSSGRhiContextPrivate::m_computePipelines
+extern "C" Q_DECL_EXPORT
+QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *ritual_get_21QSSGRhiContextPrivate18m_computePipelines(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_computePipelines;
+}
+
+//  writes the data member QHash<QSSGComputePipelineStateKey,
+//      QRhiComputePipeline *> QSSGRhiContextPrivate::m_computePipelines
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate18m_computePipelines(
+    QSSGRhiContextPrivate *self,
+    const QHash<QSSGComputePipelineStateKey, QRhiComputePipeline *> *value) {
+  self->m_computePipelines = *value;
+}
+
+//  reads the data member QHash<QSSGRhiDummyTextureKey, QRhiTexture *>
+//      QSSGRhiContextPrivate::m_dummyTextures
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *ritual_get_21QSSGRhiContextPrivate15m_dummyTextures(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_dummyTextures;
+}
+
+//  writes the data member QHash<QSSGRhiDummyTextureKey, QRhiTexture *>
+//      QSSGRhiContextPrivate::m_dummyTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate15m_dummyTextures(
+    QSSGRhiContextPrivate *self,
+    const QHash<QSSGRhiDummyTextureKey, QRhiTexture *> *value) {
+  self->m_dummyTextures = *value;
+}
+
+//  reads the data member QHash<QSSGRenderInstanceTable *,
+//      QSSGRhiInstanceBufferData> QSSGRhiContextPrivate::m_instanceBuffers
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *ritual_get_21QSSGRhiContextPrivate17m_instanceBuffers(
+    QSSGRhiContextPrivate *self) {
+  return &self->m_instanceBuffers;
+}
+
+//  writes the data member QHash<QSSGRenderInstanceTable *,
+//      QSSGRhiInstanceBufferData> QSSGRhiContextPrivate::m_instanceBuffers
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRhiContextPrivate17m_instanceBuffers(
+    QSSGRhiContextPrivate *self,
+    const QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *value) {
+  self->m_instanceBuffers = *value;
+}

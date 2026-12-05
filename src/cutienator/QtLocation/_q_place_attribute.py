@@ -230,7 +230,8 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK15QPlaceAttributeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -260,7 +261,8 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK15QPlaceAttributeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -286,7 +288,8 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceAttribute::QPlaceAttribute()
     self._noteCreation(QPlaceAttribute, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN15QPlaceAttributeC1Ev'))
+        'QtLocation', 'ritual_ZN15QPlaceAttributeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceAttribute) -> None:
@@ -307,7 +310,8 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     #  QPlaceAttribute::QPlaceAttribute(const QPlaceAttribute &other)
     self._noteCreation(QPlaceAttribute, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN15QPlaceAttributeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -349,10 +353,10 @@ class QPlaceAttribute(CuteMixin, metaclass=MetaCute):
     )
 
 
-#  Qt's 'QMap<QString, QPlaceAttribute>': the QMap from text to
-#  QPlaceAttribute, which 'QMap[str, QPlaceAttribute]' gives. It is completed
-#  here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<QString, QPlaceAttribute>', which 'QMap[str, QPlaceAttribute]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QMap.createSpecialization(
     str, QPlaceAttribute, 'value',
     make='ritual_map_make_QMap_QString_QPlaceAttribute',
     put='ritual_map_put_QMap_QString_QPlaceAttribute',

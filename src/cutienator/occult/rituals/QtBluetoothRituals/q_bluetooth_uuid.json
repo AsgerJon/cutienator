@@ -53,6 +53,28 @@
     ],
     "ritual_ZNK14QBluetoothUuid9toUInt128EN8QSysInfo6EndianE": [
       "address", "address", "int"
+    ],
+    "ritual_map_make_QMultiHash_QBluetoothUuid_QByteArray": ["address"],
+    "ritual_map_put_QMultiHash_QBluetoothUuid_QByteArray": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QMultiHash_QBluetoothUuid_QByteArray": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiHash_QBluetoothUuid_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QBluetoothUuid_QByteArray": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QBluetoothUuid_QByteArray": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QMultiHash_QBluetoothUuid_QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QMultiHash_QBluetoothUuid_QByteArray": [
+      "nothing", "address"
     ]
   }
 }

@@ -271,7 +271,8 @@ class QStyleOptionDockWidget(QStyleOption):
     """
     #  QStyleOptionDockWidget::QStyleOptionDockWidget()
     self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1Ev'))
+        'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionDockWidget) -> None:
@@ -294,7 +295,8 @@ class QStyleOptionDockWidget(QStyleOption):
     #      QStyleOptionDockWidget &other)
     self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -314,7 +316,8 @@ class QStyleOptionDockWidget(QStyleOption):
     """
     #  QStyleOptionDockWidget::QStyleOptionDockWidget(int version)
     self._noteCreation(QStyleOptionDockWidget, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1Ei', version))
+        'QtWidgets', 'ritual_ZN22QStyleOptionDockWidgetC1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

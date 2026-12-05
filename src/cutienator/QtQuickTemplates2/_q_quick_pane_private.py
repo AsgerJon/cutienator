@@ -369,7 +369,8 @@ class QQuickPanePrivate(QQuickControlPrivate):
     """
     #  QQuickPanePrivate::QQuickPanePrivate()
     self._noteCreation(QQuickPanePrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN17QQuickPanePrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN17QQuickPanePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

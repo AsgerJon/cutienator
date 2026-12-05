@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from ..QtGui import QImage
 from . import AbstractRenderItem
 
@@ -2483,7 +2483,8 @@ class CustomRenderItem(AbstractRenderItem):
     """
     #  CustomRenderItem::CustomRenderItem()
     self._noteCreation(CustomRenderItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN16CustomRenderItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN16CustomRenderItemC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2520,3 +2521,23 @@ class CustomRenderItem(AbstractRenderItem):
         "QList<QVector2D>&, QList<QVector3D>&)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
+
+
+#  Qt's 'QHash<QCustom3DItem *, CustomRenderItem *>', which
+#  'QHash[QCustom3DItem, CustomRenderItem]' gives. It is completed here, in
+#  the file of the class whose rituals it has. Qt has a name of its own for
+#  it.
+from . import QCustom3DItem
+CustomRenderItemArray = QHash.createSpecialization(
+    QCustom3DItem, CustomRenderItem, 'address',
+    keyCrossing='address',
+    name='CustomRenderItemArray',
+    make='ritual_map_make_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+    put='ritual_map_put_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+    size='ritual_map_size_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+    key='ritual_map_key_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+    value='ritual_map_value_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+    has='ritual_map_has_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+    get='ritual_map_get_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+    drop='ritual_map_drop_QHash_QCustom3DItem_ptr_CustomRenderItem_ptr',
+)

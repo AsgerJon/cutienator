@@ -345,7 +345,8 @@ class QDeclarativeGeoMapItemTransitionManager(QQuickTransitionManager):
         QDeclarativeGeoMapItemTransitionManager, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN39QDeclarativeGeoMapItemTransitionManagerC1EP7QObject',
-            self._addressOf(mapItem, 'QObject')))
+            self._addressOf(mapItem, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

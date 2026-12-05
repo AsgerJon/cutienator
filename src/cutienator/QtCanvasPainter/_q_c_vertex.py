@@ -209,7 +209,8 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
     """
     #  QCVertex::QCVertex()
     self._noteCreation(QCVertex, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN8QCVertexC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN8QCVertexC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCVertex) -> None:
@@ -228,8 +229,8 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
     """
     #  QCVertex::QCVertex(const QCVertex &other)
     self._noteCreation(QCVertex, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN8QCVertexC1ERKS_',
-        self._valueOf(other)))
+        'QtCanvasPainter', 'ritual_ZN8QCVertexC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,7 +256,7 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCVertex>': the list of QCVertex, which 'QList[QCVertex]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QCVertex.
-QList.createKind(
+QList.createSpecialization(
     QCVertex, 'value',
     make='ritual_list_make_QCVertex',
     add='ritual_list_add_QCVertex',

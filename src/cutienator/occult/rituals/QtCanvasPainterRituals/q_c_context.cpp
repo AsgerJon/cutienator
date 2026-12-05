@@ -369,3 +369,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_9QCContext17customMatrixValid(QCContext *self, bool value) {
   self->customMatrixValid = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<uint, QCCachedPath>
+//      QCContext::cachedFillPaths
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QCCachedPath> *ritual_get_9QCContext15cachedFillPaths(
+    QCContext *self) {
+  return &self->cachedFillPaths;
+}
+
+//  writes the data member QHash<uint, QCCachedPath>
+//      QCContext::cachedFillPaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QCContext15cachedFillPaths(
+    QCContext *self,
+    const QHash<unsigned int, QCCachedPath> *value) {
+  self->cachedFillPaths = *value;
+}
+
+//  reads the data member QHash<uint, QCCachedPath>
+//      QCContext::cachedStrokePaths
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QCCachedPath> *ritual_get_9QCContext17cachedStrokePaths(
+    QCContext *self) {
+  return &self->cachedStrokePaths;
+}
+
+//  writes the data member QHash<uint, QCCachedPath>
+//      QCContext::cachedStrokePaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QCContext17cachedStrokePaths(
+    QCContext *self,
+    const QHash<unsigned int, QCCachedPath> *value) {
+  self->cachedStrokePaths = *value;
+}

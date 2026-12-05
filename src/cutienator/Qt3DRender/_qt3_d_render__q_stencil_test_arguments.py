@@ -159,7 +159,8 @@ class QStencilTestArguments(QObject):
     return Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QStencilTestArguments2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +401,9 @@ class QStencilTestArguments(QObject):
     self._noteCreation(QStencilTestArguments, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender21QStencilTestArgumentsC1ENS0_15StencilFaceMo'
-        'deEP7QObject', face.value, self._addressOf(parent, 'QObject')))
+        'deEP7QObject',
+        face.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

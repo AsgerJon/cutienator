@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -292,7 +293,8 @@ class PieSliceAnimation(ChartAnimation):
     #  PieSliceAnimation::PieSliceAnimation(PieSliceItem *sliceItem)
     self._noteCreation(PieSliceAnimation, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17PieSliceAnimationC1EP12PieSliceItem',
-        self._addressOf(sliceItem)))
+        self._addressOf(sliceItem),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,3 +379,21 @@ class PieSliceAnimation(ChartAnimation):
       ritual = (
           'ritual_own_ZN17PieSliceAnimation18updateCurrentValueERK8QVariant')
     self.uglySide.call(ritual, self._valueOf(value))
+
+
+#  Qt's 'QHash<PieSliceItem *, PieSliceAnimation *>', which
+#  'QHash[PieSliceItem, PieSliceAnimation]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from . import PieSliceItem
+QHash.createSpecialization(
+    PieSliceItem, PieSliceAnimation, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+    put='ritual_map_put_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+    size='ritual_map_size_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+    key='ritual_map_key_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+    value='ritual_map_value_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+    has='ritual_map_has_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+    get='ritual_map_get_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+    drop='ritual_map_drop_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr',
+)

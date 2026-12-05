@@ -488,3 +488,22 @@ void ritual_set_22QQuickParticleAffector19m_whenCollidingWith(
     const QList<QString> *value) {
   self->m_whenCollidingWith = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<int> QQuickParticleAffector::m_groupIds
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_22QQuickParticleAffector10m_groupIds(
+    QQuickParticleAffector *self) {
+  return &self->m_groupIds;
+}
+
+//  writes the data member QSet<int> QQuickParticleAffector::m_groupIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector10m_groupIds(
+    QQuickParticleAffector *self,
+    const QSet<int> *value) {
+  self->m_groupIds = *value;
+}

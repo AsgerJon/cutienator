@@ -21,13 +21,12 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap, QMetaObject
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
   from . import QQuick3DParticle, QQuick3DParticleData
   from . import QQuick3DParticleDataCurrent, QQuick3DParticleSystem
 else:
@@ -62,9 +61,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
   'update', 'systemChanged', 'enabledChanged', 'componentComplete',
   'prepareToAffect', 'affectParticle'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQuick3DParticleAffector that
-  Python can read are attributes, 4 in all: 'm_particles',
-  'm_systemSharedParent', 'm_system', 'm_enabled'; see the section
-  'NAMESPACE'.
+  Python can read are attributes, 5 in all: 'm_particles',
+  'm_systemSharedParent', 'm_system', 'm_enabled', 'm_connections'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,7 +163,8 @@ class QQuick3DParticleAffector(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +226,7 @@ class QQuick3DParticleAffector(QQuick3DNode):
   m_systemSharedParent = Field()
   m_system = Field()
   m_enabled = Field()
+  m_connections = Field()
 
   #  Virtual Variables
 
@@ -286,6 +287,23 @@ class QQuick3DParticleAffector(QQuick3DNode):
         'ritual_get_24QQuick3DParticleAffector9m_enabled',
     )
 
+  @m_connections.GET
+  def _getM_connections(
+      self,
+  ) -> QMap[QQuick3DParticle, QMetaObject.Connection]:
+    """
+    Reads Qt's data member 'QMap<QQuick3DParticle *, QMetaObject::Connection>
+    QQuick3DParticleAffector::m_connections' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleAffector. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QQuick3DParticle *,
+    #      QMetaObject::Connection> QQuick3DParticleAffector::m_connections
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DParticleAffector13m_connections',
+    )
+    return QMap[QQuick3DParticle, QMetaObject.Connection]._cuteInside(address, self)
+
   def metaObject(self) -> Optional[QMetaObject]:
     """
     Calls Qt's 'const QMetaObject *QQuick3DParticleAffector::metaObject()
@@ -305,7 +323,6 @@ class QQuick3DParticleAffector(QQuick3DNode):
     address = self.uglySide.call(
         'ritual_ZNK24QQuick3DParticleAffector10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def system(self) -> Optional[QQuick3DParticleSystem]:
@@ -379,7 +396,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector13particleCountEP16QQmlListProp'
-        'ertyI16QQuick3DParticleE', list)
+        'ertyI16QQuick3DParticleE',
+        list,
+    )
 
   @overload(int)
   def particle(self, index: int) -> Optional[QQuick3DParticle]:
@@ -446,7 +465,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
     address = Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector8particleEP16QQmlListPropertyI1'
-        '6QQuick3DParticleEx', list, i)
+        '6QQuick3DParticleEx',
+        list, i,
+    )
     from . import QQuick3DParticle
     return QQuick3DParticle._cuteAt(address)
 
@@ -519,6 +540,28 @@ class QQuick3DParticleAffector(QQuick3DNode):
     #  writes the data member bool QQuick3DParticleAffector::m_enabled
     self.uglySide.call(
         'ritual_set_24QQuick3DParticleAffector9m_enabled', value,
+    )
+
+  @m_connections.SET
+  def _setM_connections(
+      self,
+      value: QMap[QQuick3DParticle, QMetaObject.Connection],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QQuick3DParticle *,
+    QMetaObject::Connection> QQuick3DParticleAffector::m_connections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[QQuick3DParticle, QMetaObject.Connection](value)
+    if not isinstance(value, QMap[QQuick3DParticle, QMetaObject.Connection]):
+      raise TypeException(
+          'm_connections', value, QMap[QQuick3DParticle, QMetaObject.Connection])
+    #  writes the data member QMap<QQuick3DParticle *,
+    #      QMetaObject::Connection> QQuick3DParticleAffector::m_connections
+    self.uglySide.call(
+        'ritual_set_24QQuick3DParticleAffector13m_connections',
+        self._valueOf(value),
     )
 
   @overload(QQuick3DParticleSystem)
@@ -601,7 +644,8 @@ class QQuick3DParticleAffector(QQuick3DNode):
     self._noteCreation(QQuick3DParticleAffector, lambda: Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffectorC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -680,7 +724,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector14appendParticleEP16QQmlListPro'
-        'pertyI16QQuick3DParticleEPS1_', list, CuteMixin._addressOf(p))
+        'pertyI16QQuick3DParticleEPS1_',
+        list, CuteMixin._addressOf(p),
+    )
 
   @overload()
   def clearParticles(self) -> None:
@@ -719,7 +765,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector14clearParticlesEP16QQmlListPro'
-        'pertyI16QQuick3DParticleE', list)
+        'pertyI16QQuick3DParticleE',
+        list,
+    )
 
   @overload(int, QQuick3DParticle)
   @overload(int, NoneType)
@@ -792,7 +840,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector15replaceParticleEP16QQmlListPr'
-        'opertyI16QQuick3DParticleExPS1_', list, i, CuteMixin._addressOf(p))
+        'opertyI16QQuick3DParticleExPS1_',
+        list, i, CuteMixin._addressOf(p),
+    )
 
   @overload()
   def removeLastParticle(self) -> None:
@@ -831,7 +881,9 @@ class QQuick3DParticleAffector(QQuick3DNode):
     Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN24QQuick3DParticleAffector18removeLastParticleEP16QQmlLis'
-        'tPropertyI16QQuick3DParticleE', list)
+        'tPropertyI16QQuick3DParticleE',
+        list,
+    )
 
   def update(self) -> None:
     """
@@ -945,11 +997,29 @@ class QQuick3DParticleAffector(QQuick3DNode):
 #  QQuick3DParticleAffector, which 'QList[QQuick3DParticleAffector]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QQuick3DParticleAffector.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DParticleAffector, 'address',
     make='ritual_list_make_QQuick3DParticleAffector_ptr',
     add='ritual_list_add_QQuick3DParticleAffector_ptr',
     size='ritual_list_size_QQuick3DParticleAffector_ptr',
     at='ritual_list_at_QQuick3DParticleAffector_ptr',
     drop='ritual_list_drop_QQuick3DParticleAffector_ptr',
+)
+
+
+#  Qt's 'QMap<QQuick3DParticleAffector *, QMetaObject::Connection>', which
+#  'QMap[QQuick3DParticleAffector, QMetaObject.Connection]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from ..QtCore import QMetaObject
+QMap.createSpecialization(
+    QQuick3DParticleAffector, QMetaObject.Connection, 'value',
+    keyCrossing='address',
+    make='ritual_map_make_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
+    put='ritual_map_put_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
+    size='ritual_map_size_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
+    key='ritual_map_key_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
+    value='ritual_map_value_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
+    has='ritual_map_has_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
+    get='ritual_map_get_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
+    drop='ritual_map_drop_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection',
 )

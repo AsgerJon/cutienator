@@ -289,7 +289,8 @@ class QRenderTargetOutputData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QRenderTargetOutputData::QRenderTargetOutputData()
     self._noteCreation(QRenderTargetOutputData, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender23QRenderTargetOutputDataC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QRenderTargetOutputDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRenderTargetOutputData) -> None:
@@ -314,7 +315,8 @@ class QRenderTargetOutputData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRenderTargetOutputData, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender23QRenderTargetOutputDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

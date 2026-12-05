@@ -120,7 +120,8 @@ class QQmlComponentAndAliasResolverBase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN33QQmlComponentAndAliasResolverBase2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,7 +189,8 @@ class QQmlComponentAndAliasResolverBase(CuteMixin, metaclass=MetaCute):
     #  QQmlComponentAndAliasResolverBase::QQmlComponentAndAliasResolverBase()
     self._noteCreation(
         QQmlComponentAndAliasResolverBase, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN33QQmlComponentAndAliasResolverBaseC1Ev'))
+            'QtQml', 'ritual_ZN33QQmlComponentAndAliasResolverBaseC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlComponentAndAliasResolverBase) -> None:
@@ -214,7 +216,8 @@ class QQmlComponentAndAliasResolverBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlComponentAndAliasResolverBase, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN33QQmlComponentAndAliasResolverBaseC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -157,7 +157,8 @@ class QQuickSearchField(QQuickControl):
     #  QString QQuickSearchField::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickSearchField2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,7 +731,8 @@ class QQuickSearchField(QQuickControl):
     #  QQuickSearchField::QQuickSearchField(QQuickItem *parent)
     self._noteCreation(QQuickSearchField, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickSearchFieldC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

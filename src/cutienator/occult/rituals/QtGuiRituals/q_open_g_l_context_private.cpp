@@ -407,3 +407,33 @@ void ritual_set_21QOpenGLContextPrivate18defaultFboRedirect(
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+
+//  reads the data member QSet<QByteArray>
+//      QOpenGLContextPrivate::extensionNames
+extern "C" Q_DECL_EXPORT
+QSet<QByteArray> *ritual_get_21QOpenGLContextPrivate14extensionNames(
+    QOpenGLContextPrivate *self) {
+  return &self->extensionNames;
+}
+
+//  writes the data member QSet<QByteArray>
+//      QOpenGLContextPrivate::extensionNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLContextPrivate14extensionNames(
+    QOpenGLContextPrivate *self,
+    const QSet<QByteArray> *value) {
+  self->extensionNames = *value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

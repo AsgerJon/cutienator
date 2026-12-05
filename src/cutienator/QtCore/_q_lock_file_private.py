@@ -355,7 +355,8 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
       #  QLockFilePrivate::LockFileInfo::LockFileInfo()
       self._noteCreation(
           QLockFilePrivate.LockFileInfo, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN16QLockFilePrivate12LockFileInfoC1Ev'))
+              'QtCore', 'ritual_ZN16QLockFilePrivate12LockFileInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QLockFilePrivate.LockFileInfo) -> None:
@@ -380,7 +381,8 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QLockFilePrivate.LockFileInfo, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN16QLockFilePrivate12LockFileInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +431,8 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QString QLockFilePrivate::processNameByPid(qint64 pid)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QLockFilePrivate16processNameByPidEx', pid)
+        'QtCore', 'ritual_ZN16QLockFilePrivate16processNameByPidEx', pid,
+    )
 
   @staticmethod
   @overload(QLockFile)
@@ -452,7 +455,8 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QLockFilePrivate17getLockFileHandleEP9QLockFile',
-        CuteMixin._addressOf(f))
+        CuteMixin._addressOf(f),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -647,7 +651,8 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QLockFilePrivate::QLockFilePrivate(const QString &fn)
     self._noteCreation(QLockFilePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QLockFilePrivateC1ERK7QString', fn))
+        'QtCore', 'ritual_ZN16QLockFilePrivateC1ERK7QString', fn,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLockFilePrivate) -> None:
@@ -667,8 +672,8 @@ class QLockFilePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QLockFilePrivate::QLockFilePrivate(const QLockFilePrivate &other)
     self._noteCreation(QLockFilePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QLockFilePrivateC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QLockFilePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

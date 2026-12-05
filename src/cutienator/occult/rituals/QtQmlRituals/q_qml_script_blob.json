@@ -40,6 +40,9 @@
     "ritual_own_ZN14QQmlScriptBlob4doneEv": ["nothing", "address"],
     "ritual_own_ZN14QQmlScriptBlob14scriptImportedERK14QQmlRefPointerIS_ERKN3QV412CompiledData8LocationERK7QStringSB_": [
       "nothing", "address", "address", "address", "text", "text"
+    ],
+    "ritual_ZN14QQmlScriptBlob29initializeFromCompilationUnitEO14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEE": [
+      "nothing", "address", "address"
     ]
   }
 }

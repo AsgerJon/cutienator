@@ -13,6 +13,9 @@
     ],
     "ritual_ZN18QBinaryJsonPrivate5ArrayD1Ev": ["nothing", "address"],
     "ritual_ZN18QBinaryJsonPrivate5ArrayC1Ev": ["address"],
-    "ritual_ZN18QBinaryJsonPrivate5ArrayC1ERKS0_": ["address", "address"]
+    "ritual_ZN18QBinaryJsonPrivate5ArrayC1ERKS0_": ["address", "address"],
+    "ritual_ZNK18QBinaryJsonPrivate5Array13isValidHelperEjR15QVarLengthArrayINS_12IsValidFrameELx16EE": [
+      "bool", "address", "unsigned int", "address"
+    ]
   }
 }

@@ -220,7 +220,8 @@ class Armature(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Armature::Armature()
     self._noteCreation(Armature, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8ArmatureC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render8ArmatureC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

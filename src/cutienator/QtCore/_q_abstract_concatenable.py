@@ -108,7 +108,9 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QAbstractConcatenable14appendLatin1ToE13QLatin1StringP5'
-        'QChar', CuteMixin._valueOf(in_), CuteMixin._addressOf(out))
+        'QChar',
+        CuteMixin._valueOf(in_), CuteMixin._addressOf(out),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,7 +177,8 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractConcatenable::QAbstractConcatenable()
     self._noteCreation(QAbstractConcatenable, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QAbstractConcatenableC1Ev'))
+        'QtCore', 'ritual_ZN21QAbstractConcatenableC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAbstractConcatenable) -> None:
@@ -198,7 +201,8 @@ class QAbstractConcatenable(CuteMixin, metaclass=MetaCute):
     #      QAbstractConcatenable &other)
     self._noteCreation(QAbstractConcatenable, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QAbstractConcatenableC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

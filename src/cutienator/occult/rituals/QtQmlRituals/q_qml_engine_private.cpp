@@ -634,3 +634,24 @@ void ritual_set_17QQmlEnginePrivate24cachedValueTypeInstances(
     const QHash<int, QQmlGadgetPtrWrapper *> *value) {
   self->cachedValueTypeInstances = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member SingletonInstances
+//      QQmlEnginePrivate::singletonInstances
+extern "C" Q_DECL_EXPORT
+QQmlEnginePrivate::SingletonInstances *ritual_get_17QQmlEnginePrivate18singletonInstances(
+    QQmlEnginePrivate *self) {
+  return &self->singletonInstances;
+}
+
+//  writes the data member SingletonInstances
+//      QQmlEnginePrivate::singletonInstances
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate18singletonInstances(
+    QQmlEnginePrivate *self,
+    const QQmlEnginePrivate::SingletonInstances *value) {
+  self->singletonInstances = *value;
+}

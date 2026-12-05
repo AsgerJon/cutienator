@@ -388,7 +388,8 @@ class CssHighlightColors(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::CssHighlightColors::CssHighlightColors()
     self._noteCreation(CssHighlightColors, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal18CssHighlightColorsC1Ev'))
+        'ritual_ZN18qdesigner_internal18CssHighlightColorsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CssHighlightColors) -> None:
@@ -413,7 +414,8 @@ class CssHighlightColors(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CssHighlightColors, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18CssHighlightColorsC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

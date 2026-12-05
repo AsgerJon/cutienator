@@ -1176,7 +1176,8 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
     #  QOpcUaNodeCreationAttributes::QOpcUaNodeCreationAttributes()
     self._noteCreation(
         QOpcUaNodeCreationAttributes, lambda: Rituals.callFrom(
-            'QtOpcUa', 'ritual_ZN28QOpcUaNodeCreationAttributesC1Ev'))
+            'QtOpcUa', 'ritual_ZN28QOpcUaNodeCreationAttributesC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaNodeCreationAttributes) -> None:
@@ -1200,7 +1201,8 @@ class QOpcUaNodeCreationAttributes(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaNodeCreationAttributes, lambda: Rituals.callFrom(
             'QtOpcUa', 'ritual_ZN28QOpcUaNodeCreationAttributesC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

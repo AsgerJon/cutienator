@@ -21,17 +21,18 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap
+from ..QtCore import QList, QMap, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QDBusPlatformMenuItem
+  from . import QDBusPlatformMenuItem, QKeySequence
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDBusPlatformMenuItem = WAIT['QDBusPlatformMenuItem']
+  QKeySequence = WAIT['QKeySequence']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -51,16 +52,14 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusMenuItem that has a ritual and that Python can
-  call so far, 1 name in all: 'convertMnemonic'. It can be made from Python,
-  in 3 ways; see '__init__'. The data members of Qt's QDBusMenuItem that
-  Python can read are attributes, 2 in all: 'm_id', 'm_properties'; see the
-  section 'NAMESPACE'.
+  call so far, 2 names in all: 'convertMnemonic', 'convertKeySequence'. It
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QDBusMenuItem that Python can read are attributes, 2 in all: 'm_id',
+  'm_properties'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDBusMenuShortcut QDBusMenuItem::convertKeySequence(const
-    QKeySequence &sequence)': gives a type Python has no way to take yet.
   - Qt's 'QDBusMenuItem::~QDBusMenuItem()': the destructor: Python removes
     its C++ QDBusMenuItem by it, and has no other use for it.
 
@@ -84,9 +83,9 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDBusMenuItem back gives a copy the ritual made for
     Python, in a new cute QDBusMenuItem.
-  - Each name of Qt's QDBusMenuItem that has no cute function yet,
-    'convertKeySequence', 'items', 'registerDBusTypes', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QDBusMenuItem that has no cute function yet, 'items',
+    'registerDBusTypes', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,7 +116,40 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
     #  QString QDBusMenuItem::convertMnemonic(const QString &label)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN13QDBusMenuItem15convertMnemonicERK7QString',
-        label)
+        label,
+    )
+
+  @staticmethod
+  @overload(QKeySequence)
+  def convertKeySequence(sequence: QKeySequence) -> QList[QStringList]:
+    """
+    Calls Qt's 'QDBusMenuShortcut QDBusMenuItem::convertKeySequence(const
+    QKeySequence &sequence)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuitem.html#convertKeySequence
+
+    Parameters
+    ----------
+
+    sequence : QKeySequence
+      Passed on as a value: Qt reads the C++ QKeySequence, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[QStringList]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QDBusMenuShortcut QDBusMenuItem::convertKeySequence(const QKeySequence
+    #      &sequence)
+    address = Rituals.callFrom(
+        'QtGui',
+        'ritual_ZN13QDBusMenuItem18convertKeySequenceERK12QKeySequence',
+        CuteMixin._valueOf(sequence),
+    )
+    return QList[QStringList]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,7 +274,8 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMenuItem::QDBusMenuItem()
     self._noteCreation(QDBusMenuItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QDBusMenuItemC1Ev'))
+        'QtGui', 'ritual_ZN13QDBusMenuItemC1Ev',
+    ))
 
   @overload(QDBusPlatformMenuItem)
   @overload(NoneType)
@@ -263,7 +296,8 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
     #  QDBusMenuItem::QDBusMenuItem(const QDBusPlatformMenuItem *item)
     self._noteCreation(QDBusMenuItem, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN13QDBusMenuItemC1EPK21QDBusPlatformMenuItem',
-        self._addressOf(item)))
+        self._addressOf(item),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusMenuItem) -> None:
@@ -282,7 +316,8 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMenuItem::QDBusMenuItem(const QDBusMenuItem &other)
     self._noteCreation(QDBusMenuItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QDBusMenuItemC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN13QDBusMenuItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,18 +338,6 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def convertKeySequence(*__, **_) -> Never:
-    """
-    Qt's 'QDBusMenuShortcut QDBusMenuItem::convertKeySequence(const
-    QKeySequence &sequence)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDBusMenuItem.convertKeySequence' has no cute function yet. Qt's "
-        "'QDBusMenuShortcut QDBusMenuItem::convertKeySequence(const "
-        "QKeySequence &sequence)': gives a type Python has no way to take "
-        "yet.")
 
   @staticmethod
   def items(*__, **_) -> Never:
@@ -350,7 +373,7 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QDBusMenuItem>': the list of QDBusMenuItem, which
 #  'QList[QDBusMenuItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QDBusMenuItem. Qt has a name of its own for it.
-QDBusMenuItemList = QList.createKind(
+QDBusMenuItemList = QList.createSpecialization(
     QDBusMenuItem, 'value',
     name='QDBusMenuItemList',
     make='ritual_list_make_QDBusMenuItem',

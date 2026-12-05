@@ -65,6 +65,12 @@
     ],
     "ritual_set_29QNetworkRequestFactoryPrivate15transferTimeout": [
       "nothing", "address", "long long"
+    ],
+    "ritual_get_29QNetworkRequestFactoryPrivate10attributes": [
+      "address", "address"
+    ],
+    "ritual_set_29QNetworkRequestFactoryPrivate10attributes": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QDebug, QSize
@@ -255,7 +255,8 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QCanvasImage &lhs, const QCanvasImage &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZeqRK12QCanvasImageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -284,7 +285,8 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QCanvasImage &lhs, const QCanvasImage &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZneRK12QCanvasImageS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -318,7 +320,8 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug a0, const QCanvasImage &a1)
     address = Rituals.callFrom(
         'QtCanvasPainter', 'ritual_Zls6QDebugRK12QCanvasImage',
-        CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -345,7 +348,8 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasImage::QCanvasImage()
     self._noteCreation(QCanvasImage, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN12QCanvasImageC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN12QCanvasImageC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, image: QCanvasImage) -> None:
@@ -365,7 +369,8 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     #  QCanvasImage::QCanvasImage(const QCanvasImage &image)
     self._noteCreation(QCanvasImage, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN12QCanvasImageC1ERKS_',
-        self._valueOf(image)))
+        self._valueOf(image),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -419,11 +424,43 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCanvasImage>': the list of QCanvasImage, which
 #  'QList[QCanvasImage]' gives. It is made here, so that there is one as soon
 #  as there can be a QCanvasImage.
-QList.createKind(
+QList.createSpecialization(
     QCanvasImage, 'value',
     make='ritual_list_make_QCanvasImage',
     add='ritual_list_add_QCanvasImage',
     size='ritual_list_size_QCanvasImage',
     at='ritual_list_at_QCanvasImage',
     drop='ritual_list_drop_QCanvasImage',
+)
+
+
+#  Qt's 'QHash<qint64, QCanvasImage>', which 'QHash['qint64', QCanvasImage]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
+    'qint64', QCanvasImage, 'value',
+    make='ritual_map_make_QHash_qint64_QCanvasImage',
+    put='ritual_map_put_QHash_qint64_QCanvasImage',
+    size='ritual_map_size_QHash_qint64_QCanvasImage',
+    key='ritual_map_key_QHash_qint64_QCanvasImage',
+    value='ritual_map_value_QHash_qint64_QCanvasImage',
+    has='ritual_map_has_QHash_qint64_QCanvasImage',
+    get='ritual_map_get_QHash_qint64_QCanvasImage',
+    drop='ritual_map_drop_QHash_qint64_QCanvasImage',
+)
+
+
+#  Qt's 'QHash<quint64, QCanvasImage>', which 'QHash['quint64',
+#  QCanvasImage]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+QHash.createSpecialization(
+    'quint64', QCanvasImage, 'value',
+    make='ritual_map_make_QHash_quint64_QCanvasImage',
+    put='ritual_map_put_QHash_quint64_QCanvasImage',
+    size='ritual_map_size_QHash_quint64_QCanvasImage',
+    key='ritual_map_key_QHash_quint64_QCanvasImage',
+    value='ritual_map_value_QHash_quint64_QCanvasImage',
+    has='ritual_map_has_QHash_quint64_QCanvasImage',
+    get='ritual_map_get_QHash_quint64_QCanvasImage',
+    drop='ritual_map_drop_QHash_quint64_QCanvasImage',
 )

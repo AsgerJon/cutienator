@@ -138,7 +138,8 @@ class QQmlGrpcChannelOptions(QObject):
     #      n)
     return Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN22QQmlGrpcChannelOptions2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,7 +424,8 @@ class QQmlGrpcChannelOptions(QObject):
     #  QQmlGrpcChannelOptions::QQmlGrpcChannelOptions(QObject *parent)
     self._noteCreation(QQmlGrpcChannelOptions, lambda: Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN22QQmlGrpcChannelOptionsC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

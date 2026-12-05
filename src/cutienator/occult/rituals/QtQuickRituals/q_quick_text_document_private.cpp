@@ -293,3 +293,29 @@ void ritual_set_25QQuickTextDocumentPrivate6status(
     QQuickTextDocument::Status value) {
   self->status = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member std::optional<QStringConverter::Encoding>
+//      QQuickTextDocumentPrivate::encoding
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_25QQuickTextDocumentPrivate8encoding(
+    QQuickTextDocumentPrivate *self) {
+  static thread_local long long held;
+  return [](const std::optional<QStringConverter::Encoding> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->encoding);
+}
+
+//  writes the data member std::optional<QStringConverter::Encoding>
+//      QQuickTextDocumentPrivate::encoding
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickTextDocumentPrivate8encoding(
+    QQuickTextDocumentPrivate *self,
+    const long long *value) {
+  self->encoding = value ? std::optional<QStringConverter::Encoding>(static_cast<QStringConverter::Encoding>(*value)) : std::optional<QStringConverter::Encoding>();
+}

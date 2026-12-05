@@ -429,3 +429,25 @@ void ritual_set_18QQuickPinchHandler16m_startTargetPos(
     const QPointF *value) {
   self->m_startTargetPos = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickmultipointhandler_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<PointData> QQuickPinchHandler::m_startAngles
+extern "C" Q_DECL_EXPORT
+QList<QQuickMultiPointHandler::PointData> *ritual_get_18QQuickPinchHandler13m_startAngles(
+    QQuickPinchHandler *self) {
+  return &self->m_startAngles;
+}
+
+//  writes the data member QList<PointData> QQuickPinchHandler::m_startAngles
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPinchHandler13m_startAngles(
+    QQuickPinchHandler *self,
+    const QList<QQuickMultiPointHandler::PointData> *value) {
+  self->m_startAngles = *value;
+}

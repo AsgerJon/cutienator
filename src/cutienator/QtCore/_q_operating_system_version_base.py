@@ -123,7 +123,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     """
     #  QOperatingSystemVersionBase QOperatingSystemVersionBase::current()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN27QOperatingSystemVersionBase7currentEv')
+        'QtCore', 'ritual_ZN27QOperatingSystemVersionBase7currentEv',
+    )
     return QOperatingSystemVersionBase._cuteOwning(address)
 
   @staticmethod
@@ -154,7 +155,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      osversion)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN27QOperatingSystemVersionBase4nameES_',
-        CuteMixin._valueOf(osversion))
+        CuteMixin._valueOf(osversion),
+    )
 
   @overload()
   def name(self) -> str:
@@ -192,7 +194,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     """
     #  OSType QOperatingSystemVersionBase::currentType()
     return QOperatingSystemVersionBase.OSType(Rituals.callFrom(
-        'QtCore', 'ritual_ZN27QOperatingSystemVersionBase11currentTypeEv'))
+        'QtCore', 'ritual_ZN27QOperatingSystemVersionBase11currentTypeEv',
+    ))
 
   @staticmethod
   @overload(THIS, THIS)
@@ -223,7 +226,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      v1, QOperatingSystemVersionBase v2)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN27QOperatingSystemVersionBase7compareES_S_',
-        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2))
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,7 +488,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      QOperatingSystemVersionBase rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_Zgt27QOperatingSystemVersionBaseS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -515,7 +520,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      QOperatingSystemVersionBase rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_Zge27QOperatingSystemVersionBaseS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -546,7 +552,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      QOperatingSystemVersionBase rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_Zlt27QOperatingSystemVersionBaseS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -577,7 +584,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      QOperatingSystemVersionBase rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_Zle27QOperatingSystemVersionBaseS_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -629,7 +637,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      osType, int vmajor, int vminor, int vmicro)
     self._noteCreation(QOperatingSystemVersionBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN27QOperatingSystemVersionBaseC1ENS_6OSTypeEiii',
-        osType.value, vmajor, vminor, vmicro))
+        osType.value, vmajor, vminor, vmicro,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -643,7 +652,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     """
     #  QOperatingSystemVersionBase::QOperatingSystemVersionBase()
     self._noteCreation(QOperatingSystemVersionBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN27QOperatingSystemVersionBaseC1Ev'))
+        'QtCore', 'ritual_ZN27QOperatingSystemVersionBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOperatingSystemVersionBase) -> None:
@@ -666,7 +676,8 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     #      QOperatingSystemVersionBase &other)
     self._noteCreation(QOperatingSystemVersionBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN27QOperatingSystemVersionBaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

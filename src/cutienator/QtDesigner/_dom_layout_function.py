@@ -324,7 +324,8 @@ class DomLayoutFunction(CuteMixin, metaclass=MetaCute):
     """
     #  DomLayoutFunction::DomLayoutFunction()
     self._noteCreation(DomLayoutFunction, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN17DomLayoutFunctionC1Ev'))
+        'QtDesigner', 'ritual_ZN17DomLayoutFunctionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

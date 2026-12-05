@@ -120,7 +120,8 @@ class QLayer(Qt3DCore.QComponent):
     #  QString Qt3DRender::QLayer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6QLayer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,7 +236,8 @@ class QLayer(Qt3DCore.QComponent):
     #  Qt3DRender::QLayer::QLayer(Qt3DCore::QNode *parent)
     self._noteCreation(QLayer, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6QLayerC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QLayerPrivate'])
   @overload(WAIT['Qt3DRender.QLayerPrivate'], Qt3DCore.QNode)
@@ -266,7 +268,9 @@ class QLayer(Qt3DCore.QComponent):
     self._noteCreation(QLayer, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6QLayerC1ERNS_13QLayerPrivateEPN8Qt3DCore5QNo'
-        'deE', self._addressOf(dd), self._addressOf(parent)))
+        'deE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +323,7 @@ class QLayer(Qt3DCore.QComponent):
 #  Qt's 'QList<Qt3DRender::QLayer *>': the list of Qt3DRender::QLayer, which
 #  'QList[QLayer]' gives. It is made here, so that there is one as soon as
 #  there can be a Qt3DRender::QLayer.
-QList.createKind(
+QList.createSpecialization(
     QLayer, 'address',
     make='ritual_list_make_Qt3DRender__QLayer_ptr',
     add='ritual_list_add_Qt3DRender__QLayer_ptr',

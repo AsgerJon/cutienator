@@ -60,6 +60,8 @@
     "ritual_get_13QHelpDBReader7m_error": ["text", "address"],
     "ritual_set_13QHelpDBReader7m_error": ["nothing", "address", "text"],
     "ritual_get_13QHelpDBReader11m_namespace": ["text", "address"],
-    "ritual_set_13QHelpDBReader11m_namespace": ["nothing", "address", "text"]
+    "ritual_set_13QHelpDBReader11m_namespace": ["nothing", "address", "text"],
+    "ritual_ZNK13QHelpDBReader10indexTableEv": ["address", "address"],
+    "ritual_ZNK13QHelpDBReader18qtVersionHeuristicEv": ["text", "address"]
   }
 }

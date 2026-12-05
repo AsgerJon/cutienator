@@ -25,6 +25,7 @@
     ],
     "ritual_set_21QOpenGL2GradientCache9CacheInfo17interpolationMode": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN21QOpenGL2GradientCache9CacheInfoD1Ev": ["nothing", "address"]
   }
 }

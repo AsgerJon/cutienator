@@ -124,8 +124,9 @@ class QDrag(QObject):
     """
     #  QString QDrag::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QDrag2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN5QDrag2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def cancel() -> None:
@@ -448,7 +449,8 @@ class QDrag(QObject):
     #  QDrag::QDrag(QObject *dragSource)
     self._noteCreation(QDrag, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN5QDragC1EP7QObject',
-        self._addressOf(dragSource, 'QObject')))
+        self._addressOf(dragSource, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -227,7 +227,8 @@ class QSGOpacityNode(QSGNode):
     """
     #  QSGOpacityNode::QSGOpacityNode()
     self._noteCreation(QSGOpacityNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QSGOpacityNodeC1Ev'))
+        'QtQuick', 'ritual_ZN14QSGOpacityNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

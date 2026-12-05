@@ -205,7 +205,8 @@ class QSGSmoothTextureMaterial(QSGTextureMaterial):
     """
     #  QSGSmoothTextureMaterial::QSGSmoothTextureMaterial()
     self._noteCreation(QSGSmoothTextureMaterial, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QSGSmoothTextureMaterialC1Ev'))
+        'QtQuick', 'ritual_ZN24QSGSmoothTextureMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

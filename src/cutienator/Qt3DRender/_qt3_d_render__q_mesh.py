@@ -141,7 +141,8 @@ class QMesh(Qt3DRender.QGeometryRenderer):
     #  QString Qt3DRender::QMesh::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender5QMesh2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,7 +316,8 @@ class QMesh(Qt3DRender.QGeometryRenderer):
     #  Qt3DRender::QMesh::QMesh(Qt3DCore::QNode *parent)
     self._noteCreation(QMesh, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender5QMeshC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QMeshPrivate'])
   @overload(WAIT['Qt3DRender.QMeshPrivate'], Qt3DCore.QNode)
@@ -346,7 +348,9 @@ class QMesh(Qt3DRender.QGeometryRenderer):
     self._noteCreation(QMesh, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender5QMeshC1ERNS_12QMeshPrivateEPN8Qt3DCore5QNode'
-        'E', self._addressOf(dd), self._addressOf(parent)))
+        'E',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

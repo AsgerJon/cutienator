@@ -41,8 +41,8 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DRender::Render::SkeletonData that has a ritual
   and that Python can call so far, 1 name in all: 'reserve'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  Qt3DRender::Render::SkeletonData that Python can read are attributes, 2 in
-  all: 'localPoses', 'jointNames'; see the section 'NAMESPACE'.
+  Qt3DRender::Render::SkeletonData that Python can read are attributes, 3 in
+  all: 'joints', 'localPoses', 'jointNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,10 +50,6 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::Render::SkeletonData::~SkeletonData()': the destructor:
     Python removes its C++ Qt3DRender::Render::SkeletonData by it, and has no
     other use for it.
-  - Qt's 'reads the data member QVector<JointInfo>
-    Qt3DRender::Render::SkeletonData::joints': a list of
-    'Qt3DRender::Render::JointInfo', whose class has no rituals of that list,
-    so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -97,6 +93,7 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  joints = Field()
   localPoses = Field()
   jointNames = Field()
 
@@ -105,6 +102,22 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @joints.GET
+  def _getJoints(self) -> QList[Qt3DRender.Render.JointInfo]:
+    """
+    Reads Qt's data member 'QVector<Qt3DRender::Render::JointInfo>
+    Qt3DRender::Render::SkeletonData::joints' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Render::SkeletonData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<JointInfo>
+    #      Qt3DRender::Render::SkeletonData::joints
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12SkeletonData6joints',
+    )
+    return QList[Qt3DRender.Render.JointInfo]._cuteInside(address, self)
 
   @localPoses.GET
   def _getLocalPoses(self) -> QList[Qt3DCore.Sqt]:
@@ -141,6 +154,25 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @joints.SET
+  def _setJoints(self, value: QList[Qt3DRender.Render.JointInfo]) -> None:
+    """
+    Writes Qt's data member 'QVector<Qt3DRender::Render::JointInfo>
+    Qt3DRender::Render::SkeletonData::joints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.Render.JointInfo](value)
+    if not isinstance(value, QList[Qt3DRender.Render.JointInfo]):
+      raise TypeException(
+          'joints', value, QList[Qt3DRender.Render.JointInfo])
+    #  writes the data member QVector<JointInfo>
+    #      Qt3DRender::Render::SkeletonData::joints
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12SkeletonData6joints',
+        self._valueOf(value),
+    )
 
   @localPoses.SET
   def _setLocalPoses(self, value: QList[Qt3DCore.Sqt]) -> None:
@@ -214,7 +246,8 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::SkeletonData::SkeletonData()
     self._noteCreation(SkeletonData, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12SkeletonDataC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12SkeletonDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SkeletonData) -> None:
@@ -238,7 +271,8 @@ class SkeletonData(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::SkeletonData &other)
     self._noteCreation(SkeletonData, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12SkeletonDataC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

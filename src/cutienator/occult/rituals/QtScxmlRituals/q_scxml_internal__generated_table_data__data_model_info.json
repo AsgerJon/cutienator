@@ -13,6 +13,30 @@
     ],
     "ritual_ZN14QScxmlInternal18GeneratedTableData13DataModelInfoC1ERKS1_": [
       "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo16stringEvaluators": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo16stringEvaluators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo14boolEvaluators": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo14boolEvaluators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo17variantEvaluators": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo17variantEvaluators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData13DataModelInfo14voidEvaluators": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData13DataModelInfo14voidEvaluators": [
+      "nothing", "address", "address"
     ]
   }
 }

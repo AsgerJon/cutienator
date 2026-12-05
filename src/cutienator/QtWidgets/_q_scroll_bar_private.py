@@ -377,7 +377,8 @@ class QScrollBarPrivate(QAbstractSliderPrivate):
     """
     #  QScrollBarPrivate::QScrollBarPrivate()
     self._noteCreation(QScrollBarPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN17QScrollBarPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN17QScrollBarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -93,6 +93,12 @@
     ],
     "ritual_set_28QSSGRenderSkyMaterialManager32m_prefilteredTailMipsInitialized": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_28QSSGRenderSkyMaterialManager7m_cache": [
+      "address", "address"
+    ],
+    "ritual_set_28QSSGRenderSkyMaterialManager7m_cache": [
+      "nothing", "address", "address"
     ]
   }
 }

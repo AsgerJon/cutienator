@@ -318,7 +318,8 @@ class Function(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Function::Function()
     self._noteCreation(Function, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR8FunctionC1Ev'))
+        'QtQml', 'ritual_ZN5QmlIR8FunctionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Function) -> None:
@@ -337,7 +338,8 @@ class Function(CuteMixin, metaclass=MetaCute):
     """
     #  QmlIR::Function::Function(const QmlIR::Function &other)
     self._noteCreation(Function, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN5QmlIR8FunctionC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN5QmlIR8FunctionC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

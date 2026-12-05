@@ -4,6 +4,9 @@
     "QtCore/qxmlstream.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1Ev": ["address"]
+    "ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1Ev": ["address"],
+    "ritual_ZN16QXmlStreamReader21PrivateConstructorTagD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

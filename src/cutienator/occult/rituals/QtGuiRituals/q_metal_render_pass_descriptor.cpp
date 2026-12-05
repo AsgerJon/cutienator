@@ -18,12 +18,13 @@
 typedef void (*CuteQMetalRenderPassDescriptorCall0)(const void *, int *);
 typedef bool (*CuteQMetalRenderPassDescriptorCall1)(const void *, const QRhiRenderPassDescriptor *, int *);
 typedef void * (*CuteQMetalRenderPassDescriptorCall2)(const void *, int *);
-typedef int (*CuteQMetalRenderPassDescriptorCall3)(const void *, int *);
-typedef void * (*CuteQMetalRenderPassDescriptorCall4)(const void *, int *);
+typedef const QList<quint32> * (*CuteQMetalRenderPassDescriptorCall3)(const void *, int *);
+typedef int (*CuteQMetalRenderPassDescriptorCall4)(const void *, int *);
+typedef void * (*CuteQMetalRenderPassDescriptorCall5)(const void *, int *);
 class CuteQMetalRenderPassDescriptor : public QMetalRenderPassDescriptor {
 public:
   using QMetalRenderPassDescriptor::QMetalRenderPassDescriptor;
-  void *taken[5] = {};
+  void *taken[6] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN12QRhiResource7destroyEv")) {
@@ -38,12 +39,16 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
+    if (!std::strcmp(key, "_ZNK24QRhiRenderPassDescriptor16serializedFormatEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QRhiRenderPassDescriptor13nativeHandlesEv")) {
+    if (!std::strcmp(key, "_ZNK12QRhiResource12resourceTypeEv")) {
       taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QRhiRenderPassDescriptor13nativeHandlesEv")) {
+      taken[5] = call;
       return true;
     }
     return false;
@@ -52,10 +57,10 @@ public:
   //  void QMetalRenderPassDescriptor::destroy()
   void destroy() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQMetalRenderPassDescriptorCall0 call = reinterpret_cast<CuteQMetalRenderPassDescriptorCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQMetalRenderPassDescriptorCall0 cuteCall = reinterpret_cast<CuteQMetalRenderPassDescriptorCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QMetalRenderPassDescriptor::destroy();
   }
@@ -64,10 +69,10 @@ public:
   //      QRhiRenderPassDescriptor *other) const
   bool isCompatible(const QRhiRenderPassDescriptor *other) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQMetalRenderPassDescriptorCall1 call = reinterpret_cast<CuteQMetalRenderPassDescriptorCall1>(taken[1]);
-      bool given = call(this, other, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQMetalRenderPassDescriptorCall1 cuteCall = reinterpret_cast<CuteQMetalRenderPassDescriptorCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QMetalRenderPassDescriptor::isCompatible(other);
   }
@@ -77,32 +82,43 @@ public:
   //      const
   QRhiRenderPassDescriptor *newCompatibleRenderPassDescriptor() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQMetalRenderPassDescriptorCall2 call = reinterpret_cast<CuteQMetalRenderPassDescriptorCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QRhiRenderPassDescriptor *>(given);
+      int cuteHandled = 0;
+      CuteQMetalRenderPassDescriptorCall2 cuteCall = reinterpret_cast<CuteQMetalRenderPassDescriptorCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRhiRenderPassDescriptor *>(cuteGiven);
     }
     return QMetalRenderPassDescriptor::newCompatibleRenderPassDescriptor();
   }
 
+  //  QVector<quint32> QMetalRenderPassDescriptor::serializedFormat() const
+  QVector<quint32> serializedFormat() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQMetalRenderPassDescriptorCall3 cuteCall = reinterpret_cast<CuteQMetalRenderPassDescriptorCall3>(taken[3]);
+      const QList<quint32> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QMetalRenderPassDescriptor::serializedFormat();
+  }
+
   //  QRhiResource::Type QRhiRenderPassDescriptor::resourceType() const
   QRhiResource::Type resourceType() const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQMetalRenderPassDescriptorCall3 call = reinterpret_cast<CuteQMetalRenderPassDescriptorCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QRhiResource::Type>(given);
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQMetalRenderPassDescriptorCall4 cuteCall = reinterpret_cast<CuteQMetalRenderPassDescriptorCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRhiResource::Type>(cuteGiven);
     }
     return QRhiRenderPassDescriptor::resourceType();
   }
 
   //  const QRhiNativeHandles *QRhiRenderPassDescriptor::nativeHandles()
   const QRhiNativeHandles *nativeHandles() override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQMetalRenderPassDescriptorCall4 call = reinterpret_cast<CuteQMetalRenderPassDescriptorCall4>(taken[4]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const QRhiNativeHandles *>(given);
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQMetalRenderPassDescriptorCall5 cuteCall = reinterpret_cast<CuteQMetalRenderPassDescriptorCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const QRhiNativeHandles *>(cuteGiven);
     }
     return QRhiRenderPassDescriptor::nativeHandles();
   }

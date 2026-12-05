@@ -478,7 +478,8 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     #      QItemSelectionRange &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK19QItemSelectionRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -509,7 +510,8 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     #      QItemSelectionRange &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK19QItemSelectionRangeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -536,7 +538,8 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     """
     #  QItemSelectionRange::QItemSelectionRange()
     self._noteCreation(QItemSelectionRange, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QItemSelectionRangeC1Ev'))
+        'QtCore', 'ritual_ZN19QItemSelectionRangeC1Ev',
+    ))
 
   @overload(QModelIndex, QModelIndex)
   def __init__(self, topL: QModelIndex, bottomR: QModelIndex) -> None:
@@ -563,7 +566,8 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     #      const QModelIndex &bottomR)
     self._noteCreation(QItemSelectionRange, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERK11QModelIndexS2_',
-        self._valueOf(topL), self._valueOf(bottomR)))
+        self._valueOf(topL), self._valueOf(bottomR),
+    ))
 
   @overload(QModelIndex)
   def __init__(self, index: QModelIndex) -> None:
@@ -585,7 +589,8 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     #  QItemSelectionRange::QItemSelectionRange(const QModelIndex &index)
     self._noteCreation(QItemSelectionRange, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERK11QModelIndex',
-        self._valueOf(index)))
+        self._valueOf(index),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QItemSelectionRange) -> None:
@@ -608,7 +613,8 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QItemSelectionRange, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QItemSelectionRangeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

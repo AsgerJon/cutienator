@@ -521,8 +521,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QSize &lhs, const QSize &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK5QSizeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK5QSizeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -548,8 +549,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QSize &lhs, const QSize &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK5QSizeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK5QSizeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -581,8 +583,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize operator+(const QSize &s1, const QSize &s2)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZplRK5QSizeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(s2))
+        'QtCore', 'ritual_ZplRK5QSizeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(s2),
+    )
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -615,8 +618,9 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize operator-(const QSize &s1, const QSize &s2)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZmiRK5QSizeS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(s2))
+        'QtCore', 'ritual_ZmiRK5QSizeS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(s2),
+    )
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -649,7 +653,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize operator*(const QSize &s, qreal c)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZmlRK5QSized', CuteMixin._valueOf(self), c)
+        'QtCore', 'ritual_ZmlRK5QSized', CuteMixin._valueOf(self), c,
+    )
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -682,7 +687,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize operator*(qreal c, const QSize &s)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZmldRK5QSize', c, CuteMixin._valueOf(self))
+        'QtCore', 'ritual_ZmldRK5QSize', c, CuteMixin._valueOf(self),
+    )
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -715,7 +721,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize operator/(const QSize &s, qreal c)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZdvRK5QSized', CuteMixin._valueOf(self), c)
+        'QtCore', 'ritual_ZdvRK5QSized', CuteMixin._valueOf(self), c,
+    )
     return QSize._cuteOwning(address)
 
   @overload.fallback
@@ -741,7 +748,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize::QSize()
     self._noteCreation(QSize, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QSizeC1Ev'))
+        'QtCore', 'ritual_ZN5QSizeC1Ev',
+    ))
 
   @overload(int, int)
   def __init__(self, w: int, h: int) -> None:
@@ -762,7 +770,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize::QSize(int w, int h)
     self._noteCreation(QSize, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QSizeC1Eii', w, h))
+        'QtCore', 'ritual_ZN5QSizeC1Eii', w, h,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSize) -> None:
@@ -780,7 +789,8 @@ class QSize(CuteMixin, metaclass=MetaCute):
     """
     #  QSize::QSize(const QSize &other)
     self._noteCreation(QSize, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN5QSizeC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN5QSizeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -882,7 +892,7 @@ class QSize(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QSize>': the list of QSize, which 'QList[QSize]' gives. It is
 #  made here, so that there is one as soon as there can be a QSize.
-QList.createKind(
+QList.createSpecialization(
     QSize, 'value',
     make='ritual_list_make_QSize',
     add='ritual_list_add_QSize',
@@ -892,10 +902,9 @@ QList.createKind(
 )
 
 
-#  Qt's 'QMap<int, QSize>': the QMap from a number to QSize, which 'QMap[int,
-#  QSize]' gives. It is completed here, in the file of the class of its
-#  values.
-QMap.createKind(
+#  Qt's 'QMap<int, QSize>', which 'QMap[int, QSize]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QSize, 'value',
     make='ritual_map_make_QMap_int_QSize',
     put='ritual_map_put_QMap_int_QSize',
@@ -908,10 +917,9 @@ QMap.createKind(
 )
 
 
-#  Qt's 'QHash<QString, QSize>': the QHash from text to QSize, which
-#  'QHash[str, QSize]' gives. It is completed here, in the file of the class
-#  of its values.
-QHash.createKind(
+#  Qt's 'QHash<QString, QSize>', which 'QHash[str, QSize]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     str, QSize, 'value',
     make='ritual_map_make_QHash_QString_QSize',
     put='ritual_map_put_QHash_QString_QSize',

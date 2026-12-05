@@ -25,6 +25,9 @@
     ],
     "ritual_set_17QTextHtmlImporter14RowColSpanInfo7colSpan": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN17QTextHtmlImporter14RowColSpanInfoD1Ev": [
+      "nothing", "address"
     ]
   }
 }

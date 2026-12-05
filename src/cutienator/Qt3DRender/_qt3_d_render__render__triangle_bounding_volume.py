@@ -551,7 +551,8 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
     #  Qt3DRender::Render::TriangleBoundingVolume::TriangleBoundingVolume()
     self._noteCreation(TriangleBoundingVolume, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1Ev'))
+        'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1Ev',
+    ))
 
   @overload(WAIT['Qt3DCore.QNodeId'], QVector3D, QVector3D, QVector3D)
   def __init__(
@@ -595,8 +596,10 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
     self._noteCreation(TriangleBoundingVolume, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1EN8Qt3DCore7'
-        'QNodeIdERK9QVector3DS6_S6_', self._valueOf(id), self._valueOf(a),
-        self._valueOf(b), self._valueOf(c)))
+        'QNodeIdERK9QVector3DS6_S6_',
+        self._valueOf(id), self._valueOf(a), self._valueOf(b),
+        self._valueOf(c),
+    ))
 
   @overload(THIS)
   def __init__(self, other: TriangleBoundingVolume) -> None:
@@ -622,7 +625,8 @@ class TriangleBoundingVolume(Qt3DRender.RayCasting.QBoundingVolume):
     self._noteCreation(TriangleBoundingVolume, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

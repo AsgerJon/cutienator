@@ -318,7 +318,8 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
     """
     #  QLocaleId::QLocaleId()
     self._noteCreation(QLocaleId, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QLocaleIdC1Ev'))
+        'QtCore', 'ritual_ZN9QLocaleIdC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLocaleId) -> None:
@@ -337,7 +338,8 @@ class QLocaleId(CuteMixin, metaclass=MetaCute):
     """
     #  QLocaleId::QLocaleId(const QLocaleId &other)
     self._noteCreation(QLocaleId, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QLocaleIdC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QLocaleIdC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

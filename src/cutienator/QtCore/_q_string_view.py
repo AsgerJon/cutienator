@@ -250,7 +250,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  qsizetype QStringView::lengthHelperPointer(const QChar *str)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN11QStringView19lengthHelperPointerEPK5QChar',
-        CuteMixin._addressOf(str))
+        CuteMixin._addressOf(str),
+    )
 
   @staticmethod
   @overload(object)
@@ -281,7 +282,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  const storage_type *QStringView::castHelper(const storage_type *str)
     str = CuteMixin._memoryOf(str, ctypes.c_ushort, False)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringView10castHelperEPKDs', str[0])
+        'QtCore', 'ritual_ZN11QStringView10castHelperEPKDs', str[0],
+    )
 
   @staticmethod
   def maxSize() -> int:
@@ -315,8 +317,9 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  bool QStringView::equal_helper(QStringView sv, const char *data,
     #      qsizetype len)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringView12equal_helperES_PKcx', sv, data,
-        len(data))
+        'QtCore', 'ritual_ZN11QStringView12equal_helperES_PKcx',
+        sv, data, len(data),
+    )
 
   @staticmethod
   @overload(str, bytes)
@@ -340,8 +343,9 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  int QStringView::compare_helper(QStringView sv, const char *data,
     #      qsizetype len)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringView14compare_helperES_PKcx', sv, data,
-        len(data))
+        'QtCore', 'ritual_ZN11QStringView14compare_helperES_PKcx',
+        sv, data, len(data),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2443,7 +2447,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     """
     #  QStringView::QStringView()
     self._noteCreation(QStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringViewC1Ev'))
+        'QtCore', 'ritual_ZN11QStringViewC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, other: str) -> None:
@@ -2461,7 +2466,8 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     """
     #  QStringView::QStringView(const QStringView &other)
     self._noteCreation(QStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QStringViewC1ERKS_', other))
+        'QtCore', 'ritual_ZN11QStringViewC1ERKS_', other,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2682,7 +2688,7 @@ class QStringView(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QStringView>': the list of QStringView, which
 #  'QList[QStringView]' gives. It is made here, so that there is one as soon
 #  as there can be a QStringView.
-QList.createKind(
+QList.createSpecialization(
     QStringView, 'value',
     make='ritual_list_make_QStringView',
     add='ritual_list_add_QStringView',

@@ -11,6 +11,9 @@
     ],
     "ritual_set_25QSSGBuiltInRhiShaderCache13BuiltinShader9viewCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN25QSSGBuiltInRhiShaderCache13BuiltinShaderD1Ev": [
+      "nothing", "address"
     ]
   }
 }

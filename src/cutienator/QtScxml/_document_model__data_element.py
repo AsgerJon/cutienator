@@ -226,7 +226,8 @@ class DataElement(DocumentModel.Node):
     self._noteCreation(DataElement, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN13DocumentModel11DataElementC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +280,7 @@ class DataElement(DocumentModel.Node):
 #  DocumentModel::DataElement, which 'QList[DataElement]' gives. It is made
 #  here, so that there is one as soon as there can be a
 #  DocumentModel::DataElement.
-QList.createKind(
+QList.createSpecialization(
     DataElement, 'address',
     make='ritual_list_make_DocumentModel__DataElement_ptr',
     add='ritual_list_add_DocumentModel__DataElement_ptr',

@@ -271,7 +271,8 @@ class TypedArrayOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::TypedArrayOffsetStruct::TypedArrayOffsetStruct()
     self._noteCreation(TypedArrayOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap22TypedArrayOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap22TypedArrayOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TypedArrayOffsetStruct) -> None:
@@ -295,7 +296,8 @@ class TypedArrayOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::TypedArrayOffsetStruct &other)
     self._noteCreation(TypedArrayOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap22TypedArrayOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::TypedArrayOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::TypedArrayOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

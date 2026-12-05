@@ -65,9 +65,13 @@ class QProcessEnvironmentPrivate(QSharedData):
   - Qt's 'QProcessEnvironmentPrivate::~QProcessEnvironmentPrivate()': the
     destructor: Python removes its C++ QProcessEnvironmentPrivate by it, and
     has no other use for it.
+  - Qt's 'reads the data member Map QProcessEnvironmentPrivate::vars': a map
+    of 'QMap<QByteArray, QProcEnvValue>', whose class has no rituals of that
+    map, so its cute class makes no kind of map of it.
   - Qt's 'reads the data member NameHash
-    QProcessEnvironmentPrivate::nameMap': a map to 'QByteArray', whose class
-    has no rituals of that map, so its cute class makes no kind of map of it.
+    QProcessEnvironmentPrivate::nameMap': a map of 'QHash<QString,
+    QByteArray>', whose class has no rituals of that map, so its cute class
+    makes no kind of map of it.
 
   What to expect
   --------------
@@ -188,7 +192,8 @@ class QProcessEnvironmentPrivate(QSharedData):
           QProcessEnvironmentPrivate.MutexLocker, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN26QProcessEnvironmentPrivate11MutexLockerC1EPKS_',
-              self._addressOf(d)))
+              self._addressOf(d),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,7 +329,9 @@ class QProcessEnvironmentPrivate(QSharedData):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN26QProcessEnvironmentPrivate18OrderedMutexLockerC1E'
-              'PKS_S2_', self._addressOf(d1), self._addressOf(d2)))
+              'PKS_S2_',
+              self._addressOf(d1), self._addressOf(d2),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,7 +387,8 @@ class QProcessEnvironmentPrivate(QSharedData):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN26QProcessEnvironmentPrivate8fromListERK5QListI7QStringE',
-        CuteMixin._valueOf(list))
+        CuteMixin._valueOf(list),
+    )
     from . import QProcessEnvironment
     return QProcessEnvironment._cuteOwning(address)
 
@@ -606,7 +614,8 @@ class QProcessEnvironmentPrivate(QSharedData):
     """
     #  QProcessEnvironmentPrivate::QProcessEnvironmentPrivate()
     self._noteCreation(QProcessEnvironmentPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN26QProcessEnvironmentPrivateC1Ev'))
+        'QtCore', 'ritual_ZN26QProcessEnvironmentPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QProcessEnvironmentPrivate) -> None:
@@ -629,7 +638,8 @@ class QProcessEnvironmentPrivate(QSharedData):
     #      QProcessEnvironmentPrivate &other)
     self._noteCreation(QProcessEnvironmentPrivate, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN26QProcessEnvironmentPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

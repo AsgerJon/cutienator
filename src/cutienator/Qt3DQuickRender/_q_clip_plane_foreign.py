@@ -131,7 +131,8 @@ class QClipPlaneForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QClipPlaneForeign::QClipPlaneForeign()
     self._noteCreation(QClipPlaneForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN17QClipPlaneForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN17QClipPlaneForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QClipPlaneForeign) -> None:
@@ -153,7 +154,8 @@ class QClipPlaneForeign(CuteMixin, metaclass=MetaCute):
     #  QClipPlaneForeign::QClipPlaneForeign(const QClipPlaneForeign &other)
     self._noteCreation(QClipPlaneForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN17QClipPlaneForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

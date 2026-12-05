@@ -154,7 +154,8 @@ class QBuffer(Qt3DCore.QNode):
     #  QString Qt3DCore::QBuffer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore7QBuffer2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +354,8 @@ class QBuffer(Qt3DCore.QNode):
     #  Qt3DCore::QBuffer::QBuffer(Qt3DCore::QNode *parent)
     self._noteCreation(QBuffer, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore7QBufferC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

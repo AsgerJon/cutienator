@@ -65,6 +65,12 @@
     "ritual_get_22QSurfaceCaptureGrabber6m_rate": ["double", "address"],
     "ritual_set_22QSurfaceCaptureGrabber6m_rate": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_22QSurfaceCaptureGrabber11m_prevError": [
+      "address", "address"
+    ],
+    "ritual_set_22QSurfaceCaptureGrabber11m_prevError": [
+      "nothing", "address", "address"
     ]
   }
 }

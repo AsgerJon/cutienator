@@ -315,7 +315,8 @@ class DomResources(CuteMixin, metaclass=MetaCute):
     """
     #  DomResources::DomResources()
     self._noteCreation(DomResources, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN12DomResourcesC1Ev'))
+        'QtDesigner', 'ritual_ZN12DomResourcesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -244,7 +244,8 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteQuery2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -930,7 +931,8 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     #  QDeclarativeGeoRouteQuery::QDeclarativeGeoRouteQuery(QObject *parent)
     self._noteCreation(QDeclarativeGeoRouteQuery, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN25QDeclarativeGeoRouteQueryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGeoRouteRequest)
   @overload(QGeoRouteRequest, QObject)
@@ -965,7 +967,9 @@ class QDeclarativeGeoRouteQuery(QObject, QQmlParserStatus):
     self._noteCreation(QDeclarativeGeoRouteQuery, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN25QDeclarativeGeoRouteQueryC1ERK16QGeoRouteRequestP7QObje'
-        'ct', self._valueOf(request), self._addressOf(parent, 'QObject')))
+        'ct',
+        self._valueOf(request), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

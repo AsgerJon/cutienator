@@ -137,7 +137,8 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
     #  QString QCanvasPainterWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN20QCanvasPainterWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +330,8 @@ class QCanvasPainterWidget(CuteMixin, metaclass=MetaCute):
     #  QCanvasPainterWidget::QCanvasPainterWidget(QWidget *parent)
     self._noteCreation(QCanvasPainterWidget, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN20QCanvasPainterWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

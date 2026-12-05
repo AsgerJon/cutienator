@@ -114,7 +114,8 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN27QMediaCaptureSessionPrivate3getEP20QMediaCaptureSession',
-        CuteMixin._addressOf(session))
+        CuteMixin._addressOf(session),
+    )
     return QMediaCaptureSessionPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,7 +263,8 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
     """
     #  QMediaCaptureSessionPrivate::QMediaCaptureSessionPrivate()
     self._noteCreation(QMediaCaptureSessionPrivate, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN27QMediaCaptureSessionPrivateC1Ev'))
+        'QtMultimedia', 'ritual_ZN27QMediaCaptureSessionPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

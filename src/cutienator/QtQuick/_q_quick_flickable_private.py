@@ -1480,7 +1480,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
       self._noteCreation(
           QQuickFlickablePrivate.Velocity, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN22QQuickFlickablePrivate8VelocityC1EPS_',
-              self._addressOf(p)))
+              self._addressOf(p),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickFlickablePrivate.Velocity) -> None:
@@ -1506,7 +1507,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
           QQuickFlickablePrivate.Velocity, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN22QQuickFlickablePrivate8VelocityC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1561,7 +1563,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickFlickablePrivate3getEP15QQuickFlickable',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
     return QQuickFlickablePrivate._cuteAt(address)
 
   @staticmethod
@@ -1587,7 +1590,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     data = CuteMixin._memoryOf(data, None, True)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QQuickFlickablePrivate15fixupY_callbackEPv',
-        data[0])
+        data[0],
+    )
 
   @staticmethod
   @overload(object)
@@ -1612,7 +1616,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     data = CuteMixin._memoryOf(data, None, True)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN22QQuickFlickablePrivate15fixupX_callbackEPv',
-        data[0])
+        data[0],
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -1645,7 +1650,9 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickFlickablePrivate11data_appendEP16QQmlListProperty'
-        'I7QObjectEPS1_', prop, CuteMixin._addressOf(o, 'QObject'))
+        'I7QObjectEPS1_',
+        prop, CuteMixin._addressOf(o, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -1671,7 +1678,9 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickFlickablePrivate10data_countEP16QQmlListPropertyI'
-        '7QObjectE', a0)
+        '7QObjectE',
+        a0,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -1708,7 +1717,9 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickFlickablePrivate7data_atEP16QQmlListPropertyI7QOb'
-        'jectEx', a0, a1)
+        'jectEx',
+        a0, a1,
+    )
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
@@ -1735,7 +1746,9 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickFlickablePrivate10data_clearEP16QQmlListPropertyI'
-        '7QObjectE', a0)
+        '7QObjectE',
+        a0,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2866,7 +2879,8 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     """
     #  QQuickFlickablePrivate::QQuickFlickablePrivate()
     self._noteCreation(QQuickFlickablePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickFlickablePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickFlickablePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

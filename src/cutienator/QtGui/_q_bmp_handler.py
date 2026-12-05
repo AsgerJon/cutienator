@@ -223,7 +223,8 @@ class QBmpHandler(QImageIOHandler):
     #  bool QBmpHandler::canRead(QIODevice *device)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN11QBmpHandler7canReadEP9QIODevice',
-        CuteMixin._addressOf(device))
+        CuteMixin._addressOf(device),
+    )
 
   @overload(QImageIOHandler.ImageOption)
   def option(self, option: QImageIOHandler.ImageOption) -> QVariant:

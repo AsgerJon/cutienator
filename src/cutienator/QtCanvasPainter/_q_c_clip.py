@@ -178,7 +178,8 @@ class QCClip(CuteMixin, metaclass=MetaCute):
     """
     #  QCClip::QCClip()
     self._noteCreation(QCClip, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN6QCClipC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN6QCClipC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCClip) -> None:
@@ -197,7 +198,8 @@ class QCClip(CuteMixin, metaclass=MetaCute):
     """
     #  QCClip::QCClip(const QCClip &other)
     self._noteCreation(QCClip, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN6QCClipC1ERKS_', self._valueOf(other)))
+        'QtCanvasPainter', 'ritual_ZN6QCClipC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

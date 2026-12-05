@@ -220,7 +220,8 @@ class QSqlNullDriver(QSqlDriver):
     """
     #  QSqlNullDriver::QSqlNullDriver()
     self._noteCreation(QSqlNullDriver, lambda: Rituals.callFrom(
-        'QtSql', 'ritual_ZN14QSqlNullDriverC1Ev'))
+        'QtSql', 'ritual_ZN14QSqlNullDriverC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

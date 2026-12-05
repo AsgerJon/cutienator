@@ -132,7 +132,8 @@ class MorphTarget(QSSGSceneDesc.Node):
     """
     #  QSSGSceneDesc::MorphTarget::MorphTarget()
     self._noteCreation(MorphTarget, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc11MorphTargetC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc11MorphTargetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MorphTarget) -> None:
@@ -156,7 +157,8 @@ class MorphTarget(QSSGSceneDesc.Node):
     self._noteCreation(MorphTarget, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc11MorphTargetC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9732,3 +9732,223 @@ QList<QSize> *ritual_own_ZNK9QRhiGles221supportedShadingRatesEi(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  QRhi::FrameOpResult QRhiGles2::beginFrame(QRhiSwapChain *swapChain,
+//      QRhi::BeginFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN9QRhiGles210beginFrameEP13QRhiSwapChain6QFlagsIN4QRhi14BeginFrameFlagEE(
+    QRhiGles2 *self,
+    QRhiSwapChain *swapChain,
+    int flags) {
+  return self->beginFrame(
+      swapChain,
+      QFlags<QRhi::BeginFrameFlag>::fromInt(flags));
+}
+
+//  QRhi::FrameOpResult QRhiGles2::beginOffscreenFrame(QRhiCommandBuffer
+//      **cb, QRhi::BeginFrameFlags flags)
+extern "C" Q_DECL_EXPORT
+QRhi::FrameOpResult ritual_ZN9QRhiGles219beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE(
+    QRhiGles2 *self,
+    QRhiCommandBuffer **cb,
+    int flags) {
+  return self->beginOffscreenFrame(
+      cb,
+      QFlags<QRhi::BeginFrameFlag>::fromInt(flags));
+}
+
+//  void QRhiGles2::setShaderResources(QRhiCommandBuffer *cb,
+//      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+//      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QRhiGles218setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE(
+    QRhiGles2 *self,
+    QRhiCommandBuffer *cb,
+    QRhiShaderResourceBindings *srb,
+    int dynamicOffsetCount,
+    const QRhiCommandBuffer::DynamicOffset *dynamicOffsets) {
+  self->setShaderResources(cb, srb, dynamicOffsetCount, dynamicOffsets);
+}
+
+//  void QRhiGles2::setVertexInput(QRhiCommandBuffer *cb, int startBinding,
+//      int bindingCount, const QRhiCommandBuffer::VertexInput *bindings,
+//      QRhiBuffer *indexBuf, quint32 indexOffset,
+//      QRhiCommandBuffer::IndexFormat indexFormat)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QRhiGles214setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE(
+    QRhiGles2 *self,
+    QRhiCommandBuffer *cb,
+    int startBinding,
+    int bindingCount,
+    const QRhiCommandBuffer::VertexInput *bindings,
+    QRhiBuffer *indexBuf,
+    quint32 indexOffset,
+    QRhiCommandBuffer::IndexFormat indexFormat) {
+  self->setVertexInput(
+      cb,
+      startBinding,
+      bindingCount,
+      bindings,
+      indexBuf,
+      indexOffset,
+      indexFormat);
+}
+
+//  void QRhiGles2::bindCombinedSampler(QGles2CommandBuffer *cbD,
+//      QGles2Texture *texD, QGles2Sampler *samplerD, void *ps, uint
+//      psGeneration, int glslLocation, int *texUnit, bool
+//      *activeTexUnitAltered)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QRhiGles219bindCombinedSamplerEP19QGles2CommandBufferP13QGles2TextureP13QGles2SamplerPvjiPiPb(
+    QRhiGles2 *self,
+    QGles2CommandBuffer *cbD,
+    QGles2Texture *texD,
+    QGles2Sampler *samplerD,
+    void *ps,
+    uint psGeneration,
+    int glslLocation,
+    int *texUnit,
+    bool *activeTexUnitAltered) {
+  self->bindCombinedSampler(
+      cbD,
+      texD,
+      samplerD,
+      ps,
+      psGeneration,
+      glslLocation,
+      texUnit,
+      activeTexUnitAltered);
+}
+
+//  std::optional<QShaderVersion> QRhiGles2::commonGlslEsVersion(const
+//      QRhiShaderStage *stages, int stageCount) const
+extern "C" Q_DECL_EXPORT
+QShaderVersion *ritual_ZNK9QRhiGles219commonGlslEsVersionEPK15QRhiShaderStagei(
+    const QRhiGles2 *self,
+    const QRhiShaderStage *stages,
+    int stageCount) {
+  return [](std::optional<QShaderVersion> given) -> QShaderVersion * {
+    return given ? new QShaderVersion(std::move(*given)) : nullptr;
+  }(
+      self->commonGlslEsVersion(
+          stages,
+          stageCount));
+}
+
+//  QByteArray QRhiGles2::shaderSource(const QRhiShaderStage &shaderStage,
+//      QShaderVersion *shaderVersion, std::optional<QShaderVersion>
+//      commonVersion)
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_ZN9QRhiGles212shaderSourceERK15QRhiShaderStageP14QShaderVersionSt8optionalIS3_E(
+    QRhiGles2 *self,
+    const QRhiShaderStage *shaderStage,
+    QShaderVersion *shaderVersion,
+    const QShaderVersion *commonVersion) {
+  return new QByteArray(
+      self->shaderSource(
+          *shaderStage,
+          shaderVersion,
+          commonVersion ? std::optional<QShaderVersion>(*commonVersion) : std::optional<QShaderVersion>()));
+}
+
+//  bool QRhiGles2::compileShader(GLuint program, const QRhiShaderStage
+//      &shaderStage, QShaderVersion *shaderVersion,
+//      std::optional<QShaderVersion> commonVersion)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN9QRhiGles213compileShaderEjRK15QRhiShaderStageP14QShaderVersionSt8optionalIS3_E(
+    QRhiGles2 *self,
+    GLuint program,
+    const QRhiShaderStage *shaderStage,
+    QShaderVersion *shaderVersion,
+    const QShaderVersion *commonVersion) {
+  return self->compileShader(
+      program,
+      *shaderStage,
+      shaderVersion,
+      commonVersion ? std::optional<QShaderVersion>(*commonVersion) : std::optional<QShaderVersion>());
+}
+
+//  void QRhiGles2::registerUniformIfActive(const
+//      QShaderDescription::BlockVariable &var, const QByteArray &namePrefix,
+//      int binding, int baseOffset, GLuint program,
+//      ActiveUniformLocationTracker *activeUniformLocations,
+//      QGles2UniformDescriptionVector *dst)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QRhiGles223registerUniformIfActiveERKN18QShaderDescription13BlockVariableERK10QByteArrayiijP17QDuplicateTrackerIiLm32EEP15QVarLengthArrayI24QGles2UniformDescriptionLx8EE(
+    QRhiGles2 *self,
+    const QShaderDescription::BlockVariable *var,
+    const QByteArray *namePrefix,
+    int binding,
+    int baseOffset,
+    GLuint program,
+    QRhiGles2::ActiveUniformLocationTracker *activeUniformLocations,
+    QGles2UniformDescriptionVector *dst) {
+  self->registerUniformIfActive(
+      *var,
+      *namePrefix,
+      binding,
+      baseOffset,
+      program,
+      activeUniformLocations,
+      dst);
+}
+
+//  void QRhiGles2::gatherUniforms(GLuint program, const
+//      QShaderDescription::UniformBlock &ub, ActiveUniformLocationTracker
+//      *activeUniformLocations, QGles2UniformDescriptionVector *dst)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QRhiGles214gatherUniformsEjRKN18QShaderDescription12UniformBlockEP17QDuplicateTrackerIiLm32EEP15QVarLengthArrayI24QGles2UniformDescriptionLx8EE(
+    QRhiGles2 *self,
+    GLuint program,
+    const QShaderDescription::UniformBlock *ub,
+    QRhiGles2::ActiveUniformLocationTracker *activeUniformLocations,
+    QGles2UniformDescriptionVector *dst) {
+  self->gatherUniforms(program, *ub, activeUniformLocations, dst);
+}
+
+//  void QRhiGles2::gatherSamplers(GLuint program, const
+//      QShaderDescription::InOutVariable &v, QGles2SamplerDescriptionVector
+//      *dst)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QRhiGles214gatherSamplersEjRKN18QShaderDescription13InOutVariableEP15QVarLengthArrayI24QGles2SamplerDescriptionLx4EE(
+    QRhiGles2 *self,
+    GLuint program,
+    const QShaderDescription::InOutVariable *v,
+    QGles2SamplerDescriptionVector *dst) {
+  self->gatherSamplers(program, *v, dst);
+}
+
+//  void QRhiGles2::gatherGeneratedSamplers(GLuint program, const
+//      QShader::SeparateToCombinedImageSamplerMapping &mapping,
+//      QGles2SamplerDescriptionVector *dst)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9QRhiGles223gatherGeneratedSamplersEjRKN7QShader37SeparateToCombinedImageSamplerMappingEP15QVarLengthArrayI24QGles2SamplerDescriptionLx4EE(
+    QRhiGles2 *self,
+    GLuint program,
+    const QShader::SeparateToCombinedImageSamplerMapping *mapping,
+    QGles2SamplerDescriptionVector *dst) {
+  self->gatherGeneratedSamplers(program, *mapping, dst);
+}
+
+//  reads the data member QSet<GLint> QRhiGles2::supportedCompressedFormats
+extern "C" Q_DECL_EXPORT
+QSet<int> *ritual_get_9QRhiGles226supportedCompressedFormats(
+    QRhiGles2 *self) {
+  return &self->supportedCompressedFormats;
+}
+
+//  writes the data member QSet<GLint> QRhiGles2::supportedCompressedFormats
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles226supportedCompressedFormats(
+    QRhiGles2 *self,
+    const QSet<int> *value) {
+  self->supportedCompressedFormats = *value;
+}
+
+#endif  // QT_CONFIG(opengl)

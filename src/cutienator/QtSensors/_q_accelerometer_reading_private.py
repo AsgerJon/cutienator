@@ -198,7 +198,8 @@ class QAccelerometerReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QAccelerometerReadingPrivate::QAccelerometerReadingPrivate()
     self._noteCreation(
         QAccelerometerReadingPrivate, lambda: Rituals.callFrom(
-            'QtSensors', 'ritual_ZN28QAccelerometerReadingPrivateC1Ev'))
+            'QtSensors', 'ritual_ZN28QAccelerometerReadingPrivateC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QAccelerometerReadingPrivate) -> None:
@@ -222,7 +223,8 @@ class QAccelerometerReadingPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QAccelerometerReadingPrivate, lambda: Rituals.callFrom(
             'QtSensors', 'ritual_ZN28QAccelerometerReadingPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

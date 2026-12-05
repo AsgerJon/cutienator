@@ -133,7 +133,8 @@ class Quick3DEntity(QObject):
     #      *c, int n)
     return Rituals.callFrom(
         'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick13Quick3DEntity2trEPKcS3_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,7 +281,8 @@ class Quick3DEntity(QObject):
     #  Qt3DCore::Quick::Quick3DEntity::Quick3DEntity(QObject *parent)
     self._noteCreation(Quick3DEntity, lambda: Rituals.callFrom(
         'Qt3DQuick', 'ritual_ZN8Qt3DCore5Quick13Quick3DEntityC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

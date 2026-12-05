@@ -19,7 +19,6 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..occult import Rituals
 from ..QtCore import QList
 from . import QTextCodec
 
@@ -50,11 +49,11 @@ class QIcuCodec(QTextCodec):
   -----------
 
   Every function of Qt's QIcuCodec that has a ritual and that Python can call
-  so far, 7 names in all: 'availableCodecs', 'convertToUnicode',
-  'convertFromUnicode', 'name', 'aliases', 'mibEnum', 'getConverter'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QIcuCodec that Python can read are
-  attributes, 1 in all: 'm_name'; see the section 'NAMESPACE'.
+  so far, 5 names in all: 'convertToUnicode', 'convertFromUnicode', 'name',
+  'aliases', 'mibEnum'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QIcuCodec that Python can read are attributes, 1 in all: 'm_name'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,12 +64,10 @@ class QIcuCodec(QTextCodec):
   What has no ritual
   ------------------
 
-  5 of the 13 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'qTextCodecNameMatch(char const*, char const*)', which Qt's source does not
-  mark for use from outside Qt and has no code for that could be taken; 1
-  leans on 'vtable for QIcuCodec', which Qt's source does not mark for use
-  from outside Qt and has no code for that could be taken.
+  7 of the 13 functions Qt declares: 6 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 leans on
+  'vtable for QIcuCodec', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -84,32 +81,13 @@ class QIcuCodec(QTextCodec):
   - Python never removes the C++ QIcuCodec.
   - Each name of Qt's QIcuCodec that has no cute function yet, '__init__',
     'codecForMibUnlocked', 'codecForNameUnlocked', 'defaultCodecUnlocked',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'getConverter', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def availableCodecs() -> QList[QByteArray]:
-    """
-    Calls Qt's 'QList<QByteArray> QIcuCodec::availableCodecs()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qicucodec.html#availableCodecs
-
-    Returns
-    -------
-
-    QList[QByteArray]
-      A new cute list around the copy Qt gave back. Python owns it.
-    """
-    #  QList<QByteArray> QIcuCodec::availableCodecs()
-    address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN9QIcuCodec15availableCodecsEv')
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,10 +239,7 @@ class QIcuCodec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QIcuCodec::aliases() const
-    ritual = 'ritual_ZNK9QIcuCodec7aliasesEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK9QIcuCodec7aliasesEv'
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call('ritual_ZNK9QIcuCodec7aliasesEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -276,37 +251,6 @@ class QIcuCodec(QTextCodec):
     """
     #  int QIcuCodec::mibEnum() const
     return self.uglySide.call('ritual_ZNK9QIcuCodec7mibEnumEv')
-
-  @overload(int)
-  @overload(NoneType)
-  def getConverter(self, state: Optional[int]) -> Optional[int]:
-    """
-    Calls Qt's 'UConverter
-    *QIcuCodec::getConverter(QTextCodec::ConverterState *state) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qicucodec.html#getConverter
-
-    Parameters
-    ----------
-
-    state : Optional[int]
-      The address of a 'QTextCodec::ConverterState', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'UConverter *', as a number; None when Qt
-      gave back no address.
-    """
-    #  UConverter *QIcuCodec::getConverter(QTextCodec::ConverterState *state)
-    #      const
-    return self.uglySide.call(
-        'ritual_ZNK9QIcuCodec12getConverterEPN20QStringConverterBase5StateE',
-        state,
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,27 +330,39 @@ class QIcuCodec(QTextCodec):
   def codecForNameUnlocked(*__, **_) -> Never:
     """
     Qt's 'QTextCodec *QIcuCodec::codecForNameUnlocked(const char *name)':
-    leans on 'qTextCodecNameMatch(char const*, char const*)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    Qt's library has no name for it, and its code in Qt's source does not
+    compile apart from its file: unknown type name 'UErrorCode'.
     """
     raise NotImplementedError(
         "'QIcuCodec.codecForNameUnlocked' has no cute function yet. Qt's "
         "'QTextCodec *QIcuCodec::codecForNameUnlocked(const char *name)': "
-        "leans on 'qTextCodecNameMatch(char const*, char const*)', which "
-        "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "Qt's library has no name for it, and its code in Qt's source does "
+        "not compile apart from its file: unknown type name 'UErrorCode'.")
 
   @staticmethod
   def defaultCodecUnlocked(*__, **_) -> Never:
     """
-    Qt's 'QTextCodec *QIcuCodec::defaultCodecUnlocked()': leans on
-    'qTextCodecNameMatch(char const*, char const*)', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    Qt's 'QTextCodec *QIcuCodec::defaultCodecUnlocked()': Qt's library has no
+    name for it, and its code in Qt's source does not compile apart from its
+    file: use of undeclared identifier 'ucnv_getDefaultName'.
     """
     raise NotImplementedError(
         "'QIcuCodec.defaultCodecUnlocked' has no cute function yet. Qt's "
-        "'QTextCodec *QIcuCodec::defaultCodecUnlocked()': leans on "
-        "'qTextCodecNameMatch(char const*, char const*)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "'QTextCodec *QIcuCodec::defaultCodecUnlocked()': Qt's library has "
+        "no name for it, and its code in Qt's source does not compile apart "
+        "from its file: use of undeclared identifier 'ucnv_getDefaultName'.")
+
+  @staticmethod
+  def getConverter(*__, **_) -> Never:
+    """
+    Qt's 'UConverter *QIcuCodec::getConverter(QTextCodec::ConverterState
+    *state) const': Qt's library has no name for it, and its code in Qt's
+    source does not compile apart from its file: unknown type name
+    'UErrorCode'.
+    """
+    raise NotImplementedError(
+        "'QIcuCodec.getConverter' has no cute function yet. Qt's "
+        "'UConverter *QIcuCodec::getConverter(QTextCodec::ConverterState "
+        "*state) const': Qt's library has no name for it, and its code in "
+        "Qt's source does not compile apart from its file: unknown type "
+        "name 'UErrorCode'.")

@@ -108,7 +108,8 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QTextDocumentFragment13fromPlainTextERK7QString',
-        plainText)
+        plainText,
+    )
     return QTextDocumentFragment._cuteOwning(address)
 
   @staticmethod
@@ -148,7 +149,9 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QTextDocumentFragment8fromHtmlERK7QStringPK13QTextDocum'
-        'ent', html, CuteMixin._addressOf(resourceProvider))
+        'ent',
+        html, CuteMixin._addressOf(resourceProvider),
+    )
     return QTextDocumentFragment._cuteOwning(address)
 
   @staticmethod
@@ -189,7 +192,9 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QTextDocumentFragment12fromMarkdownERK7QString6QFlagsIN'
-        '13QTextDocument15MarkdownFeatureEE', markdown, features.value)
+        '13QTextDocument15MarkdownFeatureEE',
+        markdown, features.value,
+    )
     return QTextDocumentFragment._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,7 +393,8 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
     """
     #  QTextDocumentFragment::QTextDocumentFragment()
     self._noteCreation(QTextDocumentFragment, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QTextDocumentFragmentC1Ev'))
+        'QtGui', 'ritual_ZN21QTextDocumentFragmentC1Ev',
+    ))
 
   @overload(QTextDocument)
   @overload(NoneType)
@@ -412,7 +418,8 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
     #      *document)
     self._noteCreation(QTextDocumentFragment, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QTextDocumentFragmentC1EPK13QTextDocument',
-        self._addressOf(document)))
+        self._addressOf(document),
+    ))
 
   @overload(QTextCursor)
   def __init__(self, range: QTextCursor) -> None:
@@ -434,7 +441,8 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
     #  QTextDocumentFragment::QTextDocumentFragment(const QTextCursor &range)
     self._noteCreation(QTextDocumentFragment, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QTextDocumentFragmentC1ERK11QTextCursor',
-        self._valueOf(range)))
+        self._valueOf(range),
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QTextDocumentFragment) -> None:
@@ -457,7 +465,8 @@ class QTextDocumentFragment(CuteMixin, metaclass=MetaCute):
     #      QTextDocumentFragment &rhs)
     self._noteCreation(QTextDocumentFragment, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QTextDocumentFragmentC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

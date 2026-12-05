@@ -261,8 +261,9 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTimerInfo, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QTimerInfoC1EN2Qt7TimerIdENSt6chrono8durationIlSt5ratio'
-        'ILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject', timerId.value,
-        interval, type.value, self._addressOf(obj, 'QObject')))
+        'ILl1ELl1000000000EEEENS0_9TimerTypeEP7QObject',
+        timerId.value, interval, type.value, self._addressOf(obj, 'QObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTimerInfo) -> None:
@@ -281,7 +282,8 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QTimerInfo::QTimerInfo(const QTimerInfo &other)
     self._noteCreation(QTimerInfo, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QTimerInfoC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN10QTimerInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,7 +309,7 @@ class QTimerInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTimerInfo *>': the list of QTimerInfo, which
 #  'QList[QTimerInfo]' gives. It is made here, so that there is one as soon
 #  as there can be a QTimerInfo.
-QList.createKind(
+QList.createSpecialization(
     QTimerInfo, 'address',
     make='ritual_list_make_QTimerInfo_ptr',
     add='ritual_list_add_QTimerInfo_ptr',

@@ -232,7 +232,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlChangeSet::Change::Change()
       self._noteCreation(QQmlChangeSet.Change, lambda: Rituals.callFrom(
-          'QtQmlModels', 'ritual_ZN13QQmlChangeSet6ChangeC1Ev'))
+          'QtQmlModels', 'ritual_ZN13QQmlChangeSet6ChangeC1Ev',
+      ))
 
     @overload(int, int)
     @overload(int, int, int)
@@ -269,8 +270,9 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       #  QQmlChangeSet::Change::Change(int index, int count, int moveId, int
       #      offset)
       self._noteCreation(QQmlChangeSet.Change, lambda: Rituals.callFrom(
-          'QtQmlModels', 'ritual_ZN13QQmlChangeSet6ChangeC1Eiiii', index,
-          count, moveId, offset))
+          'QtQmlModels', 'ritual_ZN13QQmlChangeSet6ChangeC1Eiiii',
+          index, count, moveId, offset,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlChangeSet.Change) -> None:
@@ -290,7 +292,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       #  QQmlChangeSet::Change::Change(const QQmlChangeSet::Change &other)
       self._noteCreation(QQmlChangeSet.Change, lambda: Rituals.callFrom(
           'QtQmlModels', 'ritual_ZN13QQmlChangeSet6ChangeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,7 +331,7 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QQmlChangeSet::Change>': the list of QQmlChangeSet::Change,
   #  which 'QList[Change]' gives. It is made here, so that there is one as
   #  soon as there can be a QQmlChangeSet::Change.
-  QList.createKind(
+  QList.createSpecialization(
       Change, 'value',
       make='ritual_list_make_QQmlChangeSet__Change',
       add='ritual_list_add_QQmlChangeSet__Change',
@@ -547,7 +550,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlChangeSet::ChangeData::ChangeData()
       self._noteCreation(QQmlChangeSet.ChangeData, lambda: Rituals.callFrom(
-          'QtQmlModels', 'ritual_ZN13QQmlChangeSet10ChangeDataC1Ev'))
+          'QtQmlModels', 'ritual_ZN13QQmlChangeSet10ChangeDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlChangeSet.ChangeData) -> None:
@@ -570,7 +574,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       #      QQmlChangeSet::ChangeData &other)
       self._noteCreation(QQmlChangeSet.ChangeData, lambda: Rituals.callFrom(
           'QtQmlModels', 'ritual_ZN13QQmlChangeSet10ChangeDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -743,7 +748,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlChangeSet::MoveKey::MoveKey()
       self._noteCreation(QQmlChangeSet.MoveKey, lambda: Rituals.callFrom(
-          'QtQmlModels', 'ritual_ZN13QQmlChangeSet7MoveKeyC1Ev'))
+          'QtQmlModels', 'ritual_ZN13QQmlChangeSet7MoveKeyC1Ev',
+      ))
 
     @overload(int, int)
     def __init__(self, moveId: int, offset: int) -> None:
@@ -765,8 +771,9 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlChangeSet::MoveKey::MoveKey(int moveId, int offset)
       self._noteCreation(QQmlChangeSet.MoveKey, lambda: Rituals.callFrom(
-          'QtQmlModels', 'ritual_ZN13QQmlChangeSet7MoveKeyC1Eii', moveId,
-          offset))
+          'QtQmlModels', 'ritual_ZN13QQmlChangeSet7MoveKeyC1Eii',
+          moveId, offset,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlChangeSet.MoveKey) -> None:
@@ -787,7 +794,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
       #  QQmlChangeSet::MoveKey::MoveKey(const QQmlChangeSet::MoveKey &other)
       self._noteCreation(QQmlChangeSet.MoveKey, lambda: Rituals.callFrom(
           'QtQmlModels', 'ritual_ZN13QQmlChangeSet7MoveKeyC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1053,7 +1061,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlChangeSet::QQmlChangeSet()
     self._noteCreation(QQmlChangeSet, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN13QQmlChangeSetC1Ev'))
+        'QtQmlModels', 'ritual_ZN13QQmlChangeSetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, changeSet: QQmlChangeSet) -> None:
@@ -1073,7 +1082,8 @@ class QQmlChangeSet(CuteMixin, metaclass=MetaCute):
     #  QQmlChangeSet::QQmlChangeSet(const QQmlChangeSet &changeSet)
     self._noteCreation(QQmlChangeSet, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN13QQmlChangeSetC1ERKS_',
-        self._valueOf(changeSet)))
+        self._valueOf(changeSet),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

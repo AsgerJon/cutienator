@@ -136,6 +136,12 @@
     "ritual_get_18QTextStreamPrivate11generateBOM": ["bool", "address"],
     "ritual_set_18QTextStreamPrivate11generateBOM": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN18QTextStreamPrivate12writePaddingEx": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_ZN18QTextStreamPrivate14fillReadBufferEx": [
+      "bool", "address", "long long"
     ]
   }
 }

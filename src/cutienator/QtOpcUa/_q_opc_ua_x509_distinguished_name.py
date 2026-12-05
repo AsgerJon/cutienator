@@ -105,7 +105,8 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN27QOpcUaX509DistinguishedName9typeToOidENS_4TypeE',
-        type.value)
+        type.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,7 +256,8 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaX509DistinguishedName::QOpcUaX509DistinguishedName()
     self._noteCreation(QOpcUaX509DistinguishedName, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN27QOpcUaX509DistinguishedNameC1Ev'))
+        'QtOpcUa', 'ritual_ZN27QOpcUaX509DistinguishedNameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaX509DistinguishedName) -> None:
@@ -278,7 +280,8 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
     #      QOpcUaX509DistinguishedName &a0)
     self._noteCreation(QOpcUaX509DistinguishedName, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN27QOpcUaX509DistinguishedNameC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

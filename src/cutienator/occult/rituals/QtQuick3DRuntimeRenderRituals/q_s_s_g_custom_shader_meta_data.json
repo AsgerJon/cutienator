@@ -15,6 +15,34 @@
     "ritual_get_24QSSGCustomShaderMetaData8features": ["address", "address"],
     "ritual_set_24QSSGCustomShaderMetaData8features": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGCustomShaderMetaData15customFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGCustomShaderMetaData15customFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_map_make_QHash_QByteArray_QSSGCustomShaderMetaData": ["address"],
+    "ritual_map_put_QHash_QByteArray_QSSGCustomShaderMetaData": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QByteArray_QSSGCustomShaderMetaData": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QByteArray_QSSGCustomShaderMetaData": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QByteArray_QSSGCustomShaderMetaData": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QByteArray_QSSGCustomShaderMetaData": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QByteArray_QSSGCustomShaderMetaData": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QByteArray_QSSGCustomShaderMetaData": [
+      "nothing", "address"
     ]
   }
 }

@@ -141,7 +141,8 @@ class QQuick3DParticlePointRotator(QQuick3DParticleAffector):
     return Rituals.callFrom(
         'QtQuick3DParticles',
         'ritual_ZN28QQuick3DParticlePointRotator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,7 +528,8 @@ class QQuick3DParticlePointRotator(QQuick3DParticleAffector):
         QQuick3DParticlePointRotator, lambda: Rituals.callFrom(
             'QtQuick3DParticles',
             'ritual_ZN28QQuick3DParticlePointRotatorC1EP12QQuick3DNode',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

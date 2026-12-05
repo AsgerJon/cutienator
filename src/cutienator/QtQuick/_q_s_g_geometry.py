@@ -257,8 +257,9 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       #  Attribute QSGGeometry::Attribute::create(int pos, int tupleSize, int
       #      primitiveType, bool isPosition)
       address = Rituals.callFrom(
-          'QtQuick', 'ritual_ZN11QSGGeometry9Attribute6createEiiib', pos,
-          tupleSize, primitiveType, isPosition)
+          'QtQuick', 'ritual_ZN11QSGGeometry9Attribute6createEiiib',
+          pos, tupleSize, primitiveType, isPosition,
+      )
       return QSGGeometry.Attribute._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -450,7 +451,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  QSGGeometry::Attribute::Attribute()
       self._noteCreation(QSGGeometry.Attribute, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN11QSGGeometry9AttributeC1Ev'))
+          'QtQuick', 'ritual_ZN11QSGGeometry9AttributeC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSGGeometry.Attribute) -> None:
@@ -472,7 +474,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QSGGeometry.Attribute, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN11QSGGeometry9AttributeC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -676,7 +679,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  QSGGeometry::AttributeSet::AttributeSet()
       self._noteCreation(QSGGeometry.AttributeSet, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN11QSGGeometry12AttributeSetC1Ev'))
+          'QtQuick', 'ritual_ZN11QSGGeometry12AttributeSetC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSGGeometry.AttributeSet) -> None:
@@ -699,7 +703,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       #      QSGGeometry::AttributeSet &other)
       self._noteCreation(QSGGeometry.AttributeSet, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN11QSGGeometry12AttributeSetC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -957,7 +962,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       #  QSGGeometry::ColoredPoint2D::ColoredPoint2D()
       self._noteCreation(
           QSGGeometry.ColoredPoint2D, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN11QSGGeometry14ColoredPoint2DC1Ev'))
+              'QtQuick', 'ritual_ZN11QSGGeometry14ColoredPoint2DC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGGeometry.ColoredPoint2D) -> None:
@@ -981,7 +987,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGGeometry.ColoredPoint2D, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN11QSGGeometry14ColoredPoint2DC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1052,7 +1059,7 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
   #  QSGGeometry::ColoredPoint2D, which 'QList[ColoredPoint2D]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QSGGeometry::ColoredPoint2D.
-  QList.createKind(
+  QList.createSpecialization(
       ColoredPoint2D, 'value',
       make='ritual_list_make_QSGGeometry__ColoredPoint2D',
       add='ritual_list_add_QSGGeometry__ColoredPoint2D',
@@ -1211,7 +1218,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       """
       #  QSGGeometry::Point2D::Point2D()
       self._noteCreation(QSGGeometry.Point2D, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN11QSGGeometry7Point2DC1Ev'))
+          'QtQuick', 'ritual_ZN11QSGGeometry7Point2DC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSGGeometry.Point2D) -> None:
@@ -1231,7 +1239,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       #  QSGGeometry::Point2D::Point2D(const QSGGeometry::Point2D &other)
       self._noteCreation(QSGGeometry.Point2D, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN11QSGGeometry7Point2DC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1484,7 +1493,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       #  QSGGeometry::TexturedPoint2D::TexturedPoint2D()
       self._noteCreation(
           QSGGeometry.TexturedPoint2D, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN11QSGGeometry15TexturedPoint2DC1Ev'))
+              'QtQuick', 'ritual_ZN11QSGGeometry15TexturedPoint2DC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGGeometry.TexturedPoint2D) -> None:
@@ -1509,7 +1519,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGGeometry.TexturedPoint2D, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN11QSGGeometry15TexturedPoint2DC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1584,7 +1595,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     """
     #  const AttributeSet &QSGGeometry::defaultAttributes_Point2D()
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_ZN11QSGGeometry25defaultAttributes_Point2DEv')
+        'QtQuick', 'ritual_ZN11QSGGeometry25defaultAttributes_Point2DEv',
+    )
     return QSGGeometry.AttributeSet._cuteOwning(address)
 
   @staticmethod
@@ -1606,7 +1618,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  const AttributeSet &QSGGeometry::defaultAttributes_TexturedPoint2D()
     address = Rituals.callFrom(
         'QtQuick',
-        'ritual_ZN11QSGGeometry33defaultAttributes_TexturedPoint2DEv')
+        'ritual_ZN11QSGGeometry33defaultAttributes_TexturedPoint2DEv',
+    )
     return QSGGeometry.AttributeSet._cuteOwning(address)
 
   @staticmethod
@@ -1628,7 +1641,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #  const AttributeSet &QSGGeometry::defaultAttributes_ColoredPoint2D()
     address = Rituals.callFrom(
         'QtQuick',
-        'ritual_ZN11QSGGeometry32defaultAttributes_ColoredPoint2DEv')
+        'ritual_ZN11QSGGeometry32defaultAttributes_ColoredPoint2DEv',
+    )
     return QSGGeometry.AttributeSet._cuteOwning(address)
 
   @staticmethod
@@ -1657,7 +1671,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #      &rect)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QSGGeometry18updateRectGeometryEPS_RK6QRectF',
-        CuteMixin._addressOf(g), CuteMixin._valueOf(rect))
+        CuteMixin._addressOf(g), CuteMixin._valueOf(rect),
+    )
 
   @staticmethod
   @overload(THIS, QRectF, QRectF)
@@ -1695,7 +1710,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN11QSGGeometry26updateTexturedRectGeometryEPS_RK6QRectFS3_',
         CuteMixin._addressOf(g), CuteMixin._valueOf(rect),
-        CuteMixin._valueOf(sourceRect))
+        CuteMixin._valueOf(sourceRect),
+    )
 
   @staticmethod
   @overload(THIS, QRectF)
@@ -1727,7 +1743,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN11QSGGeometry25updateColoredRectGeometryEPS_RK6QRectF',
-        CuteMixin._addressOf(g), CuteMixin._valueOf(rect))
+        CuteMixin._addressOf(g), CuteMixin._valueOf(rect),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2371,7 +2388,8 @@ class QSGGeometry(CuteMixin, metaclass=MetaCute):
     #      vertexCount, int indexCount, int indexType)
     self._noteCreation(QSGGeometry, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN11QSGGeometryC1ERKNS_12AttributeSetEiii',
-        self._valueOf(attribs), vertexCount, indexCount, indexType))
+        self._valueOf(attribs), vertexCount, indexCount, indexType,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

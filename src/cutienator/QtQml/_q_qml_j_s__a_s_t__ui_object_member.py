@@ -215,7 +215,8 @@ class UiObjectMember(QQmlJS.AST.Node):
     #  QQmlJS::AST::UiObjectMember::UiObjectMember()
     self._noteCreation(UiObjectMember, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST14UiObjectMemberC1Ev',
-        self._addressOf(pool)))
+        self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

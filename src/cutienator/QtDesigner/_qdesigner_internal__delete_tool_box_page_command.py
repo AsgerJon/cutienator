@@ -149,7 +149,9 @@ class DeleteToolBoxPageCommand(qdesigner_internal.ToolBoxCommand):
     self._noteCreation(DeleteToolBoxPageCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24DeleteToolBoxPageCommandC1EP28QDesi'
-        'gnerFormWindowInterface', self._addressOf(formWindow)))
+        'gnerFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

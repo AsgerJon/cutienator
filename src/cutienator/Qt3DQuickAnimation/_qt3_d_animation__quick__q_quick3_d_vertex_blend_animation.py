@@ -139,7 +139,9 @@ class QQuick3DVertexBlendAnimation(QObject):
     return Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick28QQuick3DVertexBlendAnimation2trEPK'
-        'cS3_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'cS3_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,8 +269,10 @@ class QQuick3DVertexBlendAnimation(QObject):
     self._noteCreation(
         QQuick3DVertexBlendAnimation, lambda: Rituals.callFrom(
             'Qt3DQuickAnimation',
-            'ritual_ZN13Qt3DAnimation5Quick28QQuick3DVertexBlendAnimationC1E'
-            'P7Q' 'Object', self._addressOf(parent, 'QObject')))
+            'ritual_ZN13Qt3DAnimation5Quick28QQuick3DVertexBlendAnimationC1'
+            'EP7QObject',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

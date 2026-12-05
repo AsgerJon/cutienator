@@ -526,3 +526,79 @@ void ritual_set_17PieSliceAnimation14m_currentValue(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: QHash<PieSliceItem *,
+//      PieSliceAnimation *>()
+extern "C" Q_DECL_EXPORT
+QHash<PieSliceItem *, PieSliceAnimation *> *ritual_map_make_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr() {
+  return new QHash<PieSliceItem *, PieSliceAnimation *>();
+}
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: insert(const Key &key, const
+//      T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr(
+    QHash<PieSliceItem *, PieSliceAnimation *> *self,
+    PieSliceItem *key,
+    PieSliceAnimation *value) {
+  self->insert(key, value);
+}
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr(
+    const QHash<PieSliceItem *, PieSliceAnimation *> *self) {
+  return self->size();
+}
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: the key at a place
+extern "C" Q_DECL_EXPORT
+PieSliceItem *ritual_map_key_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr(
+    const QHash<PieSliceItem *, PieSliceAnimation *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: the value at a place
+extern "C" Q_DECL_EXPORT
+PieSliceAnimation *ritual_map_value_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr(
+    const QHash<PieSliceItem *, PieSliceAnimation *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr(
+    const QHash<PieSliceItem *, PieSliceAnimation *> *self,
+    PieSliceItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+PieSliceAnimation *ritual_map_get_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr(
+    const QHash<PieSliceItem *, PieSliceAnimation *> *self,
+    PieSliceItem *key) {
+  return self->value(key);
+}
+
+//  QHash<PieSliceItem *, PieSliceAnimation *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_PieSliceItem_ptr_PieSliceAnimation_ptr(
+    QHash<PieSliceItem *, PieSliceAnimation *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

@@ -129,7 +129,8 @@ class RegExpObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::RegExpObjectOffsetStruct::RegExpObjectOffsetStruct()
     self._noteCreation(RegExpObjectOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap24RegExpObjectOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap24RegExpObjectOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RegExpObjectOffsetStruct) -> None:
@@ -153,7 +154,8 @@ class RegExpObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::RegExpObjectOffsetStruct &other)
     self._noteCreation(RegExpObjectOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap24RegExpObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::RegExpObjectOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::RegExpObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

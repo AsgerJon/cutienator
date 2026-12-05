@@ -156,3 +156,76 @@ void ritual_set_19QSSGRhiDrawCallData2ps(
     const QSSGRhiGraphicsPipelineState *value) {
   self->ps = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>:
+//      QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *ritual_map_make_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData() {
+  return new QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>();
+}
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>: insert(const Key
+//      &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData(
+    QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *self,
+    const QSSGRhiDrawCallDataKey *key,
+    const QSSGRhiDrawCallData *value) {
+  self->insert(*key, *value);
+}
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData(
+    const QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>: the key at a place
+extern "C" Q_DECL_EXPORT
+QSSGRhiDrawCallDataKey *ritual_map_key_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData(
+    const QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *self,
+    long long index) {
+  return new QSSGRhiDrawCallDataKey(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>: the value at a place
+extern "C" Q_DECL_EXPORT
+QSSGRhiDrawCallData *ritual_map_value_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData(
+    const QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *self,
+    long long index) {
+  return new QSSGRhiDrawCallData(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData(
+    const QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *self,
+    const QSSGRhiDrawCallDataKey *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QSSGRhiDrawCallData *ritual_map_get_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData(
+    const QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *self,
+    const QSSGRhiDrawCallDataKey *key) {
+  return new QSSGRhiDrawCallData(self->value(*key));
+}
+
+//  QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData(
+    QHash<QSSGRhiDrawCallDataKey, QSSGRhiDrawCallData> *self) {
+  delete self;
+}

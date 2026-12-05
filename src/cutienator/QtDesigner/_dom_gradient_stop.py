@@ -338,7 +338,8 @@ class DomGradientStop(CuteMixin, metaclass=MetaCute):
     """
     #  DomGradientStop::DomGradientStop()
     self._noteCreation(DomGradientStop, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN15DomGradientStopC1Ev'))
+        'QtDesigner', 'ritual_ZN15DomGradientStopC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,7 +455,7 @@ class DomGradientStop(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomGradientStop *>': the list of DomGradientStop, which
 #  'QList[DomGradientStop]' gives. It is made here, so that there is one as
 #  soon as there can be a DomGradientStop.
-QList.createKind(
+QList.createSpecialization(
     DomGradientStop, 'address',
     make='ritual_list_make_DomGradientStop_ptr',
     add='ritual_list_add_DomGradientStop_ptr',

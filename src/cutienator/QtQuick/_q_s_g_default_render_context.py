@@ -97,6 +97,10 @@ class QSGDefaultRenderContext(QSGRenderContext):
   - Qt's 'void QSGDefaultRenderContext::addDepthStencilBuffer(const
     QSharedPointer<QSGDepthStencilBuffer> &ds)': names
     'QSharedPointer<QSGDepthStencilBuffer>', which has no cute class yet.
+  - Qt's 'reads the data member QHash<FontKey, QSGCurveGlyphAtlas *>
+    QSGDefaultRenderContext::m_curveGlyphAtlases': a map of
+    'QHash<QSGRenderContext::FontKey, QSGCurveGlyphAtlas *>', whose class has
+    no rituals of that map, so its cute class makes no kind of map of it.
 
   What has no ritual
   ------------------
@@ -400,7 +404,8 @@ class QSGDefaultRenderContext(QSGRenderContext):
       self._noteCreation(
           QSGDefaultRenderContext.InitParams, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN23QSGDefaultRenderContext10InitParamsC1Ev'))
+              'ritual_ZN23QSGDefaultRenderContext10InitParamsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGDefaultRenderContext.InitParams) -> None:
@@ -426,7 +431,8 @@ class QSGDefaultRenderContext(QSGRenderContext):
           QSGDefaultRenderContext.InitParams, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN23QSGDefaultRenderContext10InitParamsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,7 +499,8 @@ class QSGDefaultRenderContext(QSGRenderContext):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QSGDefaultRenderContext2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1138,7 +1145,8 @@ class QSGDefaultRenderContext(QSGRenderContext):
     #  QSGDefaultRenderContext::QSGDefaultRenderContext(QSGContext *context)
     self._noteCreation(QSGDefaultRenderContext, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QSGDefaultRenderContextC1EP10QSGContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

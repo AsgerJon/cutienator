@@ -174,7 +174,8 @@ class OptionalReturnedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::OptionalReturnedValue::OptionalReturnedValue()
     self._noteCreation(OptionalReturnedValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV421OptionalReturnedValueC1Ev'))
+        'QtQml', 'ritual_ZN3QV421OptionalReturnedValueC1Ev',
+    ))
 
   @overload(int)
   def __init__(self, v: int) -> None:
@@ -194,7 +195,8 @@ class OptionalReturnedValue(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::OptionalReturnedValue::OptionalReturnedValue(ReturnedValue v)
     self._noteCreation(OptionalReturnedValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV421OptionalReturnedValueC1Ey', v))
+        'QtQml', 'ritual_ZN3QV421OptionalReturnedValueC1Ey', v,
+    ))
 
   @overload(THIS)
   def __init__(self, other: OptionalReturnedValue) -> None:
@@ -217,7 +219,8 @@ class OptionalReturnedValue(CuteMixin, metaclass=MetaCute):
     #      QV4::OptionalReturnedValue &other)
     self._noteCreation(OptionalReturnedValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV421OptionalReturnedValueC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -132,7 +132,8 @@ class QElfParser(CuteMixin, metaclass=MetaCute):
     """
     #  QElfParser::QElfParser()
     self._noteCreation(QElfParser, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QElfParserC1Ev'))
+        'QtCore', 'ritual_ZN10QElfParserC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QElfParser) -> None:
@@ -151,7 +152,8 @@ class QElfParser(CuteMixin, metaclass=MetaCute):
     """
     #  QElfParser::QElfParser(const QElfParser &other)
     self._noteCreation(QElfParser, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QElfParserC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN10QElfParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

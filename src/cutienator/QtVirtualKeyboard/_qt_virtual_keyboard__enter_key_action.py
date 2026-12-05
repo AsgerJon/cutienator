@@ -158,7 +158,8 @@ class EnterKeyAction(QObject):
     return Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard14EnterKeyAction2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -194,7 +195,9 @@ class EnterKeyAction(QObject):
     address = Rituals.callFrom(
         'QtVirtualKeyboard',
         'ritual_ZN17QtVirtualKeyboard14EnterKeyAction21qmlAttachedPropertie'
-        'sEP7QObject', CuteMixin._addressOf(object, 'QObject'))
+        'sEP7QObject',
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QtVirtualKeyboard.EnterKeyActionAttachedType._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,7 +277,8 @@ class EnterKeyAction(QObject):
     #  QtVirtualKeyboard::EnterKeyAction::EnterKeyAction()
     self._noteCreation(EnterKeyAction, lambda: Rituals.callFrom(
         'QtVirtualKeyboard',
-        'ritual_ZN17QtVirtualKeyboard14EnterKeyActionC1Ev'))
+        'ritual_ZN17QtVirtualKeyboard14EnterKeyActionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

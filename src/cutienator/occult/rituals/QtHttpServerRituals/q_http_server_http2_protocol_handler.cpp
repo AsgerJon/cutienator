@@ -763,3 +763,84 @@ void ritual_set_31QHttpServerHttp2ProtocolHandler15lastActiveTimer(
 #endif  // QT_CONFIG(ssl)
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverresponder_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(http) && QT_CONFIG(ssl)
+#if QT_CONFIG(http)
+#if QT_CONFIG(ssl)
+
+//  void QHttpServerHttp2ProtocolHandler::enqueueChunk(const QByteArray
+//      &body, bool allEnqueued, const QHttpHeaders &trailers, quint32
+//      streamId)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN31QHttpServerHttp2ProtocolHandler12enqueueChunkERK10QByteArraybRK12QHttpHeadersj(
+    QHttpServerHttp2ProtocolHandler *self,
+    const QByteArray *body,
+    bool allEnqueued,
+    const QHttpHeaders *trailers,
+    quint32 streamId) {
+  self->enqueueChunk(*body, allEnqueued, *trailers, streamId);
+}
+
+//  reads the data member QHash<quint32, QHttpServerHttp2Queue>
+//      QHttpServerHttp2ProtocolHandler::m_streamQueue
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QHttpServerHttp2Queue> *ritual_get_31QHttpServerHttp2ProtocolHandler13m_streamQueue(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return &self->m_streamQueue;
+}
+
+//  writes the data member QHash<quint32, QHttpServerHttp2Queue>
+//      QHttpServerHttp2ProtocolHandler::m_streamQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler13m_streamQueue(
+    QHttpServerHttp2ProtocolHandler *self,
+    const QHash<unsigned int, QHttpServerHttp2Queue> *value) {
+  self->m_streamQueue = *value;
+}
+
+//  reads the data member QHash<quint32, QHttpServerHttp2Data>
+//      QHttpServerHttp2ProtocolHandler::m_streamData
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QHttpServerHttp2Data> *ritual_get_31QHttpServerHttp2ProtocolHandler12m_streamData(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return &self->m_streamData;
+}
+
+//  writes the data member QHash<quint32, QHttpServerHttp2Data>
+//      QHttpServerHttp2ProtocolHandler::m_streamData
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler12m_streamData(
+    QHttpServerHttp2ProtocolHandler *self,
+    const QHash<unsigned int, QHttpServerHttp2Data> *value) {
+  self->m_streamData = *value;
+}
+
+//  reads the data member QHash<quint32, QHttpServerResponderPrivate *>
+//      QHttpServerHttp2ProtocolHandler::m_responders
+extern "C" Q_DECL_EXPORT
+QHash<unsigned int, QHttpServerResponderPrivate *> *ritual_get_31QHttpServerHttp2ProtocolHandler12m_responders(
+    QHttpServerHttp2ProtocolHandler *self) {
+  return &self->m_responders;
+}
+
+//  writes the data member QHash<quint32, QHttpServerResponderPrivate *>
+//      QHttpServerHttp2ProtocolHandler::m_responders
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp2ProtocolHandler12m_responders(
+    QHttpServerHttp2ProtocolHandler *self,
+    const QHash<unsigned int, QHttpServerResponderPrivate *> *value) {
+  self->m_responders = *value;
+}
+
+#endif  // QT_CONFIG(ssl)
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http) && QT_CONFIG(ssl)

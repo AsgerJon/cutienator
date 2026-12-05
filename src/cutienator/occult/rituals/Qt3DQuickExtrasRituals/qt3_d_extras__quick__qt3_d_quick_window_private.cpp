@@ -418,3 +418,15 @@ bool ritual_take_Qt3DExtras_Quick_Qt3DQuickWindowPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_Quick_Qt3DQuickWindowPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  const Qt3DQuickWindow
+//      *Qt3DExtras::Quick::Qt3DQuickWindowPrivate::q_func() const
+extern "C" Q_DECL_EXPORT
+const Qt3DExtras::Quick::Qt3DQuickWindow *ritual_ZNK10Qt3DExtras5Quick22Qt3DQuickWindowPrivate6q_funcEv(
+    const Qt3DExtras::Quick::Qt3DQuickWindowPrivate *self) {
+  return self->q_func();
+}

@@ -182,7 +182,8 @@ class QAbstractItemModel(QObject):
     #  QString QAbstractItemModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QAbstractItemModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QVariant, QVariant)
@@ -217,7 +218,8 @@ class QAbstractItemModel(QObject):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QAbstractItemModel11compareDataERK8QVariantS2_',
-        CuteMixin._valueOf(left), CuteMixin._valueOf(right))
+        CuteMixin._valueOf(left), CuteMixin._valueOf(right),
+    )
     return Qt.weak_ordering._cuteOwning(address)
 
   @staticmethod
@@ -261,8 +263,10 @@ class QAbstractItemModel(QObject):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QAbstractItemModel11compareDataERK8QVariantS2_RK9QColla'
-        'tor', CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-        CuteMixin._valueOf(collator))
+        'tor',
+        CuteMixin._valueOf(left), CuteMixin._valueOf(right),
+        CuteMixin._valueOf(collator),
+    )
     return Qt.weak_ordering._cuteOwning(address)
 
   @staticmethod
@@ -307,8 +311,10 @@ class QAbstractItemModel(QObject):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QAbstractItemModel15compareDataImplERK8QVariantS2_PK9QC'
-        'ollator', CuteMixin._valueOf(left), CuteMixin._valueOf(right),
-        CuteMixin._addressOf(collator))
+        'ollator',
+        CuteMixin._valueOf(left), CuteMixin._valueOf(right),
+        CuteMixin._addressOf(collator),
+    )
     return Qt.weak_ordering._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,7 +436,7 @@ class QAbstractItemModel(QObject):
       ),
       'itemData': (
           ('_ZNK18QAbstractItemModel8itemDataERK11QModelIndex',
-           ('address', 'map', 'QMap|int|QtCore:QVariant'),
+           ('address', 'map', 'QMap|number:int|QtCore:QVariant'),
            (
                ('address', 'value', 'QtCore:QModelIndex'),
            )),
@@ -441,7 +447,7 @@ class QAbstractItemModel(QObject):
            ('bool', 'number', ''),
            (
                ('address', 'value', 'QtCore:QModelIndex'),
-               ('address', 'map', 'QMap|int|QtCore:QVariant'),
+               ('address', 'map', 'QMap|number:int|QtCore:QVariant'),
            )),
       ),
       'clearItemData': (
@@ -612,7 +618,7 @@ class QAbstractItemModel(QObject):
       ),
       'roleNames': (
           ('_ZNK18QAbstractItemModel9roleNamesEv',
-           ('address', 'map', 'QHash|int|QtCore:QByteArray'),
+           ('address', 'map', 'QHash|number:int|QtCore:QByteArray'),
            ()),
       ),
       'multiData': (
@@ -1609,7 +1615,8 @@ class QAbstractItemModel(QObject):
     #  QAbstractItemModel::QAbstractItemModel(QObject *parent)
     self._noteCreation(QAbstractItemModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QAbstractItemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModelPrivate)
   @overload(QAbstractItemModelPrivate, QObject)
@@ -1643,7 +1650,9 @@ class QAbstractItemModel(QObject):
     self._noteCreation(QAbstractItemModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QAbstractItemModelC1ER25QAbstractItemModelPrivateP7QObj'
-        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3455,7 +3464,7 @@ class QAbstractItemModel(QObject):
 #  Qt's 'QList<QAbstractItemModel *>': the list of QAbstractItemModel, which
 #  'QList[QAbstractItemModel]' gives. It is made here, so that there is one
 #  as soon as there can be a QAbstractItemModel.
-QList.createKind(
+QList.createSpecialization(
     QAbstractItemModel, 'address',
     make='ritual_list_make_QAbstractItemModel_ptr',
     add='ritual_list_add_QAbstractItemModel_ptr',

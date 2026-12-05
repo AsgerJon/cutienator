@@ -260,7 +260,8 @@ class DomHeader(CuteMixin, metaclass=MetaCute):
     """
     #  DomHeader::DomHeader()
     self._noteCreation(DomHeader, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN9DomHeaderC1Ev'))
+        'QtDesigner', 'ritual_ZN9DomHeaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

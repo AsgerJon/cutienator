@@ -48,6 +48,9 @@
     ],
     "ritual_get_19QSSGRenderModelData21m_threadPoolThreshold": [
       "unsigned int", "address"
+    ],
+    "ritual_ZN19QSSGRenderModelData15updateModelDataER12QSSGDataViewIP15QSSGRenderModelEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

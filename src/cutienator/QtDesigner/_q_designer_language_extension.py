@@ -340,7 +340,8 @@ class QDesignerLanguageExtension(CuteMixin, metaclass=MetaCute):
     """
     #  QDesignerLanguageExtension::QDesignerLanguageExtension()
     self._noteCreation(QDesignerLanguageExtension, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN26QDesignerLanguageExtensionC1Ev'))
+        'QtDesigner', 'ritual_ZN26QDesignerLanguageExtensionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

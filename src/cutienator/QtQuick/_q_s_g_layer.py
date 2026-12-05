@@ -19,6 +19,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QSGDynamicTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -142,8 +143,9 @@ class QSGLayer(QSGDynamicTexture):
     """
     #  QString QSGLayer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN8QSGLayer2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQuick', 'ritual_ZN8QSGLayer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,7 +548,8 @@ class QSGLayer(QSGDynamicTexture):
     #  QSGLayer::QSGLayer(QSGTexturePrivate &dd)
     self._noteCreation(QSGLayer, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN8QSGLayerC1ER17QSGTexturePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,3 +619,21 @@ class QSGLayer(QSGDynamicTexture):
     """
     #  void QSGLayer::scheduledUpdateCompleted()
     self.uglySide.call('ritual_ZN8QSGLayer24scheduledUpdateCompletedEv')
+
+
+#  Qt's 'QHash<QQuickItem *, QSGLayer *>', which 'QHash[QQuickItem,
+#  QSGLayer]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from . import QQuickItem
+QHash.createSpecialization(
+    QQuickItem, QSGLayer, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QQuickItem_ptr_QSGLayer_ptr',
+    put='ritual_map_put_QHash_QQuickItem_ptr_QSGLayer_ptr',
+    size='ritual_map_size_QHash_QQuickItem_ptr_QSGLayer_ptr',
+    key='ritual_map_key_QHash_QQuickItem_ptr_QSGLayer_ptr',
+    value='ritual_map_value_QHash_QQuickItem_ptr_QSGLayer_ptr',
+    has='ritual_map_has_QHash_QQuickItem_ptr_QSGLayer_ptr',
+    get='ritual_map_get_QHash_QQuickItem_ptr_QSGLayer_ptr',
+    drop='ritual_map_drop_QHash_QQuickItem_ptr_QSGLayer_ptr',
+)

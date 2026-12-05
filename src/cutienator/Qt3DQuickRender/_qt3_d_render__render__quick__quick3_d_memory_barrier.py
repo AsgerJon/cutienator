@@ -135,7 +135,9 @@ class Quick3DMemoryBarrier(QObject):
     return Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick20Quick3DMemoryBarrier2trEPKcS4_'
-        'i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +291,9 @@ class Quick3DMemoryBarrier(QObject):
     self._noteCreation(Quick3DMemoryBarrier, lambda: Rituals.callFrom(
         'Qt3DQuickRender',
         'ritual_ZN10Qt3DRender6Render5Quick20Quick3DMemoryBarrierC1EP7QObje'
-        'ct', self._addressOf(parent, 'QObject')))
+        'ct',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

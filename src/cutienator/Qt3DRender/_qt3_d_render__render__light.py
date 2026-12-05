@@ -170,7 +170,8 @@ class Light(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::Light::Light()
     self._noteCreation(Light, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5LightC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render5LightC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -118,7 +118,8 @@ class QStroker(QStrokerOps):
     #  Qt::PenCapStyle QStroker::capForJoinMode(LineJoinMode mode)
     return Qt.PenCapStyle(Rituals.callFrom(
         'QtGui', 'ritual_ZN8QStroker14capForJoinModeENS_12LineJoinModeE',
-        mode.value))
+        mode.value,
+    ))
 
   @staticmethod
   @overload(Qt.PenCapStyle)
@@ -145,7 +146,8 @@ class QStroker(QStrokerOps):
     #  LineJoinMode QStroker::joinModeForCap(Qt::PenCapStyle a0)
     return QStroker.LineJoinMode(Rituals.callFrom(
         'QtGui', 'ritual_ZN8QStroker14joinModeForCapEN2Qt11PenCapStyleE',
-        style.value))
+        style.value,
+    ))
 
   @staticmethod
   @overload(LineJoinMode)
@@ -173,7 +175,8 @@ class QStroker(QStrokerOps):
     #  Qt::PenJoinStyle QStroker::joinForJoinMode(LineJoinMode mode)
     return Qt.PenJoinStyle(Rituals.callFrom(
         'QtGui', 'ritual_ZN8QStroker15joinForJoinModeENS_12LineJoinModeE',
-        mode.value))
+        mode.value,
+    ))
 
   @staticmethod
   @overload(Qt.PenJoinStyle)
@@ -201,7 +204,8 @@ class QStroker(QStrokerOps):
     #  LineJoinMode QStroker::joinModeForJoin(Qt::PenJoinStyle joinStyle)
     return QStroker.LineJoinMode(Rituals.callFrom(
         'QtGui', 'ritual_ZN8QStroker15joinModeForJoinEN2Qt12PenJoinStyleE',
-        joinStyle.value))
+        joinStyle.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -630,7 +634,8 @@ class QStroker(QStrokerOps):
     """
     #  QStroker::QStroker()
     self._noteCreation(QStroker, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QStrokerC1Ev'))
+        'QtGui', 'ritual_ZN8QStrokerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

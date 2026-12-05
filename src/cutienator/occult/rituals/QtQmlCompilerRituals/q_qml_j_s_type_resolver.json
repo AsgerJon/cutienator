@@ -345,6 +345,12 @@
     "ritual_get_18QQmlJSTypeResolver8m_logger": ["address", "address"],
     "ritual_set_18QQmlJSTypeResolver8m_logger": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSTypeResolver16m_signalHandlers": [
+      "address", "address"
+    ],
+    "ritual_set_18QQmlJSTypeResolver16m_signalHandlers": [
+      "nothing", "address", "address"
     ]
   }
 }

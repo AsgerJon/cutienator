@@ -272,7 +272,8 @@ class Sequence(CuteMixin, metaclass=MetaCute):
     """
     #  QtMetaContainerPrivate::Sequence::Sequence()
     self._noteCreation(Sequence, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN22QtMetaContainerPrivate8SequenceC1Ev'))
+        'QtCore', 'ritual_ZN22QtMetaContainerPrivate8SequenceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Sequence) -> None:
@@ -296,7 +297,8 @@ class Sequence(CuteMixin, metaclass=MetaCute):
     #      QtMetaContainerPrivate::Sequence &other)
     self._noteCreation(Sequence, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QMetaSequence, QMetaType, object)
   def __init__(
@@ -338,8 +340,9 @@ class Sequence(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Sequence, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN22QtMetaContainerPrivate8SequenceC1ERK13QMetaSequence9QMe'
-        'taTypePv', self._valueOf(metaSequence), self._valueOf(metaType),
-        iterable[0]))
+        'taTypePv',
+        self._valueOf(metaSequence), self._valueOf(metaType), iterable[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

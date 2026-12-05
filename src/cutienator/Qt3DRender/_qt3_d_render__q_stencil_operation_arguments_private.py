@@ -307,7 +307,9 @@ class QStencilOperationArgumentsPrivate(QObjectPrivate):
         QStencilOperationArgumentsPrivate, lambda: Rituals.callFrom(
             'Qt3DRender',
             'ritual_ZN10Qt3DRender33QStencilOperationArgumentsPrivateC1ENS_'
-            '26QStencilOperationArguments8FaceModeE', mode.value))
+            '26QStencilOperationArguments8FaceModeE',
+            mode.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

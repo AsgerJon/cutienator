@@ -16,10 +16,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMap, QMultiMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject, QUrl
 else:
@@ -47,10 +47,11 @@ class QWebEngineUrlRequestJob(QObject):
   -----------
 
   Every function of Qt's QWebEngineUrlRequestJob that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'requestUrl',
-  'requestMethod', 'initiator', 'requestBody', 'reply', 'fail', 'redirect'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QWebEngineUrlRequestJob that Python can read are attributes, 1 in all:
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'requestUrl',
+  'requestMethod', 'initiator', 'requestHeaders', 'requestBody', 'reply',
+  'fail', 'redirect', 'setAdditionalResponseHeaders'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QWebEngineUrlRequestJob that Python can read are attributes, 1 in all:
   'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -62,12 +63,6 @@ class QWebEngineUrlRequestJob(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineUrlRequestJob::~QWebEngineUrlRequestJob()': the
     destructor: Python never removes a C++ QWebEngineUrlRequestJob.
-  - Qt's 'QMap<QByteArray, QByteArray>
-    QWebEngineUrlRequestJob::requestHeaders() const': gives a type Python has
-    no way to take yet.
-  - Qt's 'void QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const
-    QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) const':
-    names 'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.
   - Qt's 'writes the data member QtWebEngineCore::URLRequestCustomJobDelegate
     * QWebEngineUrlRequestJob::d_ptr': a data member of a type Python has no
     way to hand over yet.
@@ -91,9 +86,6 @@ class QWebEngineUrlRequestJob(QObject):
   - Qt tells when it has removed the C++ QWebEngineUrlRequestJob. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWebEngineUrlRequestJob that has no cute function yet,
-    'requestHeaders', 'setAdditionalResponseHeaders', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWebEngineUrlRequestJob, each a class in here
@@ -157,7 +149,8 @@ class QWebEngineUrlRequestJob(QObject):
     #      n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN23QWebEngineUrlRequestJob2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,6 +275,28 @@ class QWebEngineUrlRequestJob(QObject):
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
+  def requestHeaders(self) -> QMap[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'QMap<QByteArray, QByteArray>
+    QWebEngineUrlRequestJob::requestHeaders() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineurlrequestjob.html#requestHeaders
+
+    Returns
+    -------
+
+    QMap[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QMap<QByteArray, QByteArray> QWebEngineUrlRequestJob::requestHeaders()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK23QWebEngineUrlRequestJob14requestHeadersEv',
+    )
+    from ..QtCore import QByteArray
+    return QMap[QByteArray, QByteArray]._cuteOwning(address)
+
   def requestBody(self) -> Optional[QIODevice]:
     """
     Calls Qt's 'QIODevice *QWebEngineUrlRequestJob::requestBody() const'.
@@ -306,6 +321,36 @@ class QWebEngineUrlRequestJob(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QMultiMap[QByteArray, QByteArray])
+  def setAdditionalResponseHeaders(
+      self,
+      additionalResponseHeaders: QMultiMap[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const
+    QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineurlrequestjob.html
+
+    Parameters
+    ----------
+
+    additionalResponseHeaders : QMultiMap[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const
+    #      QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK23QWebEngineUrlRequestJob28setAdditionalResponseHeadersE'
+        'RK9QMultiMapI10QByteArrayS1_E',
+        self._valueOf(additionalResponseHeaders),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,7 +388,9 @@ class QWebEngineUrlRequestJob(QObject):
     self._noteCreation(QWebEngineUrlRequestJob, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN23QWebEngineUrlRequestJobC1EPN15QtWebEngineCore27URLReque'
-        'stCustomJobDelegateE', p))
+        'stCustomJobDelegateE',
+        p,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -433,31 +480,3 @@ class QWebEngineUrlRequestJob(QObject):
         'ritual_ZN23QWebEngineUrlRequestJob8redirectERK4QUrl',
         self._valueOf(url),
     )
-
-  @staticmethod
-  def requestHeaders(*__, **_) -> Never:
-    """
-    Qt's 'QMap<QByteArray, QByteArray>
-    QWebEngineUrlRequestJob::requestHeaders() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineUrlRequestJob.requestHeaders' has no cute function yet. "
-        "Qt's 'QMap<QByteArray, QByteArray> "
-        "QWebEngineUrlRequestJob::requestHeaders() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setAdditionalResponseHeaders(*__, **_) -> Never:
-    """
-    Qt's 'void QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const
-    QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) const':
-    names 'QMultiMap<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWebEngineUrlRequestJob.setAdditionalResponseHeaders' has no cute "
-        "function yet. Qt's 'void "
-        "QWebEngineUrlRequestJob::setAdditionalResponseHeaders(const "
-        "QMultiMap<QByteArray, QByteArray> &additionalResponseHeaders) "
-        "const': names 'QMultiMap<QByteArray, QByteArray>', which has no "
-        "cute class yet.")

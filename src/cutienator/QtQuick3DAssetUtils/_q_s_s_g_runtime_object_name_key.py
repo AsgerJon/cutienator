@@ -180,7 +180,8 @@ class QSSGRuntimeObjectNameKey(CuteMixin, metaclass=MetaCute):
     #      QSSGRuntimeObjectNameKey &rhs)
     return Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZeqRK24QSSGRuntimeObjectNameKeyS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -207,7 +208,8 @@ class QSSGRuntimeObjectNameKey(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRuntimeObjectNameKey::QSSGRuntimeObjectNameKey()
     self._noteCreation(QSSGRuntimeObjectNameKey, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN24QSSGRuntimeObjectNameKeyC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN24QSSGRuntimeObjectNameKeyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRuntimeObjectNameKey) -> None:
@@ -230,7 +232,8 @@ class QSSGRuntimeObjectNameKey(CuteMixin, metaclass=MetaCute):
     #      QSSGRuntimeObjectNameKey &other)
     self._noteCreation(QSSGRuntimeObjectNameKey, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN24QSSGRuntimeObjectNameKeyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

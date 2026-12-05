@@ -146,7 +146,8 @@ class QQmlFloatForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlFloatForeign::QQmlFloatForeign()
     self._noteCreation(QQmlFloatForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlFloatForeignC1Ev'))
+        'QtQml', 'ritual_ZN16QQmlFloatForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlFloatForeign) -> None:
@@ -166,7 +167,8 @@ class QQmlFloatForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlFloatForeign::QQmlFloatForeign(const QQmlFloatForeign &other)
     self._noteCreation(QQmlFloatForeign, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN16QQmlFloatForeignC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN16QQmlFloatForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,14 +45,14 @@ class QCContext(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QCContext yet. It can be made from Python, in 2 ways;
   see '__init__'. The data members of Qt's QCContext that Python can read are
-  attributes, 27 in all: 'currentPath', 'preparedPathTransform', 'states',
-  'view', 'bounds', 'customMatrix', 'debugCounters', 'dpr', 'divsTol',
-  'tessTol', 'distTol', 'devicePxRatio', 'prevX', 'prevY', 'commandsCount',
-  'commandsDataCount', 'verticesCount', 'pointsCount', 'pathsCount',
-  'fontId', 'colorFontId', 'fontAlphaMin', 'fontAlphaMax',
-  'preparedPathSerial', 'preparedPathIterations',
-  'preparedPathCommandsCount', 'customMatrixValid'; see the section
-  'NAMESPACE'.
+  attributes, 29 in all: 'currentPath', 'preparedPathTransform',
+  'cachedFillPaths', 'cachedStrokePaths', 'states', 'view', 'bounds',
+  'customMatrix', 'debugCounters', 'dpr', 'divsTol', 'tessTol', 'distTol',
+  'devicePxRatio', 'prevX', 'prevY', 'commandsCount', 'commandsDataCount',
+  'verticesCount', 'pointsCount', 'pathsCount', 'fontId', 'colorFontId',
+  'fontAlphaMin', 'fontAlphaMax', 'preparedPathSerial',
+  'preparedPathIterations', 'preparedPathCommandsCount', 'customMatrixValid';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +101,8 @@ class QCContext(CuteMixin, metaclass=MetaCute):
   #  function writing it, and writing it is refused.
   currentPath = Field()
   preparedPathTransform = Field()
+  cachedFillPaths = Field()
+  cachedStrokePaths = Field()
   states = Field()
   view = Field()
   bounds = Field()
@@ -157,6 +159,34 @@ class QCContext(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QTransform
     return QTransform._cuteInside(address, self)
+
+  @cachedFillPaths.GET
+  def _getCachedFillPaths(self) -> QHash['quint32', QCCachedPath]:
+    """
+    Reads Qt's data member 'QHash<uint, QCCachedPath>
+    QCContext::cachedFillPaths' in place: what it gives stands for the member
+    itself, and a change made through it changes this QCContext. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<uint, QCCachedPath>
+    #      QCContext::cachedFillPaths
+    address = self.uglySide.call('ritual_get_9QCContext15cachedFillPaths')
+    from . import QCCachedPath
+    return QHash['quint32', QCCachedPath]._cuteInside(address, self)
+
+  @cachedStrokePaths.GET
+  def _getCachedStrokePaths(self) -> QHash['quint32', QCCachedPath]:
+    """
+    Reads Qt's data member 'QHash<uint, QCCachedPath>
+    QCContext::cachedStrokePaths' in place: what it gives stands for the
+    member itself, and a change made through it changes this QCContext. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<uint, QCCachedPath>
+    #      QCContext::cachedStrokePaths
+    address = self.uglySide.call('ritual_get_9QCContext17cachedStrokePaths')
+    from . import QCCachedPath
+    return QHash['quint32', QCCachedPath]._cuteInside(address, self)
 
   @states.GET
   def _getStates(self) -> QList[QCState]:
@@ -413,6 +443,50 @@ class QCContext(CuteMixin, metaclass=MetaCute):
     #  writes the data member QTransform QCContext::preparedPathTransform
     self.uglySide.call(
         'ritual_set_9QCContext21preparedPathTransform', self._valueOf(value),
+    )
+
+  @cachedFillPaths.SET
+  def _setCachedFillPaths(
+      self,
+      value: QHash['quint32', QCCachedPath],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<uint, QCCachedPath>
+    QCContext::cachedFillPaths'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCCachedPath
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QCCachedPath](value)
+    if not isinstance(value, QHash['quint32', QCCachedPath]):
+      raise TypeException(
+          'cachedFillPaths', value, QHash['quint32', QCCachedPath])
+    #  writes the data member QHash<uint, QCCachedPath>
+    #      QCContext::cachedFillPaths
+    self.uglySide.call(
+        'ritual_set_9QCContext15cachedFillPaths', self._valueOf(value),
+    )
+
+  @cachedStrokePaths.SET
+  def _setCachedStrokePaths(
+      self,
+      value: QHash['quint32', QCCachedPath],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<uint, QCCachedPath>
+    QCContext::cachedStrokePaths'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCCachedPath
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QCCachedPath](value)
+    if not isinstance(value, QHash['quint32', QCCachedPath]):
+      raise TypeException(
+          'cachedStrokePaths', value, QHash['quint32', QCCachedPath])
+    #  writes the data member QHash<uint, QCCachedPath>
+    #      QCContext::cachedStrokePaths
+    self.uglySide.call(
+        'ritual_set_9QCContext17cachedStrokePaths', self._valueOf(value),
     )
 
   @states.SET
@@ -738,7 +812,8 @@ class QCContext(CuteMixin, metaclass=MetaCute):
     """
     #  QCContext::QCContext()
     self._noteCreation(QCContext, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN9QCContextC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN9QCContextC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCContext) -> None:
@@ -758,7 +833,8 @@ class QCContext(CuteMixin, metaclass=MetaCute):
     #  QCContext::QCContext(const QCContext &other)
     self._noteCreation(QCContext, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN9QCContextC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

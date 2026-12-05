@@ -26,6 +26,12 @@
       "nothing", "address", "int", "address"
     ],
     "ritual_get_13QPathSegments8m_pathId": ["int", "address"],
-    "ritual_set_13QPathSegments8m_pathId": ["nothing", "address", "int"]
+    "ritual_set_13QPathSegments8m_pathId": ["nothing", "address", "int"],
+    "ritual_ZN13QPathSegments7setPathERK12QPainterPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN13QPathSegments7addPathERK12QPainterPath": [
+      "nothing", "address", "address"
+    ]
   }
 }

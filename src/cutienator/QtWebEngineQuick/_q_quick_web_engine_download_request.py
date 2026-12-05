@@ -136,7 +136,8 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN30QQuickWebEngineDownloadRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,9 +256,10 @@ class QQuickWebEngineDownloadRequest(QWebEngineDownloadRequest):
     self._noteCreation(
         QQuickWebEngineDownloadRequest, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN30QQuickWebEngineDownloadRequestC1EP32QWebEngineDownlo'
-            'adR' 'equestPrivateP7QObject', p,
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN30QQuickWebEngineDownloadRequestC1EP32QWebEngineDownl'
+            'oadRequestPrivateP7QObject',
+            p, self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

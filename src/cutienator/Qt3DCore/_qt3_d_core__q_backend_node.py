@@ -282,7 +282,8 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QBackendNode::QBackendNode(Mode mode)
     self._noteCreation(QBackendNode, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore12QBackendNodeC1ENS0_4ModeE',
-        mode.value))
+        mode.value,
+    ))
 
   @overload(WAIT['Qt3DCore.QBackendNodePrivate'])
   def __init__(self, dd: Qt3DCore.QBackendNodePrivate) -> None:
@@ -305,7 +306,8 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QBackendNode, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore12QBackendNodeC1ERNS_19QBackendNodePrivateE',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

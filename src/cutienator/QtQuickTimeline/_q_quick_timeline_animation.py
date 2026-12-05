@@ -127,7 +127,8 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
     #      n)
     return Rituals.callFrom(
         'QtQuickTimeline', 'ritual_ZN23QQuickTimelineAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,7 +369,8 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
     #  QQuickTimelineAnimation::QQuickTimelineAnimation(QObject *parent)
     self._noteCreation(QQuickTimelineAnimation, lambda: Rituals.callFrom(
         'QtQuickTimeline', 'ritual_ZN23QQuickTimelineAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,7 +439,7 @@ class QQuickTimelineAnimation(QQuickNumberAnimation):
 #  QQuickTimelineAnimation, which 'QList[QQuickTimelineAnimation]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QQuickTimelineAnimation.
-QList.createKind(
+QList.createSpecialization(
     QQuickTimelineAnimation, 'address',
     make='ritual_list_make_QQuickTimelineAnimation_ptr',
     add='ritual_list_add_QQuickTimelineAnimation_ptr',

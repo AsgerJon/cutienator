@@ -265,7 +265,8 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     #      *c, int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN30QDeclarativeGeoServiceProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QDeclarativePluginParameter)
@@ -302,8 +303,9 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN30QDeclarativeGeoServiceProvider16parameter_appendEP16QQm'
-        'lListPropertyI27QDeclarativePluginParameterEPS1_', prop,
-        CuteMixin._addressOf(mapObject))
+        'lListPropertyI27QDeclarativePluginParameterEPS1_',
+        prop, CuteMixin._addressOf(mapObject),
+    )
 
   @staticmethod
   @overload(int)
@@ -329,7 +331,9 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN30QDeclarativeGeoServiceProvider15parameter_countEP16QQml'
-        'ListPropertyI27QDeclarativePluginParameterE', prop)
+        'ListPropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -371,7 +375,9 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN30QDeclarativeGeoServiceProvider12parameter_atEP16QQmlLis'
-        'tPropertyI27QDeclarativePluginParameterEx', prop, index)
+        'tPropertyI27QDeclarativePluginParameterEx',
+        prop, index,
+    )
     from ..QtPositioningQuick import QDeclarativePluginParameter
     return QDeclarativePluginParameter._cuteAt(address)
 
@@ -399,7 +405,9 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
     Rituals.callFrom(
         'QtLocation',
         'ritual_ZN30QDeclarativeGeoServiceProvider15parameter_clearEP16QQml'
-        'ListPropertyI27QDeclarativePluginParameterE', prop)
+        'ListPropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -967,7 +975,8 @@ class QDeclarativeGeoServiceProvider(QObject, QQmlParserStatus):
         QDeclarativeGeoServiceProvider, lambda: Rituals.callFrom(
             'QtLocation',
             'ritual_ZN30QDeclarativeGeoServiceProviderC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

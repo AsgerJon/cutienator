@@ -237,7 +237,9 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_24PropertySheetStringValueES2'
-        '_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        '_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -269,7 +271,9 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_24PropertySheetStringValueES2'
-        '_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        '_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -329,7 +333,9 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
     self._noteCreation(PropertySheetStringValue, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24PropertySheetStringValueC1ERK7QStri'
-        'ngbS3_S3_', value, translatable, disambiguation, comment))
+        'ngbS3_S3_',
+        value, translatable, disambiguation, comment,
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertySheetStringValue) -> None:
@@ -355,7 +361,8 @@ class PropertySheetStringValue(qdesigner_internal.PropertySheetTranslatableData)
     self._noteCreation(PropertySheetStringValue, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24PropertySheetStringValueC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

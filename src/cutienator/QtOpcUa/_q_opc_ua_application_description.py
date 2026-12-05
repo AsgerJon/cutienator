@@ -506,7 +506,8 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     #  QOpcUaApplicationDescription::QOpcUaApplicationDescription()
     self._noteCreation(
         QOpcUaApplicationDescription, lambda: Rituals.callFrom(
-            'QtOpcUa', 'ritual_ZN28QOpcUaApplicationDescriptionC1Ev'))
+            'QtOpcUa', 'ritual_ZN28QOpcUaApplicationDescriptionC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaApplicationDescription) -> None:
@@ -530,7 +531,8 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaApplicationDescription, lambda: Rituals.callFrom(
             'QtOpcUa', 'ritual_ZN28QOpcUaApplicationDescriptionC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +571,7 @@ class QOpcUaApplicationDescription(CuteMixin, metaclass=MetaCute):
 #  QOpcUaApplicationDescription, which 'QList[QOpcUaApplicationDescription]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QOpcUaApplicationDescription.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaApplicationDescription, 'value',
     make='ritual_list_make_QOpcUaApplicationDescription',
     add='ritual_list_add_QOpcUaApplicationDescription',

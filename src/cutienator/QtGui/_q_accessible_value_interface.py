@@ -243,7 +243,8 @@ class QAccessibleValueInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QAccessibleValueInterface::QAccessibleValueInterface()
     self._noteCreation(QAccessibleValueInterface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QAccessibleValueInterfaceC1Ev'))
+        'QtGui', 'ritual_ZN25QAccessibleValueInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

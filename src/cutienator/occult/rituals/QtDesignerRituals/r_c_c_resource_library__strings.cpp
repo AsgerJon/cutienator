@@ -134,3 +134,14 @@ QString *ritual_get_18RCCResourceLibrary7Strings22ATTRIBUTE_COMPRESSALGO(
     RCCResourceLibrary::Strings *self) {
   return new QString(self->ATTRIBUTE_COMPRESSALGO);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  RCCResourceLibrary::Strings::~Strings()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18RCCResourceLibrary7StringsD1Ev(
+    RCCResourceLibrary::Strings *self) {
+  delete self;
+}

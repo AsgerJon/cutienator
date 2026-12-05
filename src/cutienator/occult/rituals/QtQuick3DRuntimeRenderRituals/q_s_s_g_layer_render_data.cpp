@@ -1979,3 +1979,46 @@ void ritual_set_19QSSGLayerRenderData16oitRenderContext(
     const QSSGOITRenderContext *value) {
   self->oitRenderContext = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qqsbcollection_p.h>
+
+//  reads the data member QQsbCollection::EntryMap
+//      QSSGLayerRenderData::m_particleShaderEntries
+extern "C" Q_DECL_EXPORT
+QSet<QQsbCollection::Entry> *ritual_get_19QSSGLayerRenderData23m_particleShaderEntries(
+    QSSGLayerRenderData *self) {
+  return &self->m_particleShaderEntries;
+}
+
+//  writes the data member QQsbCollection::EntryMap
+//      QSSGLayerRenderData::m_particleShaderEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData23m_particleShaderEntries(
+    QSSGLayerRenderData *self,
+    const QSet<QQsbCollection::Entry> *value) {
+  self->m_particleShaderEntries = *value;
+}
+
+//  reads the data member std::optional<SavedRenderState>
+//      QSSGLayerRenderData::savedRenderState
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::SavedRenderState *ritual_get_19QSSGLayerRenderData16savedRenderState(
+    QSSGLayerRenderData *self) {
+  return [](std::optional<QSSGLayerRenderData::SavedRenderState> given) -> QSSGLayerRenderData::SavedRenderState * {
+    return given ? new QSSGLayerRenderData::SavedRenderState(std::move(*given)) : nullptr;
+  }(self->savedRenderState);
+}
+
+//  writes the data member std::optional<SavedRenderState>
+//      QSSGLayerRenderData::savedRenderState
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData16savedRenderState(
+    QSSGLayerRenderData *self,
+    const QSSGLayerRenderData::SavedRenderState *value) {
+  self->savedRenderState = value ? std::optional<QSSGLayerRenderData::SavedRenderState>(*value) : std::optional<QSSGLayerRenderData::SavedRenderState>();
+}

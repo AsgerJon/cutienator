@@ -171,7 +171,8 @@ class QAbstractOAuth2(QAbstractOAuth):
     #  QString QAbstractOAuth2::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN15QAbstractOAuth22trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,7 +211,7 @@ class QAbstractOAuth2(QAbstractOAuth):
            ('address', 'value', 'QtCore:QUrl'),
            (
                ('address', 'value', 'QtCore:QUrl'),
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
            )),
       ),
       'post': (
@@ -899,7 +900,8 @@ class QAbstractOAuth2(QAbstractOAuth):
     self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN15QAbstractOAuth2C1EP21QNetworkAccessManagerP7QObject',
-        self._addressOf(manager), self._addressOf(parent, 'QObject')))
+        self._addressOf(manager), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -922,7 +924,8 @@ class QAbstractOAuth2(QAbstractOAuth):
     #  QAbstractOAuth2::QAbstractOAuth2(QObject *parent)
     self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN15QAbstractOAuth2C1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractOAuth2Private)
   @overload(QAbstractOAuth2Private, QObject)
@@ -956,7 +959,8 @@ class QAbstractOAuth2(QAbstractOAuth):
     self._noteCreation(QAbstractOAuth2, lambda: Rituals.callFrom(
         'QtNetworkAuth',
         'ritual_ZN15QAbstractOAuth2C1ER22QAbstractOAuth2PrivateP7QObject',
-        self._addressOf(a0), self._addressOf(parent, 'QObject')))
+        self._addressOf(a0), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

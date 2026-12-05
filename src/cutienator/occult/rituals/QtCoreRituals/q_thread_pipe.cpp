@@ -280,3 +280,21 @@ bool ritual_ZN11QThreadPipe4initEv(QThreadPipe *self) {
 #endif  // defined(Q_OS_LINUX)
 
 #endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+#if defined(Q_OS_LINUX)
+//  int QThreadPipe::check(const pollfd &pfd)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN11QThreadPipe5checkERK6pollfd(
+    QThreadPipe *self,
+    const pollfd *pfd) {
+  return self->check(*pfd);
+}
+#endif  // defined(Q_OS_LINUX)
+
+#endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)

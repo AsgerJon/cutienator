@@ -263,7 +263,8 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(IdentifierHashData, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV418IdentifierHashDataC1EPNS_15IdentifierTableEi',
-        self._addressOf(table), numBits))
+        self._addressOf(table), numBits,
+    ))
 
   @overload(THIS)
   @overload(NoneType)
@@ -286,7 +287,8 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
     #  QV4::IdentifierHashData::IdentifierHashData(IdentifierHashData *other)
     self._noteCreation(IdentifierHashData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV418IdentifierHashDataC1EPS0_',
-        self._addressOf(other)))
+        self._addressOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -336,7 +338,7 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
 #  QV4::IdentifierHashData, which 'QSet[IdentifierHashData]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QV4::IdentifierHashData.
-QSet.createKind(
+QSet.createSpecialization(
     IdentifierHashData, 'address',
     make='ritual_qset_make_QV4__IdentifierHashData_ptr',
     add='ritual_qset_add_QV4__IdentifierHashData_ptr',

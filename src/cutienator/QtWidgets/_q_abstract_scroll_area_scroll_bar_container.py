@@ -278,7 +278,9 @@ class QAbstractScrollAreaScrollBarContainer(QWidget):
         QAbstractScrollAreaScrollBarContainer, lambda: Rituals.callFrom(
             'QtWidgets',
             'ritual_ZN37QAbstractScrollAreaScrollBarContainerC1EN2Qt11Orien'
-            'tationEP7QWidget', orientation.value, self._addressOf(parent)))
+            'tationEP7QWidget',
+            orientation.value, self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

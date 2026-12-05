@@ -125,7 +125,8 @@ class QCompleterPrivate(QObjectPrivate):
     #  QCompleterPrivate *QCompleterPrivate::get(QCompleter *o)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QCompleterPrivate3getEP10QCompleter',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
     return QCompleterPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,7 +536,8 @@ class QCompleterPrivate(QObjectPrivate):
     """
     #  QCompleterPrivate::QCompleterPrivate()
     self._noteCreation(QCompleterPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN17QCompleterPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN17QCompleterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

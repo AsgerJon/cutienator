@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QHttpServerResponder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -61,8 +62,8 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 5 names in all: 'write', 'writeBeginChunked',
   'writeChunk', 'writeEndChunked', 'cancel'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QHttpServerResponderPrivate
-  that Python can read are attributes, 1 in all: 'm_streamId'; see the
-  section 'NAMESPACE'.
+  that Python can read are attributes, 2 in all: 'stream', 'm_streamId'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,6 +120,7 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  stream = Field()
   m_streamId = Field()
 
   #  Virtual Variables
@@ -126,6 +128,20 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stream.GET
+  def _getStream(self) -> Optional[QHttpServerStream]:
+    """
+    Reads Qt's data member 'QHttpServerStream *
+    QHttpServerResponderPrivate::stream'.
+    """
+    #  reads the data member QHttpServerStream *const
+    #      QHttpServerResponderPrivate::stream
+    address = self.uglySide.call(
+        'ritual_get_27QHttpServerResponderPrivate6stream',
+    )
+    from . import QHttpServerStream
+    return QHttpServerStream._cuteAt(address)
 
   @m_streamId.GET
   def _getM_streamId(self) -> int:
@@ -202,7 +218,8 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN27QHttpServerResponderPrivateC1EP17QHttpServerStream',
-        self._addressOf(stream)))
+        self._addressOf(stream),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerResponderPrivate) -> None:
@@ -225,7 +242,8 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
     #      QHttpServerResponderPrivate &other)
     self._noteCreation(QHttpServerResponderPrivate, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN27QHttpServerResponderPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,3 +457,19 @@ class QHttpServerResponderPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  void QHttpServerResponderPrivate::cancel()
     self.uglySide.call('ritual_ZN27QHttpServerResponderPrivate6cancelEv')
+
+
+#  Qt's 'QHash<quint32, QHttpServerResponderPrivate *>', which
+#  'QHash['quint32', QHttpServerResponderPrivate]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
+    'quint32', QHttpServerResponderPrivate, 'address',
+    make='ritual_map_make_QHash_quint32_QHttpServerResponderPrivate_ptr',
+    put='ritual_map_put_QHash_quint32_QHttpServerResponderPrivate_ptr',
+    size='ritual_map_size_QHash_quint32_QHttpServerResponderPrivate_ptr',
+    key='ritual_map_key_QHash_quint32_QHttpServerResponderPrivate_ptr',
+    value='ritual_map_value_QHash_quint32_QHttpServerResponderPrivate_ptr',
+    has='ritual_map_has_QHash_quint32_QHttpServerResponderPrivate_ptr',
+    get='ritual_map_get_QHash_quint32_QHttpServerResponderPrivate_ptr',
+    drop='ritual_map_drop_QHash_quint32_QHttpServerResponderPrivate_ptr',
+)

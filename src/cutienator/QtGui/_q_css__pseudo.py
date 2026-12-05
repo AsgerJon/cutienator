@@ -211,7 +211,8 @@ class Pseudo(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Pseudo::Pseudo()
     self._noteCreation(Pseudo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss6PseudoC1Ev'))
+        'QtGui', 'ritual_ZN4QCss6PseudoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Pseudo) -> None:
@@ -230,7 +231,8 @@ class Pseudo(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Pseudo::Pseudo(const QCss::Pseudo &other)
     self._noteCreation(Pseudo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss6PseudoC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss6PseudoC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,7 +258,7 @@ class Pseudo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::Pseudo>': the list of QCss::Pseudo, which
 #  'QList[Pseudo]' gives. It is made here, so that there is one as soon as
 #  there can be a QCss::Pseudo.
-QList.createKind(
+QList.createSpecialization(
     Pseudo, 'value',
     make='ritual_list_make_QCss__Pseudo',
     add='ritual_list_add_QCss__Pseudo',

@@ -131,7 +131,8 @@ class QQuickStochasticState(QObject):
     #  QString QQuickStochasticState::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickStochasticState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,7 +540,8 @@ class QQuickStochasticState(QObject):
     #  QQuickStochasticState::QQuickStochasticState(QObject *parent)
     self._noteCreation(QQuickStochasticState, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickStochasticStateC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -675,7 +677,7 @@ class QQuickStochasticState(QObject):
 #  Qt's 'QList<QQuickStochasticState *>': the list of QQuickStochasticState,
 #  which 'QList[QQuickStochasticState]' gives. It is made here, so that there
 #  is one as soon as there can be a QQuickStochasticState.
-QList.createKind(
+QList.createSpecialization(
     QQuickStochasticState, 'address',
     make='ritual_list_make_QQuickStochasticState_ptr',
     add='ritual_list_add_QQuickStochasticState_ptr',

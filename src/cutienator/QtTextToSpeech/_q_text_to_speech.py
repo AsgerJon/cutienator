@@ -202,7 +202,8 @@ class QTextToSpeech(QObject):
     #  QString QTextToSpeech::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN13QTextToSpeech2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def availableEngines() -> QStringList:
@@ -220,7 +221,8 @@ class QTextToSpeech(QObject):
     """
     #  QStringList QTextToSpeech::availableEngines()
     address = Rituals.callFrom(
-        'QtTextToSpeech', 'ritual_ZN13QTextToSpeech16availableEnginesEv')
+        'QtTextToSpeech', 'ritual_ZN13QTextToSpeech16availableEnginesEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -648,7 +650,8 @@ class QTextToSpeech(QObject):
     #  QTextToSpeech::QTextToSpeech(QObject *parent)
     self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN13QTextToSpeechC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -673,7 +676,8 @@ class QTextToSpeech(QObject):
     #  QTextToSpeech::QTextToSpeech(const QString &engine, QObject *parent)
     self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
         'QtTextToSpeech', 'ritual_ZN13QTextToSpeechC1ERK7QStringP7QObject',
-        engine, self._addressOf(parent, 'QObject')))
+        engine, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str, QMap[str, QVariant])
   @overload(str, QMap[str, QVariant], QObject)
@@ -711,8 +715,9 @@ class QTextToSpeech(QObject):
     self._noteCreation(QTextToSpeech, lambda: Rituals.callFrom(
         'QtTextToSpeech',
         'ritual_ZN13QTextToSpeechC1ERK7QStringRK4QMapIS0_8QVariantEP7QObjec'
-        't', engine, self._valueOf(params),
-        self._addressOf(parent, 'QObject')))
+        't',
+        engine, self._valueOf(params), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

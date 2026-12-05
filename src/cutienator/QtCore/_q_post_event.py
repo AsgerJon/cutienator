@@ -215,7 +215,8 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QPostEvent::QPostEvent()
     self._noteCreation(QPostEvent, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QPostEventC1Ev'))
+        'QtCore', 'ritual_ZN10QPostEventC1Ev',
+    ))
 
   @overload(QObject, QEvent, int)
   @overload(QObject, NoneType, int)
@@ -250,7 +251,8 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
     #  QPostEvent::QPostEvent(QObject *r, QEvent *e, int p)
     self._noteCreation(QPostEvent, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QPostEventC1EP7QObjectP6QEventi',
-        self._addressOf(r, 'QObject'), self._addressOf(e), p))
+        self._addressOf(r, 'QObject'), self._addressOf(e), p,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPostEvent) -> None:
@@ -269,7 +271,8 @@ class QPostEvent(CuteMixin, metaclass=MetaCute):
     """
     #  QPostEvent::QPostEvent(const QPostEvent &other)
     self._noteCreation(QPostEvent, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QPostEventC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN10QPostEventC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

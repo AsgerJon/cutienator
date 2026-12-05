@@ -90,6 +90,14 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_14QQuickShortcut9m_context": ["int", "address"],
-    "ritual_set_14QQuickShortcut9m_context": ["nothing", "address", "int"]
+    "ritual_set_14QQuickShortcut9m_context": ["nothing", "address", "int"],
+    "ritual_get_14QQuickShortcut10m_shortcut": ["address", "address"],
+    "ritual_set_14QQuickShortcut10m_shortcut": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQuickShortcut11m_shortcuts": ["address", "address"],
+    "ritual_set_14QQuickShortcut11m_shortcuts": [
+      "nothing", "address", "address"
+    ]
   }
 }

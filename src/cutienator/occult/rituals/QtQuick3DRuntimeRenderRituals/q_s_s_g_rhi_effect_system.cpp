@@ -381,3 +381,49 @@ void ritual_set_19QSSGRhiEffectSystem17m_currentUBufData(
     char *value) {
   self->m_currentUBufData = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrhicontext_p.h>
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QByteArray, QSSGRhiTexture>
+//      QSSGRhiEffectSystem::m_currentTextures
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QSSGRhiTexture> *ritual_get_19QSSGRhiEffectSystem17m_currentTextures(
+    QSSGRhiEffectSystem *self) {
+  return &self->m_currentTextures;
+}
+
+//  writes the data member QHash<QByteArray, QSSGRhiTexture>
+//      QSSGRhiEffectSystem::m_currentTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem17m_currentTextures(
+    QSSGRhiEffectSystem *self,
+    const QHash<QByteArray, QSSGRhiTexture> *value) {
+  self->m_currentTextures = *value;
+}
+
+//  reads the data member QSet<QRhiTextureRenderTarget *>
+//      QSSGRhiEffectSystem::m_pendingClears
+extern "C" Q_DECL_EXPORT
+QSet<QRhiTextureRenderTarget *> *ritual_get_19QSSGRhiEffectSystem15m_pendingClears(
+    QSSGRhiEffectSystem *self) {
+  return &self->m_pendingClears;
+}
+
+//  writes the data member QSet<QRhiTextureRenderTarget *>
+//      QSSGRhiEffectSystem::m_pendingClears
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem15m_pendingClears(
+    QSSGRhiEffectSystem *self,
+    const QSet<QRhiTextureRenderTarget *> *value) {
+  self->m_pendingClears = *value;
+}

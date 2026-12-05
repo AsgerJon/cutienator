@@ -4071,7 +4071,8 @@ class QOpenGLExtraFunctionsPrivate(QOpenGLFunctionsPrivate):
       self._noteCreation(
           QOpenGLExtraFunctionsPrivate.Functions, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1Ev'))
+              'ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -4100,7 +4101,8 @@ class QOpenGLExtraFunctionsPrivate(QOpenGLFunctionsPrivate):
           QOpenGLExtraFunctionsPrivate.Functions, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN28QOpenGLExtraFunctionsPrivate9FunctionsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4201,7 +4203,8 @@ class QOpenGLExtraFunctionsPrivate(QOpenGLFunctionsPrivate):
     self._noteCreation(
         QOpenGLExtraFunctionsPrivate, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN28QOpenGLExtraFunctionsPrivateC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

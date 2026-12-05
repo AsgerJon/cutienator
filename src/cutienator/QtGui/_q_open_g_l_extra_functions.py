@@ -181,7 +181,9 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QOpenGLExtraFunctions13isInitializedEPK28QOpenGLExtraFu'
-        'nctionsPrivate', CuteMixin._addressOf(d))
+        'nctionsPrivate',
+        CuteMixin._addressOf(d),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +256,8 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     """
     #  QOpenGLExtraFunctions::QOpenGLExtraFunctions()
     self._noteCreation(QOpenGLExtraFunctions, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN21QOpenGLExtraFunctionsC1Ev'))
+        'QtGui', 'ritual_ZN21QOpenGLExtraFunctionsC1Ev',
+    ))
 
   @overload(QOpenGLContext)
   @overload(NoneType)
@@ -277,7 +280,8 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     #  QOpenGLExtraFunctions::QOpenGLExtraFunctions(QOpenGLContext *context)
     self._noteCreation(QOpenGLExtraFunctions, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QOpenGLExtraFunctionsC1EP14QOpenGLContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLExtraFunctions) -> None:
@@ -300,7 +304,8 @@ class QOpenGLExtraFunctions(QOpenGLFunctions):
     #      QOpenGLExtraFunctions &other)
     self._noteCreation(QOpenGLExtraFunctions, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN21QOpenGLExtraFunctionsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

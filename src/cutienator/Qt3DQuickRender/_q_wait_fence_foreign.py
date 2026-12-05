@@ -131,7 +131,8 @@ class QWaitFenceForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QWaitFenceForeign::QWaitFenceForeign()
     self._noteCreation(QWaitFenceForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN17QWaitFenceForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN17QWaitFenceForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWaitFenceForeign) -> None:
@@ -153,7 +154,8 @@ class QWaitFenceForeign(CuteMixin, metaclass=MetaCute):
     #  QWaitFenceForeign::QWaitFenceForeign(const QWaitFenceForeign &other)
     self._noteCreation(QWaitFenceForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN17QWaitFenceForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

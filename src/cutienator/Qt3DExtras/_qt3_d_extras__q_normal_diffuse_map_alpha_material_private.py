@@ -209,7 +209,8 @@ class QNormalDiffuseMapAlphaMaterialPrivate(Qt3DExtras.QNormalDiffuseMapMaterial
         QNormalDiffuseMapAlphaMaterialPrivate, lambda: Rituals.callFrom(
             'Qt3DExtras',
             'ritual_ZN10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivateC1'
-            'Ev'))
+            'Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

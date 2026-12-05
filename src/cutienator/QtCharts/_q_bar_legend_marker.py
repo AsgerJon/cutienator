@@ -128,7 +128,8 @@ class QBarLegendMarker(QLegendMarker):
     #  QString QBarLegendMarker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16QBarLegendMarker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -261,8 +262,10 @@ class QBarLegendMarker(QLegendMarker):
     self._noteCreation(QBarLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16QBarLegendMarkerC1EP18QAbstractBarSeriesP7QBarSetP7QLeg'
-        'endP7QObject', self._addressOf(series), self._addressOf(barset),
-        self._addressOf(legend), self._addressOf(parent, 'QObject')))
+        'endP7QObject',
+        self._addressOf(series), self._addressOf(barset),
+        self._addressOf(legend), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QBarLegendMarkerPrivate)
   @overload(QBarLegendMarkerPrivate, QObject)
@@ -296,7 +299,8 @@ class QBarLegendMarker(QLegendMarker):
     self._noteCreation(QBarLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16QBarLegendMarkerC1ER23QBarLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

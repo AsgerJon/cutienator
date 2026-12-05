@@ -132,7 +132,8 @@ class QNetworkInformationBackend(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN26QNetworkInformationBackend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -554,7 +555,8 @@ class QNetworkInformationBackend(QObject):
     """
     #  QNetworkInformationBackend::QNetworkInformationBackend()
     self._noteCreation(QNetworkInformationBackend, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN26QNetworkInformationBackendC1Ev'))
+        'QtNetwork', 'ritual_ZN26QNetworkInformationBackendC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

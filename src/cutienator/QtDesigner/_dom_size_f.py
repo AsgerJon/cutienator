@@ -263,7 +263,8 @@ class DomSizeF(CuteMixin, metaclass=MetaCute):
     """
     #  DomSizeF::DomSizeF()
     self._noteCreation(DomSizeF, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN8DomSizeFC1Ev'))
+        'QtDesigner', 'ritual_ZN8DomSizeFC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QQuickFileDialogImplAttachedPrivate(QObjectPrivate):
     self._noteCreation(
         QQuickFileDialogImplAttachedPrivate, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
-            'ritual_ZN35QQuickFileDialogImplAttachedPrivateC1Ev'))
+            'ritual_ZN35QQuickFileDialogImplAttachedPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

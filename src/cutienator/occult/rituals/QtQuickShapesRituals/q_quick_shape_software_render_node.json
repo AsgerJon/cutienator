@@ -51,6 +51,10 @@
     ],
     "ritual_set_29QQuickShapeSoftwareRenderNode14m_boundingRect": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickShapeSoftwareRenderNode4m_sp": ["address", "address"],
+    "ritual_set_29QQuickShapeSoftwareRenderNode4m_sp": [
+      "nothing", "address", "address"
     ]
   }
 }

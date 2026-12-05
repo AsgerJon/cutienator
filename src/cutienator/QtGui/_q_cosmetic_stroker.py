@@ -279,7 +279,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       """
       #  QCosmeticStroker::Point::Point()
       self._noteCreation(QCosmeticStroker.Point, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN16QCosmeticStroker5PointC1Ev'))
+          'QtGui', 'ritual_ZN16QCosmeticStroker5PointC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCosmeticStroker.Point) -> None:
@@ -300,7 +301,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       #  QCosmeticStroker::Point::Point(const QCosmeticStroker::Point &other)
       self._noteCreation(QCosmeticStroker.Point, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN16QCosmeticStroker5PointC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,7 +477,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       """
       #  QCosmeticStroker::PointF::PointF()
       self._noteCreation(QCosmeticStroker.PointF, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN16QCosmeticStroker6PointFC1Ev'))
+          'QtGui', 'ritual_ZN16QCosmeticStroker6PointFC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCosmeticStroker.PointF) -> None:
@@ -497,7 +500,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QCosmeticStroker.PointF, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN16QCosmeticStroker6PointFC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1016,7 +1020,8 @@ class QCosmeticStroker(CuteMixin, metaclass=MetaCute):
     """
     #  QCosmeticStroker::QCosmeticStroker(const QCosmeticStroker &other)
     self._noteCreation(QCosmeticStroker, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QCosmeticStrokerC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QCosmeticStrokerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

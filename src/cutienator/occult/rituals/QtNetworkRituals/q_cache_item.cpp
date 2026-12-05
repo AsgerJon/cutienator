@@ -245,3 +245,87 @@ void ritual_set_10QCacheItem4file(QCacheItem *self, QSaveFile *value) {
 
 #endif  // QT_CONFIG(networkdiskcache)
 #endif  // QT_CONFIG(networkdiskcache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(networkdiskcache)
+#if QT_CONFIG(networkdiskcache)
+
+//  bool QCacheItem::read(QFileDevice *device, bool readData)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10QCacheItem4readEP11QFileDeviceb(
+    QCacheItem *self,
+    QFileDevice *device,
+    bool readData) {
+  return self->read(device, readData);
+}
+
+//  QHash<QIODevice *, QCacheItem *>: QHash<QIODevice *, QCacheItem *>()
+extern "C" Q_DECL_EXPORT
+QHash<QIODevice *, QCacheItem *> *ritual_map_make_QHash_QIODevice_ptr_QCacheItem_ptr() {
+  return new QHash<QIODevice *, QCacheItem *>();
+}
+
+//  QHash<QIODevice *, QCacheItem *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QIODevice_ptr_QCacheItem_ptr(
+    QHash<QIODevice *, QCacheItem *> *self,
+    QIODevice *key,
+    QCacheItem *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QIODevice *, QCacheItem *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QIODevice_ptr_QCacheItem_ptr(
+    const QHash<QIODevice *, QCacheItem *> *self) {
+  return self->size();
+}
+
+//  QHash<QIODevice *, QCacheItem *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_map_key_QHash_QIODevice_ptr_QCacheItem_ptr(
+    const QHash<QIODevice *, QCacheItem *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QIODevice *, QCacheItem *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QCacheItem *ritual_map_value_QHash_QIODevice_ptr_QCacheItem_ptr(
+    const QHash<QIODevice *, QCacheItem *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QIODevice *, QCacheItem *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QIODevice_ptr_QCacheItem_ptr(
+    const QHash<QIODevice *, QCacheItem *> *self,
+    QIODevice *key) {
+  return self->contains(key);
+}
+
+//  QHash<QIODevice *, QCacheItem *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QCacheItem *ritual_map_get_QHash_QIODevice_ptr_QCacheItem_ptr(
+    const QHash<QIODevice *, QCacheItem *> *self,
+    QIODevice *key) {
+  return self->value(key);
+}
+
+//  QHash<QIODevice *, QCacheItem *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QIODevice_ptr_QCacheItem_ptr(
+    QHash<QIODevice *, QCacheItem *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(networkdiskcache)
+#endif  // QT_CONFIG(networkdiskcache)

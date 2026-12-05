@@ -39,6 +39,10 @@
     "ritual_get_20QGeoTiledMapRootNode9wrapRight": ["address", "address"],
     "ritual_set_20QGeoTiledMapRootNode9wrapRight": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoTiledMapRootNode8textures": ["address", "address"],
+    "ritual_set_20QGeoTiledMapRootNode8textures": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -137,7 +137,9 @@ class QQuick3DMorphingAnimation(QObject):
     return Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick25QQuick3DMorphingAnimation2trEPKcS3'
-        '_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        '_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,7 +266,9 @@ class QQuick3DMorphingAnimation(QObject):
     self._noteCreation(QQuick3DMorphingAnimation, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation',
         'ritual_ZN13Qt3DAnimation5Quick25QQuick3DMorphingAnimationC1EP7QObj'
-        'ect', self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

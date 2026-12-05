@@ -312,3 +312,25 @@ QList<Qt3DRender::QRenderState *> *ritual_ZNK10Qt3DRender15QRenderStateSet12rend
     const Qt3DRender::QRenderStateSet *self) {
   return new QList<Qt3DRender::QRenderState *>(self->renderStates());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int Qt3DRender::QRenderStateSet::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10Qt3DRender15QRenderStateSet11qt_metacallEN11QMetaObject4CallEiPPv(
+    Qt3DRender::QRenderStateSet *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  Qt3DRender::QRenderStateSet::~QRenderStateSet()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender15QRenderStateSetD1Ev(
+    Qt3DRender::QRenderStateSet *self) {
+  delete self;
+}

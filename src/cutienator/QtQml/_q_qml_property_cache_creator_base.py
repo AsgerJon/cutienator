@@ -319,7 +319,8 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1'
-              'Ev'))
+              'Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -351,7 +352,9 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN28QQmlPropertyCacheCreatorBase17IncrementalResultC1'
-              'ERKS0_', self._valueOf(other)))
+              'ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,7 +427,8 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN28QQmlPropertyCacheCreatorBase2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   @overload(QV4.CompiledData.CommonType)
@@ -458,7 +462,9 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN28QQmlPropertyCacheCreatorBase23metaTypeForPropertyTypeEN'
-        '3QV412CompiledData10CommonTypeE', type.value)
+        '3QV412CompiledData10CommonTypeE',
+        type.value,
+    )
     if address is None:
       return None
     from ..QtCore import QMetaType
@@ -496,7 +502,9 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN28QQmlPropertyCacheCreatorBase23listTypeForPropertyTypeEN'
-        '3QV412CompiledData10CommonTypeE', type.value)
+        '3QV412CompiledData10CommonTypeE',
+        type.value,
+    )
     if address is None:
       return None
     from ..QtCore import QMetaType
@@ -536,7 +544,9 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     return QV4.CompiledData.CommonType(Rituals.callFrom(
         'QtQml',
         'ritual_ZN28QQmlPropertyCacheCreatorBase23propertyTypeForMetaTypeE9'
-        'QMetaType', CuteMixin._valueOf(metaType)))
+        'QMetaType',
+        CuteMixin._valueOf(metaType),
+    ))
 
   @staticmethod
   @overload(QUrl)
@@ -560,7 +570,9 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN28QQmlPropertyCacheCreatorBase27canCreateClassNameTypeByU'
-        'rlERK4QUrl', CuteMixin._valueOf(url))
+        'rlERK4QUrl',
+        CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(OverrideSemantics.Status)
@@ -590,7 +602,9 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN28QQmlPropertyCacheCreatorBase7explainEN17OverrideSemanti'
-        'cs6StatusE', reason.value)
+        'cs6StatusE',
+        reason.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -658,7 +672,8 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     #  QQmlPropertyCacheCreatorBase::QQmlPropertyCacheCreatorBase()
     self._noteCreation(
         QQmlPropertyCacheCreatorBase, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN28QQmlPropertyCacheCreatorBaseC1Ev'))
+            'QtQml', 'ritual_ZN28QQmlPropertyCacheCreatorBaseC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyCacheCreatorBase) -> None:
@@ -682,7 +697,8 @@ class QQmlPropertyCacheCreatorBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlPropertyCacheCreatorBase, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN28QQmlPropertyCacheCreatorBaseC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

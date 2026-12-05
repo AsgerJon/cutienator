@@ -344,7 +344,8 @@ class QGraphicsAnchorLayout(QGraphicsLayout):
     self._noteCreation(QGraphicsAnchorLayout, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN21QGraphicsAnchorLayoutC1EP19QGraphicsLayoutItem',
-        self._addressOf(parent, 'QGraphicsLayoutItem')))
+        self._addressOf(parent, 'QGraphicsLayoutItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

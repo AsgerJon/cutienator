@@ -147,7 +147,8 @@ class QPdfLinkModel(QAbstractListModel):
     #  QString QPdfLinkModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtPdf', 'ritual_ZN13QPdfLinkModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,7 +396,8 @@ class QPdfLinkModel(QAbstractListModel):
     #  QPdfLinkModel::QPdfLinkModel(QObject *parent)
     self._noteCreation(QPdfLinkModel, lambda: Rituals.callFrom(
         'QtPdf', 'ritual_ZN13QPdfLinkModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

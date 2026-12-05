@@ -391,3 +391,34 @@ void ritual_set_30QParallelAnimationGroupPrivate15lastCurrentTime(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  reads the data member QHash<QAbstractAnimation *, int>
+//      QParallelAnimationGroupPrivate::uncontrolledFinishTime
+extern "C" Q_DECL_EXPORT
+QHash<QAbstractAnimation *, int> *ritual_get_30QParallelAnimationGroupPrivate22uncontrolledFinishTime(
+    QParallelAnimationGroupPrivate *self) {
+  return &self->uncontrolledFinishTime;
+}
+
+//  writes the data member QHash<QAbstractAnimation *, int>
+//      QParallelAnimationGroupPrivate::uncontrolledFinishTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QParallelAnimationGroupPrivate22uncontrolledFinishTime(
+    QParallelAnimationGroupPrivate *self,
+    const QHash<QAbstractAnimation *, int> *value) {
+  self->uncontrolledFinishTime = *value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

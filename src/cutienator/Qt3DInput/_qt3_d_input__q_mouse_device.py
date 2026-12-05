@@ -141,7 +141,8 @@ class QMouseDevice(Qt3DInput.QAbstractPhysicalDevice):
     #      n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput12QMouseDevice2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,7 +404,8 @@ class QMouseDevice(Qt3DInput.QAbstractPhysicalDevice):
     self._noteCreation(QMouseDevice, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput12QMouseDeviceC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

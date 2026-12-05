@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtGui import QRhiShaderResourceBinding
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -213,7 +214,8 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGRhiShaderResourceBindingList, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN32QSSGRhiShaderResourceBindingListC1Ev'))
+            'ritual_ZN32QSSGRhiShaderResourceBindingListC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiShaderResourceBindingList) -> None:
@@ -240,7 +242,8 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
         QSSGRhiShaderResourceBindingList, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN32QSSGRhiShaderResourceBindingListC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -567,3 +570,22 @@ class QSSGRhiShaderResourceBindingList(CuteMixin, metaclass=MetaCute):
         binding, stage.value, self._addressOf(buf), offset, size,
         hasDynamicOffset,
     )
+
+
+#  Qt's 'QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings
+#  *>', which 'QHash[QSSGRhiShaderResourceBindingList,
+#  QRhiShaderResourceBindings]' gives. It is completed here, in the file of
+#  the class whose rituals it has.
+from ..QtGui import QRhiShaderResourceBindings
+QHash.createSpecialization(
+    QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+    put='ritual_map_put_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+    size='ritual_map_size_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+    key='ritual_map_key_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+    value='ritual_map_value_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+    has='ritual_map_has_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+    get='ritual_map_get_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+    drop='ritual_map_drop_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr',
+)

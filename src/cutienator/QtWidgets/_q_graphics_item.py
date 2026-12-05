@@ -16,7 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMap, QSet
+from ..QtCore import Qt, QHash, QList, QMap, QMultiMap, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
@@ -4546,7 +4546,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     #  QGraphicsItem::QGraphicsItem(QGraphicsItem *parent)
     self._noteCreation(QGraphicsItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsItemC1EPS_',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(QGraphicsItemPrivate, THIS)
   @overload(QGraphicsItemPrivate, NoneType)
@@ -4577,7 +4578,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
     #      *parent)
     self._noteCreation(QGraphicsItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QGraphicsItemC1ER20QGraphicsItemPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(dd), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -5690,7 +5692,7 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGraphicsItem *>': the list of QGraphicsItem, which
 #  'QList[QGraphicsItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QGraphicsItem.
-QList.createKind(
+QList.createSpecialization(
     QGraphicsItem, 'address',
     make='ritual_list_make_QGraphicsItem_ptr',
     add='ritual_list_add_QGraphicsItem_ptr',
@@ -5703,7 +5705,7 @@ QList.createKind(
 #  Qt's 'QSet<QGraphicsItem *>': the set of QGraphicsItem, which
 #  'QSet[QGraphicsItem]' gives. It is made here, so that there is one as soon
 #  as there can be a QGraphicsItem.
-QSet.createKind(
+QSet.createSpecialization(
     QGraphicsItem, 'address',
     make='ritual_qset_make_QGraphicsItem_ptr',
     add='ritual_qset_add_QGraphicsItem_ptr',
@@ -5713,10 +5715,57 @@ QSet.createKind(
 )
 
 
-#  Qt's 'QMap<int, QGraphicsItem *>': the QMap from a number to
-#  QGraphicsItem, which 'QMap[int, QGraphicsItem]' gives. It is completed
-#  here, in the file of the class of its values.
-QMap.createKind(
+#  Qt's 'QList<QList<QGraphicsItem *>>': the list of QList<QGraphicsItem *>,
+#  which 'QList[QList[QGraphicsItem]]' gives. It is made here, so that there
+#  is one as soon as there can be a QList<QGraphicsItem *>.
+QList.createSpecialization(
+    QList[QGraphicsItem], 'list',
+    make='ritual_list_make_QList_QGraphicsItem_ptr',
+    add='ritual_list_add_QList_QGraphicsItem_ptr',
+    size='ritual_list_size_QList_QGraphicsItem_ptr',
+    at='ritual_list_at_QList_QGraphicsItem_ptr',
+    drop='ritual_list_drop_QList_QGraphicsItem_ptr',
+)
+
+
+#  Qt's 'QHash<QGraphicsItem *, QPointF>', which 'QHash[QGraphicsItem,
+#  QPointF]' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+from ..QtCore import QPointF
+QHash.createSpecialization(
+    QGraphicsItem, QPointF, 'value',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QGraphicsItem_ptr_QPointF',
+    put='ritual_map_put_QHash_QGraphicsItem_ptr_QPointF',
+    size='ritual_map_size_QHash_QGraphicsItem_ptr_QPointF',
+    key='ritual_map_key_QHash_QGraphicsItem_ptr_QPointF',
+    value='ritual_map_value_QHash_QGraphicsItem_ptr_QPointF',
+    has='ritual_map_has_QHash_QGraphicsItem_ptr_QPointF',
+    get='ritual_map_get_QHash_QGraphicsItem_ptr_QPointF',
+    drop='ritual_map_drop_QHash_QGraphicsItem_ptr_QPointF',
+)
+
+
+#  Qt's 'QMultiMap<QGraphicsItem *, QGraphicsItem *>', which
+#  'QMultiMap[QGraphicsItem, QGraphicsItem]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+QMultiMap.createSpecialization(
+    QGraphicsItem, QGraphicsItem, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+    put='ritual_map_put_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+    size='ritual_map_size_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+    key='ritual_map_key_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+    value='ritual_map_value_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+    has='ritual_map_has_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+    get='ritual_map_get_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+    drop='ritual_map_drop_QMultiMap_QGraphicsItem_ptr_QGraphicsItem_ptr',
+)
+
+
+#  Qt's 'QMap<int, QGraphicsItem *>', which 'QMap[int, QGraphicsItem]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QGraphicsItem, 'address',
     make='ritual_map_make_QMap_int_QGraphicsItem_ptr',
     put='ritual_map_put_QMap_int_QGraphicsItem_ptr',

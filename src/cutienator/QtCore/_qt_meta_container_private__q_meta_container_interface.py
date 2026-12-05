@@ -496,7 +496,8 @@ class QMetaContainerInterface(CuteMixin, metaclass=MetaCute):
     #      QMetaContainerInterface()
     self._noteCreation(QMetaContainerInterface, lambda: Rituals.callFrom(
         'QtCore',
-        'ritual_ZN22QtMetaContainerPrivate23QMetaContainerInterfaceC1Ev'))
+        'ritual_ZN22QtMetaContainerPrivate23QMetaContainerInterfaceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMetaContainerInterface) -> None:
@@ -524,7 +525,8 @@ class QMetaContainerInterface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMetaContainerInterface, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN22QtMetaContainerPrivate23QMetaContainerInterfaceC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

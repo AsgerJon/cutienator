@@ -185,7 +185,8 @@ class QQuickWidget(QWidget):
     #  QString QQuickWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickWidgets', 'ritual_ZN12QQuickWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -628,7 +629,8 @@ class QQuickWidget(QWidget):
     #  QQuickWidget::QQuickWidget(QWidget *parent)
     self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
         'QtQuickWidgets', 'ritual_ZN12QQuickWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQmlEngine, QWidget)
   @overload(QQmlEngine, NoneType)
@@ -659,7 +661,8 @@ class QQuickWidget(QWidget):
     #  QQuickWidget::QQuickWidget(QQmlEngine *engine, QWidget *parent)
     self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
         'QtQuickWidgets', 'ritual_ZN12QQuickWidgetC1EP10QQmlEngineP7QWidget',
-        self._addressOf(engine), self._addressOf(parent)))
+        self._addressOf(engine), self._addressOf(parent),
+    ))
 
   @overload(QUrl)
   @overload(QUrl, QWidget)
@@ -684,7 +687,8 @@ class QQuickWidget(QWidget):
     #  QQuickWidget::QQuickWidget(const QUrl &source, QWidget *parent)
     self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
         'QtQuickWidgets', 'ritual_ZN12QQuickWidgetC1ERK4QUrlP7QWidget',
-        self._valueOf(source), self._addressOf(parent)))
+        self._valueOf(source), self._addressOf(parent),
+    ))
 
   @overload(str, str)
   @overload(str, str, QWidget)
@@ -719,8 +723,9 @@ class QQuickWidget(QWidget):
     #      typeName, QWidget *parent)
     self._noteCreation(QQuickWidget, lambda: Rituals.callFrom(
         'QtQuickWidgets',
-        'ritual_ZN12QQuickWidgetC1E14QAnyStringViewS0_P7QWidget', uri,
-        typeName, self._addressOf(parent)))
+        'ritual_ZN12QQuickWidgetC1E14QAnyStringViewS0_P7QWidget',
+        uri, typeName, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -397,3 +397,21 @@ void ritual_set_23QGeoMapPolylineGeometry9maxCoord_(
     qreal value) {
   self->maxCoord_ = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtPositioning/QtPositioning>
+#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector2d_p.h>
+#include <QtCore/qlist.h>
+
+//  void QGeoMapPolylineGeometry::updateSourcePoints(const QGeoMap &map,
+//      const QList<QDoubleVector2D> &basePath)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QGeoMapPolylineGeometry18updateSourcePointsERK7QGeoMapRK5QListI15QDoubleVector2DE(
+    QGeoMapPolylineGeometry *self,
+    const QGeoMap *map,
+    const QList<QDoubleVector2D> *basePath) {
+  self->updateSourcePoints(*map, *basePath);
+}

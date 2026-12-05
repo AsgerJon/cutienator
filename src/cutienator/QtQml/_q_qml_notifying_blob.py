@@ -213,7 +213,8 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
       #  QQmlNotifyingBlob::Callback::Callback()
       self._noteCreation(
           QQmlNotifyingBlob.Callback, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN17QQmlNotifyingBlob8CallbackC1Ev'))
+              'QtQml', 'ritual_ZN17QQmlNotifyingBlob8CallbackC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlNotifyingBlob.Callback) -> None:
@@ -237,7 +238,8 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlNotifyingBlob.Callback, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN17QQmlNotifyingBlob8CallbackC1ERKS0_',
-              self._valueOf(other, 'QQmlNotifyingBlob::Callback')))
+              self._valueOf(other, 'QQmlNotifyingBlob::Callback'),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,7 +320,7 @@ class QQmlNotifyingBlob(CuteMixin, metaclass=MetaCute):
   #  QQmlNotifyingBlob::Callback, which 'QList[Callback]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  QQmlNotifyingBlob::Callback.
-  QList.createKind(
+  QList.createSpecialization(
       Callback, 'address',
       make='ritual_list_make_QQmlNotifyingBlob__Callback_ptr',
       add='ritual_list_add_QQmlNotifyingBlob__Callback_ptr',

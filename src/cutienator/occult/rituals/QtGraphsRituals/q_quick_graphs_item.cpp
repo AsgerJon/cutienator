@@ -8242,3 +8242,206 @@ QList<QAbstract3DAxis *> *ritual_own_ZNK16QQuickGraphsItem4axesEv(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtQuick/qquickwindow.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  int QQuickGraphsItem::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN16QQuickGraphsItem11qt_metacallEN11QMetaObject4CallEiPPv(
+    QQuickGraphsItem *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QQmlListProperty<QCustom3DItem> QQuickGraphsItem::customItemList()
+extern "C" Q_DECL_EXPORT
+QQmlListProperty<QCustom3DItem> *ritual_ZN16QQuickGraphsItem14customItemListEv(
+    QQuickGraphsItem *self) {
+  return new QQmlListProperty<QCustom3DItem>(self->customItemList());
+}
+
+//  MultiAxis QQuickGraphsItem::getMultiAxis(qsizetype axisIndex,
+//      QAbstract3DAxis *axis)
+extern "C" Q_DECL_EXPORT
+QQuickGraphsItem::MultiAxis *ritual_ZN16QQuickGraphsItem12getMultiAxisExP15QAbstract3DAxis(
+    QQuickGraphsItem *self,
+    qsizetype axisIndex,
+    QAbstract3DAxis *axis) {
+  return new QQuickGraphsItem::MultiAxis(
+      self->getMultiAxis(
+          axisIndex,
+          axis));
+}
+
+//  MultiAxis QQuickGraphsItem::createMultiAxis(qsizetype axisIndex)
+extern "C" Q_DECL_EXPORT
+QQuickGraphsItem::MultiAxis *ritual_ZN16QQuickGraphsItem15createMultiAxisEx(
+    QQuickGraphsItem *self,
+    qsizetype axisIndex) {
+  return new QQuickGraphsItem::MultiAxis(self->createMultiAxis(axisIndex));
+}
+
+//  void QQuickGraphsItem::setAxisHelper(QAbstract3DAxis::AxisOrientation
+//      orientation, QAbstract3DAxis *axis, QAbstract3DAxis **axisPtr)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN16QQuickGraphsItem13setAxisHelperEN15QAbstract3DAxis15AxisOrientationEPS0_PS2_(
+    QQuickGraphsItem *self,
+    QAbstract3DAxis::AxisOrientation orientation,
+    QAbstract3DAxis *axis,
+    QAbstract3DAxis **axisPtr) {
+  self->setAxisHelper(orientation, axis, axisPtr);
+}
+
+//  QVector3D QQuickGraphsItem::calculateLabelRotation(float labelAutoAngle)
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_ZN16QQuickGraphsItem22calculateLabelRotationEf(
+    QQuickGraphsItem *self,
+    float labelAutoAngle) {
+  return new QVector3D(self->calculateLabelRotation(labelAutoAngle));
+}
+
+//  reads the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesX
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsItem::MultiAxis> *ritual_get_16QQuickGraphsItem12m_multiAxesX(
+    QQuickGraphsItem *self) {
+  return &self->m_multiAxesX;
+}
+
+//  writes the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_multiAxesX(
+    QQuickGraphsItem *self,
+    const QList<QQuickGraphsItem::MultiAxis> *value) {
+  self->m_multiAxesX = *value;
+}
+
+//  reads the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesY
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsItem::MultiAxis> *ritual_get_16QQuickGraphsItem12m_multiAxesY(
+    QQuickGraphsItem *self) {
+  return &self->m_multiAxesY;
+}
+
+//  writes the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_multiAxesY(
+    QQuickGraphsItem *self,
+    const QList<QQuickGraphsItem::MultiAxis> *value) {
+  self->m_multiAxesY = *value;
+}
+
+//  reads the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesZ
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsItem::MultiAxis> *ritual_get_16QQuickGraphsItem12m_multiAxesZ(
+    QQuickGraphsItem *self) {
+  return &self->m_multiAxesZ;
+}
+
+//  writes the data member QList<MultiAxis> QQuickGraphsItem::m_multiAxesZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_multiAxesZ(
+    QQuickGraphsItem *self,
+    const QList<QQuickGraphsItem::MultiAxis> *value) {
+  self->m_multiAxesZ = *value;
+}
+
+//  reads the data member QHash<QQuickGraphsItem *, QQuickWindow *>
+//      QQuickGraphsItem::m_graphWindowList
+extern "C" Q_DECL_EXPORT
+QHash<QQuickGraphsItem *, QQuickWindow *> *ritual_get_16QQuickGraphsItem17m_graphWindowList(
+    QQuickGraphsItem *self) {
+  return &self->m_graphWindowList;
+}
+
+//  writes the data member QHash<QQuickGraphsItem *, QQuickWindow *>
+//      QQuickGraphsItem::m_graphWindowList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem17m_graphWindowList(
+    QQuickGraphsItem *self,
+    const QHash<QQuickGraphsItem *, QQuickWindow *> *value) {
+  self->m_graphWindowList = *value;
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: QHash<QQuickGraphsItem *,
+//      QQuickWindow *>()
+extern "C" Q_DECL_EXPORT
+QHash<QQuickGraphsItem *, QQuickWindow *> *ritual_map_make_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr() {
+  return new QHash<QQuickGraphsItem *, QQuickWindow *>();
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr(
+    QHash<QQuickGraphsItem *, QQuickWindow *> *self,
+    QQuickGraphsItem *key,
+    QQuickWindow *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr(
+    const QHash<QQuickGraphsItem *, QQuickWindow *> *self) {
+  return self->size();
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQuickGraphsItem *ritual_map_key_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr(
+    const QHash<QQuickGraphsItem *, QQuickWindow *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_map_value_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr(
+    const QHash<QQuickGraphsItem *, QQuickWindow *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr(
+    const QHash<QQuickGraphsItem *, QQuickWindow *> *self,
+    QQuickGraphsItem *key) {
+  return self->contains(key);
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_map_get_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr(
+    const QHash<QQuickGraphsItem *, QQuickWindow *> *self,
+    QQuickGraphsItem *key) {
+  return self->value(key);
+}
+
+//  QHash<QQuickGraphsItem *, QQuickWindow *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QQuickGraphsItem_ptr_QQuickWindow_ptr(
+    QHash<QQuickGraphsItem *, QQuickWindow *> *self) {
+  delete self;
+}
+
+//  a QQmlListProperty<QCustom3DItem> a ritual of QQuickGraphsItem gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickGraphsItem__QQmlListProperty_QCustom3DItem(
+    QQmlListProperty<QCustom3DItem> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

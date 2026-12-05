@@ -184,7 +184,8 @@ class QSvgStaticStyle(CuteMixin, metaclass=MetaCute):
     """
     #  QSvgStaticStyle::QSvgStaticStyle()
     self._noteCreation(QSvgStaticStyle, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN15QSvgStaticStyleC1Ev'))
+        'QtSvg', 'ritual_ZN15QSvgStaticStyleC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

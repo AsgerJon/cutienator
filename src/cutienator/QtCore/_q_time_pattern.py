@@ -49,15 +49,13 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTimePattern that has a ritual and that Python can
   call so far, 7 names in all: 'timeSupport', 'isValid', 'setLocale',
   'locale', 'serialize', 'fromQtFormat', 'forLocale'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QTimePattern
+  Python, in 2 ways; see '__init__'. The data members of Qt's QTimePattern
   that Python can read are attributes, 2 in all: 'm_fields', 'm_locale'; see
   the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QTimePattern::QTimePattern(const QList<Field> &fs)': names
-    'QList<QTimePattern::Field>', which has no cute class yet.
   - Qt's 'QtTemporalPattern::ParseResult<QTime>
     QTimePattern::parse(QStringView text, QTime defaults) const': gives a
     type Python has no way to take yet.
@@ -108,7 +106,8 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
     #  QTimePattern QTimePattern::fromQtFormat(QStringView format)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN12QTimePattern12fromQtFormatE11QStringView',
-        format)
+        format,
+    )
     return QTimePattern._cuteOwning(address)
 
   @staticmethod
@@ -146,7 +145,8 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN12QTimePattern9forLocaleERK7QLocaleNS0_10FormatTypeE',
-        CuteMixin._valueOf(locale), format.value)
+        CuteMixin._valueOf(locale), format.value,
+    )
     return QTimePattern._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,6 +351,30 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[WAIT['QtTemporalPattern.TemporalField']])
+  def __init__(self, fs: QList[QtTemporalPattern.TemporalField]) -> None:
+    """
+    Notes what was given, for Qt's 'QTimePattern::QTimePattern(const
+    QList<Field> &fs)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimepattern.html#QTimePattern
+
+    Parameters
+    ----------
+
+    fs : QList[QtTemporalPattern.TemporalField]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QTimePattern::QTimePattern(const QList<Field> &fs)
+    self._noteCreation(QTimePattern, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN12QTimePatternC1ERK5QListIN17QtTemporalPattern13TemporalF'
+        'ieldEE',
+        self._valueOf(fs),
+    ))
+
   @overload(THIS)
   def __init__(self, other: QTimePattern) -> None:
     """
@@ -368,7 +392,8 @@ class QTimePattern(CuteMixin, metaclass=MetaCute):
     """
     #  QTimePattern::QTimePattern(const QTimePattern &other)
     self._noteCreation(QTimePattern, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN12QTimePatternC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN12QTimePatternC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

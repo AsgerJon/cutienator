@@ -126,7 +126,8 @@ class QNfcNdefNotifier(QObject):
     #  QString QNfcNdefNotifier::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNfc', 'ritual_ZN16QNfcNdefNotifier2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,7 +202,8 @@ class QNfcNdefNotifier(QObject):
     """
     #  QNfcNdefNotifier::QNfcNdefNotifier()
     self._noteCreation(QNfcNdefNotifier, lambda: Rituals.callFrom(
-        'QtNfc', 'ritual_ZN16QNfcNdefNotifierC1Ev'))
+        'QtNfc', 'ritual_ZN16QNfcNdefNotifierC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

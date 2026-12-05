@@ -115,7 +115,8 @@ class QSensorPluginInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QSensorPluginInterface::QSensorPluginInterface()
     self._noteCreation(QSensorPluginInterface, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN22QSensorPluginInterfaceC1Ev'))
+        'QtSensors', 'ritual_ZN22QSensorPluginInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

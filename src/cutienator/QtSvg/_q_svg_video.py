@@ -145,7 +145,8 @@ class QSvgVideo(QSvgNode):
     """
     #  QSvgVideo::QSvgVideo()
     self._noteCreation(QSvgVideo, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN9QSvgVideoC1Ev'))
+        'QtSvg', 'ritual_ZN9QSvgVideoC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

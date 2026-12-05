@@ -115,7 +115,8 @@ class QtROServerIoDevice(QtROIoDeviceBase):
     #  QString QtROServerIoDevice::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN18QtROServerIoDevice2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,7 +219,8 @@ class QtROServerIoDevice(QtROIoDeviceBase):
     #  QtROServerIoDevice::QtROServerIoDevice(QObject *parent)
     self._noteCreation(QtROServerIoDevice, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN18QtROServerIoDeviceC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

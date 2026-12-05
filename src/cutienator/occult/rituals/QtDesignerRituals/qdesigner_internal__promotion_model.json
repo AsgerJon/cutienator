@@ -43,6 +43,9 @@
     ],
     "ritual_set_18qdesigner_internal14PromotionModel6m_core": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZNK18qdesigner_internal14PromotionModel12indexOfClassERK7QString": [
+      "address", "address", "text"
     ]
   }
 }

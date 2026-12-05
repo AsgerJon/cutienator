@@ -299,7 +299,8 @@ class QQmlValueType(QDynamicMetaObjectData):
     """
     #  QQmlValueType::QQmlValueType()
     self._noteCreation(QQmlValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlValueTypeC1Ev'))
+        'QtQml', 'ritual_ZN13QQmlValueTypeC1Ev',
+    ))
 
   @overload(QMetaType, QMetaObject)
   @overload(QMetaType, NoneType)
@@ -330,8 +331,9 @@ class QQmlValueType(QDynamicMetaObjectData):
     #      *staticMetaObject)
     self._noteCreation(QQmlValueType, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN13QQmlValueTypeC1E9QMetaTypePK11QMetaObject',
-        self._valueOf(type),
-        self._addressOf(staticMetaObject, 'QMetaObject')))
+        self._valueOf(type), self._addressOf(staticMetaObject,
+        'QMetaObject'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlValueType) -> None:
@@ -350,7 +352,8 @@ class QQmlValueType(QDynamicMetaObjectData):
     """
     #  QQmlValueType::QQmlValueType(const QQmlValueType &other)
     self._noteCreation(QQmlValueType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlValueTypeC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN13QQmlValueTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -545,10 +548,10 @@ class QQmlValueType(QDynamicMetaObjectData):
     )
 
 
-#  Qt's 'QHash<int, QQmlValueType *>': the QHash from a number to
-#  QQmlValueType, which 'QHash[int, QQmlValueType]' gives. It is completed
-#  here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QQmlValueType *>', which 'QHash[int, QQmlValueType]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
     int, QQmlValueType, 'address',
     make='ritual_map_make_QHash_int_QQmlValueType_ptr',
     put='ritual_map_put_QHash_int_QQmlValueType_ptr',

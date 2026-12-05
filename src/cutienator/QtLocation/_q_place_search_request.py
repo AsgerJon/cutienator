@@ -538,7 +538,8 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     #      QPlaceSearchRequest &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK19QPlaceSearchRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -569,7 +570,8 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     #      QPlaceSearchRequest &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK19QPlaceSearchRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -596,7 +598,8 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceSearchRequest::QPlaceSearchRequest()
     self._noteCreation(QPlaceSearchRequest, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN19QPlaceSearchRequestC1Ev'))
+        'QtLocation', 'ritual_ZN19QPlaceSearchRequestC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceSearchRequest) -> None:
@@ -619,7 +622,8 @@ class QPlaceSearchRequest(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPlaceSearchRequest, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN19QPlaceSearchRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

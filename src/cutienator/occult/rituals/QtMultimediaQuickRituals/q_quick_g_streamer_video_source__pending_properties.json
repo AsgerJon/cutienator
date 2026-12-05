@@ -13,6 +13,9 @@
     ],
     "ritual_set_26QQuickGStreamerVideoSource17PendingProperties6active": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN26QQuickGStreamerVideoSource17PendingPropertiesD1Ev": [
+      "nothing", "address"
     ]
   }
 }

@@ -41,6 +41,13 @@
     ],
     "ritual_set_12QWaveDecoder10WAVEHeader13bitsPerSample": [
       "nothing", "address", "unsigned short"
+    ],
+    "ritual_ZN12QWaveDecoder10WAVEHeaderD1Ev": ["nothing", "address"],
+    "ritual_get_12QWaveDecoder10WAVEHeader10descriptor": [
+      "address", "address"
+    ],
+    "ritual_set_12QWaveDecoder10WAVEHeader10descriptor": [
+      "nothing", "address", "address"
     ]
   }
 }

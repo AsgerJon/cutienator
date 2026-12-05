@@ -257,7 +257,8 @@ class QQuickStyledTextImgTag(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickStyledTextImgTag::QQuickStyledTextImgTag()
     self._noteCreation(QQuickStyledTextImgTag, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickStyledTextImgTagC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickStyledTextImgTagC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,7 +285,7 @@ class QQuickStyledTextImgTag(CuteMixin, metaclass=MetaCute):
 #  QQuickStyledTextImgTag, which 'QList[QQuickStyledTextImgTag]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QQuickStyledTextImgTag.
-QList.createKind(
+QList.createSpecialization(
     QQuickStyledTextImgTag, 'address',
     make='ritual_list_make_QQuickStyledTextImgTag_ptr',
     add='ritual_list_add_QQuickStyledTextImgTag_ptr',

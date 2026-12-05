@@ -316,7 +316,8 @@ class ImportClause(QQmlJS.AST.Node):
     #      importedDefaultBinding)
     self._noteCreation(ImportClause, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST12ImportClauseC1E11QStringView',
-        self._addressOf(pool), importedDefaultBinding))
+        self._addressOf(pool), importedDefaultBinding,
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.NameSpaceImport'])
   @overload(WAIT['QQmlJS.MemoryPool'], NoneType)
@@ -351,7 +352,8 @@ class ImportClause(QQmlJS.AST.Node):
     self._noteCreation(ImportClause, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12ImportClauseC1EPNS0_15NameSpaceImportE',
-        self._addressOf(pool), self._addressOf(nameSpaceImport)))
+        self._addressOf(pool), self._addressOf(nameSpaceImport),
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.NamedImports'])
   @overload(NoneType, WAIT['QQmlJS.AST.NamedImports'])
@@ -382,7 +384,8 @@ class ImportClause(QQmlJS.AST.Node):
     #  QQmlJS::AST::ImportClause::ImportClause(NamedImports *namedImports)
     self._noteCreation(ImportClause, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST12ImportClauseC1EPNS0_12NamedImportsE',
-        self._addressOf(pool), self._addressOf(namedImports)))
+        self._addressOf(pool), self._addressOf(namedImports),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], str, WAIT['QQmlJS.AST.NameSpaceImport'],
@@ -424,8 +427,10 @@ class ImportClause(QQmlJS.AST.Node):
     self._noteCreation(ImportClause, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12ImportClauseC1E11QStringViewPNS0_15NameSpace'
-        'ImportE', self._addressOf(pool), importedDefaultBinding,
-        self._addressOf(nameSpaceImport)))
+        'ImportE',
+        self._addressOf(pool), importedDefaultBinding,
+        self._addressOf(nameSpaceImport),
+    ))
 
   @overload(WAIT['QQmlJS.MemoryPool'], str, WAIT['QQmlJS.AST.NamedImports'])
   @overload(NoneType, str, WAIT['QQmlJS.AST.NamedImports'])
@@ -463,8 +468,10 @@ class ImportClause(QQmlJS.AST.Node):
     self._noteCreation(ImportClause, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12ImportClauseC1E11QStringViewPNS0_12NamedImpo'
-        'rtsE', self._addressOf(pool), importedDefaultBinding,
-        self._addressOf(namedImports)))
+        'rtsE',
+        self._addressOf(pool), importedDefaultBinding,
+        self._addressOf(namedImports),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

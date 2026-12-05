@@ -531,9 +531,10 @@ class QDBusAbstractInterfacePrivate(QObjectPrivate):
     self._noteCreation(
         QDBusAbstractInterfacePrivate, lambda: Rituals.callFrom(
             'QtDBus',
-            'ritual_ZN29QDBusAbstractInterfacePrivateC1ERK7QStringS2_S2_RK15'
-            'QDB' 'usConnectionb', serv, p, iface, self._valueOf(con),
-            dynamic))
+            'ritual_ZN29QDBusAbstractInterfacePrivateC1ERK7QStringS2_S2_RK1'
+            '5QDBusConnectionb',
+            serv, p, iface, self._valueOf(con), dynamic,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

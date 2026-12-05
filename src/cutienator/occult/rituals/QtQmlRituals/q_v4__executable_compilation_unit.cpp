@@ -593,3 +593,19 @@ void ritual_set_3QV425ExecutableCompilationUnit15m_valueOrModule(
     const QV4::Value *value) {
   self->m_valueOrModule = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  IdentifierHash
+//      QV4::ExecutableCompilationUnit::namedObjectsPerComponent(int
+//      componentObjectIndex)
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierHash *ritual_ZN3QV425ExecutableCompilationUnit24namedObjectsPerComponentEi(
+    QV4::ExecutableCompilationUnit *self,
+    int componentObjectIndex) {
+  return new QV4::IdentifierHash(
+      self->namedObjectsPerComponent(
+          componentObjectIndex));
+}

@@ -175,7 +175,8 @@ class QOpenGLVersionStatus(CuteMixin, metaclass=MetaCute):
     #      QOpenGLVersionStatus &rhs)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZeqRK20QOpenGLVersionStatusS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -206,7 +207,8 @@ class QOpenGLVersionStatus(CuteMixin, metaclass=MetaCute):
     #      QOpenGLVersionStatus &rhs)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZneRK20QOpenGLVersionStatusS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -233,7 +235,8 @@ class QOpenGLVersionStatus(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLVersionStatus::QOpenGLVersionStatus()
     self._noteCreation(QOpenGLVersionStatus, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN20QOpenGLVersionStatusC1Ev'))
+        'QtOpenGL', 'ritual_ZN20QOpenGLVersionStatusC1Ev',
+    ))
 
   @overload(int, int, OpenGLStatus)
   def __init__(
@@ -267,7 +270,8 @@ class QOpenGLVersionStatus(CuteMixin, metaclass=MetaCute):
     #      minorVersion, QOpenGLVersionStatus::OpenGLStatus functionStatus)
     self._noteCreation(QOpenGLVersionStatus, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN20QOpenGLVersionStatusC1EiiNS_12OpenGLStatusE',
-        majorVersion, minorVersion, functionStatus.value))
+        majorVersion, minorVersion, functionStatus.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionStatus) -> None:
@@ -290,7 +294,8 @@ class QOpenGLVersionStatus(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpenGLVersionStatus, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN20QOpenGLVersionStatusC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

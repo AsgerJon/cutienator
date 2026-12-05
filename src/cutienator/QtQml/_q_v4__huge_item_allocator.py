@@ -255,7 +255,8 @@ class HugeItemAllocator(CuteMixin, metaclass=MetaCute):
       #  QV4::HugeItemAllocator::HugeChunk::HugeChunk()
       self._noteCreation(
           HugeItemAllocator.HugeChunk, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN3QV417HugeItemAllocator9HugeChunkC1Ev'))
+              'QtQml', 'ritual_ZN3QV417HugeItemAllocator9HugeChunkC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: HugeItemAllocator.HugeChunk) -> None:
@@ -280,7 +281,8 @@ class HugeItemAllocator(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           HugeItemAllocator.HugeChunk, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN3QV417HugeItemAllocator9HugeChunkC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -420,7 +422,8 @@ class HugeItemAllocator(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(HugeItemAllocator, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV417HugeItemAllocatorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -82,6 +82,18 @@
     ],
     "ritual_ZN36QDeclarativePolygonMapItemPrivateCPUC1ER26QDeclarativePolygonMapItem": [
       "address", "address"
+    ],
+    "ritual_ZN36QDeclarativePolygonMapItemPrivateCPU15regenerateCacheEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN36QDeclarativePolygonMapItemPrivateCPU11updateCacheEv": [
+      "nothing", "address"
+    ],
+    "ritual_get_36QDeclarativePolygonMapItemPrivateCPU18m_geopathProjected": [
+      "address", "address"
+    ],
+    "ritual_set_36QDeclarativePolygonMapItemPrivateCPU18m_geopathProjected": [
+      "nothing", "address", "address"
     ]
   }
 }

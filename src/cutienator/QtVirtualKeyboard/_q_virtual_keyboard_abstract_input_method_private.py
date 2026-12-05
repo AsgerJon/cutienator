@@ -163,7 +163,8 @@ class QVirtualKeyboardAbstractInputMethodPrivate(QObjectPrivate):
     self._noteCreation(
         QVirtualKeyboardAbstractInputMethodPrivate, lambda: Rituals.callFrom(
             'QtVirtualKeyboard',
-            'ritual_ZN42QVirtualKeyboardAbstractInputMethodPrivateC1Ev'))
+            'ritual_ZN42QVirtualKeyboardAbstractInputMethodPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,8 +127,9 @@ class QKeyMapper(QObject):
     """
     #  QString QKeyMapper::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QKeyMapper2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN10QKeyMapper2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QKeyMapper]:
@@ -174,7 +175,8 @@ class QKeyMapper(QObject):
     #  QList<QKeyCombination> QKeyMapper::possibleKeys(const QKeyEvent *e)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN10QKeyMapper12possibleKeysEPK9QKeyEvent',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     from ..QtCore import QKeyCombination
     return QList[QKeyCombination]._cuteOwning(address)
 
@@ -283,7 +285,8 @@ class QKeyMapper(QObject):
     """
     #  QKeyMapper::QKeyMapper()
     self._noteCreation(QKeyMapper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QKeyMapperC1Ev'))
+        'QtGui', 'ritual_ZN10QKeyMapperC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

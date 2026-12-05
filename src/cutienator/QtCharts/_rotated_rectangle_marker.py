@@ -107,8 +107,9 @@ class RotatedRectangleMarker(CuteMixin, metaclass=MetaCute):
     #  QPolygonF RotatedRectangleMarker::polygon(qreal x, qreal y, qreal w,
     #      qreal h)
     address = Rituals.callFrom(
-        'QtCharts', 'ritual_ZN22RotatedRectangleMarker7polygonEdddd', x, y,
-        w, h)
+        'QtCharts', 'ritual_ZN22RotatedRectangleMarker7polygonEdddd',
+        x, y, w, h,
+    )
     from ..QtGui import QPolygonF
     return QPolygonF._cuteOwning(address)
 
@@ -189,8 +190,9 @@ class RotatedRectangleMarker(CuteMixin, metaclass=MetaCute):
     #      w, qreal h, ScatterChartItem *parent)
     self._noteCreation(RotatedRectangleMarker, lambda: Rituals.callFrom(
         'QtCharts',
-        'ritual_ZN22RotatedRectangleMarkerC1EddddP16ScatterChartItem', x, y,
-        w, h, self._addressOf(parent)))
+        'ritual_ZN22RotatedRectangleMarkerC1EddddP16ScatterChartItem',
+        x, y, w, h, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

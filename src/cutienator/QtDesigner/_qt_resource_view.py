@@ -150,7 +150,8 @@ class QtResourceView(QWidget):
     #  QString QtResourceView::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN14QtResourceView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(ResourceType, str)
@@ -181,7 +182,9 @@ class QtResourceView(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN14QtResourceView14encodeMimeDataENS_12ResourceTypeERK7QSt'
-        'ring', resourceType.value, path)
+        'ring',
+        resourceType.value, path,
+    )
 
   @staticmethod
   @overload(QMimeData)
@@ -230,8 +233,9 @@ class QtResourceView(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN14QtResourceView14decodeMimeDataEPK9QMimeDataPNS_12Resour'
-        'ceTypeEP7QString', CuteMixin._addressOf(md), t,
-        CuteMixin._addressOf(file))
+        'ceTypeEP7QString',
+        CuteMixin._addressOf(md), t, CuteMixin._addressOf(file),
+    )
 
   @staticmethod
   @overload(str)
@@ -272,7 +276,9 @@ class QtResourceView(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN14QtResourceView14decodeMimeDataERK7QStringPNS_12Resource'
-        'TypeEPS0_', text, t, CuteMixin._addressOf(file))
+        'TypeEPS0_',
+        text, t, CuteMixin._addressOf(file),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,7 +526,9 @@ class QtResourceView(QWidget):
     self._noteCreation(QtResourceView, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN14QtResourceViewC1EP28QDesignerFormEditorInterfaceP7QWidg'
-        'et', self._addressOf(core), self._addressOf(parent)))
+        'et',
+        self._addressOf(core), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

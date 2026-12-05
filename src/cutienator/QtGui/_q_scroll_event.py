@@ -328,7 +328,8 @@ class QScrollEvent(QEvent):
     """
     #  QScrollEvent::QScrollEvent(const QScrollEvent &a0)
     self._noteCreation(QScrollEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QScrollEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN12QScrollEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QPointF, QPointF, ScrollState)
   def __init__(
@@ -362,8 +363,9 @@ class QScrollEvent(QEvent):
     #      &overshoot, ScrollState scrollState)
     self._noteCreation(QScrollEvent, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QScrollEventC1ERK7QPointFS2_NS_11ScrollStateE',
-        self._valueOf(contentPos, 'QPointF'),
-        self._valueOf(overshoot, 'QPointF'), scrollState.value))
+        self._valueOf(contentPos, 'QPointF'), self._valueOf(overshoot,
+        'QPointF'), scrollState.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

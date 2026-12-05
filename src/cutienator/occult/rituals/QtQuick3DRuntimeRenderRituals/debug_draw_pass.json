@@ -9,6 +9,9 @@
     "ritual_ZN13DebugDrawPass13resetForFrameEv": ["nothing", "address"],
     "ritual_ZN13DebugDrawPassD1Ev": ["nothing", "address"],
     "ritual_get_13DebugDrawPass2ps": ["address", "address"],
-    "ritual_set_13DebugDrawPass2ps": ["nothing", "address", "address"]
+    "ritual_set_13DebugDrawPass2ps": ["nothing", "address", "address"],
+    "ritual_ZN13DebugDrawPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

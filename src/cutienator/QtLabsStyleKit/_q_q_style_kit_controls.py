@@ -20,7 +20,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -81,8 +81,8 @@ class QQStyleKitControls(QObject):
   'menuItemChanged', 'menuSeparatorChanged', 'classBegin',
   'componentComplete'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQStyleKitControls that Python can read are attributes, 1 in all: 'm_data';
-  see the section 'NAMESPACE'.
+  QQStyleKitControls that Python can read are attributes, 2 in all: 'm_data',
+  'm_controls'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,6 +187,7 @@ class QQStyleKitControls(QObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_data = Field()
+  m_controls = Field()
 
   #  Virtual Variables
 
@@ -205,6 +206,22 @@ class QQStyleKitControls(QObject):
     #  reads the data member QList<QObject *> QQStyleKitControls::m_data
     address = self.uglySide.call('ritual_get_18QQStyleKitControls6m_data')
     return QList[QObject]._cuteInside(address, self)
+
+  @m_controls.GET
+  def _getM_controls(self) -> QHash['quint32', QQStyleKitControl]:
+    """
+    Reads Qt's data member 'QHash<QQStyleKitExtendableControlType,
+    QQStyleKitControl *> QQStyleKitControls::m_controls' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQStyleKitControls. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QQStyleKitExtendableControlType,
+    #      QQStyleKitControl *> QQStyleKitControls::m_controls
+    address = self.uglySide.call(
+        'ritual_get_18QQStyleKitControls10m_controls',
+    )
+    from . import QQStyleKitControl
+    return QHash['quint32', QQStyleKitControl]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -290,6 +307,28 @@ class QQStyleKitControls(QObject):
     #  writes the data member QList<QObject *> QQStyleKitControls::m_data
     self.uglySide.call(
         'ritual_set_18QQStyleKitControls6m_data', self._valueOf(value),
+    )
+
+  @m_controls.SET
+  def _setM_controls(
+      self,
+      value: QHash['quint32', QQStyleKitControl],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQStyleKitExtendableControlType,
+    QQStyleKitControl *> QQStyleKitControls::m_controls'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitControl
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint32', QQStyleKitControl](value)
+    if not isinstance(value, QHash['quint32', QQStyleKitControl]):
+      raise TypeException(
+          'm_controls', value, QHash['quint32', QQStyleKitControl])
+    #  writes the data member QHash<QQStyleKitExtendableControlType,
+    #      QQStyleKitControl *> QQStyleKitControls::m_controls
+    self.uglySide.call(
+        'ritual_set_18QQStyleKitControls10m_controls', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

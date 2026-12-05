@@ -306,7 +306,8 @@ class DomSpacer(CuteMixin, metaclass=MetaCute):
     """
     #  DomSpacer::DomSpacer()
     self._noteCreation(DomSpacer, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN9DomSpacerC1Ev'))
+        'QtDesigner', 'ritual_ZN9DomSpacerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

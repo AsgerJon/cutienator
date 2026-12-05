@@ -134,6 +134,24 @@
     ],
     "ritual_set_22QAbstractOAuth2Private13tokenLifetime": [
       "nothing", "address", "long long"
+    ],
+    "ritual_get_22QAbstractOAuth2Private20requestedScopeTokens": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private20requestedScopeTokens": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractOAuth2Private18grantedScopeTokens": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private18grantedScopeTokens": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractOAuth2Private16sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private16sslConfiguration": [
+      "nothing", "address", "address"
     ]
   }
 }

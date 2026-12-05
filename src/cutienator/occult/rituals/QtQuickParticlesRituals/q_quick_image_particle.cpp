@@ -2271,3 +2271,22 @@ void ritual_set_19QQuickImageParticle16m_previousActive(
     bool value) {
   self->m_previousActive = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QHash<int, int> QQuickImageParticle::m_idxStarts
+extern "C" Q_DECL_EXPORT
+QHash<int, int> *ritual_get_19QQuickImageParticle11m_idxStarts(
+    QQuickImageParticle *self) {
+  return &self->m_idxStarts;
+}
+
+//  writes the data member QHash<int, int> QQuickImageParticle::m_idxStarts
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickImageParticle11m_idxStarts(
+    QQuickImageParticle *self,
+    const QHash<int, int> *value) {
+  self->m_idxStarts = *value;
+}

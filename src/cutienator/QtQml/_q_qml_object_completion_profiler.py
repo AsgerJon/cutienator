@@ -202,7 +202,8 @@ class QQmlObjectCompletionProfiler(CuteMixin, metaclass=MetaCute):
         QQmlObjectCompletionProfiler, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN28QQmlObjectCompletionProfilerC1EP15QQmlVmeProfiler',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlObjectCompletionProfiler) -> None:
@@ -226,7 +227,8 @@ class QQmlObjectCompletionProfiler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlObjectCompletionProfiler, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN28QQmlObjectCompletionProfilerC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

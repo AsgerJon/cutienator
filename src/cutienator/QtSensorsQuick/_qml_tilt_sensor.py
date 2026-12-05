@@ -127,7 +127,8 @@ class QmlTiltSensor(QmlSensor):
     #  QString QmlTiltSensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN13QmlTiltSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,7 +281,8 @@ class QmlTiltSensor(QmlSensor):
     #  QmlTiltSensor::QmlTiltSensor(QObject *parent)
     self._noteCreation(QmlTiltSensor, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN13QmlTiltSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

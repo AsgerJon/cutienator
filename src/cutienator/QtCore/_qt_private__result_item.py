@@ -190,7 +190,8 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ResultItem::ResultItem()
     self._noteCreation(ResultItem, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate10ResultItemC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate10ResultItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ResultItem) -> None:
@@ -211,7 +212,8 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ResultItem::ResultItem(const QtPrivate::ResultItem &other)
     self._noteCreation(ResultItem, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate10ResultItemC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(object, int)
   def __init__(self, _result: object, _count: int) -> None:
@@ -237,8 +239,9 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ResultItem::ResultItem(const void *_result, int _count)
     _result = self._memoryOf(_result, None, False)
     self._noteCreation(ResultItem, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate10ResultItemC1EPKvi', _result[0],
-        _count))
+        'QtCore', 'ritual_ZN9QtPrivate10ResultItemC1EPKvi',
+        _result[0], _count,
+    ))
 
   @overload(object)
   def __init__(self, _result: object) -> None:
@@ -261,7 +264,8 @@ class ResultItem(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ResultItem::ResultItem(const void *_result)
     _result = self._memoryOf(_result, None, False)
     self._noteCreation(ResultItem, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate10ResultItemC1EPKv', _result[0]))
+        'QtCore', 'ritual_ZN9QtPrivate10ResultItemC1EPKv', _result[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

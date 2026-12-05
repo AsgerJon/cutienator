@@ -347,7 +347,8 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN31QSSGShaderCustomMaterialAdapter24CustomShaderPrep'
-              'WorkDataC1Ev'))
+              'WorkDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -381,7 +382,9 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN31QSSGShaderCustomMaterialAdapter24CustomShaderPrep'
-              'WorkDataC1ERKS0_', self._valueOf(other)))
+              'WorkDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,7 +471,8 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
         'erEPNS_24CustomShaderPrepWorkDataEPSt4pairI10QByteArray24QSSGCusto'
         'mShaderMetaDataERKS3_N15QSSGShaderCache10ShaderTypeEb',
         CuteMixin._addressOf(workData), codeAndMetaData,
-        CuteMixin._valueOf(shaderCode), type.value, multiViewCompatible)
+        CuteMixin._valueOf(shaderCode), type.value, multiViewCompatible,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -617,8 +621,10 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
     self._noteCreation(
         QSSGShaderCustomMaterialAdapter, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERK24QSSGRenderCust'
-            'omM' 'aterial', self._addressOf(material)))
+            'ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERK24QSSGRenderCus'
+            'tomMaterial',
+            self._addressOf(material),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderCustomMaterialAdapter) -> None:
@@ -644,7 +650,8 @@ class QSSGShaderCustomMaterialAdapter(QSSGShaderMaterialAdapter):
         QSSGShaderCustomMaterialAdapter, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

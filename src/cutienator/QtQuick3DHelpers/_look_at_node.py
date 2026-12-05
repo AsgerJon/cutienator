@@ -124,7 +124,8 @@ class LookAtNode(CuteMixin, metaclass=MetaCute):
     #  QString LookAtNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DHelpers', 'ritual_ZN10LookAtNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,7 +268,8 @@ class LookAtNode(CuteMixin, metaclass=MetaCute):
     """
     #  LookAtNode::LookAtNode()
     self._noteCreation(LookAtNode, lambda: Rituals.callFrom(
-        'QtQuick3DHelpers', 'ritual_ZN10LookAtNodeC1Ev'))
+        'QtQuick3DHelpers', 'ritual_ZN10LookAtNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

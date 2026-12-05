@@ -548,3 +548,32 @@ void ritual_set_12PieAnimation16m_animationCurve(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  reads the data member QHash<PieSliceItem *, PieSliceAnimation *>
+//      PieAnimation::m_animations
+extern "C" Q_DECL_EXPORT
+QHash<PieSliceItem *, PieSliceAnimation *> *ritual_get_12PieAnimation12m_animations(
+    PieAnimation *self) {
+  return &self->m_animations;
+}
+
+//  writes the data member QHash<PieSliceItem *, PieSliceAnimation *>
+//      PieAnimation::m_animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_12PieAnimation12m_animations(
+    PieAnimation *self,
+    const QHash<PieSliceItem *, PieSliceAnimation *> *value) {
+  self->m_animations = *value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

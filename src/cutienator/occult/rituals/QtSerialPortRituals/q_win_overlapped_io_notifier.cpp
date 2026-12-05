@@ -990,3 +990,113 @@ const QMetaObject *ritual_method_list_QWinOverlappedIoNotifier() {
 }
 
 #endif  // defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qdeadlinetimer.h>
+
+#if defined(Q_OS_WIN)
+
+//  void *QWinOverlappedIoNotifier::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN24QWinOverlappedIoNotifier11qt_metacastEPKc(
+    QWinOverlappedIoNotifier *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QWinOverlappedIoNotifier::qt_metacall(QMetaObject::Call a0, int a1,
+//      void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN24QWinOverlappedIoNotifier11qt_metacallEN11QMetaObject4CallEiPPv(
+    QWinOverlappedIoNotifier *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QWinOverlappedIoNotifierPrivate *QWinOverlappedIoNotifier::d_func()
+extern "C" Q_DECL_EXPORT
+QWinOverlappedIoNotifierPrivate *ritual_ZN24QWinOverlappedIoNotifier6d_funcEv(
+    QWinOverlappedIoNotifier *self) {
+  return self->d_func();
+}
+
+//  const QWinOverlappedIoNotifierPrivate *QWinOverlappedIoNotifier::d_func()
+//      const
+extern "C" Q_DECL_EXPORT
+const QWinOverlappedIoNotifierPrivate *ritual_ZNK24QWinOverlappedIoNotifier6d_funcEv(
+    const QWinOverlappedIoNotifier *self) {
+  return self->d_func();
+}
+
+//  void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QWinOverlappedIoNotifier9setHandleEPv(
+    QWinOverlappedIoNotifier *self,
+    Qt::HANDLE h) {
+  self->setHandle(h);
+}
+
+//  Qt::HANDLE QWinOverlappedIoNotifier::handle() const
+extern "C" Q_DECL_EXPORT
+Qt::HANDLE ritual_ZNK24QWinOverlappedIoNotifier6handleEv(
+    const QWinOverlappedIoNotifier *self) {
+  return self->handle();
+}
+
+//  OVERLAPPED *QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer
+//      deadline)
+extern "C" Q_DECL_EXPORT
+OVERLAPPED *ritual_ZN24QWinOverlappedIoNotifier18waitForAnyNotifiedE14QDeadlineTimer(
+    QWinOverlappedIoNotifier *self,
+    const QDeadlineTimer *deadline) {
+  return self->waitForAnyNotified(*deadline);
+}
+
+//  bool QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer deadline,
+//      OVERLAPPED *overlapped)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN24QWinOverlappedIoNotifier15waitForNotifiedE14QDeadlineTimerP11_OVERLAPPED(
+    QWinOverlappedIoNotifier *self,
+    const QDeadlineTimer *deadline,
+    OVERLAPPED *overlapped) {
+  return self->waitForNotified(*deadline, overlapped);
+}
+
+//  void QWinOverlappedIoNotifier::notified(quint32 numberOfBytes, quint32
+//      errorCode, OVERLAPPED *overlapped)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN24QWinOverlappedIoNotifier8notifiedEjjP11_OVERLAPPED(
+    QWinOverlappedIoNotifier *self,
+    quint32 numberOfBytes,
+    quint32 errorCode,
+    OVERLAPPED *overlapped) {
+  const QObject *object = self;
+  const QMetaObject *meta = object->metaObject();
+  for (const QMetaObject *up = meta; up; up = up->superClass()) {
+    if (!qstrcmp(up->className(), "QWinOverlappedIoNotifier")) {
+      meta = up;
+      break;
+    }
+  }
+  const int index = meta->indexOfMethod(
+      QMetaObject::normalizedSignature(
+          "notified(quint32,quint32,OVERLAPPED *)").constData());
+  if (index < 0)
+    qFatal("cutienator: the meta-object of %s has no %s",
+           meta->className(), "notified(quint32,quint32,OVERLAPPED *)");
+  void *arguments[] = {
+      nullptr,
+      const_cast<void *>(static_cast<const void *>(&numberOfBytes)),
+      const_cast<void *>(static_cast<const void *>(&errorCode)),
+      const_cast<void *>(static_cast<const void *>(&overlapped)),
+  };
+  static_cast<QObject *>(self)->qt_metacall(
+      QMetaObject::InvokeMetaMethod, index, arguments);
+}
+
+#endif  // defined(Q_OS_WIN)

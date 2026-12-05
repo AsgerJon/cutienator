@@ -329,7 +329,8 @@ class Property(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Property::Property()
     self._noteCreation(Property, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48PropertyC1Ev'))
+        'QtQml', 'ritual_ZN3QV48PropertyC1Ev',
+    ))
 
   @overload(WAIT['QV4.Heap.FunctionObject'], WAIT['QV4.Heap.FunctionObject'])
   @overload(WAIT['QV4.Heap.FunctionObject'], NoneType)
@@ -362,7 +363,8 @@ class Property(CuteMixin, metaclass=MetaCute):
     #      Heap::FunctionObject *setter)
     self._noteCreation(Property, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48PropertyC1EPNS_4Heap14FunctionObjectES3_',
-        self._addressOf(getter), self._addressOf(setter)))
+        self._addressOf(getter), self._addressOf(setter),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -225,7 +225,8 @@ class QDesignerDynamicPropertySheetExtension(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QDesignerDynamicPropertySheetExtension, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN38QDesignerDynamicPropertySheetExtensionC1Ev'))
+            'ritual_ZN38QDesignerDynamicPropertySheetExtensionC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

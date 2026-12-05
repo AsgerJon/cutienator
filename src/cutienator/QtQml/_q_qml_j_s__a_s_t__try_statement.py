@@ -366,8 +366,10 @@ class TryStatement(QQmlJS.AST.Statement):
     self._noteCreation(TryStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12TryStatementC1EPNS0_9StatementEPNS0_5CatchEP'
-        'NS0_7FinallyE', self._addressOf(pool), self._addressOf(stmt),
-        self._addressOf(c), self._addressOf(f)))
+        'NS0_7FinallyE',
+        self._addressOf(pool), self._addressOf(stmt), self._addressOf(c),
+        self._addressOf(f),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement,
@@ -413,8 +415,9 @@ class TryStatement(QQmlJS.AST.Statement):
     self._noteCreation(TryStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12TryStatementC1EPNS0_9StatementEPNS0_7Finally'
-        'E', self._addressOf(pool), self._addressOf(stmt),
-        self._addressOf(f)))
+        'E',
+        self._addressOf(pool), self._addressOf(stmt), self._addressOf(f),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], QQmlJS.AST.Statement,
@@ -456,7 +459,8 @@ class TryStatement(QQmlJS.AST.Statement):
     self._noteCreation(TryStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST12TryStatementC1EPNS0_9StatementEPNS0_5CatchE',
-        self._addressOf(pool), self._addressOf(stmt), self._addressOf(c)))
+        self._addressOf(pool), self._addressOf(stmt), self._addressOf(c),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

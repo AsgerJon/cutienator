@@ -126,8 +126,10 @@ class QGeoCoordinatePrivate(QSharedData):
     Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN21QGeoCoordinatePrivate20atDistanceAndAzimuthERK14QGeoCoo'
-        'rdinateddPdS3_', CuteMixin._valueOf(coord), distance, azimuth,
-        ctypes.addressof(lon), ctypes.addressof(lat))
+        'rdinateddPdS3_',
+        CuteMixin._valueOf(coord), distance, azimuth, ctypes.addressof(lon),
+        ctypes.addressof(lat),
+    )
     return lon.value, lat.value
 
   @staticmethod
@@ -159,7 +161,8 @@ class QGeoCoordinatePrivate(QSharedData):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN21QGeoCoordinatePrivate3getEPK14QGeoCoordinate',
-        CuteMixin._addressOf(c))
+        CuteMixin._addressOf(c),
+    )
     return QGeoCoordinatePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,7 +295,8 @@ class QGeoCoordinatePrivate(QSharedData):
     """
     #  QGeoCoordinatePrivate::QGeoCoordinatePrivate()
     self._noteCreation(QGeoCoordinatePrivate, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN21QGeoCoordinatePrivateC1Ev'))
+        'QtPositioning', 'ritual_ZN21QGeoCoordinatePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoCoordinatePrivate) -> None:
@@ -315,7 +319,8 @@ class QGeoCoordinatePrivate(QSharedData):
     #      QGeoCoordinatePrivate &other)
     self._noteCreation(QGeoCoordinatePrivate, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN21QGeoCoordinatePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

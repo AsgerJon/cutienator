@@ -148,7 +148,8 @@ class QQuickControlForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickControlForeign::QQuickControlForeign()
     self._noteCreation(QQuickControlForeign, lambda: Rituals.callFrom(
-        'QtQuickDialogs2QuickImpl', 'ritual_ZN20QQuickControlForeignC1Ev'))
+        'QtQuickDialogs2QuickImpl', 'ritual_ZN20QQuickControlForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickControlForeign) -> None:
@@ -171,7 +172,8 @@ class QQuickControlForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickControlForeign, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl', 'ritual_ZN20QQuickControlForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

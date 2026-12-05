@@ -84,3 +84,32 @@ void ritual_set_18QSvgOffsetProperty10rotateType(
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qpainterpath.h>
+
+#if QT_CONFIG(cssparser)
+
+//  reads the data member std::optional<QPainterPath>
+//      QSvgOffsetProperty::path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_18QSvgOffsetProperty4path(
+    QSvgOffsetProperty *self) {
+  return [](std::optional<QPainterPath> given) -> QPainterPath * {
+    return given ? new QPainterPath(std::move(*given)) : nullptr;
+  }(self->path);
+}
+
+//  writes the data member std::optional<QPainterPath>
+//      QSvgOffsetProperty::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgOffsetProperty4path(
+    QSvgOffsetProperty *self,
+    const QPainterPath *value) {
+  self->path = value ? std::optional<QPainterPath>(*value) : std::optional<QPainterPath>();
+}
+
+#endif  // QT_CONFIG(cssparser)

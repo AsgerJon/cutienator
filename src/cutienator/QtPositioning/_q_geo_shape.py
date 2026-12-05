@@ -124,7 +124,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     #  bool QGeoShape::equals(const QGeoShape &lhs, const QGeoShape &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN9QGeoShape6equalsERKS_S1_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   @staticmethod
   @overload(QDebug, THIS)
@@ -155,7 +156,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     #  QDebug QGeoShape::debugStreaming(QDebug dbg, const QGeoShape &shape)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZN9QGeoShape14debugStreamingE6QDebugRKS_',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(shape))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(shape),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -194,7 +196,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN9QGeoShape13dataStreamOutER11QDataStreamRKS_',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(shape))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(shape),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -233,7 +236,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN9QGeoShape12dataStreamInER11QDataStreamRS_',
-        CuteMixin._addressOf(stream), CuteMixin._addressOf(shape))
+        CuteMixin._addressOf(stream), CuteMixin._addressOf(shape),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -416,7 +420,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QGeoShape &lhs, const QGeoShape &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZeqRK9QGeoShapeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -444,7 +449,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QGeoShape &lhs, const QGeoShape &rhs)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZneRK9QGeoShapeS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -478,7 +484,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug dbg, const QGeoShape &shape)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_Zls6QDebugRK9QGeoShape',
-        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -507,7 +514,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &stream, const QGeoShape &shape)
     address = Rituals.callFrom(
         'QtPositioning', 'ritual_ZlsR11QDataStreamRK9QGeoShape',
-        CuteMixin._addressOf(stream), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(stream), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -534,7 +542,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoShape::QGeoShape()
     self._noteCreation(QGeoShape, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN9QGeoShapeC1Ev'))
+        'QtPositioning', 'ritual_ZN9QGeoShapeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoShape) -> None:
@@ -553,7 +562,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoShape::QGeoShape(const QGeoShape &other)
     self._noteCreation(QGeoShape, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN9QGeoShapeC1ERKS_', self._valueOf(other)))
+        'QtPositioning', 'ritual_ZN9QGeoShapeC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QGeoShapePrivate)
   @overload(NoneType)
@@ -574,7 +584,8 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
     #  QGeoShape::QGeoShape(QGeoShapePrivate *d)
     self._noteCreation(QGeoShape, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN9QGeoShapeC1EP16QGeoShapePrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

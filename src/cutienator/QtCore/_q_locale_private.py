@@ -107,7 +107,8 @@ class QLocalePrivate(CuteMixin, metaclass=MetaCute):
     #  const QLocalePrivate *QLocalePrivate::get(const QLocale &l)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN14QLocalePrivate3getERK7QLocale',
-        CuteMixin._valueOf(l))
+        CuteMixin._valueOf(l),
+    )
     return QLocalePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,8 +293,9 @@ class QLocalePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QLocalePrivate, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN14QLocalePrivateC1EPK11QLocaleDatax6QFlagsIN7QLocale12Num'
-        'berOptionEEi', self._addressOf(data), index, numberOptions.value,
-        refs))
+        'berOptionEEi',
+        self._addressOf(data), index, numberOptions.value, refs,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

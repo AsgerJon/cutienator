@@ -1503,7 +1503,8 @@ class Abstract3DChangeBitField(CuteMixin, metaclass=MetaCute):
     """
     #  Abstract3DChangeBitField::Abstract3DChangeBitField()
     self._noteCreation(Abstract3DChangeBitField, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN24Abstract3DChangeBitFieldC1Ev'))
+        'QtDataVisualization', 'ritual_ZN24Abstract3DChangeBitFieldC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Abstract3DChangeBitField) -> None:
@@ -1526,7 +1527,8 @@ class Abstract3DChangeBitField(CuteMixin, metaclass=MetaCute):
     #      Abstract3DChangeBitField &other)
     self._noteCreation(Abstract3DChangeBitField, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN24Abstract3DChangeBitFieldC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

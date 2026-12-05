@@ -127,7 +127,8 @@ class QBoxPlotLegendMarker(QLegendMarker):
     #  QString QBoxPlotLegendMarker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN20QBoxPlotLegendMarker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,8 +244,10 @@ class QBoxPlotLegendMarker(QLegendMarker):
     self._noteCreation(QBoxPlotLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN20QBoxPlotLegendMarkerC1EP14QBoxPlotSeriesP7QLegendP7QObj'
-        'ect', self._addressOf(series), self._addressOf(legend),
-        self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(series), self._addressOf(legend),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QBoxPlotLegendMarkerPrivate)
   @overload(QBoxPlotLegendMarkerPrivate, QObject)
@@ -278,7 +281,9 @@ class QBoxPlotLegendMarker(QLegendMarker):
     self._noteCreation(QBoxPlotLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN20QBoxPlotLegendMarkerC1ER27QBoxPlotLegendMarkerPrivateP7'
-        'QObject', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        'QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

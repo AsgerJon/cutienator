@@ -135,7 +135,8 @@ class AbstractDeclarativeInterface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         AbstractDeclarativeInterface, lambda: Rituals.callFrom(
             'QtDataVisualization',
-            'ritual_ZN28AbstractDeclarativeInterfaceC1Ev'))
+            'ritual_ZN28AbstractDeclarativeInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,6 +11,9 @@
     "ritual_ZneN25QQmlJSMetaPropertyBinding7Content4NullES1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN25QQmlJSMetaPropertyBinding7Content4NullC1Ev": ["address"]
+    "ritual_ZN25QQmlJSMetaPropertyBinding7Content4NullC1Ev": ["address"],
+    "ritual_ZN25QQmlJSMetaPropertyBinding7Content4NullD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

@@ -152,7 +152,8 @@ class BufferManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::BufferManager::BufferManager()
     self._noteCreation(BufferManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13BufferManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13BufferManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,7 +131,8 @@ class QSplineSeries(QXYSeries):
     #  QString QSplineSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QSplineSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,7 +344,8 @@ class QSplineSeries(QXYSeries):
     self._noteCreation(QSplineSeries, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN13QSplineSeriesC1ER20QSplineSeriesPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -365,7 +367,8 @@ class QSplineSeries(QXYSeries):
     #  QSplineSeries::QSplineSeries(QObject *parent)
     self._noteCreation(QSplineSeries, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN13QSplineSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

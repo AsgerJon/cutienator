@@ -23,6 +23,7 @@
     ],
     "ritual_set_24QHttpServerRequestFilter6IpInfo11m_nRequests": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_ZN24QHttpServerRequestFilter6IpInfoD1Ev": ["nothing", "address"]
   }
 }

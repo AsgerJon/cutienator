@@ -893,3 +893,45 @@ void ritual_drop_QWaylandCompositor__QVector_QWaylandCompositor_ShmFormat(
     QVector<QWaylandCompositor::ShmFormat> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QWaylandCompositor::ShmFormat>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QWaylandCompositor::ShmFormat> *ritual_list_make_QWaylandCompositor__ShmFormat() {
+  return new QList<QWaylandCompositor::ShmFormat>();
+}
+
+//  void QList<QWaylandCompositor::ShmFormat>::append(const
+//      QWaylandCompositor::ShmFormat &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QWaylandCompositor__ShmFormat(
+    QList<QWaylandCompositor::ShmFormat> *self,
+    QWaylandCompositor::ShmFormat element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QWaylandCompositor::ShmFormat>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QWaylandCompositor__ShmFormat(
+    const QList<QWaylandCompositor::ShmFormat> *self) {
+  return self->size();
+}
+
+//  const QWaylandCompositor::ShmFormat
+//      &QList<QWaylandCompositor::ShmFormat>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QWaylandCompositor::ShmFormat ritual_list_at_QWaylandCompositor__ShmFormat(
+    const QList<QWaylandCompositor::ShmFormat> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QWaylandCompositor::ShmFormat>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QWaylandCompositor__ShmFormat(
+    QList<QWaylandCompositor::ShmFormat> *self) {
+  delete self;
+}

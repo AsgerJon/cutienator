@@ -131,7 +131,8 @@ class QmlAmbientTemperatureSensor(QmlSensor):
     return Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN27QmlAmbientTemperatureSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +304,8 @@ class QmlAmbientTemperatureSensor(QmlSensor):
     self._noteCreation(QmlAmbientTemperatureSensor, lambda: Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN27QmlAmbientTemperatureSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

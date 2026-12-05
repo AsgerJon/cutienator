@@ -372,7 +372,8 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
     #  QDesignerCustomWidgetInterface::QDesignerCustomWidgetInterface()
     self._noteCreation(
         QDesignerCustomWidgetInterface, lambda: Rituals.callFrom(
-            'QtUiPlugin', 'ritual_ZN30QDesignerCustomWidgetInterfaceC1Ev'))
+            'QtUiPlugin', 'ritual_ZN30QDesignerCustomWidgetInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -457,7 +458,7 @@ class QDesignerCustomWidgetInterface(CuteMixin, metaclass=MetaCute):
 #  QDesignerCustomWidgetInterface, which
 #  'QList[QDesignerCustomWidgetInterface]' gives. It is made here, so that
 #  there is one as soon as there can be a QDesignerCustomWidgetInterface.
-QList.createKind(
+QList.createSpecialization(
     QDesignerCustomWidgetInterface, 'address',
     make='ritual_list_make_QDesignerCustomWidgetInterface_ptr',
     add='ritual_list_add_QDesignerCustomWidgetInterface_ptr',
@@ -467,11 +468,10 @@ QList.createKind(
 )
 
 
-#  Qt's 'QMap<QString, QDesignerCustomWidgetInterface *>': the QMap from text
-#  to QDesignerCustomWidgetInterface, which 'QMap[str,
+#  Qt's 'QMap<QString, QDesignerCustomWidgetInterface *>', which 'QMap[str,
 #  QDesignerCustomWidgetInterface]' gives. It is completed here, in the file
-#  of the class of its values.
-QMap.createKind(
+#  of the class whose rituals it has.
+QMap.createSpecialization(
     str, QDesignerCustomWidgetInterface, 'address',
     make='ritual_map_make_QMap_QString_QDesignerCustomWidgetInterface_ptr',
     put='ritual_map_put_QMap_QString_QDesignerCustomWidgetInterface_ptr',

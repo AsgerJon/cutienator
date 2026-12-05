@@ -242,7 +242,8 @@ class QSetFencePrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QSetFencePrivate::QSetFencePrivate()
     self._noteCreation(QSetFencePrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender16QSetFencePrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender16QSetFencePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

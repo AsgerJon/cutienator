@@ -22,12 +22,13 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate
+from ..QtCore import QList, QMap, QObjectPrivate
 from . import QScxmlExecutableContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
+  from ..QtCore import QVariant
   from . import QScxmlStateMachine
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -53,19 +54,10 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QScxmlInvokableServicePrivate that has a ritual and
-  that Python can call so far, 1 name in all: 'calculateId'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QScxmlInvokableServicePrivate that Python can read are attributes, 1 in
-  all: 'parentStateMachine'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QVariantMap
-    QScxmlInvokableServicePrivate::calculateData(QScxmlStateMachine *parent,
-    const QList<QScxmlExecutableContent::ParameterInfo> &parameters, const
-    QList<QScxmlExecutableContent::StringId> &names, bool *ok) const': names
-    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
+  that Python can call so far, 2 names in all: 'calculateId',
+  'calculateData'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QScxmlInvokableServicePrivate that Python can read are
+  attributes, 1 in all: 'parentStateMachine'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -78,9 +70,6 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QScxmlInvokableServicePrivate.
-  - Each name of Qt's QScxmlInvokableServicePrivate that has no cute function
-    yet, 'calculateData', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +172,70 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
     )
     return given, ok.value
 
+  @overload(
+      QScxmlStateMachine,
+      QList[WAIT['QScxmlExecutableContent.ParameterInfo']], QList[int],
+  )
+  @overload(
+      NoneType, QList[WAIT['QScxmlExecutableContent.ParameterInfo']],
+      QList[int],
+  )
+  def calculateData(
+      self,
+      parent: Optional[QScxmlStateMachine],
+      parameters: QList[QScxmlExecutableContent.ParameterInfo],
+      names: QList[int],
+  ) -> Tuple[QMap[str, QVariant], bool]:
+    """
+    Calls Qt's 'QVariantMap
+    QScxmlInvokableServicePrivate::calculateData(QScxmlStateMachine *parent,
+    const QList<QScxmlExecutableContent::ParameterInfo> &parameters, const
+    QList<QScxmlExecutableContent::StringId> &names, bool *ok) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinvokableserviceprivate.html#calculateData
+
+    Parameters
+    ----------
+
+    parent : Optional[QScxmlStateMachine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    parameters : QList[QScxmlExecutableContent.ParameterInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    names : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[QMap[str, QVariant], bool]
+      A new cute map around the copy Qt gave back. Python owns it. Then what
+      Qt left in 'ok'.
+    """
+    #  QVariantMap
+    #      QScxmlInvokableServicePrivate::calculateData(QScxmlStateMachine
+    #      *parent, const QList<QScxmlExecutableContent::ParameterInfo>
+    #      &parameters, const QList<QScxmlExecutableContent::StringId>
+    #      &names, bool *ok) const
+    ok = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZNK29QScxmlInvokableServicePrivate13calculateDataEP18QScxml'
+        'StateMachineRK5QListIN23QScxmlExecutableContent13ParameterInfoEERK'
+        'S2_IiEPb',
+        self._addressOf(parent), self._valueOf(parameters),
+        self._valueOf(names), ctypes.addressof(ok),
+    )
+    from ..QtCore import QVariant
+    given = QMap[str, QVariant]._cuteOwning(address)
+    return given, ok.value
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,8 +297,10 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
     self._noteCreation(
         QScxmlInvokableServicePrivate, lambda: Rituals.callFrom(
             'QtScxml',
-            'ritual_ZN29QScxmlInvokableServicePrivateC1EP18QScxmlStateMachin'
-            'e', self._addressOf(parentStateMachine)))
+            'ritual_ZN29QScxmlInvokableServicePrivateC1EP18QScxmlStateMachi'
+            'ne',
+            self._addressOf(parentStateMachine),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,22 +321,3 @@ class QScxmlInvokableServicePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def calculateData(*__, **_) -> Never:
-    """
-    Qt's 'QVariantMap
-    QScxmlInvokableServicePrivate::calculateData(QScxmlStateMachine *parent,
-    const QList<QScxmlExecutableContent::ParameterInfo> &parameters, const
-    QList<QScxmlExecutableContent::StringId> &names, bool *ok) const': names
-    'QList<QScxmlExecutableContent::StringId>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlInvokableServicePrivate.calculateData' has no cute function "
-        "yet. Qt's 'QVariantMap "
-        "QScxmlInvokableServicePrivate::calculateData(QScxmlStateMachine "
-        "*parent, const QList<QScxmlExecutableContent::ParameterInfo> "
-        "&parameters, const QList<QScxmlExecutableContent::StringId> "
-        "&names, bool *ok) const': names "
-        "'QList<QScxmlExecutableContent::StringId>', which has no cute "
-        "class yet.")

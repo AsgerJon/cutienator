@@ -563,6 +563,18 @@
     ],
     "ritual_set_19QSSGLayerRenderData16oitRenderContext": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData23m_particleShaderEntries": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData23m_particleShaderEntries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGLayerRenderData16savedRenderState": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGLayerRenderData16savedRenderState": [
+      "nothing", "address", "address"
     ]
   }
 }

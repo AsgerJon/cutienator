@@ -17,6 +17,9 @@
     "ritual_get_23QGeoMapPolylineGeometry9maxCoord_": ["double", "address"],
     "ritual_set_23QGeoMapPolylineGeometry9maxCoord_": [
       "nothing", "address", "double"
+    ],
+    "ritual_ZN23QGeoMapPolylineGeometry18updateSourcePointsERK7QGeoMapRK5QListI15QDoubleVector2DE": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

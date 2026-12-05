@@ -17,6 +17,20 @@
     ],
     "ritual_set_19QSSGDebugDrawSystem10BoundsData5color": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19QSSGDebugDrawSystem10BoundsDataD1Ev": ["nothing", "address"],
+    "ritual_list_make_QSSGDebugDrawSystem__BoundsData": ["address"],
+    "ritual_list_add_QSSGDebugDrawSystem__BoundsData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGDebugDrawSystem__BoundsData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSSGDebugDrawSystem__BoundsData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGDebugDrawSystem__BoundsData": [
+      "nothing", "address"
     ]
   }
 }

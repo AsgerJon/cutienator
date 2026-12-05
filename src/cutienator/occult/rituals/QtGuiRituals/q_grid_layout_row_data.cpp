@@ -534,3 +534,45 @@ void ritual_set_18QGridLayoutRowData13hasIgnoreFlag(
     bool value) {
   self->hasIgnoreFlag = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QGridLayoutRowData::distributeMultiCells(const QGridLayoutRowInfo
+//      &rowInfo, bool snapToPixelGrid)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QGridLayoutRowData20distributeMultiCellsERK18QGridLayoutRowInfob(
+    QGridLayoutRowData *self,
+    const QGridLayoutRowInfo *rowInfo,
+    bool snapToPixelGrid) {
+  self->distributeMultiCells(*rowInfo, snapToPixelGrid);
+}
+
+//  void QGridLayoutRowData::calculateGeometries(int start, int end, qreal
+//      targetSize, qreal *positions, qreal *sizes, qreal *descents, const
+//      QGridLayoutBox &totalBox, const QGridLayoutRowInfo &rowInfo, bool
+//      snapToPixelGrid)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QGridLayoutRowData19calculateGeometriesEiidPdS0_S0_RK14QGridLayoutBoxRK18QGridLayoutRowInfob(
+    QGridLayoutRowData *self,
+    int start,
+    int end,
+    qreal targetSize,
+    qreal *positions,
+    qreal *sizes,
+    qreal *descents,
+    const QGridLayoutBox *totalBox,
+    const QGridLayoutRowInfo *rowInfo,
+    bool snapToPixelGrid) {
+  self->calculateGeometries(
+      start,
+      end,
+      targetSize,
+      positions,
+      sizes,
+      descents,
+      *totalBox,
+      *rowInfo,
+      snapToPixelGrid);
+}

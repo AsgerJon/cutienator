@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -140,7 +141,8 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
     #      *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN29CandlestickBodyWicksAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,10 +447,11 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
     self._noteCreation(
         CandlestickBodyWicksAnimation, lambda: Rituals.callFrom(
             'QtCharts',
-            'ritual_ZN29CandlestickBodyWicksAnimationC1EP11CandlestickP20Can'
-            'dle' 'stickAnimationiR12QEasingCurve',
+            'ritual_ZN29CandlestickBodyWicksAnimationC1EP11CandlestickP20Ca'
+            'ndlestickAnimationiR12QEasingCurve',
             self._addressOf(candlestick), self._addressOf(animation),
-            duration, self._addressOf(curve)))
+            duration, self._addressOf(curve),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -528,3 +531,21 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
           'ritual_own_ZN29CandlestickBodyWicksAnimation18updateCurrentValue'
           'ERK8QVariant')
     self.uglySide.call(ritual, self._valueOf(value))
+
+
+#  Qt's 'QHash<Candlestick *, CandlestickBodyWicksAnimation *>', which
+#  'QHash[Candlestick, CandlestickBodyWicksAnimation]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+from . import Candlestick
+QHash.createSpecialization(
+    Candlestick, CandlestickBodyWicksAnimation, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+    put='ritual_map_put_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+    size='ritual_map_size_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+    key='ritual_map_key_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+    value='ritual_map_value_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+    has='ritual_map_has_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+    get='ritual_map_get_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+    drop='ritual_map_drop_QHash_Candlestick_ptr_CandlestickBodyWicksAnimation_ptr',
+)

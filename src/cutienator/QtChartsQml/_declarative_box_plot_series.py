@@ -154,7 +154,8 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
     #      n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN24DeclarativeBoxPlotSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -190,8 +191,9 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN24DeclarativeBoxPlotSeries20appendSeriesChildrenEP16QQmlL'
-        'istPropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'istPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -518,7 +520,8 @@ class DeclarativeBoxPlotSeries(QBoxPlotSeries, QQmlParserStatus):
     #  DeclarativeBoxPlotSeries::DeclarativeBoxPlotSeries(QQuickItem *parent)
     self._noteCreation(DeclarativeBoxPlotSeries, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN24DeclarativeBoxPlotSeriesC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

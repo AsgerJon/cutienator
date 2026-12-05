@@ -473,7 +473,8 @@ class QQuickGeometryChange(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickGeometryChange::QQuickGeometryChange(int change)
     self._noteCreation(QQuickGeometryChange, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QQuickGeometryChangeC1Ei', change))
+        'QtQuick', 'ritual_ZN20QQuickGeometryChangeC1Ei', change,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickGeometryChange) -> None:
@@ -496,7 +497,8 @@ class QQuickGeometryChange(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickGeometryChange, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickGeometryChangeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -200,7 +200,8 @@ class QWebEngineClientCertificateSelection(CuteMixin, metaclass=MetaCute):
         QWebEngineClientCertificateSelection, lambda: Rituals.callFrom(
             'QtWebEngineCore',
             'ritual_ZN36QWebEngineClientCertificateSelectionC1ERKS_',
-            self._valueOf(a0)))
+            self._valueOf(a0),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

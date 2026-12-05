@@ -104,7 +104,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN21QSystemSemaphorePosix8supportsEN13QNativeIpcKey4TypeE',
-        type.value)
+        type.value,
+    )
 
   @staticmethod
   def runtimeSupportCheck() -> bool:
@@ -116,7 +117,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
     """
     #  bool QSystemSemaphorePosix::runtimeSupportCheck()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QSystemSemaphorePosix19runtimeSupportCheckEv')
+        'QtCore', 'ritual_ZN21QSystemSemaphorePosix19runtimeSupportCheckEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,7 +223,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
     """
     #  QSystemSemaphorePosix::QSystemSemaphorePosix()
     self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QSystemSemaphorePosixC1Ev'))
+        'QtCore', 'ritual_ZN21QSystemSemaphorePosixC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSystemSemaphorePosix) -> None:
@@ -244,7 +247,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
     #      QSystemSemaphorePosix &other)
     self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QSystemSemaphorePosixC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

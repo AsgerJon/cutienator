@@ -121,7 +121,8 @@ class QComponent(Qt3DCore.QNode):
     #  QString Qt3DCore::QComponent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QComponent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +259,8 @@ class QComponent(Qt3DCore.QNode):
     #  Qt3DCore::QComponent::QComponent(QNode *parent)
     self._noteCreation(QComponent, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore10QComponentC1EPNS_5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DCore.QComponentPrivate'])
   @overload(WAIT['Qt3DCore.QComponentPrivate'], Qt3DCore.QNode)
@@ -291,7 +293,9 @@ class QComponent(Qt3DCore.QNode):
     self._noteCreation(QComponent, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore10QComponentC1ERNS_17QComponentPrivateEPNS_5QNod'
-        'eE', self._addressOf(dd), self._addressOf(parent)))
+        'eE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,7 +403,7 @@ class QComponent(Qt3DCore.QNode):
 #  Qt's 'QList<Qt3DCore::QComponent *>': the list of Qt3DCore::QComponent,
 #  which 'QList[QComponent]' gives. It is made here, so that there is one as
 #  soon as there can be a Qt3DCore::QComponent.
-QList.createKind(
+QList.createSpecialization(
     QComponent, 'address',
     make='ritual_list_make_Qt3DCore__QComponent_ptr',
     add='ritual_list_add_Qt3DCore__QComponent_ptr',

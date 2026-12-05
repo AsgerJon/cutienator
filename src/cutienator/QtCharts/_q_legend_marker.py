@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 from . import QLegend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -148,7 +148,8 @@ class QLegendMarker(QObject):
     #  QString QLegendMarker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QLegendMarker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,7 +501,8 @@ class QLegendMarker(QObject):
     self._noteCreation(QLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN13QLegendMarkerC1ER20QLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,11 +654,29 @@ class QLegendMarker(QObject):
 #  Qt's 'QList<QLegendMarker *>': the list of QLegendMarker, which
 #  'QList[QLegendMarker]' gives. It is made here, so that there is one as
 #  soon as there can be a QLegendMarker.
-QList.createKind(
+QList.createSpecialization(
     QLegendMarker, 'address',
     make='ritual_list_make_QLegendMarker_ptr',
     add='ritual_list_add_QLegendMarker_ptr',
     size='ritual_list_size_QLegendMarker_ptr',
     at='ritual_list_at_QLegendMarker_ptr',
     drop='ritual_list_drop_QLegendMarker_ptr',
+)
+
+
+#  Qt's 'QHash<QGraphicsItem *, QLegendMarker *>', which
+#  'QHash[QGraphicsItem, QLegendMarker]' gives. It is completed here, in the
+#  file of the class whose rituals it has.
+from ..QtWidgets import QGraphicsItem
+QHash.createSpecialization(
+    QGraphicsItem, QLegendMarker, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
+    put='ritual_map_put_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
+    size='ritual_map_size_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
+    key='ritual_map_key_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
+    value='ritual_map_value_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
+    has='ritual_map_has_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
+    get='ritual_map_get_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
+    drop='ritual_map_drop_QHash_QGraphicsItem_ptr_QLegendMarker_ptr',
 )

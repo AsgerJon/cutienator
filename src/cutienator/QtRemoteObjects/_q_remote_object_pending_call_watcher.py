@@ -131,7 +131,8 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
     return Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN31QRemoteObjectPendingCallWatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,10 +261,11 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
     self._noteCreation(
         QRemoteObjectPendingCallWatcher, lambda: Rituals.callFrom(
             'QtRemoteObjects',
-            'ritual_ZN31QRemoteObjectPendingCallWatcherC1ERK24QRemoteObjectP'
-            'end' 'ingCallP7QObject',
+            'ritual_ZN31QRemoteObjectPendingCallWatcherC1ERK24QRemoteObject'
+            'PendingCallP7QObject',
             self._valueOf(call, 'QRemoteObjectPendingCall'),
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +353,7 @@ class QRemoteObjectPendingCallWatcher(QObject, QRemoteObjectPendingCall):
 #  QRemoteObjectPendingCallWatcher, which
 #  'QList[QRemoteObjectPendingCallWatcher]' gives. It is made here, so that
 #  there is one as soon as there can be a QRemoteObjectPendingCallWatcher.
-QList.createKind(
+QList.createSpecialization(
     QRemoteObjectPendingCallWatcher, 'address',
     make='ritual_list_make_QRemoteObjectPendingCallWatcher_ptr',
     add='ritual_list_add_QRemoteObjectPendingCallWatcher_ptr',

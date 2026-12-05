@@ -173,7 +173,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCryptographicHash4hashE14QByteArrayViewNS_9AlgorithmE',
-        CuteMixin._valueOf(data), method.value)
+        CuteMixin._valueOf(data), method.value,
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -194,7 +195,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     #  int QCryptographicHash::hashLength(Algorithm method)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCryptographicHash10hashLengthENS_9AlgorithmE',
-        method.value)
+        method.value,
+    )
 
   @staticmethod
   @overload(Algorithm)
@@ -216,7 +218,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCryptographicHash17supportsAlgorithmENS_9AlgorithmE',
-        method.value)
+        method.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,7 +346,8 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
     #  QCryptographicHash::QCryptographicHash(Algorithm method)
     self._noteCreation(QCryptographicHash, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCryptographicHashC1ENS_9AlgorithmE',
-        method.value))
+        method.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

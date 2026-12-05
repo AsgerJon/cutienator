@@ -116,3 +116,18 @@ void ritual_list_drop_QPdfEnginePrivate__AttachmentInfo(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_PDF)
+
+//  QPdfEnginePrivate::AttachmentInfo::~AttachmentInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QPdfEnginePrivate14AttachmentInfoD1Ev(
+    QPdfEnginePrivate::AttachmentInfo *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_PDF)

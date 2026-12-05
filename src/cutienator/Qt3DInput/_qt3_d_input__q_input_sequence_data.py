@@ -226,7 +226,8 @@ class QInputSequenceData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QInputSequenceData::QInputSequenceData()
     self._noteCreation(QInputSequenceData, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput18QInputSequenceDataC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput18QInputSequenceDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QInputSequenceData) -> None:
@@ -249,7 +250,8 @@ class QInputSequenceData(CuteMixin, metaclass=MetaCute):
     #      Qt3DInput::QInputSequenceData &other)
     self._noteCreation(QInputSequenceData, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput18QInputSequenceDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

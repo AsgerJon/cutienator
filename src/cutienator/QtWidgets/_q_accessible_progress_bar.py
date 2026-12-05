@@ -275,7 +275,8 @@ class QAccessibleProgressBar(QAccessibleDisplay, QAccessibleValueInterface):
     #  QAccessibleProgressBar::QAccessibleProgressBar(QWidget *o)
     self._noteCreation(QAccessibleProgressBar, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QAccessibleProgressBarC1EP7QWidget',
-        self._addressOf(o)))
+        self._addressOf(o),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -131,7 +131,8 @@ class QQuickItemGroup(QQuickImplicitSizeItem, QQuickItemChangeListener):
     #  QString QQuickItemGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN15QQuickItemGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,7 +244,8 @@ class QQuickItemGroup(QQuickImplicitSizeItem, QQuickItemChangeListener):
     #  QQuickItemGroup::QQuickItemGroup(QQuickItem *parent)
     self._noteCreation(QQuickItemGroup, lambda: Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN15QQuickItemGroupC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -391,7 +391,8 @@ class ViewportCameraAreaDetails(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ViewportCameraAreaDetails, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDeta'
-        'ilsC1Ev'))
+        'ilsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ViewportCameraAreaDetails) -> None:
@@ -420,7 +421,9 @@ class ViewportCameraAreaDetails(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ViewportCameraAreaDetails, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDeta'
-        'ilsC1ERKS2_', self._valueOf(other)))
+        'ilsC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

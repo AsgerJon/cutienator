@@ -6,6 +6,9 @@
   "sigils": {
     "ritual_ZN16QLoggingCategory26UnregisteredInitializationC1Ev": [
       "address"
+    ],
+    "ritual_ZN16QLoggingCategory26UnregisteredInitializationD1Ev": [
+      "nothing", "address"
     ]
   }
 }

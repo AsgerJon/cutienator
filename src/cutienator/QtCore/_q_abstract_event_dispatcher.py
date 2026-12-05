@@ -304,7 +304,8 @@ class QAbstractEventDispatcher(QObject):
       #  QAbstractEventDispatcher::TimerInfo::TimerInfo()
       self._noteCreation(
           QAbstractEventDispatcher.TimerInfo, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN24QAbstractEventDispatcher9TimerInfoC1Ev'))
+              'QtCore', 'ritual_ZN24QAbstractEventDispatcher9TimerInfoC1Ev',
+          ))
 
     @overload(int, int, Qt.TimerType)
     def __init__(self, id: int, i: int, t: Qt.TimerType) -> None:
@@ -334,7 +335,9 @@ class QAbstractEventDispatcher(QObject):
           QAbstractEventDispatcher.TimerInfo, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN24QAbstractEventDispatcher9TimerInfoC1EiiN2Qt9Timer'
-              'TypeE', id, i, t.value))
+              'TypeE',
+              id, i, t.value,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAbstractEventDispatcher.TimerInfo) -> None:
@@ -360,7 +363,8 @@ class QAbstractEventDispatcher(QObject):
           QAbstractEventDispatcher.TimerInfo, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN24QAbstractEventDispatcher9TimerInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,7 +390,7 @@ class QAbstractEventDispatcher(QObject):
   #  QAbstractEventDispatcher::TimerInfo, which 'QList[TimerInfo]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QAbstractEventDispatcher::TimerInfo.
-  QList.createKind(
+  QList.createSpecialization(
       TimerInfo, 'value',
       make='ritual_list_make_QAbstractEventDispatcher__TimerInfo',
       add='ritual_list_add_QAbstractEventDispatcher__TimerInfo',
@@ -591,7 +595,8 @@ class QAbstractEventDispatcher(QObject):
       self._noteCreation(
           QAbstractEventDispatcher.TimerInfoV2, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN24QAbstractEventDispatcher11TimerInfoV2C1Ev'))
+              'ritual_ZN24QAbstractEventDispatcher11TimerInfoV2C1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAbstractEventDispatcher.TimerInfoV2) -> None:
@@ -617,7 +622,8 @@ class QAbstractEventDispatcher(QObject):
           QAbstractEventDispatcher.TimerInfoV2, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN24QAbstractEventDispatcher11TimerInfoV2C1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,7 +649,7 @@ class QAbstractEventDispatcher(QObject):
   #  QAbstractEventDispatcher::TimerInfoV2, which 'QList[TimerInfoV2]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QAbstractEventDispatcher::TimerInfoV2.
-  QList.createKind(
+  QList.createSpecialization(
       TimerInfoV2, 'value',
       make='ritual_list_make_QAbstractEventDispatcher__TimerInfoV2',
       add='ritual_list_add_QAbstractEventDispatcher__TimerInfoV2',
@@ -697,7 +703,8 @@ class QAbstractEventDispatcher(QObject):
     #      n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN24QAbstractEventDispatcher2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload()
@@ -731,7 +738,8 @@ class QAbstractEventDispatcher(QObject):
     #      *thread)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN24QAbstractEventDispatcher8instanceEP7QThread',
-        CuteMixin._addressOf(thread))
+        CuteMixin._addressOf(thread),
+    )
     return QAbstractEventDispatcher._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -971,7 +979,8 @@ class QAbstractEventDispatcher(QObject):
     #  QAbstractEventDispatcher::QAbstractEventDispatcher(QObject *parent)
     self._noteCreation(QAbstractEventDispatcher, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QAbstractEventDispatcherC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractEventDispatcherPrivate, QObject)
   @overload(QAbstractEventDispatcherPrivate, NoneType)
@@ -1005,8 +1014,9 @@ class QAbstractEventDispatcher(QObject):
     self._noteCreation(QAbstractEventDispatcher, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN24QAbstractEventDispatcherC1ER31QAbstractEventDispatcherP'
-        'rivateP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'rivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

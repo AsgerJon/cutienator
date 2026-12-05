@@ -834,3 +834,24 @@ QPaintEngine::Type ritual_own_ZNK19QPicturePaintEngine4typeEv(
 }
 
 #endif  // !defined(QT_NO_PICTURE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_PICTURE)
+
+#if !defined(QT_NO_PICTURE)
+//  void QPicturePaintEngine::writeCmdLength(int pos, const QRectF &r, bool
+//      corr)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QPicturePaintEngine14writeCmdLengthEiRK6QRectFb(
+    QPicturePaintEngine *self,
+    int pos,
+    const QRectF *r,
+    bool corr) {
+  self->writeCmdLength(pos, *r, corr);
+}
+#endif  // !defined(QT_NO_PICTURE)
+
+#endif  // !defined(QT_NO_PICTURE)

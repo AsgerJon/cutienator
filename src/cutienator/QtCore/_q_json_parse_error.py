@@ -218,7 +218,8 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonParseError::QJsonParseError()
     self._noteCreation(QJsonParseError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QJsonParseErrorC1Ev'))
+        'QtCore', 'ritual_ZN15QJsonParseErrorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJsonParseError) -> None:
@@ -238,7 +239,8 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonParseError::QJsonParseError(const QJsonParseError &other)
     self._noteCreation(QJsonParseError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QJsonParseErrorC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN15QJsonParseErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

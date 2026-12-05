@@ -349,7 +349,8 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     #  QQuick3DPhysicsMesh::QQuick3DPhysicsMesh(const QString &qmlSource)
     self._noteCreation(QQuick3DPhysicsMesh, lambda: Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN19QQuick3DPhysicsMeshC1ERK7QString',
-        qmlSource))
+        qmlSource,
+    ))
 
   @overload(QQuick3DGeometry)
   @overload(NoneType)
@@ -374,7 +375,8 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DPhysicsMesh, lambda: Rituals.callFrom(
         'QtQuick3DPhysics',
         'ritual_ZN19QQuick3DPhysicsMeshC1EPK16QQuick3DGeometry',
-        self._addressOf(geometrySource)))
+        self._addressOf(geometrySource),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DPhysicsMesh) -> None:
@@ -397,7 +399,8 @@ class QQuick3DPhysicsMesh(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuick3DPhysicsMesh, lambda: Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN19QQuick3DPhysicsMeshC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

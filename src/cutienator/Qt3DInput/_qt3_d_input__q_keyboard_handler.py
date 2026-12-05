@@ -132,7 +132,8 @@ class QKeyboardHandler(Qt3DCore.QComponent):
     #      int n)
     return Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput16QKeyboardHandler2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -317,7 +318,8 @@ class QKeyboardHandler(Qt3DCore.QComponent):
     self._noteCreation(QKeyboardHandler, lambda: Rituals.callFrom(
         'Qt3DInput',
         'ritual_ZN9Qt3DInput16QKeyboardHandlerC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

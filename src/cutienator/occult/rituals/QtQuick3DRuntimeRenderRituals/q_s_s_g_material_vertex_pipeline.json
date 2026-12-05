@@ -197,6 +197,15 @@
     ],
     "ritual_set_26QSSGMaterialVertexPipeline25skipCustomFragmentSnippet": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN26QSSGMaterialVertexPipeline21beginVertexGenerationERK25QSSGShaderBaseMaterialKeyI38QSSGShaderDefaultMaterialKeyPropertiesLm25EERK18QSSGShaderFeaturesR24QSSGShaderLibraryManager": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN26QSSGMaterialVertexPipeline23beginFragmentGenerationER24QSSGShaderLibraryManagerN15QSSGRenderLayer9OITMethodE": [
+      "nothing", "address", "address", "unsigned char"
+    ],
+    "ritual_ZN26QSSGMaterialVertexPipeline19endVertexGenerationEv": [
+      "nothing", "address"
     ]
   }
 }

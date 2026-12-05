@@ -488,7 +488,8 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     #  QGraphicsEllipseItem::QGraphicsEllipseItem(QGraphicsItem *parent)
     self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN20QGraphicsEllipseItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(QRectF)
   @overload(QRectF, QGraphicsItem)
@@ -522,7 +523,8 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN20QGraphicsEllipseItemC1ERK6QRectFP13QGraphicsItem',
-        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem')))
+        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QGraphicsItem)
@@ -566,8 +568,9 @@ class QGraphicsEllipseItem(QAbstractGraphicsShapeItem):
     #      qreal h, QGraphicsItem *parent)
     self._noteCreation(QGraphicsEllipseItem, lambda: Rituals.callFrom(
         'QtWidgets',
-        'ritual_ZN20QGraphicsEllipseItemC1EddddP13QGraphicsItem', x, y, w, h,
-        self._addressOf(parent, 'QGraphicsItem')))
+        'ritual_ZN20QGraphicsEllipseItemC1EddddP13QGraphicsItem',
+        x, y, w, h, self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

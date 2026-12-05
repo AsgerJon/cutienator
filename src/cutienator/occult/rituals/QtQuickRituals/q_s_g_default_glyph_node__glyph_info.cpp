@@ -48,3 +48,14 @@ void ritual_set_19QSGDefaultGlyphNode9GlyphInfo9positions(
     const QList<QPointF> *value) {
   self->positions = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGDefaultGlyphNode::GlyphInfo::~GlyphInfo()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QSGDefaultGlyphNode9GlyphInfoD1Ev(
+    QSGDefaultGlyphNode::GlyphInfo *self) {
+  delete self;
+}

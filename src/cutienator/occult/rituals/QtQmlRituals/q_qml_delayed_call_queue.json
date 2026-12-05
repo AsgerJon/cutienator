@@ -49,6 +49,12 @@
     ],
     "ritual_set_20QQmlDelayedCallQueue21m_callbackOutstanding": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQmlDelayedCallQueue22m_delayedFunctionCalls": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlDelayedCallQueue22m_delayedFunctionCalls": [
+      "nothing", "address", "address"
     ]
   }
 }

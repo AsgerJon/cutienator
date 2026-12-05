@@ -131,7 +131,8 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation23QAbstractChannelMapping2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,8 +240,9 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
     self._noteCreation(QAbstractChannelMapping, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation23QAbstractChannelMappingC1ERNS_30QAbstrac'
-        'tChannelMappingPrivateEPN8Qt3DCore5QNodeE', self._addressOf(dd),
-        self._addressOf(parent)))
+        'tChannelMappingPrivateEPN8Qt3DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +291,7 @@ class QAbstractChannelMapping(Qt3DCore.QNode):
 #  Qt3DAnimation::QAbstractChannelMapping, which
 #  'QList[QAbstractChannelMapping]' gives. It is made here, so that there is
 #  one as soon as there can be a Qt3DAnimation::QAbstractChannelMapping.
-QList.createKind(
+QList.createSpecialization(
     QAbstractChannelMapping, 'address',
     make='ritual_list_make_Qt3DAnimation__QAbstractChannelMapping_ptr',
     add='ritual_list_add_Qt3DAnimation__QAbstractChannelMapping_ptr',

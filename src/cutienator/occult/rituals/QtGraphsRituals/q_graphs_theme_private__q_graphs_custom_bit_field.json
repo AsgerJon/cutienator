@@ -92,6 +92,9 @@
     ],
     "ritual_set_19QGraphsThemePrivate21QGraphsCustomBitField20axisZLabelFontCustom": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldD1Ev": [
+      "nothing", "address"
     ]
   }
 }

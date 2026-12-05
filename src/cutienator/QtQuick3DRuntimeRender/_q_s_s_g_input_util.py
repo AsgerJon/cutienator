@@ -150,7 +150,8 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGInputUtil::QSSGInputUtil()
     self._noteCreation(QSSGInputUtil, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGInputUtilC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGInputUtilC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGInputUtil) -> None:
@@ -170,7 +171,8 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
     #  QSSGInputUtil::QSSGInputUtil(const QSSGInputUtil &other)
     self._noteCreation(QSSGInputUtil, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGInputUtilC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

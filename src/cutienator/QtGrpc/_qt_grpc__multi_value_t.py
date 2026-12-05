@@ -119,7 +119,8 @@ class MultiValue_t(CuteMixin, metaclass=MetaCute):
     """
     #  QtGrpc::MultiValue_t::MultiValue_t()
     self._noteCreation(MultiValue_t, lambda: Rituals.callFrom(
-        'QtGrpc', 'ritual_ZN6QtGrpc12MultiValue_tC1Ev'))
+        'QtGrpc', 'ritual_ZN6QtGrpc12MultiValue_tC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MultiValue_t) -> None:
@@ -140,7 +141,8 @@ class MultiValue_t(CuteMixin, metaclass=MetaCute):
     #  QtGrpc::MultiValue_t::MultiValue_t(const QtGrpc::MultiValue_t &other)
     self._noteCreation(MultiValue_t, lambda: Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpc12MultiValue_tC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

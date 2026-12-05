@@ -130,7 +130,8 @@ class ScriptFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ScriptFunctionOffsetStruct::ScriptFunctionOffsetStruct()
     self._noteCreation(ScriptFunctionOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap26ScriptFunctionOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap26ScriptFunctionOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ScriptFunctionOffsetStruct) -> None:
@@ -154,7 +155,8 @@ class ScriptFunctionOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      const QV4::Heap::ScriptFunctionOffsetStruct &other)
     self._noteCreation(ScriptFunctionOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap26ScriptFunctionOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ScriptFunctionOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::ScriptFunctionOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

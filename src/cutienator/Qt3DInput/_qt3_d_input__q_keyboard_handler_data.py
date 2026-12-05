@@ -194,7 +194,8 @@ class QKeyboardHandlerData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DInput::QKeyboardHandlerData::QKeyboardHandlerData()
     self._noteCreation(QKeyboardHandlerData, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput20QKeyboardHandlerDataC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput20QKeyboardHandlerDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QKeyboardHandlerData) -> None:
@@ -218,7 +219,8 @@ class QKeyboardHandlerData(CuteMixin, metaclass=MetaCute):
     #      Qt3DInput::QKeyboardHandlerData &other)
     self._noteCreation(QKeyboardHandlerData, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput20QKeyboardHandlerDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

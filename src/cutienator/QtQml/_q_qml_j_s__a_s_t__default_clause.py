@@ -286,7 +286,8 @@ class DefaultClause(QQmlJS.AST.Node):
     self._noteCreation(DefaultClause, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST13DefaultClauseC1EPNS0_13StatementListE',
-        self._addressOf(pool), self._addressOf(slist)))
+        self._addressOf(pool), self._addressOf(slist),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

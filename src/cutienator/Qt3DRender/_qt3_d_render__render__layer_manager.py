@@ -97,7 +97,8 @@ class LayerManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::LayerManager::LayerManager()
     self._noteCreation(LayerManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12LayerManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12LayerManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

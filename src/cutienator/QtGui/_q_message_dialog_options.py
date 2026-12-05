@@ -347,7 +347,8 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
           QMessageDialogOptions.CustomButton, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN21QMessageDialogOptions12CustomButtonC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     @overload()
     @overload(int)
@@ -401,8 +402,9 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
           QMessageDialogOptions.CustomButton, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN21QMessageDialogOptions12CustomButtonC1EiRK7QString'
-              'N21QPlatformDialogHelper10ButtonRoleEPv', id, label,
-              role.value, button[0]))
+              'N21QPlatformDialogHelper10ButtonRoleEPv',
+              id, label, role.value, button[0],
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,7 +430,7 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
   #  QMessageDialogOptions::CustomButton, which 'QList[CustomButton]' gives.
   #  It is made here, so that there is one as soon as there can be a
   #  QMessageDialogOptions::CustomButton.
-  QList.createKind(
+  QList.createSpecialization(
       CustomButton, 'value',
       make='ritual_list_make_QMessageDialogOptions__CustomButton',
       add='ritual_list_add_QMessageDialogOptions__CustomButton',
@@ -1004,7 +1006,8 @@ class QMessageDialogOptions(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QMessageDialogOptions, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QMessageDialogOptionsC1EP28QMessageDialogOptionsPrivate',
-        dd))
+        dd,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,7 +127,8 @@ class QAbstractTableModel(QAbstractItemModel):
     #  QString QAbstractTableModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN19QAbstractTableModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +378,8 @@ class QAbstractTableModel(QAbstractItemModel):
     #  QAbstractTableModel::QAbstractTableModel(QObject *parent)
     self._noteCreation(QAbstractTableModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QAbstractTableModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModelPrivate, QObject)
   @overload(QAbstractItemModelPrivate, NoneType)
@@ -410,7 +412,9 @@ class QAbstractTableModel(QAbstractItemModel):
     self._noteCreation(QAbstractTableModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QAbstractTableModelC1ER25QAbstractItemModelPrivateP7QOb'
-        'ject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'ject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -224,7 +224,8 @@ class DomColumn(CuteMixin, metaclass=MetaCute):
     """
     #  DomColumn::DomColumn()
     self._noteCreation(DomColumn, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN9DomColumnC1Ev'))
+        'QtDesigner', 'ritual_ZN9DomColumnC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,7 +298,7 @@ class DomColumn(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<DomColumn *>': the list of DomColumn, which 'QList[DomColumn]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  DomColumn.
-QList.createKind(
+QList.createSpecialization(
     DomColumn, 'address',
     make='ritual_list_make_DomColumn_ptr',
     add='ritual_list_add_DomColumn_ptr',

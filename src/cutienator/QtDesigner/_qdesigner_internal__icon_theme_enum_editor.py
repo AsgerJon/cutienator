@@ -131,7 +131,8 @@ class IconThemeEnumEditor(QWidget):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19IconThemeEnumEditor2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -158,7 +159,9 @@ class IconThemeEnumEditor(QWidget):
     #  QString qdesigner_internal::IconThemeEnumEditor::iconName(int e)
     return Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal19IconThemeEnumEditor8iconNameEi', e)
+        'ritual_ZN18qdesigner_internal19IconThemeEnumEditor8iconNameEi',
+        e,
+    )
 
   @staticmethod
   @overload()
@@ -195,7 +198,9 @@ class IconThemeEnumEditor(QWidget):
     address = Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19IconThemeEnumEditor14createComboBox'
-        'EP7QWidget', CuteMixin._addressOf(parent))
+        'EP7QWidget',
+        CuteMixin._addressOf(parent),
+    )
     from ..QtWidgets import QComboBox
     return QComboBox._cuteAt(address)
 
@@ -333,7 +338,8 @@ class IconThemeEnumEditor(QWidget):
     self._noteCreation(IconThemeEnumEditor, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19IconThemeEnumEditorC1EP7QWidgetb',
-        self._addressOf(parent), wantResetButton))
+        self._addressOf(parent), wantResetButton,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

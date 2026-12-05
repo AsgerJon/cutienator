@@ -14,7 +14,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -124,7 +124,8 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     #      *recognizer)
     return Qt.GestureType(Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QGestureRecognizer18registerRecognizerEPS_',
-        CuteMixin._addressOf(recognizer, 'QGestureRecognizer')))
+        CuteMixin._addressOf(recognizer, 'QGestureRecognizer'),
+    ))
 
   @staticmethod
   @overload(Qt.GestureType)
@@ -146,7 +147,9 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN18QGestureRecognizer20unregisterRecognizerEN2Qt11GestureT'
-        'ypeE', type.value)
+        'ypeE',
+        type.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +234,8 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     """
     #  QGestureRecognizer::QGestureRecognizer()
     self._noteCreation(QGestureRecognizer, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QGestureRecognizerC1Ev'))
+        'QtWidgets', 'ritual_ZN18QGestureRecognizerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,3 +354,21 @@ class QGestureRecognizer(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QGestureRecognizer5resetEP8QGesture'
     self._callAs('QGestureRecognizer', ritual, self._addressOf(state))
+
+
+#  Qt's 'QHash<QGesture *, QGestureRecognizer *>', which 'QHash[QGesture,
+#  QGestureRecognizer]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+from . import QGesture
+QHash.createSpecialization(
+    QGesture, QGestureRecognizer, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+    put='ritual_map_put_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+    size='ritual_map_size_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+    key='ritual_map_key_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+    value='ritual_map_value_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+    has='ritual_map_has_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+    get='ritual_map_get_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+    drop='ritual_map_drop_QHash_QGesture_ptr_QGestureRecognizer_ptr',
+)

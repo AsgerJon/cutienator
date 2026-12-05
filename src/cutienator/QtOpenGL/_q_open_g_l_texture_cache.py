@@ -239,7 +239,8 @@ class QOpenGLTextureCache(QOpenGLSharedResource):
       #  QOpenGLTextureCache::BindResult::BindResult()
       self._noteCreation(
           QOpenGLTextureCache.BindResult, lambda: Rituals.callFrom(
-              'QtOpenGL', 'ritual_ZN19QOpenGLTextureCache10BindResultC1Ev'))
+              'QtOpenGL', 'ritual_ZN19QOpenGLTextureCache10BindResultC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QOpenGLTextureCache.BindResult) -> None:
@@ -265,7 +266,8 @@ class QOpenGLTextureCache(QOpenGLSharedResource):
           QOpenGLTextureCache.BindResult, lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN19QOpenGLTextureCache10BindResultC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +325,8 @@ class QOpenGLTextureCache(QOpenGLSharedResource):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN19QOpenGLTextureCache15cacheForContextEP14QOpenGLContext',
-        CuteMixin._addressOf(context))
+        CuteMixin._addressOf(context),
+    )
     return QOpenGLTextureCache._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,7 +397,8 @@ class QOpenGLTextureCache(QOpenGLSharedResource):
     #  QOpenGLTextureCache::QOpenGLTextureCache(QOpenGLContext *a0)
     self._noteCreation(QOpenGLTextureCache, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN19QOpenGLTextureCacheC1EP14QOpenGLContext',
-        self._addressOf(ctx)))
+        self._addressOf(ctx),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

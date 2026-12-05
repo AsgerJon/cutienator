@@ -162,7 +162,9 @@ class AddToolBoxPageCommand(qdesigner_internal.ToolBoxCommand):
     self._noteCreation(AddToolBoxPageCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal21AddToolBoxPageCommandC1EP28QDesigne'
-        'rFormWindowInterface', self._addressOf(formWindow)))
+        'rFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -110,7 +110,8 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
     #  QString Qt3DRender::Render::ShaderBuilder::getPrototypesFile()
     return Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypesFileEv')
+        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypesFileEv',
+    )
 
   @staticmethod
   @overload(str)
@@ -134,7 +135,9 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
     Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render13ShaderBuilder17setPrototypesFileERK7'
-        'QString', file)
+        'QString',
+        file,
+    )
 
   @staticmethod
   def getPrototypeNames() -> QStringList:
@@ -154,7 +157,8 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
     #  QStringList Qt3DRender::Render::ShaderBuilder::getPrototypeNames()
     address = Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypeNamesEv')
+        'ritual_ZN10Qt3DRender6Render13ShaderBuilder17getPrototypeNamesEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -637,7 +641,8 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::ShaderBuilder::ShaderBuilder()
     self._noteCreation(ShaderBuilder, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ShaderBuilderC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ShaderBuilderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

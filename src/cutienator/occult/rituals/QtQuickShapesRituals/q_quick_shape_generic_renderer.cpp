@@ -2241,3 +2241,79 @@ void ritual_own_ZN26QQuickShapeGenericRenderer17setStrokeGradientEiP19QQuickShap
     QQuickShapeGradient *gradient) {
   self->QQuickShapeGenericRenderer::setStrokeGradient(index, gradient);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qpen.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  void QQuickShapeGenericRenderer::triangulateStroke(const QPainterPath
+//      &path, const QPen &pen, const Color4ub &strokeColor,
+//      VertexContainerType *strokeVertices, const QSize &clipSize, qreal
+//      triangulationScale)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QQuickShapeGenericRenderer17triangulateStrokeERK12QPainterPathRK4QPenRKNS_8Color4ubEP5QListIN11QSGGeometry14ColoredPoint2DEERK5QSized(
+    const QPainterPath *path,
+    const QPen *pen,
+    const QQuickShapeGenericRenderer::Color4ub *strokeColor,
+    QQuickShapeGenericRenderer::VertexContainerType *strokeVertices,
+    const QSize *clipSize,
+    qreal triangulationScale) {
+  QQuickShapeGenericRenderer::triangulateStroke(
+      *path,
+      *pen,
+      *strokeColor,
+      strokeVertices,
+      *clipSize,
+      triangulationScale);
+}
+
+//  void QQuickShapeGenericRenderer::updateShadowDataInNode(ShapePathData *d,
+//      QQuickShapeGenericStrokeFillNode *n)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QQuickShapeGenericRenderer22updateShadowDataInNodeEPNS_13ShapePathDataEP32QQuickShapeGenericStrokeFillNode(
+    QQuickShapeGenericRenderer *self,
+    QQuickShapeGenericRenderer::ShapePathData *d,
+    QQuickShapeGenericStrokeFillNode *n) {
+  self->updateShadowDataInNode(d, n);
+}
+
+//  void QQuickShapeGenericRenderer::updateFillNode(ShapePathData *d,
+//      QQuickShapeGenericNode *node)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QQuickShapeGenericRenderer14updateFillNodeEPNS_13ShapePathDataEP22QQuickShapeGenericNode(
+    QQuickShapeGenericRenderer *self,
+    QQuickShapeGenericRenderer::ShapePathData *d,
+    QQuickShapeGenericNode *node) {
+  self->updateFillNode(d, node);
+}
+
+//  void QQuickShapeGenericRenderer::updateStrokeNode(ShapePathData *d,
+//      QQuickShapeGenericNode *node)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN26QQuickShapeGenericRenderer16updateStrokeNodeEPNS_13ShapePathDataEP22QQuickShapeGenericNode(
+    QQuickShapeGenericRenderer *self,
+    QQuickShapeGenericRenderer::ShapePathData *d,
+    QQuickShapeGenericNode *node) {
+  self->updateStrokeNode(d, node);
+}
+
+//  reads the data member QList<ShapePathData>
+//      QQuickShapeGenericRenderer::m_sp
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeGenericRenderer::ShapePathData> *ritual_get_26QQuickShapeGenericRenderer4m_sp(
+    QQuickShapeGenericRenderer *self) {
+  return &self->m_sp;
+}
+
+//  writes the data member QList<ShapePathData>
+//      QQuickShapeGenericRenderer::m_sp
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeGenericRenderer4m_sp(
+    QQuickShapeGenericRenderer *self,
+    const QList<QQuickShapeGenericRenderer::ShapePathData> *value) {
+  self->m_sp = *value;
+}

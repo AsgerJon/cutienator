@@ -56,7 +56,7 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 cannot be called and cannot be called
+  1 of the 4 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -73,7 +73,7 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
     the ritual made for Python, in a new cute
     QtGraphicsAnchorLayout::GraphPath.
   - Each name of Qt's QtGraphicsAnchorLayout::GraphPath that has no cute
-    function yet, 'constraint', 'toString', holds a function that raises
+    function yet, 'constraint', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -229,7 +229,8 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
     """
     #  QtGraphicsAnchorLayout::GraphPath::GraphPath()
     self._noteCreation(GraphPath, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1Ev'))
+        'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GraphPath) -> None:
@@ -253,7 +254,8 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
     #      QtGraphicsAnchorLayout::GraphPath &other)
     self._noteCreation(GraphPath, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,28 +294,6 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'QSimplexConstraint "
         "*QtGraphicsAnchorLayout::GraphPath::constraint(const GraphPath "
         "&path) const': cannot be called and cannot be called through the "
-        "meta-object and cannot be copied: no header file has its code, "
-        "Qt's source does not mark it or its class for use from outside Qt "
-        "or writes it 'inline' or nowhere, and it is no signal, slot or "
-        "invokable function giving back nothing, of a class built on "
-        "QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
-
-  @staticmethod
-  def toString(*__, **_) -> Never:
-    """
-    Qt's 'QString QtGraphicsAnchorLayout::GraphPath::toString() const':
-    cannot be called and cannot be called through the meta-object and cannot
-    be copied: no header file has its code, Qt's source does not mark it or
-    its class for use from outside Qt or writes it 'inline' or nowhere, and
-    it is no signal, slot or invokable function giving back nothing, of a
-    class built on QObject, and Qt's source has no code for it that could be
-    told from the rest.
-    """
-    raise NotImplementedError(
-        "'QtGraphicsAnchorLayout.GraphPath.toString' has no cute function "
-        "yet. Qt's 'QString QtGraphicsAnchorLayout::GraphPath::toString() "
-        "const': cannot be called and cannot be called through the "
         "meta-object and cannot be copied: no header file has its code, "
         "Qt's source does not mark it or its class for use from outside Qt "
         "or writes it 'inline' or nowhere, and it is no signal, slot or "

@@ -99,7 +99,8 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     #  QList<QByteArray> QTextDocumentWriter::supportedDocumentFormats()
     address = Rituals.callFrom(
         'QtGui',
-        'ritual_ZN19QTextDocumentWriter24supportedDocumentFormatsEv')
+        'ritual_ZN19QTextDocumentWriter24supportedDocumentFormatsEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -279,7 +280,8 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QTextDocumentWriter::QTextDocumentWriter()
     self._noteCreation(QTextDocumentWriter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QTextDocumentWriterC1Ev'))
+        'QtGui', 'ritual_ZN19QTextDocumentWriterC1Ev',
+    ))
 
   @overload(QIODevice, QByteArray)
   @overload(NoneType, QByteArray)
@@ -312,7 +314,8 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextDocumentWriter, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QTextDocumentWriterC1EP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format)))
+        self._addressOf(device), self._valueOf(format),
+    ))
 
   @overload(str)
   @overload(str, QByteArray)
@@ -346,7 +349,8 @@ class QTextDocumentWriter(CuteMixin, metaclass=MetaCute):
       format = QByteArray()
     self._noteCreation(QTextDocumentWriter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QTextDocumentWriterC1ERK7QStringRK10QByteArray',
-        fileName, self._valueOf(format)))
+        fileName, self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

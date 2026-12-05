@@ -137,7 +137,8 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN29QWaylandQuickShellSurfaceItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,7 +424,8 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
         QWaylandQuickShellSurfaceItem, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN29QWaylandQuickShellSurfaceItemC1EP10QQuickItem',
-            self._addressOf(parent)))
+            self._addressOf(parent),
+        ))
 
   @overload(QWaylandQuickShellSurfaceItemPrivate, QQuickItem)
   @overload(QWaylandQuickShellSurfaceItemPrivate, NoneType)
@@ -457,9 +459,10 @@ class QWaylandQuickShellSurfaceItem(QWaylandQuickItem):
     self._noteCreation(
         QWaylandQuickShellSurfaceItem, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN29QWaylandQuickShellSurfaceItemC1ER36QWaylandQuickShel'
-            'lSu' 'rfaceItemPrivateP10QQuickItem', self._addressOf(dd),
-            self._addressOf(parent)))
+            'ritual_ZN29QWaylandQuickShellSurfaceItemC1ER36QWaylandQuickShe'
+            'llSurfaceItemPrivateP10QQuickItem',
+            self._addressOf(dd), self._addressOf(parent),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

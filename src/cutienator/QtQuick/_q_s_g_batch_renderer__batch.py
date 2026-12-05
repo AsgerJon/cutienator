@@ -631,7 +631,8 @@ class Batch(CuteMixin, metaclass=MetaCute):
     """
     #  QSGBatchRenderer::Batch::Batch()
     self._noteCreation(Batch, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGBatchRenderer5BatchC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGBatchRenderer5BatchC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

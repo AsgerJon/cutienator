@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QAnimationGroupPrivate
+from . import QAnimationGroupPrivate, QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -57,8 +57,8 @@ class QParallelAnimationGroupPrivate(QAnimationGroupPrivate):
   'disconnectUncontrolledAnimations', 'animationRemoved',
   '_q_uncontrolledAnimationFinished'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QParallelAnimationGroupPrivate
-  that Python can read are attributes, 2 in all: 'lastLoop',
-  'lastCurrentTime'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 3 in all: 'uncontrolledFinishTime',
+  'lastLoop', 'lastCurrentTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,6 +108,7 @@ class QParallelAnimationGroupPrivate(QAnimationGroupPrivate):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  uncontrolledFinishTime = Field()
   lastLoop = Field()
   lastCurrentTime = Field()
 
@@ -116,6 +117,24 @@ class QParallelAnimationGroupPrivate(QAnimationGroupPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @uncontrolledFinishTime.GET
+  def _getUncontrolledFinishTime(self) -> QHash[QAbstractAnimation, int]:
+    """
+    Reads Qt's data member 'QHash<QAbstractAnimation *, int>
+    QParallelAnimationGroupPrivate::uncontrolledFinishTime' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QParallelAnimationGroupPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QHash<QAbstractAnimation *, int>
+    #      QParallelAnimationGroupPrivate::uncontrolledFinishTime
+    address = self.uglySide.call(
+        'ritual_get_30QParallelAnimationGroupPrivate22uncontrolledFinishTim'
+        'e',
+    )
+    from . import QAbstractAnimation
+    return QHash[QAbstractAnimation, int]._cuteInside(address, self)
 
   @lastLoop.GET
   def _getLastLoop(self) -> int:
@@ -205,6 +224,30 @@ class QParallelAnimationGroupPrivate(QAnimationGroupPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @uncontrolledFinishTime.SET
+  def _setUncontrolledFinishTime(
+      self,
+      value: QHash[QAbstractAnimation, int],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QAbstractAnimation *, int>
+    QParallelAnimationGroupPrivate::uncontrolledFinishTime'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAnimation
+    if isinstance(value, (list, tuple)):
+      value = QHash[QAbstractAnimation, int](value)
+    if not isinstance(value, QHash[QAbstractAnimation, int]):
+      raise TypeException(
+          'uncontrolledFinishTime', value, QHash[QAbstractAnimation, int])
+    #  writes the data member QHash<QAbstractAnimation *, int>
+    #      QParallelAnimationGroupPrivate::uncontrolledFinishTime
+    self.uglySide.call(
+        'ritual_set_30QParallelAnimationGroupPrivate22uncontrolledFinishTim'
+        'e',
+        self._valueOf(value),
+    )
+
   @lastLoop.SET
   def _setLastLoop(self, value: int) -> None:
     """
@@ -259,7 +302,8 @@ class QParallelAnimationGroupPrivate(QAnimationGroupPrivate):
     #  QParallelAnimationGroupPrivate::QParallelAnimationGroupPrivate()
     self._noteCreation(
         QParallelAnimationGroupPrivate, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN30QParallelAnimationGroupPrivateC1Ev'))
+            'QtCore', 'ritual_ZN30QParallelAnimationGroupPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

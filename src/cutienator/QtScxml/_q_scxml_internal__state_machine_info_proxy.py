@@ -15,7 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObject
+from worktoy.dispatch import overload
+
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -36,9 +38,10 @@ class StateMachineInfoProxy(QObject):
   -----------
 
   Every function of Qt's QScxmlInternal::StateMachineInfoProxy that has a
-  ritual and that Python can call so far, 1 name in all: 'metaObject'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 4 names in all: 'metaObject',
+  'statesEntered', 'statesExited', 'transitionsTriggered'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,17 +51,6 @@ class StateMachineInfoProxy(QObject):
   - Qt's 'int
     QScxmlInternal::StateMachineInfoProxy::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-  - Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-  - Qt's 'void
-    QScxmlInternal::StateMachineInfoProxy::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
-    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -81,8 +73,7 @@ class StateMachineInfoProxy(QObject):
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
   - Each name of Qt's QScxmlInternal::StateMachineInfoProxy that has no cute
-    function yet, '__init__', 'statesEntered', 'statesExited',
-    'transitionsTriggered', holds a function that raises
+    function yet, '__init__', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -196,49 +187,80 @@ class StateMachineInfoProxy(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def statesEntered(*__, **_) -> Never:
+  @overload(QList[int])
+  def statesEntered(self, states: QList[int]) -> None:
     """
-    Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesEntered(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlInternal.StateMachineInfoProxy.statesEntered' has no cute "
-        "function yet. Qt's 'void "
-        "QScxmlInternal::StateMachineInfoProxy::statesEntered(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
-        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
-        "yet.")
+    Calls Qt's 'void
+    QScxmlInternal::StateMachineInfoProxy::statesEntered(const
+    QList<QScxmlStateMachineInfo::StateId> &states)'.
 
-  @staticmethod
-  def statesExited(*__, **_) -> Never:
-    """
-    Qt's 'void QScxmlInternal::StateMachineInfoProxy::statesExited(const
-    QList<QScxmlStateMachineInfo::StateId> &states)': names
-    'QList<QScxmlStateMachineInfo::StateId>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QScxmlInternal.StateMachineInfoProxy.statesExited' has no cute "
-        "function yet. Qt's 'void "
-        "QScxmlInternal::StateMachineInfoProxy::statesExited(const "
-        "QList<QScxmlStateMachineInfo::StateId> &states)': names "
-        "'QList<QScxmlStateMachineInfo::StateId>', which has no cute class "
-        "yet.")
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinternal-statemachineinfoproxy.html
 
-  @staticmethod
-  def transitionsTriggered(*__, **_) -> Never:
+    Parameters
+    ----------
+
+    states : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    Qt's 'void
+    #  void QScxmlInternal::StateMachineInfoProxy::statesEntered(const
+    #      QList<QScxmlStateMachineInfo::StateId> &states)
+    self.uglySide.call(
+        'ritual_ZN14QScxmlInternal21StateMachineInfoProxy13statesEnteredERK'
+        '5QListIiE',
+        self._valueOf(states),
+    )
+
+  @overload(QList[int])
+  def statesExited(self, states: QList[int]) -> None:
+    """
+    Calls Qt's 'void
+    QScxmlInternal::StateMachineInfoProxy::statesExited(const
+    QList<QScxmlStateMachineInfo::StateId> &states)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinternal-statemachineinfoproxy.html
+
+    Parameters
+    ----------
+
+    states : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QScxmlInternal::StateMachineInfoProxy::statesExited(const
+    #      QList<QScxmlStateMachineInfo::StateId> &states)
+    self.uglySide.call(
+        'ritual_ZN14QScxmlInternal21StateMachineInfoProxy12statesExitedERK5'
+        'QListIiE',
+        self._valueOf(states),
+    )
+
+  @overload(QList[int])
+  def transitionsTriggered(self, transitions: QList[int]) -> None:
+    """
+    Calls Qt's 'void
     QScxmlInternal::StateMachineInfoProxy::transitionsTriggered(const
-    QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names
-    'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute class
-    yet.
+    QList<QScxmlStateMachineInfo::TransitionId> &transitions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlinternal-statemachineinfoproxy.html
+
+    Parameters
+    ----------
+
+    transitions : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    raise NotImplementedError(
-        "'QScxmlInternal.StateMachineInfoProxy.transitionsTriggered' has no "
-        "cute function yet. Qt's 'void "
-        "QScxmlInternal::StateMachineInfoProxy::transitionsTriggered(const "
-        "QList<QScxmlStateMachineInfo::TransitionId> &transitions)': names "
-        "'QList<QScxmlStateMachineInfo::TransitionId>', which has no cute "
-        "class yet.")
+    #  void QScxmlInternal::StateMachineInfoProxy::transitionsTriggered(const
+    #      QList<QScxmlStateMachineInfo::TransitionId> &transitions)
+    self.uglySide.call(
+        'ritual_ZN14QScxmlInternal21StateMachineInfoProxy20transitionsTrigg'
+        'eredERK5QListIiE',
+        self._valueOf(transitions),
+    )

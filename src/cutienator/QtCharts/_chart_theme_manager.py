@@ -21,11 +21,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QHash, QList, QObject
 from . import QAbstractSeries, QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QColor, QGradient
@@ -57,13 +57,14 @@ class ChartThemeManager(QObject):
   -----------
 
   Every function of Qt's ChartThemeManager that has a ritual and that Python
-  can call so far, 15 names in all: 'metaObject', 'tr', 'setTheme', 'theme',
-  'decorateChart', 'decorateLegend', 'updateSeries',
+  can call so far, 16 names in all: 'metaObject', 'tr', 'setTheme', 'theme',
+  'decorateChart', 'decorateLegend', 'updateSeries', 'seriesMap',
   'generateSeriesGradients', 'colorAt', 'createIndexKey', 'seriesCount',
   'handleSeriesAdded', 'handleSeriesRemoved', 'handleAxisAdded',
   'handleAxisRemoved'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's ChartThemeManager that Python can read are
-  attributes, 2 in all: 'm_axisList', 'm_chart'; see the section 'NAMESPACE'.
+  attributes, 3 in all: 'm_seriesMap', 'm_axisList', 'm_chart'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +73,6 @@ class ChartThemeManager(QObject):
     own inner workings.
   - Qt's 'int ChartThemeManager::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap()
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -94,9 +93,6 @@ class ChartThemeManager(QObject):
   - Qt tells when it has removed the C++ ChartThemeManager. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's ChartThemeManager that has no cute function yet,
-    'seriesMap', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside ChartThemeManager, each a class in here as in
@@ -157,7 +153,8 @@ class ChartThemeManager(QObject):
     #  QString ChartThemeManager::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN17ChartThemeManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QList[QColor])
@@ -188,7 +185,9 @@ class ChartThemeManager(QObject):
     address = Rituals.callFrom(
         'QtCharts',
         'ritual_ZN17ChartThemeManager23generateSeriesGradientsERK5QListI6QC'
-        'olorE', CuteMixin._valueOf(colors))
+        'olorE',
+        CuteMixin._valueOf(colors),
+    )
     from ..QtGui import QGradient
     return QList[QGradient]._cuteOwning(address)
 
@@ -225,7 +224,8 @@ class ChartThemeManager(QObject):
     #      &end, qreal pos)
     address = Rituals.callFrom(
         'QtCharts', 'ritual_ZN17ChartThemeManager7colorAtERK6QColorS2_d',
-        CuteMixin._valueOf(start), CuteMixin._valueOf(end), pos)
+        CuteMixin._valueOf(start), CuteMixin._valueOf(end), pos,
+    )
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -258,7 +258,8 @@ class ChartThemeManager(QObject):
     #      pos)
     address = Rituals.callFrom(
         'QtCharts', 'ritual_ZN17ChartThemeManager7colorAtERK9QGradientd',
-        CuteMixin._valueOf(gradient), pos)
+        CuteMixin._valueOf(gradient), pos,
+    )
     from ..QtGui import QColor
     return QColor._cuteOwning(address)
 
@@ -285,6 +286,7 @@ class ChartThemeManager(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_seriesMap = Field()
   m_axisList = Field()
   m_chart = Field()
 
@@ -293,6 +295,21 @@ class ChartThemeManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_seriesMap.GET
+  def _getM_seriesMap(self) -> QHash[QAbstractSeries, int]:
+    """
+    Reads Qt's data member 'QHash<QAbstractSeries *, int>
+    ChartThemeManager::m_seriesMap' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    ChartThemeManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QAbstractSeries *, int>
+    #      ChartThemeManager::m_seriesMap
+    address = self.uglySide.call(
+        'ritual_get_17ChartThemeManager11m_seriesMap',
+    )
+    return QHash[QAbstractSeries, int]._cuteInside(address, self)
 
   @m_axisList.GET
   def _getM_axisList(self) -> QList[QAbstractAxis]:
@@ -357,6 +374,23 @@ class ChartThemeManager(QObject):
     from . import ChartTheme
     return ChartTheme._cuteAt(address)
 
+  def seriesMap(self) -> QHash[QAbstractSeries, int]:
+    """
+    Calls Qt's 'QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/chartthememanager.html#seriesMap
+
+    Returns
+    -------
+
+    QHash[QAbstractSeries, int]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap() const
+    address = self.uglySide.call('ritual_ZNK17ChartThemeManager9seriesMapEv')
+    return QHash[QAbstractSeries, int]._cuteOwning(address)
+
   @overload(QList[int])
   def createIndexKey(self, keys: QList[int]) -> int:
     """
@@ -405,6 +439,23 @@ class ChartThemeManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_seriesMap.SET
+  def _setM_seriesMap(self, value: QHash[QAbstractSeries, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<QAbstractSeries *, int>
+    ChartThemeManager::m_seriesMap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QAbstractSeries, int](value)
+    if not isinstance(value, QHash[QAbstractSeries, int]):
+      raise TypeException('m_seriesMap', value, QHash[QAbstractSeries, int])
+    #  writes the data member QHash<QAbstractSeries *, int>
+    #      ChartThemeManager::m_seriesMap
+    self.uglySide.call(
+        'ritual_set_17ChartThemeManager11m_seriesMap', self._valueOf(value),
+    )
 
   @m_axisList.SET
   def _setM_axisList(self, value: QList[QAbstractAxis]) -> None:
@@ -489,7 +540,8 @@ class ChartThemeManager(QObject):
     #  ChartThemeManager::ChartThemeManager(QChart *chart)
     self._noteCreation(ChartThemeManager, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN17ChartThemeManagerC1EP6QChart',
-        self._addressOf(chart)))
+        self._addressOf(chart),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -695,14 +747,3 @@ class ChartThemeManager(QObject):
         'ritual_ZN17ChartThemeManager17handleAxisRemovedEP13QAbstractAxis',
         self._addressOf(axis),
     )
-
-  @staticmethod
-  def seriesMap(*__, **_) -> Never:
-    """
-    Qt's 'QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'ChartThemeManager.seriesMap' has no cute function yet. Qt's "
-        "'QHash<QAbstractSeries *, int> ChartThemeManager::seriesMap() "
-        "const': gives a type Python has no way to take yet.")

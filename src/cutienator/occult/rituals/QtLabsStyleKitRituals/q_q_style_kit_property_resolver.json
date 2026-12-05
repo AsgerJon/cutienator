@@ -19,6 +19,12 @@
       "nothing", "address"
     ],
     "ritual_ZN26QQStyleKitPropertyResolverC1Ev": ["address"],
-    "ritual_ZN26QQStyleKitPropertyResolverC1ERKS_": ["address", "address"]
+    "ritual_ZN26QQStyleKitPropertyResolverC1ERKS_": ["address", "address"],
+    "ritual_ZN26QQStyleKitPropertyResolver18writeStylePropertyEPK23QQStyleKitPropertyGroupN4QQSK8PropertyERK8QVariant": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_ZN26QQStyleKitPropertyResolver21hasLocalStylePropertyEPK23QQStyleKitPropertyGroupN4QQSK8PropertyE": [
+      "bool", "address", "address"
+    ]
   }
 }

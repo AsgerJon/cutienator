@@ -207,7 +207,8 @@ class RenderStateNode(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::RenderStateNode::RenderStateNode()
     self._noteCreation(RenderStateNode, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15RenderStateNodeC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15RenderStateNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

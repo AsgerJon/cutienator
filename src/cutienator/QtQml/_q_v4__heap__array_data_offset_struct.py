@@ -292,7 +292,8 @@ class ArrayDataOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ArrayDataOffsetStruct::ArrayDataOffsetStruct()
     self._noteCreation(ArrayDataOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap21ArrayDataOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap21ArrayDataOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ArrayDataOffsetStruct) -> None:
@@ -316,7 +317,8 @@ class ArrayDataOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ArrayDataOffsetStruct &other)
     self._noteCreation(ArrayDataOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap21ArrayDataOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ArrayDataOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::ArrayDataOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,6 +25,26 @@
     "ritual_get_3QV44Heap10DateObject6m_date": ["address", "address"],
     "ritual_set_3QV44Heap10DateObject6m_date": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN3QV44Heap10DateObject4initEd": ["nothing", "address", "double"],
+    "ritual_ZN3QV44Heap10DateObject4initERK9QDateTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV44Heap10DateObject4initERK9QDateTimePNS0_6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE": [
+      "nothing", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN3QV44Heap10DateObject4initE5QDatePNS0_6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE": [
+      "nothing", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN3QV44Heap10DateObject4initE5QTimePNS0_6ObjectEi6QFlagsINS0_15ReferenceObject4FlagEE": [
+      "nothing", "address", "address", "address", "int", "int"
+    ],
+    "ritual_ZN3QV44Heap10DateObject10setVariantERK8QVariant": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZN3QV44Heap10DateObject7setDateEd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_ZN3QV44Heap10DateObject13readReferenceEv": ["bool", "address"]
   }
 }

@@ -126,7 +126,8 @@ class QQmlBindableToUnbindablePropertyBinding(QPropertyObserver, QQmlPropertyToU
         'QtQml',
         'ritual_ZN39QQmlBindableToUnbindablePropertyBinding6updateEP17QProp'
         'ertyObserverP20QUntypedPropertyData',
-        CuteMixin._addressOf(observer), CuteMixin._addressOf(a1))
+        CuteMixin._addressOf(observer), CuteMixin._addressOf(a1),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

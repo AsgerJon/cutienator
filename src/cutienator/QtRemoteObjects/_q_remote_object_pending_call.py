@@ -124,7 +124,8 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN24QRemoteObjectPendingCall17fromCompletedCallERK8QVariant',
-        CuteMixin._valueOf(returnValue))
+        CuteMixin._valueOf(returnValue),
+    )
     return QRemoteObjectPendingCall._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,7 +255,8 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     """
     #  QRemoteObjectPendingCall::QRemoteObjectPendingCall()
     self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.callFrom(
-        'QtRemoteObjects', 'ritual_ZN24QRemoteObjectPendingCallC1Ev'))
+        'QtRemoteObjects', 'ritual_ZN24QRemoteObjectPendingCallC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRemoteObjectPendingCall) -> None:
@@ -277,7 +279,8 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     #      QRemoteObjectPendingCall &other)
     self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN24QRemoteObjectPendingCallC1ERKS_',
-        self._valueOf(other, 'QRemoteObjectPendingCall')))
+        self._valueOf(other, 'QRemoteObjectPendingCall'),
+    ))
 
   @overload(QRemoteObjectPendingCallData)
   @overload(NoneType)
@@ -302,7 +305,9 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRemoteObjectPendingCall, lambda: Rituals.callFrom(
         'QtRemoteObjects',
         'ritual_ZN24QRemoteObjectPendingCallC1EP28QRemoteObjectPendingCallD'
-        'ata', self._addressOf(dd)))
+        'ata',
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,10 +352,10 @@ class QRemoteObjectPendingCall(CuteMixin, metaclass=MetaCute):
     )
 
 
-#  Qt's 'QHash<int, QRemoteObjectPendingCall>': the QHash from a number to
-#  QRemoteObjectPendingCall, which 'QHash[int, QRemoteObjectPendingCall]'
-#  gives. It is completed here, in the file of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QRemoteObjectPendingCall>', which 'QHash[int,
+#  QRemoteObjectPendingCall]' gives. It is completed here, in the file of the
+#  class whose rituals it has.
+QHash.createSpecialization(
     int, QRemoteObjectPendingCall, 'value',
     make='ritual_map_make_QHash_int_QRemoteObjectPendingCall',
     put='ritual_map_put_QHash_int_QRemoteObjectPendingCall',

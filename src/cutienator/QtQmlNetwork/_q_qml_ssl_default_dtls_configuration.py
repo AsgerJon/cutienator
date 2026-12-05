@@ -139,8 +139,8 @@ class QQmlSslDefaultDtlsConfiguration(QQmlSslConfiguration):
     #  QQmlSslDefaultDtlsConfiguration::QQmlSslDefaultDtlsConfiguration()
     self._noteCreation(
         QQmlSslDefaultDtlsConfiguration, lambda: Rituals.callFrom(
-            'QtQmlNetwork',
-            'ritual_ZN31QQmlSslDefaultDtlsConfigurationC1Ev'))
+            'QtQmlNetwork', 'ritual_ZN31QQmlSslDefaultDtlsConfigurationC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlSslDefaultDtlsConfiguration) -> None:
@@ -166,7 +166,8 @@ class QQmlSslDefaultDtlsConfiguration(QQmlSslConfiguration):
         QQmlSslDefaultDtlsConfiguration, lambda: Rituals.callFrom(
             'QtQmlNetwork',
             'ritual_ZN31QQmlSslDefaultDtlsConfigurationC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,6 +25,10 @@
     "ritual_get_16QLoggingRegistry14categoryFilter": ["address", "address"],
     "ritual_set_16QLoggingRegistry14categoryFilter": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN16QLoggingRegistry15initializeRulesEv": ["nothing", "address"],
+    "ritual_ZN16QLoggingRegistry11setApiRulesERK7QString": [
+      "nothing", "address", "text"
     ]
   }
 }

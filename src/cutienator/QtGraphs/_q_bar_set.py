@@ -133,8 +133,9 @@ class QBarSet(QObject):
     """
     #  QString QBarSet::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN7QBarSet2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGraphs', 'ritual_ZN7QBarSet2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,7 +602,8 @@ class QBarSet(QObject):
     #  QBarSet::QBarSet(QObject *parent)
     self._noteCreation(QBarSet, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN7QBarSetC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -625,8 +627,9 @@ class QBarSet(QObject):
     """
     #  QBarSet::QBarSet(const QString &label, QObject *parent)
     self._noteCreation(QBarSet, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN7QBarSetC1ERK7QStringP7QObject', label,
-        self._addressOf(parent, 'QObject')))
+        'QtGraphs', 'ritual_ZN7QBarSetC1ERK7QStringP7QObject',
+        label, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1141,7 +1144,7 @@ class QBarSet(QObject):
 #  Qt's 'QList<QBarSet *>': the list of QBarSet, which 'QList[QBarSet]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QBarSet.
-QList.createKind(
+QList.createSpecialization(
     QBarSet, 'address',
     make='ritual_list_make_QBarSet_ptr',
     add='ritual_list_add_QBarSet_ptr',

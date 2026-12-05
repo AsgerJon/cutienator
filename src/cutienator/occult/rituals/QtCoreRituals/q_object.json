@@ -213,6 +213,20 @@
     "ritual_qset_add_QObject_ptr": ["nothing", "address", "address"],
     "ritual_qset_size_QObject_ptr": ["long long", "address"],
     "ritual_qset_at_QObject_ptr": ["address", "address", "long long"],
-    "ritual_qset_drop_QObject_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QObject_ptr": ["nothing", "address"],
+    "ritual_map_make_QHash_QObject_ptr_bool": ["address"],
+    "ritual_map_put_QHash_QObject_ptr_bool": [
+      "nothing", "address", "address", "bool"
+    ],
+    "ritual_map_size_QHash_QObject_ptr_bool": ["long long", "address"],
+    "ritual_map_key_QHash_QObject_ptr_bool": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QObject_ptr_bool": [
+      "bool", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QObject_ptr_bool": ["bool", "address", "address"],
+    "ritual_map_get_QHash_QObject_ptr_bool": ["bool", "address", "address"],
+    "ritual_map_drop_QHash_QObject_ptr_bool": ["nothing", "address"]
   }
 }

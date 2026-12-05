@@ -160,7 +160,8 @@ class QQmlMetaTypeInterface(QtPrivate.QMetaTypeInterface):
     #  QQmlMetaTypeInterface::QQmlMetaTypeInterface(QByteArray name)
     self._noteCreation(QQmlMetaTypeInterface, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN21QQmlMetaTypeInterfaceC1E10QByteArray',
-        self._valueOf(name)))
+        self._valueOf(name),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -216,7 +216,8 @@ class QLottieSolidLayer(QLottieLayer):
     """
     #  QLottieSolidLayer::QLottieSolidLayer()
     self._noteCreation(QLottieSolidLayer, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN17QLottieSolidLayerC1Ev'))
+        'QtLottie', 'ritual_ZN17QLottieSolidLayerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieSolidLayer) -> None:
@@ -238,7 +239,8 @@ class QLottieSolidLayer(QLottieLayer):
     #  QLottieSolidLayer::QLottieSolidLayer(const QLottieSolidLayer &other)
     self._noteCreation(QLottieSolidLayer, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN17QLottieSolidLayerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

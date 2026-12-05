@@ -1648,3 +1648,24 @@ QList<QScatter3DSeries *> *ritual_own_ZN19Scatter3DController17scatterSeriesList
   return new QList<QScatter3DSeries *>(
       self->Scatter3DController::scatterSeriesList());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QList<InsertRemoveRecord>
+//      Scatter3DController::m_insertRemoveRecords
+extern "C" Q_DECL_EXPORT
+QList<Scatter3DController::InsertRemoveRecord> *ritual_get_19Scatter3DController21m_insertRemoveRecords(
+    Scatter3DController *self) {
+  return &self->m_insertRemoveRecords;
+}
+
+//  writes the data member QList<InsertRemoveRecord>
+//      Scatter3DController::m_insertRemoveRecords
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController21m_insertRemoveRecords(
+    Scatter3DController *self,
+    const QList<Scatter3DController::InsertRemoveRecord> *value) {
+  self->m_insertRemoveRecords = *value;
+}

@@ -759,7 +759,8 @@ class PickingProxy(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::PickingProxy::PickingProxy()
     self._noteCreation(PickingProxy, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12PickingProxyC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12PickingProxyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

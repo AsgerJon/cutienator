@@ -114,7 +114,8 @@ class QSGTextureProvider(QObject):
     #  QString QSGTextureProvider::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QSGTextureProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,7 +223,8 @@ class QSGTextureProvider(QObject):
     """
     #  QSGTextureProvider::QSGTextureProvider()
     self._noteCreation(QSGTextureProvider, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN18QSGTextureProviderC1Ev'))
+        'QtQuick', 'ritual_ZN18QSGTextureProviderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,7 +260,7 @@ class QSGTextureProvider(QObject):
 #  Qt's 'QList<QSGTextureProvider *>': the list of QSGTextureProvider, which
 #  'QList[QSGTextureProvider]' gives. It is made here, so that there is one
 #  as soon as there can be a QSGTextureProvider.
-QList.createKind(
+QList.createSpecialization(
     QSGTextureProvider, 'address',
     make='ritual_list_make_QSGTextureProvider_ptr',
     add='ritual_list_add_QSGTextureProvider_ptr',

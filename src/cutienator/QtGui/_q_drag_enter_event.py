@@ -180,7 +180,8 @@ class QDragEnterEvent(QDragMoveEvent):
     """
     #  QDragEnterEvent::QDragEnterEvent(const QDragEnterEvent &a0)
     self._noteCreation(QDragEnterEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QDragEnterEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN15QDragEnterEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(
       QPoint, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -235,7 +236,8 @@ class QDragEnterEvent(QDragMoveEvent):
         'ritual_ZN15QDragEnterEventC1ERK6QPoint6QFlagsIN2Qt10DropActionEEPK'
         '9QMimeDataS3_INS4_11MouseButtonEES3_INS4_16KeyboardModifierEE',
         self._valueOf(pos), actions.value, self._addressOf(data),
-        buttons.value, modifiers.value))
+        buttons.value, modifiers.value,
+    ))
 
   @overload(
       QPointF, Qt.DropActions, QMimeData, Qt.MouseButtons,
@@ -290,7 +292,8 @@ class QDragEnterEvent(QDragMoveEvent):
         'ritual_ZN15QDragEnterEventC1E7QPointF6QFlagsIN2Qt10DropActionEEPK9'
         'QMimeDataS1_INS2_11MouseButtonEES1_INS2_16KeyboardModifierEE',
         self._valueOf(pos, 'QPointF'), actions.value, self._addressOf(data),
-        buttons.value, modifiers.value))
+        buttons.value, modifiers.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

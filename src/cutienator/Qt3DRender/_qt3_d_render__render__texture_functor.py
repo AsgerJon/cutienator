@@ -316,8 +316,9 @@ class TextureFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(TextureFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render14TextureFunctorC1EPNS0_16AbstractRend'
-        'ererEPNS0_14TextureManagerE', self._addressOf(renderer),
-        self._addressOf(textureNodeManager)))
+        'ererEPNS0_14TextureManagerE',
+        self._addressOf(renderer), self._addressOf(textureNodeManager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: TextureFunctor) -> None:
@@ -341,7 +342,8 @@ class TextureFunctor(Qt3DCore.QBackendNodeMapper):
     #      Qt3DRender::Render::TextureFunctor &other)
     self._noteCreation(TextureFunctor, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14TextureFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

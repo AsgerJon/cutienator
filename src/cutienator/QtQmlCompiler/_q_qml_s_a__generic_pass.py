@@ -165,7 +165,8 @@ class GenericPass(CuteMixin, metaclass=MetaCute):
     self._noteCreation(GenericPass, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA11GenericPassC1EPNS_11PassManagerE',
-        self._addressOf(manager)))
+        self._addressOf(manager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -91,7 +91,8 @@ class QKdeTheme(QGenericUnixTheme):
     """
     #  QPlatformTheme *QKdeTheme::createKdeTheme()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN9QKdeTheme14createKdeThemeEv')
+        'QtGui', 'ritual_ZN9QKdeTheme14createKdeThemeEv',
+    )
     return QPlatformTheme._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,7 +360,8 @@ class QKdeTheme(QGenericUnixTheme):
     #  QKdeTheme::QKdeTheme(const QStringList &kdeDirs, int kdeVersion)
     self._noteCreation(QKdeTheme, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN9QKdeThemeC1ERK5QListI7QStringEi',
-        self._valueOf(kdeDirs), kdeVersion))
+        self._valueOf(kdeDirs), kdeVersion,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

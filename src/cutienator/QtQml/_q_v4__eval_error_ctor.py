@@ -99,7 +99,9 @@ class EvalErrorCtor(QV4.ErrorCtor):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV413EvalErrorCtor16defaultPrototypeEPNS_15ExecutionEngi'
-        'neE', CuteMixin._addressOf(e))
+        'neE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1961,3 +1961,41 @@ QWindowSystemInterface *ritual_ZN22QWindowSystemInterfaceC1ERKS_(
     const QWindowSystemInterface *other) {
   return new QWindowSystemInterface(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QWindowSystemInterface::handleExtendedKeyEvent(QWindow *window,
+//      ulong timestamp, const QInputDevice *device, QEvent::Type type, int
+//      key, Qt::KeyboardModifiers modifiers, quint32 nativeScanCode, quint32
+//      nativeVirtualKey, quint32 nativeModifiers, const QString &text, bool
+//      autorep, ushort count)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN22QWindowSystemInterface22handleExtendedKeyEventEP7QWindowmPK12QInputDeviceN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEEjjjRK7QStringbt(
+    QWindow *window,
+    ulong timestamp,
+    const QInputDevice *device,
+    QEvent::Type type,
+    int key,
+    int modifiers,
+    quint32 nativeScanCode,
+    quint32 nativeVirtualKey,
+    quint32 nativeModifiers,
+    const QString *text,
+    bool autorep,
+    ushort count) {
+  return QWindowSystemInterface::handleExtendedKeyEvent(
+      window,
+      timestamp,
+      device,
+      type,
+      key,
+      QFlags<Qt::KeyboardModifier>::fromInt(modifiers),
+      nativeScanCode,
+      nativeVirtualKey,
+      nativeModifiers,
+      *text,
+      autorep,
+      count);
+}

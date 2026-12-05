@@ -155,7 +155,8 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
     #      n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN24DeclarativeScatterSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -190,8 +191,9 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
     Rituals.callFrom(
         'QtChartsQml',
         'ritual_ZN24DeclarativeScatterSeries25appendDeclarativeChildrenEP16'
-        'QQmlListPropertyI7QObjectEPS1_', list,
-        CuteMixin._addressOf(element, 'QObject'))
+        'QQmlListPropertyI7QObjectEPS1_',
+        list, CuteMixin._addressOf(element, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -642,7 +644,8 @@ class DeclarativeScatterSeries(QScatterSeries, DeclarativeXySeries, QQmlParserSt
     #  DeclarativeScatterSeries::DeclarativeScatterSeries(QObject *parent)
     self._noteCreation(DeclarativeScatterSeries, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN24DeclarativeScatterSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

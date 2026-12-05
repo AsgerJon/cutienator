@@ -989,7 +989,8 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     #      bool isLayout)
     self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QGraphicsLayoutItemC1EPS_b',
-        self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout))
+        self._addressOf(parent, 'QGraphicsLayoutItem'), isLayout,
+    ))
 
   @overload(QGraphicsLayoutItemPrivate)
   def __init__(self, dd: QGraphicsLayoutItemPrivate) -> None:
@@ -1013,7 +1014,8 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGraphicsLayoutItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QGraphicsLayoutItemC1ER26QGraphicsLayoutItemPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1100,7 +1102,7 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QGraphicsLayoutItem *>': the list of QGraphicsLayoutItem,
 #  which 'QList[QGraphicsLayoutItem]' gives. It is made here, so that there
 #  is one as soon as there can be a QGraphicsLayoutItem.
-QList.createKind(
+QList.createSpecialization(
     QGraphicsLayoutItem, 'address',
     make='ritual_list_make_QGraphicsLayoutItem_ptr',
     add='ritual_list_add_QGraphicsLayoutItem_ptr',

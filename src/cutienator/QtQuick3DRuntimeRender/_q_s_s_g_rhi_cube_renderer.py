@@ -148,7 +148,8 @@ class QSSGRhiCubeRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiCubeRenderer::QSSGRhiCubeRenderer()
     self._noteCreation(QSSGRhiCubeRenderer, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiCubeRendererC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiCubeRendererC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiCubeRenderer) -> None:
@@ -171,7 +172,8 @@ class QSSGRhiCubeRenderer(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGRhiCubeRenderer, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN19QSSGRhiCubeRendererC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

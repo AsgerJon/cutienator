@@ -109,7 +109,9 @@ class UrlSearchParamsPrototype(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV424UrlSearchParamsPrototype16defaultPrototypeEPNS_15Ex'
-        'ecutionEngineE', CuteMixin._addressOf(e))
+        'ecutionEngineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

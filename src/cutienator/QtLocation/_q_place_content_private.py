@@ -17,9 +17,10 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QMap, QSharedData
 from . import QPlaceContent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,7 +49,7 @@ class QPlaceContentPrivate(QSharedData):
   Every function of Qt's QPlaceContentPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'compare', 'type'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QPlaceContentPrivate that Python can read are attributes, 1 in all:
+  QPlaceContentPrivate that Python can read are attributes, 2 in all: 'data',
   'm_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -105,6 +106,7 @@ class QPlaceContentPrivate(QSharedData):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  data = Field()
   m_type = Field()
 
   #  Virtual Variables
@@ -112,6 +114,20 @@ class QPlaceContentPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.GET
+  def _getData(self) -> QMap[QPlaceContent.DataTag, QVariant]:
+    """
+    Reads Qt's data member 'QMap<QPlaceContent::DataTag, QVariant>
+    QPlaceContentPrivate::data' in place: what it gives stands for the member
+    itself, and a change made through it changes this QPlaceContentPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QPlaceContent::DataTag, QVariant>
+    #      QPlaceContentPrivate::data
+    address = self.uglySide.call('ritual_get_20QPlaceContentPrivate4data')
+    from ..QtCore import QVariant
+    return QMap[QPlaceContent.DataTag, QVariant]._cuteInside(address, self)
 
   @m_type.GET
   def _getM_type(self) -> QPlaceContent.Type:
@@ -171,6 +187,25 @@ class QPlaceContentPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.SET
+  def _setData(self, value: QMap[QPlaceContent.DataTag, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QMap<QPlaceContent::DataTag, QVariant>
+    QPlaceContentPrivate::data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[QPlaceContent.DataTag, QVariant](value)
+    if not isinstance(value, QMap[QPlaceContent.DataTag, QVariant]):
+      raise TypeException(
+          'data', value, QMap[QPlaceContent.DataTag, QVariant])
+    #  writes the data member QMap<QPlaceContent::DataTag, QVariant>
+    #      QPlaceContentPrivate::data
+    self.uglySide.call(
+        'ritual_set_20QPlaceContentPrivate4data', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,7 +250,8 @@ class QPlaceContentPrivate(QSharedData):
     self._noteCreation(QPlaceContentPrivate, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN20QPlaceContentPrivateC1EN13QPlaceContent4TypeE',
-        type.value))
+        type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContentPrivate) -> None:
@@ -238,7 +274,8 @@ class QPlaceContentPrivate(QSharedData):
     #      &other)
     self._noteCreation(QPlaceContentPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN20QPlaceContentPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSet
+from ..QtCore import QHash, QList, QSet
 from . import QSSGRenderNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -734,7 +734,8 @@ class QSSGRenderLayer(QSSGRenderNode):
       self._noteCreation(
           QSSGRenderLayer.FogOptions, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN15QSSGRenderLayer10FogOptionsC1Ev'))
+              'ritual_ZN15QSSGRenderLayer10FogOptionsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderLayer.FogOptions) -> None:
@@ -759,7 +760,8 @@ class QSSGRenderLayer(QSSGRenderNode):
           QSSGRenderLayer.FogOptions, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN15QSSGRenderLayer10FogOptionsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -994,7 +996,8 @@ class QSSGRenderLayer(QSSGRenderNode):
       self._noteCreation(
           QSSGRenderLayer.LightProbeSettings, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1Ev'))
+              'ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGRenderLayer.LightProbeSettings) -> None:
@@ -1020,7 +1023,8 @@ class QSSGRenderLayer(QSSGRenderNode):
           QSSGRenderLayer.LightProbeSettings, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN15QSSGRenderLayer18LightProbeSettingsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1068,7 +1072,9 @@ class QSSGRenderLayer(QSSGRenderNode):
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN15QSSGRenderLayer24ssaaMultiplierForQualityENS_9AAQuality'
-        'E', quality.value)
+        'E',
+        quality.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2631,7 +2637,8 @@ class QSSGRenderLayer(QSSGRenderNode):
     """
     #  QSSGRenderLayer::QSSGRenderLayer()
     self._noteCreation(QSSGRenderLayer, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRenderLayerC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN15QSSGRenderLayerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2758,7 +2765,7 @@ class QSSGRenderLayer(QSSGRenderNode):
 #  Qt's 'QSet<QSSGRenderLayer *>': the set of QSSGRenderLayer, which
 #  'QSet[QSSGRenderLayer]' gives. It is made here, so that there is one as
 #  soon as there can be a QSSGRenderLayer.
-QSet.createKind(
+QSet.createSpecialization(
     QSSGRenderLayer, 'address',
     make='ritual_qset_make_QSSGRenderLayer_ptr',
     add='ritual_qset_add_QSSGRenderLayer_ptr',
@@ -2771,11 +2778,28 @@ QSet.createKind(
 #  Qt's 'QList<QSSGRenderLayer *>': the list of QSSGRenderLayer, which
 #  'QList[QSSGRenderLayer]' gives. It is made here, so that there is one as
 #  soon as there can be a QSSGRenderLayer.
-QList.createKind(
+QList.createSpecialization(
     QSSGRenderLayer, 'address',
     make='ritual_list_make_QSSGRenderLayer_ptr',
     add='ritual_list_add_QSSGRenderLayer_ptr',
     size='ritual_list_size_QSSGRenderLayer_ptr',
     at='ritual_list_at_QSSGRenderLayer_ptr',
     drop='ritual_list_drop_QSSGRenderLayer_ptr',
+)
+
+
+#  Qt's 'QHash<QSSGRenderLayer *, uint32_t>', which 'QHash[QSSGRenderLayer,
+#  'quint32']' gives. It is completed here, in the file of the class whose
+#  rituals it has.
+QHash.createSpecialization(
+    QSSGRenderLayer, 'quint32', 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QSSGRenderLayer_ptr_quint32',
+    put='ritual_map_put_QHash_QSSGRenderLayer_ptr_quint32',
+    size='ritual_map_size_QHash_QSSGRenderLayer_ptr_quint32',
+    key='ritual_map_key_QHash_QSSGRenderLayer_ptr_quint32',
+    value='ritual_map_value_QHash_QSSGRenderLayer_ptr_quint32',
+    has='ritual_map_has_QHash_QSSGRenderLayer_ptr_quint32',
+    get='ritual_map_get_QHash_QSSGRenderLayer_ptr_quint32',
+    drop='ritual_map_drop_QHash_QSSGRenderLayer_ptr_quint32',
 )

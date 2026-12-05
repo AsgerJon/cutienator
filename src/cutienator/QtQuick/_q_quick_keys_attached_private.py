@@ -306,7 +306,8 @@ class QQuickKeysAttachedPrivate(QObjectPrivate):
     """
     #  QQuickKeysAttachedPrivate::QQuickKeysAttachedPrivate()
     self._noteCreation(QQuickKeysAttachedPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN25QQuickKeysAttachedPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN25QQuickKeysAttachedPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

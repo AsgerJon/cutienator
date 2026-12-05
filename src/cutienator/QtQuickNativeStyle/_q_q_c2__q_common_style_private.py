@@ -516,7 +516,8 @@ class QCommonStylePrivate(QQC2.QStylePrivate):
     """
     #  QQC2::QCommonStylePrivate::QCommonStylePrivate()
     self._noteCreation(QCommonStylePrivate, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC219QCommonStylePrivateC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC219QCommonStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

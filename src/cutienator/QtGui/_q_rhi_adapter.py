@@ -134,7 +134,8 @@ class QRhiAdapter(CuteMixin, metaclass=MetaCute):
     """
     #  QRhiAdapter::QRhiAdapter()
     self._noteCreation(QRhiAdapter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QRhiAdapterC1Ev'))
+        'QtGui', 'ritual_ZN11QRhiAdapterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,7 +161,7 @@ class QRhiAdapter(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QRhiAdapter *>': the list of QRhiAdapter, which
 #  'QList[QRhiAdapter]' gives. It is made here, so that there is one as soon
 #  as there can be a QRhiAdapter.
-QList.createKind(
+QList.createSpecialization(
     QRhiAdapter, 'address',
     make='ritual_list_make_QRhiAdapter_ptr',
     add='ritual_list_add_QRhiAdapter_ptr',

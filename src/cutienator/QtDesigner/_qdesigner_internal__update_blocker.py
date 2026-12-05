@@ -193,7 +193,8 @@ class UpdateBlocker(CuteMixin, metaclass=MetaCute):
     self._noteCreation(UpdateBlocker, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal13UpdateBlockerC1EP7QWidget',
-        self._addressOf(w)))
+        self._addressOf(w),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -460,8 +460,9 @@ class Script(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Script, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV46ScriptC1EPNS_16ExecutionContextENS_8Compiler11Contex'
-        'tTypeERK7QStringS7_i', self._addressOf(scope), mode.value,
-        sourceCode, source, line))
+        'tTypeERK7QStringS7_i',
+        self._addressOf(scope), mode.value, sourceCode, source, line,
+    ))
 
   @overload(WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], bool, str)
   @overload(WAIT['QV4.ExecutionEngine'], NoneType, bool, str)
@@ -526,8 +527,10 @@ class Script(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Script, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV46ScriptC1EPNS_15ExecutionEngineEPNS_10QmlContextEbRK7'
-        'QStringS7_i', self._addressOf(engine), self._addressOf(qml),
-        parseAsBinding, sourceCode, source, line))
+        'QStringS7_i',
+        self._addressOf(engine), self._addressOf(qml), parseAsBinding,
+        sourceCode, source, line,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

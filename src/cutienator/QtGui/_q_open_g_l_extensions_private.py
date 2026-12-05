@@ -269,7 +269,8 @@ class QOpenGLExtensionsPrivate(QOpenGLExtraFunctionsPrivate):
     #      QOpenGLExtensionsPrivate &other)
     self._noteCreation(QOpenGLExtensionsPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN24QOpenGLExtensionsPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

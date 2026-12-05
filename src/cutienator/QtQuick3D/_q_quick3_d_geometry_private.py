@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3DUtils import QSSGRenderComponentType
 from . import QQuick3DGeometry, QQuick3DObjectPrivate
 
@@ -49,18 +50,11 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
   Python can call so far, 2 names in all: 'semanticFromName',
   'toComponentType'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QQuick3DGeometryPrivate that Python can read are
-  attributes, 13 in all: 'm_vertexBuffer', 'm_targetBuffer', 'm_indexBuffer',
-  'm_attributeCount', 'm_targetAttributeCount', 'm_primitiveType', 'm_min',
-  'm_max', 'm_stride', 'm_geometryChanged', 'm_geometryBoundsChanged',
-  'm_targetChanged', 'm_usesOldTargetSemantics'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'reads the data member QVector<Subset>
-    QQuick3DGeometryPrivate::m_subsets': a list of
-    'QQuick3DGeometryPrivate::Subset', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
+  attributes, 14 in all: 'm_vertexBuffer', 'm_targetBuffer', 'm_indexBuffer',
+  'm_subsets', 'm_attributeCount', 'm_targetAttributeCount',
+  'm_primitiveType', 'm_min', 'm_max', 'm_stride', 'm_geometryChanged',
+  'm_geometryBoundsChanged', 'm_targetChanged', 'm_usesOldTargetSemantics';
+  see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -345,7 +339,8 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
       #  QQuick3DGeometryPrivate::Subset::Subset()
       self._noteCreation(
           QQuick3DGeometryPrivate.Subset, lambda: Rituals.callFrom(
-              'QtQuick3D', 'ritual_ZN23QQuick3DGeometryPrivate6SubsetC1Ev'))
+              'QtQuick3D', 'ritual_ZN23QQuick3DGeometryPrivate6SubsetC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DGeometryPrivate.Subset) -> None:
@@ -371,7 +366,8 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
           QQuick3DGeometryPrivate.Subset, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN23QQuick3DGeometryPrivate6SubsetC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,6 +388,19 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuick3DGeometryPrivate::Subset>': the list of
+  #  QQuick3DGeometryPrivate::Subset, which 'QList[Subset]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQuick3DGeometryPrivate::Subset.
+  QList.createSpecialization(
+      Subset, 'value',
+      make='ritual_list_make_QQuick3DGeometryPrivate__Subset',
+      add='ritual_list_add_QQuick3DGeometryPrivate__Subset',
+      size='ritual_list_size_QQuick3DGeometryPrivate__Subset',
+      at='ritual_list_at_QQuick3DGeometryPrivate__Subset',
+      drop='ritual_list_drop_QQuick3DGeometryPrivate__Subset',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +438,9 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     return QQuick3DGeometry.Attribute.Semantic(Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN23QQuick3DGeometryPrivate16semanticFromNameERK10QByteArra'
-        'y', CuteMixin._valueOf(name)))
+        'y',
+        CuteMixin._valueOf(name),
+    ))
 
   @staticmethod
   @overload(QSSGRenderComponentType)
@@ -464,7 +475,9 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     return QQuick3DGeometry.Attribute.ComponentType(Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN23QQuick3DGeometryPrivate15toComponentTypeE23QSSGRenderCo'
-        'mponentType', componentType.value))
+        'mponentType',
+        componentType.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,6 +505,7 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
   m_vertexBuffer = Field()
   m_targetBuffer = Field()
   m_indexBuffer = Field()
+  m_subsets = Field()
   m_attributeCount = Field()
   m_targetAttributeCount = Field()
   m_primitiveType = Field()
@@ -556,6 +570,21 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @m_subsets.GET
+  def _getM_subsets(self) -> QList[Subset]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DGeometryPrivate::Subset>
+    QQuick3DGeometryPrivate::m_subsets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DGeometryPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<Subset>
+    #      QQuick3DGeometryPrivate::m_subsets
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DGeometryPrivate9m_subsets',
+    )
+    return QList[QQuick3DGeometryPrivate.Subset]._cuteInside(address, self)
 
   @m_attributeCount.GET
   def _getM_attributeCount(self) -> int:
@@ -727,6 +756,25 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     #      QQuick3DGeometryPrivate::m_indexBuffer
     self.uglySide.call(
         'ritual_set_23QQuick3DGeometryPrivate13m_indexBuffer',
+        self._valueOf(value),
+    )
+
+  @m_subsets.SET
+  def _setM_subsets(self, value: QList[Subset]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DGeometryPrivate::Subset>
+    QQuick3DGeometryPrivate::m_subsets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DGeometryPrivate.Subset](value)
+    if not isinstance(value, QList[QQuick3DGeometryPrivate.Subset]):
+      raise TypeException(
+          'm_subsets', value, QList[QQuick3DGeometryPrivate.Subset])
+    #  writes the data member QVector<Subset>
+    #      QQuick3DGeometryPrivate::m_subsets
+    self.uglySide.call(
+        'ritual_set_23QQuick3DGeometryPrivate9m_subsets',
         self._valueOf(value),
     )
 
@@ -902,7 +950,8 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     """
     #  QQuick3DGeometryPrivate::QQuick3DGeometryPrivate()
     self._noteCreation(QQuick3DGeometryPrivate, lambda: Rituals.callFrom(
-        'QtQuick3D', 'ritual_ZN23QQuick3DGeometryPrivateC1Ev'))
+        'QtQuick3D', 'ritual_ZN23QQuick3DGeometryPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -75,7 +75,8 @@ class QJalaliCalendar(QCalendarBackend):
     """
     #  QStringList QJalaliCalendar::nameList()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QJalaliCalendar8nameListEv')
+        'QtCore', 'ritual_ZN15QJalaliCalendar8nameListEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,7 +340,8 @@ class QJalaliCalendar(QCalendarBackend):
     """
     #  QJalaliCalendar::QJalaliCalendar()
     self._noteCreation(QJalaliCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QJalaliCalendarC1Ev'))
+        'QtCore', 'ritual_ZN15QJalaliCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -229,7 +229,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const RpcDescriptor &lhs, const RpcDescriptor &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpceqERKNS_13RpcDescriptorES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -259,7 +260,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const RpcDescriptor &lhs, const RpcDescriptor &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpcneERKNS_13RpcDescriptorES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -289,7 +291,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const RpcDescriptor &lhs, const RpcDescriptor &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpcltERKNS_13RpcDescriptorES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -319,7 +322,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #  bool operator>(const RpcDescriptor &lhs, const RpcDescriptor &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpcgtERKNS_13RpcDescriptorES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -349,7 +353,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #  bool operator<=(const RpcDescriptor &lhs, const RpcDescriptor &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpcleERKNS_13RpcDescriptorES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -379,7 +384,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #  bool operator>=(const RpcDescriptor &lhs, const RpcDescriptor &rhs)
     return Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpcgeERKNS_13RpcDescriptorES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -415,7 +421,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const RpcDescriptor &description)
     address = Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpclsE6QDebugRKNS_13RpcDescriptorE',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -443,7 +450,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  QtGrpc::RpcDescriptor::RpcDescriptor()
     self._noteCreation(RpcDescriptor, lambda: Rituals.callFrom(
-        'QtGrpc', 'ritual_ZN6QtGrpc13RpcDescriptorC1Ev'))
+        'QtGrpc', 'ritual_ZN6QtGrpc13RpcDescriptorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RpcDescriptor) -> None:
@@ -466,7 +474,8 @@ class RpcDescriptor(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(RpcDescriptor, lambda: Rituals.callFrom(
         'QtGrpc', 'ritual_ZN6QtGrpc13RpcDescriptorC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

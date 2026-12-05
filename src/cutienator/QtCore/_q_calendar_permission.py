@@ -202,7 +202,8 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
       #  QCalendarPermission::ShortData::ShortData()
       self._noteCreation(
           QCalendarPermission.ShortData, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN19QCalendarPermission9ShortDataC1Ev'))
+              'QtCore', 'ritual_ZN19QCalendarPermission9ShortDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QCalendarPermission.ShortData) -> None:
@@ -227,7 +228,8 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QCalendarPermission.ShortData, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN19QCalendarPermission9ShortDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,7 +380,8 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
       """
       #  QCalendarPermission::U::U()
       self._noteCreation(QCalendarPermission.U, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN19QCalendarPermission1UC1Ev'))
+          'QtCore', 'ritual_ZN19QCalendarPermission1UC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCalendarPermission.U) -> None:
@@ -398,7 +401,8 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
       #  QCalendarPermission::U::U(const QCalendarPermission::U &other)
       self._noteCreation(QCalendarPermission.U, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN19QCalendarPermission1UC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload(int)
     @overload(NoneType)
@@ -422,7 +426,8 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCalendarPermission.U, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN19QCalendarPermission1UC1EP26QCalendarPermissionPrivate',
-          _d))
+          _d,
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,7 +558,8 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QCalendarPermission::QCalendarPermission()
     self._noteCreation(QCalendarPermission, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QCalendarPermissionC1Ev'))
+        'QtCore', 'ritual_ZN19QCalendarPermissionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCalendarPermission) -> None:
@@ -576,7 +582,8 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QCalendarPermission, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QCalendarPermissionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

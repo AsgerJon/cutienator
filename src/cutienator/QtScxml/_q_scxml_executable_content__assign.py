@@ -89,8 +89,10 @@ class Assign(QScxmlExecutableContent.Instruction):
       'QScxmlExecutableContent.Instruction.InstructionType(number)' gives.
     """
     #  InstructionType QScxmlExecutableContent::Assign::kind()
-    return QScxmlExecutableContent.Instruction.InstructionType(Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent6Assign4kindEv'))
+    return QScxmlExecutableContent.Instruction.InstructionType(
+        Rituals.callFrom(
+            'QtScxml', 'ritual_ZN23QScxmlExecutableContent6Assign4kindEv',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,7 +204,8 @@ class Assign(QScxmlExecutableContent.Instruction):
     """
     #  QScxmlExecutableContent::Assign::Assign()
     self._noteCreation(Assign, lambda: Rituals.callFrom(
-        'QtScxml', 'ritual_ZN23QScxmlExecutableContent6AssignC1Ev'))
+        'QtScxml', 'ritual_ZN23QScxmlExecutableContent6AssignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Assign) -> None:
@@ -226,7 +229,8 @@ class Assign(QScxmlExecutableContent.Instruction):
     #      QScxmlExecutableContent::Assign &other)
     self._noteCreation(Assign, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN23QScxmlExecutableContent6AssignC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

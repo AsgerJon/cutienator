@@ -416,7 +416,8 @@ class QPagedPaintDevice(QPaintDevice):
     self._noteCreation(QPagedPaintDevice, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN17QPagedPaintDeviceC1EP24QPagedPaintDevicePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -234,7 +234,9 @@ class CalculateBoundingVolumeJob(Qt3DCore.QAspectJob):
     self._noteCreation(CalculateBoundingVolumeJob, lambda: Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore26CalculateBoundingVolumeJobC1EPNS_11QCoreAspect'
-        'E', self._addressOf(aspect)))
+        'E',
+        self._addressOf(aspect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

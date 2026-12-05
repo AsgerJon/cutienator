@@ -143,7 +143,8 @@ class ChartDataSet(QObject):
     #  QString ChartDataSet::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN12ChartDataSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +430,8 @@ class ChartDataSet(QObject):
     #  ChartDataSet::ChartDataSet(QChart *chart)
     self._noteCreation(ChartDataSet, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN12ChartDataSetC1EP6QChart',
-        self._addressOf(chart)))
+        self._addressOf(chart),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

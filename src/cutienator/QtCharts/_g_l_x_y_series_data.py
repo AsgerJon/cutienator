@@ -356,7 +356,8 @@ class GLXYSeriesData(CuteMixin, metaclass=MetaCute):
     """
     #  GLXYSeriesData::GLXYSeriesData()
     self._noteCreation(GLXYSeriesData, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14GLXYSeriesDataC1Ev'))
+        'QtCharts', 'ritual_ZN14GLXYSeriesDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: GLXYSeriesData) -> None:
@@ -375,8 +376,8 @@ class GLXYSeriesData(CuteMixin, metaclass=MetaCute):
     """
     #  GLXYSeriesData::GLXYSeriesData(const GLXYSeriesData &other)
     self._noteCreation(GLXYSeriesData, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN14GLXYSeriesDataC1ERKS_',
-        self._valueOf(other)))
+        'QtCharts', 'ritual_ZN14GLXYSeriesDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

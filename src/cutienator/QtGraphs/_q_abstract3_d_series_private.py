@@ -1281,7 +1281,9 @@ class QAbstract3DSeriesPrivate(QObjectPrivate):
     self._noteCreation(QAbstract3DSeriesPrivate, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN24QAbstract3DSeriesPrivateC1EN17QAbstract3DSeries10Series'
-        'TypeE', type.value))
+        'TypeE',
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

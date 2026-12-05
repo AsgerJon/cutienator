@@ -148,7 +148,8 @@ class QQuickScreenInfo(QObject):
     #  QString QQuickScreenInfo::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickScreenInfo2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,7 +499,8 @@ class QQuickScreenInfo(QObject):
     #      *wrappedScreen)
     self._noteCreation(QQuickScreenInfo, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickScreenInfoC1EP7QObjectP7QScreen',
-        self._addressOf(parent, 'QObject'), self._addressOf(wrappedScreen)))
+        self._addressOf(parent, 'QObject'), self._addressOf(wrappedScreen),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

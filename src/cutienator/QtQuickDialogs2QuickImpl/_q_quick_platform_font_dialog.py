@@ -137,7 +137,8 @@ class QQuickPlatformFontDialog(QPlatformFontDialogHelper):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickPlatformFontDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,7 +339,8 @@ class QQuickPlatformFontDialog(QPlatformFontDialogHelper):
     self._noteCreation(QQuickPlatformFontDialog, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN24QQuickPlatformFontDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

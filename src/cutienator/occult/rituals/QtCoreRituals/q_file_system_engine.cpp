@@ -1817,3 +1817,29 @@ bool ritual_ZN17QFileSystemEngine14setPermissionsEi6QFlagsIN11QFileDevice10Permi
       *error);
 }
 #endif  // defined(Q_OS_UNIX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qdatetime.h>
+
+#if defined(Q_OS_UNIX)
+//  bool QFileSystemEngine::setFileTime(int fd, const QDateTime &newDate,
+//      QFile::FileTime whatTime, QSystemError &error)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QFileSystemEngine11setFileTimeEiRK9QDateTimeN11QFileDevice8FileTimeER12QSystemError(
+    int fd,
+    const QDateTime *newDate,
+    QFile::FileTime whatTime,
+    QSystemError *error) {
+  return QFileSystemEngine::setFileTime(fd, *newDate, whatTime, *error);
+}
+#endif  // defined(Q_OS_UNIX)
+
+//  a std::unique_ptr<QAbstractFileEngine> a ritual of QFileSystemEngine gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QFileSystemEngine__std_unique_ptr_QAbstractFileEngine(
+    std::unique_ptr<QAbstractFileEngine> *self) {
+  delete self;
+}

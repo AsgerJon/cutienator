@@ -105,3 +105,67 @@ quint64 ritual_get_28QGrpcOperationContextPrivate11operationId(
     QGrpcOperationContextPrivate *self) {
   return self->operationId;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QMultiHash<QByteArray, QByteArray>
+//      QGrpcOperationContextPrivate::serverInitialMetadata
+extern "C" Q_DECL_EXPORT
+QMultiHash<QByteArray, QByteArray> *ritual_get_28QGrpcOperationContextPrivate21serverInitialMetadata(
+    QGrpcOperationContextPrivate *self) {
+  return &self->serverInitialMetadata;
+}
+
+//  writes the data member QMultiHash<QByteArray, QByteArray>
+//      QGrpcOperationContextPrivate::serverInitialMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcOperationContextPrivate21serverInitialMetadata(
+    QGrpcOperationContextPrivate *self,
+    const QMultiHash<QByteArray, QByteArray> *value) {
+  self->serverInitialMetadata = *value;
+}
+
+#if QT_DEPRECATED_SINCE(6, 13)
+//  reads the data member QHash<QByteArray, QByteArray>
+//      QGrpcOperationContextPrivate::deprServerInitialMetadata
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QByteArray> *ritual_get_28QGrpcOperationContextPrivate25deprServerInitialMetadata(
+    QGrpcOperationContextPrivate *self) {
+  return &self->deprServerInitialMetadata;
+}
+#endif  // QT_DEPRECATED_SINCE(6, 13)
+
+#if QT_DEPRECATED_SINCE(6, 13)
+//  writes the data member QHash<QByteArray, QByteArray>
+//      QGrpcOperationContextPrivate::deprServerInitialMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcOperationContextPrivate25deprServerInitialMetadata(
+    QGrpcOperationContextPrivate *self,
+    const QHash<QByteArray, QByteArray> *value) {
+  self->deprServerInitialMetadata = *value;
+}
+#endif  // QT_DEPRECATED_SINCE(6, 13)
+
+//  reads the data member QMultiHash<QByteArray, QByteArray>
+//      QGrpcOperationContextPrivate::serverTrailingMetadata
+extern "C" Q_DECL_EXPORT
+QMultiHash<QByteArray, QByteArray> *ritual_get_28QGrpcOperationContextPrivate22serverTrailingMetadata(
+    QGrpcOperationContextPrivate *self) {
+  return &self->serverTrailingMetadata;
+}
+
+//  writes the data member QMultiHash<QByteArray, QByteArray>
+//      QGrpcOperationContextPrivate::serverTrailingMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcOperationContextPrivate22serverTrailingMetadata(
+    QGrpcOperationContextPrivate *self,
+    const QMultiHash<QByteArray, QByteArray> *value) {
+  self->serverTrailingMetadata = *value;
+}

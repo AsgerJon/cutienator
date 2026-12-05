@@ -33,6 +33,9 @@
     "ritual_get_10LoadHelper19m_resolveTypeResult": ["int", "address"],
     "ritual_set_10LoadHelper19m_resolveTypeResult": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN10LoadHelper12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -151,7 +151,8 @@ class QQuickBorderImage(QQuickImageBase):
     #  QString QQuickBorderImage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickBorderImage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,7 +370,8 @@ class QQuickBorderImage(QQuickImageBase):
     #  QQuickBorderImage::QQuickBorderImage(QQuickItem *parent)
     self._noteCreation(QQuickBorderImage, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickBorderImageC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

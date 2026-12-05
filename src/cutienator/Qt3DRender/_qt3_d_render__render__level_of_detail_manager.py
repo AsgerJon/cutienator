@@ -99,7 +99,8 @@ class LevelOfDetailManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::LevelOfDetailManager::LevelOfDetailManager()
     self._noteCreation(LevelOfDetailManager, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render20LevelOfDetailManagerC1Ev'))
+        'ritual_ZN10Qt3DRender6Render20LevelOfDetailManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

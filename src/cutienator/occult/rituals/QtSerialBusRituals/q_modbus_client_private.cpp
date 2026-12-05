@@ -676,3 +676,88 @@ void ritual_set_20QModbusClientPrivate25m_responseTimeoutDuration(
     int value) {
   self->m_responseTimeoutDuration = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QModbusClientPrivate::processReadDiscreteInputsResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate33processReadDiscreteInputsResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processReadDiscreteInputsResponse(*response, data);
+}
+
+//  bool QModbusClientPrivate::processReadHoldingRegistersResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate35processReadHoldingRegistersResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processReadHoldingRegistersResponse(*response, data);
+}
+
+//  bool QModbusClientPrivate::processReadInputRegistersResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate33processReadInputRegistersResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processReadInputRegistersResponse(*response, data);
+}
+
+//  bool QModbusClientPrivate::processWriteSingleCoilResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate30processWriteSingleCoilResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processWriteSingleCoilResponse(*response, data);
+}
+
+//  bool QModbusClientPrivate::processWriteSingleRegisterResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate34processWriteSingleRegisterResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processWriteSingleRegisterResponse(*response, data);
+}
+
+//  bool QModbusClientPrivate::processWriteMultipleCoilsResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate33processWriteMultipleCoilsResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processWriteMultipleCoilsResponse(*response, data);
+}
+
+//  bool QModbusClientPrivate::processWriteMultipleRegistersResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate37processWriteMultipleRegistersResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processWriteMultipleRegistersResponse(*response, data);
+}
+
+//  bool
+//      QModbusClientPrivate::processReadWriteMultipleRegistersResponse(const
+//      QModbusResponse &response, QModbusDataUnit *data)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN20QModbusClientPrivate41processReadWriteMultipleRegistersResponseERK15QModbusResponseP15QModbusDataUnit(
+    QModbusClientPrivate *self,
+    const QModbusResponse *response,
+    QModbusDataUnit *data) {
+  return self->processReadWriteMultipleRegistersResponse(*response, data);
+}

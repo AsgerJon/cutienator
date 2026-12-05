@@ -180,7 +180,8 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
     #  QString QQuickGraphsNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QQuickGraphsNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1294,7 +1295,8 @@ class QQuickGraphsNode(CuteMixin, metaclass=MetaCute):
     #  QQuickGraphsNode::QQuickGraphsNode(QQuick3DNode *parent)
     self._noteCreation(QQuickGraphsNode, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN16QQuickGraphsNodeC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

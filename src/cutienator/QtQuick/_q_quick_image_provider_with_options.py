@@ -133,7 +133,8 @@ class QQuickImageProviderWithOptions(QQuickAsyncImageProvider):
         'QByteArrayRK26QQuickImageProviderOptionsd',
         CuteMixin._valueOf(originalSize), CuteMixin._valueOf(requestedSize),
         CuteMixin._valueOf(format), CuteMixin._valueOf(options),
-        devicePixelRatio)
+        devicePixelRatio,
+    )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -171,7 +172,9 @@ class QQuickImageProviderWithOptions(QQuickAsyncImageProvider):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN30QQuickImageProviderWithOptions11checkedCastEP19QQuickIm'
-        'ageProvider', CuteMixin._addressOf(provider))
+        'ageProvider',
+        CuteMixin._addressOf(provider),
+    )
     return QQuickImageProviderWithOptions._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,9 +305,10 @@ class QQuickImageProviderWithOptions(QQuickAsyncImageProvider):
     self._noteCreation(
         QQuickImageProviderWithOptions, lambda: Rituals.callFrom(
             'QtQuick',
-            'ritual_ZN30QQuickImageProviderWithOptionsC1EN21QQmlImageProvide'
-            'rBa' 'se9ImageTypeE6QFlagsINS0_4FlagEE', type.value,
-            flags.value))
+            'ritual_ZN30QQuickImageProviderWithOptionsC1EN21QQmlImageProvid'
+            'erBase9ImageTypeE6QFlagsINS0_4FlagEE',
+            type.value, flags.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

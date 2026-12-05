@@ -268,3 +268,32 @@ void ritual_set_29QNetworkRequestFactoryPrivate15transferTimeout(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(http)
+
+//  reads the data member QHash<QNetworkRequest::Attribute, QVariant>
+//      QNetworkRequestFactoryPrivate::attributes
+extern "C" Q_DECL_EXPORT
+QHash<QNetworkRequest::Attribute, QVariant> *ritual_get_29QNetworkRequestFactoryPrivate10attributes(
+    QNetworkRequestFactoryPrivate *self) {
+  return &self->attributes;
+}
+
+//  writes the data member QHash<QNetworkRequest::Attribute, QVariant>
+//      QNetworkRequestFactoryPrivate::attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate10attributes(
+    QNetworkRequestFactoryPrivate *self,
+    const QHash<QNetworkRequest::Attribute, QVariant> *value) {
+  self->attributes = *value;
+}
+
+#endif  // QT_CONFIG(http)

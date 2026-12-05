@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject, QSet
+from ..QtCore import Qt, QHash, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -59,8 +59,9 @@ class QGestureManager(QObject):
   'cleanupGesturesForRemovedRecognizer', 'getGestureTargets'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QGestureManager that Python can read are
-  attributes, 4 in all: 'm_activeGestures', 'm_maybeGestures',
-  'm_lastCustomGestureId', 'm_gesturesToDelete'; see the section 'NAMESPACE'.
+  attributes, 7 in all: 'm_activeGestures', 'm_maybeGestures',
+  'm_gestureToRecognizer', 'm_gestureOwners', 'm_lastCustomGestureId',
+  'm_deletedRecognizers', 'm_gesturesToDelete'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -338,7 +339,8 @@ class QGestureManager(QObject):
           QGestureManager.ObjectGesture, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN15QGestureManager13ObjectGestureC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,7 +391,10 @@ class QGestureManager(QObject):
   #  changed has no function writing it, and writing it is refused.
   m_activeGestures = Field()
   m_maybeGestures = Field()
+  m_gestureToRecognizer = Field()
+  m_gestureOwners = Field()
   m_lastCustomGestureId = Field()
+  m_deletedRecognizers = Field()
   m_gesturesToDelete = Field()
 
   #  Virtual Variables
@@ -430,6 +435,37 @@ class QGestureManager(QObject):
     from . import QGesture
     return QSet[QGesture]._cuteInside(address, self)
 
+  @m_gestureToRecognizer.GET
+  def _getM_gestureToRecognizer(self) -> QHash[QGesture, QGestureRecognizer]:
+    """
+    Reads Qt's data member 'QHash<QGesture *, QGestureRecognizer *>
+    QGestureManager::m_gestureToRecognizer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGestureManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGesture *, QGestureRecognizer *>
+    #      QGestureManager::m_gestureToRecognizer
+    address = self.uglySide.call(
+        'ritual_get_15QGestureManager21m_gestureToRecognizer',
+    )
+    from . import QGestureRecognizer
+    return QHash[QGesture, QGestureRecognizer]._cuteInside(address, self)
+
+  @m_gestureOwners.GET
+  def _getM_gestureOwners(self) -> QHash[QGesture, QObject]:
+    """
+    Reads Qt's data member 'QHash<QGesture *, QObject *>
+    QGestureManager::m_gestureOwners' in place: what it gives stands for the
+    member itself, and a change made through it changes this QGestureManager.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGesture *, QObject *>
+    #      QGestureManager::m_gestureOwners
+    address = self.uglySide.call(
+        'ritual_get_15QGestureManager15m_gestureOwners',
+    )
+    return QHash[QGesture, QObject]._cuteInside(address, self)
+
   @m_lastCustomGestureId.GET
   def _getM_lastCustomGestureId(self) -> int:
     """
@@ -439,6 +475,22 @@ class QGestureManager(QObject):
     return self.uglySide.call(
         'ritual_get_15QGestureManager21m_lastCustomGestureId',
     )
+
+  @m_deletedRecognizers.GET
+  def _getM_deletedRecognizers(self) -> QHash[QGesture, QGestureRecognizer]:
+    """
+    Reads Qt's data member 'QHash<QGesture *, QGestureRecognizer *>
+    QGestureManager::m_deletedRecognizers' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGestureManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGesture *, QGestureRecognizer *>
+    #      QGestureManager::m_deletedRecognizers
+    address = self.uglySide.call(
+        'ritual_get_15QGestureManager20m_deletedRecognizers',
+    )
+    from . import QGestureRecognizer
+    return QHash[QGesture, QGestureRecognizer]._cuteInside(address, self)
 
   @m_gesturesToDelete.GET
   def _getM_gesturesToDelete(self) -> QSet[QGesture]:
@@ -516,6 +568,47 @@ class QGestureManager(QObject):
         self._valueOf(value),
     )
 
+  @m_gestureToRecognizer.SET
+  def _setM_gestureToRecognizer(
+      self,
+      value: QHash[QGesture, QGestureRecognizer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGesture *, QGestureRecognizer *>
+    QGestureManager::m_gestureToRecognizer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGestureRecognizer
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGesture, QGestureRecognizer](value)
+    if not isinstance(value, QHash[QGesture, QGestureRecognizer]):
+      raise TypeException(
+          'm_gestureToRecognizer', value, QHash[QGesture, QGestureRecognizer])
+    #  writes the data member QHash<QGesture *, QGestureRecognizer *>
+    #      QGestureManager::m_gestureToRecognizer
+    self.uglySide.call(
+        'ritual_set_15QGestureManager21m_gestureToRecognizer',
+        self._valueOf(value),
+    )
+
+  @m_gestureOwners.SET
+  def _setM_gestureOwners(self, value: QHash[QGesture, QObject]) -> None:
+    """
+    Writes Qt's data member 'QHash<QGesture *, QObject *>
+    QGestureManager::m_gestureOwners'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGesture, QObject](value)
+    if not isinstance(value, QHash[QGesture, QObject]):
+      raise TypeException('m_gestureOwners', value, QHash[QGesture, QObject])
+    #  writes the data member QHash<QGesture *, QObject *>
+    #      QGestureManager::m_gestureOwners
+    self.uglySide.call(
+        'ritual_set_15QGestureManager15m_gestureOwners',
+        self._valueOf(value),
+    )
+
   @m_lastCustomGestureId.SET
   def _setM_lastCustomGestureId(self, value: int) -> None:
     """
@@ -527,6 +620,29 @@ class QGestureManager(QObject):
     #  writes the data member int QGestureManager::m_lastCustomGestureId
     self.uglySide.call(
         'ritual_set_15QGestureManager21m_lastCustomGestureId', value,
+    )
+
+  @m_deletedRecognizers.SET
+  def _setM_deletedRecognizers(
+      self,
+      value: QHash[QGesture, QGestureRecognizer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QGesture *, QGestureRecognizer *>
+    QGestureManager::m_deletedRecognizers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGestureRecognizer
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGesture, QGestureRecognizer](value)
+    if not isinstance(value, QHash[QGesture, QGestureRecognizer]):
+      raise TypeException(
+          'm_deletedRecognizers', value, QHash[QGesture, QGestureRecognizer])
+    #  writes the data member QHash<QGesture *, QGestureRecognizer *>
+    #      QGestureManager::m_deletedRecognizers
+    self.uglySide.call(
+        'ritual_set_15QGestureManager20m_deletedRecognizers',
+        self._valueOf(value),
     )
 
   @m_gesturesToDelete.SET

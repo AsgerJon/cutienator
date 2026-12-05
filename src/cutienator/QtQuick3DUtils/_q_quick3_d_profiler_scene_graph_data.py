@@ -189,7 +189,8 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
           QQuick3DProfilerSceneGraphData.TimingData,
           lambda: Rituals.callFrom(
               'QtQuick3DUtils',
-              'ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1Ev'))
+              'ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -219,7 +220,9 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DUtils',
               'ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,7 +394,8 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQuick3DProfilerSceneGraphData.Timings, lambda: Rituals.callFrom(
               'QtQuick3DUtils',
-              'ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsC1Ev'))
+              'ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -420,7 +424,8 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
           QQuick3DProfilerSceneGraphData.Timings, lambda: Rituals.callFrom(
               'QtQuick3DUtils',
               'ritual_ZN30QQuick3DProfilerSceneGraphData7TimingsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,7 +518,8 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuick3DProfilerSceneGraphData, lambda: Rituals.callFrom(
             'QtQuick3DUtils',
-            'ritual_ZN30QQuick3DProfilerSceneGraphDataC1Ev'))
+            'ritual_ZN30QQuick3DProfilerSceneGraphDataC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuick3DProfilerSceneGraphData) -> None:
@@ -539,7 +545,8 @@ class QQuick3DProfilerSceneGraphData(CuteMixin, metaclass=MetaCute):
         QQuick3DProfilerSceneGraphData, lambda: Rituals.callFrom(
             'QtQuick3DUtils',
             'ritual_ZN30QQuick3DProfilerSceneGraphDataC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

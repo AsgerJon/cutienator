@@ -301,7 +301,8 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
           QSSGGlobalRenderNodeData.InstanceTransforms,
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsC1Ev'))
+              'ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -333,7 +334,9 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,7 +538,8 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
           QSSGGlobalRenderNodeData.LayerNodeSection,
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN24QSSGGlobalRenderNodeData16LayerNodeSectionC1Ev'))
+              'ritual_ZN24QSSGGlobalRenderNodeData16LayerNodeSectionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -565,7 +569,9 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN24QSSGGlobalRenderNodeData16LayerNodeSectionC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -948,7 +954,8 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGGlobalRenderNodeData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGGlobalRenderNodeDataC1EP14QSSGRenderRoot',
-        self._addressOf(root)))
+        self._addressOf(root),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

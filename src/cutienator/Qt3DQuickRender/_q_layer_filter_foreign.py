@@ -135,7 +135,8 @@ class QLayerFilterForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QLayerFilterForeign::QLayerFilterForeign()
     self._noteCreation(QLayerFilterForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN19QLayerFilterForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN19QLayerFilterForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLayerFilterForeign) -> None:
@@ -158,7 +159,8 @@ class QLayerFilterForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QLayerFilterForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN19QLayerFilterForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

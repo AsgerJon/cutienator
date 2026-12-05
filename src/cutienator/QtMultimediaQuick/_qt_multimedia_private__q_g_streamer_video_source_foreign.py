@@ -163,8 +163,9 @@ class QGStreamerVideoSourceForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QGStreamerVideoSourceForeign, lambda: Rituals.callFrom(
             'QtMultimediaQuick',
-            'ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1E'
-            'v'))
+            'ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1'
+            'Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QGStreamerVideoSourceForeign) -> None:
@@ -192,8 +193,10 @@ class QGStreamerVideoSourceForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QGStreamerVideoSourceForeign, lambda: Rituals.callFrom(
             'QtMultimediaQuick',
-            'ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1E'
-            'RKS' '0_', self._valueOf(other)))
+            'ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1'
+            'ERKS0_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

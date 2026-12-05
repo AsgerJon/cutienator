@@ -55,6 +55,9 @@
     ],
     "ritual_set_23QDBusPendingCallPrivate22expectedReplySignature": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN23QDBusPendingCallPrivate16setReplyCallbackEP7QObjectPKc": [
+      "bool", "address", "address", "chars"
     ]
   }
 }

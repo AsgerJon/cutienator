@@ -27,7 +27,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QUrl
 else:
@@ -55,30 +55,19 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::AnimationClip that has a
-  ritual and that Python can call so far, 20 names in all: 'cleanup',
+  ritual and that Python can call so far, 21 names in all: 'cleanup',
   'setSource', 'source', 'setStatus', 'status', 'syncFromFrontEnd',
   'addDependingClipAnimator', 'addDependingBlendedClipAnimator', 'name',
-  'loadAnimation', 'setDuration', 'duration', 'channelIndex', 'channelCount',
-  'channelComponentBaseIndex', 'loadAnimationFromUrl',
+  'channels', 'loadAnimation', 'setDuration', 'duration', 'channelIndex',
+  'channelCount', 'channelComponentBaseIndex', 'loadAnimationFromUrl',
   'loadAnimationFromData', 'clearData', 'findDuration',
   'findChannelComponentCount'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's
   Qt3DAnimation::Animation::AnimationClip that Python can read are
-  attributes, 9 in all: 'm_source', 'm_status', 'm_clipData', 'm_dataType',
-  'm_name', 'm_duration', 'm_channelComponentCount', 'm_dependingAnimators',
-  'm_dependingBlendedAnimators'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'const QVector<Channel>
-    &Qt3DAnimation::Animation::AnimationClip::channels() const': gives
-    'QVector<Qt3DAnimation::Animation::Channel>', which has no cute class
-    yet.
-  - Qt's 'reads the data member QVector<Channel>
-    Qt3DAnimation::Animation::AnimationClip::m_channels': a list of
-    'Qt3DAnimation::Animation::Channel', whose class has no rituals of that
-    list, so its cute class makes no kind of list of it.
+  attributes, 10 in all: 'm_source', 'm_status', 'm_clipData', 'm_dataType',
+  'm_name', 'm_channels', 'm_duration', 'm_channelComponentCount',
+  'm_dependingAnimators', 'm_dependingBlendedAnimators'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -91,9 +80,6 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DAnimation::Animation::AnimationClip.
-  - Each name of Qt's Qt3DAnimation::Animation::AnimationClip that has no
-    cute function yet, 'channels', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DAnimation::Animation::AnimationClip, each
@@ -138,6 +124,7 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
   m_clipData = Field()
   m_dataType = Field()
   m_name = Field()
+  m_channels = Field()
   m_duration = Field()
   m_channelComponentCount = Field()
   m_dependingAnimators = Field()
@@ -218,6 +205,22 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     return self.uglySide.call(
         'ritual_get_13Qt3DAnimation9Animation13AnimationClip6m_name',
     )
+
+  @m_channels.GET
+  def _getM_channels(self) -> QList[Qt3DAnimation.Animation.Channel]:
+    """
+    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+    Qt3DAnimation::Animation::AnimationClip::m_channels' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::AnimationClip. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector<Channel>
+    #      Qt3DAnimation::Animation::AnimationClip::m_channels
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_channels',
+    )
+    return QList[Qt3DAnimation.Animation.Channel]._cuteInside(address, self)
 
   @m_duration.GET
   def _getM_duration(self) -> float:
@@ -340,6 +343,27 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     return self.uglySide.call(
         'ritual_ZNK13Qt3DAnimation9Animation13AnimationClip4nameEv',
     )
+
+  def channels(self) -> QList[Qt3DAnimation.Animation.Channel]:
+    """
+    Calls Qt's 'const QVector<Channel>
+    &Qt3DAnimation::Animation::AnimationClip::channels() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-animationclip.html
+
+    Returns
+    -------
+
+    QList[Qt3DAnimation.Animation.Channel]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QVector<Channel>
+    #      &Qt3DAnimation::Animation::AnimationClip::channels() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation13AnimationClip8channelsEv',
+    )
+    return QList[Qt3DAnimation.Animation.Channel]._cuteOwning(address)
 
   def duration(self) -> float:
     """
@@ -507,6 +531,28 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     #      Qt3DAnimation::Animation::AnimationClip::m_name
     self.uglySide.call(
         'ritual_set_13Qt3DAnimation9Animation13AnimationClip6m_name', value,
+    )
+
+  @m_channels.SET
+  def _setM_channels(
+      self,
+      value: QList[Qt3DAnimation.Animation.Channel],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<Qt3DAnimation::Animation::Channel>
+    Qt3DAnimation::Animation::AnimationClip::m_channels'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.Channel](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.Channel]):
+      raise TypeException(
+          'm_channels', value, QList[Qt3DAnimation.Animation.Channel])
+    #  writes the data member QVector<Channel>
+    #      Qt3DAnimation::Animation::AnimationClip::m_channels
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_channels',
+        self._valueOf(value),
     )
 
   @m_duration.SET
@@ -682,7 +728,8 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
     #  Qt3DAnimation::Animation::AnimationClip::AnimationClip()
     self._noteCreation(AnimationClip, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation13AnimationClipC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation13AnimationClipC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -883,18 +930,3 @@ class AnimationClip(Qt3DAnimation.Animation.BackendNode):
         'ritual_ZN13Qt3DAnimation9Animation13AnimationClip25findChannelComp'
         'onentCountEv',
     )
-
-  @staticmethod
-  def channels(*__, **_) -> Never:
-    """
-    Qt's 'const QVector<Channel>
-    &Qt3DAnimation::Animation::AnimationClip::channels() const': gives
-    'QVector<Qt3DAnimation::Animation::Channel>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.AnimationClip.channels' has no cute "
-        "function yet. Qt's 'const QVector<Channel> "
-        "&Qt3DAnimation::Animation::AnimationClip::channels() const': gives "
-        "'QVector<Qt3DAnimation::Animation::Channel>', which has no cute "
-        "class yet.")

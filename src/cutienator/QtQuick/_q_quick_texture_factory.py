@@ -125,7 +125,8 @@ class QQuickTextureFactory(QObject):
     #  QString QQuickTextureFactory::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickTextureFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QImage)
@@ -158,7 +159,8 @@ class QQuickTextureFactory(QObject):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN20QQuickTextureFactory22textureFactoryForImageERK6QImage',
-        CuteMixin._valueOf(image))
+        CuteMixin._valueOf(image),
+    )
     return QQuickTextureFactory._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,7 +347,8 @@ class QQuickTextureFactory(QObject):
     """
     #  QQuickTextureFactory::QQuickTextureFactory()
     self._noteCreation(QQuickTextureFactory, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN20QQuickTextureFactoryC1Ev'))
+        'QtQuick', 'ritual_ZN20QQuickTextureFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -188,3 +188,81 @@ void ritual_set_32QSSGRhiShaderResourceBindingList1h(
     size_t value) {
   self->h = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings
+//      *>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *ritual_map_make_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr() {
+  return new QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>();
+}
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr(
+    QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self,
+    const QSSGRhiShaderResourceBindingList *key,
+    QRhiShaderResourceBindings *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr(
+    const QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      the key at a place
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderResourceBindingList *ritual_map_key_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr(
+    const QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self,
+    long long index) {
+  return new QSSGRhiShaderResourceBindingList(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      the value at a place
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_map_value_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr(
+    const QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr(
+    const QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self,
+    const QSSGRhiShaderResourceBindingList *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_map_get_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr(
+    const QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self,
+    const QSSGRhiShaderResourceBindingList *key) {
+  return self->value(*key);
+}
+
+//  QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>:
+//      ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr(
+    QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self) {
+  delete self;
+}

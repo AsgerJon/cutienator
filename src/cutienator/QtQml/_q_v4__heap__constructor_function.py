@@ -107,8 +107,9 @@ class ConstructorFunction(QV4.Heap.ScriptFunction, QV4.Heap.ConstructorFunctionD
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV44Heap19ConstructorFunction11markObjectsEPNS0_4BaseEPN'
-        'S_9MarkStackE', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(stack))
+        'S_9MarkStackE',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(stack),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1034,7 +1034,8 @@ class QSkyboxEntityPrivate(Qt3DCore.QEntityPrivate):
     """
     #  Qt3DExtras::QSkyboxEntityPrivate::QSkyboxEntityPrivate()
     self._noteCreation(QSkyboxEntityPrivate, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras20QSkyboxEntityPrivateC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras20QSkyboxEntityPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

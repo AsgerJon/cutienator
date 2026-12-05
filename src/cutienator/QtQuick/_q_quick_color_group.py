@@ -159,7 +159,8 @@ class QQuickColorGroup(QObject):
     #  QString QQuickColorGroup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickColorGroup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QQuickPalette)
@@ -190,7 +191,8 @@ class QQuickColorGroup(QObject):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN16QQuickColorGroup16createWithParentER13QQuickPalette',
-        CuteMixin._addressOf(parent))
+        CuteMixin._addressOf(parent),
+    )
     return QQuickColorGroup._cuteAt(address)
 
   @staticmethod
@@ -211,7 +213,8 @@ class QQuickColorGroup(QObject):
     """
     #  QPalette::ColorGroup QQuickColorGroup::defaultGroupTag()
     return QPalette.ColorGroup(Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QQuickColorGroup15defaultGroupTagEv'))
+        'QtQuick', 'ritual_ZN16QQuickColorGroup15defaultGroupTagEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1266,7 +1269,8 @@ class QQuickColorGroup(QObject):
     #  QQuickColorGroup::QQuickColorGroup(QQuickPalette &parent)
     self._noteCreation(QQuickColorGroup, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickColorGroupC1ER13QQuickPalette',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload()
   @overload(QObject)
@@ -1290,7 +1294,8 @@ class QQuickColorGroup(QObject):
     #  QQuickColorGroup::QQuickColorGroup(QObject *parent)
     self._noteCreation(QQuickColorGroup, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickColorGroupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

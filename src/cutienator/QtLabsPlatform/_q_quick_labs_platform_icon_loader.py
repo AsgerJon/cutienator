@@ -350,8 +350,9 @@ class QQuickLabsPlatformIconLoader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickLabsPlatformIconLoader, lambda: Rituals.callFrom(
             'QtLabsPlatform',
-            'ritual_ZN28QQuickLabsPlatformIconLoaderC1EiP7QObject', slot,
-            self._addressOf(parent, 'QObject')))
+            'ritual_ZN28QQuickLabsPlatformIconLoaderC1EiP7QObject',
+            slot, self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

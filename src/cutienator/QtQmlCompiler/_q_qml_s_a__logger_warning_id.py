@@ -164,7 +164,8 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const LoggerWarningId &a, const LoggerWarningId &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAeqERKNS_15LoggerWarningIdES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -194,7 +195,8 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const LoggerWarningId &a, const LoggerWarningId &b)
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSAneERKNS_15LoggerWarningIdES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -228,7 +230,9 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::LoggerWarningId::LoggerWarningId(QAnyStringView name)
     self._noteCreation(LoggerWarningId, lambda: Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN6QQmlSA15LoggerWarningIdC1E14QAnyStringView', name))
+        'ritual_ZN6QQmlSA15LoggerWarningIdC1E14QAnyStringView',
+        name,
+    ))
 
   @overload(THIS)
   def __init__(self, other: LoggerWarningId) -> None:
@@ -251,7 +255,8 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(LoggerWarningId, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA15LoggerWarningIdC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

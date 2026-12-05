@@ -106,7 +106,8 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     #      QBluetoothHostInfo &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN18QBluetoothHostInfo6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,7 +284,8 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     #      &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK18QBluetoothHostInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -313,7 +315,8 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     #      &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK18QBluetoothHostInfoS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -340,7 +343,8 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QBluetoothHostInfo::QBluetoothHostInfo()
     self._noteCreation(QBluetoothHostInfo, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN18QBluetoothHostInfoC1Ev'))
+        'QtBluetooth', 'ritual_ZN18QBluetoothHostInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBluetoothHostInfo) -> None:
@@ -363,7 +367,8 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QBluetoothHostInfo, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN18QBluetoothHostInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,7 +412,7 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QBluetoothHostInfo>': the list of QBluetoothHostInfo, which
 #  'QList[QBluetoothHostInfo]' gives. It is made here, so that there is one
 #  as soon as there can be a QBluetoothHostInfo.
-QList.createKind(
+QList.createSpecialization(
     QBluetoothHostInfo, 'value',
     make='ritual_list_make_QBluetoothHostInfo',
     add='ritual_list_add_QBluetoothHostInfo',

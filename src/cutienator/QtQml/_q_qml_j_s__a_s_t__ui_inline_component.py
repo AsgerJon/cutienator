@@ -328,8 +328,10 @@ class UiInlineComponent(QQmlJS.AST.UiObjectMember):
     self._noteCreation(UiInlineComponent, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST17UiInlineComponentC1E11QStringViewPNS0_18UiOb'
-        'jectDefinitionE', self._addressOf(pool), inlineComponentName,
-        self._addressOf(inlineComponent)))
+        'jectDefinitionE',
+        self._addressOf(pool), inlineComponentName,
+        self._addressOf(inlineComponent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

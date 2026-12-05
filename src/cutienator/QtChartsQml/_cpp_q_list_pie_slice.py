@@ -157,7 +157,8 @@ class CppQListPieSlice(CuteMixin, metaclass=MetaCute):
     """
     #  CppQListPieSlice::CppQListPieSlice()
     self._noteCreation(CppQListPieSlice, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN16CppQListPieSliceC1Ev'))
+        'QtChartsQml', 'ritual_ZN16CppQListPieSliceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQListPieSlice) -> None:
@@ -178,7 +179,8 @@ class CppQListPieSlice(CuteMixin, metaclass=MetaCute):
     #  CppQListPieSlice::CppQListPieSlice(const CppQListPieSlice &other)
     self._noteCreation(CppQListPieSlice, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN16CppQListPieSliceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

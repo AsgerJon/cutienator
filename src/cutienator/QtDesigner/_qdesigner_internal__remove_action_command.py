@@ -324,8 +324,9 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
           RemoveActionCommand.ActionDataItem, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN18qdesigner_internal19RemoveActionCommand14ActionDa'
-              'taItemC1EP7QActionP7QWidget', self._addressOf(_before),
-              self._addressOf(_widget)))
+              'taItemC1EP7QActionP7QWidget',
+              self._addressOf(_before), self._addressOf(_widget),
+          ))
 
     @overload(THIS)
     def __init__(self, other: RemoveActionCommand.ActionDataItem) -> None:
@@ -354,7 +355,9 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
           RemoveActionCommand.ActionDataItem, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN18qdesigner_internal19RemoveActionCommand14ActionDa'
-              'taItemC1ERKS1_', self._valueOf(other)))
+              'taItemC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,7 +484,9 @@ class RemoveActionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(RemoveActionCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal19RemoveActionCommandC1EP28QDesignerF'
-        'ormWindowInterface', self._addressOf(formWindow)))
+        'ormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

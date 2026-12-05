@@ -151,7 +151,8 @@ class QQStyleKitImageProperties(QQStyleKitPropertyGroup):
     #      int n)
     return Rituals.callFrom(
         'QtLabsStyleKit', 'ritual_ZN25QQStyleKitImageProperties2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,7 +385,9 @@ class QQStyleKitImageProperties(QQStyleKitPropertyGroup):
     self._noteCreation(QQStyleKitImageProperties, lambda: Rituals.callFrom(
         'QtLabsStyleKit',
         'ritual_ZN25QQStyleKitImagePropertiesC1EN4QQSK13PropertyGroupEP27QQ'
-        'StyleKitControlProperties', group.value, self._addressOf(parent)))
+        'StyleKitControlProperties',
+        group.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

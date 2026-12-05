@@ -166,6 +166,30 @@
     ],
     "ritual_set_25QQmlJSMetaPropertyBinding14m_propertyName": [
       "nothing", "address", "text"
+    ],
+    "ritual_map_make_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "address"
+    ],
+    "ritual_map_put_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "nothing", "address", "text", "address"
+    ],
+    "ritual_map_size_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "text", "address", "long long"
+    ],
+    "ritual_map_value_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "bool", "address", "text"
+    ],
+    "ritual_map_get_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "address", "address", "text"
+    ],
+    "ritual_map_drop_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "nothing", "address"
     ]
   }
 }

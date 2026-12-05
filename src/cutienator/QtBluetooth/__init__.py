@@ -33,7 +33,6 @@ __all__ = (
     'hci_dev_req',
     'hci_dev_stats',
     'hci_filter',
-    'quint128',
     'sockaddr_hci',
     'sockaddr_l2',
     'sockaddr_rc',
@@ -103,7 +102,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._hci_dev_req import hci_dev_req
   from ._hci_dev_stats import hci_dev_stats
   from ._hci_filter import hci_filter
-  from ._quint128 import quint128
   from ._sockaddr_hci import sockaddr_hci
   from ._sockaddr_l2 import sockaddr_l2
   from ._sockaddr_rc import sockaddr_rc
@@ -172,7 +170,6 @@ else:
       'hci_dev_req': '_hci_dev_req',
       'hci_dev_stats': '_hci_dev_stats',
       'hci_filter': '_hci_filter',
-      'quint128': '_quint128',
       'sockaddr_hci': '_sockaddr_hci',
       'sockaddr_l2': '_sockaddr_l2',
       'sockaddr_rc': '_sockaddr_rc',

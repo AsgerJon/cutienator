@@ -58,3 +58,30 @@ void ritual_set_25QQmlFunctionFilterPrivate6method(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  reads the data member std::optional<ParameterCache>
+//      QQmlFunctionFilterPrivate::parameterCache
+extern "C" Q_DECL_EXPORT
+QQmlFunctionFilterPrivate::ParameterCache *ritual_get_25QQmlFunctionFilterPrivate14parameterCache(
+    QQmlFunctionFilterPrivate *self) {
+  return [](std::optional<QQmlFunctionFilterPrivate::ParameterCache> given) -> QQmlFunctionFilterPrivate::ParameterCache * {
+    return given ? new QQmlFunctionFilterPrivate::ParameterCache(std::move(*given)) : nullptr;
+  }(self->parameterCache);
+}
+
+//  writes the data member std::optional<ParameterCache>
+//      QQmlFunctionFilterPrivate::parameterCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlFunctionFilterPrivate14parameterCache(
+    QQmlFunctionFilterPrivate *self,
+    const QQmlFunctionFilterPrivate::ParameterCache *value) {
+  self->parameterCache = value ? std::optional<QQmlFunctionFilterPrivate::ParameterCache>(*value) : std::optional<QQmlFunctionFilterPrivate::ParameterCache>();
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

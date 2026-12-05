@@ -308,7 +308,8 @@ class Attachment(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::Attachment::Attachment()
     self._noteCreation(Attachment, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10AttachmentC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10AttachmentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Attachment) -> None:
@@ -332,7 +333,8 @@ class Attachment(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::Attachment &other)
     self._noteCreation(Attachment, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10AttachmentC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

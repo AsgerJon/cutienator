@@ -86,3 +86,24 @@ void ritual_list_drop_QQuickParticleDataHeapNode(
     QList<QQuickParticleDataHeapNode> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QQuickParticleData *>
+//      QQuickParticleDataHeapNode::data
+extern "C" Q_DECL_EXPORT
+QSet<QQuickParticleData *> *ritual_get_26QQuickParticleDataHeapNode4data(
+    QQuickParticleDataHeapNode *self) {
+  return &self->data;
+}
+
+//  writes the data member QSet<QQuickParticleData *>
+//      QQuickParticleDataHeapNode::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickParticleDataHeapNode4data(
+    QQuickParticleDataHeapNode *self,
+    const QSet<QQuickParticleData *> *value) {
+  self->data = *value;
+}

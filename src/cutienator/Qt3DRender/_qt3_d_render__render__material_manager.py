@@ -97,7 +97,8 @@ class MaterialManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::MaterialManager::MaterialManager()
     self._noteCreation(MaterialManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15MaterialManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render15MaterialManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

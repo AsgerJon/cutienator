@@ -315,7 +315,8 @@ class QHwVideoBuffer(QAbstractVideoBuffer, QVideoFrameTexturesHandles):
     self._noteCreation(QHwVideoBuffer, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN14QHwVideoBufferC1EN11QVideoFrame10HandleTypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

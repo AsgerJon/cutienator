@@ -145,7 +145,8 @@ class QWindowForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QWindowForeign::QWindowForeign()
     self._noteCreation(QWindowForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QWindowForeignC1Ev'))
+        'QtQuick', 'ritual_ZN14QWindowForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWindowForeign) -> None:
@@ -164,7 +165,8 @@ class QWindowForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QWindowForeign::QWindowForeign(const QWindowForeign &other)
     self._noteCreation(QWindowForeign, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN14QWindowForeignC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN14QWindowForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -227,7 +227,8 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
       #  QQmlQmldirData::PrioritizedImport::PrioritizedImport()
       self._noteCreation(
           QQmlQmldirData.PrioritizedImport, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN14QQmlQmldirData17PrioritizedImportC1Ev'))
+              'QtQml', 'ritual_ZN14QQmlQmldirData17PrioritizedImportC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlQmldirData.PrioritizedImport) -> None:
@@ -253,7 +254,8 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
           QQmlQmldirData.PrioritizedImport, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN14QQmlQmldirData17PrioritizedImportC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,7 +414,8 @@ class QQmlQmldirData(CuteMixin, metaclass=MetaCute):
     #  QQmlQmldirData::QQmlQmldirData(const QUrl &a0, QQmlTypeLoader *a1)
     self._noteCreation(QQmlQmldirData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlQmldirDataC1ERK4QUrlP14QQmlTypeLoader',
-        self._valueOf(url), self._addressOf(loader)))
+        self._valueOf(url), self._addressOf(loader),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -147,7 +147,8 @@ class QCaseSensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::QCaseSensitiveLatin1Hash::QCaseSensitiveLatin1Hash()
     self._noteCreation(QCaseSensitiveLatin1Hash, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCaseSensitiveLatin1Hash) -> None:
@@ -171,7 +172,8 @@ class QCaseSensitiveLatin1Hash(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::QCaseSensitiveLatin1Hash &other)
     self._noteCreation(QCaseSensitiveLatin1Hash, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

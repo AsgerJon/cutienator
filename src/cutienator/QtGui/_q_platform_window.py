@@ -166,9 +166,10 @@ class QPlatformWindow(QPlatformSurface):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformWindow15initialGeometryEPK7QWindowRK5QRectiiPP'
-        'K7QScreen', CuteMixin._addressOf(w),
-        CuteMixin._valueOf(initialGeometry), defaultWidth, defaultHeight,
-        resultingScreenReturn[0])
+        'K7QScreen',
+        CuteMixin._addressOf(w), CuteMixin._valueOf(initialGeometry),
+        defaultWidth, defaultHeight, resultingScreenReturn[0],
+    )
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
@@ -208,7 +209,9 @@ class QPlatformWindow(QPlatformSurface):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPlatformWindow25closestAcceptableGeometryEPK7QWindowRK'
-        '6QRectF', CuteMixin._addressOf(w), CuteMixin._valueOf(nativeRect))
+        '6QRectF',
+        CuteMixin._addressOf(w), CuteMixin._valueOf(nativeRect),
+    )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
@@ -241,8 +244,9 @@ class QPlatformWindow(QPlatformSurface):
     #      QString &separator)
     return Rituals.callFrom(
         'QtGui',
-        'ritual_ZN15QPlatformWindow17formatWindowTitleERK7QStringS2_', title,
-        separator)
+        'ritual_ZN15QPlatformWindow17formatWindowTitleERK7QStringS2_',
+        title, separator,
+    )
 
   @staticmethod
   @overload(QSize)
@@ -269,7 +273,8 @@ class QPlatformWindow(QPlatformSurface):
     #  QSize QPlatformWindow::constrainWindowSize(const QSize &size)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPlatformWindow19constrainWindowSizeERK5QSize',
-        CuteMixin._valueOf(size))
+        CuteMixin._valueOf(size),
+    )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -292,7 +297,8 @@ class QPlatformWindow(QPlatformSurface):
     #  bool QPlatformWindow::isSubWindow(const QWindow *window)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPlatformWindow11isSubWindowEPK7QWindow',
-        CuteMixin._addressOf(window))
+        CuteMixin._addressOf(window),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1568,7 +1574,8 @@ class QPlatformWindow(QPlatformSurface):
     #  QPlatformWindow::QPlatformWindow(QWindow *window)
     self._noteCreation(QPlatformWindow, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPlatformWindowC1EP7QWindow',
-        self._addressOf(window)))
+        self._addressOf(window),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -186,7 +186,8 @@ class IdentifierPropertyName(QQmlJS.AST.PropertyName):
     self._noteCreation(IdentifierPropertyName, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST22IdentifierPropertyNameC1E11QStringView',
-        self._addressOf(pool), n))
+        self._addressOf(pool), n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

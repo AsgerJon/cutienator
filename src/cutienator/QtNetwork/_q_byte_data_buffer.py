@@ -107,7 +107,8 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     #  void QByteDataBuffer::popFront(QByteArray &ba, qint64 n)
     Rituals.callFrom(
         'QtNetwork', 'ritual_ZN15QByteDataBuffer8popFrontER10QByteArrayx',
-        CuteMixin._addressOf(ba), n)
+        CuteMixin._addressOf(ba), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,7 +359,8 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QByteDataBuffer::QByteDataBuffer()
     self._noteCreation(QByteDataBuffer, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN15QByteDataBufferC1Ev'))
+        'QtNetwork', 'ritual_ZN15QByteDataBufferC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QByteDataBuffer) -> None:
@@ -379,7 +381,8 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     #  QByteDataBuffer::QByteDataBuffer(const QByteDataBuffer &other)
     self._noteCreation(QByteDataBuffer, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN15QByteDataBufferC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

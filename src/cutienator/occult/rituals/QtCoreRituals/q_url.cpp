@@ -630,3 +630,130 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QUrl(QSet<QUrl> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QMultiMap<QString, QUrl>: QMultiMap<QString, QUrl>()
+extern "C" Q_DECL_EXPORT
+QMultiMap<QString, QUrl> *ritual_map_make_QMultiMap_QString_QUrl() {
+  return new QMultiMap<QString, QUrl>();
+}
+
+//  QMultiMap<QString, QUrl>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiMap_QString_QUrl(
+    QMultiMap<QString, QUrl> *self,
+    const QString *key,
+    const QUrl *value) {
+  self->insert(*key, *value);
+}
+
+//  QMultiMap<QString, QUrl>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiMap_QString_QUrl(
+    const QMultiMap<QString, QUrl> *self) {
+  return self->size();
+}
+
+//  QMultiMap<QString, QUrl>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_key_QMultiMap_QString_QUrl(
+    const QMultiMap<QString, QUrl> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiMap<QString, QUrl>: the value at a place
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_map_value_QMultiMap_QString_QUrl(
+    const QMultiMap<QString, QUrl> *self,
+    long long index) {
+  return new QUrl(*std::next(self->constBegin(), index));
+}
+
+//  QMultiMap<QString, QUrl>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiMap_QString_QUrl(
+    const QMultiMap<QString, QUrl> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMultiMap<QString, QUrl>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_map_get_QMultiMap_QString_QUrl(
+    const QMultiMap<QString, QUrl> *self,
+    const QString *key) {
+  return new QUrl(self->value(*key));
+}
+
+//  QMultiMap<QString, QUrl>: ~QMultiMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiMap_QString_QUrl(QMultiMap<QString, QUrl> *self) {
+  delete self;
+}
+
+//  QHash<QUrl, quint32>: QHash<QUrl, quint32>()
+extern "C" Q_DECL_EXPORT
+QHash<QUrl, quint32> *ritual_map_make_QHash_QUrl_quint32() {
+  return new QHash<QUrl, quint32>();
+}
+
+//  QHash<QUrl, quint32>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QUrl_quint32(
+    QHash<QUrl, quint32> *self,
+    const QUrl *key,
+    quint32 value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QUrl, quint32>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QUrl_quint32(
+    const QHash<QUrl, quint32> *self) {
+  return self->size();
+}
+
+//  QHash<QUrl, quint32>: the key at a place
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_map_key_QHash_QUrl_quint32(
+    const QHash<QUrl, quint32> *self,
+    long long index) {
+  return new QUrl(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QUrl, quint32>: the value at a place
+extern "C" Q_DECL_EXPORT
+quint32 ritual_map_value_QHash_QUrl_quint32(
+    const QHash<QUrl, quint32> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QUrl, quint32>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QUrl_quint32(
+    const QHash<QUrl, quint32> *self,
+    const QUrl *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QUrl, quint32>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+quint32 ritual_map_get_QHash_QUrl_quint32(
+    const QHash<QUrl, quint32> *self,
+    const QUrl *key) {
+  return self->value(*key);
+}
+
+//  QHash<QUrl, quint32>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QUrl_quint32(QHash<QUrl, quint32> *self) {
+  delete self;
+}

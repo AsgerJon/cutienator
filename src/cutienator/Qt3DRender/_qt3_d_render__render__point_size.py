@@ -157,7 +157,8 @@ class PointSize(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::PointSize::PointSize()
     self._noteCreation(PointSize, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9PointSizeC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9PointSizeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: PointSize) -> None:
@@ -180,7 +181,8 @@ class PointSize(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::PointSize &other)
     self._noteCreation(PointSize, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9PointSizeC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

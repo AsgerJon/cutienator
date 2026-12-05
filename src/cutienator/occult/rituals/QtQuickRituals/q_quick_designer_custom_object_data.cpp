@@ -321,3 +321,66 @@ void ritual_set_30QQuickDesignerCustomObjectData8m_object(
 }
 
 #endif  // QT_CONFIG(quick_designer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(quick_designer)
+
+//  reads the data member QHash<QQuickDesignerSupport::PropertyName,
+//      QVariant> QQuickDesignerCustomObjectData::m_resetValueHash
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QVariant> *ritual_get_30QQuickDesignerCustomObjectData16m_resetValueHash(
+    QQuickDesignerCustomObjectData *self) {
+  return &self->m_resetValueHash;
+}
+
+//  writes the data member QHash<QQuickDesignerSupport::PropertyName,
+//      QVariant> QQuickDesignerCustomObjectData::m_resetValueHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickDesignerCustomObjectData16m_resetValueHash(
+    QQuickDesignerCustomObjectData *self,
+    const QHash<QByteArray, QVariant> *value) {
+  self->m_resetValueHash = *value;
+}
+
+//  reads the data member QHash<QQuickDesignerSupport::PropertyName,
+//      QQmlAnyBinding> QQuickDesignerCustomObjectData::m_resetBindingHash
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QQmlAnyBinding> *ritual_get_30QQuickDesignerCustomObjectData18m_resetBindingHash(
+    QQuickDesignerCustomObjectData *self) {
+  return &self->m_resetBindingHash;
+}
+
+//  writes the data member QHash<QQuickDesignerSupport::PropertyName,
+//      QQmlAnyBinding> QQuickDesignerCustomObjectData::m_resetBindingHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickDesignerCustomObjectData18m_resetBindingHash(
+    QQuickDesignerCustomObjectData *self,
+    const QHash<QByteArray, QQmlAnyBinding> *value) {
+  self->m_resetBindingHash = *value;
+}
+
+//  reads the data member QHash<QQuickDesignerSupport::PropertyName, bool>
+//      QQuickDesignerCustomObjectData::m_hasBindingHash
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, bool> *ritual_get_30QQuickDesignerCustomObjectData16m_hasBindingHash(
+    QQuickDesignerCustomObjectData *self) {
+  return &self->m_hasBindingHash;
+}
+
+//  writes the data member QHash<QQuickDesignerSupport::PropertyName, bool>
+//      QQuickDesignerCustomObjectData::m_hasBindingHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickDesignerCustomObjectData16m_hasBindingHash(
+    QQuickDesignerCustomObjectData *self,
+    const QHash<QByteArray, bool> *value) {
+  self->m_hasBindingHash = *value;
+}
+
+#endif  // QT_CONFIG(quick_designer)

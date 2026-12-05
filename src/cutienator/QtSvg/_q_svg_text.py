@@ -578,7 +578,8 @@ class QSvgText(QSvgNode):
     #  QSvgText::QSvgText(QSvgNode *parent, const QPointF &coord)
     self._noteCreation(QSvgText, lambda: Rituals.callFrom(
         'QtSvg', 'ritual_ZN8QSvgTextC1EP8QSvgNodeRK7QPointF',
-        self._addressOf(parent), self._valueOf(coord, 'QPointF')))
+        self._addressOf(parent), self._valueOf(coord, 'QPointF'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

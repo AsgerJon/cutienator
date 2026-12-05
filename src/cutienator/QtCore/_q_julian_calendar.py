@@ -72,7 +72,8 @@ class QJulianCalendar(QRomanCalendar):
     """
     #  QStringList QJulianCalendar::nameList()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QJulianCalendar8nameListEv')
+        'QtCore', 'ritual_ZN15QJulianCalendar8nameListEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,7 +236,8 @@ class QJulianCalendar(QRomanCalendar):
     """
     #  QJulianCalendar::QJulianCalendar()
     self._noteCreation(QJulianCalendar, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QJulianCalendarC1Ev'))
+        'QtCore', 'ritual_ZN15QJulianCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

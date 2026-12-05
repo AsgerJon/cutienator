@@ -433,7 +433,8 @@ class QCDebugCounters(CuteMixin, metaclass=MetaCute):
     """
     #  QCDebugCounters::QCDebugCounters()
     self._noteCreation(QCDebugCounters, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN15QCDebugCountersC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN15QCDebugCountersC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCDebugCounters) -> None:
@@ -454,7 +455,8 @@ class QCDebugCounters(CuteMixin, metaclass=MetaCute):
     #  QCDebugCounters::QCDebugCounters(const QCDebugCounters &other)
     self._noteCreation(QCDebugCounters, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN15QCDebugCountersC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

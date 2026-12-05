@@ -313,3 +313,17 @@ void ritual_set_17SkyboxCubeMapPass15skipTonemapping(
     bool value) {
   self->skipTonemapping = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void SkyboxCubeMapPass::renderPrep(QSSGRenderer &renderer,
+//      QSSGLayerRenderData &data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17SkyboxCubeMapPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData(
+    SkyboxCubeMapPass *self,
+    QSSGRenderer *renderer,
+    QSSGLayerRenderData *data) {
+  self->renderPrep(*renderer, *data);
+}

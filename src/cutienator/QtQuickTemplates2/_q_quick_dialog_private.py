@@ -108,7 +108,8 @@ class QQuickDialogPrivate(QQuickPopupPrivate):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN19QQuickDialogPrivate3getEP12QQuickDialog',
-        CuteMixin._addressOf(dialog))
+        CuteMixin._addressOf(dialog),
+    )
     return QQuickDialogPrivate._cuteAt(address)
 
   @staticmethod
@@ -144,7 +145,8 @@ class QQuickDialogPrivate(QQuickPopupPrivate):
     return QPlatformDialogHelper.ButtonRole(Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN19QQuickDialogPrivate10buttonRoleEP20QQuickAbstractButton',
-        CuteMixin._addressOf(button)))
+        CuteMixin._addressOf(button),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,7 +315,8 @@ class QQuickDialogPrivate(QQuickPopupPrivate):
     """
     #  QQuickDialogPrivate::QQuickDialogPrivate()
     self._noteCreation(QQuickDialogPrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN19QQuickDialogPrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN19QQuickDialogPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

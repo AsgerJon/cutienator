@@ -209,6 +209,18 @@
     ],
     "ritual_set_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext27m_pendingGlyphCacheTextures": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext27m_pendingGlyphCacheTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext19m_curveGlyphAtlases": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext19m_curveGlyphAtlases": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -377,3 +377,51 @@ void ritual_own_ZN19QQuickCalendarModel10classBeginEv(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_calendar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qdatetime.h>
+
+#if QT_CONFIG(quicktemplates2_calendar)
+
+//  QDate QQuickCalendarModel::from() const
+extern "C" Q_DECL_EXPORT
+QDate *ritual_ZNK19QQuickCalendarModel4fromEv(
+    const QQuickCalendarModel *self) {
+  return new QDate(self->from());
+}
+
+//  QDate QQuickCalendarModel::to() const
+extern "C" Q_DECL_EXPORT
+QDate *ritual_ZNK19QQuickCalendarModel2toEv(
+    const QQuickCalendarModel *self) {
+  return new QDate(self->to());
+}
+
+//  int QQuickCalendarModel::monthAt(int index) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK19QQuickCalendarModel7monthAtEi(
+    const QQuickCalendarModel *self,
+    int index) {
+  return self->monthAt(index);
+}
+
+//  int QQuickCalendarModel::yearAt(int index) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK19QQuickCalendarModel6yearAtEi(
+    const QQuickCalendarModel *self,
+    int index) {
+  return self->yearAt(index);
+}
+
+//  int QQuickCalendarModel::indexOf(QDate date) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK19QQuickCalendarModel7indexOfE5QDate(
+    const QQuickCalendarModel *self,
+    const QDate *date) {
+  return self->indexOf(*date);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_calendar)

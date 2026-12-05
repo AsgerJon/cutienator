@@ -145,7 +145,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     #  QJsonValue QJsonValue::fromVariant(const QVariant &variant)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonValue11fromVariantERK8QVariant',
-        CuteMixin._valueOf(variant))
+        CuteMixin._valueOf(variant),
+    )
     return QJsonValue._cuteOwning(address)
 
   @staticmethod
@@ -184,7 +185,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN10QJsonValue8fromJsonE14QByteArrayViewP15QJsonParseError',
-        CuteMixin._valueOf(json), CuteMixin._addressOf(error))
+        CuteMixin._valueOf(json), CuteMixin._addressOf(error),
+    )
     return QJsonValue._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,8 +735,9 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QJsonValue &lhs, const QJsonValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK10QJsonValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK10QJsonValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -762,8 +765,9 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QJsonValue &lhs, const QJsonValue &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK10QJsonValueS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK10QJsonValueS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -796,8 +800,9 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug operator<<(QDebug a0, const QJsonValue &a1)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_Zls6QDebugRK10QJsonValue', CuteMixin._valueOf(a0),
-        CuteMixin._valueOf(self))
+        'QtCore', 'ritual_Zls6QDebugRK10QJsonValue',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -826,7 +831,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QJsonValue &a1)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZlsR11QDataStreamRK10QJsonValue',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -861,7 +867,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(Type a0)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1ENS_4TypeE', a0.value))
+        'QtCore', 'ritual_ZN10QJsonValueC1ENS_4TypeE', a0.value,
+    ))
 
   @overload(bool)
   def __init__(self, b: bool) -> None:
@@ -879,7 +886,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(bool b)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1Eb', b))
+        'QtCore', 'ritual_ZN10QJsonValueC1Eb', b,
+    ))
 
   @overload(float)
   def __init__(self, n: float) -> None:
@@ -897,7 +905,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(double n)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1Ed', n))
+        'QtCore', 'ritual_ZN10QJsonValueC1Ed', n,
+    ))
 
   @overload(int)
   def __init__(self, n: int) -> None:
@@ -915,7 +924,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(int n)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1Ei', n))
+        'QtCore', 'ritual_ZN10QJsonValueC1Ei', n,
+    ))
 
   @overload(str)
   def __init__(self, s: str) -> None:
@@ -933,7 +943,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(const QString &s)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1ERK7QString', s))
+        'QtCore', 'ritual_ZN10QJsonValueC1ERK7QString', s,
+    ))
 
   @overload(QLatin1String)
   def __init__(self, s: QLatin1String) -> None:
@@ -953,7 +964,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     #  QJsonValue::QJsonValue(QLatin1StringView s)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonValueC1E13QLatin1String',
-        self._valueOf(s)))
+        self._valueOf(s),
+    ))
 
   @overload(NoneType)
   def __init__(self, s: Optional[str]) -> None:
@@ -971,7 +983,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(const char *s)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1EPKc', self._bytesOf(s)))
+        'QtCore', 'ritual_ZN10QJsonValueC1EPKc', self._bytesOf(s),
+    ))
 
   @overload(QJsonArray)
   def __init__(self, a: QJsonArray) -> None:
@@ -990,8 +1003,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(const QJsonArray &a)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1ERK10QJsonArray',
-        self._valueOf(a)))
+        'QtCore', 'ritual_ZN10QJsonValueC1ERK10QJsonArray', self._valueOf(a),
+    ))
 
   @overload(QJsonObject)
   def __init__(self, o: QJsonObject) -> None:
@@ -1011,7 +1024,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     #  QJsonValue::QJsonValue(const QJsonObject &o)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN10QJsonValueC1ERK11QJsonObject',
-        self._valueOf(o)))
+        self._valueOf(o),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJsonValue) -> None:
@@ -1030,7 +1044,8 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonValue::QJsonValue(const QJsonValue &other)
     self._noteCreation(QJsonValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN10QJsonValueC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN10QJsonValueC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -140,7 +140,8 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     #  QString QQmlDelegateChooser::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN19QQmlDelegateChooser2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QQmlDelegateChoice)
@@ -176,7 +177,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser14choices_appendEP16QQmlListProperty'
-        'I18QQmlDelegateChoiceEPS1_', prop, CuteMixin._addressOf(choice))
+        'I18QQmlDelegateChoiceEPS1_',
+        prop, CuteMixin._addressOf(choice),
+    )
 
   @staticmethod
   @overload(int)
@@ -203,7 +206,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     return Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser13choices_countEP16QQmlListPropertyI'
-        '18QQmlDelegateChoiceE', prop)
+        '18QQmlDelegateChoiceE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -243,7 +248,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser10choices_atEP16QQmlListPropertyI18Q'
-        'QmlDelegateChoiceEx', prop, index)
+        'QmlDelegateChoiceEx',
+        prop, index,
+    )
     from . import QQmlDelegateChoice
     return QQmlDelegateChoice._cuteAt(address)
 
@@ -272,7 +279,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser13choices_clearEP16QQmlListPropertyI'
-        '18QQmlDelegateChoiceE', prop)
+        '18QQmlDelegateChoiceE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int, QQmlDelegateChoice)
@@ -313,8 +322,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser15choices_replaceEP16QQmlListPropert'
-        'yI18QQmlDelegateChoiceExPS1_', prop, index,
-        CuteMixin._addressOf(choice))
+        'yI18QQmlDelegateChoiceExPS1_',
+        prop, index, CuteMixin._addressOf(choice),
+    )
 
   @staticmethod
   @overload(int)
@@ -340,7 +350,9 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN19QQmlDelegateChooser18choices_removeLastEP16QQmlListProp'
-        'ertyI18QQmlDelegateChoiceE', prop)
+        'ertyI18QQmlDelegateChoiceE',
+        prop,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,7 +578,8 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
     """
     #  QQmlDelegateChooser::QQmlDelegateChooser()
     self._noteCreation(QQmlDelegateChooser, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN19QQmlDelegateChooserC1Ev'))
+        'QtQmlModels', 'ritual_ZN19QQmlDelegateChooserC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

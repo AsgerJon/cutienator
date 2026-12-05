@@ -224,8 +224,9 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
     #      l, const QString &p, const QString &s)
     self._noteCreation(QXmlParseException, lambda: Rituals.callFrom(
         'QtCore5Compat',
-        'ritual_ZN18QXmlParseExceptionC1ERK7QStringiiS2_S2_', name, c, l, p,
-        s))
+        'ritual_ZN18QXmlParseExceptionC1ERK7QStringiiS2_S2_',
+        name, c, l, p, s,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QXmlParseException) -> None:
@@ -248,7 +249,8 @@ class QXmlParseException(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QXmlParseException, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN18QXmlParseExceptionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

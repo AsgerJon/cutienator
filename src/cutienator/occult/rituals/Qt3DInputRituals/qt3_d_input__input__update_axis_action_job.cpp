@@ -293,3 +293,25 @@ float ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob16processAxisInputEN8Qt3DCor
     const Qt3DCore::QNodeId *axisInputId) {
   return self->processAxisInput(*axisInputId);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Qt3DInput::Input::UpdateAxisActionJob::updateAction(LogicalDevice
+//      *device)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob12updateActionEPNS0_13LogicalDeviceE(
+    Qt3DInput::Input::UpdateAxisActionJob *self,
+    Qt3DInput::Input::LogicalDevice *device) {
+  self->updateAction(device);
+}
+
+//  void Qt3DInput::Input::UpdateAxisActionJob::updateAxis(LogicalDevice
+//      *device)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN9Qt3DInput5Input19UpdateAxisActionJob10updateAxisEPNS0_13LogicalDeviceE(
+    Qt3DInput::Input::UpdateAxisActionJob *self,
+    Qt3DInput::Input::LogicalDevice *device) {
+  self->updateAxis(device);
+}

@@ -381,7 +381,8 @@ class ObjectHelper(AbstractObjectHelper):
     #  ObjectHelper::ObjectHelper(const ObjectHelper &other)
     self._noteCreation(ObjectHelper, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN12ObjectHelperC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

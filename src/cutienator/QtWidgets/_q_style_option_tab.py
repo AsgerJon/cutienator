@@ -532,7 +532,8 @@ class QStyleOptionTab(QStyleOption):
     """
     #  QStyleOptionTab::QStyleOptionTab()
     self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QStyleOptionTabC1Ev'))
+        'QtWidgets', 'ritual_ZN15QStyleOptionTabC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionTab) -> None:
@@ -553,7 +554,8 @@ class QStyleOptionTab(QStyleOption):
     #  QStyleOptionTab::QStyleOptionTab(const QStyleOptionTab &other)
     self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QStyleOptionTabC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -572,7 +574,8 @@ class QStyleOptionTab(QStyleOption):
     """
     #  QStyleOptionTab::QStyleOptionTab(int version)
     self._noteCreation(QStyleOptionTab, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN15QStyleOptionTabC1Ei', version))
+        'QtWidgets', 'ritual_ZN15QStyleOptionTabC1Ei', version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

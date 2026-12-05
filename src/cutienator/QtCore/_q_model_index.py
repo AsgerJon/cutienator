@@ -433,8 +433,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK11QModelIndexS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK11QModelIndexS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -462,8 +463,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK11QModelIndexS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK11QModelIndexS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -491,8 +493,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK11QModelIndexS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK11QModelIndexS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -520,8 +523,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK11QModelIndexS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK11QModelIndexS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -549,8 +553,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK11QModelIndexS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK11QModelIndexS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -578,8 +583,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QModelIndex &lhs, const QModelIndex &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK11QModelIndexS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK11QModelIndexS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -604,7 +610,8 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QModelIndex::QModelIndex()
     self._noteCreation(QModelIndex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QModelIndexC1Ev'))
+        'QtCore', 'ritual_ZN11QModelIndexC1Ev',
+    ))
 
   @overload(int, int, int, QAbstractItemModel)
   @overload(int, int, int, NoneType)
@@ -641,8 +648,9 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     #  QModelIndex::QModelIndex(int arow, int acolumn, quintptr id, const
     #      QAbstractItemModel *amodel)
     self._noteCreation(QModelIndex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QModelIndexC1EiiyPK18QAbstractItemModel', arow,
-        acolumn, id, self._addressOf(amodel)))
+        'QtCore', 'ritual_ZN11QModelIndexC1EiiyPK18QAbstractItemModel',
+        arow, acolumn, id, self._addressOf(amodel),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QModelIndex) -> None:
@@ -661,7 +669,8 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     """
     #  QModelIndex::QModelIndex(const QModelIndex &other)
     self._noteCreation(QModelIndex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QModelIndexC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN11QModelIndexC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(int, int, object, QAbstractItemModel)
   @overload(int, int, object, NoneType)
@@ -703,7 +712,8 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
     ptr = self._memoryOf(ptr, None, False)
     self._noteCreation(QModelIndex, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QModelIndexC1EiiPKvPK18QAbstractItemModel',
-        arow, acolumn, ptr[0], self._addressOf(amodel)))
+        arow, acolumn, ptr[0], self._addressOf(amodel),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -750,7 +760,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QModelIndex>': the list of QModelIndex, which
 #  'QList[QModelIndex]' gives. It is made here, so that there is one as soon
 #  as there can be a QModelIndex. Qt has a name of its own for it.
-QModelIndexList = QList.createKind(
+QModelIndexList = QList.createSpecialization(
     QModelIndex, 'value',
     name='QModelIndexList',
     make='ritual_list_make_QModelIndex',

@@ -135,7 +135,8 @@ class QDiffuseMapMaterialForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QDiffuseMapMaterialForeign::QDiffuseMapMaterialForeign()
     self._noteCreation(QDiffuseMapMaterialForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickExtras', 'ritual_ZN26QDiffuseMapMaterialForeignC1Ev'))
+        'Qt3DQuickExtras', 'ritual_ZN26QDiffuseMapMaterialForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDiffuseMapMaterialForeign) -> None:
@@ -158,7 +159,8 @@ class QDiffuseMapMaterialForeign(CuteMixin, metaclass=MetaCute):
     #      QDiffuseMapMaterialForeign &other)
     self._noteCreation(QDiffuseMapMaterialForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras', 'ritual_ZN26QDiffuseMapMaterialForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

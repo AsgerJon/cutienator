@@ -1238,3 +1238,76 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuick3DParticle_ptr(QList<QQuick3DParticle *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: QMap<QQuick3DParticle
+//      *, QMetaObject::Connection>()
+extern "C" Q_DECL_EXPORT
+QMap<QQuick3DParticle *, QMetaObject::Connection> *ritual_map_make_QMap_QQuick3DParticle_ptr_QMetaObject__Connection() {
+  return new QMap<QQuick3DParticle *, QMetaObject::Connection>();
+}
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QQuick3DParticle_ptr_QMetaObject__Connection(
+    QMap<QQuick3DParticle *, QMetaObject::Connection> *self,
+    QQuick3DParticle *key,
+    const QMetaObject::Connection *value) {
+  self->insert(key, *value);
+}
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QQuick3DParticle_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticle *, QMetaObject::Connection> *self) {
+  return self->size();
+}
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: the key at a place
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle *ritual_map_key_QMap_QQuick3DParticle_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticle *, QMetaObject::Connection> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: the value at a place
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_value_QMap_QQuick3DParticle_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticle *, QMetaObject::Connection> *self,
+    long long index) {
+  return new QMetaObject::Connection(*std::next(self->constBegin(), index));
+}
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QQuick3DParticle_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticle *, QMetaObject::Connection> *self,
+    QQuick3DParticle *key) {
+  return self->contains(key);
+}
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_map_get_QMap_QQuick3DParticle_ptr_QMetaObject__Connection(
+    const QMap<QQuick3DParticle *, QMetaObject::Connection> *self,
+    QQuick3DParticle *key) {
+  return new QMetaObject::Connection(self->value(key));
+}
+
+//  QMap<QQuick3DParticle *, QMetaObject::Connection>: ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QQuick3DParticle_ptr_QMetaObject__Connection(
+    QMap<QQuick3DParticle *, QMetaObject::Connection> *self) {
+  delete self;
+}

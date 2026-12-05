@@ -135,7 +135,8 @@ class QLevelOfDetailSwitchForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QLevelOfDetailSwitchForeign::QLevelOfDetailSwitchForeign()
     self._noteCreation(QLevelOfDetailSwitchForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN27QLevelOfDetailSwitchForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN27QLevelOfDetailSwitchForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLevelOfDetailSwitchForeign) -> None:
@@ -158,7 +159,8 @@ class QLevelOfDetailSwitchForeign(CuteMixin, metaclass=MetaCute):
     #      QLevelOfDetailSwitchForeign &other)
     self._noteCreation(QLevelOfDetailSwitchForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN27QLevelOfDetailSwitchForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

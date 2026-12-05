@@ -319,7 +319,8 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
       """
       #  QVectorPath::CacheEntry::CacheEntry()
       self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QVectorPath10CacheEntryC1Ev'))
+          'QtGui', 'ritual_ZN11QVectorPath10CacheEntryC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QVectorPath.CacheEntry) -> None:
@@ -342,7 +343,8 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QVectorPath10CacheEntryC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -387,7 +389,9 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QVectorPath12polygonFlagsEN12QPaintEngine15PolygonDrawM'
-        'odeE', mode.value)
+        'odeE',
+        mode.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -841,7 +845,8 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QVectorPath, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN11QVectorPathC1EPKdiPKN12QPainterPath11ElementTypeEj',
-        points[0], count, elements, hints))
+        points[0], count, elements, hints,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

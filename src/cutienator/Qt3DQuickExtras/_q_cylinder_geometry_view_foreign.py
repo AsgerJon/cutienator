@@ -136,8 +136,8 @@ class QCylinderGeometryViewForeign(CuteMixin, metaclass=MetaCute):
     #  QCylinderGeometryViewForeign::QCylinderGeometryViewForeign()
     self._noteCreation(
         QCylinderGeometryViewForeign, lambda: Rituals.callFrom(
-            'Qt3DQuickExtras',
-            'ritual_ZN28QCylinderGeometryViewForeignC1Ev'))
+            'Qt3DQuickExtras', 'ritual_ZN28QCylinderGeometryViewForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QCylinderGeometryViewForeign) -> None:
@@ -162,7 +162,8 @@ class QCylinderGeometryViewForeign(CuteMixin, metaclass=MetaCute):
         QCylinderGeometryViewForeign, lambda: Rituals.callFrom(
             'Qt3DQuickExtras',
             'ritual_ZN28QCylinderGeometryViewForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

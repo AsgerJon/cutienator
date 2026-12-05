@@ -131,7 +131,8 @@ class CppQDateTimeAxis(CuteMixin, metaclass=MetaCute):
     """
     #  CppQDateTimeAxis::CppQDateTimeAxis()
     self._noteCreation(CppQDateTimeAxis, lambda: Rituals.callFrom(
-        'QtChartsQml', 'ritual_ZN16CppQDateTimeAxisC1Ev'))
+        'QtChartsQml', 'ritual_ZN16CppQDateTimeAxisC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: CppQDateTimeAxis) -> None:
@@ -152,7 +153,8 @@ class CppQDateTimeAxis(CuteMixin, metaclass=MetaCute):
     #  CppQDateTimeAxis::CppQDateTimeAxis(const CppQDateTimeAxis &other)
     self._noteCreation(CppQDateTimeAxis, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN16CppQDateTimeAxisC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

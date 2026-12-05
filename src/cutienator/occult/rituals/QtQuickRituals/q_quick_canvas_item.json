@@ -120,6 +120,34 @@
     ],
     "ritual_drop_QQuickCanvasItem__QQmlRefPointer_QQuickCanvasPixmap": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QQuickCanvasItemD1Ev": ["nothing", "address"],
+    "ritual_ZNK16QQuickCanvasItem11isAvailableEv": ["bool", "address"],
+    "ritual_ZNK16QQuickCanvasItem11contextTypeEv": ["text", "address"],
+    "ritual_ZNK16QQuickCanvasItem7contextEv": ["address", "address"],
+    "ritual_ZNK16QQuickCanvasItem10canvasSizeEv": ["address", "address"],
+    "ritual_ZNK16QQuickCanvasItem8tileSizeEv": ["address", "address"],
+    "ritual_ZNK16QQuickCanvasItem12canvasWindowEv": ["address", "address"],
+    "ritual_ZNK16QQuickCanvasItem12renderTargetEv": ["int", "address"],
+    "ritual_ZNK16QQuickCanvasItem14renderStrategyEv": ["int", "address"],
+    "ritual_ZNK16QQuickCanvasItem10rawContextEv": ["address", "address"],
+    "ritual_ZNK16QQuickCanvasItem7toImageERK6QRectF": [
+      "address", "address", "address"
+    ],
+    "ritual_ZNK16QQuickCanvasItem4saveERK7QStringRK6QSizeF": [
+      "bool", "address", "text", "address"
+    ],
+    "ritual_ZN16QQuickCanvasItem12loadedPixmapERK4QUrl6QSizeF": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_ZNK16QQuickCanvasItem13isImageLoadedERK4QUrl": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK16QQuickCanvasItem14isImageLoadingERK4QUrl": [
+      "bool", "address", "address"
+    ],
+    "ritual_ZNK16QQuickCanvasItem12isImageErrorERK4QUrl": [
+      "bool", "address", "address"
     ]
   }
 }

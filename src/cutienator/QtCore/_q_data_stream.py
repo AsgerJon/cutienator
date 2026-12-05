@@ -253,7 +253,8 @@ class QDataStream(QIODeviceBase):
     #  qint64 QDataStream::readQSizeType(QDataStream &s)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDataStream13readQSizeTypeERS_',
-        CuteMixin._addressOf(s))
+        CuteMixin._addressOf(s),
+    )
 
   @staticmethod
   @overload(THIS, int)
@@ -277,7 +278,8 @@ class QDataStream(QIODeviceBase):
     #  bool QDataStream::writeQSizeType(QDataStream &s, qint64 value)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDataStream14writeQSizeTypeERS_x',
-        CuteMixin._addressOf(s), value)
+        CuteMixin._addressOf(s), value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -835,7 +837,8 @@ class QDataStream(QIODeviceBase):
     """
     #  QDataStream::QDataStream()
     self._noteCreation(QDataStream, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QDataStreamC1Ev'))
+        'QtCore', 'ritual_ZN11QDataStreamC1Ev',
+    ))
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -856,7 +859,8 @@ class QDataStream(QIODeviceBase):
     #  QDataStream::QDataStream(QIODevice *a0)
     self._noteCreation(QDataStream, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDataStreamC1EP9QIODevice',
-        self._addressOf(a0)))
+        self._addressOf(a0),
+    ))
 
   @overload(QByteArray, QIODeviceBase.OpenMode)
   @overload(NoneType, QIODeviceBase.OpenMode)
@@ -885,7 +889,9 @@ class QDataStream(QIODeviceBase):
     self._noteCreation(QDataStream, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QDataStreamC1EP10QByteArray6QFlagsIN13QIODeviceBase12Op'
-        'enModeFlagEE', self._addressOf(a), flags.value))
+        'enModeFlagEE',
+        self._addressOf(a), flags.value,
+    ))
 
   @overload(QByteArray)
   def __init__(self, a0: QByteArray) -> None:
@@ -905,7 +911,8 @@ class QDataStream(QIODeviceBase):
     #  QDataStream::QDataStream(const QByteArray &a0)
     self._noteCreation(QDataStream, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QDataStreamC1ERK10QByteArray',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

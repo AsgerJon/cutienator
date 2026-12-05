@@ -328,7 +328,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QCanvasPath &lhs, const QCanvasPath &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZeqRK11QCanvasPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -357,7 +358,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QCanvasPath &lhs, const QCanvasPath &rhs)
     return Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZneRK11QCanvasPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -382,7 +384,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPath::QCanvasPath()
     self._noteCreation(QCanvasPath, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1Ev',
+    ))
 
   @overload(int)
   @overload(int, int)
@@ -406,8 +409,9 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #  QCanvasPath::QCanvasPath(qsizetype commandsSize, qsizetype
     #      commandsDataSize)
     self._noteCreation(QCanvasPath, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1Exx', commandsSize,
-        commandsDataSize))
+        'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1Exx',
+        commandsSize, commandsDataSize,
+    ))
 
   @overload(THIS)
   def __init__(self, path: QCanvasPath) -> None:
@@ -427,7 +431,8 @@ class QCanvasPath(CuteMixin, metaclass=MetaCute):
     #  QCanvasPath::QCanvasPath(const QCanvasPath &path)
     self._noteCreation(QCanvasPath, lambda: Rituals.callFrom(
         'QtCanvasPainter', 'ritual_ZN11QCanvasPathC1ERKS_',
-        self._valueOf(path)))
+        self._valueOf(path),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

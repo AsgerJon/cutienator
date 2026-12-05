@@ -127,7 +127,8 @@ class QXYLegendMarker(QLegendMarker):
     #  QString QXYLegendMarker::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN15QXYLegendMarker2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,7 +242,8 @@ class QXYLegendMarker(QLegendMarker):
         'QtCharts',
         'ritual_ZN15QXYLegendMarkerC1EP9QXYSeriesP7QLegendP7QObject',
         self._addressOf(series), self._addressOf(legend),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QXYLegendMarkerPrivate)
   @overload(QXYLegendMarkerPrivate, QObject)
@@ -275,7 +277,8 @@ class QXYLegendMarker(QLegendMarker):
     self._noteCreation(QXYLegendMarker, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN15QXYLegendMarkerC1ER22QXYLegendMarkerPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

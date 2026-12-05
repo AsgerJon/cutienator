@@ -351,7 +351,9 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtDesigner',
           'ritual_ZN18qdesigner_internaleqERKNS_18TreeWidgetContents12ItemC'
-          'ontentsES3_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          'ontentsES3_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -383,7 +385,9 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtDesigner',
           'ritual_ZN18qdesigner_internalneERKNS_18TreeWidgetContents12ItemC'
-          'ontentsES3_', CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          'ontentsES3_',
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -413,7 +417,8 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
           TreeWidgetContents.ItemContents, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemConte'
-              'ntsC1Ev'))
+              'ntsC1Ev',
+          ))
 
     @overload(QTreeWidgetItem, bool)
     @overload(NoneType, bool)
@@ -447,7 +452,9 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
           TreeWidgetContents.ItemContents, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemConte'
-              'ntsC1EPK15QTreeWidgetItemb', self._addressOf(item), editor))
+              'ntsC1EPK15QTreeWidgetItemb',
+              self._addressOf(item), editor,
+          ))
 
     @overload(THIS)
     def __init__(self, other: TreeWidgetContents.ItemContents) -> None:
@@ -475,7 +482,9 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
           TreeWidgetContents.ItemContents, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemConte'
-              'ntsC1ERKS1_', self._valueOf(other)))
+              'ntsC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -502,7 +511,7 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
   #  'QList[ItemContents]' gives. It is made here, so that there is one as
   #  soon as there can be a
   #  qdesigner_internal::TreeWidgetContents::ItemContents.
-  QList.createKind(
+  QList.createSpecialization(
       ItemContents, 'value',
       make='ritual_list_make_qdesigner_internal__TreeWidgetContents__ItemContents',
       add='ritual_list_add_qdesigner_internal__TreeWidgetContents__ItemContents',
@@ -664,7 +673,8 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internaleqERKNS_18TreeWidgetContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -696,7 +706,8 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internalneERKNS_18TreeWidgetContentsES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -724,7 +735,8 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::TreeWidgetContents::TreeWidgetContents()
     self._noteCreation(TreeWidgetContents, lambda: Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1Ev'))
+        'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TreeWidgetContents) -> None:
@@ -749,7 +761,8 @@ class TreeWidgetContents(CuteMixin, metaclass=MetaCute):
     self._noteCreation(TreeWidgetContents, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal18TreeWidgetContentsC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

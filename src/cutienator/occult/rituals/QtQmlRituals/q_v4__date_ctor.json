@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN3QV48DateCtor10__dataTestEv": ["nothing", "address"],
     "ritual_ZNK3QV48DateCtor11d_uncheckedEv": ["address", "address"],
-    "ritual_ZNK3QV48DateCtor1dEv": ["address", "address"]
+    "ritual_ZNK3QV48DateCtor1dEv": ["address", "address"],
+    "ritual_ZN3QV48DateCtor11virtualCallEPKNS_14FunctionObjectEPKNS_5ValueES6_i": [
+      "unsigned long long", "address", "address", "address", "int"
+    ]
   }
 }

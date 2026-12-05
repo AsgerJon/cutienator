@@ -128,7 +128,8 @@ class QVideoOutputOrientationHandler(QObject):
     return Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN30QVideoOutputOrientationHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(bool)
@@ -150,7 +151,8 @@ class QVideoOutputOrientationHandler(QObject):
     Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN30QVideoOutputOrientationHandler14setIsRecordingEb',
-        isRecording)
+        isRecording,
+    )
 
   @staticmethod
   def isRecording() -> bool:
@@ -163,7 +165,8 @@ class QVideoOutputOrientationHandler(QObject):
     #  bool QVideoOutputOrientationHandler::isRecording()
     return Rituals.callFrom(
         'QtMultimedia',
-        'ritual_ZN30QVideoOutputOrientationHandler11isRecordingEv')
+        'ritual_ZN30QVideoOutputOrientationHandler11isRecordingEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,7 +301,8 @@ class QVideoOutputOrientationHandler(QObject):
         QVideoOutputOrientationHandler, lambda: Rituals.callFrom(
             'QtMultimedia',
             'ritual_ZN30QVideoOutputOrientationHandlerC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

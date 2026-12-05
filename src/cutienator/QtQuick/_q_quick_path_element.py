@@ -133,7 +133,8 @@ class QQuickPathElement(QObject):
     #  QString QQuickPathElement::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickPathElement2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,7 +228,8 @@ class QQuickPathElement(QObject):
     #  QQuickPathElement::QQuickPathElement(QObject *parent)
     self._noteCreation(QQuickPathElement, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickPathElementC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,7 +264,7 @@ class QQuickPathElement(QObject):
 #  Qt's 'QList<QQuickPathElement *>': the list of QQuickPathElement, which
 #  'QList[QQuickPathElement]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuickPathElement.
-QList.createKind(
+QList.createSpecialization(
     QQuickPathElement, 'address',
     make='ritual_list_make_QQuickPathElement_ptr',
     add='ritual_list_add_QQuickPathElement_ptr',

@@ -97,7 +97,8 @@ class TransformManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::TransformManager::TransformManager()
     self._noteCreation(TransformManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16TransformManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render16TransformManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

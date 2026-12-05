@@ -144,7 +144,8 @@ class QAccessibleEditableTextInterface(CuteMixin, metaclass=MetaCute):
     #  QAccessibleEditableTextInterface::QAccessibleEditableTextInterface()
     self._noteCreation(
         QAccessibleEditableTextInterface, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN32QAccessibleEditableTextInterfaceC1Ev'))
+            'QtGui', 'ritual_ZN32QAccessibleEditableTextInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

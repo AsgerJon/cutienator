@@ -138,7 +138,8 @@ class QQmlObjectModel(QQmlInstanceModel):
     #  QString QQmlObjectModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlObjectModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -172,7 +173,8 @@ class QQmlObjectModel(QQmlInstanceModel):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN15QQmlObjectModel21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     from . import QQmlObjectModelAttached
     return QQmlObjectModelAttached._cuteAt(address)
 
@@ -376,7 +378,8 @@ class QQmlObjectModel(QQmlInstanceModel):
     #  QQmlObjectModel::QQmlObjectModel(QObject *parent)
     self._noteCreation(QQmlObjectModel, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN15QQmlObjectModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

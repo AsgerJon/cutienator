@@ -139,7 +139,8 @@ class QSGVisitableNode(QSGGeometryNode):
     """
     #  QSGVisitableNode::QSGVisitableNode()
     self._noteCreation(QSGVisitableNode, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QSGVisitableNodeC1Ev'))
+        'QtQuick', 'ritual_ZN16QSGVisitableNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

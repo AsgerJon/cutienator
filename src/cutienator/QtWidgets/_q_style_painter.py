@@ -196,7 +196,8 @@ class QStylePainter(QPainter):
     """
     #  QStylePainter::QStylePainter()
     self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN13QStylePainterC1Ev'))
+        'QtWidgets', 'ritual_ZN13QStylePainterC1Ev',
+    ))
 
   @overload(QWidget)
   @overload(NoneType)
@@ -217,7 +218,8 @@ class QStylePainter(QPainter):
     #  QStylePainter::QStylePainter(QWidget *w)
     self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QStylePainterC1EP7QWidget',
-        self._addressOf(w)))
+        self._addressOf(w),
+    ))
 
   @overload(QPaintDevice, QWidget)
   @overload(QPaintDevice, NoneType)
@@ -248,7 +250,8 @@ class QStylePainter(QPainter):
     #  QStylePainter::QStylePainter(QPaintDevice *pd, QWidget *w)
     self._noteCreation(QStylePainter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN13QStylePainterC1EP12QPaintDeviceP7QWidget',
-        self._addressOf(pd, 'QPaintDevice'), self._addressOf(w)))
+        self._addressOf(pd, 'QPaintDevice'), self._addressOf(w),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

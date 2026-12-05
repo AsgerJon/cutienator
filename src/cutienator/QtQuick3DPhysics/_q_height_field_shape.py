@@ -147,7 +147,8 @@ class QHeightFieldShape(QAbstractCollisionShape):
     #  QString QHeightFieldShape::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3DPhysics', 'ritual_ZN17QHeightFieldShape2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -556,7 +557,8 @@ class QHeightFieldShape(QAbstractCollisionShape):
     """
     #  QHeightFieldShape::QHeightFieldShape()
     self._noteCreation(QHeightFieldShape, lambda: Rituals.callFrom(
-        'QtQuick3DPhysics', 'ritual_ZN17QHeightFieldShapeC1Ev'))
+        'QtQuick3DPhysics', 'ritual_ZN17QHeightFieldShapeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

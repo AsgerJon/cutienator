@@ -134,7 +134,8 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
     #  QString QEventDispatcherUNIX::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN20QEventDispatcherUNIX2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +290,8 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
     #  QEventDispatcherUNIX::QEventDispatcherUNIX(QObject *parent)
     self._noteCreation(QEventDispatcherUNIX, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN20QEventDispatcherUNIXC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QEventDispatcherUNIXPrivate)
   @overload(QEventDispatcherUNIXPrivate, QObject)
@@ -323,7 +325,9 @@ class QEventDispatcherUNIX(QAbstractEventDispatcherV2):
     self._noteCreation(QEventDispatcherUNIX, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QEventDispatcherUNIXC1ER27QEventDispatcherUNIXPrivateP7'
-        'QObject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

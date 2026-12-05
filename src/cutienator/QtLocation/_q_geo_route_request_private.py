@@ -20,7 +20,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QList, QSharedData
+from ..QtCore import QList, QMap, QSharedData
 from . import QGeoRouteRequest
 
 
@@ -42,10 +42,10 @@ class QGeoRouteRequestPrivate(QSharedData):
   Every function of Qt's QGeoRouteRequestPrivate that has a ritual and that
   Python can call so far, 1 name in all: '__eq__'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGeoRouteRequestPrivate that Python can read are attributes, 8 in all:
+  QGeoRouteRequestPrivate that Python can read are attributes, 9 in all:
   'waypoints', 'excludeAreas', 'numberAlternativeRoutes', 'travelModes',
-  'routeOptimization', 'segmentDetail', 'maneuverDetail', 'departureTime';
-  see the section 'NAMESPACE'.
+  'featureWeights', 'routeOptimization', 'segmentDetail', 'maneuverDetail',
+  'departureTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +99,7 @@ class QGeoRouteRequestPrivate(QSharedData):
   excludeAreas = Field()
   numberAlternativeRoutes = Field()
   travelModes = Field()
+  featureWeights = Field()
   routeOptimization = Field()
   segmentDetail = Field()
   maneuverDetail = Field()
@@ -165,6 +166,25 @@ class QGeoRouteRequestPrivate(QSharedData):
     return QGeoRouteRequest.TravelModes(self.uglySide.call(
         'ritual_get_23QGeoRouteRequestPrivate11travelModes',
     ))
+
+  @featureWeights.GET
+  def _getFeatureWeights(
+      self,
+  ) -> QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight]:
+    """
+    Reads Qt's data member 'QMap<QGeoRouteRequest::FeatureType,
+    QGeoRouteRequest::FeatureWeight> QGeoRouteRequestPrivate::featureWeights'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoRouteRequestPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMap<QGeoRouteRequest::FeatureType,
+    #      QGeoRouteRequest::FeatureWeight>
+    #      QGeoRouteRequestPrivate::featureWeights
+    address = self.uglySide.call(
+        'ritual_get_23QGeoRouteRequestPrivate14featureWeights',
+    )
+    return QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight]._cuteInside(address, self)
 
   @routeOptimization.GET
   def _getRouteOptimization(self) -> QGeoRouteRequest.RouteOptimizations:
@@ -288,6 +308,30 @@ class QGeoRouteRequestPrivate(QSharedData):
     #      QGeoRouteRequestPrivate::travelModes
     self.uglySide.call(
         'ritual_set_23QGeoRouteRequestPrivate11travelModes', value.value,
+    )
+
+  @featureWeights.SET
+  def _setFeatureWeights(
+      self,
+      value: QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QGeoRouteRequest::FeatureType,
+    QGeoRouteRequest::FeatureWeight>
+    QGeoRouteRequestPrivate::featureWeights'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight](value)
+    if not isinstance(value, QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight]):
+      raise TypeException(
+          'featureWeights', value, QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight])
+    #  writes the data member QMap<QGeoRouteRequest::FeatureType,
+    #      QGeoRouteRequest::FeatureWeight>
+    #      QGeoRouteRequestPrivate::featureWeights
+    self.uglySide.call(
+        'ritual_set_23QGeoRouteRequestPrivate14featureWeights',
+        self._valueOf(value),
     )
 
   @routeOptimization.SET
@@ -429,7 +473,8 @@ class QGeoRouteRequestPrivate(QSharedData):
     """
     #  QGeoRouteRequestPrivate::QGeoRouteRequestPrivate()
     self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN23QGeoRouteRequestPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN23QGeoRouteRequestPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteRequestPrivate) -> None:
@@ -452,7 +497,8 @@ class QGeoRouteRequestPrivate(QSharedData):
     #      QGeoRouteRequestPrivate &other)
     self._noteCreation(QGeoRouteRequestPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN23QGeoRouteRequestPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

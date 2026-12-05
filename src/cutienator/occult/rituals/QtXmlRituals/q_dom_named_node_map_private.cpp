@@ -470,3 +470,34 @@ void ritual_set_23QDomNamedNodeMapPrivate14appendToParent(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QMultiHash<QString, QDomNodePrivate *>
+//      QDomNamedNodeMapPrivate::map
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QDomNodePrivate *> *ritual_get_23QDomNamedNodeMapPrivate3map(
+    QDomNamedNodeMapPrivate *self) {
+  return &self->map;
+}
+
+//  writes the data member QMultiHash<QString, QDomNodePrivate *>
+//      QDomNamedNodeMapPrivate::map
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomNamedNodeMapPrivate3map(
+    QDomNamedNodeMapPrivate *self,
+    const QMultiHash<QString, QDomNodePrivate *> *value) {
+  self->map = *value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

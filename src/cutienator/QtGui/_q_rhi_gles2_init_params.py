@@ -117,7 +117,9 @@ class QRhiGles2InitParams(QRhiInitParams):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN19QRhiGles2InitParams18newFallbackSurfaceERK14QSurfaceFor'
-        'mat', CuteMixin._valueOf(format))
+        'mat',
+        CuteMixin._valueOf(format),
+    )
     from . import QOffscreenSurface
     return QOffscreenSurface._cuteAt(address)
 
@@ -305,7 +307,8 @@ class QRhiGles2InitParams(QRhiInitParams):
     """
     #  QRhiGles2InitParams::QRhiGles2InitParams()
     self._noteCreation(QRhiGles2InitParams, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QRhiGles2InitParamsC1Ev'))
+        'QtGui', 'ritual_ZN19QRhiGles2InitParamsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiGles2InitParams) -> None:
@@ -328,7 +331,8 @@ class QRhiGles2InitParams(QRhiInitParams):
     #      &other)
     self._noteCreation(QRhiGles2InitParams, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRhiGles2InitParamsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

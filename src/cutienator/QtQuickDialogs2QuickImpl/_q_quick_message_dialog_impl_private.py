@@ -112,7 +112,9 @@ class QQuickMessageDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN30QQuickMessageDialogImplPrivate3getEP23QQuickMessageDial'
-        'ogImpl', CuteMixin._addressOf(dialog))
+        'ogImpl',
+        CuteMixin._addressOf(dialog),
+    )
     return QQuickMessageDialogImplPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,7 +206,8 @@ class QQuickMessageDialogImplPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickMessageDialogImplPrivate, lambda: Rituals.callFrom(
             'QtQuickDialogs2QuickImpl',
-            'ritual_ZN30QQuickMessageDialogImplPrivateC1Ev'))
+            'ritual_ZN30QQuickMessageDialogImplPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

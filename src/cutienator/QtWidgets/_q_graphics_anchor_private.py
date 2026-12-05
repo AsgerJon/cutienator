@@ -122,7 +122,8 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN22QGraphicsAnchorPrivate3getEP15QGraphicsAnchor',
-        CuteMixin._addressOf(q))
+        CuteMixin._addressOf(q),
+    )
     return QGraphicsAnchorPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

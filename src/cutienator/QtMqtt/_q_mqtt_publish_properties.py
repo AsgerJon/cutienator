@@ -511,7 +511,8 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
     """
     #  QMqttPublishProperties::QMqttPublishProperties()
     self._noteCreation(QMqttPublishProperties, lambda: Rituals.callFrom(
-        'QtMqtt', 'ritual_ZN22QMqttPublishPropertiesC1Ev'))
+        'QtMqtt', 'ritual_ZN22QMqttPublishPropertiesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QMqttPublishProperties) -> None:
@@ -534,7 +535,8 @@ class QMqttPublishProperties(CuteMixin, metaclass=MetaCute):
     #      QMqttPublishProperties &a0)
     self._noteCreation(QMqttPublishProperties, lambda: Rituals.callFrom(
         'QtMqtt', 'ritual_ZN22QMqttPublishPropertiesC1ERKS_',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

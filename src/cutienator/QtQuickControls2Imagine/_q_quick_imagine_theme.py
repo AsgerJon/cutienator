@@ -95,7 +95,8 @@ class QQuickImagineTheme(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuickControls2Imagine',
         'ritual_ZN18QQuickImagineTheme10initializeEP11QQuickTheme',
-        CuteMixin._addressOf(theme))
+        CuteMixin._addressOf(theme),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,7 +163,8 @@ class QQuickImagineTheme(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickImagineTheme::QQuickImagineTheme()
     self._noteCreation(QQuickImagineTheme, lambda: Rituals.callFrom(
-        'QtQuickControls2Imagine', 'ritual_ZN18QQuickImagineThemeC1Ev'))
+        'QtQuickControls2Imagine', 'ritual_ZN18QQuickImagineThemeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickImagineTheme) -> None:
@@ -185,7 +187,8 @@ class QQuickImagineTheme(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickImagineTheme, lambda: Rituals.callFrom(
         'QtQuickControls2Imagine', 'ritual_ZN18QQuickImagineThemeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

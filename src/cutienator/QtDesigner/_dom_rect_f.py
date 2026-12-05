@@ -375,7 +375,8 @@ class DomRectF(CuteMixin, metaclass=MetaCute):
     """
     #  DomRectF::DomRectF()
     self._noteCreation(DomRectF, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN8DomRectFC1Ev'))
+        'QtDesigner', 'ritual_ZN8DomRectFC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

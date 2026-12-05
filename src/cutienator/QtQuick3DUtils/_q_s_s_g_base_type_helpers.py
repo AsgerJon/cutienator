@@ -100,7 +100,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE25QSSGRenderTextureCubeFac'
-        'e', value.value)
+        'e',
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -129,7 +131,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE26QSSGRenderTextureTypeVal'
-        'ue', value.value)
+        'ue',
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -157,7 +161,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE17QSSGDepthDrawMode',
-        value.value)
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -185,7 +190,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE17QSSGRenderWinding',
-        value.value)
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -213,7 +219,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE16QSSGCullFaceMode',
-        value.value)
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -242,7 +249,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE23QSSGRenderComponentType',
-        value.value)
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -272,7 +280,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringEN23QSSGRenderTextureFormat'
-        '6FormatE', value.value)
+        '6FormatE',
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -301,7 +311,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE24QSSGRenderTextureCoordOp',
-        value.value)
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -330,7 +341,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE25QSSGRenderTextureFilterO'
-        'p', value.value)
+        'p',
+        value.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -358,7 +371,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers8toStringE21QSSGRenderSamplerType',
-        value.value)
+        value.value,
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -389,7 +403,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers11displayNameE25QSSGRenderTextureCub'
-        'eFace', face.value)
+        'eFace',
+        face.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -413,7 +429,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers13getSizeOfTypeE23QSSGRenderComponen'
-        'tType', type.value)
+        'tType',
+        type.value,
+    )
 
   @staticmethod
   @overload(QSSGRenderTextureCubeFace)
@@ -443,7 +461,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     return QSSGRenderTextureCubeFace(Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers4nextE25QSSGRenderTextureCubeFace',
-        face.value))
+        face.value,
+    ))
 
   @staticmethod
   @overload(QSSGRenderTextureCubeFace)
@@ -473,7 +492,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     return QSSGRenderTextureCubeFace(Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers4prevE25QSSGRenderTextureCubeFace',
-        face.value))
+        face.value,
+    ))
 
   @staticmethod
   @overload(QSSGRenderTextureCubeFace)
@@ -497,7 +517,9 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN19QSSGBaseTypeHelpers15indexOfCubeFaceE25QSSGRenderTextur'
-        'eCubeFace', face.value)
+        'eCubeFace',
+        face.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -564,7 +586,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGBaseTypeHelpers::QSSGBaseTypeHelpers()
     self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN19QSSGBaseTypeHelpersC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN19QSSGBaseTypeHelpersC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGBaseTypeHelpers) -> None:
@@ -587,7 +610,8 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN19QSSGBaseTypeHelpersC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

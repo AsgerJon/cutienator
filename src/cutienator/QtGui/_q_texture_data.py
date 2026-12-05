@@ -419,7 +419,8 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextureData::QTextureData()
     self._noteCreation(QTextureData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QTextureDataC1Ev'))
+        'QtGui', 'ritual_ZN12QTextureDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextureData) -> None:
@@ -438,7 +439,8 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     """
     #  QTextureData::QTextureData(const QTextureData &other)
     self._noteCreation(QTextureData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QTextureDataC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN12QTextureDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

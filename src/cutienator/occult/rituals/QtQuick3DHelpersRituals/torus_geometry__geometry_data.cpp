@@ -74,3 +74,14 @@ void ritual_set_13TorusGeometry12GeometryData9boundsMax(
     const QVector3D *value) {
   self->boundsMax = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  TorusGeometry::GeometryData::~GeometryData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13TorusGeometry12GeometryDataD1Ev(
+    TorusGeometry::GeometryData *self) {
+  delete self;
+}

@@ -118,7 +118,8 @@ class QMagnetometerReading(QSensorReading):
     #  QString QMagnetometerReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN20QMagnetometerReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,7 +313,8 @@ class QMagnetometerReading(QSensorReading):
     #  QMagnetometerReading::QMagnetometerReading(QObject *parent)
     self._noteCreation(QMagnetometerReading, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN20QMagnetometerReadingC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

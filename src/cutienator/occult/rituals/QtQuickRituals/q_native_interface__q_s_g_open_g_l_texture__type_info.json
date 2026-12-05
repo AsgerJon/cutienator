@@ -5,6 +5,9 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1Ev": ["address"]
+    "ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoC1Ev": ["address"],
+    "ritual_ZN16QNativeInterface16QSGOpenGLTexture8TypeInfoD1Ev": [
+      "nothing", "address"
+    ]
   }
 }

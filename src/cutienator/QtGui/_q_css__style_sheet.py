@@ -328,7 +328,8 @@ class StyleSheet(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::StyleSheet::StyleSheet()
     self._noteCreation(StyleSheet, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10StyleSheetC1Ev'))
+        'QtGui', 'ritual_ZN4QCss10StyleSheetC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: StyleSheet) -> None:
@@ -347,7 +348,8 @@ class StyleSheet(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::StyleSheet::StyleSheet(const QCss::StyleSheet &other)
     self._noteCreation(StyleSheet, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss10StyleSheetC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss10StyleSheetC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,7 +402,7 @@ class StyleSheet(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::StyleSheet>': the list of QCss::StyleSheet, which
 #  'QList[StyleSheet]' gives. It is made here, so that there is one as soon
 #  as there can be a QCss::StyleSheet.
-QList.createKind(
+QList.createSpecialization(
     StyleSheet, 'value',
     make='ritual_list_make_QCss__StyleSheet',
     add='ritual_list_add_QCss__StyleSheet',

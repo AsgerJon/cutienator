@@ -153,8 +153,10 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtLottie',
         'ritual_ZN15QLottieRenderer14applyTransformEP10QTransformRK21QLotti'
-        'eBasicTransformb', CuteMixin._addressOf(xf),
-        CuteMixin._valueOf(lottieXf), isShapeTransform)
+        'eBasicTransformb',
+        CuteMixin._addressOf(xf), CuteMixin._valueOf(lottieXf),
+        isShapeTransform,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +431,8 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QLottieRenderer::QLottieRenderer()
     self._noteCreation(QLottieRenderer, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN15QLottieRendererC1Ev'))
+        'QtLottie', 'ritual_ZN15QLottieRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

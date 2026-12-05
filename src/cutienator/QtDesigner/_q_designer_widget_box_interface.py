@@ -430,7 +430,9 @@ class QDesignerWidgetBoxInterface(QWidget):
           QDesignerWidgetBoxInterface.Category, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN27QDesignerWidgetBoxInterface8CategoryC1ERK7QString'
-              'NS0_4TypeE', aname, atype.value))
+              'NS0_4TypeE',
+              aname, atype.value,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDesignerWidgetBoxInterface.Category) -> None:
@@ -456,7 +458,8 @@ class QDesignerWidgetBoxInterface(QWidget):
           QDesignerWidgetBoxInterface.Category, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN27QDesignerWidgetBoxInterface8CategoryC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -875,7 +878,9 @@ class QDesignerWidgetBoxInterface(QWidget):
           QDesignerWidgetBoxInterface.Widget, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN27QDesignerWidgetBoxInterface6WidgetC1ERK7QStringS3'
-              '_S3_NS0_4TypeE', aname, xml, icon_name, atype.value))
+              '_S3_NS0_4TypeE',
+              aname, xml, icon_name, atype.value,
+          ))
 
     @overload(THIS)
     def __init__(self, w: QDesignerWidgetBoxInterface.Widget) -> None:
@@ -899,7 +904,8 @@ class QDesignerWidgetBoxInterface(QWidget):
           QDesignerWidgetBoxInterface.Widget, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN27QDesignerWidgetBoxInterface6WidgetC1ERKS0_',
-              self._valueOf(w)))
+              self._valueOf(w),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -967,7 +973,8 @@ class QDesignerWidgetBoxInterface(QWidget):
     #      int n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN27QDesignerWidgetBoxInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1291,7 +1298,9 @@ class QDesignerWidgetBoxInterface(QWidget):
     self._noteCreation(QDesignerWidgetBoxInterface, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN27QDesignerWidgetBoxInterfaceC1EP7QWidget6QFlagsIN2Qt10Wi'
-        'ndowTypeEE', self._addressOf(parent), flags.value))
+        'ndowTypeEE',
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -772,3 +772,145 @@ void ritual_drop_QAccessibleInterface__QList_std_pair_QAccessibleInterface_QAcce
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(accessibility)
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: QHash<QAccessible::Id,
+//      QAccessibleInterface *>()
+extern "C" Q_DECL_EXPORT
+QHash<QAccessible::Id, QAccessibleInterface *> *ritual_map_make_QHash_quint32_QAccessibleInterface_ptr() {
+  return new QHash<QAccessible::Id, QAccessibleInterface *>();
+}
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint32_QAccessibleInterface_ptr(
+    QHash<QAccessible::Id, QAccessibleInterface *> *self,
+    QAccessible::Id key,
+    QAccessibleInterface *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint32_QAccessibleInterface_ptr(
+    const QHash<QAccessible::Id, QAccessibleInterface *> *self) {
+  return self->size();
+}
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAccessible::Id ritual_map_key_QHash_quint32_QAccessibleInterface_ptr(
+    const QHash<QAccessible::Id, QAccessibleInterface *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QAccessibleInterface *ritual_map_value_QHash_quint32_QAccessibleInterface_ptr(
+    const QHash<QAccessible::Id, QAccessibleInterface *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint32_QAccessibleInterface_ptr(
+    const QHash<QAccessible::Id, QAccessibleInterface *> *self,
+    QAccessible::Id key) {
+  return self->contains(key);
+}
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QAccessibleInterface *ritual_map_get_QHash_quint32_QAccessibleInterface_ptr(
+    const QHash<QAccessible::Id, QAccessibleInterface *> *self,
+    QAccessible::Id key) {
+  return self->value(key);
+}
+
+//  QHash<QAccessible::Id, QAccessibleInterface *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint32_QAccessibleInterface_ptr(
+    QHash<QAccessible::Id, QAccessibleInterface *> *self) {
+  delete self;
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>:
+//      QHash<QAccessibleInterface *, QAccessible::Id>()
+extern "C" Q_DECL_EXPORT
+QHash<QAccessibleInterface *, QAccessible::Id> *ritual_map_make_QHash_QAccessibleInterface_ptr_quint32() {
+  return new QHash<QAccessibleInterface *, QAccessible::Id>();
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QAccessibleInterface_ptr_quint32(
+    QHash<QAccessibleInterface *, QAccessible::Id> *self,
+    QAccessibleInterface *key,
+    QAccessible::Id value) {
+  self->insert(key, value);
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QAccessibleInterface_ptr_quint32(
+    const QHash<QAccessibleInterface *, QAccessible::Id> *self) {
+  return self->size();
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>: the key at a place
+extern "C" Q_DECL_EXPORT
+QAccessibleInterface *ritual_map_key_QHash_QAccessibleInterface_ptr_quint32(
+    const QHash<QAccessibleInterface *, QAccessible::Id> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>: the value at a place
+extern "C" Q_DECL_EXPORT
+QAccessible::Id ritual_map_value_QHash_QAccessibleInterface_ptr_quint32(
+    const QHash<QAccessibleInterface *, QAccessible::Id> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QAccessibleInterface_ptr_quint32(
+    const QHash<QAccessibleInterface *, QAccessible::Id> *self,
+    QAccessibleInterface *key) {
+  return self->contains(key);
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QAccessible::Id ritual_map_get_QHash_QAccessibleInterface_ptr_quint32(
+    const QHash<QAccessibleInterface *, QAccessible::Id> *self,
+    QAccessibleInterface *key) {
+  return self->value(key);
+}
+
+//  QHash<QAccessibleInterface *, QAccessible::Id>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QAccessibleInterface_ptr_quint32(
+    QHash<QAccessibleInterface *, QAccessible::Id> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(accessibility)

@@ -184,7 +184,8 @@ class QSSGShaderKeyVertexAttribute(CuteMixin, metaclass=MetaCute):
         QSSGShaderKeyVertexAttribute, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN28QSSGShaderKeyVertexAttributeC1EPKc',
-            self._bytesOf(inName)))
+            self._bytesOf(inName),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderKeyVertexAttribute) -> None:
@@ -209,7 +210,8 @@ class QSSGShaderKeyVertexAttribute(CuteMixin, metaclass=MetaCute):
         QSSGShaderKeyVertexAttribute, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN28QSSGShaderKeyVertexAttributeC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

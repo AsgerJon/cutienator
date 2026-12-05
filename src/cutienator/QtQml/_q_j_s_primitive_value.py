@@ -183,8 +183,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       """
       #  double QJSPrimitiveValue::AddOperators::op(double lhs, double rhs)
       return Rituals.callFrom(
-          'QtQml', 'ritual_ZN17QJSPrimitiveValue12AddOperators2opEdd', lhs,
-          rhs)
+          'QtQml', 'ritual_ZN17QJSPrimitiveValue12AddOperators2opEdd',
+          lhs, rhs,
+      )
 
     @staticmethod
     @overload(str, str)
@@ -215,8 +216,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       #      const QString &rhs)
       return Rituals.callFrom(
           'QtQml',
-          'ritual_ZN17QJSPrimitiveValue12AddOperators2opERK7QStringS3_', lhs,
-          rhs)
+          'ritual_ZN17QJSPrimitiveValue12AddOperators2opERK7QStringS3_',
+          lhs, rhs,
+      )
 
     @staticmethod
     @overload(int, int)
@@ -248,8 +250,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       result = ctypes.c_int()
       given = Rituals.callFrom(
           'QtQml',
-          'ritual_ZN17QJSPrimitiveValue12AddOperators10opOverflowEiiPi', lhs,
-          rhs, ctypes.addressof(result))
+          'ritual_ZN17QJSPrimitiveValue12AddOperators10opOverflowEiiPi',
+          lhs, rhs, ctypes.addressof(result),
+      )
       return given, result.value
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,7 +321,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       #  QJSPrimitiveValue::AddOperators::AddOperators()
       self._noteCreation(
           QJSPrimitiveValue.AddOperators, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN17QJSPrimitiveValue12AddOperatorsC1Ev'))
+              'QtQml', 'ritual_ZN17QJSPrimitiveValue12AddOperatorsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QJSPrimitiveValue.AddOperators) -> None:
@@ -343,7 +347,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QJSPrimitiveValue.AddOperators, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN17QJSPrimitiveValue12AddOperatorsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,8 +434,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       """
       #  double QJSPrimitiveValue::DivOperators::op(double lhs, double rhs)
       return Rituals.callFrom(
-          'QtQml', 'ritual_ZN17QJSPrimitiveValue12DivOperators2opEdd', lhs,
-          rhs)
+          'QtQml', 'ritual_ZN17QJSPrimitiveValue12DivOperators2opEdd',
+          lhs, rhs,
+      )
 
     @staticmethod
     @overload(int, int)
@@ -462,8 +468,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       a2 = ctypes.c_int()
       given = Rituals.callFrom(
           'QtQml',
-          'ritual_ZN17QJSPrimitiveValue12DivOperators10opOverflowEiiPi', a0,
-          a1, ctypes.addressof(a2))
+          'ritual_ZN17QJSPrimitiveValue12DivOperators10opOverflowEiiPi',
+          a0, a1, ctypes.addressof(a2),
+      )
       return given, a2.value
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -532,7 +539,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       #  QJSPrimitiveValue::DivOperators::DivOperators()
       self._noteCreation(
           QJSPrimitiveValue.DivOperators, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN17QJSPrimitiveValue12DivOperatorsC1Ev'))
+              'QtQml', 'ritual_ZN17QJSPrimitiveValue12DivOperatorsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QJSPrimitiveValue.DivOperators) -> None:
@@ -557,7 +565,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QJSPrimitiveValue.DivOperators, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN17QJSPrimitiveValue12DivOperatorsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,8 +652,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       """
       #  double QJSPrimitiveValue::MulOperators::op(double lhs, double rhs)
       return Rituals.callFrom(
-          'QtQml', 'ritual_ZN17QJSPrimitiveValue12MulOperators2opEdd', lhs,
-          rhs)
+          'QtQml', 'ritual_ZN17QJSPrimitiveValue12MulOperators2opEdd',
+          lhs, rhs,
+      )
 
     @staticmethod
     @overload(int, int)
@@ -676,8 +686,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       result = ctypes.c_int()
       given = Rituals.callFrom(
           'QtQml',
-          'ritual_ZN17QJSPrimitiveValue12MulOperators10opOverflowEiiPi', lhs,
-          rhs, ctypes.addressof(result))
+          'ritual_ZN17QJSPrimitiveValue12MulOperators10opOverflowEiiPi',
+          lhs, rhs, ctypes.addressof(result),
+      )
       return given, result.value
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,7 +757,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       #  QJSPrimitiveValue::MulOperators::MulOperators()
       self._noteCreation(
           QJSPrimitiveValue.MulOperators, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN17QJSPrimitiveValue12MulOperatorsC1Ev'))
+              'QtQml', 'ritual_ZN17QJSPrimitiveValue12MulOperatorsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QJSPrimitiveValue.MulOperators) -> None:
@@ -771,7 +783,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QJSPrimitiveValue.MulOperators, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN17QJSPrimitiveValue12MulOperatorsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1043,7 +1056,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           QJSPrimitiveValue.QJSPrimitiveValuePrivate,
           lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Ev'))
+              'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Ev',
+          ))
 
     @overload(QJSPrimitiveUndefined)
     def __init__(self, a0: QJSPrimitiveUndefined) -> None:
@@ -1069,7 +1083,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1E21Q'
-              'JSPrimitiveUndefined', self._valueOf(a0)))
+              'JSPrimitiveUndefined',
+              self._valueOf(a0),
+          ))
 
     @overload(QJSPrimitiveNull)
     def __init__(self, a0: QJSPrimitiveNull) -> None:
@@ -1095,7 +1111,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1E16Q'
-              'JSPrimitiveNull', self._valueOf(a0)))
+              'JSPrimitiveNull',
+              self._valueOf(a0),
+          ))
 
     @overload(bool)
     def __init__(self, b: bool) -> None:
@@ -1120,7 +1138,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Eb',
-              b))
+              b,
+          ))
 
     @overload(int)
     def __init__(self, i: int) -> None:
@@ -1145,7 +1164,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Ei',
-              i))
+              i,
+          ))
 
     @overload(float)
     def __init__(self, d: float) -> None:
@@ -1170,7 +1190,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1Ed',
-              d))
+              d,
+          ))
 
     @overload(str)
     def __init__(self, s: str) -> None:
@@ -1195,7 +1216,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1E7QS'
-              'tring', s))
+              'tring',
+              s,
+          ))
 
     @overload(THIS)
     def __init__(
@@ -1226,7 +1249,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN17QJSPrimitiveValue24QJSPrimitiveValuePrivateC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1386,8 +1411,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       """
       #  double QJSPrimitiveValue::SubOperators::op(double lhs, double rhs)
       return Rituals.callFrom(
-          'QtQml', 'ritual_ZN17QJSPrimitiveValue12SubOperators2opEdd', lhs,
-          rhs)
+          'QtQml', 'ritual_ZN17QJSPrimitiveValue12SubOperators2opEdd',
+          lhs, rhs,
+      )
 
     @staticmethod
     @overload(int, int)
@@ -1419,8 +1445,9 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       result = ctypes.c_int()
       given = Rituals.callFrom(
           'QtQml',
-          'ritual_ZN17QJSPrimitiveValue12SubOperators10opOverflowEiiPi', lhs,
-          rhs, ctypes.addressof(result))
+          'ritual_ZN17QJSPrimitiveValue12SubOperators10opOverflowEiiPi',
+          lhs, rhs, ctypes.addressof(result),
+      )
       return given, result.value
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1489,7 +1516,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       #  QJSPrimitiveValue::SubOperators::SubOperators()
       self._noteCreation(
           QJSPrimitiveValue.SubOperators, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN17QJSPrimitiveValue12SubOperatorsC1Ev'))
+              'QtQml', 'ritual_ZN17QJSPrimitiveValue12SubOperatorsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QJSPrimitiveValue.SubOperators) -> None:
@@ -1514,7 +1542,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QJSPrimitiveValue.SubOperators, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN17QJSPrimitiveValue12SubOperatorsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1567,7 +1596,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      &string)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValue16numberFromStringERK7QString',
-        string)
+        string,
+    )
     return QJSPrimitiveValue._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1738,7 +1768,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QString QJSPrimitiveValue::toString(double d)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSPrimitiveValue8toStringEd', d)
+        'QtQml', 'ritual_ZN17QJSPrimitiveValue8toStringEd', d,
+    )
 
   def toVariant(self) -> QVariant:
     """
@@ -1942,7 +1973,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      QJSPrimitiveValue &rhs)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZplRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
     return QJSPrimitiveValue._cuteOwning(address)
 
   @overload.fallback
@@ -1980,7 +2012,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      QJSPrimitiveValue &rhs)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZmiRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
     return QJSPrimitiveValue._cuteOwning(address)
 
   @overload.fallback
@@ -2018,7 +2051,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      QJSPrimitiveValue &rhs)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZmlRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
     return QJSPrimitiveValue._cuteOwning(address)
 
   @overload.fallback
@@ -2056,7 +2090,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      QJSPrimitiveValue &rhs)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZdvRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
     return QJSPrimitiveValue._cuteOwning(address)
 
   @overload.fallback
@@ -2094,7 +2129,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      QJSPrimitiveValue &rhs)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZrmRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
     return QJSPrimitiveValue._cuteOwning(address)
 
   @overload.fallback
@@ -2159,7 +2195,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZeqRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2189,7 +2226,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZneRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2219,7 +2257,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZltRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -2249,7 +2288,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZgtRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -2279,7 +2319,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZleRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -2309,7 +2350,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZgeRK17QJSPrimitiveValueS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -2335,7 +2377,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveValue::QJSPrimitiveValue()
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Ev'))
+        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Ev',
+    ))
 
   @overload(QJSPrimitiveUndefined)
   def __init__(self, undefined: QJSPrimitiveUndefined) -> None:
@@ -2357,7 +2400,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #  QJSPrimitiveValue::QJSPrimitiveValue(QJSPrimitiveUndefined undefined)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E21QJSPrimitiveUndefined',
-        self._valueOf(undefined)))
+        self._valueOf(undefined),
+    ))
 
   @overload(QJSPrimitiveNull)
   def __init__(self, null: QJSPrimitiveNull) -> None:
@@ -2379,7 +2423,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #  QJSPrimitiveValue::QJSPrimitiveValue(QJSPrimitiveNull null)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E16QJSPrimitiveNull',
-        self._valueOf(null)))
+        self._valueOf(null),
+    ))
 
   @overload(bool)
   def __init__(self, value: bool) -> None:
@@ -2398,7 +2443,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveValue::QJSPrimitiveValue(bool value)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Eb', value))
+        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Eb', value,
+    ))
 
   @overload(int)
   def __init__(self, value: int) -> None:
@@ -2417,7 +2463,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveValue::QJSPrimitiveValue(int value)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Ei', value))
+        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Ei', value,
+    ))
 
   @overload(float)
   def __init__(self, value: float) -> None:
@@ -2437,7 +2484,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveValue::QJSPrimitiveValue(double value)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Ed', value))
+        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1Ed', value,
+    ))
 
   @overload(str)
   def __init__(self, string: str) -> None:
@@ -2457,7 +2505,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveValue::QJSPrimitiveValue(QString string)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E7QString', string))
+        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E7QString', string,
+    ))
 
   @overload(QMetaType)
   def __init__(self, type: QMetaType) -> None:
@@ -2479,7 +2528,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #  QJSPrimitiveValue::QJSPrimitiveValue(QMetaType type)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E9QMetaType',
-        self._valueOf(type)))
+        self._valueOf(type),
+    ))
 
   @overload(QVariant)
   def __init__(self, variant: QVariant) -> None:
@@ -2501,7 +2551,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     #  QJSPrimitiveValue::QJSPrimitiveValue(const QVariant &variant)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1ERK8QVariant',
-        self._valueOf(variant)))
+        self._valueOf(variant),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJSPrimitiveValue) -> None:
@@ -2522,8 +2573,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  QJSPrimitiveValue::QJSPrimitiveValue(const QJSPrimitiveValue &other)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1ERKS_',
-        self._valueOf(other)))
+        'QtQml', 'ritual_ZN17QJSPrimitiveValueC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QMetaType, object)
   def __init__(self, type: QMetaType, value: object) -> None:
@@ -2553,7 +2604,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     value = self._memoryOf(value, None, False)
     self._noteCreation(QJSPrimitiveValue, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN17QJSPrimitiveValueC1E9QMetaTypePKv',
-        self._valueOf(type), value[0]))
+        self._valueOf(type), value[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

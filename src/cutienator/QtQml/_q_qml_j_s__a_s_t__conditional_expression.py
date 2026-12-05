@@ -413,8 +413,10 @@ class ConditionalExpression(QQmlJS.AST.ExpressionNode):
     self._noteCreation(ConditionalExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST21ConditionalExpressionC1EPNS0_14ExpressionNod'
-        'eES3_S3_', self._addressOf(pool), self._addressOf(e),
-        self._addressOf(t), self._addressOf(f)))
+        'eES3_S3_',
+        self._addressOf(pool), self._addressOf(e), self._addressOf(t),
+        self._addressOf(f),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

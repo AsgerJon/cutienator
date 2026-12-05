@@ -308,7 +308,8 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimationeqERKNS_18QAnimationClipDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -340,7 +341,8 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimationneERKNS_18QAnimationClipDataES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(a1))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -367,7 +369,8 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DAnimation::QAnimationClipData::QAnimationClipData()
     self._noteCreation(QAnimationClipData, lambda: Rituals.callFrom(
-        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1Ev'))
+        'Qt3DAnimation', 'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QAnimationClipData) -> None:
@@ -391,7 +394,8 @@ class QAnimationClipData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAnimationClipData, lambda: Rituals.callFrom(
         'Qt3DAnimation',
         'ritual_ZN13Qt3DAnimation18QAnimationClipDataC1ERKS0_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

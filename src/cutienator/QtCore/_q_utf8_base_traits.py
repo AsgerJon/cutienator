@@ -103,7 +103,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     #  uchar QUtf8BaseTraits::peekByte(const char *ptr, qsizetype n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN15QUtf8BaseTraits8peekByteEPKcx',
-        CuteMixin._bytesOf(ptr), n)
+        CuteMixin._bytesOf(ptr), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -127,7 +128,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     """
     #  uchar QUtf8BaseTraits::peekByte(const qchar8_t *ptr, qsizetype n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QUtf8BaseTraits8peekByteEPK8qchar8_tx', ptr, n)
+        'QtCore', 'ritual_ZN15QUtf8BaseTraits8peekByteEPK8qchar8_tx', ptr, n,
+    )
 
   @staticmethod
   @overload(object)
@@ -155,7 +157,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     #  uchar QUtf8BaseTraits::peekByte(const uchar *ptr, qsizetype n)
     ptr = CuteMixin._memoryOf(ptr, ctypes.c_ubyte, False)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QUtf8BaseTraits8peekByteEPKhx', ptr[0], n)
+        'QtCore', 'ritual_ZN15QUtf8BaseTraits8peekByteEPKhx', ptr[0], n,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -183,7 +186,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     #      *end)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN15QUtf8BaseTraits14availableBytesEPKcS1_',
-        CuteMixin._bytesOf(ptr), CuteMixin._bytesOf(end))
+        CuteMixin._bytesOf(ptr), CuteMixin._bytesOf(end),
+    )
 
   @staticmethod
   @overload(int, int)
@@ -212,8 +216,9 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     #      qchar8_t *end)
     return Rituals.callFrom(
         'QtCore',
-        'ritual_ZN15QUtf8BaseTraits14availableBytesEPK8qchar8_tS2_', ptr,
-        end)
+        'ritual_ZN15QUtf8BaseTraits14availableBytesEPK8qchar8_tS2_',
+        ptr, end,
+    )
 
   @staticmethod
   @overload(object, object)
@@ -248,7 +253,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     end = CuteMixin._memoryOf(end, ctypes.c_ubyte, False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN15QUtf8BaseTraits14availableBytesEPKhS1_',
-        ptr[0], end[0])
+        ptr[0], end[0],
+    )
 
   @staticmethod
   @overload(object)
@@ -276,7 +282,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     #  char16_t QUtf8BaseTraits::peekUtf16(const char16_t *ptr, qsizetype n)
     ptr = CuteMixin._memoryOf(ptr, ctypes.c_ushort, False)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QUtf8BaseTraits9peekUtf16EPKDsx', ptr[0], n)
+        'QtCore', 'ritual_ZN15QUtf8BaseTraits9peekUtf16EPKDsx', ptr[0], n,
+    )
 
   @staticmethod
   @overload(object, object)
@@ -311,7 +318,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     end = CuteMixin._memoryOf(end, ctypes.c_ushort, False)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN15QUtf8BaseTraits14availableUtf16EPKDsS1_',
-        ptr[0], end[0])
+        ptr[0], end[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +385,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     """
     #  QUtf8BaseTraits::QUtf8BaseTraits()
     self._noteCreation(QUtf8BaseTraits, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QUtf8BaseTraitsC1Ev'))
+        'QtCore', 'ritual_ZN15QUtf8BaseTraitsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUtf8BaseTraits) -> None:
@@ -397,7 +406,8 @@ class QUtf8BaseTraits(CuteMixin, metaclass=MetaCute):
     """
     #  QUtf8BaseTraits::QUtf8BaseTraits(const QUtf8BaseTraits &other)
     self._noteCreation(QUtf8BaseTraits, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QUtf8BaseTraitsC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN15QUtf8BaseTraitsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

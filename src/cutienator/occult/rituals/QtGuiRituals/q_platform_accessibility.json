@@ -41,6 +41,12 @@
     "ritual_get_22QPlatformAccessibility8m_active": ["bool", "address"],
     "ritual_set_22QPlatformAccessibility8m_active": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_22QPlatformAccessibility25m_activeNotificationState": [
+      "address", "address"
+    ],
+    "ritual_set_22QPlatformAccessibility25m_activeNotificationState": [
+      "nothing", "address", "address"
     ]
   }
 }

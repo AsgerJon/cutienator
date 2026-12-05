@@ -374,7 +374,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlTypePrivate::EnumInfo::EnumInfo()
       self._noteCreation(QQmlTypePrivate.EnumInfo, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN15QQmlTypePrivate8EnumInfoC1Ev'))
+          'QtQml', 'ritual_ZN15QQmlTypePrivate8EnumInfoC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypePrivate.EnumInfo) -> None:
@@ -397,7 +398,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QQmlTypePrivate.EnumInfo, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN15QQmlTypePrivate8EnumInfoC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,7 +536,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlTypePrivate::Enums::Enums()
       self._noteCreation(QQmlTypePrivate.Enums, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN15QQmlTypePrivate5EnumsC1Ev'))
+          'QtQml', 'ritual_ZN15QQmlTypePrivate5EnumsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypePrivate.Enums) -> None:
@@ -554,7 +557,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       #  QQmlTypePrivate::Enums::Enums(const QQmlTypePrivate::Enums &other)
       self._noteCreation(QQmlTypePrivate.Enums, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN15QQmlTypePrivate5EnumsC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -760,7 +764,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       #  QQmlTypePrivate::ProxyMetaObjects::ProxyMetaObjects()
       self._noteCreation(
           QQmlTypePrivate.ProxyMetaObjects, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN15QQmlTypePrivate16ProxyMetaObjectsC1Ev'))
+              'QtQml', 'ritual_ZN15QQmlTypePrivate16ProxyMetaObjectsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypePrivate.ProxyMetaObjects) -> None:
@@ -786,7 +791,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
           QQmlTypePrivate.ProxyMetaObjects, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN15QQmlTypePrivate16ProxyMetaObjectsC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1412,7 +1418,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       #  QQmlTypePrivate::QQmlCppTypeData::QQmlCppTypeData()
       self._noteCreation(
           QQmlTypePrivate.QQmlCppTypeData, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataC1Ev'))
+              'QtQml', 'ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypePrivate.QQmlCppTypeData) -> None:
@@ -1437,7 +1444,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlTypePrivate.QQmlCppTypeData, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1632,7 +1640,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlTypePrivate.QQmlSingletonTypeData, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataC1Ev'))
+              'ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypePrivate.QQmlSingletonTypeData) -> None:
@@ -1658,7 +1667,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
           QQmlTypePrivate.QQmlSingletonTypeData, lambda: Rituals.callFrom(
               'QtQml',
               'ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1837,8 +1847,10 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlTypePrivate20visibleQmlTypeByNameEPKN3QV425Executab'
-        'leCompilationUnitEiP14QQmlTypeLoader', CuteMixin._addressOf(unit),
-        elementNameId, CuteMixin._addressOf(typeLoader))
+        'leCompilationUnitEiP14QQmlTypeLoader',
+        CuteMixin._addressOf(unit), elementNameId,
+        CuteMixin._addressOf(typeLoader),
+    )
     return QQmlType._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2427,7 +2439,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlTypePrivate, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlTypePrivateC1EN8QQmlType16RegistrationTypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

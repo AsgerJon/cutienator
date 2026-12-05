@@ -34,6 +34,24 @@
     ],
     "ritual_get_28QGrpcOperationContextPrivate11operationId": [
       "unsigned long long", "address"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate21serverInitialMetadata": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcOperationContextPrivate21serverInitialMetadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate25deprServerInitialMetadata": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcOperationContextPrivate25deprServerInitialMetadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcOperationContextPrivate22serverTrailingMetadata": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcOperationContextPrivate22serverTrailingMetadata": [
+      "nothing", "address", "address"
     ]
   }
 }

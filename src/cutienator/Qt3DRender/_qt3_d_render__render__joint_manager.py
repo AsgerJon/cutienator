@@ -111,7 +111,8 @@ class JointManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::JointManager::JointManager()
     self._noteCreation(JointManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12JointManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12JointManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

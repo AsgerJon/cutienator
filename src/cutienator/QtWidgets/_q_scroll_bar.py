@@ -134,7 +134,8 @@ class QScrollBar(QAbstractSlider):
     #  QString QScrollBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QScrollBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,7 +250,8 @@ class QScrollBar(QAbstractSlider):
     #  QScrollBar::QScrollBar(QWidget *parent)
     self._noteCreation(QScrollBar, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QScrollBarC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QWidget)
@@ -278,7 +280,8 @@ class QScrollBar(QAbstractSlider):
     #  QScrollBar::QScrollBar(Qt::Orientation a0, QWidget *parent)
     self._noteCreation(QScrollBar, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN10QScrollBarC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent)))
+        orientation.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

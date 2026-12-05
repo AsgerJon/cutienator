@@ -153,7 +153,8 @@ class QQuickOverlayAttachedForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQuickOverlayAttachedForeign, lambda: Rituals.callFrom(
             'QtQuickControls2Basic',
-            'ritual_ZN28QQuickOverlayAttachedForeignC1Ev'))
+            'ritual_ZN28QQuickOverlayAttachedForeignC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQuickOverlayAttachedForeign) -> None:
@@ -178,7 +179,8 @@ class QQuickOverlayAttachedForeign(CuteMixin, metaclass=MetaCute):
         QQuickOverlayAttachedForeign, lambda: Rituals.callFrom(
             'QtQuickControls2Basic',
             'ritual_ZN28QQuickOverlayAttachedForeignC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -134,7 +134,8 @@ class QQuickPauseAnimation(QQuickAbstractAnimation):
     #  QString QQuickPauseAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickPauseAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,7 +258,8 @@ class QQuickPauseAnimation(QQuickAbstractAnimation):
     #  QQuickPauseAnimation::QQuickPauseAnimation(QObject *parent)
     self._noteCreation(QQuickPauseAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QQuickPauseAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

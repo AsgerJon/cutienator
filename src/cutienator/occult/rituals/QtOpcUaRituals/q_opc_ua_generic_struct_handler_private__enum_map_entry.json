@@ -31,6 +31,9 @@
     ],
     "ritual_set_33QOpcUaGenericStructHandlerPrivate12EnumMapEntry14enumDefinition": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN33QOpcUaGenericStructHandlerPrivate12EnumMapEntryD1Ev": [
+      "nothing", "address"
     ]
   }
 }

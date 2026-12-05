@@ -152,7 +152,8 @@ class QSqlTableModel(QSqlQueryModel):
     #  QString QSqlTableModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSql', 'ritual_ZN14QSqlTableModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -908,7 +909,8 @@ class QSqlTableModel(QSqlQueryModel):
       db = QSqlDatabase()
     self._noteCreation(QSqlTableModel, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN14QSqlTableModelC1EP7QObjectRK12QSqlDatabase',
-        self._addressOf(parent, 'QObject'), self._valueOf(db)))
+        self._addressOf(parent, 'QObject'), self._valueOf(db),
+    ))
 
   @overload(QSqlTableModelPrivate)
   @overload(QSqlTableModelPrivate, QObject)
@@ -952,8 +954,10 @@ class QSqlTableModel(QSqlQueryModel):
     self._noteCreation(QSqlTableModel, lambda: Rituals.callFrom(
         'QtSql',
         'ritual_ZN14QSqlTableModelC1ER21QSqlTableModelPrivateP7QObjectRK12Q'
-        'SqlDatabase', self._addressOf(dd),
-        self._addressOf(parent, 'QObject'), self._valueOf(db)))
+        'SqlDatabase',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        self._valueOf(db),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

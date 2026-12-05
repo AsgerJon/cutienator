@@ -135,7 +135,8 @@ class Q3DThemePrivate(QObject):
     #  QString Q3DThemePrivate::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15Q3DThemePrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -988,7 +989,8 @@ class Q3DThemePrivate(QObject):
     #  Q3DThemePrivate::Q3DThemePrivate(Q3DTheme *q)
     self._noteCreation(Q3DThemePrivate, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN15Q3DThemePrivateC1EP8Q3DTheme',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

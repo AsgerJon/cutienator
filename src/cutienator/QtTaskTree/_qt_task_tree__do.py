@@ -126,7 +126,8 @@ class Do(CuteMixin, metaclass=MetaCute):
     #  QtTaskTree::Do::Do(const Do &other)
     self._noteCreation(Do, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree2DoC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

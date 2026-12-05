@@ -67,6 +67,9 @@
     ],
     "ritual_own_ZNK27QCanvasGradientBrushPrivate6equalsERK19QCanvasBrushPrivate": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN27QCanvasGradientBrushPrivate21updateGradientTextureEP14QCanvasPainter": [
+      "nothing", "address", "address"
     ]
   }
 }

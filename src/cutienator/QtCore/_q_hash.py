@@ -27,12 +27,12 @@ class QHash(CuteMap):
   ------------------------------------
 
   A specialization is completed at the end of the file of the class of its
-  values, by 'QHash.createKind': the file of QByteArray ends with the making
-  of 'QHash[int, QByteArray]'. Qt has a name of its own for one template
-  class: 'QVariantHash' is 'QHash[str, QVariant]'. The specializations of
-  numbers and text alone, 'QHash[int, int]', 'QHash[int, str]' and
-  "QHash['qsizetype', 'qsizetype']", are completed here, their rituals being
-  QtCore's by hand ('q_map_of_numbers_and_text.cpp').
+  values, by 'QHash.createSpecialization': the file of QByteArray ends with
+  the making of 'QHash[int, QByteArray]'. Qt has a name of its own for one
+  template class: 'QVariantHash' is 'QHash[str, QVariant]'. The
+  specializations of numbers and text alone, 'QHash[int, int]', 'QHash[int,
+  str]' and "QHash['qsizetype', 'qsizetype']", are completed here, their
+  rituals being QtCore's by hand ('q_map_of_numbers_and_text.cpp').
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -46,7 +46,7 @@ class QHash(CuteMap):
 
 
 #  Qt's 'QHash<int, int>', whose rituals QtCore has by hand.
-QHash.createKind(
+QHash.createSpecialization(
     int, int, 'number',
     make='ritual_map_make_QHash_int_int',
     put='ritual_map_put_QHash_int_int',
@@ -60,7 +60,7 @@ QHash.createKind(
 
 
 #  Qt's 'QHash<int, QString>', whose rituals QtCore has by hand.
-QHash.createKind(
+QHash.createSpecialization(
     int, str, 'text',
     make='ritual_map_make_QHash_int_QString',
     put='ritual_map_put_QHash_int_QString',
@@ -74,7 +74,7 @@ QHash.createKind(
 
 
 #  Qt's 'QHash<qsizetype, qsizetype>', whose rituals QtCore has by hand.
-QHash.createKind(
+QHash.createSpecialization(
     'qsizetype', 'qsizetype', 'number',
     make='ritual_map_make_QHash_qsizetype_qsizetype',
     put='ritual_map_put_QHash_qsizetype_qsizetype',

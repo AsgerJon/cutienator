@@ -177,6 +177,21 @@
     ],
     "ritual_set_22QDBusConnectionPrivate15isAuthenticated": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN22QDBusConnectionPrivate11checkThreadEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QDBusConnectionPrivate8findSlotEP7QObjectRK10QByteArrayR5QListI9QMetaTypeER7QString": [
+      "int", "address", "address", "address", "address"
+    ],
+    "ritual_ZN22QDBusConnectionPrivate11prepareHookERNS_10SignalHookER7QStringRKS2_S5_S5_S5_RKNS_13ArgMatchRulesEP7QObjectPKcibS3_": [
+      "bool", "address", "address", "text", "text", "text", "text", "address", "address", "chars", "int", "bool", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate14matchRefCounts": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate14matchRefCounts": [
+      "nothing", "address", "address"
     ]
   }
 }

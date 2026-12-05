@@ -203,7 +203,8 @@ class Base(CuteMixin, metaclass=MetaCute):
     """
     #  QBinaryJsonPrivate::Base::Base()
     self._noteCreation(Base, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate4BaseC1Ev'))
+        'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate4BaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Base) -> None:
@@ -223,7 +224,8 @@ class Base(CuteMixin, metaclass=MetaCute):
     #  QBinaryJsonPrivate::Base::Base(const QBinaryJsonPrivate::Base &other)
     self._noteCreation(Base, lambda: Rituals.callFrom(
         'QtCore5Compat', 'ritual_ZN18QBinaryJsonPrivate4BaseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

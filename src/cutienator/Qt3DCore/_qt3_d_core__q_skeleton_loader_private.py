@@ -299,7 +299,8 @@ class QSkeletonLoaderPrivate(Qt3DCore.QAbstractSkeletonPrivate):
     """
     #  Qt3DCore::QSkeletonLoaderPrivate::QSkeletonLoaderPrivate()
     self._noteCreation(QSkeletonLoaderPrivate, lambda: Rituals.callFrom(
-        'Qt3DCore', 'ritual_ZN8Qt3DCore22QSkeletonLoaderPrivateC1Ev'))
+        'Qt3DCore', 'ritual_ZN8Qt3DCore22QSkeletonLoaderPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

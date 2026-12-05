@@ -122,7 +122,8 @@ class QPlatformMenuBar(QObject):
     #  QString QPlatformMenuBar::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN16QPlatformMenuBar2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,7 +317,8 @@ class QPlatformMenuBar(QObject):
     """
     #  QPlatformMenuBar::QPlatformMenuBar()
     self._noteCreation(QPlatformMenuBar, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QPlatformMenuBarC1Ev'))
+        'QtGui', 'ritual_ZN16QPlatformMenuBarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -392,7 +392,8 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       #  QCss::Declaration::DeclarationData::DeclarationData()
       self._noteCreation(
           Declaration.DeclarationData, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN4QCss11Declaration15DeclarationDataC1Ev'))
+              'QtGui', 'ritual_ZN4QCss11Declaration15DeclarationDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Declaration.DeclarationData) -> None:
@@ -418,7 +419,8 @@ class Declaration(CuteMixin, metaclass=MetaCute):
           Declaration.DeclarationData, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN4QCss11Declaration15DeclarationDataC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,7 +867,8 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Declaration::Declaration()
     self._noteCreation(Declaration, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss11DeclarationC1Ev'))
+        'QtGui', 'ritual_ZN4QCss11DeclarationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Declaration) -> None:
@@ -884,8 +887,8 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::Declaration::Declaration(const QCss::Declaration &other)
     self._noteCreation(Declaration, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss11DeclarationC1ERKS0_',
-        self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss11DeclarationC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1056,7 +1059,7 @@ class Declaration(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::Declaration>': the list of QCss::Declaration, which
 #  'QList[Declaration]' gives. It is made here, so that there is one as soon
 #  as there can be a QCss::Declaration.
-QList.createKind(
+QList.createSpecialization(
     Declaration, 'value',
     make='ritual_list_make_QCss__Declaration',
     add='ritual_list_add_QCss__Declaration',

@@ -135,3 +135,47 @@ void ritual_set_19QSSGRhiContextStats14RenderPassInfo14instancedDraws(
     const QSSGRhiContextStats::InstancedDrawInfo *value) {
   self->instancedDraws = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGRhiContextStats::RenderPassInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGRhiContextStats::RenderPassInfo> *ritual_list_make_QSSGRhiContextStats__RenderPassInfo() {
+  return new QList<QSSGRhiContextStats::RenderPassInfo>();
+}
+
+//  void QList<QSSGRhiContextStats::RenderPassInfo>::append(const
+//      QSSGRhiContextStats::RenderPassInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGRhiContextStats__RenderPassInfo(
+    QList<QSSGRhiContextStats::RenderPassInfo> *self,
+    const QSSGRhiContextStats::RenderPassInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGRhiContextStats::RenderPassInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGRhiContextStats__RenderPassInfo(
+    const QList<QSSGRhiContextStats::RenderPassInfo> *self) {
+  return self->size();
+}
+
+//  const QSSGRhiContextStats::RenderPassInfo
+//      &QList<QSSGRhiContextStats::RenderPassInfo>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats::RenderPassInfo *ritual_list_at_QSSGRhiContextStats__RenderPassInfo(
+    const QList<QSSGRhiContextStats::RenderPassInfo> *self,
+    long long index) {
+  return new QSSGRhiContextStats::RenderPassInfo(self->at(index));
+}
+
+//  QList<QSSGRhiContextStats::RenderPassInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGRhiContextStats__RenderPassInfo(
+    QList<QSSGRhiContextStats::RenderPassInfo> *self) {
+  delete self;
+}

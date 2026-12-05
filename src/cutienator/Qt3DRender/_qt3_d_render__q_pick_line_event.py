@@ -126,7 +126,8 @@ class QPickLineEvent(Qt3DRender.QPickEvent):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender14QPickLineEvent2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,7 +240,8 @@ class QPickLineEvent(Qt3DRender.QPickEvent):
     """
     #  Qt3DRender::QPickLineEvent::QPickLineEvent()
     self._noteCreation(QPickLineEvent, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender14QPickLineEventC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QPickLineEventC1Ev',
+    ))
 
   @overload(
       QPointF, QVector3D, QVector3D, float, int, int, int,
@@ -313,10 +315,11 @@ class QPickLineEvent(Qt3DRender.QPickEvent):
     self._noteCreation(QPickLineEvent, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender14QPickLineEventC1ERK7QPointFRK9QVector3DS6_f'
-        'jjjNS_10QPickEvent7ButtonsEii', self._valueOf(position, 'QPointF'),
-        self._valueOf(worldIntersection), self._valueOf(localIntersection),
-        distance, edgeIndex, vertex1Index, vertex2Index, button.value,
-        buttons, modifiers))
+        'jjjNS_10QPickEvent7ButtonsEii',
+        self._valueOf(position, 'QPointF'), self._valueOf(worldIntersection),
+        self._valueOf(localIntersection), distance, edgeIndex, vertex1Index,
+        vertex2Index, button.value, buttons, modifiers,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

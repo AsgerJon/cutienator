@@ -30,6 +30,8 @@
     "ritual_take_QQuickDropAreaDrag": ["bool", "address", "chars", "address"],
     "ritual_method_list_QQuickDropAreaDrag": ["address"],
     "ritual_get_18QQuickDropAreaDrag1d": ["address", "address"],
-    "ritual_set_18QQuickDropAreaDrag1d": ["nothing", "address", "address"]
+    "ritual_set_18QQuickDropAreaDrag1d": ["nothing", "address", "address"],
+    "ritual_ZNK18QQuickDropAreaDrag1yEv": ["double", "address"],
+    "ritual_ZNK18QQuickDropAreaDrag6sourceEv": ["address", "address"]
   }
 }

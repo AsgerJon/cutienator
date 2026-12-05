@@ -177,7 +177,8 @@ class DialogGui(QDesignerDialogGuiInterface):
     """
     #  qdesigner_internal::DialogGui::DialogGui()
     self._noteCreation(DialogGui, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18qdesigner_internal9DialogGuiC1Ev'))
+        'QtDesigner', 'ritual_ZN18qdesigner_internal9DialogGuiC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

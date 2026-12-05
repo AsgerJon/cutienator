@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN16QNativeInterface7Private11QVsp2Screen8TypeInfoC1Ev": [
       "address"
+    ],
+    "ritual_ZN16QNativeInterface7Private11QVsp2Screen8TypeInfoD1Ev": [
+      "nothing", "address"
     ]
   }
 }

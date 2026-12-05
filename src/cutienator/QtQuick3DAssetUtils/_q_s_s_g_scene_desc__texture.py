@@ -161,7 +161,9 @@ class Texture(QSSGSceneDesc.Node):
     self._noteCreation(Texture, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils',
         'ritual_ZN13QSSGSceneDesc7TextureC1EN21QSSGRenderGraphObject4TypeER'
-        'K10QByteArray', rt.value, self._valueOf(name)))
+        'K10QByteArray',
+        rt.value, self._valueOf(name),
+    ))
 
   @overload(THIS)
   def __init__(self, other: Texture) -> None:
@@ -181,7 +183,8 @@ class Texture(QSSGSceneDesc.Node):
     #  QSSGSceneDesc::Texture::Texture(const QSSGSceneDesc::Texture &other)
     self._noteCreation(Texture, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc7TextureC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

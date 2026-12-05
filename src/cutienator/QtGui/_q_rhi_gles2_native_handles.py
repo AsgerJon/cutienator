@@ -172,7 +172,8 @@ class QRhiGles2NativeHandles(QRhiNativeHandles):
     """
     #  QRhiGles2NativeHandles::QRhiGles2NativeHandles()
     self._noteCreation(QRhiGles2NativeHandles, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QRhiGles2NativeHandlesC1Ev'))
+        'QtGui', 'ritual_ZN22QRhiGles2NativeHandlesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRhiGles2NativeHandles) -> None:
@@ -195,7 +196,8 @@ class QRhiGles2NativeHandles(QRhiNativeHandles):
     #      QRhiGles2NativeHandles &other)
     self._noteCreation(QRhiGles2NativeHandles, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QRhiGles2NativeHandlesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

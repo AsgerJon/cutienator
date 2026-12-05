@@ -125,8 +125,9 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412CompiledData19SaveableUnitPointer15writeDataToFileE'
-        'RK7QStringPKcjPS2_', outputFileName, data, len(data),
-        CuteMixin._addressOf(errorString))
+        'RK7QStringPKcjPS2_',
+        outputFileName, data, len(data), CuteMixin._addressOf(errorString),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -272,7 +273,8 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(SaveableUnitPointer, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412CompiledData19SaveableUnitPointerC1EPKNS0_4UnitEj',
-        self._addressOf(unit), temporaryFlags))
+        self._addressOf(unit), temporaryFlags,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

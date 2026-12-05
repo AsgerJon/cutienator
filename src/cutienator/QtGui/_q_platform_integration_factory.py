@@ -93,7 +93,8 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #      &platformPluginPath)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN27QPlatformIntegrationFactory4keysERK7QString',
-        platformPluginPath)
+        platformPluginPath,
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -146,8 +147,10 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN27QPlatformIntegrationFactory6createERK7QStringRK5QListIS'
-        '0_ERiPPcS2_', name, CuteMixin._valueOf(args),
-        *CuteMixin._startTextsOf(argv), platformPluginPath)
+        '0_ERiPPcS2_',
+        name, CuteMixin._valueOf(args), *CuteMixin._startTextsOf(argv),
+        platformPluginPath,
+    )
     from . import QPlatformIntegration
     return QPlatformIntegration._cuteAt(address)
 
@@ -216,7 +219,8 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformIntegrationFactory::QPlatformIntegrationFactory()
     self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN27QPlatformIntegrationFactoryC1Ev'))
+        'QtGui', 'ritual_ZN27QPlatformIntegrationFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformIntegrationFactory) -> None:
@@ -239,7 +243,8 @@ class QPlatformIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #      QPlatformIntegrationFactory &other)
     self._noteCreation(QPlatformIntegrationFactory, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN27QPlatformIntegrationFactoryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,6 +31,9 @@
     ],
     "ritual_set_26QQuick3DSimpleQuadRenderer8m_source": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN26QQuick3DSimpleQuadRenderer17updateSpatialNodeEP21QSSGRenderGraphObject": [
+      "address", "address", "address"
     ]
   }
 }

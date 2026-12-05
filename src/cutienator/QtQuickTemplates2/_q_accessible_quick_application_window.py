@@ -235,7 +235,9 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
         QAccessibleQuickApplicationWindow, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
             'ritual_ZN33QAccessibleQuickApplicationWindowC1EP23QQuickApplic'
-            'ationWindow', self._addressOf(window)))
+            'ationWindow',
+            self._addressOf(window),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

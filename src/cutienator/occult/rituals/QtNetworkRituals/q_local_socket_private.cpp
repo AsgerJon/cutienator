@@ -491,3 +491,33 @@ size_t ritual_ZN19QLocalSocketPrivate33_qt_property_socketOptions_offsetEv() {
 
 #endif  // QT_CONFIG(localserver)
 #endif  // QT_CONFIG(localserver)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(localserver)
+#if QT_CONFIG(localserver)
+
+#if (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+//  bool QLocalSocketPrivate::parseSockaddr(const sockaddr_un &addr, uint
+//      len, QString &fullServerName, QString &serverName, bool
+//      &abstractNamespace)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN19QLocalSocketPrivate13parseSockaddrERK11sockaddr_unjR7QStringS4_Rb(
+    const sockaddr_un *addr,
+    uint len,
+    QString *fullServerName,
+    QString *serverName,
+    bool *abstractNamespace) {
+  return QLocalSocketPrivate::parseSockaddr(
+      *addr,
+      len,
+      *fullServerName,
+      *serverName,
+      *abstractNamespace);
+}
+#endif  // (!(defined(QT_LOCALSOCKET_TCP))) && (!(defined(Q_OS_WIN)))
+
+#endif  // QT_CONFIG(localserver)
+#endif  // QT_CONFIG(localserver)

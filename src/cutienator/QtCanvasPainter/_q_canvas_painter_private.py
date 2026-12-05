@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSet
+from ..QtCore import QHash, QList, QSet
 from . import QCanvasPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -67,9 +67,10 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   'setBrushTransform', 'setFont', 'fillText', 'fillShapedText',
   'textBoundingBox', 'drawBoxShadow', 'setAntialiasingEnabled'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QCanvasPainterPrivate that Python can read are attributes, 5 in all:
-  'm_imageTracker', 'm_pendingNativeTextureDelete', 'm_renderer',
-  'm_maxTextures', 'm_trackingDisabled'; see the section 'NAMESPACE'.
+  QCanvasPainterPrivate that Python can read are attributes, 6 in all:
+  'm_imageTracker', 'm_nativeTextureCache', 'm_pendingNativeTextureDelete',
+  'm_renderer', 'm_maxTextures', 'm_trackingDisabled'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,7 +129,8 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN21QCanvasPainterPrivate3getEP14QCanvasPainter',
-        CuteMixin._addressOf(painter))
+        CuteMixin._addressOf(painter),
+    )
     return QCanvasPainterPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +152,7 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_imageTracker = Field()
+  m_nativeTextureCache = Field()
   m_pendingNativeTextureDelete = Field()
   m_renderer = Field()
   m_maxTextures = Field()
@@ -176,6 +179,22 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QCanvasImageTracker
     return QCanvasImageTracker._cuteInside(address, self)
+
+  @m_nativeTextureCache.GET
+  def _getM_nativeTextureCache(self) -> QHash['quint64', QCanvasImage]:
+    """
+    Reads Qt's data member 'QHash<quint64, QCanvasImage>
+    QCanvasPainterPrivate::m_nativeTextureCache' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCanvasPainterPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<quint64, QCanvasImage>
+    #      QCanvasPainterPrivate::m_nativeTextureCache
+    address = self.uglySide.call(
+        'ritual_get_21QCanvasPainterPrivate20m_nativeTextureCache',
+    )
+    from . import QCanvasImage
+    return QHash['quint64', QCanvasImage]._cuteInside(address, self)
 
   @m_pendingNativeTextureDelete.GET
   def _getM_pendingNativeTextureDelete(self) -> QSet[int]:
@@ -379,6 +398,29 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
+  @m_nativeTextureCache.SET
+  def _setM_nativeTextureCache(
+      self,
+      value: QHash['quint64', QCanvasImage],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<quint64, QCanvasImage>
+    QCanvasPainterPrivate::m_nativeTextureCache'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QCanvasImage
+    if isinstance(value, (list, tuple)):
+      value = QHash['quint64', QCanvasImage](value)
+    if not isinstance(value, QHash['quint64', QCanvasImage]):
+      raise TypeException(
+          'm_nativeTextureCache', value, QHash['quint64', QCanvasImage])
+    #  writes the data member QHash<quint64, QCanvasImage>
+    #      QCanvasPainterPrivate::m_nativeTextureCache
+    self.uglySide.call(
+        'ritual_set_21QCanvasPainterPrivate20m_nativeTextureCache',
+        self._valueOf(value),
+    )
+
   @m_pendingNativeTextureDelete.SET
   def _setM_pendingNativeTextureDelete(self, value: QSet[int]) -> None:
     """
@@ -574,7 +616,8 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPainterPrivate::QCanvasPainterPrivate()
     self._noteCreation(QCanvasPainterPrivate, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN21QCanvasPainterPrivateC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN21QCanvasPainterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

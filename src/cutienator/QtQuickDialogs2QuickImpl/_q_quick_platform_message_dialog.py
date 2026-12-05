@@ -138,7 +138,8 @@ class QQuickPlatformMessageDialog(QPlatformMessageDialogHelper):
     return Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickPlatformMessageDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,7 +299,8 @@ class QQuickPlatformMessageDialog(QPlatformMessageDialogHelper):
     self._noteCreation(QQuickPlatformMessageDialog, lambda: Rituals.callFrom(
         'QtQuickDialogs2QuickImpl',
         'ritual_ZN27QQuickPlatformMessageDialogC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

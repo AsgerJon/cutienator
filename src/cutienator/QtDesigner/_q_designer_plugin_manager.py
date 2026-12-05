@@ -140,7 +140,8 @@ class QDesignerPluginManager(QObject):
     #      n)
     return Rituals.callFrom(
         'QtDesigner', 'ritual_ZN22QDesignerPluginManager2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def defaultPluginPaths() -> QStringList:
@@ -159,7 +160,8 @@ class QDesignerPluginManager(QObject):
     #  QStringList QDesignerPluginManager::defaultPluginPaths()
     address = Rituals.callFrom(
         'QtDesigner',
-        'ritual_ZN22QDesignerPluginManager18defaultPluginPathsEv')
+        'ritual_ZN22QDesignerPluginManager18defaultPluginPathsEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -578,7 +580,9 @@ class QDesignerPluginManager(QObject):
     self._noteCreation(QDesignerPluginManager, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPluginManagerC1EP28QDesignerFormEditorInterfac'
-        'e', self._addressOf(core)))
+        'e',
+        self._addressOf(core),
+    ))
 
   @overload(QStringList, QDesignerFormEditorInterface)
   @overload(QStringList, NoneType)
@@ -613,8 +617,9 @@ class QDesignerPluginManager(QObject):
     self._noteCreation(QDesignerPluginManager, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN22QDesignerPluginManagerC1ERK5QListI7QStringEP28QDesigner'
-        'FormEditorInterface', self._valueOf(pluginPaths),
-        self._addressOf(core)))
+        'FormEditorInterface',
+        self._valueOf(pluginPaths), self._addressOf(core),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

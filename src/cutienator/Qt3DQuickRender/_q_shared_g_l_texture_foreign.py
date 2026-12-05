@@ -133,7 +133,8 @@ class QSharedGLTextureForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QSharedGLTextureForeign::QSharedGLTextureForeign()
     self._noteCreation(QSharedGLTextureForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN23QSharedGLTextureForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN23QSharedGLTextureForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSharedGLTextureForeign) -> None:
@@ -156,7 +157,8 @@ class QSharedGLTextureForeign(CuteMixin, metaclass=MetaCute):
     #      QSharedGLTextureForeign &other)
     self._noteCreation(QSharedGLTextureForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN23QSharedGLTextureForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

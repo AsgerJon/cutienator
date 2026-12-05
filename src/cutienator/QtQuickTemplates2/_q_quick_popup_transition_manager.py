@@ -178,7 +178,9 @@ class QQuickPopupTransitionManager(QQuickTransitionManager):
         QQuickPopupTransitionManager, lambda: Rituals.callFrom(
             'QtQuickTemplates2',
             'ritual_ZN28QQuickPopupTransitionManagerC1EP18QQuickPopupPrivat'
-            'e', self._addressOf(popup)))
+            'e',
+            self._addressOf(popup),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

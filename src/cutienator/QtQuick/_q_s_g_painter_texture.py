@@ -179,7 +179,8 @@ class QSGPainterTexture(QSGPlainTexture):
     """
     #  QSGPainterTexture::QSGPainterTexture()
     self._noteCreation(QSGPainterTexture, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QSGPainterTextureC1Ev'))
+        'QtQuick', 'ritual_ZN17QSGPainterTextureC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

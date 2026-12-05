@@ -135,7 +135,8 @@ class QWebEngineHistory(QObject):
     #  QString QWebEngineHistory::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN17QWebEngineHistory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,7 +490,8 @@ class QWebEngineHistory(QObject):
     self._noteCreation(QWebEngineHistory, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN17QWebEngineHistoryC1EP24QWebEngineHistoryPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

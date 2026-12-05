@@ -131,7 +131,8 @@ class QQmlAbstractGrpcChannel(QObject):
     #      n)
     return Rituals.callFrom(
         'QtGrpcQuick', 'ritual_ZN23QQmlAbstractGrpcChannel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

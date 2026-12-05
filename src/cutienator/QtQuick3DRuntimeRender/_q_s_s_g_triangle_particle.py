@@ -311,7 +311,8 @@ class QSSGTriangleParticle(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGTriangleParticle::QSSGTriangleParticle()
     self._noteCreation(QSSGTriangleParticle, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGTriangleParticleC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGTriangleParticleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGTriangleParticle) -> None:
@@ -334,7 +335,8 @@ class QSSGTriangleParticle(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGTriangleParticle, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGTriangleParticleC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -203,7 +203,8 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
     """
     #  QGeoMapPolylineGeometry::QGeoMapPolylineGeometry()
     self._noteCreation(QGeoMapPolylineGeometry, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN23QGeoMapPolylineGeometryC1Ev'))
+        'QtLocation', 'ritual_ZN23QGeoMapPolylineGeometryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

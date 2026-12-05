@@ -260,7 +260,8 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QPainterPrivate.QPaintEngineDestructor, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN15QPainterPrivate22QPaintEngineDestructorC1Ev'))
+              'ritual_ZN15QPainterPrivate22QPaintEngineDestructorC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -289,7 +290,8 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
           QPainterPrivate.QPaintEngineDestructor, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN15QPainterPrivate22QPaintEngineDestructorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,7 +343,8 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     #  QPainterPrivate *QPainterPrivate::get(QPainter *painter)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPainterPrivate3getEP8QPainter',
-        CuteMixin._addressOf(painter))
+        CuteMixin._addressOf(painter),
+    )
     return QPainterPrivate._cuteAt(address)
 
   @staticmethod
@@ -376,8 +379,9 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN15QPainterPrivate20attachPainterPrivateEP8QPainterP12QPai'
-        'ntDevice', CuteMixin._addressOf(q),
-        CuteMixin._addressOf(pdev, 'QPaintDevice'))
+        'ntDevice',
+        CuteMixin._addressOf(q), CuteMixin._addressOf(pdev, 'QPaintDevice'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -758,7 +762,8 @@ class QPainterPrivate(CuteMixin, metaclass=MetaCute):
     #  QPainterPrivate::QPainterPrivate(QPainter *painter)
     self._noteCreation(QPainterPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QPainterPrivateC1EP8QPainter',
-        self._addressOf(painter)))
+        self._addressOf(painter),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

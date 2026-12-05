@@ -257,7 +257,8 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     #      ResultIteratorBase &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivateeqERKNS_18ResultIteratorBaseES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -288,7 +289,8 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     #      ResultIteratorBase &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivateneERKNS_18ResultIteratorBaseES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -315,7 +317,8 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     """
     #  QtPrivate::ResultIteratorBase::ResultIteratorBase()
     self._noteCreation(ResultIteratorBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QtPrivate18ResultIteratorBaseC1Ev'))
+        'QtCore', 'ritual_ZN9QtPrivate18ResultIteratorBaseC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ResultIteratorBase) -> None:
@@ -338,7 +341,8 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     #      QtPrivate::ResultIteratorBase &other)
     self._noteCreation(ResultIteratorBase, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QtPrivate18ResultIteratorBaseC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

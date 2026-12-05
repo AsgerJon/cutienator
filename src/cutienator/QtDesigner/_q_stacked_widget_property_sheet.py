@@ -101,7 +101,8 @@ class QStackedWidgetPropertySheet(QDesignerPropertySheet):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN27QStackedWidgetPropertySheet13checkPropertyERK7QString',
-        propertyName)
+        propertyName,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,7 +291,9 @@ class QStackedWidgetPropertySheet(QDesignerPropertySheet):
     self._noteCreation(QStackedWidgetPropertySheet, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN27QStackedWidgetPropertySheetC1EP14QStackedWidgetP7QObjec'
-        't', self._addressOf(object), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(object), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

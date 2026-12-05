@@ -225,8 +225,10 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
     self._noteCreation(QQuickTransitionInstance, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN24QQuickTransitionInstanceC1EP16QQuickTransitionP21QAbstr'
-        'actAnimationJob', self._addressOf(transition),
-        self._addressOf(anim, 'QAbstractAnimationJob')))
+        'actAnimationJob',
+        self._addressOf(transition), self._addressOf(anim,
+        'QAbstractAnimationJob'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickTransitionInstance) -> None:
@@ -249,7 +251,8 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
     #      QQuickTransitionInstance &other)
     self._noteCreation(QQuickTransitionInstance, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QQuickTransitionInstanceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -260,8 +260,9 @@ class QSSGApplyInstanceValue(QSSGCommand):
     self._noteCreation(QSSGApplyInstanceValue, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN22QSSGApplyInstanceValueC1ERK10QByteArrayN21QSSGRenderSha'
-        'derValue4TypeEj', self._valueOf(inName), inValueType.value,
-        inValueOffset))
+        'derValue4TypeEj',
+        self._valueOf(inName), inValueType.value, inValueOffset,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -275,7 +276,8 @@ class QSSGApplyInstanceValue(QSSGCommand):
     """
     #  QSSGApplyInstanceValue::QSSGApplyInstanceValue()
     self._noteCreation(QSSGApplyInstanceValue, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGApplyInstanceValueC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGApplyInstanceValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, command: QSSGApplyInstanceValue) -> None:
@@ -298,7 +300,8 @@ class QSSGApplyInstanceValue(QSSGCommand):
     #      QSSGApplyInstanceValue &command)
     self._noteCreation(QSSGApplyInstanceValue, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGApplyInstanceValueC1ERKS_',
-        self._valueOf(command)))
+        self._valueOf(command),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

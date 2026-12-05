@@ -88,7 +88,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     """
     #  void QHashSeed::setDeterministicGlobalSeed()
     Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QHashSeed26setDeterministicGlobalSeedEv')
+        'QtCore', 'ritual_ZN9QHashSeed26setDeterministicGlobalSeedEv',
+    )
 
   @staticmethod
   def resetRandomGlobalSeed() -> None:
@@ -100,7 +101,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     """
     #  void QHashSeed::resetRandomGlobalSeed()
     Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QHashSeed21resetRandomGlobalSeedEv')
+        'QtCore', 'ritual_ZN9QHashSeed21resetRandomGlobalSeedEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,7 +203,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     """
     #  QHashSeed::QHashSeed(size_t d)
     self._noteCreation(QHashSeed, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QHashSeedC1Em', d))
+        'QtCore', 'ritual_ZN9QHashSeedC1Em', d,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHashSeed) -> None:
@@ -220,7 +223,8 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
     """
     #  QHashSeed::QHashSeed(const QHashSeed &other)
     self._noteCreation(QHashSeed, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QHashSeedC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QHashSeedC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -498,6 +498,20 @@
     ],
     "ritual_ZN19QQuickGraphsSurface17sliceImageChangedERK6QImage": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN19QQuickGraphsSurface10seriesListEv": ["address", "address"],
+    "ritual_ZN19QQuickGraphsSurface13removeNaNRowsERK5QListIS0_I16QSurfaceDataItemEE": [
+      "address", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsSurface7m_model": ["address", "address"],
+    "ritual_set_19QQuickGraphsSurface7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QQuickGraphsSurface__QQmlListProperty_QSurface3DSeries": [
+      "nothing", "address"
     ]
   }
 }

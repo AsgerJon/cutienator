@@ -143,7 +143,8 @@ class QCapturableWindowForeign(CuteMixin, metaclass=MetaCute):
     #      QCapturableWindowForeign()
     self._noteCreation(QCapturableWindowForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
-        'ritual_ZN19QtMultimediaPrivate24QCapturableWindowForeignC1Ev'))
+        'ritual_ZN19QtMultimediaPrivate24QCapturableWindowForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCapturableWindowForeign) -> None:
@@ -170,7 +171,8 @@ class QCapturableWindowForeign(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCapturableWindowForeign, lambda: Rituals.callFrom(
         'QtMultimediaQuick',
         'ritual_ZN19QtMultimediaPrivate24QCapturableWindowForeignC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -172,7 +172,8 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlEnumValue::QQmlEnumValue()
     self._noteCreation(QQmlEnumValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlEnumValueC1Ev'))
+        'QtQml', 'ritual_ZN13QQmlEnumValueC1Ev',
+    ))
 
   @overload(str, int)
   def __init__(self, n: str, v: int) -> None:
@@ -193,7 +194,8 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlEnumValue::QQmlEnumValue(const QString &n, int v)
     self._noteCreation(QQmlEnumValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlEnumValueC1ERK7QStringi', n, v))
+        'QtQml', 'ritual_ZN13QQmlEnumValueC1ERK7QStringi', n, v,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlEnumValue) -> None:
@@ -212,7 +214,8 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlEnumValue::QQmlEnumValue(const QQmlEnumValue &other)
     self._noteCreation(QQmlEnumValue, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN13QQmlEnumValueC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN13QQmlEnumValueC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,7 +241,7 @@ class QQmlEnumValue(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QQmlEnumValue>': the list of QQmlEnumValue, which
 #  'QList[QQmlEnumValue]' gives. It is made here, so that there is one as
 #  soon as there can be a QQmlEnumValue.
-QList.createKind(
+QList.createSpecialization(
     QQmlEnumValue, 'value',
     make='ritual_list_make_QQmlEnumValue',
     add='ritual_list_add_QQmlEnumValue',

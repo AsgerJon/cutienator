@@ -3237,3 +3237,62 @@ void ritual_set_25QWidgetTextControlPrivate10linkToCopy(
 
 #endif  // QT_CONFIG(widgettextcontrol)
 #endif  // QT_CONFIG(widgettextcontrol)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(widgettextcontrol)
+#if QT_CONFIG(widgettextcontrol)
+
+#if !defined(QT_NO_TEXTCONTROL)
+//  bool QWidgetTextControlPrivate::cursorMoveKeyEvent(QKeyEvent *e)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN25QWidgetTextControlPrivate18cursorMoveKeyEventEP9QKeyEvent(
+    QWidgetTextControlPrivate *self,
+    QKeyEvent *e) {
+  return self->cursorMoveKeyEvent(e);
+}
+#endif  // !defined(QT_NO_TEXTCONTROL)
+
+#if !defined(QT_NO_TEXTCONTROL)
+#if !defined(QT_NO_CLIPBOARD)
+//  void QWidgetTextControlPrivate::extendWordwiseSelection(int
+//      suggestedNewPosition, qreal mouseXPosition)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QWidgetTextControlPrivate23extendWordwiseSelectionEid(
+    QWidgetTextControlPrivate *self,
+    int suggestedNewPosition,
+    qreal mouseXPosition) {
+  self->extendWordwiseSelection(suggestedNewPosition, mouseXPosition);
+}
+#endif  // !defined(QT_NO_CLIPBOARD)
+#endif  // !defined(QT_NO_TEXTCONTROL)
+
+#if !defined(QT_NO_TEXTCONTROL)
+#if !defined(QT_NO_CLIPBOARD)
+//  void QWidgetTextControlPrivate::mouseDoubleClickEvent(QEvent *e,
+//      Qt::MouseButton button, const QPointF &pos, Qt::KeyboardModifiers
+//      modifiers, Qt::MouseButtons buttons, const QPointF &globalPos)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN25QWidgetTextControlPrivate21mouseDoubleClickEventEP6QEventN2Qt11MouseButtonERK7QPointF6QFlagsINS2_16KeyboardModifierEES7_IS3_ES6_(
+    QWidgetTextControlPrivate *self,
+    QEvent *e,
+    Qt::MouseButton button,
+    const QPointF *pos,
+    int modifiers,
+    int buttons,
+    const QPointF *globalPos) {
+  self->mouseDoubleClickEvent(
+      e,
+      button,
+      *pos,
+      QFlags<Qt::KeyboardModifier>::fromInt(modifiers),
+      QFlags<Qt::MouseButton>::fromInt(buttons),
+      *globalPos);
+}
+#endif  // !defined(QT_NO_CLIPBOARD)
+#endif  // !defined(QT_NO_TEXTCONTROL)
+
+#endif  // QT_CONFIG(widgettextcontrol)
+#endif  // QT_CONFIG(widgettextcontrol)

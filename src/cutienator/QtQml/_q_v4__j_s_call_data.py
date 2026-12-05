@@ -268,7 +268,8 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
     #      *argv, int argc)
     self._noteCreation(JSCallData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV410JSCallDataC1EPKNS_5ValueES3_i',
-        self._addressOf(thisObject), self._addressOf(argv), argc))
+        self._addressOf(thisObject), self._addressOf(argv), argc,
+    ))
 
   @overload(WAIT['QV4.JSCallArguments'])
   def __init__(self, args: QV4.JSCallArguments) -> None:
@@ -288,7 +289,8 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
     #  QV4::JSCallData::JSCallData(const JSCallArguments &args)
     self._noteCreation(JSCallData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV410JSCallDataC1ERKNS_15JSCallArgumentsE',
-        self._valueOf(args)))
+        self._valueOf(args),
+    ))
 
   @overload(THIS)
   def __init__(self, other: JSCallData) -> None:
@@ -307,7 +309,8 @@ class JSCallData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::JSCallData::JSCallData(const QV4::JSCallData &other)
     self._noteCreation(JSCallData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV410JSCallDataC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV410JSCallDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

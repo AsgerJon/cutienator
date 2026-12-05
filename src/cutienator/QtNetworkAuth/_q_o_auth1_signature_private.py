@@ -19,14 +19,21 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QMultiMap, QSharedData
 from . import QOAuth1Signature
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from ..QtCore import QByteArray
+  from ..QtCore import QByteArray, QUrl, QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QUrl = WAIT['QUrl']
+  QVariant = WAIT['QVariant']
 
 
 class QOAuth1SignaturePrivate(QSharedData):
@@ -46,19 +53,14 @@ class QOAuth1SignaturePrivate(QSharedData):
 
   Every function of Qt's QOAuth1SignaturePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'secret'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QOAuth1SignaturePrivate that Python can read are attributes, 5 in all:
-  'method', 'customVerb', 'url', 'clientSharedKey', 'tokenSecret'; see the
-  section 'NAMESPACE'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QOAuth1SignaturePrivate that Python can read are attributes, 6 in all:
+  'method', 'customVerb', 'url', 'clientSharedKey', 'tokenSecret',
+  'parameters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOAuth1SignaturePrivate::QOAuth1SignaturePrivate(const QUrl &url,
-    QOAuth1Signature::HttpRequestMethod method, const QMultiMap<QString,
-    QVariant> &parameters, const QString &clientSharedKey, const QString
-    &tokenSecret)': names 'QMultiMap<QString, QVariant>', which has no cute
-    class yet.
   - Qt's 'QOAuth1SignaturePrivate::~QOAuth1SignaturePrivate()': the
     destructor: Python removes its C++ QOAuth1SignaturePrivate by it, and has
     no other use for it.
@@ -119,6 +121,7 @@ class QOAuth1SignaturePrivate(QSharedData):
   url = Field()
   clientSharedKey = Field()
   tokenSecret = Field()
+  parameters = Field()
 
   #  Virtual Variables
 
@@ -186,6 +189,22 @@ class QOAuth1SignaturePrivate(QSharedData):
     return self.uglySide.call(
         'ritual_get_23QOAuth1SignaturePrivate11tokenSecret',
     )
+
+  @parameters.GET
+  def _getParameters(self) -> QMultiMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QMultiMap<QString, QVariant>
+    QOAuth1SignaturePrivate::parameters' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QOAuth1SignaturePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiMap<QString, QVariant>
+    #      QOAuth1SignaturePrivate::parameters
+    address = self.uglySide.call(
+        'ritual_get_23QOAuth1SignaturePrivate10parameters',
+    )
+    from ..QtCore import QVariant
+    return QMultiMap[str, QVariant]._cuteInside(address, self)
 
   def secret(self) -> QByteArray:
     """
@@ -284,6 +303,25 @@ class QOAuth1SignaturePrivate(QSharedData):
         'ritual_set_23QOAuth1SignaturePrivate11tokenSecret', value,
     )
 
+  @parameters.SET
+  def _setParameters(self, value: QMultiMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QMultiMap<QString, QVariant>
+    QOAuth1SignaturePrivate::parameters'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMultiMap[str, QVariant](value)
+    if not isinstance(value, QMultiMap[str, QVariant]):
+      raise TypeException('parameters', value, QMultiMap[str, QVariant])
+    #  writes the data member QMultiMap<QString, QVariant>
+    #      QOAuth1SignaturePrivate::parameters
+    self.uglySide.call(
+        'ritual_set_23QOAuth1SignaturePrivate10parameters',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,7 +358,71 @@ class QOAuth1SignaturePrivate(QSharedData):
     """
     #  QOAuth1SignaturePrivate::QOAuth1SignaturePrivate()
     self._noteCreation(QOAuth1SignaturePrivate, lambda: Rituals.callFrom(
-        'QtNetworkAuth', 'ritual_ZN23QOAuth1SignaturePrivateC1Ev'))
+        'QtNetworkAuth', 'ritual_ZN23QOAuth1SignaturePrivateC1Ev',
+    ))
+
+  @overload(
+      QUrl, QOAuth1Signature.HttpRequestMethod, QMultiMap[str, QVariant],
+  )
+  @overload(
+      QUrl, QOAuth1Signature.HttpRequestMethod, QMultiMap[str, QVariant],
+      str,
+  )
+  @overload(
+      QUrl, QOAuth1Signature.HttpRequestMethod, QMultiMap[str, QVariant],
+      str, str,
+  )
+  def __init__(
+      self,
+      url: QUrl,
+      method: QOAuth1Signature.HttpRequestMethod,
+      parameters: QMultiMap[str, QVariant],
+      clientSharedKey: str = '',
+      tokenSecret: str = '',
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOAuth1SignaturePrivate::QOAuth1SignaturePrivate(const QUrl &url,
+    QOAuth1Signature::HttpRequestMethod method, const QMultiMap<QString,
+    QVariant> &parameters, const QString &clientSharedKey, const QString
+    &tokenSecret)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauth1signatureprivate.html
+
+    Parameters
+    ----------
+
+    url : QUrl
+      Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
+
+    method : QOAuth1Signature.HttpRequestMethod
+      Passed on as its number.
+
+    parameters : QMultiMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+
+    clientSharedKey : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+
+    tokenSecret : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  QOAuth1SignaturePrivate::QOAuth1SignaturePrivate(const QUrl &url,
+    #      QOAuth1Signature::HttpRequestMethod method, const
+    #      QMultiMap<QString, QVariant> &parameters, const QString
+    #      &clientSharedKey, const QString &tokenSecret)
+    self._noteCreation(QOAuth1SignaturePrivate, lambda: Rituals.callFrom(
+        'QtNetworkAuth',
+        'ritual_ZN23QOAuth1SignaturePrivateC1ERK4QUrlN16QOAuth1Signature17H'
+        'ttpRequestMethodERK9QMultiMapI7QString8QVariantERKS6_SC_',
+        self._valueOf(url), method.value, self._valueOf(parameters),
+        clientSharedKey, tokenSecret,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOAuth1SignaturePrivate) -> None:
@@ -343,7 +445,8 @@ class QOAuth1SignaturePrivate(QSharedData):
     #      QOAuth1SignaturePrivate &other)
     self._noteCreation(QOAuth1SignaturePrivate, lambda: Rituals.callFrom(
         'QtNetworkAuth', 'ritual_ZN23QOAuth1SignaturePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

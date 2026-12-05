@@ -13,6 +13,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -121,7 +122,8 @@ class QSGDynamicTexture(QSGTexture):
     #  QString QSGDynamicTexture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QSGDynamicTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,7 +215,8 @@ class QSGDynamicTexture(QSGTexture):
     """
     #  QSGDynamicTexture::QSGDynamicTexture()
     self._noteCreation(QSGDynamicTexture, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QSGDynamicTextureC1Ev'))
+        'QtQuick', 'ritual_ZN17QSGDynamicTextureC1Ev',
+    ))
 
   @overload(QSGTexturePrivate)
   def __init__(self, dd: QSGTexturePrivate) -> None:
@@ -235,7 +238,8 @@ class QSGDynamicTexture(QSGTexture):
     #  QSGDynamicTexture::QSGDynamicTexture(QSGTexturePrivate &dd)
     self._noteCreation(QSGDynamicTexture, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QSGDynamicTextureC1ER17QSGTexturePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,3 +272,16 @@ class QSGDynamicTexture(QSGTexture):
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdynamictexture.html#updateTexture
     """
+
+
+#  Qt's 'QList<QSGDynamicTexture *>': the list of QSGDynamicTexture, which
+#  'QList[QSGDynamicTexture]' gives. It is made here, so that there is one as
+#  soon as there can be a QSGDynamicTexture.
+QList.createSpecialization(
+    QSGDynamicTexture, 'address',
+    make='ritual_list_make_QSGDynamicTexture_ptr',
+    add='ritual_list_add_QSGDynamicTexture_ptr',
+    size='ritual_list_size_QSGDynamicTexture_ptr',
+    at='ritual_list_at_QSGDynamicTexture_ptr',
+    drop='ritual_list_drop_QSGDynamicTexture_ptr',
+)

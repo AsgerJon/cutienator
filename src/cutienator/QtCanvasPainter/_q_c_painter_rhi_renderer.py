@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,8 +54,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   Python can call so far, 5 names in all: 'isValid', 'engine',
   'setCustomMatrix', 'resetDebugCounters', 'textureFormatInfo'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QCPainterRhiRenderer that Python can read are attributes, 10 in all: 'ctx',
-  'rhiCtx', 'm_painter', 'm_e', 'logFillDrawCallCount',
+  QCPainterRhiRenderer that Python can read are attributes, 11 in all: 'ctx',
+  'rhiCtx', 'm_painter', 'm_e', 'm_canvases', 'logFillDrawCallCount',
   'logStrokeDrawCallCount', 'logTextDrawCallCount', 'logFillTriCount',
   'logStrokeTriCount', 'logTextTriCount'; see the section 'NAMESPACE'.
 
@@ -64,10 +65,6 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'writes the data member QCRHIContext *
     QCPainterRhiRenderer::rhiCtx': a data member of a type Python has no way
     to hand over yet.
-  - Qt's 'reads the data member QVector<QCRhiCanvas>
-    QCPainterRhiRenderer::m_canvases': a list of 'QCRhiCanvas', whose class
-    has no rituals of that list, so its cute class makes no kind of list of
-    it.
 
   What has no ritual
   ------------------
@@ -175,9 +172,10 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtCanvasPainter',
         'ritual_ZN20QCPainterRhiRenderer17textureFormatInfoEN11QRhiTexture6'
-        'FormatE5QSizePjS3_S3_', format.value, CuteMixin._valueOf(size),
-        ctypes.addressof(bpl), ctypes.addressof(byteSize),
-        ctypes.addressof(bytesPerPixel))
+        'FormatE5QSizePjS3_S3_',
+        format.value, CuteMixin._valueOf(size), ctypes.addressof(bpl),
+        ctypes.addressof(byteSize), ctypes.addressof(bytesPerPixel),
+    )
     return bpl.value, byteSize.value, bytesPerPixel.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +200,7 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
   rhiCtx = Field()
   m_painter = Field()
   m_e = Field()
+  m_canvases = Field()
   logFillDrawCallCount = Field()
   logStrokeDrawCallCount = Field()
   logTextDrawCallCount = Field()
@@ -255,6 +254,22 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_20QCPainterRhiRenderer3m_e')
     from . import QCPainterEngine
     return QCPainterEngine._cuteAt(address)
+
+  @m_canvases.GET
+  def _getM_canvases(self) -> QList[QCRhiCanvas]:
+    """
+    Reads Qt's data member 'QVector<QCRhiCanvas>
+    QCPainterRhiRenderer::m_canvases' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCPainterRhiRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QCRhiCanvas>
+    #      QCPainterRhiRenderer::m_canvases
+    address = self.uglySide.call(
+        'ritual_get_20QCPainterRhiRenderer10m_canvases',
+    )
+    from . import QCRhiCanvas
+    return QList[QCRhiCanvas]._cuteInside(address, self)
 
   @logFillDrawCallCount.GET
   def _getLogFillDrawCallCount(self) -> int:
@@ -373,6 +388,25 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     #  writes the data member QCPainterEngine * QCPainterRhiRenderer::m_e
     self.uglySide.call(
         'ritual_set_20QCPainterRhiRenderer3m_e', self._addressOf(value),
+    )
+
+  @m_canvases.SET
+  def _setM_canvases(self, value: QList[QCRhiCanvas]) -> None:
+    """
+    Writes Qt's data member 'QVector<QCRhiCanvas>
+    QCPainterRhiRenderer::m_canvases'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCRhiCanvas
+    if isinstance(value, (list, tuple)):
+      value = QList[QCRhiCanvas](value)
+    if not isinstance(value, QList[QCRhiCanvas]):
+      raise TypeException('m_canvases', value, QList[QCRhiCanvas])
+    #  writes the data member QVector<QCRhiCanvas>
+    #      QCPainterRhiRenderer::m_canvases
+    self.uglySide.call(
+        'ritual_set_20QCPainterRhiRenderer10m_canvases',
+        self._valueOf(value),
     )
 
   @logFillDrawCallCount.SET
@@ -501,7 +535,8 @@ class QCPainterRhiRenderer(CuteMixin, metaclass=MetaCute):
     """
     #  QCPainterRhiRenderer::QCPainterRhiRenderer()
     self._noteCreation(QCPainterRhiRenderer, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN20QCPainterRhiRendererC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN20QCPainterRhiRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

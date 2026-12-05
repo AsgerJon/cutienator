@@ -44,6 +44,14 @@
     "ritual_ZNK16QAccessibleCache9acquireIdEv": ["unsigned int", "address"],
     "ritual_take_QAccessibleCache": ["bool", "address", "chars", "address"],
     "ritual_method_list_QAccessibleCache": ["address"],
-    "ritual_ZN16QAccessibleCacheC1Ev": ["address"]
+    "ritual_ZN16QAccessibleCacheC1Ev": ["address"],
+    "ritual_get_16QAccessibleCache13idToInterface": ["address", "address"],
+    "ritual_set_16QAccessibleCache13idToInterface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QAccessibleCache13interfaceToId": ["address", "address"],
+    "ritual_set_16QAccessibleCache13interfaceToId": [
+      "nothing", "address", "address"
+    ]
   }
 }

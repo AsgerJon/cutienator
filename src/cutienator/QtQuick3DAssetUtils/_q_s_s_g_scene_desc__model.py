@@ -126,7 +126,8 @@ class Model(QSSGSceneDesc.Node):
     """
     #  QSSGSceneDesc::Model::Model()
     self._noteCreation(Model, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5ModelC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5ModelC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Model) -> None:
@@ -146,7 +147,8 @@ class Model(QSSGSceneDesc.Node):
     #  QSSGSceneDesc::Model::Model(const QSSGSceneDesc::Model &other)
     self._noteCreation(Model, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5ModelC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

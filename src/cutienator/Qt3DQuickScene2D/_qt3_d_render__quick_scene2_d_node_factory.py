@@ -308,7 +308,8 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
       self._noteCreation(
           QuickScene2DNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickScene2D',
-              'ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeC1Ev'))
+              'ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeC1Ev',
+          ))
 
     @overload(str, int, int)
     @overload(NoneType, int, int)
@@ -344,7 +345,8 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickScene2DNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickScene2D',
               'ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeC1EPKcii',
-              self._bytesOf(quickName), major, minor))
+              self._bytesOf(quickName), major, minor,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QuickScene2DNodeFactory.Type) -> None:
@@ -370,7 +372,8 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
           QuickScene2DNodeFactory.Type, lambda: Rituals.callFrom(
               'Qt3DQuickScene2D',
               'ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeC1ERKS1_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,7 +465,8 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
     #  Qt3DRender::QuickScene2DNodeFactory::QuickScene2DNodeFactory()
     self._noteCreation(QuickScene2DNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickScene2D',
-        'ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1Ev'))
+        'ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QuickScene2DNodeFactory) -> None:
@@ -487,7 +491,8 @@ class QuickScene2DNodeFactory(Qt3DCore.QAbstractNodeFactory):
     self._noteCreation(QuickScene2DNodeFactory, lambda: Rituals.callFrom(
         'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

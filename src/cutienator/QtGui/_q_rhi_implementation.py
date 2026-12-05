@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSet
+from ..QtCore import QHash, QList, QSet
 from . import QRhi, QRhiBuffer, QRhiCommandBuffer, QRhiRenderBuffer
 from . import QRhiSampler, QRhiShaderResourceBinding, QRhiTexture
 from . import QRhiTextureRenderTarget, QRhiVertexInputAttribute
@@ -105,10 +105,11 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   'clampedSubResourceUploadSizeForSourceData', 'runCleanup'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QRhiImplementation that Python can read are
-  attributes, 12 in all: 'q', 'debugMarkers', 'currentFrameSlot', 'inFrame',
+  attributes, 13 in all: 'q', 'debugMarkers', 'currentFrameSlot', 'inFrame',
   'requestedRhiAdapter', 'implType', 'implThread', 'resUpdPoolMap',
-  'lastResUpdIdx', 'pendingDeleteResources', 'pipelineCreationTimer',
-  'accumulatedPipelineCreationTime'; see the section 'NAMESPACE'.
+  'lastResUpdIdx', 'resources', 'pendingDeleteResources',
+  'pipelineCreationTimer', 'accumulatedPipelineCreationTime'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -197,7 +198,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QRhiImplementation25shaderResourceBindingDataERK25QRhiS'
-        'haderResourceBinding', CuteMixin._valueOf(binding))
+        'haderResourceBinding',
+        CuteMixin._valueOf(binding),
+    )
     return QRhiShaderResourceBinding.Data._cuteAt(address)
 
   @staticmethod
@@ -229,7 +232,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QRhiImplementation21sortedBindingLessThanERK25QRhiShade'
-        'rResourceBindingS2_', CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        'rResourceBindingS2_',
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -759,6 +764,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   implThread = Field()
   resUpdPoolMap = Field()
   lastResUpdIdx = Field()
+  resources = Field()
   pendingDeleteResources = Field()
   pipelineCreationTimer = Field()
   accumulatedPipelineCreationTime = Field()
@@ -863,6 +869,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_18QRhiImplementation13lastResUpdIdx',
     )
+
+  @resources.GET
+  def _getResources(self) -> QHash[QRhiResource, 'bool']:
+    """
+    Reads Qt's data member 'QHash<QRhiResource *, bool>
+    QRhiImplementation::resources' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QRhiImplementation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QRhiResource *, bool>
+    #      QRhiImplementation::resources
+    address = self.uglySide.call('ritual_get_18QRhiImplementation9resources')
+    from . import QRhiResource
+    return QHash[QRhiResource, 'bool']._cuteInside(address, self)
 
   @pendingDeleteResources.GET
   def _getPendingDeleteResources(self) -> QSet[QRhiResource]:
@@ -1506,6 +1526,24 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QRhiImplementation::lastResUpdIdx
     self.uglySide.call(
         'ritual_set_18QRhiImplementation13lastResUpdIdx', value,
+    )
+
+  @resources.SET
+  def _setResources(self, value: QHash[QRhiResource, 'bool']) -> None:
+    """
+    Writes Qt's data member 'QHash<QRhiResource *, bool>
+    QRhiImplementation::resources'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiResource
+    if isinstance(value, (list, tuple)):
+      value = QHash[QRhiResource, 'bool'](value)
+    if not isinstance(value, QHash[QRhiResource, 'bool']):
+      raise TypeException('resources', value, QHash[QRhiResource, 'bool'])
+    #  writes the data member QHash<QRhiResource *, bool>
+    #      QRhiImplementation::resources
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation9resources', self._valueOf(value),
     )
 
   @pendingDeleteResources.SET

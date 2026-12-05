@@ -1225,3 +1225,22 @@ void ritual_ZN26QQuickHorizontalHeaderView21movableColumnsChangedEv(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_tableview)
+
+//  int QQuickHorizontalHeaderView::qt_metacall(QMetaObject::Call a0, int a1,
+//      void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN26QQuickHorizontalHeaderView11qt_metacallEN11QMetaObject4CallEiPPv(
+    QQuickHorizontalHeaderView *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // QT_CONFIG(quick_tableview)

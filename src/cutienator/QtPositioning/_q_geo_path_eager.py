@@ -146,7 +146,8 @@ class QGeoPathEager(QGeoPath):
     """
     #  QGeoPathEager::QGeoPathEager()
     self._noteCreation(QGeoPathEager, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN13QGeoPathEagerC1Ev'))
+        'QtPositioning', 'ritual_ZN13QGeoPathEagerC1Ev',
+    ))
 
   @overload(QList[QGeoCoordinate])
   @overload(QList[QGeoCoordinate], float)
@@ -178,7 +179,8 @@ class QGeoPathEager(QGeoPath):
     self._noteCreation(QGeoPathEager, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN13QGeoPathEagerC1ERK5QListI14QGeoCoordinateERKd',
-        self._valueOf(path), width))
+        self._valueOf(path), width,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoPathEager) -> None:
@@ -198,7 +200,8 @@ class QGeoPathEager(QGeoPath):
     #  QGeoPathEager::QGeoPathEager(const QGeoPathEager &other)
     self._noteCreation(QGeoPathEager, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN13QGeoPathEagerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QGeoPath)
   def __init__(self, other: QGeoPath) -> None:
@@ -218,7 +221,8 @@ class QGeoPathEager(QGeoPath):
     #  QGeoPathEager::QGeoPathEager(const QGeoPath &other)
     self._noteCreation(QGeoPathEager, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN13QGeoPathEagerC1ERK8QGeoPath',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QGeoShape)
   def __init__(self, other: QGeoShape) -> None:
@@ -238,7 +242,8 @@ class QGeoPathEager(QGeoPath):
     #  QGeoPathEager::QGeoPathEager(const QGeoShape &other)
     self._noteCreation(QGeoPathEager, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN13QGeoPathEagerC1ERK9QGeoShape',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

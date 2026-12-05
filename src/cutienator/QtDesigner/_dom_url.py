@@ -231,7 +231,8 @@ class DomUrl(CuteMixin, metaclass=MetaCute):
     """
     #  DomUrl::DomUrl()
     self._noteCreation(DomUrl, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN6DomUrlC1Ev'))
+        'QtDesigner', 'ritual_ZN6DomUrlC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

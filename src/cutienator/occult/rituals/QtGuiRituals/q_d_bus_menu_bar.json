@@ -51,6 +51,10 @@
       "nothing", "address", "unsigned long long"
     ],
     "ritual_get_12QDBusMenuBar12m_objectPath": ["text", "address"],
-    "ritual_set_12QDBusMenuBar12m_objectPath": ["nothing", "address", "text"]
+    "ritual_set_12QDBusMenuBar12m_objectPath": ["nothing", "address", "text"],
+    "ritual_get_12QDBusMenuBar11m_menuItems": ["address", "address"],
+    "ritual_set_12QDBusMenuBar11m_menuItems": [
+      "nothing", "address", "address"
+    ]
   }
 }

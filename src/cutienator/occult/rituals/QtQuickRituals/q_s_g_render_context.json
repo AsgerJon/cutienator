@@ -126,6 +126,26 @@
     "ritual_qset_at_QSGRenderContext_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QSGRenderContext_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QSGRenderContext_ptr": ["nothing", "address"],
+    "ritual_get_16QSGRenderContext10m_textures": ["address", "address"],
+    "ritual_set_16QSGRenderContext10m_textures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGRenderContext18m_texturesToDelete": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGRenderContext18m_texturesToDelete": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGRenderContext13m_glyphCaches": ["address", "address"],
+    "ritual_set_16QSGRenderContext13m_glyphCaches": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGRenderContext20m_fontEnginesToClean": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGRenderContext20m_fontEnginesToClean": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -275,3 +275,28 @@ void ritual_set_19QCanvasImageTracker23m_doingResourcesRemoval(
     bool value) {
   self->m_doingResourcesRemoval = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<qint64, QCanvasImage>
+//      QCanvasImageTracker::m_data
+extern "C" Q_DECL_EXPORT
+QHash<long long, QCanvasImage> *ritual_get_19QCanvasImageTracker6m_data(
+    QCanvasImageTracker *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QHash<qint64, QCanvasImage>
+//      QCanvasImageTracker::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasImageTracker6m_data(
+    QCanvasImageTracker *self,
+    const QHash<long long, QCanvasImage> *value) {
+  self->m_data = *value;
+}

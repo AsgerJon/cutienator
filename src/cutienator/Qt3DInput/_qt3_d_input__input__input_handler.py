@@ -1471,7 +1471,8 @@ class InputHandler(CuteMixin, metaclass=MetaCute):
     #      Qt3DInput::Input::InputHandler &other)
     self._noteCreation(InputHandler, lambda: Rituals.callFrom(
         'Qt3DInput', 'ritual_ZN9Qt3DInput5Input12InputHandlerC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

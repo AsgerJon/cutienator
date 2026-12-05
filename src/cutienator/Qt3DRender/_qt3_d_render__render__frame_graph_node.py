@@ -497,7 +497,8 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::FrameGraphNode::FrameGraphNode()
     self._noteCreation(FrameGraphNode, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14FrameGraphNodeC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render14FrameGraphNodeC1Ev',
+    ))
 
   @overload(FrameGraphNodeType)
   @overload(FrameGraphNodeType, Qt3DCore.QBackendNode.Mode)
@@ -529,7 +530,9 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
     self._noteCreation(FrameGraphNode, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render14FrameGraphNodeC1ENS1_18FrameGraphNod'
-        'eTypeEN8Qt3DCore12QBackendNode4ModeE', nodeType.value, mode.value))
+        'eTypeEN8Qt3DCore12QBackendNode4ModeE',
+        nodeType.value, mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -604,7 +607,7 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
 #  Qt3DRender::Render::FrameGraphNode, which 'QList[FrameGraphNode]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  Qt3DRender::Render::FrameGraphNode.
-QList.createKind(
+QList.createSpecialization(
     FrameGraphNode, 'address',
     make='ritual_list_make_Qt3DRender__Render__FrameGraphNode_ptr',
     add='ritual_list_add_Qt3DRender__Render__FrameGraphNode_ptr',

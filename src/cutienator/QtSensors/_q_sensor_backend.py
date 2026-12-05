@@ -130,7 +130,8 @@ class QSensorBackend(QObject):
     #  QString QSensorBackend::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensors', 'ritual_ZN14QSensorBackend2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +391,8 @@ class QSensorBackend(QObject):
     #  QSensorBackend::QSensorBackend(QSensor *sensor, QObject *parent)
     self._noteCreation(QSensorBackend, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN14QSensorBackendC1EP7QSensorP7QObject',
-        self._addressOf(sensor), self._addressOf(parent, 'QObject')))
+        self._addressOf(sensor), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

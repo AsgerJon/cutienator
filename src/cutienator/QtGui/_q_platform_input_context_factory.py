@@ -81,7 +81,8 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QPlatformInputContextFactory::keys()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN28QPlatformInputContextFactory4keysEv')
+        'QtGui', 'ritual_ZN28QPlatformInputContextFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -100,7 +101,8 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QPlatformInputContextFactory::requested()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN28QPlatformInputContextFactory9requestedEv')
+        'QtGui', 'ritual_ZN28QPlatformInputContextFactory9requestedEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -133,7 +135,8 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN28QPlatformInputContextFactory6createERK5QListI7QStringE',
-        CuteMixin._valueOf(keys))
+        CuteMixin._valueOf(keys),
+    )
     from . import QPlatformInputContext
     return QPlatformInputContext._cuteAt(address)
 
@@ -164,7 +167,8 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
     #      QString &key)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN28QPlatformInputContextFactory6createERK7QString',
-        key)
+        key,
+    )
     from . import QPlatformInputContext
     return QPlatformInputContext._cuteAt(address)
 
@@ -187,7 +191,8 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformInputContext *QPlatformInputContextFactory::create()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN28QPlatformInputContextFactory6createEv')
+        'QtGui', 'ritual_ZN28QPlatformInputContextFactory6createEv',
+    )
     from . import QPlatformInputContext
     return QPlatformInputContext._cuteAt(address)
 
@@ -257,7 +262,8 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
     #  QPlatformInputContextFactory::QPlatformInputContextFactory()
     self._noteCreation(
         QPlatformInputContextFactory, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN28QPlatformInputContextFactoryC1Ev'))
+            'QtGui', 'ritual_ZN28QPlatformInputContextFactoryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformInputContextFactory) -> None:
@@ -281,7 +287,8 @@ class QPlatformInputContextFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QPlatformInputContextFactory, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN28QPlatformInputContextFactoryC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,20 +18,22 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QHash, QMultiHash, QSharedData
 from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArrayView
+  from ..QtCore import QByteArray, QByteArrayView
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
 
 
@@ -51,34 +53,24 @@ class QGrpcCommonOptions(QSharedData):
   -----------
 
   Every function of Qt's QGrpcCommonOptions that has a ritual and that Python
-  can call so far, 9 names in all: 'deadlineTimeout', 'setDeadlineTimeout',
-  'containsMetadata', 'filterServerMetadata', 'setFilterServerMetadata',
-  'maximumReceiveMessageSize', 'setMaximumReceiveMessageSize',
-  'requestCompression', 'setRequestCompression'. It can be made from Python,
-  in 2 ways; see '__init__'. The data members of Qt's QGrpcCommonOptions that
-  Python can read are attributes, 4 in all: 'm_timeout',
-  'm_filterServerMetadata', 'm_maximumReceiveMessageSize',
-  'm_requestCompression'; see the section 'NAMESPACE'.
+  can call so far, 11 names in all: 'deadlineTimeout', 'setDeadlineTimeout',
+  'metadata', 'setMetadata', 'containsMetadata', 'filterServerMetadata',
+  'setFilterServerMetadata', 'maximumReceiveMessageSize',
+  'setMaximumReceiveMessageSize', 'requestCompression',
+  'setRequestCompression'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QGrpcCommonOptions that Python can
+  read are attributes, 6 in all: 'm_timeout', 'm_metadata',
+  'm_deprecatedMetadata', 'm_filterServerMetadata',
+  'm_maximumReceiveMessageSize', 'm_requestCompression'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGrpcCommonOptions::~QGrpcCommonOptions()': the destructor: Python
     removes its C++ QGrpcCommonOptions by it, and has no other use for it.
-  - Qt's 'const QHash<QByteArray, QByteArray> &QGrpcCommonOptions::metadata()
-    const': gives 'QHash<QByteArray, QByteArray>', which has no cute class
-    yet.
-  - Qt's 'void QGrpcCommonOptions::setMetadata(const QHash<QByteArray,
-    QByteArray> &md)': names 'QHash<QByteArray, QByteArray>', which has no
-    cute class yet.
   - Qt's 'void QGrpcCommonOptions::setMetadata(QHash<QByteArray, QByteArray>
     &&md)': takes a type Python has no way to hand over yet.
-  - Qt's 'const QMultiHash<QByteArray, QByteArray>
-    &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
-    'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-  - Qt's 'void QGrpcCommonOptions::setMetadata(const QMultiHash<QByteArray,
-    QByteArray> &md)': names 'QMultiHash<QByteArray, QByteArray>', which has
-    no cute class yet.
   - Qt's 'void QGrpcCommonOptions::setMetadata(QMultiHash<QByteArray,
     QByteArray> &&md)': takes a type Python has no way to hand over yet.
   - Qt's 'void QGrpcCommonOptions::addMetadata(QByteArray &&key, QByteArray
@@ -114,8 +106,8 @@ class QGrpcCommonOptions(QSharedData):
   - A function giving a QGrpcCommonOptions back gives a copy the ritual made
     for Python, in a new cute QGrpcCommonOptions.
   - Each name of Qt's QGrpcCommonOptions that has no cute function yet,
-    'addMetadata', 'metadata', 'setMetadata', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'addMetadata', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +138,8 @@ class QGrpcCommonOptions(QSharedData):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_timeout = Field()
+  m_metadata = Field()
+  m_deprecatedMetadata = Field()
   m_filterServerMetadata = Field()
   m_maximumReceiveMessageSize = Field()
   m_requestCompression = Field()
@@ -169,6 +163,38 @@ class QGrpcCommonOptions(QSharedData):
       return None
     found = ctypes.c_longlong.from_address(address).value
     return found
+
+  @m_metadata.GET
+  def _getM_metadata(self) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QGrpcCommonOptions::m_metadata' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGrpcCommonOptions. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMultiHash<QByteArray, QByteArray>
+    #      QGrpcCommonOptions::m_metadata
+    address = self.uglySide.call(
+        'ritual_get_18QGrpcCommonOptions10m_metadata',
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteInside(address, self)
+
+  @m_deprecatedMetadata.GET
+  def _getM_deprecatedMetadata(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Reads Qt's data member 'QHash<QByteArray, QByteArray>
+    QGrpcCommonOptions::m_deprecatedMetadata' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGrpcCommonOptions. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QByteArray, QByteArray>
+    #      QGrpcCommonOptions::m_deprecatedMetadata
+    address = self.uglySide.call(
+        'ritual_get_18QGrpcCommonOptions20m_deprecatedMetadata',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteInside(address, self)
 
   @m_filterServerMetadata.GET
   def _getM_filterServerMetadata(self) -> Optional[bool]:
@@ -245,6 +271,61 @@ class QGrpcCommonOptions(QSharedData):
       return None
     found = ctypes.c_longlong.from_address(address).value
     return found
+
+  @overload()
+  def metadata(self) -> QHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QHash<QByteArray, QByteArray>
+    &QGrpcCommonOptions::metadata() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpccommonoptions.html#metadata
+
+    Returns
+    -------
+
+    QHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QHash<QByteArray, QByteArray> &QGrpcCommonOptions::metadata()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNKR18QGrpcCommonOptions8metadataEv',
+    )
+    from ..QtCore import QByteArray
+    return QHash[QByteArray, QByteArray]._cuteOwning(address)
+
+  @overload(WAIT['QtGrpc.MultiValue_t'])
+  def metadata(
+      self,
+      a0: QtGrpc.MultiValue_t,
+  ) -> QMultiHash[QByteArray, QByteArray]:
+    """
+    Calls Qt's 'const QMultiHash<QByteArray, QByteArray>
+    &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgrpccommonoptions.html#metadata
+
+    Parameters
+    ----------
+
+    a0 : QtGrpc.MultiValue_t
+      Passed on as a value: Qt reads the C++ QtGrpc::MultiValue_t, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QMultiHash[QByteArray, QByteArray]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QMultiHash<QByteArray, QByteArray>
+    #      &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const
+    address = self.uglySide.call(
+        'ritual_ZNKR18QGrpcCommonOptions8metadataEN6QtGrpc12MultiValue_tE',
+        self._valueOf(a0),
+    )
+    from ..QtCore import QByteArray
+    return QMultiHash[QByteArray, QByteArray]._cuteOwning(address)
 
   @overload(QByteArrayView, QByteArrayView)
   def containsMetadata(
@@ -356,6 +437,51 @@ class QGrpcCommonOptions(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_metadata.SET
+  def _setM_metadata(
+      self,
+      value: QMultiHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMultiHash<QByteArray, QByteArray>
+    QGrpcCommonOptions::m_metadata'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QMultiHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QMultiHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_metadata', value, QMultiHash[QByteArray, QByteArray])
+    #  writes the data member QMultiHash<QByteArray, QByteArray>
+    #      QGrpcCommonOptions::m_metadata
+    self.uglySide.call(
+        'ritual_set_18QGrpcCommonOptions10m_metadata', self._valueOf(value),
+    )
+
+  @m_deprecatedMetadata.SET
+  def _setM_deprecatedMetadata(
+      self,
+      value: QHash[QByteArray, QByteArray],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QByteArray, QByteArray>
+    QGrpcCommonOptions::m_deprecatedMetadata'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[QByteArray, QByteArray](value)
+    if not isinstance(value, QHash[QByteArray, QByteArray]):
+      raise TypeException(
+          'm_deprecatedMetadata', value, QHash[QByteArray, QByteArray])
+    #  writes the data member QHash<QByteArray, QByteArray>
+    #      QGrpcCommonOptions::m_deprecatedMetadata
+    self.uglySide.call(
+        'ritual_set_18QGrpcCommonOptions20m_deprecatedMetadata',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setDeadlineTimeout(self, t: int) -> None:
     """
@@ -378,6 +504,56 @@ class QGrpcCommonOptions(QSharedData):
         'ritual_ZN18QGrpcCommonOptions18setDeadlineTimeoutENSt6chrono8durat'
         'ionIlSt5ratioILl1ELl1000EEEE',
         t,
+    )
+
+  @overload(QHash[QByteArray, QByteArray])
+  def setMetadata(self, md: QHash[QByteArray, QByteArray]) -> None:
+    """
+    Calls Qt's 'void QGrpcCommonOptions::setMetadata(const QHash<QByteArray,
+    QByteArray> &md)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccommonoptions.html#setMetadata
+
+    Parameters
+    ----------
+
+    md : QHash[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QGrpcCommonOptions::setMetadata(const QHash<QByteArray,
+    #      QByteArray> &md)
+    self.uglySide.call(
+        'ritual_ZN18QGrpcCommonOptions11setMetadataERK5QHashI10QByteArrayS1'
+        '_E',
+        self._valueOf(md),
+    )
+
+  @overload(QMultiHash[QByteArray, QByteArray])
+  def setMetadata(self, md: QMultiHash[QByteArray, QByteArray]) -> None:
+    """
+    Calls Qt's 'void QGrpcCommonOptions::setMetadata(const
+    QMultiHash<QByteArray, QByteArray> &md)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccommonoptions.html#setMetadata
+
+    Parameters
+    ----------
+
+    md : QMultiHash[QByteArray, QByteArray]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  void QGrpcCommonOptions::setMetadata(const QMultiHash<QByteArray,
+    #      QByteArray> &md)
+    self.uglySide.call(
+        'ritual_ZN18QGrpcCommonOptions11setMetadataERK10QMultiHashI10QByteA'
+        'rrayS1_E',
+        self._valueOf(md),
     )
 
   @overload(bool)
@@ -484,7 +660,8 @@ class QGrpcCommonOptions(QSharedData):
     """
     #  QGrpcCommonOptions::QGrpcCommonOptions()
     self._noteCreation(QGrpcCommonOptions, lambda: Rituals.callFrom(
-        'QtGrpc', 'ritual_ZN18QGrpcCommonOptionsC1Ev'))
+        'QtGrpc', 'ritual_ZN18QGrpcCommonOptionsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGrpcCommonOptions) -> None:
@@ -507,7 +684,8 @@ class QGrpcCommonOptions(QSharedData):
     #      &other)
     self._noteCreation(QGrpcCommonOptions, lambda: Rituals.callFrom(
         'QtGrpc', 'ritual_ZN18QGrpcCommonOptionsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,50 +717,3 @@ class QGrpcCommonOptions(QSharedData):
         "'QGrpcCommonOptions.addMetadata' has no cute function yet. Qt's "
         "'void QGrpcCommonOptions::addMetadata(QByteArray &&key, QByteArray "
         "&&value)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def metadata(*__, **_) -> Never:
-    """
-    - Qt's 'const QHash<QByteArray, QByteArray>
-      &QGrpcCommonOptions::metadata() const': gives 'QHash<QByteArray,
-      QByteArray>', which has no cute class yet.
-    - Qt's 'const QMultiHash<QByteArray, QByteArray>
-      &QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': gives
-      'QMultiHash<QByteArray, QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCommonOptions.metadata' has no cute function yet. Qt's "
-        "'const QHash<QByteArray, QByteArray> "
-        "&QGrpcCommonOptions::metadata() const': gives 'QHash<QByteArray, "
-        "QByteArray>', which has no cute class yet. Qt's 'const "
-        "QMultiHash<QByteArray, QByteArray> "
-        "&QGrpcCommonOptions::metadata(QtGrpc::MultiValue_t a0) const': "
-        "gives 'QMultiHash<QByteArray, QByteArray>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def setMetadata(*__, **_) -> Never:
-    """
-    - Qt's 'void QGrpcCommonOptions::setMetadata(const QHash<QByteArray,
-      QByteArray> &md)': names 'QHash<QByteArray, QByteArray>', which has no
-      cute class yet.
-    - Qt's 'void QGrpcCommonOptions::setMetadata(QHash<QByteArray,
-      QByteArray> &&md)': takes a type Python has no way to hand over yet.
-    - Qt's 'void QGrpcCommonOptions::setMetadata(const QMultiHash<QByteArray,
-      QByteArray> &md)': names 'QMultiHash<QByteArray, QByteArray>', which
-      has no cute class yet.
-    - Qt's 'void QGrpcCommonOptions::setMetadata(QMultiHash<QByteArray,
-      QByteArray> &&md)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QGrpcCommonOptions.setMetadata' has no cute function yet. Qt's "
-        "'void QGrpcCommonOptions::setMetadata(const QHash<QByteArray, "
-        "QByteArray> &md)': names 'QHash<QByteArray, QByteArray>', which "
-        "has no cute class yet. Qt's 'void "
-        "QGrpcCommonOptions::setMetadata(QHash<QByteArray, QByteArray> "
-        "&&md)': takes a type Python has no way to hand over yet. Qt's "
-        "'void QGrpcCommonOptions::setMetadata(const QMultiHash<QByteArray, "
-        "QByteArray> &md)': names 'QMultiHash<QByteArray, QByteArray>', "
-        "which has no cute class yet. Qt's 'void "
-        "QGrpcCommonOptions::setMetadata(QMultiHash<QByteArray, QByteArray> "
-        "&&md)': takes a type Python has no way to hand over yet.")

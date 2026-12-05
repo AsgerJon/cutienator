@@ -352,7 +352,8 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
           lambda: Rituals.callFrom(
               'Qt3DCore',
               'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRun'
-              'StatsC1Ev'))
+              'StatsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -384,7 +385,9 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
           lambda: Rituals.callFrom(
               'Qt3DCore',
               'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRun'
-              'StatsC1ERKS1_', self._valueOf(other)))
+              'StatsC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,7 +447,9 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     address = Rituals.callFrom(
         'Qt3DCore',
         'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate3getEPNS_25QSy'
-        'stemInformationServiceE', CuteMixin._addressOf(q))
+        'stemInformationServiceE',
+        CuteMixin._addressOf(q),
+    )
     return QSystemInformationServicePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -741,8 +746,9 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
         QSystemInformationServicePrivate, lambda: Rituals.callFrom(
             'Qt3DCore',
             'ritual_ZN8Qt3DCore32QSystemInformationServicePrivateC1EPNS_13Q'
-            'AspectEngineERK7QString', self._addressOf(aspectEngine),
-            description))
+            'AspectEngineERK7QString',
+            self._addressOf(aspectEngine), description,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,7 +135,8 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
     #  QString QQuickAnchorChanges::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickAnchorChanges2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,7 +336,8 @@ class QQuickAnchorChanges(QQuickStateOperation, QQuickStateActionEvent):
     #  QQuickAnchorChanges::QQuickAnchorChanges(QObject *parent)
     self._noteCreation(QQuickAnchorChanges, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickAnchorChangesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

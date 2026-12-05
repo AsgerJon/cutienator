@@ -120,7 +120,8 @@ class QQuickIconPrivate(QSharedData):
     return Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN17QQuickIconPrivate10isResolvedERK10QQuickIconi',
-        CuteMixin._valueOf(icon), resolveMask)
+        CuteMixin._valueOf(icon), resolveMask,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +378,8 @@ class QQuickIconPrivate(QSharedData):
     """
     #  QQuickIconPrivate::QQuickIconPrivate()
     self._noteCreation(QQuickIconPrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN17QQuickIconPrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN17QQuickIconPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickIconPrivate) -> None:
@@ -399,7 +401,8 @@ class QQuickIconPrivate(QSharedData):
     #  QQuickIconPrivate::QQuickIconPrivate(const QQuickIconPrivate &other)
     self._noteCreation(QQuickIconPrivate, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN17QQuickIconPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

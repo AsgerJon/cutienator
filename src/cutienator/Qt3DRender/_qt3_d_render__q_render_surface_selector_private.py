@@ -119,7 +119,9 @@ class QRenderSurfaceSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
     address = Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender29QRenderSurfaceSelectorPrivate4findEP7QObjec'
-        't', CuteMixin._addressOf(rootObject, 'QObject'))
+        't',
+        CuteMixin._addressOf(rootObject, 'QObject'),
+    )
     return Qt3DRender.QRenderSurfaceSelector._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -439,7 +441,8 @@ class QRenderSurfaceSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
     self._noteCreation(
         QRenderSurfaceSelectorPrivate, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender29QRenderSurfaceSelectorPrivateC1Ev'))
+            'ritual_ZN10Qt3DRender29QRenderSurfaceSelectorPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

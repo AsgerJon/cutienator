@@ -229,7 +229,8 @@ class DeferredQPropertyBinding(CuteMixin, metaclass=MetaCute):
     """
     #  DeferredQPropertyBinding::DeferredQPropertyBinding()
     self._noteCreation(DeferredQPropertyBinding, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN24DeferredQPropertyBindingC1Ev'))
+        'QtQml', 'ritual_ZN24DeferredQPropertyBindingC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DeferredQPropertyBinding) -> None:
@@ -252,7 +253,8 @@ class DeferredQPropertyBinding(CuteMixin, metaclass=MetaCute):
     #      DeferredQPropertyBinding &other)
     self._noteCreation(DeferredQPropertyBinding, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN24DeferredQPropertyBindingC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +281,7 @@ class DeferredQPropertyBinding(CuteMixin, metaclass=MetaCute):
 #  DeferredQPropertyBinding, which 'QList[DeferredQPropertyBinding]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  DeferredQPropertyBinding.
-QList.createKind(
+QList.createSpecialization(
     DeferredQPropertyBinding, 'value',
     make='ritual_list_make_DeferredQPropertyBinding',
     add='ritual_list_add_DeferredQPropertyBinding',

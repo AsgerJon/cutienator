@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -68,7 +70,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
   'isComponentComplete', 'borderWidth', 'refreshExpressions', 'setRootItem',
   'isValidWidth', 'isValidHeight', 'updateDirtyNode', 'activateDesignerMode',
   'disableComponentComplete', 'enableComponentComplete', 'polishItems'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQuickDesignerSupport that Python can read are attributes, 1 in all:
+  'm_itemTextureHash'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,7 +166,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport7isDirtyEP10QQuickItemNS_9DirtyTyp'
-        'eE', CuteMixin._addressOf(referencedItem), dirtyType.value)
+        'eE',
+        CuteMixin._addressOf(referencedItem), dirtyType.value,
+    )
 
   @staticmethod
   @overload(QQuickItem, DirtyType)
@@ -193,7 +199,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport8addDirtyEP10QQuickItemNS_9DirtyTy'
-        'peE', CuteMixin._addressOf(referencedItem), dirtyType.value)
+        'peE',
+        CuteMixin._addressOf(referencedItem), dirtyType.value,
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -217,7 +225,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport10resetDirtyEP10QQuickItem',
-        CuteMixin._addressOf(referencedItem))
+        CuteMixin._addressOf(referencedItem),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -248,7 +257,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport15windowTransformEP10QQuickItem',
-        CuteMixin._addressOf(referencedItem))
+        CuteMixin._addressOf(referencedItem),
+    )
     from ..QtGui import QTransform
     return QTransform._cuteOwning(address)
 
@@ -281,7 +291,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport15parentTransformEP10QQuickItem',
-        CuteMixin._addressOf(referencedItem))
+        CuteMixin._addressOf(referencedItem),
+    )
     from ..QtGui import QTransform
     return QTransform._cuteOwning(address)
 
@@ -317,7 +328,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport12isAnchoredToEP10QQuickItemS1_',
-        CuteMixin._addressOf(fromItem), CuteMixin._addressOf(toItem))
+        CuteMixin._addressOf(fromItem), CuteMixin._addressOf(toItem),
+    )
 
   @staticmethod
   @overload(QQuickItem, QQuickItem)
@@ -351,8 +363,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport21areChildrenAnchoredToEP10QQuickI'
-        'temS1_', CuteMixin._addressOf(fromItem),
-        CuteMixin._addressOf(toItem))
+        'temS1_',
+        CuteMixin._addressOf(fromItem), CuteMixin._addressOf(toItem),
+    )
 
   @staticmethod
   @overload(QQuickItem, str)
@@ -380,7 +393,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport9hasAnchorEP10QQuickItemRK7QString',
-        CuteMixin._addressOf(item), name)
+        CuteMixin._addressOf(item), name,
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -414,7 +428,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport20anchorFillTargetItemEP10QQuickIt'
-        'em', CuteMixin._addressOf(item))
+        'em',
+        CuteMixin._addressOf(item),
+    )
     from . import QQuickItem
     return QQuickItem._cuteAt(address)
 
@@ -450,7 +466,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport24anchorCenterInTargetItemEP10QQui'
-        'ckItem', CuteMixin._addressOf(item))
+        'ckItem',
+        CuteMixin._addressOf(item),
+    )
     from . import QQuickItem
     return QQuickItem._cuteAt(address)
 
@@ -480,7 +498,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport11resetAnchorEP10QQuickItemRK7QStr'
-        'ing', CuteMixin._addressOf(item), name)
+        'ing',
+        CuteMixin._addressOf(item), name,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -508,7 +528,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport46emitComponentCompleteSignalForAt'
-        'tachedPropertyEP7QObject', CuteMixin._addressOf(item, 'QObject'))
+        'tachedPropertyEP7QObject',
+        CuteMixin._addressOf(item, 'QObject'),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -539,7 +561,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport13statesForItemEP10QQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
     from ..QtCore import QObject
     return QList[QObject]._cuteOwning(address)
 
@@ -565,7 +588,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport19isComponentCompleteEP10QQuickIte'
-        'm', CuteMixin._addressOf(item))
+        'm',
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -588,7 +613,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport11borderWidthEP10QQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QQmlContext)
@@ -612,7 +638,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport18refreshExpressionsEP11QQmlContex'
-        't', CuteMixin._addressOf(context))
+        't',
+        CuteMixin._addressOf(context),
+    )
 
   @staticmethod
   @overload(QQuickView, QQuickItem)
@@ -646,7 +674,9 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport11setRootItemEP10QQuickViewP10QQui'
-        'ckItem', CuteMixin._addressOf(view), CuteMixin._addressOf(item))
+        'ckItem',
+        CuteMixin._addressOf(view), CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -669,7 +699,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport12isValidWidthEP10QQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -692,7 +723,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport13isValidHeightEP10QQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -716,7 +748,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport15updateDirtyNodeEP10QQuickItem',
-        CuteMixin._addressOf(item))
+        CuteMixin._addressOf(item),
+    )
 
   @staticmethod
   def activateDesignerMode() -> None:
@@ -729,7 +762,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupport::activateDesignerMode()
     Rituals.callFrom(
         'QtQuick',
-        'ritual_ZN21QQuickDesignerSupport20activateDesignerModeEv')
+        'ritual_ZN21QQuickDesignerSupport20activateDesignerModeEv',
+    )
 
   @staticmethod
   def disableComponentComplete() -> None:
@@ -742,7 +776,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupport::disableComponentComplete()
     Rituals.callFrom(
         'QtQuick',
-        'ritual_ZN21QQuickDesignerSupport24disableComponentCompleteEv')
+        'ritual_ZN21QQuickDesignerSupport24disableComponentCompleteEv',
+    )
 
   @staticmethod
   def enableComponentComplete() -> None:
@@ -755,7 +790,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     #  void QQuickDesignerSupport::enableComponentComplete()
     Rituals.callFrom(
         'QtQuick',
-        'ritual_ZN21QQuickDesignerSupport23enableComponentCompleteEv')
+        'ritual_ZN21QQuickDesignerSupport23enableComponentCompleteEv',
+    )
 
   @staticmethod
   @overload(QQuickWindow)
@@ -779,7 +815,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN21QQuickDesignerSupport11polishItemsEP12QQuickWindow',
-        CuteMixin._addressOf(window))
+        CuteMixin._addressOf(window),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -799,6 +836,12 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDesignerSupport, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_itemTextureHash = Field()
 
   #  Virtual Variables
 
@@ -806,9 +849,48 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_itemTextureHash.GET
+  def _getM_itemTextureHash(self) -> QHash[QQuickItem, QSGLayer]:
+    """
+    Reads Qt's data member 'QHash<QQuickItem *, QSGLayer *>
+    QQuickDesignerSupport::m_itemTextureHash' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickDesignerSupport. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QQuickItem *, QSGLayer *>
+    #      QQuickDesignerSupport::m_itemTextureHash
+    address = self.uglySide.call(
+        'ritual_get_21QQuickDesignerSupport17m_itemTextureHash',
+    )
+    from . import QSGLayer
+    return QHash[QQuickItem, QSGLayer]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemTextureHash.SET
+  def _setM_itemTextureHash(
+      self,
+      value: QHash[QQuickItem, QSGLayer],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickItem *, QSGLayer *>
+    QQuickDesignerSupport::m_itemTextureHash'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGLayer
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQuickItem, QSGLayer](value)
+    if not isinstance(value, QHash[QQuickItem, QSGLayer]):
+      raise TypeException(
+          'm_itemTextureHash', value, QHash[QQuickItem, QSGLayer])
+    #  writes the data member QHash<QQuickItem *, QSGLayer *>
+    #      QQuickDesignerSupport::m_itemTextureHash
+    self.uglySide.call(
+        'ritual_set_21QQuickDesignerSupport17m_itemTextureHash',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -846,7 +928,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickDesignerSupport::QQuickDesignerSupport()
     self._noteCreation(QQuickDesignerSupport, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN21QQuickDesignerSupportC1Ev'))
+        'QtQuick', 'ritual_ZN21QQuickDesignerSupportC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickDesignerSupport) -> None:
@@ -869,7 +952,8 @@ class QQuickDesignerSupport(CuteMixin, metaclass=MetaCute):
     #      QQuickDesignerSupport &other)
     self._noteCreation(QQuickDesignerSupport, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickDesignerSupportC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

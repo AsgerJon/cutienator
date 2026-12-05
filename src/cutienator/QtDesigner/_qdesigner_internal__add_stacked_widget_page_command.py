@@ -164,7 +164,9 @@ class AddStackedWidgetPageCommand(qdesigner_internal.StackedWidgetCommand):
     self._noteCreation(AddStackedWidgetPageCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal27AddStackedWidgetPageCommandC1EP28QD'
-        'esignerFormWindowInterface', self._addressOf(formWindow)))
+        'esignerFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

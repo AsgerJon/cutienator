@@ -719,7 +719,8 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QTextureImageData::QTextureImageData()
     self._noteCreation(QTextureImageData, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender17QTextureImageDataC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender17QTextureImageDataC1Ev',
+    ))
 
   @overload(WAIT['Qt3DRender.QTextureImageDataPrivate'])
   def __init__(self, dd: Qt3DRender.QTextureImageDataPrivate) -> None:
@@ -743,7 +744,9 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextureImageData, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender17QTextureImageDataC1ERNS_24QTextureImageData'
-        'PrivateE', self._addressOf(dd)))
+        'PrivateE',
+        self._addressOf(dd),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextureImageData) -> None:
@@ -766,7 +769,8 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::QTextureImageData &other)
     self._noteCreation(QTextureImageData, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender17QTextureImageDataC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

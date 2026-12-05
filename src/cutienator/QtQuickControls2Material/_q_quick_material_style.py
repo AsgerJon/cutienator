@@ -282,8 +282,9 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     #  QString QQuickMaterialStyle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Material',
-        'ritual_ZN19QQuickMaterialStyle2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'ritual_ZN19QQuickMaterialStyle2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -317,7 +318,8 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuickControls2Material',
         'ritual_ZN19QQuickMaterialStyle21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     return QQuickMaterialStyle._cuteAt(address)
 
   @staticmethod
@@ -331,7 +333,8 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     #  void QQuickMaterialStyle::initGlobals()
     Rituals.callFrom(
         'QtQuickControls2Material',
-        'ritual_ZN19QQuickMaterialStyle11initGlobalsEv')
+        'ritual_ZN19QQuickMaterialStyle11initGlobalsEv',
+    )
 
   @staticmethod
   def variant() -> Variant:
@@ -350,7 +353,8 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     #  Variant QQuickMaterialStyle::variant()
     return QQuickMaterialStyle.Variant(Rituals.callFrom(
         'QtQuickControls2Material',
-        'ritual_ZN19QQuickMaterialStyle7variantEv'))
+        'ritual_ZN19QQuickMaterialStyle7variantEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2593,7 +2597,8 @@ class QQuickMaterialStyle(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickMaterialStyle, lambda: Rituals.callFrom(
         'QtQuickControls2Material',
         'ritual_ZN19QQuickMaterialStyleC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

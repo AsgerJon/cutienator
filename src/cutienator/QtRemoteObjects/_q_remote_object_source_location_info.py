@@ -268,7 +268,8 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QRemoteObjectSourceLocationInfo, lambda: Rituals.callFrom(
             'QtRemoteObjects',
-            'ritual_ZN31QRemoteObjectSourceLocationInfoC1Ev'))
+            'ritual_ZN31QRemoteObjectSourceLocationInfoC1Ev',
+        ))
 
   @overload(str, QUrl)
   def __init__(self, typeName_: str, hostUrl_: QUrl) -> None:
@@ -296,7 +297,8 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
         QRemoteObjectSourceLocationInfo, lambda: Rituals.callFrom(
             'QtRemoteObjects',
             'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERK7QStringRK4QUrl',
-            typeName_, self._valueOf(hostUrl_)))
+            typeName_, self._valueOf(hostUrl_),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QRemoteObjectSourceLocationInfo) -> None:
@@ -322,7 +324,8 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
         QRemoteObjectSourceLocationInfo, lambda: Rituals.callFrom(
             'QtRemoteObjects',
             'ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,11 +348,10 @@ class QRemoteObjectSourceLocationInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 
-#  Qt's 'QHash<QString, QRemoteObjectSourceLocationInfo>': the QHash from
-#  text to QRemoteObjectSourceLocationInfo, which 'QHash[str,
+#  Qt's 'QHash<QString, QRemoteObjectSourceLocationInfo>', which 'QHash[str,
 #  QRemoteObjectSourceLocationInfo]' gives. It is completed here, in the file
-#  of the class of its values. Qt has a name of its own for it.
-QRemoteObjectSourceLocations = QHash.createKind(
+#  of the class whose rituals it has. Qt has a name of its own for it.
+QRemoteObjectSourceLocations = QHash.createSpecialization(
     str, QRemoteObjectSourceLocationInfo, 'value',
     name='QRemoteObjectSourceLocations',
     make='ritual_map_make_QHash_QString_QRemoteObjectSourceLocationInfo',

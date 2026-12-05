@@ -35,6 +35,9 @@
     ],
     "ritual_set_32QSGSoftwareRenderableNodeUpdater9NodeState6parent": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN32QSGSoftwareRenderableNodeUpdater9NodeStateD1Ev": [
+      "nothing", "address"
     ]
   }
 }

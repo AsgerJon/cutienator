@@ -18,6 +18,10 @@
     "ritual_get_19QButtonGroupPrivate9exclusive": ["bool", "address"],
     "ritual_set_19QButtonGroupPrivate9exclusive": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19QButtonGroupPrivate7mapping": ["address", "address"],
+    "ritual_set_19QButtonGroupPrivate7mapping": [
+      "nothing", "address", "address"
     ]
   }
 }

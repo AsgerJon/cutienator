@@ -274,7 +274,9 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
       self._noteCreation(FrustumCullingJob.Plane, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneC1ERK9QVect'
-          'or4D', self._valueOf(planeEquation)))
+          'or4D',
+          self._valueOf(planeEquation),
+      ))
 
     @overload(THIS)
     def __init__(self, other: FrustumCullingJob.Plane) -> None:
@@ -300,7 +302,8 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
       self._noteCreation(FrustumCullingJob.Plane, lambda: Rituals.callFrom(
           'Qt3DRender',
           'ritual_ZN10Qt3DRender6Render17FrustumCullingJob5PlaneC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,7 +646,8 @@ class FrustumCullingJob(Qt3DCore.QAspectJob):
     """
     #  Qt3DRender::Render::FrustumCullingJob::FrustumCullingJob()
     self._noteCreation(FrustumCullingJob, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17FrustumCullingJobC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render17FrustumCullingJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

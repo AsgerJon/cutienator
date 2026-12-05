@@ -260,7 +260,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType18inlineComponentUrlERK4QUrlRK7QString',
-        CuteMixin._valueOf(baseUrl), name)
+        CuteMixin._valueOf(baseUrl), name,
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -285,7 +286,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlMetaType::equalBaseUrls(const QUrl &aUrl, const QUrl &bUrl)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType13equalBaseUrlsERK4QUrlS2_',
-        CuteMixin._valueOf(aUrl), CuteMixin._valueOf(bUrl))
+        CuteMixin._valueOf(aUrl), CuteMixin._valueOf(bUrl),
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -311,7 +313,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QUrl QQmlMetaType::normalizedUrl(const QUrl &unNormalizedUrl)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType13normalizedUrlERK4QUrl',
-        CuteMixin._valueOf(unNormalizedUrl))
+        CuteMixin._valueOf(unNormalizedUrl),
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -342,7 +345,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType12registerTypeERKN11QQmlPrivate12RegisterTy'
-        'peE', CuteMixin._valueOf(type))
+        'peE',
+        CuteMixin._valueOf(type),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -374,7 +379,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType17registerInterfaceERKN11QQmlPrivate17Regis'
-        'terInterfaceE', CuteMixin._valueOf(type))
+        'terInterfaceE',
+        CuteMixin._valueOf(type),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -408,7 +415,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType21registerCompositeTypeERKN11QQmlPrivate21R'
-        'egisterCompositeTypeE', CuteMixin._valueOf(type))
+        'egisterCompositeTypeE',
+        CuteMixin._valueOf(type),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -474,7 +483,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlMetaType19registerPluginTypesEP7QObjectRK7QStringS4'
         '_S4_13QTypeRevisionP5QListI9QQmlErrorE',
         CuteMixin._addressOf(instance, 'QObject'), basePath, uri,
-        typeNamespace, CuteMixin._valueOf(version), errors))
+        typeNamespace, CuteMixin._valueOf(version), errors,
+    ))
 
   @staticmethod
   @overload(QUrl, QHashedStringRef, CompositeTypeLookupMode, int)
@@ -539,7 +549,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlMetaType10typeForUrlERK4QUrlRK16QHashedStringRefNS_'
         '23CompositeTypeLookupModeEP5QListI9QQmlErrorE13QTypeRevision',
         CuteMixin._valueOf(url), CuteMixin._valueOf(typeName), mode.value,
-        errors, CuteMixin._valueOf(version))
+        errors, CuteMixin._valueOf(version),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -572,7 +583,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType42findOrCreateSpeculativeInlineComponentTyp'
-        'eERK4QUrl', CuteMixin._valueOf(url))
+        'eERK4QUrl',
+        CuteMixin._valueOf(url),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -612,7 +625,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType42findOrCreateSpeculativeInlineComponentTyp'
-        'eERK8QQmlTypeRK7QString', CuteMixin._valueOf(outerType), name)
+        'eERK8QQmlTypeRK7QString',
+        CuteMixin._valueOf(outerType), name,
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -632,7 +647,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlMetaType::unregisterType(int type)
     Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaType14unregisterTypeEi', type)
+        'QtQml', 'ritual_ZN12QQmlMetaType14unregisterTypeEi', type,
+    )
 
   @staticmethod
   @overload(QMetaObject, QQmlTypePrivate)
@@ -668,7 +684,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlMetaType25registerMetaObjectForTypeEPK11QMetaObject'
         'PK15QQmlTypePrivate',
         CuteMixin._addressOf(metaobject, 'QMetaObject'),
-        CuteMixin._addressOf(type))
+        CuteMixin._addressOf(type),
+    )
 
   @staticmethod
   @overload(str, QTypeRevision)
@@ -695,7 +712,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType14registerModuleEPKc13QTypeRevision',
-        CuteMixin._bytesOf(uri), CuteMixin._valueOf(version))
+        CuteMixin._bytesOf(uri), CuteMixin._valueOf(version),
+    )
 
   @staticmethod
   @overload(str, QTypeRevision)
@@ -729,7 +747,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType13protectModuleERK7QString13QTypeRevisionb',
-        uri, CuteMixin._valueOf(version), weakProtectAllVersions)
+        uri, CuteMixin._valueOf(version), weakProtectAllVersions,
+    )
 
   @staticmethod
   @overload(str, QTypeRevision, QQmlDirParser.Import)
@@ -764,8 +783,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType20registerModuleImportERK7QString13QTypeRev'
-        'isionRKN13QQmlDirParser6ImportE', uri, CuteMixin._valueOf(version),
-        CuteMixin._valueOf(import_))
+        'isionRKN13QQmlDirParser6ImportE',
+        uri, CuteMixin._valueOf(version), CuteMixin._valueOf(import_),
+    )
 
   @staticmethod
   @overload(str, QTypeRevision, QQmlDirParser.Import)
@@ -800,8 +820,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType22unregisterModuleImportERK7QString13QTypeR'
-        'evisionRKN13QQmlDirParser6ImportE', uri,
-        CuteMixin._valueOf(version), CuteMixin._valueOf(import_))
+        'evisionRKN13QQmlDirParser6ImportE',
+        uri, CuteMixin._valueOf(version), CuteMixin._valueOf(import_),
+    )
 
   @staticmethod
   @overload(str, QTypeRevision)
@@ -836,7 +857,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType13moduleImportsERK7QString13QTypeRevision',
-        uri, CuteMixin._valueOf(version))
+        uri, CuteMixin._valueOf(version),
+    )
     return QList[QQmlDirParser.Import]._cuteOwning(address)
 
   @staticmethod
@@ -873,7 +895,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType6typeIdEPKc13QTypeRevisionS1_',
         CuteMixin._bytesOf(uri), CuteMixin._valueOf(version),
-        CuteMixin._bytesOf(qmlName))
+        CuteMixin._bytesOf(qmlName),
+    )
 
   @staticmethod
   @overload(QQmlType)
@@ -896,7 +919,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType23registerUndeletableTypeERK8QQmlType',
-        CuteMixin._valueOf(dtype))
+        CuteMixin._valueOf(dtype),
+    )
 
   @staticmethod
   def qmlTypeNames() -> QStringList:
@@ -913,7 +937,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QString> QQmlMetaType::qmlTypeNames()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaType12qmlTypeNamesEv')
+        'QtQml', 'ritual_ZN12QQmlMetaType12qmlTypeNamesEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -950,7 +975,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QQmlType> QQmlMetaType::qmlSingletonTypes()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaType17qmlSingletonTypesEv')
+        'QtQml', 'ritual_ZN12QQmlMetaType17qmlSingletonTypesEv',
+    )
     from . import QQmlType
     return QList[QQmlType]._cuteOwning(address)
 
@@ -969,7 +995,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QQmlType> QQmlMetaType::qmlAllTypes()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaType11qmlAllTypesEv')
+        'QtQml', 'ritual_ZN12QQmlMetaType11qmlAllTypesEv',
+    )
     from . import QQmlType
     return QList[QQmlType]._cuteOwning(address)
 
@@ -1002,7 +1029,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #      QTypeRevision version)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType7qmlTypeERK7QString13QTypeRevision',
-        qualifiedName, CuteMixin._valueOf(version))
+        qualifiedName, CuteMixin._valueOf(version),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1045,8 +1073,10 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType7qmlTypeERK16QHashedStringRefS2_13QTypeRevi'
-        'sion', CuteMixin._valueOf(name), CuteMixin._valueOf(module),
-        CuteMixin._valueOf(version))
+        'sion',
+        CuteMixin._valueOf(name), CuteMixin._valueOf(module),
+        CuteMixin._valueOf(version),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1075,7 +1105,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlType QQmlMetaType::qmlType(const QMetaObject *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType7qmlTypeEPK11QMetaObject',
-        CuteMixin._addressOf(a0, 'QMetaObject'))
+        CuteMixin._addressOf(a0, 'QMetaObject'),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1119,8 +1150,10 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType7qmlTypeEPK11QMetaObjectRK16QHashedStringRe'
-        'f13QTypeRevision', CuteMixin._addressOf(metaObject, 'QMetaObject'),
-        CuteMixin._valueOf(module), CuteMixin._valueOf(version))
+        'f13QTypeRevision',
+        CuteMixin._addressOf(metaObject, 'QMetaObject'),
+        CuteMixin._valueOf(module), CuteMixin._valueOf(version),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1148,7 +1181,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlType QQmlMetaType::qmlType(QMetaType metaType)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType7qmlTypeE9QMetaType',
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1175,7 +1209,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlType QQmlMetaType::qmlType(const QUrl &unNormalizedUrl)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType7qmlTypeERK4QUrl',
-        CuteMixin._valueOf(unNormalizedUrl))
+        CuteMixin._valueOf(unNormalizedUrl),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1201,7 +1236,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlType QQmlMetaType::qmlTypeById(int qmlTypeId)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaType11qmlTypeByIdEi', qmlTypeId)
+        'QtQml', 'ritual_ZN12QQmlMetaType11qmlTypeByIdEi', qmlTypeId,
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1238,7 +1274,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN12QQmlMetaType35firstQmlTypeForAttachmentMetaObjectEPK11Q'
         'MetaObject',
-        CuteMixin._addressOf(attachmentMetaObject, 'QMetaObject'))
+        CuteMixin._addressOf(attachmentMetaObject, 'QMetaObject'),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1266,7 +1303,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlType QQmlMetaType::qmlListType(QMetaType metaType)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType11qmlListTypeE9QMetaType',
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -1312,7 +1350,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType13propertyCacheEP7QObject13QTypeRevision',
-        CuteMixin._addressOf(object, 'QObject'), CuteMixin._valueOf(version))
+        CuteMixin._addressOf(object, 'QObject'), CuteMixin._valueOf(version),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   @staticmethod
@@ -1355,8 +1394,10 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType13propertyCacheEPK11QMetaObject13QTypeRevis'
-        'ion', CuteMixin._addressOf(metaObject, 'QMetaObject'),
-        CuteMixin._valueOf(version))
+        'ion',
+        CuteMixin._addressOf(metaObject, 'QMetaObject'),
+        CuteMixin._valueOf(version),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   @staticmethod
@@ -1394,7 +1435,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType13propertyCacheERK8QQmlType13QTypeRevision',
-        CuteMixin._valueOf(type), CuteMixin._valueOf(version))
+        CuteMixin._valueOf(type), CuteMixin._valueOf(version),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   @staticmethod
@@ -1423,7 +1465,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlMetaObject QQmlMetaType::rawMetaObjectForType(QMetaType metaType)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType20rawMetaObjectForTypeE9QMetaType',
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     from . import QQmlMetaObject
     return QQmlMetaObject._cuteOwning(address)
 
@@ -1453,7 +1496,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlMetaObject QQmlMetaType::metaObjectForType(QMetaType metaType)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType17metaObjectForTypeE9QMetaType',
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     from . import QQmlMetaObject
     return QQmlMetaObject._cuteOwning(address)
 
@@ -1487,7 +1531,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #      QQmlMetaType::propertyCacheForType(QMetaType metaType)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType20propertyCacheForTypeE9QMetaType',
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   @staticmethod
@@ -1521,7 +1566,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType23rawPropertyCacheForTypeE9QMetaType',
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   @staticmethod
@@ -1562,8 +1608,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType23rawPropertyCacheForTypeE9QMetaType13QType'
-        'Revision', CuteMixin._valueOf(metaType),
-        CuteMixin._valueOf(version))
+        'Revision',
+        CuteMixin._valueOf(metaType), CuteMixin._valueOf(version),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   @staticmethod
@@ -1590,7 +1637,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlMetaType::canConvert(QObject *o, QMetaType metaType)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType10canConvertEP7QObject9QMetaType',
-        CuteMixin._addressOf(o, 'QObject'), CuteMixin._valueOf(metaType))
+        CuteMixin._addressOf(o, 'QObject'), CuteMixin._valueOf(metaType),
+    )
 
   @staticmethod
   @overload(QQmlPropertyCache.ConstPtr, QMetaType)
@@ -1620,8 +1668,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType10canConvertERKN17QQmlPropertyCache8ConstPt'
-        'rE9QMetaType', CuteMixin._valueOf(from_),
-        CuteMixin._valueOf(metaType))
+        'rE9QMetaType',
+        CuteMixin._valueOf(from_), CuteMixin._valueOf(metaType),
+    )
 
   @staticmethod
   def freeUnusedTypesAndCaches() -> None:
@@ -1633,7 +1682,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlMetaType::freeUnusedTypesAndCaches()
     Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaType24freeUnusedTypesAndCachesEv')
+        'QtQml', 'ritual_ZN12QQmlMetaType24freeUnusedTypesAndCachesEv',
+    )
 
   @staticmethod
   @overload(QMetaObject)
@@ -1661,7 +1711,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QMetaProperty QQmlMetaType::defaultProperty(const QMetaObject *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType15defaultPropertyEPK11QMetaObject',
-        CuteMixin._addressOf(a0, 'QMetaObject'))
+        CuteMixin._addressOf(a0, 'QMetaObject'),
+    )
     from ..QtCore import QMetaProperty
     return QMetaProperty._cuteOwning(address)
 
@@ -1689,7 +1740,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QMetaProperty QQmlMetaType::defaultProperty(QObject *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType15defaultPropertyEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'))
+        CuteMixin._addressOf(a0, 'QObject'),
+    )
     from ..QtCore import QMetaProperty
     return QMetaProperty._cuteOwning(address)
 
@@ -1719,7 +1771,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QMetaMethod QQmlMetaType::defaultMethod(const QMetaObject *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType13defaultMethodEPK11QMetaObject',
-        CuteMixin._addressOf(a0, 'QMetaObject'))
+        CuteMixin._addressOf(a0, 'QMetaObject'),
+    )
     from ..QtCore import QMetaMethod
     return QMetaMethod._cuteOwning(address)
 
@@ -1747,7 +1800,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QMetaMethod QQmlMetaType::defaultMethod(QObject *a0)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType13defaultMethodEP7QObject',
-        CuteMixin._addressOf(a0, 'QObject'))
+        CuteMixin._addressOf(a0, 'QObject'),
+    )
     from ..QtCore import QMetaMethod
     return QMetaMethod._cuteOwning(address)
 
@@ -1778,7 +1832,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     ok = ctypes.c_bool()
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType9toQObjectERK8QVariantPb',
-        CuteMixin._valueOf(v), ctypes.addressof(ok))
+        CuteMixin._valueOf(v), ctypes.addressof(ok),
+    )
     from ..QtCore import QObject
     given = QObject._cuteAt(address)
     return given, ok.value
@@ -1807,7 +1862,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QMetaType QQmlMetaType::listValueType(QMetaType type)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType13listValueTypeE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
     from ..QtCore import QMetaType
     return QMetaType._cuteOwning(address)
 
@@ -1852,8 +1908,10 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType22attachedPropertiesFuncEP14QQmlTypeLoaderP'
-        'K11QMetaObject', CuteMixin._addressOf(typeLoader),
-        CuteMixin._addressOf(mo, 'QMetaObject'))
+        'K11QMetaObject',
+        CuteMixin._addressOf(typeLoader), CuteMixin._addressOf(mo,
+        'QMetaObject'),
+    )
 
   @staticmethod
   @overload(QMetaType)
@@ -1873,7 +1931,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlMetaType::isInterface(QMetaType type)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType11isInterfaceE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
 
   @staticmethod
   @overload(QMetaType)
@@ -1899,7 +1958,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  const char *QQmlMetaType::interfaceIId(QMetaType type)
     chars = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType12interfaceIIdE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -1920,7 +1980,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlMetaType::isList(QMetaType type)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType6isListE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
 
   @staticmethod
   @overload(str)
@@ -1947,7 +2008,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QTypeRevision QQmlMetaType::latestModuleVersion(const QString &uri)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType19latestModuleVersionERK7QString',
-        uri)
+        uri,
+    )
     from ..QtCore import QTypeRevision
     return QTypeRevision._cuteOwning(address)
 
@@ -1976,7 +2038,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType22isStronglyLockedModuleERK7QString13QTypeR'
-        'evision', uri, CuteMixin._valueOf(version))
+        'evision',
+        uri, CuteMixin._valueOf(version),
+    )
 
   @staticmethod
   @overload(str, QTypeRevision)
@@ -2012,7 +2076,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType21matchingModuleVersionERK7QString13QTypeRe'
-        'vision', module, CuteMixin._valueOf(version))
+        'vision',
+        module, CuteMixin._valueOf(version),
+    )
     from ..QtCore import QTypeRevision
     return QTypeRevision._cuteOwning(address)
 
@@ -2049,8 +2115,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #      QTypeRevision version)
     address = Rituals.callFrom(
         'QtQml',
-        'ritual_ZN12QQmlMetaType10typeModuleERK7QString13QTypeRevision', uri,
-        CuteMixin._valueOf(version))
+        'ritual_ZN12QQmlMetaType10typeModuleERK7QString13QTypeRevision',
+        uri, CuteMixin._valueOf(version),
+    )
     from . import QQmlTypeModule
     return QQmlTypeModule._cuteAt(address)
 
@@ -2097,8 +2164,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType25findCachedCompilationUnitERK4QUrlNS_9Cach'
-        'eModeEPNS_21CachedUnitLookupErrorE', CuteMixin._valueOf(uri),
-        mode.value, status)
+        'eModeEPNS_21CachedUnitLookupErrorE',
+        CuteMixin._valueOf(uri), mode.value, status,
+    )
     return QQmlPrivate.CachedQmlUnit._cuteAt(address)
 
   @staticmethod
@@ -2126,7 +2194,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType31prependCachedUnitLookupFunctionEPFPKN11QQ'
-        'mlPrivate13CachedQmlUnitERK4QUrlE', handler)
+        'mlPrivate13CachedQmlUnitERK4QUrlE',
+        handler,
+    )
 
   @staticmethod
   @overload(int)
@@ -2153,7 +2223,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType30removeCachedUnitLookupFunctionEPFPKN11QQm'
-        'lPrivate13CachedQmlUnitERK4QUrlE', handler)
+        'lPrivate13CachedQmlUnitERK4QUrlE',
+        handler,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -2180,7 +2252,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QString QQmlMetaType::prettyTypeName(const QObject *object)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType14prettyTypeNameEPK7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(QSet[QUrl], QQmlTypePrivate)
@@ -2218,8 +2291,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType26removeFromInlineComponentsER4QSetI4QUrlEP'
-        'K15QQmlTypePrivate', CuteMixin._valueOf(container),
-        CuteMixin._addressOf(reference))
+        'K15QQmlTypePrivate',
+        CuteMixin._valueOf(container), CuteMixin._addressOf(reference),
+    )
     return container
 
   @staticmethod
@@ -2244,7 +2318,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  void QQmlMetaType::registerTypeAlias(int typeId, const QString &name)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType17registerTypeAliasEiRK7QString',
-        typeId, name)
+        typeId, name,
+    )
 
   @staticmethod
   @overload(WAIT['QQmlPrivate.RegisterAutoParent'])
@@ -2270,7 +2345,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType26registerAutoParentFunctionERKN11QQmlPriva'
-        'te18RegisterAutoParentE', CuteMixin._valueOf(autoparent))
+        'te18RegisterAutoParentE',
+        CuteMixin._valueOf(autoparent),
+    )
 
   @staticmethod
   @overload(WAIT['QQmlPrivate.RegisterSequentialContainer'])
@@ -2303,7 +2380,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'QtQml',
         'ritual_ZN12QQmlMetaType27registerSequentialContainerERKN11QQmlPriv'
         'ate27RegisterSequentialContainerE',
-        CuteMixin._valueOf(sequenceRegistration))
+        CuteMixin._valueOf(sequenceRegistration),
+    )
     from . import QQmlType
     return QQmlType._cuteOwning(address)
 
@@ -2325,7 +2403,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  void QQmlMetaType::unregisterSequentialContainer(int id)
     Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType29unregisterSequentialContainerEi',
-        id)
+        id,
+    )
 
   @staticmethod
   @overload(WAIT['QQmlPrivate.RegisterQmlUnitCacheHook'])
@@ -2351,7 +2430,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType21registerUnitCacheHookERKN11QQmlPrivate24R'
-        'egisterQmlUnitCacheHookE', CuteMixin._valueOf(hookRegistration))
+        'egisterQmlUnitCacheHookE',
+        CuteMixin._valueOf(hookRegistration),
+    )
 
   @staticmethod
   def clearTypeRegistrations() -> None:
@@ -2363,7 +2444,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  void QQmlMetaType::clearTypeRegistrations()
     Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaType22clearTypeRegistrationsEv')
+        'QtQml', 'ritual_ZN12QQmlMetaType22clearTypeRegistrationsEv',
+    )
 
   @staticmethod
   @overload(QMetaObject, QMetaObject, QMetaObject)
@@ -2414,7 +2496,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN12QQmlMetaType9proxyDataEPK11QMetaObjectS2_PS0_',
         CuteMixin._addressOf(mo, 'QMetaObject'),
         CuteMixin._addressOf(baseMetaObject, 'QMetaObject'),
-        CuteMixin._addressOf(lastMetaObject, 'QMetaObject'))
+        CuteMixin._addressOf(lastMetaObject, 'QMetaObject'),
+    )
     return QList[QQmlProxyMetaObject.ProxyData]._cuteOwning(address)
 
   @staticmethod
@@ -2476,10 +2559,11 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType5cloneER18QMetaObjectBuilderPK11QMetaObject'
-        'S4_S4_NS_11ClonePolicyE', CuteMixin._addressOf(builder),
-        CuteMixin._addressOf(mo, 'QMetaObject'),
-        CuteMixin._addressOf(ignoreStart, 'QMetaObject'),
-        CuteMixin._addressOf(ignoreEnd, 'QMetaObject'), policy.value)
+        'S4_S4_NS_11ClonePolicyE',
+        CuteMixin._addressOf(builder), CuteMixin._addressOf(mo,
+        'QMetaObject'), CuteMixin._addressOf(ignoreStart, 'QMetaObject'),
+        CuteMixin._addressOf(ignoreEnd, 'QMetaObject'), policy.value,
+    )
 
   @staticmethod
   @overload(str, int)
@@ -2510,7 +2594,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType27qmlInsertModuleRegistrationERK7QStringPFv'
-        'vE', uri, registerFunction)
+        'vE',
+        uri, registerFunction,
+    )
 
   @staticmethod
   @overload(str)
@@ -2532,7 +2618,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType27qmlRemoveModuleRegistrationERK7QString',
-        uri)
+        uri,
+    )
 
   @staticmethod
   @overload(str)
@@ -2553,7 +2640,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlMetaType::qmlRegisterModuleTypes(const QString &uri)
     return Rituals.callFrom(
         'QtQml',
-        'ritual_ZN12QQmlMetaType22qmlRegisterModuleTypesERK7QString', uri)
+        'ritual_ZN12QQmlMetaType22qmlRegisterModuleTypesERK7QString',
+        uri,
+    )
 
   @staticmethod
   @overload(QMetaType)
@@ -2573,7 +2662,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  bool QQmlMetaType::isValueType(QMetaType type)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType11isValueTypeE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
 
   @staticmethod
   @overload(QMetaType)
@@ -2600,7 +2690,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     #  QQmlValueType *QQmlMetaType::valueType(QMetaType metaType)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlMetaType9valueTypeE9QMetaType',
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     from . import QQmlValueType
     return QQmlValueType._cuteAt(address)
 
@@ -2633,7 +2724,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType22metaObjectForValueTypeE9QMetaType',
-        CuteMixin._valueOf(type))
+        CuteMixin._valueOf(type),
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -2668,7 +2760,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN12QQmlMetaType33findPropertyCacheInCompositeTypesE9QMetaT'
-        'ype', CuteMixin._valueOf(t))
+        'ype',
+        CuteMixin._valueOf(t),
+    )
     return QQmlPropertyCache.ConstPtr._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2732,7 +2826,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaType::QQmlMetaType()
     self._noteCreation(QQmlMetaType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaTypeC1Ev'))
+        'QtQml', 'ritual_ZN12QQmlMetaTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlMetaType) -> None:
@@ -2751,7 +2846,8 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaType::QQmlMetaType(const QQmlMetaType &other)
     self._noteCreation(QQmlMetaType, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN12QQmlMetaTypeC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN12QQmlMetaTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -224,7 +224,9 @@ class MoveStackedWidgetCommand(qdesigner_internal.StackedWidgetCommand):
     self._noteCreation(MoveStackedWidgetCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal24MoveStackedWidgetCommandC1EP28QDesi'
-        'gnerFormWindowInterface', self._addressOf(formWindow)))
+        'gnerFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -40,6 +40,7 @@
     ],
     "ritual_set_25QPropertyAnimationPrivate13propertyIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN25QPropertyAnimationPrivateD1Ev": ["nothing", "address"]
   }
 }

@@ -147,7 +147,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN12QImageWriter2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   def supportedImageFormats() -> QList[QByteArray]:
@@ -165,7 +166,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QByteArray> QImageWriter::supportedImageFormats()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QImageWriter21supportedImageFormatsEv')
+        'QtGui', 'ritual_ZN12QImageWriter21supportedImageFormatsEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -185,7 +187,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QByteArray> QImageWriter::supportedMimeTypes()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QImageWriter18supportedMimeTypesEv')
+        'QtGui', 'ritual_ZN12QImageWriter18supportedMimeTypesEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -217,7 +220,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtGui',
         'ritual_ZN12QImageWriter23imageFormatsForMimeTypeERK10QByteArray',
-        CuteMixin._valueOf(mimeType))
+        CuteMixin._valueOf(mimeType),
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -691,7 +695,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
     """
     #  QImageWriter::QImageWriter()
     self._noteCreation(QImageWriter, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QImageWriterC1Ev'))
+        'QtGui', 'ritual_ZN12QImageWriterC1Ev',
+    ))
 
   @overload(QIODevice, QByteArray)
   @overload(NoneType, QByteArray)
@@ -721,7 +726,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
     #      &format)
     self._noteCreation(QImageWriter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QImageWriterC1EP9QIODeviceRK10QByteArray',
-        self._addressOf(device), self._valueOf(format)))
+        self._addressOf(device), self._valueOf(format),
+    ))
 
   @overload(str)
   @overload(str, QByteArray)
@@ -753,7 +759,8 @@ class QImageWriter(CuteMixin, metaclass=MetaCute):
       format = QByteArray()
     self._noteCreation(QImageWriter, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QImageWriterC1ERK7QStringRK10QByteArray',
-        fileName, self._valueOf(format)))
+        fileName, self._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -434,7 +434,8 @@ class Scroller(CuteMixin, metaclass=MetaCute):
     """
     #  Scroller::Scroller()
     self._noteCreation(Scroller, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN8ScrollerC1Ev'))
+        'QtCharts', 'ritual_ZN8ScrollerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

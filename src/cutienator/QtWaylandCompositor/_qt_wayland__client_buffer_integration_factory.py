@@ -98,7 +98,8 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
     #  QStringList QtWayland::ClientBufferIntegrationFactory::keys()
     address = Rituals.callFrom(
         'QtWaylandCompositor',
-        'ritual_ZN9QtWayland30ClientBufferIntegrationFactory4keysEv')
+        'ritual_ZN9QtWayland30ClientBufferIntegrationFactory4keysEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,7 +172,8 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         ClientBufferIntegrationFactory, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
-            'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1Ev'))
+            'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ClientBufferIntegrationFactory) -> None:
@@ -199,7 +201,8 @@ class ClientBufferIntegrationFactory(CuteMixin, metaclass=MetaCute):
         ClientBufferIntegrationFactory, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1ERKS0_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

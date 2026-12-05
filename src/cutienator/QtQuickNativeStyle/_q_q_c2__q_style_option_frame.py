@@ -307,7 +307,8 @@ class QStyleOptionFrame(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionFrame::QStyleOptionFrame()
     self._noteCreation(QStyleOptionFrame, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionFrameC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionFrameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionFrame) -> None:
@@ -330,7 +331,8 @@ class QStyleOptionFrame(QQC2.QStyleOption):
     #      &other)
     self._noteCreation(QStyleOptionFrame, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionFrameC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -351,7 +353,8 @@ class QStyleOptionFrame(QQC2.QStyleOption):
     #  QQC2::QStyleOptionFrame::QStyleOptionFrame(int version)
     self._noteCreation(QStyleOptionFrame, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC217QStyleOptionFrameC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

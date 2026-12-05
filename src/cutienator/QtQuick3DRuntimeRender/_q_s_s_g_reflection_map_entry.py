@@ -132,7 +132,9 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN22QSSGReflectionMapEntry22withRhiTexturedCubeMapEjP11QRhi'
-        'Texture', probeIdx, CuteMixin._addressOf(preFiltered))
+        'Texture',
+        probeIdx, CuteMixin._addressOf(preFiltered),
+    )
     return QSSGReflectionMapEntry._cuteOwning(address)
 
   @staticmethod
@@ -189,9 +191,11 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN22QSSGReflectionMapEntry14withRhiCubeMapEjP11QRhiTextureS'
-        '1_P16QRhiRenderBuffer', probeIdx, CuteMixin._addressOf(cube),
+        '1_P16QRhiRenderBuffer',
+        probeIdx, CuteMixin._addressOf(cube),
         CuteMixin._addressOf(prefiltered),
-        CuteMixin._addressOf(depthStencil))
+        CuteMixin._addressOf(depthStencil),
+    )
     return QSSGReflectionMapEntry._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -917,7 +921,8 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGReflectionMapEntry::QSSGReflectionMapEntry()
     self._noteCreation(QSSGReflectionMapEntry, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGReflectionMapEntryC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGReflectionMapEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGReflectionMapEntry) -> None:
@@ -940,7 +945,8 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     #      QSSGReflectionMapEntry &other)
     self._noteCreation(QSSGReflectionMapEntry, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN22QSSGReflectionMapEntryC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

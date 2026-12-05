@@ -101,7 +101,9 @@ class ArrowFunction(QV4.JavaScriptFunctionObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV413ArrowFunction20defaultInternalClassEPNS_10EngineBas'
-        'eE', CuteMixin._addressOf(e))
+        'eE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

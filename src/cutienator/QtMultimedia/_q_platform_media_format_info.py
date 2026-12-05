@@ -303,7 +303,8 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtMultimedia',
           'ritual_Zls6QDebugRKN24QPlatformMediaFormatInfo8CodecMapE',
-          CuteMixin._valueOf(dbg), CuteMixin._valueOf(self))
+          CuteMixin._valueOf(dbg), CuteMixin._valueOf(self),
+      )
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -334,7 +335,8 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.callFrom(
               'QtMultimedia',
-              'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1Ev'))
+              'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QPlatformMediaFormatInfo.CodecMap) -> None:
@@ -360,7 +362,8 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
           QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.callFrom(
               'QtMultimedia',
               'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,7 +389,7 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
   #  QPlatformMediaFormatInfo::CodecMap, which 'QList[CodecMap]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QPlatformMediaFormatInfo::CodecMap.
-  QList.createKind(
+  QList.createSpecialization(
       CodecMap, 'value',
       make='ritual_list_make_QPlatformMediaFormatInfo__CodecMap',
       add='ritual_list_add_QPlatformMediaFormatInfo__CodecMap',
@@ -725,7 +728,8 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPlatformMediaFormatInfo::QPlatformMediaFormatInfo()
     self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN24QPlatformMediaFormatInfoC1Ev'))
+        'QtMultimedia', 'ritual_ZN24QPlatformMediaFormatInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformMediaFormatInfo) -> None:
@@ -748,7 +752,8 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     #      QPlatformMediaFormatInfo &other)
     self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN24QPlatformMediaFormatInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

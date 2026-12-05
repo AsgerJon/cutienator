@@ -114,7 +114,9 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtDBus',
         'ritual_ZN19QDBusMessagePrivate22setParametersValidatedER12QDBusMes'
-        'sageb', CuteMixin._addressOf(msg), enable)
+        'sageb',
+        CuteMixin._addressOf(msg), enable,
+    )
 
   @staticmethod
   @overload(QDBusMessage)
@@ -134,7 +136,8 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     #  bool QDBusMessagePrivate::isLocal(const QDBusMessage &msg)
     return Rituals.callFrom(
         'QtDBus', 'ritual_ZN19QDBusMessagePrivate7isLocalERK12QDBusMessage',
-        CuteMixin._valueOf(msg))
+        CuteMixin._valueOf(msg),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -607,7 +610,8 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusMessagePrivate::QDBusMessagePrivate()
     self._noteCreation(QDBusMessagePrivate, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN19QDBusMessagePrivateC1Ev'))
+        'QtDBus', 'ritual_ZN19QDBusMessagePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusMessagePrivate) -> None:
@@ -630,7 +634,8 @@ class QDBusMessagePrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QDBusMessagePrivate, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN19QDBusMessagePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

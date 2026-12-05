@@ -227,7 +227,8 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
     #  QueuePage::QueuePage(QRunnable *runnable, int pri)
     self._noteCreation(QueuePage, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN9QueuePageC1EP9QRunnablei',
-        self._addressOf(runnable, 'QRunnable'), pri))
+        self._addressOf(runnable, 'QRunnable'), pri,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QueuePage) -> None:
@@ -246,7 +247,8 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
     """
     #  QueuePage::QueuePage(const QueuePage &other)
     self._noteCreation(QueuePage, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QueuePageC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QueuePageC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,7 +379,7 @@ class QueuePage(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QueuePage *>': the list of QueuePage, which 'QList[QueuePage]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QueuePage.
-QList.createKind(
+QList.createSpecialization(
     QueuePage, 'address',
     make='ritual_list_make_QueuePage_ptr',
     add='ritual_list_add_QueuePage_ptr',

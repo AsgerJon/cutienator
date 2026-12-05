@@ -21,12 +21,12 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QVariant
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,11 +45,12 @@ class QBlendTreeNode(QObject):
   -----------
 
   Every function of Qt's QBlendTreeNode that has a ritual and that Python can
-  call so far, 7 names in all: 'metaObject', 'tr', 'outputEnabled',
-  'setOutputEnabled', 'frameDataChanged', 'outputEnabledChanged',
-  'handleFrameDataChanged'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QBlendTreeNode that Python can read
-  are attributes, 1 in all: 'm_outputEnabled'; see the section 'NAMESPACE'.
+  call so far, 8 names in all: 'metaObject', 'tr', 'frameData',
+  'outputEnabled', 'setOutputEnabled', 'frameDataChanged',
+  'outputEnabledChanged', 'handleFrameDataChanged'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QBlendTreeNode
+  that Python can read are attributes, 2 in all: 'm_frameData',
+  'm_outputEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +61,6 @@ class QBlendTreeNode(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'void QBlendTreeNode::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
-  - Qt's 'const QHash<QQmlProperty, QVariant> &QBlendTreeNode::frameData()':
-    gives 'QHash<QQmlProperty, QVariant>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -82,9 +81,6 @@ class QBlendTreeNode(QObject):
   - Qt tells when it has removed the C++ QBlendTreeNode. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QBlendTreeNode that has no cute function yet,
-    'frameData', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QBlendTreeNode, each a class in here as in
@@ -143,7 +139,8 @@ class QBlendTreeNode(QObject):
     #  QString QBlendTreeNode::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTimelineBlendTrees', 'ritual_ZN14QBlendTreeNode2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +163,7 @@ class QBlendTreeNode(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_frameData = Field()
   m_outputEnabled = Field()
 
   #  Virtual Variables
@@ -173,6 +171,20 @@ class QBlendTreeNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameData.GET
+  def _getM_frameData(self) -> QHash[QQmlProperty, QVariant]:
+    """
+    Reads Qt's data member 'QHash<QQmlProperty, QVariant>
+    QBlendTreeNode::m_frameData' in place: what it gives stands for the
+    member itself, and a change made through it changes this QBlendTreeNode.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QQmlProperty, QVariant>
+    #      QBlendTreeNode::m_frameData
+    address = self.uglySide.call('ritual_get_14QBlendTreeNode11m_frameData')
+    from ..QtCore import QVariant
+    return QHash[QQmlProperty, QVariant]._cuteInside(address, self)
 
   @m_outputEnabled.GET
   def _getM_outputEnabled(self) -> bool:
@@ -212,6 +224,25 @@ class QBlendTreeNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_frameData.SET
+  def _setM_frameData(self, value: QHash[QQmlProperty, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QHash<QQmlProperty, QVariant>
+    QBlendTreeNode::m_frameData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQmlProperty, QVariant](value)
+    if not isinstance(value, QHash[QQmlProperty, QVariant]):
+      raise TypeException(
+          'm_frameData', value, QHash[QQmlProperty, QVariant])
+    #  writes the data member QHash<QQmlProperty, QVariant>
+    #      QBlendTreeNode::m_frameData
+    self.uglySide.call(
+        'ritual_set_14QBlendTreeNode11m_frameData', self._valueOf(value),
+    )
 
   @m_outputEnabled.SET
   def _setM_outputEnabled(self, value: bool) -> None:
@@ -275,7 +306,8 @@ class QBlendTreeNode(QObject):
     #  QBlendTreeNode::QBlendTreeNode(QObject *parent)
     self._noteCreation(QBlendTreeNode, lambda: Rituals.callFrom(
         'QtQuickTimelineBlendTrees', 'ritual_ZN14QBlendTreeNodeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,6 +328,24 @@ class QBlendTreeNode(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def frameData(self) -> QHash[QQmlProperty, QVariant]:
+    """
+    Calls Qt's 'const QHash<QQmlProperty, QVariant>
+    &QBlendTreeNode::frameData()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblendtreenode.html#frameData
+
+    Returns
+    -------
+
+    QHash[QQmlProperty, QVariant]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  const QHash<QQmlProperty, QVariant> &QBlendTreeNode::frameData()
+    address = self.uglySide.call('ritual_ZN14QBlendTreeNode9frameDataEv')
+    from ..QtCore import QVariant
+    return QHash[QQmlProperty, QVariant]._cuteOwning(address)
 
   def frameDataChanged(self) -> None:
     """
@@ -326,14 +376,3 @@ class QBlendTreeNode(QObject):
     """
     #  void QBlendTreeNode::handleFrameDataChanged()
     self.uglySide.call('ritual_ZN14QBlendTreeNode22handleFrameDataChangedEv')
-
-  @staticmethod
-  def frameData(*__, **_) -> Never:
-    """
-    Qt's 'const QHash<QQmlProperty, QVariant> &QBlendTreeNode::frameData()':
-    gives 'QHash<QQmlProperty, QVariant>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBlendTreeNode.frameData' has no cute function yet. Qt's 'const "
-        "QHash<QQmlProperty, QVariant> &QBlendTreeNode::frameData()': gives "
-        "'QHash<QQmlProperty, QVariant>', which has no cute class yet.")

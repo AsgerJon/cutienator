@@ -21,6 +21,28 @@
     "ritual_list_at_QSimplexVariable_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSimplexVariable_ptr": ["nothing", "address"]
+    "ritual_list_drop_QSimplexVariable_ptr": ["nothing", "address"],
+    "ritual_map_make_QHash_QSimplexVariable_ptr_qreal": ["address"],
+    "ritual_map_put_QHash_QSimplexVariable_ptr_qreal": [
+      "nothing", "address", "address", "double"
+    ],
+    "ritual_map_size_QHash_QSimplexVariable_ptr_qreal": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QSimplexVariable_ptr_qreal": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QSimplexVariable_ptr_qreal": [
+      "double", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QSimplexVariable_ptr_qreal": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QSimplexVariable_ptr_qreal": [
+      "double", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QSimplexVariable_ptr_qreal": [
+      "nothing", "address"
+    ]
   }
 }

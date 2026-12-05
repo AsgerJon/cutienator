@@ -220,7 +220,8 @@ class NullExpression(QQmlJS.AST.LeftHandSideExpression):
     #  QQmlJS::AST::NullExpression::NullExpression()
     self._noteCreation(NullExpression, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST14NullExpressionC1Ev',
-        self._addressOf(pool)))
+        self._addressOf(pool),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

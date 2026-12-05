@@ -242,7 +242,8 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::RayCasting::QBoundingVolume::QBoundingVolume()
     self._noteCreation(QBoundingVolume, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender10RayCasting15QBoundingVolumeC1Ev'))
+        'ritual_ZN10Qt3DRender10RayCasting15QBoundingVolumeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,7 +270,7 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
 #  Qt3DRender::RayCasting::QBoundingVolume, which 'QList[QBoundingVolume]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  Qt3DRender::RayCasting::QBoundingVolume.
-QList.createKind(
+QList.createSpecialization(
     QBoundingVolume, 'address',
     make='ritual_list_make_Qt3DRender__RayCasting__QBoundingVolume_ptr',
     add='ritual_list_add_Qt3DRender__RayCasting__QBoundingVolume_ptr',

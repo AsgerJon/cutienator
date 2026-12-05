@@ -176,7 +176,8 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QDeclarativeGeoMapItemBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -981,7 +982,8 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
     self._noteCreation(QDeclarativeGeoMapItemBase, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN26QDeclarativeGeoMapItemBaseC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1262,7 +1264,7 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
 #  QDeclarativeGeoMapItemBase, which 'QList[QDeclarativeGeoMapItemBase]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QDeclarativeGeoMapItemBase.
-QList.createKind(
+QList.createSpecialization(
     QDeclarativeGeoMapItemBase, 'address',
     make='ritual_list_make_QDeclarativeGeoMapItemBase_ptr',
     add='ritual_list_add_QDeclarativeGeoMapItemBase_ptr',

@@ -310,7 +310,8 @@ class QDownloadRequest(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QDownloadRequest::QDownloadRequest(const QUrl &url)
     self._noteCreation(QDownloadRequest, lambda: Rituals.callFrom(
         'Qt3DCore', 'ritual_ZN8Qt3DCore16QDownloadRequestC1ERK4QUrl',
-        self._valueOf(url)))
+        self._valueOf(url),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

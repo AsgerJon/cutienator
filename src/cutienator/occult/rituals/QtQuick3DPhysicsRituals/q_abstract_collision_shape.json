@@ -64,6 +64,15 @@
     ],
     "ritual_set_23QAbstractCollisionShape17m_enableDebugDraw": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_list_make_QAbstractCollisionShape_ptr": ["address"],
+    "ritual_list_add_QAbstractCollisionShape_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractCollisionShape_ptr": ["long long", "address"],
+    "ritual_list_at_QAbstractCollisionShape_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractCollisionShape_ptr": ["nothing", "address"]
   }
 }

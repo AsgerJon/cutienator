@@ -283,7 +283,8 @@ class QQuickVelocityCalculator(CuteMixin, metaclass=MetaCute):
     """
     #  QQuickVelocityCalculator::QQuickVelocityCalculator()
     self._noteCreation(QQuickVelocityCalculator, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN24QQuickVelocityCalculatorC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN24QQuickVelocityCalculatorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickVelocityCalculator) -> None:
@@ -306,7 +307,8 @@ class QQuickVelocityCalculator(CuteMixin, metaclass=MetaCute):
     #      QQuickVelocityCalculator &other)
     self._noteCreation(QQuickVelocityCalculator, lambda: Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN24QQuickVelocityCalculatorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -242,7 +242,8 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     #      &ct2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK15QColorTransformS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -272,7 +273,8 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     #      &ct2)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZneRK15QColorTransformS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(ct2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -298,7 +300,8 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTransform::QColorTransform()
     self._noteCreation(QColorTransform, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN15QColorTransformC1Ev'))
+        'QtGui', 'ritual_ZN15QColorTransformC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, colorTransform: QColorTransform) -> None:
@@ -320,7 +323,8 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
     #      &colorTransform)
     self._noteCreation(QColorTransform, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN15QColorTransformC1ERKS_',
-        self._valueOf(colorTransform)))
+        self._valueOf(colorTransform),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

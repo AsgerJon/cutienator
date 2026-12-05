@@ -164,7 +164,8 @@ class QQuickWebEngineColorDialogRequest(QObject):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN33QQuickWebEngineColorDialogRequest2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

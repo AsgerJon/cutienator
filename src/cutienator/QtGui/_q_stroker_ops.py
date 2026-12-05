@@ -303,7 +303,8 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
       """
       #  QStrokerOps::Element::Element()
       self._noteCreation(QStrokerOps.Element, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QStrokerOps7ElementC1Ev'))
+          'QtGui', 'ritual_ZN11QStrokerOps7ElementC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QStrokerOps.Element) -> None:
@@ -323,7 +324,8 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
       #  QStrokerOps::Element::Element(const QStrokerOps::Element &other)
       self._noteCreation(QStrokerOps.Element, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QStrokerOps7ElementC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -688,7 +690,8 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     """
     #  QStrokerOps::QStrokerOps()
     self._noteCreation(QStrokerOps, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QStrokerOpsC1Ev'))
+        'QtGui', 'ritual_ZN11QStrokerOpsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -434,7 +434,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
       """
       #  QSizePolicy::Bits::Bits()
       self._noteCreation(QSizePolicy.Bits, lambda: Rituals.callFrom(
-          'QtWidgets', 'ritual_ZN11QSizePolicy4BitsC1Ev'))
+          'QtWidgets', 'ritual_ZN11QSizePolicy4BitsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSizePolicy.Bits) -> None:
@@ -454,7 +455,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
       #  QSizePolicy::Bits::Bits(const QSizePolicy::Bits &other)
       self._noteCreation(QSizePolicy.Bits, lambda: Rituals.callFrom(
           'QtWidgets', 'ritual_ZN11QSizePolicy4BitsC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,7 +502,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QSizePolicy23toControlTypeFieldValueENS_11ControlTypeE',
-        type.value)
+        type.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -918,7 +921,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QSizePolicy &a1)
     address = Rituals.callFrom(
         'QtWidgets', 'ritual_ZlsR11QDataStreamRK11QSizePolicy',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -945,7 +949,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QSizePolicy::QSizePolicy()
     self._noteCreation(QSizePolicy, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QSizePolicyC1Ev'))
+        'QtWidgets', 'ritual_ZN11QSizePolicyC1Ev',
+    ))
 
   @overload(Policy, Policy)
   @overload(Policy, Policy, ControlType)
@@ -980,7 +985,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSizePolicy, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN11QSizePolicyC1ENS_6PolicyES0_NS_11ControlTypeE',
-        horizontal.value, vertical.value, type.value))
+        horizontal.value, vertical.value, type.value,
+    ))
 
   @overload(int)
   def __init__(self, i: int) -> None:
@@ -998,7 +1004,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QSizePolicy::QSizePolicy(int i)
     self._noteCreation(QSizePolicy, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QSizePolicyC1Ei', i))
+        'QtWidgets', 'ritual_ZN11QSizePolicyC1Ei', i,
+    ))
 
   @overload(Bits)
   def __init__(self, b: Bits) -> None:
@@ -1017,7 +1024,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QSizePolicy::QSizePolicy(Bits b)
     self._noteCreation(QSizePolicy, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QSizePolicyC1ENS_4BitsE', self._valueOf(b)))
+        'QtWidgets', 'ritual_ZN11QSizePolicyC1ENS_4BitsE', self._valueOf(b),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSizePolicy) -> None:
@@ -1036,7 +1044,8 @@ class QSizePolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QSizePolicy::QSizePolicy(const QSizePolicy &other)
     self._noteCreation(QSizePolicy, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QSizePolicyC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN11QSizePolicyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

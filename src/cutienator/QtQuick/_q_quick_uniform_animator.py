@@ -124,7 +124,8 @@ class QQuickUniformAnimator(QQuickAnimator):
     #  QString QQuickUniformAnimator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickUniformAnimator2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,7 +296,8 @@ class QQuickUniformAnimator(QQuickAnimator):
     #  QQuickUniformAnimator::QQuickUniformAnimator(QObject *parent)
     self._noteCreation(QQuickUniformAnimator, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN21QQuickUniformAnimatorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

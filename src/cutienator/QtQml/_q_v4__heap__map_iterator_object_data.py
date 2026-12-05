@@ -201,7 +201,8 @@ class MapIteratorObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::MapIteratorObjectData::MapIteratorObjectData()
     self._noteCreation(MapIteratorObjectData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap21MapIteratorObjectDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap21MapIteratorObjectDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MapIteratorObjectData) -> None:
@@ -225,7 +226,8 @@ class MapIteratorObjectData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::MapIteratorObjectData &other)
     self._noteCreation(MapIteratorObjectData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap21MapIteratorObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::MapIteratorObjectData')))
+        self._valueOf(other, 'QV4::Heap::MapIteratorObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

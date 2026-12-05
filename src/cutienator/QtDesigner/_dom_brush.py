@@ -464,7 +464,8 @@ class DomBrush(CuteMixin, metaclass=MetaCute):
     """
     #  DomBrush::DomBrush()
     self._noteCreation(DomBrush, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN8DomBrushC1Ev'))
+        'QtDesigner', 'ritual_ZN8DomBrushC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

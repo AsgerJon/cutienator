@@ -135,7 +135,8 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     return Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN23QAbstractSpinBoxPrivate14variantCompareERK8QVariantS2_',
-        CuteMixin._valueOf(arg1), CuteMixin._valueOf(arg2))
+        CuteMixin._valueOf(arg1), CuteMixin._valueOf(arg2),
+    )
 
   @staticmethod
   @overload(QVariant, QVariant, QVariant)
@@ -178,7 +179,8 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
         'QtWidgets',
         'ritual_ZN23QAbstractSpinBoxPrivate12variantBoundERK8QVariantS2_S2_',
         CuteMixin._valueOf(min), CuteMixin._valueOf(value),
-        CuteMixin._valueOf(max))
+        CuteMixin._valueOf(max),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 

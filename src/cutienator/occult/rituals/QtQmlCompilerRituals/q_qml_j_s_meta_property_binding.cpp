@@ -509,3 +509,76 @@ void ritual_set_25QQmlJSMetaPropertyBinding14m_propertyName(
     const QString *value) {
   self->m_propertyName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: QMultiHash<QString,
+//      QQmlJSMetaPropertyBinding>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QQmlJSMetaPropertyBinding> *ritual_map_make_QMultiHash_QString_QQmlJSMetaPropertyBinding() {
+  return new QMultiHash<QString, QQmlJSMetaPropertyBinding>();
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    QMultiHash<QString, QQmlJSMetaPropertyBinding> *self,
+    const QString *key,
+    const QQmlJSMetaPropertyBinding *value) {
+  self->insert(*key, *value);
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    const QMultiHash<QString, QQmlJSMetaPropertyBinding> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_key_QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    const QMultiHash<QString, QQmlJSMetaPropertyBinding> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaPropertyBinding *ritual_map_value_QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    const QMultiHash<QString, QQmlJSMetaPropertyBinding> *self,
+    long long index) {
+  return new QQmlJSMetaPropertyBinding(*std::next(self->constBegin(), index));
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    const QMultiHash<QString, QQmlJSMetaPropertyBinding> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaPropertyBinding *ritual_map_get_QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    const QMultiHash<QString, QQmlJSMetaPropertyBinding> *self,
+    const QString *key) {
+  return new QQmlJSMetaPropertyBinding(self->value(*key));
+}
+
+//  QMultiHash<QString, QQmlJSMetaPropertyBinding>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QString_QQmlJSMetaPropertyBinding(
+    QMultiHash<QString, QQmlJSMetaPropertyBinding> *self) {
+  delete self;
+}

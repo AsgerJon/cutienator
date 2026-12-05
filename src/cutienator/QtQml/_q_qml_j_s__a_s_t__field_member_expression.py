@@ -356,7 +356,9 @@ class FieldMemberExpression(QQmlJS.AST.LeftHandSideExpression):
     self._noteCreation(FieldMemberExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST21FieldMemberExpressionC1EPNS0_14ExpressionNod'
-        'eE11QStringView', self._addressOf(pool), self._addressOf(b), n))
+        'eE11QStringView',
+        self._addressOf(pool), self._addressOf(b), n,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -186,7 +186,8 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
     """
     #  DrawHelper::DrawHelper()
     self._noteCreation(DrawHelper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10DrawHelperC1Ev'))
+        'QtGui', 'ritual_ZN10DrawHelperC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DrawHelper) -> None:
@@ -205,7 +206,8 @@ class DrawHelper(CuteMixin, metaclass=MetaCute):
     """
     #  DrawHelper::DrawHelper(const DrawHelper &other)
     self._noteCreation(DrawHelper, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN10DrawHelperC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN10DrawHelperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

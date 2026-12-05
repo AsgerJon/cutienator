@@ -135,7 +135,8 @@ class QOffscreenSurface(QObject, QSurface):
     #  QString QOffscreenSurface::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN17QOffscreenSurface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,7 +471,8 @@ class QOffscreenSurface(QObject, QSurface):
     #  QOffscreenSurface::QOffscreenSurface(QScreen *screen, QObject *parent)
     self._noteCreation(QOffscreenSurface, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN17QOffscreenSurfaceC1EP7QScreenP7QObject',
-        self._addressOf(screen), self._addressOf(parent, 'QObject')))
+        self._addressOf(screen), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -687,7 +687,8 @@ class QAbstract3DAxisPrivate(QObjectPrivate):
     self._noteCreation(QAbstract3DAxisPrivate, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN22QAbstract3DAxisPrivateC1EN15QAbstract3DAxis8AxisTypeE',
-        type.value))
+        type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

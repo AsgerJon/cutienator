@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
@@ -230,7 +231,8 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QSSGRenderPath &p1, const QSSGRenderPath &p2)
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZeqRK14QSSGRenderPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(p2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -259,7 +261,8 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QSSGRenderPath &p1, const QSSGRenderPath &p2)
     return Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZneRK14QSSGRenderPathS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(p2))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(p2),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -284,7 +287,8 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRenderPath::QSSGRenderPath()
     self._noteCreation(QSSGRenderPath, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPathC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPathC1Ev',
+    ))
 
   @overload(str)
   @overload(str, str)
@@ -310,7 +314,9 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     #      &lightmapKey)
     self._noteCreation(QSSGRenderPath, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN14QSSGRenderPathC1ERK7QStringS2_', p, lightmapKey))
+        'ritual_ZN14QSSGRenderPathC1ERK7QStringS2_',
+        p, lightmapKey,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderPath) -> None:
@@ -330,7 +336,8 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderPath::QSSGRenderPath(const QSSGRenderPath &other)
     self._noteCreation(QSSGRenderPath, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN14QSSGRenderPathC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,3 +358,16 @@ class QSSGRenderPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGRenderPath>': the list of QSSGRenderPath, which
+#  'QList[QSSGRenderPath]' gives. It is made here, so that there is one as
+#  soon as there can be a QSSGRenderPath.
+QList.createSpecialization(
+    QSSGRenderPath, 'value',
+    make='ritual_list_make_QSSGRenderPath',
+    add='ritual_list_add_QSSGRenderPath',
+    size='ritual_list_size_QSSGRenderPath',
+    at='ritual_list_at_QSSGRenderPath',
+    drop='ritual_list_drop_QSSGRenderPath',
+)

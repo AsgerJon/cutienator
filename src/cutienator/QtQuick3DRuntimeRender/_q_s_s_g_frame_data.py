@@ -286,7 +286,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       """
       #  QSSGFrameData::Result::Result()
       self._noteCreation(QSSGFrameData.Result, lambda: Rituals.callFrom(
-          'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameData6ResultC1Ev'))
+          'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameData6ResultC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QSSGFrameData.Result) -> None:
@@ -306,7 +307,9 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
       #  QSSGFrameData::Result::Result(const QSSGFrameData::Result &other)
       self._noteCreation(QSSGFrameData.Result, lambda: Rituals.callFrom(
           'QtQuick3DRuntimeRender',
-          'ritual_ZN13QSSGFrameData6ResultC1ERKS0_', self._valueOf(other)))
+          'ritual_ZN13QSSGFrameData6ResultC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,7 +600,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGFrameData::QSSGFrameData()
     self._noteCreation(QSSGFrameData, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameDataC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameDataC1Ev',
+    ))
 
   @overload(QSSGRenderContextInterface)
   @overload(NoneType)
@@ -620,7 +624,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGFrameData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN13QSSGFrameDataC1EP26QSSGRenderContextInterface',
-        self._addressOf(ctx)))
+        self._addressOf(ctx),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGFrameData) -> None:
@@ -640,7 +645,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     #  QSSGFrameData::QSSGFrameData(const QSSGFrameData &other)
     self._noteCreation(QSSGFrameData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN13QSSGFrameDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

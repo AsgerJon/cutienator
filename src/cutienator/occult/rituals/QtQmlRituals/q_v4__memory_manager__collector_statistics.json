@@ -7,6 +7,45 @@
   "sigils": {
     "ritual_ZN3QV413MemoryManager19CollectorStatisticsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV413MemoryManager19CollectorStatistics4stepEPS0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager19CollectorStatistics6gcTime": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV413MemoryManager19CollectorStatistics6gcTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_3QV413MemoryManager19CollectorStatistics16oldUnmanagedSize": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager19CollectorStatistics16oldUnmanagedSize": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager19CollectorStatistics18regularItemsBefore": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager19CollectorStatistics18regularItemsBefore": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager19CollectorStatistics16largeItemsBefore": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager19CollectorStatistics16largeItemsBefore": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager19CollectorStatistics9oldChunks": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager19CollectorStatistics9oldChunks": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager19CollectorStatistics24triggeredByUnmanagedHeap": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV413MemoryManager19CollectorStatistics24triggeredByUnmanagedHeap": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -172,6 +172,28 @@
     "ritual_get_17QMainWindowLayout16isInRestoreState": ["bool", "address"],
     "ritual_set_17QMainWindowLayout16isInRestoreState": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN17QMainWindowLayout15addToolBarBreakEN2Qt11ToolBarAreaE": [
+      "nothing", "address", "int"
+    ],
+    "ritual_ZN17QMainWindowLayout10addToolBarEN2Qt11ToolBarAreaEP8QToolBarb": [
+      "nothing", "address", "int", "address", "bool"
+    ],
+    "ritual_ZN17QMainWindowLayout11unuseTabBarEP7QTabBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN17QMainWindowLayout8keepSizeEP11QDockWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout11usedTabBars": ["address", "address"],
+    "ritual_set_17QMainWindowLayout11usedTabBars": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QMainWindowLayout20usedSeparatorWidgets": [
+      "address", "address"
+    ],
+    "ritual_set_17QMainWindowLayout20usedSeparatorWidgets": [
+      "nothing", "address", "address"
     ]
   }
 }

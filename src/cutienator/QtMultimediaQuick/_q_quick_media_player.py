@@ -124,7 +124,8 @@ class QQuickMediaPlayer(QMediaPlayer):
     #  QString QQuickMediaPlayer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimediaQuick', 'ritual_ZN17QQuickMediaPlayer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -289,7 +290,8 @@ class QQuickMediaPlayer(QMediaPlayer):
     #  QQuickMediaPlayer::QQuickMediaPlayer(QObject *parent)
     self._noteCreation(QQuickMediaPlayer, lambda: Rituals.callFrom(
         'QtMultimediaQuick', 'ritual_ZN17QQuickMediaPlayerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

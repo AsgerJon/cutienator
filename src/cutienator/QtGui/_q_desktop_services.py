@@ -88,7 +88,8 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
     #  bool QDesktopServices::openUrl(const QUrl &url)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN16QDesktopServices7openUrlERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(str, QObject, str)
@@ -126,7 +127,8 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN16QDesktopServices13setUrlHandlerERK7QStringP7QObjectPKc',
         scheme, CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(method))
+        CuteMixin._bytesOf(method),
+    )
 
   @staticmethod
   @overload(str)
@@ -147,7 +149,8 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
     #  void QDesktopServices::unsetUrlHandler(const QString &scheme)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN16QDesktopServices15unsetUrlHandlerERK7QString',
-        scheme)
+        scheme,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,7 +216,8 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
     """
     #  QDesktopServices::QDesktopServices()
     self._noteCreation(QDesktopServices, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QDesktopServicesC1Ev'))
+        'QtGui', 'ritual_ZN16QDesktopServicesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDesktopServices) -> None:
@@ -233,7 +237,8 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
     """
     #  QDesktopServices::QDesktopServices(const QDesktopServices &other)
     self._noteCreation(QDesktopServices, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QDesktopServicesC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QDesktopServicesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

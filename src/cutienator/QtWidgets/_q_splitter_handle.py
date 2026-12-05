@@ -133,7 +133,8 @@ class QSplitterHandle(QWidget):
     #  QString QSplitterHandle::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QSplitterHandle2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,7 +306,8 @@ class QSplitterHandle(QWidget):
     self._noteCreation(QSplitterHandle, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QSplitterHandleC1EN2Qt11OrientationEP9QSplitter',
-        o.value, self._addressOf(parent)))
+        o.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

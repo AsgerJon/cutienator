@@ -175,3 +175,78 @@ void ritual_set_25QSSGRhiInstanceBufferData7sorting(
     bool value) {
   self->sorting = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>:
+//      QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *ritual_map_make_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData() {
+  return new QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>();
+}
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>: insert(const
+//      Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData(
+    QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *self,
+    QSSGRenderInstanceTable *key,
+    const QSSGRhiInstanceBufferData *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData(
+    const QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QSSGRenderInstanceTable *ritual_map_key_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData(
+    const QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>: the value at
+//      a place
+extern "C" Q_DECL_EXPORT
+QSSGRhiInstanceBufferData *ritual_map_value_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData(
+    const QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *self,
+    long long index) {
+  return new QSSGRhiInstanceBufferData(*std::next(self->constBegin(), index));
+}
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData(
+    const QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *self,
+    QSSGRenderInstanceTable *key) {
+  return self->contains(key);
+}
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>: value(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+QSSGRhiInstanceBufferData *ritual_map_get_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData(
+    const QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *self,
+    QSSGRenderInstanceTable *key) {
+  return new QSSGRhiInstanceBufferData(self->value(key));
+}
+
+//  QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData(
+    QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData> *self) {
+  delete self;
+}

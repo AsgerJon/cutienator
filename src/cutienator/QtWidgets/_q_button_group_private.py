@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate
+from ..QtCore import QHash, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -41,8 +41,8 @@ class QButtonGroupPrivate(QObjectPrivate):
   Every function of Qt's QButtonGroupPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'detectCheckedButton'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QButtonGroupPrivate that Python can read are attributes, 2 in all:
-  'buttonList', 'exclusive'; see the section 'NAMESPACE'.
+  QButtonGroupPrivate that Python can read are attributes, 3 in all:
+  'buttonList', 'exclusive', 'mapping'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +92,7 @@ class QButtonGroupPrivate(QObjectPrivate):
   #  changed has no function writing it, and writing it is refused.
   buttonList = Field()
   exclusive = Field()
+  mapping = Field()
 
   #  Virtual Variables
 
@@ -122,6 +123,20 @@ class QButtonGroupPrivate(QObjectPrivate):
     """
     #  reads the data member bool QButtonGroupPrivate::exclusive
     return self.uglySide.call('ritual_get_19QButtonGroupPrivate9exclusive')
+
+  @mapping.GET
+  def _getMapping(self) -> QHash[QAbstractButton, int]:
+    """
+    Reads Qt's data member 'QHash<QAbstractButton *, int>
+    QButtonGroupPrivate::mapping' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QButtonGroupPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QAbstractButton *, int>
+    #      QButtonGroupPrivate::mapping
+    address = self.uglySide.call('ritual_get_19QButtonGroupPrivate7mapping')
+    from . import QAbstractButton
+    return QHash[QAbstractButton, int]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +171,24 @@ class QButtonGroupPrivate(QObjectPrivate):
     #  writes the data member bool QButtonGroupPrivate::exclusive
     self.uglySide.call('ritual_set_19QButtonGroupPrivate9exclusive', value)
 
+  @mapping.SET
+  def _setMapping(self, value: QHash[QAbstractButton, int]) -> None:
+    """
+    Writes Qt's data member 'QHash<QAbstractButton *, int>
+    QButtonGroupPrivate::mapping'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractButton
+    if isinstance(value, (list, tuple)):
+      value = QHash[QAbstractButton, int](value)
+    if not isinstance(value, QHash[QAbstractButton, int]):
+      raise TypeException('mapping', value, QHash[QAbstractButton, int])
+    #  writes the data member QHash<QAbstractButton *, int>
+    #      QButtonGroupPrivate::mapping
+    self.uglySide.call(
+        'ritual_set_19QButtonGroupPrivate7mapping', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,7 +213,8 @@ class QButtonGroupPrivate(QObjectPrivate):
     """
     #  QButtonGroupPrivate::QButtonGroupPrivate()
     self._noteCreation(QButtonGroupPrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QButtonGroupPrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN19QButtonGroupPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

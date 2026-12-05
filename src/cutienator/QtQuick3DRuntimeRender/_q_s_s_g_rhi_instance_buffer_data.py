@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -409,8 +409,8 @@ class QSSGRhiInstanceBufferData(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGRhiInstanceBufferData::QSSGRhiInstanceBufferData()
     self._noteCreation(QSSGRhiInstanceBufferData, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGRhiInstanceBufferDataC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN25QSSGRhiInstanceBufferDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRhiInstanceBufferData) -> None:
@@ -433,7 +433,9 @@ class QSSGRhiInstanceBufferData(CuteMixin, metaclass=MetaCute):
     #      QSSGRhiInstanceBufferData &other)
     self._noteCreation(QSSGRhiInstanceBufferData, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN25QSSGRhiInstanceBufferDataC1ERKS_', self._valueOf(other)))
+        'ritual_ZN25QSSGRhiInstanceBufferDataC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,3 +456,21 @@ class QSSGRhiInstanceBufferData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QSSGRenderInstanceTable *, QSSGRhiInstanceBufferData>', which
+#  'QHash[QSSGRenderInstanceTable, QSSGRhiInstanceBufferData]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from . import QSSGRenderInstanceTable
+QHash.createSpecialization(
+    QSSGRenderInstanceTable, QSSGRhiInstanceBufferData, 'value',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+    put='ritual_map_put_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+    size='ritual_map_size_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+    key='ritual_map_key_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+    value='ritual_map_value_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+    has='ritual_map_has_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+    get='ritual_map_get_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+    drop='ritual_map_drop_QHash_QSSGRenderInstanceTable_ptr_QSSGRhiInstanceBufferData',
+)

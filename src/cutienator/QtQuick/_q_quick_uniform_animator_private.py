@@ -140,7 +140,8 @@ class QQuickUniformAnimatorPrivate(QQuickAnimatorPrivate):
     #  QQuickUniformAnimatorPrivate::QQuickUniformAnimatorPrivate()
     self._noteCreation(
         QQuickUniformAnimatorPrivate, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN28QQuickUniformAnimatorPrivateC1Ev'))
+            'QtQuick', 'ritual_ZN28QQuickUniformAnimatorPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

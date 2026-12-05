@@ -315,8 +315,9 @@ class TechniqueFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(TechniqueFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render16TechniqueFunctorC1EPNS0_16AbstractRe'
-        'ndererEPNS0_12NodeManagersE', self._addressOf(renderer),
-        self._addressOf(manager)))
+        'ndererEPNS0_12NodeManagersE',
+        self._addressOf(renderer), self._addressOf(manager),
+    ))
 
   @overload(THIS)
   def __init__(self, other: TechniqueFunctor) -> None:
@@ -341,7 +342,8 @@ class TechniqueFunctor(Qt3DCore.QBackendNodeMapper):
     self._noteCreation(TechniqueFunctor, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render16TechniqueFunctorC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

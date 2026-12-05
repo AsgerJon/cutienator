@@ -212,7 +212,8 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaComplexNumber::QOpcUaComplexNumber()
     self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1Ev'))
+        'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaComplexNumber) -> None:
@@ -235,7 +236,8 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
     #      &a0)
     self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   @overload(float, float)
   def __init__(self, real: float, imaginary: float) -> None:
@@ -258,7 +260,8 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaComplexNumber::QOpcUaComplexNumber(float real, float imaginary)
     self._noteCreation(QOpcUaComplexNumber, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1Eff', real, imaginary))
+        'QtOpcUa', 'ritual_ZN19QOpcUaComplexNumberC1Eff', real, imaginary,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

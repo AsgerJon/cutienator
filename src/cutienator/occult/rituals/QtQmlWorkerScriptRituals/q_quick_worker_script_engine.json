@@ -22,6 +22,10 @@
     "ritual_get_24QQuickWorkerScriptEngine1d": ["address", "address"],
     "ritual_set_24QQuickWorkerScriptEngine1d": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN24QQuickWorkerScriptEngineD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQuickWorkerScriptEngine20registerWorkerScriptEP18QQuickWorkerScript": [
+      "int", "address", "address"
     ]
   }
 }

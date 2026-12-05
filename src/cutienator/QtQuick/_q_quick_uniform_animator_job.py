@@ -225,7 +225,8 @@ class QQuickUniformAnimatorJob(QQuickAnimatorJob):
     """
     #  QQuickUniformAnimatorJob::QQuickUniformAnimatorJob()
     self._noteCreation(QQuickUniformAnimatorJob, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN24QQuickUniformAnimatorJobC1Ev'))
+        'QtQuick', 'ritual_ZN24QQuickUniformAnimatorJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

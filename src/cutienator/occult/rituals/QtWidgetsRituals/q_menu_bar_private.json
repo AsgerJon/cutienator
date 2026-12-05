@@ -119,6 +119,9 @@
     "ritual_get_15QMenuBarPrivate15platformMenuBar": ["address", "address"],
     "ritual_set_15QMenuBarPrivate15platformMenuBar": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN15QMenuBarPrivate4initEv": ["nothing", "address"],
+    "ritual_ZN15QMenuBarPrivate16updateGeometriesEv": ["nothing", "address"],
+    "ritual_ZNK15QMenuBarPrivate8menuRectEb": ["address", "address", "bool"]
   }
 }

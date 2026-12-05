@@ -848,7 +848,8 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QDockAreaLayoutInfo::QDockAreaLayoutInfo()
     self._noteCreation(QDockAreaLayoutInfo, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN19QDockAreaLayoutInfoC1Ev'))
+        'QtWidgets', 'ritual_ZN19QDockAreaLayoutInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDockAreaLayoutInfo) -> None:
@@ -871,7 +872,8 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QDockAreaLayoutInfo, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QDockAreaLayoutInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(object, QInternal.DockPosition, Qt.Orientation, int, QMainWindow)
   @overload(object, QInternal.DockPosition, Qt.Orientation, int, NoneType)
@@ -922,8 +924,9 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDockAreaLayoutInfo, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN19QDockAreaLayoutInfoC1EPKiN9QInternal12DockPositionEN2Qt'
-        '11OrientationEiP11QMainWindow', _sep[0], _dockPos.value, _o.value,
-        tbhape, self._addressOf(window)))
+        '11OrientationEiP11QMainWindow',
+        _sep[0], _dockPos.value, _o.value, tbhape, self._addressOf(window),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

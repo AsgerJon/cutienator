@@ -117,7 +117,7 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QPlaceContent::DataTag>': the list of
   #  QPlaceContent::DataTag, which 'QList[DataTag]' gives. It is made here,
   #  so that there is one as soon as there can be a QPlaceContent::DataTag.
-  QList.createKind(
+  QList.createSpecialization(
       DataTag, 'enum',
       make='ritual_list_make_QPlaceContent__DataTag',
       add='ritual_list_add_QPlaceContent__DataTag',
@@ -457,7 +457,8 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceContent::QPlaceContent(Type type)
     self._noteCreation(QPlaceContent, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN13QPlaceContentC1ENS_4TypeE', type.value))
+        'QtLocation', 'ritual_ZN13QPlaceContentC1ENS_4TypeE', type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceContent) -> None:
@@ -477,7 +478,8 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     #  QPlaceContent::QPlaceContent(const QPlaceContent &other)
     self._noteCreation(QPlaceContent, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN13QPlaceContentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -546,10 +548,9 @@ class QPlaceContent(CuteMixin, metaclass=MetaCute):
     return QPlaceContentPrivate._cuteAt(address)
 
 
-#  Qt's 'QMap<int, QPlaceContent>': the QMap from a number to QPlaceContent,
-#  which 'QMap[int, QPlaceContent]' gives. It is completed here, in the file
-#  of the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<int, QPlaceContent>', which 'QMap[int, QPlaceContent]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QPlaceContent, 'value',
     make='ritual_map_make_QMap_int_QPlaceContent',
     put='ritual_map_put_QMap_int_QPlaceContent',
@@ -559,4 +560,39 @@ QMap.createKind(
     has='ritual_map_has_QMap_int_QPlaceContent',
     get='ritual_map_get_QMap_int_QPlaceContent',
     drop='ritual_map_drop_QMap_int_QPlaceContent',
+)
+
+
+#  Qt's 'QMap<QPlaceContent::DataTag, QVariant>', which
+#  'QMap[QPlaceContent.DataTag, QVariant]' gives. It is completed here, in
+#  the file of the class whose rituals it has.
+from ..QtCore import QVariant
+QMap.createSpecialization(
+    QPlaceContent.DataTag, QVariant, 'value',
+    keyCrossing='enum',
+    make='ritual_map_make_QMap_QPlaceContent__DataTag_QVariant',
+    put='ritual_map_put_QMap_QPlaceContent__DataTag_QVariant',
+    size='ritual_map_size_QMap_QPlaceContent__DataTag_QVariant',
+    key='ritual_map_key_QMap_QPlaceContent__DataTag_QVariant',
+    value='ritual_map_value_QMap_QPlaceContent__DataTag_QVariant',
+    has='ritual_map_has_QMap_QPlaceContent__DataTag_QVariant',
+    get='ritual_map_get_QMap_QPlaceContent__DataTag_QVariant',
+    drop='ritual_map_drop_QMap_QPlaceContent__DataTag_QVariant',
+)
+
+
+#  Qt's 'QMap<QPlaceContent::Type, int>', which 'QMap[QPlaceContent.Type,
+#  int]' gives. It is completed here, in the file of the class whose rituals
+#  it has.
+QMap.createSpecialization(
+    QPlaceContent.Type, int, 'number',
+    keyCrossing='enum',
+    make='ritual_map_make_QMap_QPlaceContent__Type_int',
+    put='ritual_map_put_QMap_QPlaceContent__Type_int',
+    size='ritual_map_size_QMap_QPlaceContent__Type_int',
+    key='ritual_map_key_QMap_QPlaceContent__Type_int',
+    value='ritual_map_value_QMap_QPlaceContent__Type_int',
+    has='ritual_map_has_QMap_QPlaceContent__Type_int',
+    get='ritual_map_get_QMap_QPlaceContent__Type_int',
+    drop='ritual_map_drop_QMap_QPlaceContent__Type_int',
 )

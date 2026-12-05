@@ -49,6 +49,9 @@
     ],
     "ritual_ZN31QQuickLabsPlatformStandardPaths16writableLocationEN14QStandardPaths16StandardLocationE": [
       "address", "int"
+    ],
+    "ritual_ZN31QQuickLabsPlatformStandardPaths17standardLocationsEN14QStandardPaths16StandardLocationE": [
+      "address", "int"
     ]
   }
 }

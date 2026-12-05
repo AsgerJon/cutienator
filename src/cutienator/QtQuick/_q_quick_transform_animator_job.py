@@ -500,7 +500,8 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
       #  QQuickTransformAnimatorJob::Helper::Helper()
       self._noteCreation(
           QQuickTransformAnimatorJob.Helper, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN26QQuickTransformAnimatorJob6HelperC1Ev'))
+              'QtQuick', 'ritual_ZN26QQuickTransformAnimatorJob6HelperC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickTransformAnimatorJob.Helper) -> None:
@@ -526,7 +527,8 @@ class QQuickTransformAnimatorJob(QQuickAnimatorJob):
           QQuickTransformAnimatorJob.Helper, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN26QQuickTransformAnimatorJob6HelperC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

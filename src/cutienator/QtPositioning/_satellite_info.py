@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 
 
 class SatelliteInfo(CuteMixin, metaclass=MetaCute):
@@ -315,7 +315,8 @@ class SatelliteInfo(CuteMixin, metaclass=MetaCute):
     """
     #  SatelliteInfo::SatelliteInfo()
     self._noteCreation(SatelliteInfo, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN13SatelliteInfoC1Ev'))
+        'QtPositioning', 'ritual_ZN13SatelliteInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: SatelliteInfo) -> None:
@@ -335,7 +336,8 @@ class SatelliteInfo(CuteMixin, metaclass=MetaCute):
     #  SatelliteInfo::SatelliteInfo(const SatelliteInfo &other)
     self._noteCreation(SatelliteInfo, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN13SatelliteInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,3 +358,21 @@ class SatelliteInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QMap<QGeoSatelliteInfo::SatelliteSystem, SatelliteInfo>', which
+#  'QMap[QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+from . import QGeoSatelliteInfo
+QMap.createSpecialization(
+    QGeoSatelliteInfo.SatelliteSystem, SatelliteInfo, 'value',
+    keyCrossing='enum',
+    make='ritual_map_make_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+    put='ritual_map_put_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+    size='ritual_map_size_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+    key='ritual_map_key_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+    value='ritual_map_value_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+    has='ritual_map_has_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+    get='ritual_map_get_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+    drop='ritual_map_drop_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo',
+)

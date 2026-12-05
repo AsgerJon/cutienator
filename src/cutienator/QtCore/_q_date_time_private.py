@@ -348,7 +348,8 @@ class QDateTimePrivate(QSharedData):
       #  QDateTimePrivate::ZoneState::ZoneState(qint64 local)
       self._noteCreation(
           QDateTimePrivate.ZoneState, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN16QDateTimePrivate9ZoneStateC1Ex', local))
+              'QtCore', 'ritual_ZN16QDateTimePrivate9ZoneStateC1Ex', local,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QDateTimePrivate.ZoneState) -> None:
@@ -372,7 +373,8 @@ class QDateTimePrivate(QSharedData):
       self._noteCreation(
           QDateTimePrivate.ZoneState, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN16QDateTimePrivate9ZoneStateC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -563,7 +565,8 @@ class QDateTimePrivate(QSharedData):
     """
     #  QDateTimePrivate::QDateTimePrivate()
     self._noteCreation(QDateTimePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QDateTimePrivateC1Ev'))
+        'QtCore', 'ritual_ZN16QDateTimePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDateTimePrivate) -> None:
@@ -583,8 +586,8 @@ class QDateTimePrivate(QSharedData):
     """
     #  QDateTimePrivate::QDateTimePrivate(const QDateTimePrivate &other)
     self._noteCreation(QDateTimePrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QDateTimePrivateC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QDateTimePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,7 +130,8 @@ class QScxmlNullDataModel(QScxmlDataModel):
     #  QString QScxmlNullDataModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN19QScxmlNullDataModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,7 +331,8 @@ class QScxmlNullDataModel(QScxmlDataModel):
     #  QScxmlNullDataModel::QScxmlNullDataModel(QObject *parent)
     self._noteCreation(QScxmlNullDataModel, lambda: Rituals.callFrom(
         'QtScxml', 'ritual_ZN19QScxmlNullDataModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,3 +25,17 @@ void ritual_set_12QWaveDecoder5chunk4size(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_DEPRECATED_SINCE(6, 11)
+
+//  QWaveDecoder::chunk::~chunk()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN12QWaveDecoder5chunkD1Ev(QWaveDecoder::chunk *self) {
+  delete self;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 11)

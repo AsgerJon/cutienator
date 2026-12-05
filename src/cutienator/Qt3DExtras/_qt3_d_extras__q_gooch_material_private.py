@@ -770,7 +770,8 @@ class QGoochMaterialPrivate(Qt3DRender.QMaterialPrivate):
     """
     #  Qt3DExtras::QGoochMaterialPrivate::QGoochMaterialPrivate()
     self._noteCreation(QGoochMaterialPrivate, lambda: Rituals.callFrom(
-        'Qt3DExtras', 'ritual_ZN10Qt3DExtras21QGoochMaterialPrivateC1Ev'))
+        'Qt3DExtras', 'ritual_ZN10Qt3DExtras21QGoochMaterialPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

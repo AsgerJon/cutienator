@@ -259,7 +259,8 @@ class QGnomeThemePrivate(QGenericUnixThemePrivate):
     """
     #  QGnomeThemePrivate::QGnomeThemePrivate()
     self._noteCreation(QGnomeThemePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QGnomeThemePrivateC1Ev'))
+        'QtGui', 'ritual_ZN18QGnomeThemePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

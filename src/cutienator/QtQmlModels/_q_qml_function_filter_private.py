@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlFilterBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -191,7 +192,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
       self._noteCreation(
           QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.callFrom(
               'QtQmlModels',
-              'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1Ev'))
+              'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -220,7 +222,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
           QQmlFunctionFilterPrivate.ParameterCache, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN25QQmlFunctionFilterPrivate14ParameterCacheC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -465,7 +468,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
       self._noteCreation(
           QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.callFrom(
               'QtQmlModels',
-              'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1Ev'))
+              'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -494,7 +498,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
           QQmlFunctionFilterPrivate.ParameterInfo, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN25QQmlFunctionFilterPrivate13ParameterInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -515,6 +520,19 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlFunctionFilterPrivate::ParameterInfo>': the list of
+  #  QQmlFunctionFilterPrivate::ParameterInfo, which 'QList[ParameterInfo]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QQmlFunctionFilterPrivate::ParameterInfo.
+  QList.createSpecialization(
+      ParameterInfo, 'value',
+      make='ritual_list_make_QQmlFunctionFilterPrivate__ParameterInfo',
+      add='ritual_list_add_QQmlFunctionFilterPrivate__ParameterInfo',
+      size='ritual_list_size_QQmlFunctionFilterPrivate__ParameterInfo',
+      at='ritual_list_at_QQmlFunctionFilterPrivate__ParameterInfo',
+      drop='ritual_list_drop_QQmlFunctionFilterPrivate__ParameterInfo',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -626,7 +644,8 @@ class QQmlFunctionFilterPrivate(QQmlFilterBasePrivate):
     """
     #  QQmlFunctionFilterPrivate::QQmlFunctionFilterPrivate()
     self._noteCreation(QQmlFunctionFilterPrivate, lambda: Rituals.callFrom(
-        'QtQmlModels', 'ritual_ZN25QQmlFunctionFilterPrivateC1Ev'))
+        'QtQmlModels', 'ritual_ZN25QQmlFunctionFilterPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

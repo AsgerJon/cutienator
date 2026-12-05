@@ -130,7 +130,8 @@ class HardwareLayerIntegrationPlugin(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN9QtWayland30HardwareLayerIntegrationPlugin2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,7 +241,9 @@ class HardwareLayerIntegrationPlugin(QObject):
         HardwareLayerIntegrationPlugin, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN9QtWayland30HardwareLayerIntegrationPluginC1EP7QObjec'
-            't', self._addressOf(parent, 'QObject')))
+            't',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

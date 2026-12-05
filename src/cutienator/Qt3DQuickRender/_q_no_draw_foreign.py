@@ -130,7 +130,8 @@ class QNoDrawForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QNoDrawForeign::QNoDrawForeign()
     self._noteCreation(QNoDrawForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN14QNoDrawForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN14QNoDrawForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QNoDrawForeign) -> None:
@@ -150,7 +151,8 @@ class QNoDrawForeign(CuteMixin, metaclass=MetaCute):
     #  QNoDrawForeign::QNoDrawForeign(const QNoDrawForeign &other)
     self._noteCreation(QNoDrawForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN14QNoDrawForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -155,7 +155,8 @@ class JSClassMember(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::JSClassMember::JSClassMember()
     self._noteCreation(JSClassMember, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData13JSClassMemberC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData13JSClassMemberC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: JSClassMember) -> None:
@@ -179,7 +180,8 @@ class JSClassMember(CuteMixin, metaclass=MetaCute):
     #      QV4::CompiledData::JSClassMember &other)
     self._noteCreation(JSClassMember, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData13JSClassMemberC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -259,7 +259,8 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
     #  QCanBusDeviceInfo::QCanBusDeviceInfo(const QCanBusDeviceInfo &other)
     self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN17QCanBusDeviceInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QCanBusDeviceInfoPrivate)
   def __init__(self, dd: QCanBusDeviceInfoPrivate) -> None:
@@ -282,7 +283,8 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanBusDeviceInfo, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN17QCanBusDeviceInfoC1ER24QCanBusDeviceInfoPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,7 +329,7 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCanBusDeviceInfo>': the list of QCanBusDeviceInfo, which
 #  'QList[QCanBusDeviceInfo]' gives. It is made here, so that there is one as
 #  soon as there can be a QCanBusDeviceInfo.
-QList.createKind(
+QList.createSpecialization(
     QCanBusDeviceInfo, 'value',
     make='ritual_list_make_QCanBusDeviceInfo',
     add='ritual_list_add_QCanBusDeviceInfo',

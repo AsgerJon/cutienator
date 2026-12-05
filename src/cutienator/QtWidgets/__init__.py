@@ -480,6 +480,8 @@ __all__ = (
     'QItemViewPaintPairs',
     'QWidgetList',
     'QWidgetSet',
+    'QEditorIndexHash',
+    'QIndexEditorHash',
     'Button',
     'EmitPolicy',
     'HeaderMode',
@@ -957,6 +959,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_item_view_paint_pair import QItemViewPaintPairs
   from ._q_widget import QWidgetList
   from ._q_widget import QWidgetSet
+  from ._q_widget import QEditorIndexHash
+  from ._q_editor_info import QIndexEditorHash
   from ._top_enums import Button
   from ._top_enums import EmitPolicy
   from ._top_enums import HeaderMode
@@ -1433,6 +1437,8 @@ else:
       'QItemViewPaintPairs': '_q_item_view_paint_pair',
       'QWidgetList': '_q_widget',
       'QWidgetSet': '_q_widget',
+      'QEditorIndexHash': '_q_widget',
+      'QIndexEditorHash': '_q_editor_info',
       'Button': '_top_enums',
       'EmitPolicy': '_top_enums',
       'HeaderMode': '_top_enums',

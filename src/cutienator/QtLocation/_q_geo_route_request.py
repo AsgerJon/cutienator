@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -174,7 +174,7 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   #  QGeoRouteRequest::FeatureType, which 'QList[FeatureType]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QGeoRouteRequest::FeatureType.
-  QList.createKind(
+  QList.createSpecialization(
       FeatureType, 'enum',
       make='ritual_list_make_QGeoRouteRequest__FeatureType',
       add='ritual_list_add_QGeoRouteRequest__FeatureType',
@@ -679,7 +679,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZeqRK16QGeoRouteRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -709,7 +710,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZneRK16QGeoRouteRequestS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -754,7 +756,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QGeoRouteRequest, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN16QGeoRouteRequestC1ERK5QListI14QGeoCoordinateE',
-        self._valueOf(waypoints)))
+        self._valueOf(waypoints),
+    ))
 
   @overload(QGeoCoordinate, QGeoCoordinate)
   def __init__(
@@ -785,7 +788,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     #      QGeoCoordinate &destination)
     self._noteCreation(QGeoRouteRequest, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN16QGeoRouteRequestC1ERK14QGeoCoordinateS2_',
-        self._valueOf(origin), self._valueOf(destination)))
+        self._valueOf(origin), self._valueOf(destination),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoRouteRequest) -> None:
@@ -806,7 +810,8 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     #  QGeoRouteRequest::QGeoRouteRequest(const QGeoRouteRequest &other)
     self._noteCreation(QGeoRouteRequest, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN16QGeoRouteRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -846,3 +851,22 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QGeoRouteRequest4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QMap<QGeoRouteRequest::FeatureType,
+#  QGeoRouteRequest::FeatureWeight>', which
+#  'QMap[QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QMap.createSpecialization(
+    QGeoRouteRequest.FeatureType, QGeoRouteRequest.FeatureWeight, 'enum',
+    keyCrossing='enum',
+    make='ritual_map_make_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+    put='ritual_map_put_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+    size='ritual_map_size_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+    key='ritual_map_key_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+    value='ritual_map_value_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+    has='ritual_map_has_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+    get='ritual_map_get_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+    drop='ritual_map_drop_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight',
+)

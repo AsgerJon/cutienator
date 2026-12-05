@@ -336,7 +336,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QGeoCameraTilesPrivate.ClippedFootprint, lambda: Rituals.callFrom(
               'QtLocation',
-              'ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintC1Ev'))
+              'ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintC1Ev',
+          ))
 
     @overload(
         QList[QDoubleVector3D], QList[QDoubleVector3D],
@@ -382,8 +383,10 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
           QGeoCameraTilesPrivate.ClippedFootprint, lambda: Rituals.callFrom(
               'QtLocation',
               'ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintC1ERK5QLi'
-              'stI15QDoubleVector3DES5_S5_', self._valueOf(left_),
-              self._valueOf(mid_), self._valueOf(right_)))
+              'stI15QDoubleVector3DES5_S5_',
+              self._valueOf(left_), self._valueOf(mid_),
+              self._valueOf(right_),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -412,7 +415,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
           QGeoCameraTilesPrivate.ClippedFootprint, lambda: Rituals.callFrom(
               'QtLocation',
               'ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -543,7 +547,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
       #  QGeoCameraTilesPrivate::TileMap::TileMap()
       self._noteCreation(
           QGeoCameraTilesPrivate.TileMap, lambda: Rituals.callFrom(
-              'QtLocation', 'ritual_ZN22QGeoCameraTilesPrivate7TileMapC1Ev'))
+              'QtLocation', 'ritual_ZN22QGeoCameraTilesPrivate7TileMapC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QGeoCameraTilesPrivate.TileMap) -> None:
@@ -569,7 +574,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
           QGeoCameraTilesPrivate.TileMap, lambda: Rituals.callFrom(
               'QtLocation',
               'ritual_ZN22QGeoCameraTilesPrivate7TileMapC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -647,7 +653,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN22QGeoCameraTilesPrivate3getEP15QGeoCameraTiles',
-        CuteMixin._addressOf(o))
+        CuteMixin._addressOf(o),
+    )
     return QGeoCameraTilesPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1205,7 +1212,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGeoCameraTilesPrivate::QGeoCameraTilesPrivate()
     self._noteCreation(QGeoCameraTilesPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN22QGeoCameraTilesPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN22QGeoCameraTilesPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGeoCameraTilesPrivate) -> None:
@@ -1228,7 +1236,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     #      QGeoCameraTilesPrivate &other)
     self._noteCreation(QGeoCameraTilesPrivate, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN22QGeoCameraTilesPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

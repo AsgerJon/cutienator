@@ -15,6 +15,24 @@
       "nothing", "address", "int"
     ],
     "ritual_get_12QCCachedPath13commandsCount": ["int", "address"],
-    "ritual_set_12QCCachedPath13commandsCount": ["nothing", "address", "int"]
+    "ritual_set_12QCCachedPath13commandsCount": ["nothing", "address", "int"],
+    "ritual_map_make_QHash_quint32_QCCachedPath": ["address"],
+    "ritual_map_put_QHash_quint32_QCCachedPath": [
+      "nothing", "address", "unsigned int", "address"
+    ],
+    "ritual_map_size_QHash_quint32_QCCachedPath": ["long long", "address"],
+    "ritual_map_key_QHash_quint32_QCCachedPath": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_quint32_QCCachedPath": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_quint32_QCCachedPath": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_map_get_QHash_quint32_QCCachedPath": [
+      "address", "address", "unsigned int"
+    ],
+    "ritual_map_drop_QHash_quint32_QCCachedPath": ["nothing", "address"]
   }
 }

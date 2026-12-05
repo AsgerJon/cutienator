@@ -148,7 +148,8 @@ class QQuickRotationAnimatorPrivate(QQuickAnimatorPrivate):
     #  QQuickRotationAnimatorPrivate::QQuickRotationAnimatorPrivate()
     self._noteCreation(
         QQuickRotationAnimatorPrivate, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN29QQuickRotationAnimatorPrivateC1Ev'))
+            'QtQuick', 'ritual_ZN29QQuickRotationAnimatorPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

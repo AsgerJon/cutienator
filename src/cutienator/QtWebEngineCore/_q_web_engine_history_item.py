@@ -266,7 +266,8 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     #      QWebEngineHistoryItem &other)
     self._noteCreation(QWebEngineHistoryItem, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN21QWebEngineHistoryItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QWebEngineHistoryItemPrivate)
   @overload(NoneType)
@@ -291,7 +292,8 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QWebEngineHistoryItem, lambda: Rituals.callFrom(
         'QtWebEngineCore',
         'ritual_ZN21QWebEngineHistoryItemC1EP28QWebEngineHistoryItemPrivate',
-        self._addressOf(priv)))
+        self._addressOf(priv),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +358,7 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QWebEngineHistoryItem>': the list of QWebEngineHistoryItem,
 #  which 'QList[QWebEngineHistoryItem]' gives. It is made here, so that there
 #  is one as soon as there can be a QWebEngineHistoryItem.
-QList.createKind(
+QList.createSpecialization(
     QWebEngineHistoryItem, 'value',
     make='ritual_list_make_QWebEngineHistoryItem',
     add='ritual_list_add_QWebEngineHistoryItem',

@@ -143,7 +143,8 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
     """
     #  QMethodRawArguments::QMethodRawArguments()
     self._noteCreation(QMethodRawArguments, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QMethodRawArgumentsC1Ev'))
+        'QtCore', 'ritual_ZN19QMethodRawArgumentsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMethodRawArguments) -> None:
@@ -166,7 +167,8 @@ class QMethodRawArguments(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QMethodRawArguments, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QMethodRawArgumentsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

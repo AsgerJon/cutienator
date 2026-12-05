@@ -1081,3 +1081,22 @@ void ritual_set_14QWindowPrivate14vulkanInstance(
   self->vulkanInstance = value;
 }
 #endif  // QT_CONFIG(vulkan)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QWindow::SurfaceType QWindowPrivate::surfaceType
+extern "C" Q_DECL_EXPORT
+QWindow::SurfaceType ritual_get_14QWindowPrivate11surfaceType(
+    QWindowPrivate *self) {
+  return self->surfaceType;
+}
+
+//  writes the data member QWindow::SurfaceType QWindowPrivate::surfaceType
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWindowPrivate11surfaceType(
+    QWindowPrivate *self,
+    QWindow::SurfaceType value) {
+  self->surfaceType = value;
+}

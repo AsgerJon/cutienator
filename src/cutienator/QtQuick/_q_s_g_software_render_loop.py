@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtGui import QSurface
 from . import QSGRenderLoop
 
@@ -60,8 +61,8 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   'animationDriver', 'sceneGraphContext', 'createRenderContext'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QSGSoftwareRenderLoop that Python can
-  read are attributes, 3 in all: 'sg', 'rc', 'grabContent'; see the section
-  'NAMESPACE'.
+  read are attributes, 4 in all: 'm_backingStores', 'sg', 'rc',
+  'grabContent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -275,7 +276,8 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
       #  QSGSoftwareRenderLoop::WindowData::WindowData()
       self._noteCreation(
           QSGSoftwareRenderLoop.WindowData, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN21QSGSoftwareRenderLoop10WindowDataC1Ev'))
+              'QtQuick', 'ritual_ZN21QSGSoftwareRenderLoop10WindowDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGSoftwareRenderLoop.WindowData) -> None:
@@ -301,7 +303,8 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
           QSGSoftwareRenderLoop.WindowData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN21QSGSoftwareRenderLoop10WindowDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,6 +353,7 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_backingStores = Field()
   sg = Field()
   rc = Field()
   grabContent = Field()
@@ -359,6 +363,22 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_backingStores.GET
+  def _getM_backingStores(self) -> QHash[QQuickWindow, QBackingStore]:
+    """
+    Reads Qt's data member 'QHash<QQuickWindow *, QBackingStore *>
+    QSGSoftwareRenderLoop::m_backingStores' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGSoftwareRenderLoop. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QQuickWindow *, QBackingStore *>
+    #      QSGSoftwareRenderLoop::m_backingStores
+    address = self.uglySide.call(
+        'ritual_get_21QSGSoftwareRenderLoop15m_backingStores',
+    )
+    from ..QtGui import QBackingStore
+    return QHash[QQuickWindow, QBackingStore]._cuteInside(address, self)
 
   @sg.GET
   def _getSg(self) -> Optional[QSGContext]:
@@ -528,6 +548,29 @@ class QSGSoftwareRenderLoop(QSGRenderLoop):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_backingStores.SET
+  def _setM_backingStores(
+      self,
+      value: QHash[QQuickWindow, QBackingStore],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QQuickWindow *, QBackingStore *>
+    QSGSoftwareRenderLoop::m_backingStores'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBackingStore
+    if isinstance(value, (list, tuple)):
+      value = QHash[QQuickWindow, QBackingStore](value)
+    if not isinstance(value, QHash[QQuickWindow, QBackingStore]):
+      raise TypeException(
+          'm_backingStores', value, QHash[QQuickWindow, QBackingStore])
+    #  writes the data member QHash<QQuickWindow *, QBackingStore *>
+    #      QSGSoftwareRenderLoop::m_backingStores
+    self.uglySide.call(
+        'ritual_set_21QSGSoftwareRenderLoop15m_backingStores',
+        self._valueOf(value),
+    )
 
   @sg.SET
   def _setSg(self, value: QSGContext) -> None:

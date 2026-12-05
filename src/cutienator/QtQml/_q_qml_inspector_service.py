@@ -130,7 +130,8 @@ class QQmlInspectorService(QQmlDebugService):
     #  QString QQmlInspectorService::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN20QQmlInspectorService2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -284,8 +285,9 @@ class QQmlInspectorService(QQmlDebugService):
     #  QQmlInspectorService::QQmlInspectorService(float version, QObject
     #      *parent)
     self._noteCreation(QQmlInspectorService, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20QQmlInspectorServiceC1EfP7QObject', version,
-        self._addressOf(parent, 'QObject')))
+        'QtQml', 'ritual_ZN20QQmlInspectorServiceC1EfP7QObject',
+        version, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

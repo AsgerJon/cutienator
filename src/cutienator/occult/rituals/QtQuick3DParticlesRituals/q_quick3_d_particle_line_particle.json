@@ -221,6 +221,24 @@
     ],
     "ritual_set_28QQuick3DParticleLineParticle14m_texcoordMode": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle16m_lineHeaderData": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle16m_lineHeaderData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle10m_lineData": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle10m_lineData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuick3DParticleLineParticle13m_fadeOutData": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuick3DParticleLineParticle13m_fadeOutData": [
+      "nothing", "address", "address"
     ]
   }
 }

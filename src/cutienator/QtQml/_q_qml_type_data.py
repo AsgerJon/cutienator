@@ -288,7 +288,8 @@ class QQmlTypeData(QQmlNotifyingBlob):
       #  QQmlTypeData::ScriptReference::ScriptReference()
       self._noteCreation(
           QQmlTypeData.ScriptReference, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN12QQmlTypeData15ScriptReferenceC1Ev'))
+              'QtQml', 'ritual_ZN12QQmlTypeData15ScriptReferenceC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypeData.ScriptReference) -> None:
@@ -313,7 +314,8 @@ class QQmlTypeData(QQmlNotifyingBlob):
       self._noteCreation(
           QQmlTypeData.ScriptReference, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN12QQmlTypeData15ScriptReferenceC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,7 +341,7 @@ class QQmlTypeData(QQmlNotifyingBlob):
   #  QQmlTypeData::ScriptReference, which 'QList[ScriptReference]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QQmlTypeData::ScriptReference.
-  QList.createKind(
+  QList.createSpecialization(
       ScriptReference, 'value',
       make='ritual_list_make_QQmlTypeData__ScriptReference',
       add='ritual_list_add_QQmlTypeData__ScriptReference',
@@ -663,7 +665,8 @@ class QQmlTypeData(QQmlNotifyingBlob):
       #  QQmlTypeData::TypeReference::TypeReference()
       self._noteCreation(
           QQmlTypeData.TypeReference, lambda: Rituals.callFrom(
-              'QtQml', 'ritual_ZN12QQmlTypeData13TypeReferenceC1Ev'))
+              'QtQml', 'ritual_ZN12QQmlTypeData13TypeReferenceC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTypeData.TypeReference) -> None:
@@ -687,7 +690,8 @@ class QQmlTypeData(QQmlNotifyingBlob):
       self._noteCreation(
           QQmlTypeData.TypeReference, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN12QQmlTypeData13TypeReferenceC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -713,7 +717,7 @@ class QQmlTypeData(QQmlNotifyingBlob):
   #  QQmlTypeData::TypeReference, which 'QList[TypeReference]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QQmlTypeData::TypeReference.
-  QList.createKind(
+  QList.createSpecialization(
       TypeReference, 'value',
       make='ritual_list_make_QQmlTypeData__TypeReference',
       add='ritual_list_add_QQmlTypeData__TypeReference',
@@ -772,7 +776,8 @@ class QQmlTypeData(QQmlNotifyingBlob):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN12QQmlTypeData2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -500,3 +500,29 @@ QTypeRevision *ritual_get_18QQmlPluginImporter7version(
     QQmlPluginImporter *self) {
   return new QTypeRevision(self->version);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_LINUX)
+//  QString QQmlPluginImporter::resolvePlugin(const QString
+//      &qmldirPluginPath, const QString &baseName)
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZN18QQmlPluginImporter13resolvePluginERK7QStringS2_(
+    QQmlPluginImporter *self,
+    const QString *qmldirPluginPath,
+    const QString *baseName) {
+  return new QString(self->resolvePlugin(*qmldirPluginPath, *baseName));
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  void QQmlPluginImporter::finalizePlugin(QObject *instance, const QString
+//      &path)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QQmlPluginImporter14finalizePluginEP7QObjectRK7QString(
+    QQmlPluginImporter *self,
+    QObject *instance,
+    const QString *path) {
+  self->finalizePlugin(instance, *path);
+}

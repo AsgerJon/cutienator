@@ -197,7 +197,8 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     #  QOpcUaContentFilterElementResult::QOpcUaContentFilterElementResult()
     self._noteCreation(
         QOpcUaContentFilterElementResult, lambda: Rituals.callFrom(
-            'QtOpcUa', 'ritual_ZN32QOpcUaContentFilterElementResultC1Ev'))
+            'QtOpcUa', 'ritual_ZN32QOpcUaContentFilterElementResultC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaContentFilterElementResult) -> None:
@@ -222,7 +223,8 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaContentFilterElementResult, lambda: Rituals.callFrom(
             'QtOpcUa', 'ritual_ZN32QOpcUaContentFilterElementResultC1ERKS_',
-            self._valueOf(rhs)))
+            self._valueOf(rhs),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +295,7 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
 #  QOpcUaContentFilterElementResult, which
 #  'QList[QOpcUaContentFilterElementResult]' gives. It is made here, so that
 #  there is one as soon as there can be a QOpcUaContentFilterElementResult.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaContentFilterElementResult, 'value',
     make='ritual_list_make_QOpcUaContentFilterElementResult',
     add='ritual_list_add_QOpcUaContentFilterElementResult',

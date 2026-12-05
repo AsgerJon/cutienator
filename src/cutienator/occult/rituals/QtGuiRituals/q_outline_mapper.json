@@ -68,6 +68,9 @@
     "ritual_get_14QOutlineMapper18m_in_clip_elements": ["bool", "address"],
     "ritual_set_14QOutlineMapper18m_in_clip_elements": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN14QOutlineMapper15convertElementsEPK7QPointFPKN12QPainterPath11ElementTypeEi": [
+      "nothing", "address", "address", "address", "int"
     ]
   }
 }

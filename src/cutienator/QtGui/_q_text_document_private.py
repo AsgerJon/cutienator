@@ -93,13 +93,14 @@ class QTextDocumentPrivate(QObjectPrivate):
   'ensureMaximumBlockCount', 'get', 'canLayout', 'contentsChanged',
   'compressPieceTable', 'mergeCachedResources'. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QTextDocumentPrivate
-  that Python can read are attributes, 39 in all: 'wasUndoAvailable',
+  that Python can read are attributes, 41 in all: 'wasUndoAvailable',
   'wasRedoAvailable', 'text', 'unreachableCharacterCount', 'undoStack',
   'undoEnabled', 'undoState', 'revision', 'modifiedState', 'modified',
   'editBlock', 'editBlockCursorPosition', 'docChangeFrom',
   'docChangeOldLength', 'docChangeLength', 'framesDirty', 'rtFrame', 'lout',
-  'initialBlockCharFormatIndex', 'cursors', 'objects', 'defaultStyleSheet',
-  'lastBlockCount', 'inContentsChange', 'layoutEnabled', 'defaultTextOption',
+  'initialBlockCharFormatIndex', 'cursors', 'objects', 'resources',
+  'cachedResources', 'defaultStyleSheet', 'lastBlockCount',
+  'inContentsChange', 'layoutEnabled', 'defaultTextOption',
   'defaultCursorMoveStyle', 'parsedDefaultStyleSheet', 'maximumBlockCount',
   'needsEnsureMaximumBlockCount', 'blockCursorAdjustment', 'pageSize',
   'title', 'url', 'cssMedia', 'frontMatter', 'indentWidth', 'documentMargin',
@@ -214,7 +215,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     #      &it)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN20QTextDocumentPrivate5blockERK10QTextBlock',
-        CuteMixin._valueOf(it))
+        CuteMixin._valueOf(it),
+    )
     from . import QTextBlockData
     return QTextBlockData._cuteAt(address)
 
@@ -238,7 +240,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     #  void QTextDocumentPrivate::clearFrame(QTextFrame *f)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN20QTextDocumentPrivate10clearFrameEP10QTextFrame',
-        CuteMixin._addressOf(f))
+        CuteMixin._addressOf(f),
+    )
 
   @staticmethod
   @overload(QTextDocument)
@@ -270,7 +273,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     #      QTextDocument *document)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN20QTextDocumentPrivate3getEPK13QTextDocument',
-        CuteMixin._addressOf(document))
+        CuteMixin._addressOf(document),
+    )
     return QTextDocumentPrivate._cuteAt(address)
 
   @staticmethod
@@ -299,7 +303,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     #  QTextDocumentPrivate *QTextDocumentPrivate::get(QTextBlock &block)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN20QTextDocumentPrivate3getER10QTextBlock',
-        CuteMixin._addressOf(block))
+        CuteMixin._addressOf(block),
+    )
     return QTextDocumentPrivate._cuteAt(address)
 
   @staticmethod
@@ -328,7 +333,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     #  QTextDocumentPrivate *QTextDocumentPrivate::get(QTextObject *object)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN20QTextDocumentPrivate3getEP11QTextObject',
-        CuteMixin._addressOf(object))
+        CuteMixin._addressOf(object),
+    )
     return QTextDocumentPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,6 +386,8 @@ class QTextDocumentPrivate(QObjectPrivate):
   initialBlockCharFormatIndex = Field()
   cursors = Field()
   objects = Field()
+  resources = Field()
+  cachedResources = Field()
   defaultStyleSheet = Field()
   lastBlockCount = Field()
   inContentsChange = Field()
@@ -625,6 +633,38 @@ class QTextDocumentPrivate(QObjectPrivate):
     address = self.uglySide.call('ritual_get_20QTextDocumentPrivate7objects')
     from . import QTextObject
     return QMap[int, QTextObject]._cuteInside(address, self)
+
+  @resources.GET
+  def _getResources(self) -> QMap[QUrl, QVariant]:
+    """
+    Reads Qt's data member 'QMap<QUrl, QVariant>
+    QTextDocumentPrivate::resources' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTextDocumentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QUrl, QVariant>
+    #      QTextDocumentPrivate::resources
+    address = self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate9resources',
+    )
+    from ..QtCore import QVariant
+    return QMap[QUrl, QVariant]._cuteInside(address, self)
+
+  @cachedResources.GET
+  def _getCachedResources(self) -> QMap[QUrl, QVariant]:
+    """
+    Reads Qt's data member 'QMap<QUrl, QVariant>
+    QTextDocumentPrivate::cachedResources' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTextDocumentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QUrl, QVariant>
+    #      QTextDocumentPrivate::cachedResources
+    address = self.uglySide.call(
+        'ritual_get_20QTextDocumentPrivate15cachedResources',
+    )
+    from ..QtCore import QVariant
+    return QMap[QUrl, QVariant]._cuteInside(address, self)
 
   @defaultStyleSheet.GET
   def _getDefaultStyleSheet(self) -> str:
@@ -1628,6 +1668,43 @@ class QTextDocumentPrivate(QObjectPrivate):
         'ritual_set_20QTextDocumentPrivate7objects', self._valueOf(value),
     )
 
+  @resources.SET
+  def _setResources(self, value: QMap[QUrl, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QMap<QUrl, QVariant>
+    QTextDocumentPrivate::resources'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[QUrl, QVariant](value)
+    if not isinstance(value, QMap[QUrl, QVariant]):
+      raise TypeException('resources', value, QMap[QUrl, QVariant])
+    #  writes the data member QMap<QUrl, QVariant>
+    #      QTextDocumentPrivate::resources
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate9resources', self._valueOf(value),
+    )
+
+  @cachedResources.SET
+  def _setCachedResources(self, value: QMap[QUrl, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QMap<QUrl, QVariant>
+    QTextDocumentPrivate::cachedResources'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[QUrl, QVariant](value)
+    if not isinstance(value, QMap[QUrl, QVariant]):
+      raise TypeException('cachedResources', value, QMap[QUrl, QVariant])
+    #  writes the data member QMap<QUrl, QVariant>
+    #      QTextDocumentPrivate::cachedResources
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate15cachedResources',
+        self._valueOf(value),
+    )
+
   @defaultStyleSheet.SET
   def _setDefaultStyleSheet(self, value: str) -> None:
     """
@@ -2060,7 +2137,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     """
     #  QTextDocumentPrivate::QTextDocumentPrivate()
     self._noteCreation(QTextDocumentPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QTextDocumentPrivateC1Ev'))
+        'QtGui', 'ritual_ZN20QTextDocumentPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, m: QTextDocumentPrivate) -> None:
@@ -2082,7 +2160,8 @@ class QTextDocumentPrivate(QObjectPrivate):
     #  QTextDocumentPrivate::QTextDocumentPrivate(const QTextDocumentPrivate
     #      &m)
     self._noteCreation(QTextDocumentPrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20QTextDocumentPrivateC1ERKS_', self._valueOf(m)))
+        'QtGui', 'ritual_ZN20QTextDocumentPrivateC1ERKS_', self._valueOf(m),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

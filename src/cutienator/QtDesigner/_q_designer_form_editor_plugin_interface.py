@@ -212,7 +212,8 @@ class QDesignerFormEditorPluginInterface(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QDesignerFormEditorPluginInterface, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN34QDesignerFormEditorPluginInterfaceC1Ev'))
+            'ritual_ZN34QDesignerFormEditorPluginInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

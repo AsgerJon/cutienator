@@ -140,8 +140,9 @@ class ChartItem(ChartElement):
     """
     #  QString ChartItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN9ChartItem2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCharts', 'ritual_ZN9ChartItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,7 +364,7 @@ class ChartItem(ChartElement):
 #  Qt's 'QList<ChartItem *>': the list of ChartItem, which 'QList[ChartItem]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  ChartItem.
-QList.createKind(
+QList.createSpecialization(
     ChartItem, 'address',
     make='ritual_list_make_ChartItem_ptr',
     add='ritual_list_add_ChartItem_ptr',

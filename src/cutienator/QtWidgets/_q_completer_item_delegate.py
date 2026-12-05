@@ -178,7 +178,8 @@ class QCompleterItemDelegate(QStyledItemDelegate):
     self._noteCreation(QCompleterItemDelegate, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN22QCompleterItemDelegateC1EP17QAbstractItemView',
-        self._addressOf(view)))
+        self._addressOf(view),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

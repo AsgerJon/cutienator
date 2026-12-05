@@ -75,6 +75,10 @@
     ],
     "ritual_set_19BarItemModelHandler21m_haveRotationPattern": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_19BarItemModelHandler12m_proxyArray": ["address", "address"],
+    "ritual_set_19BarItemModelHandler12m_proxyArray": [
+      "nothing", "address", "address"
     ]
   }
 }

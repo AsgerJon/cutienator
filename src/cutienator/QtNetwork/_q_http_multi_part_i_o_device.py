@@ -339,7 +339,8 @@ class QHttpMultiPartIODevice(QIODevice):
     self._noteCreation(QHttpMultiPartIODevice, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN22QHttpMultiPartIODeviceC1EP21QHttpMultiPartPrivate',
-        self._addressOf(parentMultiPart)))
+        self._addressOf(parentMultiPart),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

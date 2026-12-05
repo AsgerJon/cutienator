@@ -256,7 +256,8 @@ class RequiredPropertyInfo(CuteMixin, metaclass=MetaCute):
     """
     #  RequiredPropertyInfo::RequiredPropertyInfo()
     self._noteCreation(RequiredPropertyInfo, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN20RequiredPropertyInfoC1Ev'))
+        'QtQml', 'ritual_ZN20RequiredPropertyInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RequiredPropertyInfo) -> None:
@@ -279,7 +280,8 @@ class RequiredPropertyInfo(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(RequiredPropertyInfo, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN20RequiredPropertyInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,7 +143,8 @@ class LegendScroller(QLegend, Scroller):
     #  QString LegendScroller::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14LegendScroller2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +354,8 @@ class LegendScroller(QLegend, Scroller):
     #  LegendScroller::LegendScroller(QChart *chart)
     self._noteCreation(LegendScroller, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14LegendScrollerC1EP6QChart',
-        self._addressOf(chart)))
+        self._addressOf(chart),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

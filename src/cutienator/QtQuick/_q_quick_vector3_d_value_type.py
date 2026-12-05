@@ -114,7 +114,8 @@ class QQuickVector3DValueType(QVector3D):
     #  QVariant QQuickVector3DValueType::create(const QJSValue &params)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickVector3DValueType6createERK8QJSValue',
-        CuteMixin._valueOf(params))
+        CuteMixin._valueOf(params),
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -589,7 +590,8 @@ class QQuickVector3DValueType(QVector3D):
     """
     #  QQuickVector3DValueType::QQuickVector3DValueType()
     self._noteCreation(QQuickVector3DValueType, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN23QQuickVector3DValueTypeC1Ev'))
+        'QtQuick', 'ritual_ZN23QQuickVector3DValueTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickVector3DValueType) -> None:
@@ -612,7 +614,8 @@ class QQuickVector3DValueType(QVector3D):
     #      QQuickVector3DValueType &other)
     self._noteCreation(QQuickVector3DValueType, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickVector3DValueTypeC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QVector3D)
   def __init__(self, vector3D: QVector3D) -> None:
@@ -635,7 +638,8 @@ class QQuickVector3DValueType(QVector3D):
     #      &vector3D)
     self._noteCreation(QQuickVector3DValueType, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickVector3DValueTypeC1ERK9QVector3D',
-        self._valueOf(vector3D)))
+        self._valueOf(vector3D),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

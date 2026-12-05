@@ -123,7 +123,8 @@ class ModelNodeMetaObject(QQmlOpenMetaObject):
     #  ModelNodeMetaObject *ModelNodeMetaObject::get(QObject *obj)
     address = Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN19ModelNodeMetaObject3getEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     return ModelNodeMetaObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

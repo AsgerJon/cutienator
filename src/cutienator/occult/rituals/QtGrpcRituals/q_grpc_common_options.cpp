@@ -376,3 +376,138 @@ QGrpcCommonOptions *ritual_ZN18QGrpcCommonOptionsC1ERKS_(
     const QGrpcCommonOptions *other) {
   return new QGrpcCommonOptions(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member std::optional<std::chrono::milliseconds>
+//      QGrpcCommonOptions::m_timeout
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_18QGrpcCommonOptions9m_timeout(
+    QGrpcCommonOptions *self) {
+  static thread_local long long held;
+  return [](const std::optional<std::chrono::milliseconds> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(given->count());
+    return &held;
+  }(self->m_timeout);
+}
+
+//  writes the data member std::optional<std::chrono::milliseconds>
+//      QGrpcCommonOptions::m_timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGrpcCommonOptions9m_timeout(
+    QGrpcCommonOptions *self,
+    const long long *value) {
+  self->m_timeout = value ? std::optional<std::chrono::milliseconds>(std::chrono::milliseconds(*value)) : std::optional<std::chrono::milliseconds>();
+}
+
+//  reads the data member QMultiHash<QByteArray, QByteArray>
+//      QGrpcCommonOptions::m_metadata
+extern "C" Q_DECL_EXPORT
+QMultiHash<QByteArray, QByteArray> *ritual_get_18QGrpcCommonOptions10m_metadata(
+    QGrpcCommonOptions *self) {
+  return &self->m_metadata;
+}
+
+//  writes the data member QMultiHash<QByteArray, QByteArray>
+//      QGrpcCommonOptions::m_metadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGrpcCommonOptions10m_metadata(
+    QGrpcCommonOptions *self,
+    const QMultiHash<QByteArray, QByteArray> *value) {
+  self->m_metadata = *value;
+}
+
+#if QT_DEPRECATED_SINCE(6, 13)
+//  reads the data member QHash<QByteArray, QByteArray>
+//      QGrpcCommonOptions::m_deprecatedMetadata
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QByteArray> *ritual_get_18QGrpcCommonOptions20m_deprecatedMetadata(
+    QGrpcCommonOptions *self) {
+  return &self->m_deprecatedMetadata;
+}
+#endif  // QT_DEPRECATED_SINCE(6, 13)
+
+#if QT_DEPRECATED_SINCE(6, 13)
+//  writes the data member QHash<QByteArray, QByteArray>
+//      QGrpcCommonOptions::m_deprecatedMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGrpcCommonOptions20m_deprecatedMetadata(
+    QGrpcCommonOptions *self,
+    const QHash<QByteArray, QByteArray> *value) {
+  self->m_deprecatedMetadata = *value;
+}
+#endif  // QT_DEPRECATED_SINCE(6, 13)
+
+//  reads the data member std::optional<bool>
+//      QGrpcCommonOptions::m_filterServerMetadata
+extern "C" Q_DECL_EXPORT
+bool *ritual_get_18QGrpcCommonOptions22m_filterServerMetadata(
+    QGrpcCommonOptions *self) {
+  static thread_local bool held;
+  return [](const std::optional<bool> &given) -> bool * {
+    if (!given) return nullptr;
+    held = static_cast<bool>(*given);
+    return &held;
+  }(self->m_filterServerMetadata);
+}
+
+//  writes the data member std::optional<bool>
+//      QGrpcCommonOptions::m_filterServerMetadata
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGrpcCommonOptions22m_filterServerMetadata(
+    QGrpcCommonOptions *self,
+    const bool *value) {
+  self->m_filterServerMetadata = value ? std::optional<bool>(static_cast<bool>(*value)) : std::optional<bool>();
+}
+
+//  reads the data member std::optional<quint64>
+//      QGrpcCommonOptions::m_maximumReceiveMessageSize
+extern "C" Q_DECL_EXPORT
+unsigned long long *ritual_get_18QGrpcCommonOptions27m_maximumReceiveMessageSize(
+    QGrpcCommonOptions *self) {
+  static thread_local unsigned long long held;
+  return [](const std::optional<quint64> &given) -> unsigned long long * {
+    if (!given) return nullptr;
+    held = static_cast<unsigned long long>(*given);
+    return &held;
+  }(self->m_maximumReceiveMessageSize);
+}
+
+//  writes the data member std::optional<quint64>
+//      QGrpcCommonOptions::m_maximumReceiveMessageSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGrpcCommonOptions27m_maximumReceiveMessageSize(
+    QGrpcCommonOptions *self,
+    const unsigned long long *value) {
+  self->m_maximumReceiveMessageSize = value ? std::optional<quint64>(static_cast<quint64>(*value)) : std::optional<quint64>();
+}
+
+//  reads the data member std::optional<QtGrpc::CompressionAlgorithm>
+//      QGrpcCommonOptions::m_requestCompression
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_18QGrpcCommonOptions20m_requestCompression(
+    QGrpcCommonOptions *self) {
+  static thread_local long long held;
+  return [](const std::optional<QtGrpc::CompressionAlgorithm> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_requestCompression);
+}
+
+//  writes the data member std::optional<QtGrpc::CompressionAlgorithm>
+//      QGrpcCommonOptions::m_requestCompression
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGrpcCommonOptions20m_requestCompression(
+    QGrpcCommonOptions *self,
+    const long long *value) {
+  self->m_requestCompression = value ? std::optional<QtGrpc::CompressionAlgorithm>(static_cast<QtGrpc::CompressionAlgorithm>(*value)) : std::optional<QtGrpc::CompressionAlgorithm>();
+}

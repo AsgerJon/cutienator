@@ -169,7 +169,8 @@ class ScalableEntry(QIconLoaderEngineEntry):
     """
     #  ScalableEntry::ScalableEntry()
     self._noteCreation(ScalableEntry, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13ScalableEntryC1Ev'))
+        'QtGui', 'ritual_ZN13ScalableEntryC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ScalableEntry) -> None:
@@ -188,7 +189,8 @@ class ScalableEntry(QIconLoaderEngineEntry):
     """
     #  ScalableEntry::ScalableEntry(const ScalableEntry &other)
     self._noteCreation(ScalableEntry, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13ScalableEntryC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN13ScalableEntryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

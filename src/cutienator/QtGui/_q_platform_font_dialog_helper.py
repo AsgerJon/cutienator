@@ -135,7 +135,8 @@ class QPlatformFontDialogHelper(QPlatformDialogHelper):
     #      int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN25QPlatformFontDialogHelper2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

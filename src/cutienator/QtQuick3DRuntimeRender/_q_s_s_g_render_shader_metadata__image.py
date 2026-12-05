@@ -21,6 +21,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderShaderMetadata
 
 
@@ -219,7 +220,8 @@ class Image(QSSGRenderShaderMetadata.Uniform):
     #  QSSGRenderShaderMetadata::Image::Image()
     self._noteCreation(Image, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
-        'ritual_ZN24QSSGRenderShaderMetadata5ImageC1Ev'))
+        'ritual_ZN24QSSGRenderShaderMetadata5ImageC1Ev',
+    ))
 
   @overload(QSSGRenderShaderMetadata.Uniform)
   def __init__(self, u: QSSGRenderShaderMetadata.Uniform) -> None:
@@ -242,7 +244,8 @@ class Image(QSSGRenderShaderMetadata.Uniform):
     self._noteCreation(Image, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKNS_7UniformE',
-        self._valueOf(u)))
+        self._valueOf(u),
+    ))
 
   @overload(THIS)
   def __init__(self, other: Image) -> None:
@@ -267,7 +270,8 @@ class Image(QSSGRenderShaderMetadata.Uniform):
     self._noteCreation(Image, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender',
         'ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,3 +292,17 @@ class Image(QSSGRenderShaderMetadata.Uniform):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGRenderShaderMetadata::Image>': the list of
+#  QSSGRenderShaderMetadata::Image, which 'QList[Image]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  QSSGRenderShaderMetadata::Image.
+QList.createSpecialization(
+    Image, 'value',
+    make='ritual_list_make_QSSGRenderShaderMetadata__Image',
+    add='ritual_list_add_QSSGRenderShaderMetadata__Image',
+    size='ritual_list_size_QSSGRenderShaderMetadata__Image',
+    at='ritual_list_at_QSSGRenderShaderMetadata__Image',
+    drop='ritual_list_drop_QSSGRenderShaderMetadata__Image',
+)

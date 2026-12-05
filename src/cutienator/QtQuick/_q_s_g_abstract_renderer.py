@@ -158,7 +158,8 @@ class QSGAbstractRenderer(QObject):
     #  QString QSGAbstractRenderer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QSGAbstractRenderer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -750,7 +751,8 @@ class QSGAbstractRenderer(QObject):
     #  QSGAbstractRenderer::QSGAbstractRenderer(QObject *parent)
     self._noteCreation(QSGAbstractRenderer, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QSGAbstractRendererC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -870,7 +872,7 @@ class QSGAbstractRenderer(QObject):
 #  Qt's 'QList<QSGAbstractRenderer *>': the list of QSGAbstractRenderer,
 #  which 'QList[QSGAbstractRenderer]' gives. It is made here, so that there
 #  is one as soon as there can be a QSGAbstractRenderer.
-QList.createKind(
+QList.createSpecialization(
     QSGAbstractRenderer, 'address',
     make='ritual_list_make_QSGAbstractRenderer_ptr',
     add='ritual_list_add_QSGAbstractRenderer_ptr',

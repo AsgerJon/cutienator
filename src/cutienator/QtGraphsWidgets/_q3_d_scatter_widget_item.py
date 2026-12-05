@@ -136,7 +136,8 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
     #  QString Q3DScatterWidgetItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN20Q3DScatterWidgetItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -405,7 +406,8 @@ class Q3DScatterWidgetItem(Q3DGraphsWidgetItem):
     #  Q3DScatterWidgetItem::Q3DScatterWidgetItem(QObject *parent)
     self._noteCreation(Q3DScatterWidgetItem, lambda: Rituals.callFrom(
         'QtGraphsWidgets', 'ritual_ZN20Q3DScatterWidgetItemC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

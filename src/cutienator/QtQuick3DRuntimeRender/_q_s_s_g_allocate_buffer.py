@@ -328,7 +328,8 @@ class QSSGAllocateBuffer(QSSGCommand):
     """
     #  QSSGAllocateBuffer::QSSGAllocateBuffer()
     self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGAllocateBufferC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGAllocateBufferC1Ev',
+    ))
 
   @overload(
       QByteArray, QSSGRenderTextureFormat, QSSGRenderTextureFilterOp,
@@ -385,9 +386,10 @@ class QSSGAllocateBuffer(QSSGCommand):
         'QtQuick3DRuntimeRender',
         'ritual_ZN18QSSGAllocateBufferC1ERK10QByteArray23QSSGRenderTextureF'
         'ormat25QSSGRenderTextureFilterOp24QSSGRenderTextureCoordOpf23QSSGA'
-        'llocateBufferFlags', self._valueOf(inName), self._valueOf(inFormat),
-        inFilterOp.value, inCoordOp.value, inMultiplier,
-        self._valueOf(inFlags)))
+        'llocateBufferFlags',
+        self._valueOf(inName), self._valueOf(inFormat), inFilterOp.value,
+        inCoordOp.value, inMultiplier, self._valueOf(inFlags),
+    ))
 
   @overload(THIS)
   def __init__(self, command: QSSGAllocateBuffer) -> None:
@@ -410,7 +412,8 @@ class QSSGAllocateBuffer(QSSGCommand):
     #      &command)
     self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN18QSSGAllocateBufferC1ERKS_',
-        self._valueOf(command)))
+        self._valueOf(command),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

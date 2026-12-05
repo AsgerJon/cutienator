@@ -26,11 +26,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QDataStream, QVariant
+  from . import QRemoteObjectRootSource, QRemoteObjectSourceBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
+  QRemoteObjectRootSource = WAIT['QRemoteObjectRootSource']
+  QRemoteObjectSourceBase = WAIT['QRemoteObjectSourceBase']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -243,9 +246,12 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     self.uglySide.call(ritual, self._addressOf(in_), self._valueOf(objects))
     return objects
 
-  @overload(int)
+  @overload(QRemoteObjectRootSource)
   @overload(NoneType)
-  def serializeInitPacket(self, source: Optional[int]) -> None:
+  def serializeInitPacket(
+      self,
+      source: Optional[QRemoteObjectRootSource],
+  ) -> None:
     """
     Calls Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::serializeInitPacket(const
@@ -257,10 +263,9 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectRootSource', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectRootSource]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
     #  void QRemoteObjectPackets::QDataStreamCodec::serializeInitPacket(const
     #      QRemoteObjectRootSource *a0)
@@ -271,11 +276,14 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
       ritual = (
           'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec19serialize'
           'InitPacketEPK23QRemoteObjectRootSource')
-    self.uglySide.call(ritual, source)
+    self.uglySide.call(ritual, self._addressOf(source))
 
-  @overload(int)
+  @overload(QRemoteObjectRootSource)
   @overload(NoneType)
-  def serializeInitDynamicPacket(self, source: Optional[int]) -> None:
+  def serializeInitDynamicPacket(
+      self,
+      source: Optional[QRemoteObjectRootSource],
+  ) -> None:
     """
     Calls Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::serializeInitDynamicPacket(const
@@ -287,24 +295,23 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectRootSource', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectRootSource]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
     #  void QRemoteObjectPackets::QDataStreamCodec::
     #      serializeInitDynamicPacket(const QRemoteObjectRootSource *a0)
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec26serializeInitDy'
         'namicPacketEPK23QRemoteObjectRootSource',
-        source,
+        self._addressOf(source),
     )
 
-  @overload(int, int)
+  @overload(QRemoteObjectSourceBase, int)
   @overload(NoneType, int)
   def serializePropertyChangePacket(
       self,
-      source: Optional[int],
+      source: Optional[QRemoteObjectSourceBase],
       signalIndex: int,
   ) -> None:
     """
@@ -318,10 +325,9 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectSourceBase', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectSourceBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
 
     signalIndex : int
       Passed on as it is.
@@ -336,7 +342,7 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
       ritual = (
           'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec29serialize'
           'PropertyChangePacketEP23QRemoteObjectSourceBasei')
-    self.uglySide.call(ritual, source, signalIndex)
+    self.uglySide.call(ritual, self._addressOf(source), signalIndex)
 
   @overload(QDataStream, int, QVariant)
   def deserializePropertyChangePacket(
@@ -392,11 +398,11 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     )
     return index.value
 
-  @overload(int, int)
+  @overload(QRemoteObjectSourceBase, int)
   @overload(NoneType, int)
   def serializeProperty(
       self,
-      source: Optional[int],
+      source: Optional[QRemoteObjectSourceBase],
       internalIndex: int,
   ) -> None:
     """
@@ -410,10 +416,9 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectSourceBase', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectSourceBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
 
     internalIndex : int
       Passed on as it is.
@@ -423,7 +428,7 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec17serializeProper'
         'tyEPK23QRemoteObjectSourceBasei',
-        source, internalIndex,
+        self._addressOf(source), internalIndex,
     )
 
   @overload(str)
@@ -906,9 +911,12 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
           'ritual_own_ZN20QRemoteObjectPackets16QDataStreamCodec5resetEv')
     self.uglySide.call(ritual)
 
-  @overload(int)
+  @overload(QRemoteObjectSourceBase)
   @overload(NoneType)
-  def serializeProperties(self, source: Optional[int]) -> None:
+  def serializeProperties(
+      self,
+      source: Optional[QRemoteObjectSourceBase],
+  ) -> None:
     """
     Calls Qt's 'void
     QRemoteObjectPackets::QDataStreamCodec::serializeProperties(const
@@ -920,17 +928,16 @@ class QDataStreamCodec(QRemoteObjectPackets.CodecBase):
     Parameters
     ----------
 
-    source : Optional[int]
-      The address of a 'QRemoteObjectSourceBase', which no cute class stands
-      for, as a number: an int, passed on as it is. None is passed on as no
-      address.
+    source : Optional[QRemoteObjectSourceBase]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
     #  void QRemoteObjectPackets::QDataStreamCodec::serializeProperties(const
     #      QRemoteObjectSourceBase *source)
     self.uglySide.call(
         'ritual_ZN20QRemoteObjectPackets16QDataStreamCodec19serializeProper'
         'tiesEPK23QRemoteObjectSourceBase',
-        source,
+        self._addressOf(source),
     )
 
   @staticmethod

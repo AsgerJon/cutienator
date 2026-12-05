@@ -25,6 +25,9 @@
     ],
     "ritual_set_28QSequentialAnimationGroupJob14AnimationIndex9animation": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexD1Ev": [
+      "nothing", "address"
     ]
   }
 }

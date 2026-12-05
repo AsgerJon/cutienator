@@ -138,7 +138,8 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN18QHttpServerRequest6createERK17QHttpServerParser',
-        CuteMixin._valueOf(parser))
+        CuteMixin._valueOf(parser),
+    )
     return QHttpServerRequest._cuteOwning(address)
 
   @staticmethod
@@ -176,8 +177,9 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN18QHttpServerRequest6createERK17QHttpServerParserRK17QSsl'
-        'Configuration', CuteMixin._valueOf(parser),
-        CuteMixin._valueOf(configuration))
+        'Configuration',
+        CuteMixin._valueOf(parser), CuteMixin._valueOf(configuration),
+    )
     return QHttpServerRequest._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,7 +450,8 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     #  QDebug operator<<(QDebug debug, const QHttpServerRequest &request)
     address = Rituals.callFrom(
         'QtHttpServer', 'ritual_Zls6QDebugRK18QHttpServerRequest',
-        CuteMixin._valueOf(debug), CuteMixin._valueOf(self))
+        CuteMixin._valueOf(debug), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -477,7 +480,8 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     """
     #  QHttpServerRequest::QHttpServerRequest()
     self._noteCreation(QHttpServerRequest, lambda: Rituals.callFrom(
-        'QtHttpServer', 'ritual_ZN18QHttpServerRequestC1Ev'))
+        'QtHttpServer', 'ritual_ZN18QHttpServerRequestC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHttpServerRequest) -> None:
@@ -500,7 +504,8 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QHttpServerRequest, lambda: Rituals.callFrom(
         'QtHttpServer', 'ritual_ZN18QHttpServerRequestC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QHostAddress, int, QHostAddress, int)
   def __init__(
@@ -543,7 +548,8 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
         'QtHttpServer',
         'ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_t',
         self._valueOf(remoteAddress), remotePort,
-        self._valueOf(localAddress), localPort))
+        self._valueOf(localAddress), localPort,
+    ))
 
   @overload(QHostAddress, int, QHostAddress, int, QSslConfiguration)
   def __init__(
@@ -592,9 +598,11 @@ class QHttpServerRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QHttpServerRequest, lambda: Rituals.callFrom(
         'QtHttpServer',
         'ritual_ZN18QHttpServerRequestC1ERK12QHostAddresstS2_tRK17QSslConfi'
-        'guration', self._valueOf(remoteAddress), remotePort,
+        'guration',
+        self._valueOf(remoteAddress), remotePort,
         self._valueOf(localAddress), localPort,
-        self._valueOf(sslConfiguration)))
+        self._valueOf(sslConfiguration),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

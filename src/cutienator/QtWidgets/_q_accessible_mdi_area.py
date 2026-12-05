@@ -218,7 +218,8 @@ class QAccessibleMdiArea(QAccessibleWidgetV2):
     #  QAccessibleMdiArea::QAccessibleMdiArea(QWidget *widget)
     self._noteCreation(QAccessibleMdiArea, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QAccessibleMdiAreaC1EP7QWidget',
-        self._addressOf(widget)))
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

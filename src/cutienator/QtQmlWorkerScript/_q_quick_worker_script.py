@@ -140,7 +140,8 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
     #  QString QQuickWorkerScript::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlWorkerScript', 'ritual_ZN18QQuickWorkerScript2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,7 +415,8 @@ class QQuickWorkerScript(QObject, QQmlParserStatus):
     #  QQuickWorkerScript::QQuickWorkerScript(QObject *parent)
     self._noteCreation(QQuickWorkerScript, lambda: Rituals.callFrom(
         'QtQmlWorkerScript', 'ritual_ZN18QQuickWorkerScriptC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

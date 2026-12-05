@@ -1629,3 +1629,60 @@ void ritual_set_17QTextHtmlExporter11closingTags(
     const QList<QString> *value) {
   self->closingTags = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QTextHtmlExporter::emitTable(const QTextTable *table)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QTextHtmlExporter9emitTableEPK10QTextTable(
+    QTextHtmlExporter *self,
+    const QTextTable *table) {
+  self->emitTable(table);
+}
+
+//  void QTextHtmlExporter::emitBlockAttributes(const QTextBlock &block)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QTextHtmlExporter19emitBlockAttributesERK10QTextBlock(
+    QTextHtmlExporter *self,
+    const QTextBlock *block) {
+  self->emitBlockAttributes(*block);
+}
+
+//  bool QTextHtmlExporter::emitCharFormatStyle(const QTextCharFormat
+//      &format)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN17QTextHtmlExporter19emitCharFormatStyleERK15QTextCharFormat(
+    QTextHtmlExporter *self,
+    const QTextCharFormat *format) {
+  return self->emitCharFormatStyle(*format);
+}
+
+//  void QTextHtmlExporter::emitFrameStyle(const QTextFrameFormat &format,
+//      FrameType frameType)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QTextHtmlExporter14emitFrameStyleERK16QTextFrameFormatNS_9FrameTypeE(
+    QTextHtmlExporter *self,
+    const QTextFrameFormat *format,
+    QTextHtmlExporter::FrameType frameType) {
+  self->emitFrameStyle(*format, frameType);
+}
+
+//  void QTextHtmlExporter::emitBorderStyle(QTextFrameFormat::BorderStyle
+//      style)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QTextHtmlExporter15emitBorderStyleEN16QTextFrameFormat11BorderStyleE(
+    QTextHtmlExporter *self,
+    QTextFrameFormat::BorderStyle style) {
+  self->emitBorderStyle(style);
+}
+
+//  void QTextHtmlExporter::emitBackgroundAttribute(const QTextFormat
+//      &format)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QTextHtmlExporter23emitBackgroundAttributeERK11QTextFormat(
+    QTextHtmlExporter *self,
+    const QTextFormat *format) {
+  self->emitBackgroundAttribute(*format);
+}

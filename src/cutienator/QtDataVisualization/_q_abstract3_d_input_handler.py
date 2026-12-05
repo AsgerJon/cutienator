@@ -148,7 +148,8 @@ class QAbstract3DInputHandler(QObject):
     return Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN23QAbstract3DInputHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -493,7 +494,8 @@ class QAbstract3DInputHandler(QObject):
     self._noteCreation(QAbstract3DInputHandler, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN23QAbstract3DInputHandlerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -780,7 +782,7 @@ class QAbstract3DInputHandler(QObject):
 #  QAbstract3DInputHandler, which 'QList[QAbstract3DInputHandler]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QAbstract3DInputHandler.
-QList.createKind(
+QList.createSpecialization(
     QAbstract3DInputHandler, 'address',
     make='ritual_list_make_QAbstract3DInputHandler_ptr',
     add='ritual_list_add_QAbstract3DInputHandler_ptr',

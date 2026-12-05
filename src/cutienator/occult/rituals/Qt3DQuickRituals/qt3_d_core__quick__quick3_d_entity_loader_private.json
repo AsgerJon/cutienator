@@ -56,6 +56,21 @@
     ],
     "ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate5clearEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate14loadFromSourceEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponentERK4QUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponentEP13QQmlComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate25_q_componentStatusChangedEN13QQmlComponent6StatusE": [
+      "nothing", "address", "int"
     ]
   }
 }

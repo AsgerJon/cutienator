@@ -151,7 +151,8 @@ class QSceneImporter(QObject):
     #      int n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneImporter2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,7 +467,8 @@ class QSceneImporter(QObject):
     """
     #  Qt3DRender::QSceneImporter::QSceneImporter()
     self._noteCreation(QSceneImporter, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneImporterC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender14QSceneImporterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -632,7 +634,7 @@ class QSceneImporter(QObject):
 #  Qt3DRender::QSceneImporter, which 'QList[QSceneImporter]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  Qt3DRender::QSceneImporter.
-QList.createKind(
+QList.createSpecialization(
     QSceneImporter, 'address',
     make='ritual_list_make_Qt3DRender__QSceneImporter_ptr',
     add='ritual_list_add_Qt3DRender__QSceneImporter_ptr',

@@ -998,3 +998,47 @@ void ritual_set_21QQuick3DAbstractLight19m_use32BitShadowmap(
     bool value) {
   self->m_use32BitShadowmap = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DAbstractLight *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DAbstractLight *> *ritual_list_make_QQuick3DAbstractLight_ptr() {
+  return new QList<QQuick3DAbstractLight *>();
+}
+
+//  void QList<QQuick3DAbstractLight *>::append(const QQuick3DAbstractLight *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DAbstractLight_ptr(
+    QList<QQuick3DAbstractLight *> *self,
+    QQuick3DAbstractLight *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DAbstractLight *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DAbstractLight_ptr(
+    const QList<QQuick3DAbstractLight *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DAbstractLight * &QList<QQuick3DAbstractLight
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DAbstractLight *ritual_list_at_QQuick3DAbstractLight_ptr(
+    const QList<QQuick3DAbstractLight *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DAbstractLight *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DAbstractLight_ptr(
+    QList<QQuick3DAbstractLight *> *self) {
+  delete self;
+}

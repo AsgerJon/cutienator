@@ -33,6 +33,9 @@
     ],
     "ritual_list_drop_QQuickMultiPointHandler__PointData": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QQuickMultiPointHandler9PointDataD1Ev": [
+      "nothing", "address"
     ]
   }
 }

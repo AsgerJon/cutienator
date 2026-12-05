@@ -424,3 +424,57 @@ bool ritual_ZN10QtTaskTree9QTaskTree5eventEP6QEvent(
     QEvent *event) {
   return self->event(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int QtTaskTree::QTaskTree::qt_metacall(QMetaObject::Call a0, int a1, void
+//      **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN10QtTaskTree9QTaskTree11qt_metacallEN11QMetaObject4CallEiPPv(
+    QtTaskTree::QTaskTree *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QtTaskTree::QTaskTree::~QTaskTree()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTreeD1Ev(QtTaskTree::QTaskTree *self) {
+  delete self;
+}
+
+#if QT_CONFIG(future)
+//  DoneWith QtTaskTree::QTaskTree::runBlocking(const QFuture<void> &future)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::DoneWith ritual_ZN10QtTaskTree9QTaskTree11runBlockingERK7QFutureIvE(
+    QtTaskTree::QTaskTree *self,
+    const QFuture<void> *future) {
+  return self->runBlocking(*future);
+}
+#endif  // QT_CONFIG(future)
+
+#if QT_CONFIG(future)
+//  DoneWith QtTaskTree::QTaskTree::runBlocking(const Group &recipe, const
+//      QFuture<void> &future)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::DoneWith ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupERK7QFutureIvE(
+    const QtTaskTree::Group *recipe,
+    const QFuture<void> *future) {
+  return QtTaskTree::QTaskTree::runBlocking(*recipe, *future);
+}
+#endif  // QT_CONFIG(future)
+
+//  void QtTaskTree::QTaskTree::setupStorageHandler(const StorageBase
+//      &storage, const StorageBase::StorageHandler &setupHandler, const
+//      StorageBase::StorageHandler &doneHandler)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10QtTaskTree9QTaskTree19setupStorageHandlerERKNS_11StorageBaseERKSt8functionIFvPvEES9_(
+    QtTaskTree::QTaskTree *self,
+    const QtTaskTree::StorageBase *storage,
+    const QtTaskTree::StorageBase::StorageHandler *setupHandler,
+    const QtTaskTree::StorageBase::StorageHandler *doneHandler) {
+  self->setupStorageHandler(*storage, *setupHandler, *doneHandler);
+}

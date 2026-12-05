@@ -91,7 +91,8 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
     """
     #  StackSlot QV4::Moth::StackSlot::createRegister(int index)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth9StackSlot14createRegisterEi', index)
+        'QtQml', 'ritual_ZN3QV44Moth9StackSlot14createRegisterEi', index,
+    )
     return StackSlot._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,7 +192,8 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::StackSlot::StackSlot()
     self._noteCreation(StackSlot, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth9StackSlotC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Moth9StackSlotC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: StackSlot) -> None:
@@ -211,7 +213,8 @@ class StackSlot(CuteMixin, metaclass=MetaCute):
     #  QV4::Moth::StackSlot::StackSlot(const QV4::Moth::StackSlot &other)
     self._noteCreation(StackSlot, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Moth9StackSlotC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

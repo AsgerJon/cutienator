@@ -101,7 +101,8 @@ class QLocalSocketPrivate(QIODevicePrivate):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN19QLocalSocketPrivate33_qt_property_socketOptions_offsetE'
-        'v')
+        'v',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

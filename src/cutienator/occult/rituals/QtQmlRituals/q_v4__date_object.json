@@ -18,6 +18,11 @@
     ],
     "ritual_ZN3QV410DateObject19timestampToDateTimeEd9QTimeZone": [
       "address", "double", "address"
+    ],
+    "ritual_ZN3QV410DateObject7setDateEd": ["nothing", "address", "double"],
+    "ritual_ZNK3QV410DateObject8toStringEv": ["text", "address"],
+    "ritual_ZN3QV410DateObject21componentsToTimestampEdddddddPNS_15ExecutionEngineE": [
+      "double", "double", "double", "double", "double", "double", "double", "double", "address"
     ]
   }
 }

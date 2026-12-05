@@ -284,7 +284,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN11QJsonObject14const_iterator20comparesEqual_helperERKS'
-          '0_S2_', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          '0_S2_',
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
 
     @staticmethod
     @overload(THIS, THIS)
@@ -324,7 +326,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtCore',
           'ritual_ZN11QJsonObject14const_iterator22compareThreeWay_helperER'
-          'KS0_S2_', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          'KS0_S2_',
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,7 +667,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN11QJsonObject14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -694,7 +699,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN11QJsonObject14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -724,7 +730,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const const_iterator &lhs, const const_iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN11QJsonObject14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -754,7 +761,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const const_iterator &lhs, const const_iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN11QJsonObject14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -785,7 +793,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN11QJsonObject14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -816,7 +825,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #      &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN11QJsonObject14const_iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -844,7 +854,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  QJsonObject::const_iterator::const_iterator()
       self._noteCreation(
           QJsonObject.const_iterator, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN11QJsonObject14const_iteratorC1Ev'))
+              'QtCore', 'ritual_ZN11QJsonObject14const_iteratorC1Ev',
+          ))
 
     @overload(QJsonObject, int)
     @overload(NoneType, int)
@@ -872,7 +883,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QJsonObject.const_iterator, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN11QJsonObject14const_iteratorC1EPKS_x',
-              self._addressOf(obj), index))
+              self._addressOf(obj), index,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QJsonObject.const_iterator) -> None:
@@ -896,7 +908,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QJsonObject.const_iterator, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN11QJsonObject14const_iteratorC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1060,7 +1073,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN11QJsonObject8iterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
 
     @staticmethod
     @overload(THIS, THIS)
@@ -1100,7 +1114,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtCore',
           'ritual_ZN11QJsonObject8iterator22compareThreeWay_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1426,7 +1441,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN11QJsonObject8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -1455,7 +1471,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN11QJsonObject8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -1484,7 +1501,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN11QJsonObject8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -1513,7 +1531,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN11QJsonObject8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -1542,7 +1561,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator<=(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN11QJsonObject8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -1571,7 +1591,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  bool operator>=(const iterator &lhs, const iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN11QJsonObject8iteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -1597,7 +1618,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       """
       #  QJsonObject::iterator::iterator()
       self._noteCreation(QJsonObject.iterator, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN11QJsonObject8iteratorC1Ev'))
+          'QtCore', 'ritual_ZN11QJsonObject8iteratorC1Ev',
+      ))
 
     @overload(QJsonObject, int)
     @overload(NoneType, int)
@@ -1623,7 +1645,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  QJsonObject::iterator::iterator(QJsonObject *obj, qsizetype index)
       self._noteCreation(QJsonObject.iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QJsonObject8iteratorC1EPS_x',
-          self._addressOf(obj), index))
+          self._addressOf(obj), index,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QJsonObject.iterator) -> None:
@@ -1644,7 +1667,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
       #  QJsonObject::iterator::iterator(const iterator &other)
       self._noteCreation(QJsonObject.iterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN11QJsonObject8iteratorC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1697,7 +1721,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QJsonObject14fromVariantMapERK4QMapI7QString8QVariantE',
-        CuteMixin._valueOf(map))
+        CuteMixin._valueOf(map),
+    )
     return QJsonObject._cuteOwning(address)
 
   @staticmethod
@@ -1727,7 +1752,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN11QJsonObject15fromVariantHashERK5QHashI7QString8QVariant'
-        'E', CuteMixin._valueOf(map))
+        'E',
+        CuteMixin._valueOf(map),
+    )
     return QJsonObject._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2233,8 +2260,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QJsonObject &lhs, const QJsonObject &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK11QJsonObjectS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK11QJsonObjectS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QJsonValue)
   def __eq__(self, rhs: QJsonValue) -> bool:
@@ -2254,7 +2282,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QJsonObject &lhs, const QJsonValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK11QJsonObjectRK10QJsonValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QJsonValueConstRef)
   def __eq__(self, rhs: QJsonValueConstRef) -> bool:
@@ -2274,7 +2303,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QJsonObject &lhs, const QJsonValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK11QJsonObjectRK18QJsonValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2302,8 +2332,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QJsonObject &lhs, const QJsonObject &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK11QJsonObjectS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK11QJsonObjectS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QJsonValue)
   def __ne__(self, rhs: QJsonValue) -> bool:
@@ -2323,7 +2354,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QJsonObject &lhs, const QJsonValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK11QJsonObjectRK10QJsonValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QJsonValueConstRef)
   def __ne__(self, rhs: QJsonValueConstRef) -> bool:
@@ -2343,7 +2375,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QJsonObject &lhs, const QJsonValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK11QJsonObjectRK18QJsonValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2376,8 +2409,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug operator<<(QDebug a0, const QJsonObject &a1)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_Zls6QDebugRK11QJsonObject', CuteMixin._valueOf(a0),
-        CuteMixin._valueOf(self))
+        'QtCore', 'ritual_Zls6QDebugRK11QJsonObject',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from . import QDebug
     return QDebug._cuteOwning(address)
 
@@ -2404,7 +2438,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonObject::QJsonObject()
     self._noteCreation(QJsonObject, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QJsonObjectC1Ev'))
+        'QtCore', 'ritual_ZN11QJsonObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QJsonObject) -> None:
@@ -2423,7 +2458,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     """
     #  QJsonObject::QJsonObject(const QJsonObject &other)
     self._noteCreation(QJsonObject, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QJsonObjectC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN11QJsonObjectC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QCborContainerPrivate)
   @overload(NoneType)
@@ -2445,7 +2481,8 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
     #  QJsonObject::QJsonObject(QCborContainerPrivate *object)
     self._noteCreation(QJsonObject, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN11QJsonObjectC1EP21QCborContainerPrivate',
-        self._addressOf(object)))
+        self._addressOf(object),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2982,10 +3019,9 @@ class QJsonObject(CuteMixin, metaclass=MetaCute):
         "function.")
 
 
-#  Qt's 'QMap<QString, QJsonObject>': the QMap from text to QJsonObject,
-#  which 'QMap[str, QJsonObject]' gives. It is completed here, in the file of
-#  the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<QString, QJsonObject>', which 'QMap[str, QJsonObject]' gives.
+#  It is completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     str, QJsonObject, 'value',
     make='ritual_map_make_QMap_QString_QJsonObject',
     put='ritual_map_put_QMap_QString_QJsonObject',
@@ -2998,10 +3034,9 @@ QMap.createKind(
 )
 
 
-#  Qt's 'QHash<int, QJsonObject>': the QHash from a number to QJsonObject,
-#  which 'QHash[int, QJsonObject]' gives. It is completed here, in the file
-#  of the class of its values.
-QHash.createKind(
+#  Qt's 'QHash<int, QJsonObject>', which 'QHash[int, QJsonObject]' gives. It
+#  is completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
     int, QJsonObject, 'value',
     make='ritual_map_make_QHash_int_QJsonObject',
     put='ritual_map_put_QHash_int_QJsonObject',

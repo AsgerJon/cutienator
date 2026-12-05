@@ -416,7 +416,8 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QRasterBuffer::QRasterBuffer()
     self._noteCreation(QRasterBuffer, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QRasterBufferC1Ev'))
+        'QtGui', 'ritual_ZN13QRasterBufferC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRasterBuffer) -> None:
@@ -435,7 +436,8 @@ class QRasterBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QRasterBuffer::QRasterBuffer(const QRasterBuffer &other)
     self._noteCreation(QRasterBuffer, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN13QRasterBufferC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN13QRasterBufferC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -344,7 +344,8 @@ class PhysicalDeviceProxy(Qt3DInput.Input.BackendNode):
     """
     #  Qt3DInput::Input::PhysicalDeviceProxy::PhysicalDeviceProxy()
     self._noteCreation(PhysicalDeviceProxy, lambda: Rituals.callFrom(
-        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input19PhysicalDeviceProxyC1Ev'))
+        'Qt3DInput', 'ritual_ZN9Qt3DInput5Input19PhysicalDeviceProxyC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

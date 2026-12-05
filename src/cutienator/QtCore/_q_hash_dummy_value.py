@@ -121,8 +121,9 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(QHashDummyValue a0, QHashDummyValue a1)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zeq15QHashDummyValueS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(a1))
+        'QtCore', 'ritual_Zeq15QHashDummyValueS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -149,8 +150,9 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(QHashDummyValue a0, QHashDummyValue a1)
     return Rituals.callFrom(
-        'QtCore', 'ritual_Zne15QHashDummyValueS_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(a1))
+        'QtCore', 'ritual_Zne15QHashDummyValueS_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(a1),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -176,7 +178,8 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
     """
     #  QHashDummyValue::QHashDummyValue()
     self._noteCreation(QHashDummyValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QHashDummyValueC1Ev'))
+        'QtCore', 'ritual_ZN15QHashDummyValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHashDummyValue) -> None:
@@ -196,7 +199,8 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
     """
     #  QHashDummyValue::QHashDummyValue(const QHashDummyValue &other)
     self._noteCreation(QHashDummyValue, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QHashDummyValueC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN15QHashDummyValueC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

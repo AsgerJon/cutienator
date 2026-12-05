@@ -135,7 +135,8 @@ class QMorphTargetForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QMorphTargetForeign::QMorphTargetForeign()
     self._noteCreation(QMorphTargetForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickAnimation', 'ritual_ZN19QMorphTargetForeignC1Ev'))
+        'Qt3DQuickAnimation', 'ritual_ZN19QMorphTargetForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMorphTargetForeign) -> None:
@@ -158,7 +159,8 @@ class QMorphTargetForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QMorphTargetForeign, lambda: Rituals.callFrom(
         'Qt3DQuickAnimation', 'ritual_ZN19QMorphTargetForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

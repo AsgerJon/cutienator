@@ -11,6 +11,28 @@
     "ritual_get_21QHttpServerHttp2Queue11allEnqueued": ["bool", "address"],
     "ritual_set_21QHttpServerHttp2Queue11allEnqueued": [
       "nothing", "address", "bool"
+    ],
+    "ritual_map_make_QHash_quint32_QHttpServerHttp2Queue": ["address"],
+    "ritual_map_put_QHash_quint32_QHttpServerHttp2Queue": [
+      "nothing", "address", "unsigned int", "address"
+    ],
+    "ritual_map_size_QHash_quint32_QHttpServerHttp2Queue": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_quint32_QHttpServerHttp2Queue": [
+      "unsigned int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_quint32_QHttpServerHttp2Queue": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_quint32_QHttpServerHttp2Queue": [
+      "bool", "address", "unsigned int"
+    ],
+    "ritual_map_get_QHash_quint32_QHttpServerHttp2Queue": [
+      "address", "address", "unsigned int"
+    ],
+    "ritual_map_drop_QHash_quint32_QHttpServerHttp2Queue": [
+      "nothing", "address"
     ]
   }
 }

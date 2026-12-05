@@ -516,7 +516,8 @@ class QCustom3DItemPrivate(QObjectPrivate):
     """
     #  QCustom3DItemPrivate::QCustom3DItemPrivate()
     self._noteCreation(QCustom3DItemPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN20QCustom3DItemPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN20QCustom3DItemPrivateC1Ev',
+    ))
 
   @overload(str, QVector3D, QVector3D, QQuaternion)
   def __init__(
@@ -559,8 +560,10 @@ class QCustom3DItemPrivate(QObjectPrivate):
     self._noteCreation(QCustom3DItemPrivate, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN20QCustom3DItemPrivateC1ERK7QString9QVector3DS3_RK11QQuat'
-        'ernion', meshFile, self._valueOf(position), self._valueOf(scaling),
-        self._valueOf(rotation)))
+        'ernion',
+        meshFile, self._valueOf(position), self._valueOf(scaling),
+        self._valueOf(rotation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

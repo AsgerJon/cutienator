@@ -145,3 +145,51 @@ void ritual_set_20QQuick3DProfilerData8subdata2(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QList<QQuick3DProfilerData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DProfilerData> *ritual_list_make_QQuick3DProfilerData() {
+  return new QList<QQuick3DProfilerData>();
+}
+
+//  void QList<QQuick3DProfilerData>::append(const QQuick3DProfilerData
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DProfilerData(
+    QList<QQuick3DProfilerData> *self,
+    const QQuick3DProfilerData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DProfilerData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DProfilerData(
+    const QList<QQuick3DProfilerData> *self) {
+  return self->size();
+}
+
+//  const QQuick3DProfilerData &QList<QQuick3DProfilerData>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuick3DProfilerData *ritual_list_at_QQuick3DProfilerData(
+    const QList<QQuick3DProfilerData> *self,
+    long long index) {
+  return new QQuick3DProfilerData(self->at(index));
+}
+
+//  QList<QQuick3DProfilerData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DProfilerData(
+    QList<QQuick3DProfilerData> *self) {
+  delete self;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

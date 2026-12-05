@@ -141,7 +141,8 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  QString QSurfaceDataProxy::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN17QSurfaceDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -469,7 +470,9 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN17QSurfaceDataProxyC1EP24QSurfaceDataProxyPrivateP7QObjec'
-        't', self._addressOf(d), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -493,7 +496,8 @@ class QSurfaceDataProxy(QAbstractDataProxy):
     #  QSurfaceDataProxy::QSurfaceDataProxy(QObject *parent)
     self._noteCreation(QSurfaceDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN17QSurfaceDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

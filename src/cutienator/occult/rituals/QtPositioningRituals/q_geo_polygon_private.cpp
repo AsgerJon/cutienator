@@ -578,3 +578,24 @@ void ritual_set_18QGeoPolygonPrivate18m_leftBoundWrapped(
     double value) {
   self->m_leftBoundWrapped = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QList<QList<QGeoCoordinate>>
+//      QGeoPolygonPrivate::m_holesList
+extern "C" Q_DECL_EXPORT
+QList<QList<QGeoCoordinate>> *ritual_get_18QGeoPolygonPrivate11m_holesList(
+    QGeoPolygonPrivate *self) {
+  return &self->m_holesList;
+}
+
+//  writes the data member QList<QList<QGeoCoordinate>>
+//      QGeoPolygonPrivate::m_holesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoPolygonPrivate11m_holesList(
+    QGeoPolygonPrivate *self,
+    const QList<QList<QGeoCoordinate>> *value) {
+  self->m_holesList = *value;
+}

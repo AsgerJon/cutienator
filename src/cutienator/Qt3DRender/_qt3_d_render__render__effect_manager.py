@@ -97,7 +97,8 @@ class EffectManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::EffectManager::EffectManager()
     self._noteCreation(EffectManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13EffectManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13EffectManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

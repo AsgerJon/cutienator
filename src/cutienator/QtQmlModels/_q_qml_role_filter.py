@@ -147,7 +147,8 @@ class QQmlRoleFilter(QQmlFilterBase):
     #  QString QQmlRoleFilter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN14QQmlRoleFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +294,8 @@ class QQmlRoleFilter(QQmlFilterBase):
     #  QQmlRoleFilter::QQmlRoleFilter(QObject *parent)
     self._noteCreation(QQmlRoleFilter, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN14QQmlRoleFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQmlFilterBasePrivate)
   @overload(QQmlFilterBasePrivate, QObject)
@@ -328,7 +330,8 @@ class QQmlRoleFilter(QQmlFilterBase):
     self._noteCreation(QQmlRoleFilter, lambda: Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN14QQmlRoleFilterC1EP21QQmlFilterBasePrivateP7QObject',
-        self._addressOf(priv), self._addressOf(parent, 'QObject')))
+        self._addressOf(priv), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

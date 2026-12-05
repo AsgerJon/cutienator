@@ -594,7 +594,8 @@ class BMP_INFOHDR(CuteMixin, metaclass=MetaCute):
     """
     #  BMP_INFOHDR::BMP_INFOHDR()
     self._noteCreation(BMP_INFOHDR, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11BMP_INFOHDRC1Ev'))
+        'QtGui', 'ritual_ZN11BMP_INFOHDRC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: BMP_INFOHDR) -> None:
@@ -613,7 +614,8 @@ class BMP_INFOHDR(CuteMixin, metaclass=MetaCute):
     """
     #  BMP_INFOHDR::BMP_INFOHDR(const BMP_INFOHDR &other)
     self._noteCreation(BMP_INFOHDR, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11BMP_INFOHDRC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11BMP_INFOHDRC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

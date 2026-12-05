@@ -279,7 +279,8 @@ class DomSlots(CuteMixin, metaclass=MetaCute):
     """
     #  DomSlots::DomSlots()
     self._noteCreation(DomSlots, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN8DomSlotsC1Ev'))
+        'QtDesigner', 'ritual_ZN8DomSlotsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

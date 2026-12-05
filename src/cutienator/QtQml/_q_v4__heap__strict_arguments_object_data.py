@@ -130,7 +130,8 @@ class StrictArgumentsObjectData(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::StrictArgumentsObjectData::StrictArgumentsObjectData()
     self._noteCreation(StrictArgumentsObjectData, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap25StrictArgumentsObjectDataC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap25StrictArgumentsObjectDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: StrictArgumentsObjectData) -> None:
@@ -154,7 +155,8 @@ class StrictArgumentsObjectData(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::StrictArgumentsObjectData &other)
     self._noteCreation(StrictArgumentsObjectData, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap25StrictArgumentsObjectDataC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::StrictArgumentsObjectData')))
+        self._valueOf(other, 'QV4::Heap::StrictArgumentsObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

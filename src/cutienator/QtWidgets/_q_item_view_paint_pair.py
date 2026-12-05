@@ -190,7 +190,8 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
     """
     #  QItemViewPaintPair::QItemViewPaintPair()
     self._noteCreation(QItemViewPaintPair, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QItemViewPaintPairC1Ev'))
+        'QtWidgets', 'ritual_ZN18QItemViewPaintPairC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QItemViewPaintPair) -> None:
@@ -213,7 +214,8 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QItemViewPaintPair, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QItemViewPaintPairC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,7 +242,7 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
 #  'QList[QItemViewPaintPair]' gives. It is made here, so that there is one
 #  as soon as there can be a QItemViewPaintPair. Qt has a name of its own for
 #  it.
-QItemViewPaintPairs = QList.createKind(
+QItemViewPaintPairs = QList.createSpecialization(
     QItemViewPaintPair, 'value',
     name='QItemViewPaintPairs',
     make='ritual_list_make_QItemViewPaintPair',

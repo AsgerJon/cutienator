@@ -207,8 +207,9 @@ class QSqlDriver(QObject):
     """
     #  QString QSqlDriver::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtSql', 'ritual_ZN10QSqlDriver2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtSql', 'ritual_ZN10QSqlDriver2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1023,7 +1024,8 @@ class QSqlDriver(QObject):
     #  QSqlDriver::QSqlDriver(QObject *parent)
     self._noteCreation(QSqlDriver, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN10QSqlDriverC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QSqlDriverPrivate)
   @overload(QSqlDriverPrivate, QObject)
@@ -1053,7 +1055,8 @@ class QSqlDriver(QObject):
     #  QSqlDriver::QSqlDriver(QSqlDriverPrivate &dd, QObject *parent)
     self._noteCreation(QSqlDriver, lambda: Rituals.callFrom(
         'QtSql', 'ritual_ZN10QSqlDriverC1ER17QSqlDriverPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,7 +127,8 @@ class QTechnique(Qt3DCore.QNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender10QTechnique2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,7 +276,8 @@ class QTechnique(Qt3DCore.QNode):
     self._noteCreation(QTechnique, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QTechniqueC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(WAIT['Qt3DRender.QTechniquePrivate'])
   @overload(WAIT['Qt3DRender.QTechniquePrivate'], Qt3DCore.QNode)
@@ -309,7 +311,9 @@ class QTechnique(Qt3DCore.QNode):
     self._noteCreation(QTechnique, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QTechniqueC1ERNS_17QTechniquePrivateEPN8Qt3'
-        'DCore5QNodeE', self._addressOf(dd), self._addressOf(parent)))
+        'DCore5QNodeE',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,7 +525,7 @@ class QTechnique(Qt3DCore.QNode):
 #  Qt's 'QList<Qt3DRender::QTechnique *>': the list of
 #  Qt3DRender::QTechnique, which 'QList[QTechnique]' gives. It is made here,
 #  so that there is one as soon as there can be a Qt3DRender::QTechnique.
-QList.createKind(
+QList.createSpecialization(
     QTechnique, 'address',
     make='ritual_list_make_Qt3DRender__QTechnique_ptr',
     add='ritual_list_add_Qt3DRender__QTechnique_ptr',

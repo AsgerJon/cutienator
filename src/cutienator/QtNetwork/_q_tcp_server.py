@@ -133,7 +133,8 @@ class QTcpServer(QObject):
     #  QString QTcpServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QTcpServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,7 +452,8 @@ class QTcpServer(QObject):
     #  QTcpServer::QTcpServer(QObject *parent)
     self._noteCreation(QTcpServer, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QTcpServerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractSocket.SocketType, QTcpServerPrivate)
   @overload(QAbstractSocket.SocketType, QTcpServerPrivate, QObject)
@@ -489,8 +491,10 @@ class QTcpServer(QObject):
     self._noteCreation(QTcpServer, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN10QTcpServerC1EN15QAbstractSocket10SocketTypeER17QTcpServ'
-        'erPrivateP7QObject', socketType.value, self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'erPrivateP7QObject',
+        socketType.value, self._addressOf(dd), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,7 +727,7 @@ class QTcpServer(QObject):
 #  Qt's 'QList<QTcpServer *>': the list of QTcpServer, which
 #  'QList[QTcpServer]' gives. It is made here, so that there is one as soon
 #  as there can be a QTcpServer.
-QList.createKind(
+QList.createSpecialization(
     QTcpServer, 'address',
     make='ritual_list_make_QTcpServer_ptr',
     add='ritual_list_add_QTcpServer_ptr',

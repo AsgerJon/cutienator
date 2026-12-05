@@ -134,7 +134,8 @@ class QQuick3DJoint(QQuick3DNode):
     #  QString QQuick3DJoint::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN13QQuick3DJoint2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,7 +416,8 @@ class QQuick3DJoint(QQuick3DNode):
     #  QQuick3DJoint::QQuick3DJoint(QQuick3DNode *parent)
     self._noteCreation(QQuick3DJoint, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN13QQuick3DJointC1EP12QQuick3DNode',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

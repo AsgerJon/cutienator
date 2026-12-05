@@ -137,7 +137,8 @@ class QQuickPlatformTheme(QObject):
     #  QString QQuickPlatformTheme::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN19QQuickPlatformTheme2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -158,7 +159,8 @@ class QQuickPlatformTheme(QObject):
     #  const QMetaObject *QQuickPlatformTheme::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtQuickControls2Impl',
-        'ritual_ZN19QQuickPlatformTheme20qmlExtendedNamespaceEv')
+        'ritual_ZN19QQuickPlatformTheme20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -189,7 +191,9 @@ class QQuickPlatformTheme(QObject):
     address = Rituals.callFrom(
         'QtQuickControls2Impl',
         'ritual_ZN19QQuickPlatformTheme12getThemeHintEN14QPlatformTheme9The'
-        'meHintE', themeHint.value)
+        'meHintE',
+        themeHint.value,
+    )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
@@ -308,7 +312,8 @@ class QQuickPlatformTheme(QObject):
     #  QQuickPlatformTheme::QQuickPlatformTheme(QObject *parent)
     self._noteCreation(QQuickPlatformTheme, lambda: Rituals.callFrom(
         'QtQuickControls2Impl', 'ritual_ZN19QQuickPlatformThemeC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

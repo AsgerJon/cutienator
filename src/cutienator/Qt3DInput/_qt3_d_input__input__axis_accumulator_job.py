@@ -271,7 +271,8 @@ class AxisAccumulatorJob(Qt3DCore.QAspectJob):
         'ritual_ZN9Qt3DInput5Input18AxisAccumulatorJobC1EPNS0_22AxisAccumul'
         'atorManagerEPNS0_11AxisManagerE',
         self._addressOf(axisAccumulatormanager),
-        self._addressOf(axisManager)))
+        self._addressOf(axisManager),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -335,7 +335,8 @@ class QMouseEvent(QSinglePointEvent):
     """
     #  QMouseEvent::QMouseEvent(const QMouseEvent &a0)
     self._noteCreation(QMouseEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QMouseEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN11QMouseEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(
       QEvent.Type, QPointF, Qt.MouseButton, Qt.MouseButtons,
@@ -401,7 +402,8 @@ class QMouseEvent(QSinglePointEvent):
         'ritual_ZN11QMouseEventC1EN6QEvent4TypeERK7QPointFN2Qt11MouseButton'
         'E6QFlagsIS6_ES7_INS5_16KeyboardModifierEEPK15QPointingDevice',
         type.value, self._valueOf(localPos, 'QPointF'), button.value,
-        buttons.value, modifiers.value, self._addressOf(device)))
+        buttons.value, modifiers.value, self._addressOf(device),
+    ))
 
   @overload(
       QEvent.Type, QPointF, QPointF, Qt.MouseButton, Qt.MouseButtons,
@@ -474,7 +476,8 @@ class QMouseEvent(QSinglePointEvent):
         'tonE6QFlagsIS6_ES7_INS5_16KeyboardModifierEEPK15QPointingDevice',
         type.value, self._valueOf(localPos, 'QPointF'),
         self._valueOf(globalPos, 'QPointF'), button.value, buttons.value,
-        modifiers.value, self._addressOf(device)))
+        modifiers.value, self._addressOf(device),
+    ))
 
   @overload(
       QEvent.Type, QPointF, QPointF, QPointF, Qt.MouseButton,
@@ -552,9 +555,10 @@ class QMouseEvent(QSinglePointEvent):
         'ritual_ZN11QMouseEventC1EN6QEvent4TypeERK7QPointFS4_S4_N2Qt11Mouse'
         'ButtonE6QFlagsIS6_ES7_INS5_16KeyboardModifierEEPK15QPointingDevice',
         type.value, self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'), button.value, buttons.value,
-        modifiers.value, self._addressOf(device)))
+        self._valueOf(scenePos, 'QPointF'), self._valueOf(globalPos,
+        'QPointF'), button.value, buttons.value, modifiers.value,
+        self._addressOf(device),
+    ))
 
   @overload(
       QEvent.Type, QPointF, QPointF, QPointF, Qt.MouseButton,
@@ -636,11 +640,12 @@ class QMouseEvent(QSinglePointEvent):
         'QtGui',
         'ritual_ZN11QMouseEventC1EN6QEvent4TypeERK7QPointFS4_S4_N2Qt11Mouse'
         'ButtonE6QFlagsIS6_ES7_INS5_16KeyboardModifierEENS5_16MouseEventSou'
-        'rceEPK15QPointingDevice', type.value,
-        self._valueOf(localPos, 'QPointF'),
-        self._valueOf(scenePos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'), button.value, buttons.value,
-        modifiers.value, source.value, self._addressOf(device)))
+        'rceEPK15QPointingDevice',
+        type.value, self._valueOf(localPos, 'QPointF'),
+        self._valueOf(scenePos, 'QPointF'), self._valueOf(globalPos,
+        'QPointF'), button.value, buttons.value, modifiers.value,
+        source.value, self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,7 +671,7 @@ class QMouseEvent(QSinglePointEvent):
 #  Qt's 'QList<QMouseEvent *>': the list of QMouseEvent, which
 #  'QList[QMouseEvent]' gives. It is made here, so that there is one as soon
 #  as there can be a QMouseEvent.
-QList.createKind(
+QList.createSpecialization(
     QMouseEvent, 'address',
     make='ritual_list_make_QMouseEvent_ptr',
     add='ritual_list_add_QMouseEvent_ptr',

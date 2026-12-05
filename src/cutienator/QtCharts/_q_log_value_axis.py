@@ -128,7 +128,8 @@ class QLogValueAxis(QAbstractAxis):
     #  QString QLogValueAxis::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QLogValueAxis2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,7 +418,8 @@ class QLogValueAxis(QAbstractAxis):
     self._noteCreation(QLogValueAxis, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN13QLogValueAxisC1ER20QLogValueAxisPrivateP7QObject',
-        self._addressOf(d), self._addressOf(parent, 'QObject')))
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -439,7 +441,8 @@ class QLogValueAxis(QAbstractAxis):
     #  QLogValueAxis::QLogValueAxis(QObject *parent)
     self._noteCreation(QLogValueAxis, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN13QLogValueAxisC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

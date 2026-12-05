@@ -139,8 +139,9 @@ class QScreen(QObject):
     """
     #  QString QScreen::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QScreen2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN7QScreen2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -802,7 +803,8 @@ class QScreen(QObject):
     #  QScreen::QScreen(QPlatformScreen *screen)
     self._noteCreation(QScreen, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QScreenC1EP15QPlatformScreen',
-        self._addressOf(screen)))
+        self._addressOf(screen),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1115,7 +1117,7 @@ class QScreen(QObject):
 #  Qt's 'QList<QScreen *>': the list of QScreen, which 'QList[QScreen]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QScreen.
-QList.createKind(
+QList.createSpecialization(
     QScreen, 'address',
     make='ritual_list_make_QScreen_ptr',
     add='ritual_list_add_QScreen_ptr',

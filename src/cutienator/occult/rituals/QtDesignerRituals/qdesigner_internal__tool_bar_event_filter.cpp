@@ -322,3 +322,27 @@ bool ritual_ZN18qdesigner_internal18ToolBarEventFilter9startDragERK6QPoint6QFlag
       *pos,
       QFlags<Qt::KeyboardModifier>::fromInt(modifiers));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int qdesigner_internal::ToolBarEventFilter::qt_metacall(QMetaObject::Call
+//      a0, int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN18qdesigner_internal18ToolBarEventFilter11qt_metacallEN11QMetaObject4CallEiPPv(
+    qdesigner_internal::ToolBarEventFilter *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  bool qdesigner_internal::ToolBarEventFilter::withinHandleArea(const
+//      QPoint &pos) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK18qdesigner_internal18ToolBarEventFilter16withinHandleAreaERK6QPoint(
+    const qdesigner_internal::ToolBarEventFilter *self,
+    const QPoint *pos) {
+  return self->withinHandleArea(*pos);
+}

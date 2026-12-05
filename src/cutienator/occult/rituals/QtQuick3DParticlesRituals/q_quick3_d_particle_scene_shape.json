@@ -162,6 +162,12 @@
     ],
     "ritual_set_26QQuick3DParticleSceneShape13m_cachedIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuick3DParticleSceneShape11m_sceneData": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DParticleSceneShape11m_sceneData": [
+      "nothing", "address", "address"
     ]
   }
 }

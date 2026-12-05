@@ -123,7 +123,9 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlSignalNames31propertyNameToChangedSignalNameE11QStr'
-        'ingView', property)
+        'ingView',
+        property,
+    )
 
   @staticmethod
   @overload(str)
@@ -152,7 +154,9 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlSignalNames32propertyNameToChangedHandlerNameE11QSt'
-        'ringView', property)
+        'ringView',
+        property,
+    )
 
   @staticmethod
   @overload(str)
@@ -181,7 +185,9 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlSignalNames23signalNameToHandlerNameE14QAnyStringVi'
-        'ew', signal)
+        'ew',
+        signal,
+    )
 
   @staticmethod
   @overload(str)
@@ -203,7 +209,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlSignalNames20isChangedHandlerNameE11QStringView',
-        signalName)
+        signalName,
+    )
 
   @staticmethod
   @overload(str)
@@ -225,7 +232,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlSignalNames19isChangedSignalNameE11QStringView',
-        signalName)
+        signalName,
+    )
 
   @staticmethod
   @overload(str)
@@ -244,7 +252,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     #  bool QQmlSignalNames::isHandlerName(QStringView signalName)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN15QQmlSignalNames13isHandlerNameE11QStringView',
-        signalName)
+        signalName,
+    )
 
   @staticmethod
   @overload(str, str)
@@ -276,7 +285,9 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlSignalNames23addPrefixToPropertyNameE11QStringViewS'
-        '0_', prefix, propertyName)
+        '0_',
+        prefix, propertyName,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,7 +353,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSignalNames::QQmlSignalNames()
     self._noteCreation(QQmlSignalNames, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlSignalNamesC1Ev'))
+        'QtQml', 'ritual_ZN15QQmlSignalNamesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlSignalNames) -> None:
@@ -362,7 +374,8 @@ class QQmlSignalNames(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlSignalNames::QQmlSignalNames(const QQmlSignalNames &other)
     self._noteCreation(QQmlSignalNames, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlSignalNamesC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN15QQmlSignalNamesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

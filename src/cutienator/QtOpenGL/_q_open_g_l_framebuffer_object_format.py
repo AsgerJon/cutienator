@@ -430,7 +430,8 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
     #  QOpenGLFramebufferObjectFormat::QOpenGLFramebufferObjectFormat()
     self._noteCreation(
         QOpenGLFramebufferObjectFormat, lambda: Rituals.callFrom(
-            'QtOpenGL', 'ritual_ZN30QOpenGLFramebufferObjectFormatC1Ev'))
+            'QtOpenGL', 'ritual_ZN30QOpenGLFramebufferObjectFormatC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLFramebufferObjectFormat) -> None:
@@ -455,7 +456,8 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpenGLFramebufferObjectFormat, lambda: Rituals.callFrom(
             'QtOpenGL', 'ritual_ZN30QOpenGLFramebufferObjectFormatC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

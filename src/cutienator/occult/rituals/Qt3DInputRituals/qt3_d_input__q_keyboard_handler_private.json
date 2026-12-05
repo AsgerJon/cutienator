@@ -29,6 +29,9 @@
     ],
     "ritual_set_9Qt3DInput23QKeyboardHandlerPrivate7m_focus": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN9Qt3DInput23QKeyboardHandlerPrivate8keyEventEPNS_9QKeyEventE": [
+      "nothing", "address", "address"
     ]
   }
 }

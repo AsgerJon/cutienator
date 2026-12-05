@@ -331,7 +331,8 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
       self._noteCreation(
           QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.callFrom(
               'QtRemoteObjects',
-              'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1Ev'))
+              'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QRemoteObjectNodePrivate.SourceInfo) -> None:
@@ -357,7 +358,8 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
           QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.callFrom(
               'QtRemoteObjects',
               'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,7 +406,7 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
       'remoteObjectAddresses': (
           ('_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv',
            ('address', 'map',
-            'QHash|str|QtRemoteObjects:QRemoteObjectSourceLocationInfo'),
+            'QHash|text|QtRemoteObjects:QRemoteObjectSourceLocationInfo'),
            ()),
       ),
       'handleNewAcquire': (

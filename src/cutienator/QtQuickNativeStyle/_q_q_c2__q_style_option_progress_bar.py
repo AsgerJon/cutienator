@@ -380,7 +380,8 @@ class QStyleOptionProgressBar(QQC2.QStyleOption):
     """
     #  QQC2::QStyleOptionProgressBar::QStyleOptionProgressBar()
     self._noteCreation(QStyleOptionProgressBar, lambda: Rituals.callFrom(
-        'QtQuickNativeStyle', 'ritual_ZN4QQC223QStyleOptionProgressBarC1Ev'))
+        'QtQuickNativeStyle', 'ritual_ZN4QQC223QStyleOptionProgressBarC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QStyleOptionProgressBar) -> None:
@@ -404,7 +405,8 @@ class QStyleOptionProgressBar(QQC2.QStyleOption):
     self._noteCreation(QStyleOptionProgressBar, lambda: Rituals.callFrom(
         'QtQuickNativeStyle',
         'ritual_ZN4QQC223QStyleOptionProgressBarC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(int)
   def __init__(self, version: int) -> None:
@@ -425,7 +427,8 @@ class QStyleOptionProgressBar(QQC2.QStyleOption):
     #  QQC2::QStyleOptionProgressBar::QStyleOptionProgressBar(int version)
     self._noteCreation(QStyleOptionProgressBar, lambda: Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN4QQC223QStyleOptionProgressBarC1Ei',
-        version))
+        version,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

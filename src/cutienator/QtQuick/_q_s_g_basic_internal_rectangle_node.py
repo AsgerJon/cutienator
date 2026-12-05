@@ -1003,7 +1003,8 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
     #  QSGBasicInternalRectangleNode::QSGBasicInternalRectangleNode()
     self._noteCreation(
         QSGBasicInternalRectangleNode, lambda: Rituals.callFrom(
-            'QtQuick', 'ritual_ZN29QSGBasicInternalRectangleNodeC1Ev'))
+            'QtQuick', 'ritual_ZN29QSGBasicInternalRectangleNodeC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

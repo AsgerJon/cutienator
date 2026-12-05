@@ -131,7 +131,8 @@ class QQmlPropertyObserver(QPropertyObserver):
     self._noteCreation(QQmlPropertyObserver, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN20QQmlPropertyObserverC1EP25QQmlBoundSignalExpression',
-        self._addressOf(expr)))
+        self._addressOf(expr),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

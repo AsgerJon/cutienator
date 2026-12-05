@@ -383,7 +383,8 @@ class CameraLens(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::CameraLens::CameraLens()
     self._noteCreation(CameraLens, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10CameraLensC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render10CameraLensC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

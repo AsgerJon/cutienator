@@ -41,6 +41,13 @@
     ],
     "ritual_own_ZNK21QQuickWeekNumberModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_ZNK21QQuickWeekNumberModel5monthEv": ["int", "address"],
+    "ritual_ZNK21QQuickWeekNumberModel4yearEv": ["int", "address"],
+    "ritual_ZNK21QQuickWeekNumberModel6localeEv": ["address", "address"],
+    "ritual_ZNK21QQuickWeekNumberModel12weekNumberAtEi": [
+      "int", "address", "int"
+    ],
+    "ritual_ZNK21QQuickWeekNumberModel7indexOfEi": ["int", "address", "int"]
   }
 }

@@ -107,7 +107,8 @@ class QThreadData(CuteMixin, metaclass=MetaCute):
     #  QThreadData *QThreadData::get2(QThread *thread)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN11QThreadData4get2EP7QThread',
-        CuteMixin._addressOf(thread))
+        CuteMixin._addressOf(thread),
+    )
     return QThreadData._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,7 +336,8 @@ class QThreadData(CuteMixin, metaclass=MetaCute):
     """
     #  QThreadData::QThreadData(int initialRefCount)
     self._noteCreation(QThreadData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QThreadDataC1Ei', initialRefCount))
+        'QtCore', 'ritual_ZN11QThreadDataC1Ei', initialRefCount,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -160,7 +160,8 @@ class QSubtreeEnablerPrivate(Qt3DRender.QFrameGraphNodePrivate):
     """
     #  Qt3DRender::QSubtreeEnablerPrivate::QSubtreeEnablerPrivate()
     self._noteCreation(QSubtreeEnablerPrivate, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender22QSubtreeEnablerPrivateC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender22QSubtreeEnablerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

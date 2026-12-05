@@ -147,3 +147,32 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_7QSample7m_state(QSample *self, QSample::State value) {
   self->m_state = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSpan<const float> QSample::dataAsFloatSpan() const
+extern "C" Q_DECL_EXPORT
+QSpan<const float> *ritual_ZNK7QSample15dataAsFloatSpanEv(
+    const QSample *self) {
+  return new QSpan<const float>(self->dataAsFloatSpan());
+}
+
+//  reads the data member const std::optional<SampleRate>
+//      QSample::m_targetSampleRate
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_7QSample18m_targetSampleRate(QSample *self) {
+  static thread_local long long held;
+  return [](const std::optional<QSample::SampleRate> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->m_targetSampleRate);
+}
+
+//  a QSpan<const float> a ritual of QSample gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSample__QSpan_const_float(QSpan<const float> *self) {
+  delete self;
+}

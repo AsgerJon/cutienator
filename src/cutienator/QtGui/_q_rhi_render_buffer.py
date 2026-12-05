@@ -17,6 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QRhiResource, QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -239,8 +240,8 @@ class QRhiRenderBuffer(QRhiResource):
       #  QRhiRenderBuffer::NativeRenderBuffer::NativeRenderBuffer()
       self._noteCreation(
           QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.callFrom(
-              'QtGui',
-              'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1Ev'))
+              'QtGui', 'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QRhiRenderBuffer.NativeRenderBuffer) -> None:
@@ -266,7 +267,8 @@ class QRhiRenderBuffer(QRhiResource):
           QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -710,9 +712,10 @@ class QRhiRenderBuffer(QRhiResource):
     self._noteCreation(QRhiRenderBuffer, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN16QRhiRenderBufferC1EP18QRhiImplementationNS_4TypeERK5QSi'
-        'zei6QFlagsINS_4FlagEEN11QRhiTexture6FormatE', self._addressOf(rhi),
-        type_.value, self._valueOf(pixelSize_), sampleCount_, flags_.value,
-        backingFormatHint_.value))
+        'zei6QFlagsINS_4FlagEEN11QRhiTexture6FormatE',
+        self._addressOf(rhi), type_.value, self._valueOf(pixelSize_),
+        sampleCount_, flags_.value, backingFormatHint_.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -766,3 +769,16 @@ class QRhiRenderBuffer(QRhiResource):
           'ritual_own_ZN16QRhiRenderBuffer10createFromENS_18NativeRenderBuf'
           'ferE')
     return self.uglySide.call(ritual, self._valueOf(src))
+
+
+#  Qt's 'QList<QRhiRenderBuffer *>': the list of QRhiRenderBuffer, which
+#  'QList[QRhiRenderBuffer]' gives. It is made here, so that there is one as
+#  soon as there can be a QRhiRenderBuffer.
+QList.createSpecialization(
+    QRhiRenderBuffer, 'address',
+    make='ritual_list_make_QRhiRenderBuffer_ptr',
+    add='ritual_list_add_QRhiRenderBuffer_ptr',
+    size='ritual_list_size_QRhiRenderBuffer_ptr',
+    at='ritual_list_at_QRhiRenderBuffer_ptr',
+    drop='ritual_list_drop_QRhiRenderBuffer_ptr',
+)

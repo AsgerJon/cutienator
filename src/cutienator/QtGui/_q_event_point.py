@@ -874,8 +874,9 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QEventPoint::QEventPoint(int id, const QPointingDevice *device)
     self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QEventPointC1EiPK15QPointingDevice', id,
-        self._addressOf(device)))
+        'QtGui', 'ritual_ZN11QEventPointC1EiPK15QPointingDevice',
+        id, self._addressOf(device),
+    ))
 
   @overload(int, State, QPointF, QPointF)
   def __init__(
@@ -914,7 +915,8 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN11QEventPointC1EiNS_5StateERK7QPointFS3_',
         pointId, state.value, self._valueOf(scenePosition, 'QPointF'),
-        self._valueOf(globalPosition, 'QPointF')))
+        self._valueOf(globalPosition, 'QPointF'),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QEventPoint) -> None:
@@ -933,7 +935,8 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
     """
     #  QEventPoint::QEventPoint(const QEventPoint &other)
     self._noteCreation(QEventPoint, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QEventPointC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QEventPointC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -978,7 +981,7 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QEventPoint>': the list of QEventPoint, which
 #  'QList[QEventPoint]' gives. It is made here, so that there is one as soon
 #  as there can be a QEventPoint.
-QList.createKind(
+QList.createSpecialization(
     QEventPoint, 'value',
     make='ritual_list_make_QEventPoint',
     add='ritual_list_add_QEventPoint',
@@ -988,10 +991,9 @@ QList.createKind(
 )
 
 
-#  Qt's 'QMap<int, QEventPoint>': the QMap from a number to QEventPoint,
-#  which 'QMap[int, QEventPoint]' gives. It is completed here, in the file of
-#  the class of its values.
-QMap.createKind(
+#  Qt's 'QMap<int, QEventPoint>', which 'QMap[int, QEventPoint]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QMap.createSpecialization(
     int, QEventPoint, 'value',
     make='ritual_map_make_QMap_int_QEventPoint',
     put='ritual_map_put_QMap_int_QEventPoint',

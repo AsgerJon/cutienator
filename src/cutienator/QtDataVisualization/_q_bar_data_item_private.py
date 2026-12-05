@@ -126,7 +126,8 @@ class QBarDataItemPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QBarDataItemPrivate::QBarDataItemPrivate()
     self._noteCreation(QBarDataItemPrivate, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN19QBarDataItemPrivateC1Ev'))
+        'QtDataVisualization', 'ritual_ZN19QBarDataItemPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QBarDataItemPrivate) -> None:
@@ -149,7 +150,8 @@ class QBarDataItemPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QBarDataItemPrivate, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN19QBarDataItemPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

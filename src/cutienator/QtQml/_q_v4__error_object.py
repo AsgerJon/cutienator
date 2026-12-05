@@ -104,7 +104,8 @@ class ErrorObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ErrorObject20defaultInternalClassEPNS_10EngineBaseE',
-        CuteMixin._addressOf(e))
+        CuteMixin._addressOf(e),
+    )
     return QV4.Heap.InternalClass._cuteAt(address)
 
   @staticmethod
@@ -139,7 +140,9 @@ class ErrorObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ErrorObject16defaultPrototypeEPNS_15ExecutionEngine'
-        'E', CuteMixin._addressOf(e))
+        'E',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   @staticmethod
@@ -163,7 +166,8 @@ class ErrorObject(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ErrorObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(QV4.Heap.ErrorObject.ErrorType)
@@ -191,7 +195,9 @@ class ErrorObject(QV4.Object):
     chars = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ErrorObject9classNameENS_4Heap11ErrorObject9ErrorTy'
-        'peE', t.value)
+        'peE',
+        t.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -240,8 +246,10 @@ class ErrorObject(QV4.Object):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV411ErrorObject16method_get_stackEPKNS_14FunctionObject'
-        'EPKNS_5ValueES6_i', CuteMixin._addressOf(b),
-        CuteMixin._addressOf(thisObject), CuteMixin._addressOf(argv), argc)
+        'EPKNS_5ValueES6_i',
+        CuteMixin._addressOf(b), CuteMixin._addressOf(thisObject),
+        CuteMixin._addressOf(argv), argc,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

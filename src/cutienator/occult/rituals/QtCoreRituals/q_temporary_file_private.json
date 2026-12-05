@@ -23,6 +23,12 @@
     "ritual_get_21QTemporaryFilePrivate12templateName": ["text", "address"],
     "ritual_set_21QTemporaryFilePrivate12templateName": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN21QTemporaryFilePrivate6renameERK7QStringb": [
+      "bool", "address", "text", "bool"
+    ],
+    "ritual_ZNK21QTemporaryFilePrivate15resetFileEngineEv": [
+      "nothing", "address"
     ]
   }
 }

@@ -165,7 +165,8 @@ class QQuickDialogButtonBox(QQuickContainer):
     #  QString QQuickDialogButtonBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickTemplates2', 'ritual_ZN21QQuickDialogButtonBox2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -186,7 +187,8 @@ class QQuickDialogButtonBox(QQuickContainer):
     #  const QMetaObject *QQuickDialogButtonBox::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtQuickTemplates2',
-        'ritual_ZN21QQuickDialogButtonBox20qmlExtendedNamespaceEv')
+        'ritual_ZN21QQuickDialogButtonBox20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -222,7 +224,8 @@ class QQuickDialogButtonBox(QQuickContainer):
     address = Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickDialogButtonBox21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(object, 'QObject'))
+        CuteMixin._addressOf(object, 'QObject'),
+    )
     from . import QQuickDialogButtonBoxAttached
     return QQuickDialogButtonBoxAttached._cuteAt(address)
 
@@ -718,7 +721,8 @@ class QQuickDialogButtonBox(QQuickContainer):
     self._noteCreation(QQuickDialogButtonBox, lambda: Rituals.callFrom(
         'QtQuickTemplates2',
         'ritual_ZN21QQuickDialogButtonBoxC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

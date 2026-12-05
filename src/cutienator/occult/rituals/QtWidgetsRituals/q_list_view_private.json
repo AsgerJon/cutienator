@@ -199,6 +199,10 @@
     ],
     "ritual_own_ZNK16QListViewPrivate19draggablePaintPairsERK5QListI11QModelIndexEP5QRect": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_16QListViewPrivate10hiddenRows": ["address", "address"],
+    "ritual_set_16QListViewPrivate10hiddenRows": [
+      "nothing", "address", "address"
     ]
   }
 }

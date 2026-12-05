@@ -137,7 +137,8 @@ class QQuickPathAngleArc(QQuickCurve):
     #  QString QQuickPathAngleArc::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickPathAngleArc2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,7 +570,8 @@ class QQuickPathAngleArc(QQuickCurve):
     #  QQuickPathAngleArc::QQuickPathAngleArc(QObject *parent)
     self._noteCreation(QQuickPathAngleArc, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN18QQuickPathAngleArcC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

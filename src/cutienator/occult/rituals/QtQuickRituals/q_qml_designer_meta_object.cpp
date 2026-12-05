@@ -420,3 +420,32 @@ void ritual_drop_QQmlDesignerMetaObject__QQmlPropertyCache_Ptr(
 }
 
 #endif  // QT_CONFIG(quick_designer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_designer)
+
+//  int QQmlDesignerMetaObject::openMetaCall(QObject *o, QMetaObject::Call
+//      _c, int _id, void **_a)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN22QQmlDesignerMetaObject12openMetaCallEP7QObjectN11QMetaObject4CallEiPPv(
+    QQmlDesignerMetaObject *self,
+    QObject *o,
+    QMetaObject::Call _c,
+    int _id,
+    void **_a) {
+  return self->openMetaCall(o, _c, _id, _a);
+}
+
+//  void QQmlDesignerMetaObject::setValue(int id, const QVariant &value)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN22QQmlDesignerMetaObject8setValueEiRK8QVariant(
+    QQmlDesignerMetaObject *self,
+    int id,
+    const QVariant *value) {
+  self->setValue(id, *value);
+}
+
+#endif  // QT_CONFIG(quick_designer)

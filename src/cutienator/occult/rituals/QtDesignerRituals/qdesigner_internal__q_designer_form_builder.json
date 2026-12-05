@@ -136,6 +136,12 @@
     ],
     "ritual_set_18qdesigner_internal20QDesignerFormBuilder12m_mainWidget": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal20QDesignerFormBuilder25m_customWidgetsWithScript": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20QDesignerFormBuilder25m_customWidgetsWithScript": [
+      "nothing", "address", "address"
     ]
   }
 }

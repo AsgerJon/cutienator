@@ -391,8 +391,9 @@ class CallExpression(QQmlJS.AST.LeftHandSideExpression):
     self._noteCreation(CallExpression, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST14CallExpressionC1EPNS0_14ExpressionNodeEPNS0_'
-        '12ArgumentListE', self._addressOf(pool), self._addressOf(b),
-        self._addressOf(a)))
+        '12ArgumentListE',
+        self._addressOf(pool), self._addressOf(b), self._addressOf(a),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

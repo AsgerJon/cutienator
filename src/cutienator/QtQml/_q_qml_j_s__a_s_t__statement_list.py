@@ -247,7 +247,8 @@ class StatementList(QQmlJS.AST.Node):
     #  QQmlJS::AST::StatementList::StatementList(Node *stmt)
     self._noteCreation(StatementList, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN6QQmlJS3AST13StatementListC1EPNS0_4NodeE',
-        self._addressOf(pool), self._addressOf(stmt)))
+        self._addressOf(pool), self._addressOf(stmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -626,3 +626,41 @@ void ritual_set_14QQuickShortcut9m_context(
 }
 
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(shortcut)
+
+//  reads the data member Shortcut QQuickShortcut::m_shortcut
+extern "C" Q_DECL_EXPORT
+QQuickShortcut::Shortcut *ritual_get_14QQuickShortcut10m_shortcut(
+    QQuickShortcut *self) {
+  return &self->m_shortcut;
+}
+
+//  writes the data member Shortcut QQuickShortcut::m_shortcut
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut10m_shortcut(
+    QQuickShortcut *self,
+    const QQuickShortcut::Shortcut *value) {
+  self->m_shortcut = *value;
+}
+
+//  reads the data member QList<Shortcut> QQuickShortcut::m_shortcuts
+extern "C" Q_DECL_EXPORT
+QList<QQuickShortcut::Shortcut> *ritual_get_14QQuickShortcut11m_shortcuts(
+    QQuickShortcut *self) {
+  return &self->m_shortcuts;
+}
+
+//  writes the data member QList<Shortcut> QQuickShortcut::m_shortcuts
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickShortcut11m_shortcuts(
+    QQuickShortcut *self,
+    const QList<QQuickShortcut::Shortcut> *value) {
+  self->m_shortcuts = *value;
+}
+
+#endif  // QT_CONFIG(shortcut)

@@ -295,7 +295,8 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
       #  QSGDefaultGlyphNode::GlyphInfo::GlyphInfo()
       self._noteCreation(
           QSGDefaultGlyphNode.GlyphInfo, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN19QSGDefaultGlyphNode9GlyphInfoC1Ev'))
+              'QtQuick', 'ritual_ZN19QSGDefaultGlyphNode9GlyphInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGDefaultGlyphNode.GlyphInfo) -> None:
@@ -320,7 +321,8 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
       self._noteCreation(
           QSGDefaultGlyphNode.GlyphInfo, lambda: Rituals.callFrom(
               'QtQuick', 'ritual_ZN19QSGDefaultGlyphNode9GlyphInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

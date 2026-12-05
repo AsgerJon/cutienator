@@ -319,7 +319,8 @@ class DomTime(CuteMixin, metaclass=MetaCute):
     """
     #  DomTime::DomTime()
     self._noteCreation(DomTime, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN7DomTimeC1Ev'))
+        'QtDesigner', 'ritual_ZN7DomTimeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

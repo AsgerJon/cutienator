@@ -209,8 +209,9 @@ class QQmlObjectCreationProfiler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlObjectCreationProfiler, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN26QQmlObjectCreationProfilerC1EP12QQmlProfilerPKN3QV412Co'
-        'mpiledData6ObjectE', self._addressOf(profiler),
-        self._addressOf(obj)))
+        'mpiledData6ObjectE',
+        self._addressOf(profiler), self._addressOf(obj),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlObjectCreationProfiler) -> None:
@@ -233,7 +234,8 @@ class QQmlObjectCreationProfiler(CuteMixin, metaclass=MetaCute):
     #      QQmlObjectCreationProfiler &other)
     self._noteCreation(QQmlObjectCreationProfiler, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN26QQmlObjectCreationProfilerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

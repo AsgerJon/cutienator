@@ -232,7 +232,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
           QWindowSystemInterface.AsynchronousDelivery,
           lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1Ev'))
+              'ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -264,7 +265,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,7 +402,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QWindowSystemInterface.DefaultDelivery, lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN22QWindowSystemInterface15DefaultDeliveryC1Ev'))
+              'ritual_ZN22QWindowSystemInterface15DefaultDeliveryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -428,7 +432,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
           QWindowSystemInterface.DefaultDelivery, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN22QWindowSystemInterface15DefaultDeliveryC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,7 +570,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
           QWindowSystemInterface.SynchronousDelivery,
           lambda: Rituals.callFrom(
               'QtGui',
-              'ritual_ZN22QWindowSystemInterface19SynchronousDeliveryC1Ev'))
+              'ritual_ZN22QWindowSystemInterface19SynchronousDeliveryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -597,7 +603,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
           lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN22QWindowSystemInterface19SynchronousDeliveryC1ERKS'
-              '0_', self._valueOf(other)))
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1016,7 +1024,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
       #  QWindowSystemInterface::TouchPoint::TouchPoint()
       self._noteCreation(
           QWindowSystemInterface.TouchPoint, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN22QWindowSystemInterface10TouchPointC1Ev'))
+              'QtGui', 'ritual_ZN22QWindowSystemInterface10TouchPointC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QWindowSystemInterface.TouchPoint) -> None:
@@ -1042,7 +1051,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
           QWindowSystemInterface.TouchPoint, lambda: Rituals.callFrom(
               'QtGui',
               'ritual_ZN22QWindowSystemInterface10TouchPointC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1068,7 +1078,7 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
   #  QWindowSystemInterface::TouchPoint, which 'QList[TouchPoint]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QWindowSystemInterface::TouchPoint.
-  QList.createKind(
+  QList.createSpecialization(
       TouchPoint, 'value',
       make='ritual_list_make_QWindowSystemInterface__TouchPoint',
       add='ritual_list_add_QWindowSystemInterface__TouchPoint',
@@ -1165,7 +1175,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         '6QFlagsIN2Qt16KeyboardModifierEEjjjRK7QStringbt',
         CuteMixin._addressOf(window), timestamp, k, mods.value,
         nativeScanCode, nativeVirtualKey, nativeModifiers, text, autorep,
-        count)
+        count,
+    )
 
   @staticmethod
   @overload(QWindow, QEvent.Type, int, Qt.KeyboardModifiers, int, int, int)
@@ -1258,7 +1269,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'wN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEEjjjRK7QStringbt',
         CuteMixin._addressOf(window), type.value, key, modifiers.value,
         nativeScanCode, nativeVirtualKey, nativeModifiers, text, autorep,
-        count)
+        count,
+    )
 
   @staticmethod
   @overload(
@@ -1363,7 +1375,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'wmN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEEjjjRK7QStringbt',
         CuteMixin._addressOf(window), timestamp, type.value, key,
         modifiers.value, nativeScanCode, nativeVirtualKey, nativeModifiers,
-        text, autorep, count)
+        text, autorep, count,
+    )
 
   @staticmethod
   @overload(
@@ -1505,10 +1518,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface22handleExtendedKeyEventEP7QWindo'
         'wmPK12QInputDeviceN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEEj'
-        'jjRK7QStringbt', CuteMixin._addressOf(window), timestamp,
+        'jjRK7QStringbt',
+        CuteMixin._addressOf(window), timestamp,
         CuteMixin._addressOf(device), type.value, key, modifiers.value,
         nativeScanCode, nativeVirtualKey, nativeModifiers, text, autorep,
-        count)
+        count,
+    )
 
   @staticmethod
   @overload(QWindow, QPointF, QPointF, QPoint, QPoint)
@@ -1594,11 +1609,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface16handleWheelEventEP7QWindowRK7QP'
         'ointFS4_6QPointS5_6QFlagsIN2Qt16KeyboardModifierEENS7_11ScrollPhas'
-        'eENS7_16MouseEventSourceE', CuteMixin._addressOf(window),
-        CuteMixin._valueOf(local, 'QPointF'),
+        'eENS7_16MouseEventSourceE',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(local, 'QPointF'),
         CuteMixin._valueOf(global_, 'QPointF'),
         CuteMixin._valueOf(pixelDelta), CuteMixin._valueOf(angleDelta),
-        mods.value, phase.value, source.value)
+        mods.value, phase.value, source.value,
+    )
 
   @staticmethod
   @overload(QWindow, int, QPointF, QPointF, QPoint, QPoint)
@@ -1704,11 +1720,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface16handleWheelEventEP7QWindowmRK7Q'
         'PointFS4_6QPointS5_6QFlagsIN2Qt16KeyboardModifierEENS7_11ScrollPha'
-        'seENS7_16MouseEventSourceEb', CuteMixin._addressOf(window),
-        timestamp, CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'),
+        'seENS7_16MouseEventSourceEb',
+        CuteMixin._addressOf(window), timestamp, CuteMixin._valueOf(local,
+        'QPointF'), CuteMixin._valueOf(global_, 'QPointF'),
         CuteMixin._valueOf(pixelDelta), CuteMixin._valueOf(angleDelta),
-        mods.value, phase.value, source.value, inverted)
+        mods.value, phase.value, source.value, inverted,
+    )
 
   @staticmethod
   @overload(QWindow, int, QPointingDevice, QPointF, QPointF, QPoint, QPoint)
@@ -1862,7 +1879,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(device), CuteMixin._valueOf(local, 'QPointF'),
         CuteMixin._valueOf(global_, 'QPointF'),
         CuteMixin._valueOf(pixelDelta), CuteMixin._valueOf(angleDelta),
-        mods.value, phase.value, source.value, inverted)
+        mods.value, phase.value, source.value, inverted,
+    )
 
   @staticmethod
   @overload(QInputDevice)
@@ -1887,7 +1905,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface19registerInputDeviceEPK12QInputD'
-        'evice', CuteMixin._addressOf(device))
+        'evice',
+        CuteMixin._addressOf(device),
+    )
 
   @staticmethod
   @overload(QWindow, QWindow)
@@ -1945,9 +1965,11 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface21handleEnterLeaveEventEP7QWindow'
-        'S1_RK7QPointFS4_', CuteMixin._addressOf(enter),
-        CuteMixin._addressOf(leave), CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'))
+        'S1_RK7QPointFS4_',
+        CuteMixin._addressOf(enter), CuteMixin._addressOf(leave),
+        CuteMixin._valueOf(local, 'QPointF'), CuteMixin._valueOf(global_,
+        'QPointF'),
+    )
 
   @staticmethod
   @overload(
@@ -2022,9 +2044,11 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface10handleDragEP7QWindowPK9QMimeDat'
         'aRK6QPoint6QFlagsIN2Qt10DropActionEES8_INS9_11MouseButtonEES8_INS9'
-        '_16KeyboardModifierEE', CuteMixin._addressOf(window),
-        CuteMixin._addressOf(dropData), CuteMixin._valueOf(p),
-        supportedActions.value, buttons.value, modifiers.value)
+        '_16KeyboardModifierEE',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(dropData),
+        CuteMixin._valueOf(p), supportedActions.value, buttons.value,
+        modifiers.value,
+    )
     from . import QPlatformDragQtResponse
     return QPlatformDragQtResponse._cuteOwning(address)
 
@@ -2101,9 +2125,11 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface10handleDropEP7QWindowPK9QMimeDat'
         'aRK6QPoint6QFlagsIN2Qt10DropActionEES8_INS9_11MouseButtonEES8_INS9'
-        '_16KeyboardModifierEE', CuteMixin._addressOf(window),
-        CuteMixin._addressOf(dropData), CuteMixin._valueOf(p),
-        supportedActions.value, buttons.value, modifiers.value)
+        '_16KeyboardModifierEE',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(dropData),
+        CuteMixin._valueOf(p), supportedActions.value, buttons.value,
+        modifiers.value,
+    )
     from . import QPlatformDropQtResponse
     return QPlatformDropQtResponse._cuteOwning(address)
 
@@ -2153,8 +2179,10 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface17handleNativeEventEP7QWindowRK10'
-        'QByteArrayPvPx', CuteMixin._addressOf(window),
-        CuteMixin._valueOf(eventType), message[0], ctypes.addressof(result))
+        'QByteArrayPvPx',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(eventType),
+        message[0], ctypes.addressof(result),
+    )
     return given, result.value
 
   @staticmethod
@@ -2189,7 +2217,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface17handleScreenAddedEP15QPlatformS'
-        'creenb', CuteMixin._addressOf(screen), isPrimary)
+        'creenb',
+        CuteMixin._addressOf(screen), isPrimary,
+    )
 
   @staticmethod
   @overload(QPlatformScreen)
@@ -2214,7 +2244,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface19handleScreenRemovedEP15QPlatfor'
-        'mScreen', CuteMixin._addressOf(screen))
+        'mScreen',
+        CuteMixin._addressOf(screen),
+    )
 
   @staticmethod
   @overload(QPlatformScreen)
@@ -2243,7 +2275,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface26handlePrimaryScreenChangedEP15Q'
-        'PlatformScreen', CuteMixin._addressOf(newPrimary))
+        'PlatformScreen',
+        CuteMixin._addressOf(newPrimary),
+    )
 
   @staticmethod
   @overload(QScreen, Qt.ScreenOrientation)
@@ -2275,8 +2309,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface29handleScreenOrientationChangeEP'
-        '7QScreenN2Qt17ScreenOrientationE', CuteMixin._addressOf(screen),
-        newOrientation.value)
+        '7QScreenN2Qt17ScreenOrientationE',
+        CuteMixin._addressOf(screen), newOrientation.value,
+    )
 
   @staticmethod
   @overload(QScreen, QRect, QRect)
@@ -2313,9 +2348,10 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface26handleScreenGeometryChangeEP7QS'
-        'creenRK5QRectS4_', CuteMixin._addressOf(screen),
-        CuteMixin._valueOf(newGeometry),
-        CuteMixin._valueOf(newAvailableGeometry))
+        'creenRK5QRectS4_',
+        CuteMixin._addressOf(screen), CuteMixin._valueOf(newGeometry),
+        CuteMixin._valueOf(newAvailableGeometry),
+    )
 
   @staticmethod
   @overload(QScreen, float, float)
@@ -2351,7 +2387,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface36handleScreenLogicalDotsPerInchC'
-        'hangeEP7QScreendd', CuteMixin._addressOf(screen), newDpiX, newDpiY)
+        'hangeEP7QScreendd',
+        CuteMixin._addressOf(screen), newDpiX, newDpiY,
+    )
 
   @staticmethod
   @overload(QScreen, float)
@@ -2383,7 +2421,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface29handleScreenRefreshRateChangeEP'
-        '7QScreend', CuteMixin._addressOf(screen), newRefreshRate)
+        '7QScreend',
+        CuteMixin._addressOf(screen), newRefreshRate,
+    )
 
   @staticmethod
   @overload(str)
@@ -2406,7 +2446,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface19handleFileOpenEventERK7QString',
-        fileName)
+        fileName,
+    )
 
   @staticmethod
   @overload(QUrl)
@@ -2428,7 +2469,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface19handleFileOpenEventERK4QUrl',
-        CuteMixin._valueOf(url))
+        CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(
@@ -2544,10 +2586,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface17handleTabletEventEP7QWindowmPK1'
         '5QPointingDeviceRK7QPointFS7_6QFlagsIN2Qt11MouseButtonEEddddddS8_I'
-        'NS9_16KeyboardModifierEE', CuteMixin._addressOf(window), timestamp,
+        'NS9_16KeyboardModifierEE',
+        CuteMixin._addressOf(window), timestamp,
         CuteMixin._addressOf(device), CuteMixin._valueOf(local, 'QPointF'),
         CuteMixin._valueOf(global_, 'QPointF'), buttons.value, pressure,
-        xTilt, yTilt, tangentialPressure, rotation, z, modifiers.value)
+        xTilt, yTilt, tangentialPressure, rotation, z, modifiers.value,
+    )
 
   @staticmethod
   @overload(
@@ -2659,10 +2703,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface17handleTabletEventEP7QWindowPK15'
         'QPointingDeviceRK7QPointFS7_6QFlagsIN2Qt11MouseButtonEEddddddS8_IN'
-        'S9_16KeyboardModifierEE', CuteMixin._addressOf(window),
-        CuteMixin._addressOf(device), CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'), buttons.value, pressure,
-        xTilt, yTilt, tangentialPressure, rotation, z, modifiers.value)
+        'S9_16KeyboardModifierEE',
+        CuteMixin._addressOf(window), CuteMixin._addressOf(device),
+        CuteMixin._valueOf(local, 'QPointF'), CuteMixin._valueOf(global_,
+        'QPointF'), buttons.value, pressure, xTilt, yTilt,
+        tangentialPressure, rotation, z, modifiers.value,
+    )
 
   @staticmethod
   @overload(
@@ -2769,11 +2815,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface17handleTabletEventEP7QWindowmRK7'
         'QPointFS4_ii6QFlagsIN2Qt11MouseButtonEEddddddxS5_INS6_16KeyboardMo'
-        'difierEE', CuteMixin._addressOf(window), timestamp,
-        CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'), device, pointerType,
-        buttons.value, pressure, xTilt, yTilt, tangentialPressure, rotation,
-        z, uid, modifiers.value)
+        'difierEE',
+        CuteMixin._addressOf(window), timestamp, CuteMixin._valueOf(local,
+        'QPointF'), CuteMixin._valueOf(global_, 'QPointF'), device,
+        pointerType, buttons.value, pressure, xTilt, yTilt,
+        tangentialPressure, rotation, z, uid, modifiers.value,
+    )
 
   @staticmethod
   @overload(
@@ -2876,11 +2923,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface17handleTabletEventEP7QWindowRK7Q'
         'PointFS4_ii6QFlagsIN2Qt11MouseButtonEEddddddxS5_INS6_16KeyboardMod'
-        'ifierEE', CuteMixin._addressOf(window),
-        CuteMixin._valueOf(local, 'QPointF'),
+        'ifierEE',
+        CuteMixin._addressOf(window), CuteMixin._valueOf(local, 'QPointF'),
         CuteMixin._valueOf(global_, 'QPointF'), device, pointerType,
         buttons.value, pressure, xTilt, yTilt, tangentialPressure, rotation,
-        z, uid, modifiers.value)
+        z, uid, modifiers.value,
+    )
 
   @staticmethod
   @overload(QWindow, int, QPointingDevice, bool)
@@ -3093,10 +3141,10 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'EventEP7QWindowmPK15QPointingDevicebRK7QPointFS7_6QFlagsIN2Qt11Mou'
         'seButtonEEdddddS8_INS9_16KeyboardModifierEE',
         CuteMixin._addressOf(window), timestamp,
-        CuteMixin._addressOf(device), inProximity,
-        CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'), buttons.value, xTilt, yTilt,
-        tangentialPressure, rotation, z, modifiers.value)
+        CuteMixin._addressOf(device), inProximity, CuteMixin._valueOf(local,
+        'QPointF'), CuteMixin._valueOf(global_, 'QPointF'), buttons.value,
+        xTilt, yTilt, tangentialPressure, rotation, z, modifiers.value,
+    )
 
   @staticmethod
   @overload(QWindow, QPointingDevice, bool)
@@ -3302,7 +3350,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(window), CuteMixin._addressOf(device),
         inProximity, CuteMixin._valueOf(local, 'QPointF'),
         CuteMixin._valueOf(global_, 'QPointF'), buttons.value, xTilt, yTilt,
-        tangentialPressure, rotation, z, modifiers.value)
+        tangentialPressure, rotation, z, modifiers.value,
+    )
 
   @staticmethod
   @overload(int, int, int, int)
@@ -3340,7 +3389,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface31handleTabletEnterProximityEvent'
-        'Emiix', timestamp, deviceType, pointerType, uid)
+        'Emiix',
+        timestamp, deviceType, pointerType, uid,
+    )
 
   @staticmethod
   @overload(int, int, int)
@@ -3374,7 +3425,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface31handleTabletEnterProximityEvent'
-        'Eiix', deviceType, pointerType, uid)
+        'Eiix',
+        deviceType, pointerType, uid,
+    )
 
   @staticmethod
   @overload(int, int, int, int)
@@ -3412,7 +3465,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface31handleTabletLeaveProximityEvent'
-        'Emiix', timestamp, deviceType, pointerType, uid)
+        'Emiix',
+        timestamp, deviceType, pointerType, uid,
+    )
 
   @staticmethod
   @overload(int, int, int)
@@ -3446,7 +3501,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface31handleTabletLeaveProximityEvent'
-        'Eiix', deviceType, pointerType, uid)
+        'Eiix',
+        deviceType, pointerType, uid,
+    )
 
   @staticmethod
   @overload(
@@ -3526,9 +3583,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'ritual_ZN22QWindowSystemInterface18handleGestureEventEP7QWindowmPK'
         '15QPointingDeviceN2Qt17NativeGestureTypeERK7QPointFS9_i',
         CuteMixin._addressOf(window), timestamp,
-        CuteMixin._addressOf(device), type.value,
-        CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'), fingerCount)
+        CuteMixin._addressOf(device), type.value, CuteMixin._valueOf(local,
+        'QPointF'), CuteMixin._valueOf(global_, 'QPointF'), fingerCount,
+    )
 
   @staticmethod
   @overload(
@@ -3620,10 +3677,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface31handleGestureEventWithRealValue'
         'EP7QWindowmPK15QPointingDeviceN2Qt17NativeGestureTypeEdRK7QPointFS'
-        '9_i', CuteMixin._addressOf(window), timestamp,
+        '9_i',
+        CuteMixin._addressOf(window), timestamp,
         CuteMixin._addressOf(device), type.value, value,
-        CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'), fingerCount)
+        CuteMixin._valueOf(local, 'QPointF'), CuteMixin._valueOf(global_,
+        'QPointF'), fingerCount,
+    )
 
   @staticmethod
   @overload(
@@ -3722,11 +3781,12 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
         'QtGui',
         'ritual_ZN22QWindowSystemInterface35handleGestureEventWithValueAndD'
         'eltaEP7QWindowmPK15QPointingDeviceN2Qt17NativeGestureTypeEdRK7QPoi'
-        'ntFS9_S9_i', CuteMixin._addressOf(window), timestamp,
+        'ntFS9_S9_i',
+        CuteMixin._addressOf(window), timestamp,
         CuteMixin._addressOf(device), type.value, value,
-        CuteMixin._valueOf(delta, 'QPointF'),
-        CuteMixin._valueOf(local, 'QPointF'),
-        CuteMixin._valueOf(global_, 'QPointF'), fingerCount)
+        CuteMixin._valueOf(delta, 'QPointF'), CuteMixin._valueOf(local,
+        'QPointF'), CuteMixin._valueOf(global_, 'QPointF'), fingerCount,
+    )
 
   @staticmethod
   @overload(QWindow)
@@ -3750,7 +3810,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface24handlePlatformPanelEventEP7QWin'
-        'dow', CuteMixin._addressOf(window))
+        'dow',
+        CuteMixin._addressOf(window),
+    )
 
   @staticmethod
   def handleEnterWhatsThisEvent() -> None:
@@ -3763,7 +3825,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  void QWindowSystemInterface::handleEnterWhatsThisEvent()
     Rituals.callFrom(
         'QtGui',
-        'ritual_ZN22QWindowSystemInterface25handleEnterWhatsThisEventEv')
+        'ritual_ZN22QWindowSystemInterface25handleEnterWhatsThisEventEv',
+    )
 
   @staticmethod
   @overload(QEventLoop.ProcessEventsFlags)
@@ -3787,7 +3850,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface22sendWindowSystemEventsE6QFlagsI'
-        'N10QEventLoop17ProcessEventsFlagEE', flags.value)
+        'N10QEventLoop17ProcessEventsFlagEE',
+        flags.value,
+    )
 
   @staticmethod
   @overload(bool)
@@ -3810,7 +3875,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface32setSynchronousWindowSystemEvent'
-        'sEb', enable)
+        'sEb',
+        enable,
+    )
 
   @staticmethod
   @overload()
@@ -3839,7 +3906,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface23flushWindowSystemEventsE6QFlags'
-        'IN10QEventLoop17ProcessEventsFlagEE', flags.value)
+        'IN10QEventLoop17ProcessEventsFlagEE',
+        flags.value,
+    )
 
   @staticmethod
   @overload(QEventLoop.ProcessEventsFlags)
@@ -3865,7 +3934,9 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN22QWindowSystemInterface31deferredFlushWindowSystemEvents'
-        'E6QFlagsIN10QEventLoop17ProcessEventsFlagEE', flags.value)
+        'E6QFlagsIN10QEventLoop17ProcessEventsFlagEE',
+        flags.value,
+    )
 
   @staticmethod
   def windowSystemEventsQueued() -> int:
@@ -3878,7 +3949,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  int QWindowSystemInterface::windowSystemEventsQueued()
     return Rituals.callFrom(
         'QtGui',
-        'ritual_ZN22QWindowSystemInterface24windowSystemEventsQueuedEv')
+        'ritual_ZN22QWindowSystemInterface24windowSystemEventsQueuedEv',
+    )
 
   @staticmethod
   def nonUserInputEventsQueued() -> bool:
@@ -3891,7 +3963,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #  bool QWindowSystemInterface::nonUserInputEventsQueued()
     return Rituals.callFrom(
         'QtGui',
-        'ritual_ZN22QWindowSystemInterface24nonUserInputEventsQueuedEv')
+        'ritual_ZN22QWindowSystemInterface24nonUserInputEventsQueuedEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3958,7 +4031,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     """
     #  QWindowSystemInterface::QWindowSystemInterface()
     self._noteCreation(QWindowSystemInterface, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN22QWindowSystemInterfaceC1Ev'))
+        'QtGui', 'ritual_ZN22QWindowSystemInterfaceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWindowSystemInterface) -> None:
@@ -3981,7 +4055,8 @@ class QWindowSystemInterface(CuteMixin, metaclass=MetaCute):
     #      QWindowSystemInterface &other)
     self._noteCreation(QWindowSystemInterface, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN22QWindowSystemInterfaceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

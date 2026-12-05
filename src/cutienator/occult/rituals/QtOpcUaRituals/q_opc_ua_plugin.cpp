@@ -316,3 +316,70 @@ extern "C" Q_DECL_EXPORT
 QOpcUaPlugin *ritual_ZN12QOpcUaPluginC1EP7QObject(QObject *parent) {
   return new CuteQOpcUaPlugin(parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QMultiHash<QString, QOpcUaPlugin *>: QMultiHash<QString, QOpcUaPlugin
+//      *>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QString, QOpcUaPlugin *> *ritual_map_make_QMultiHash_QString_QOpcUaPlugin_ptr() {
+  return new QMultiHash<QString, QOpcUaPlugin *>();
+}
+
+//  QMultiHash<QString, QOpcUaPlugin *>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QString_QOpcUaPlugin_ptr(
+    QMultiHash<QString, QOpcUaPlugin *> *self,
+    const QString *key,
+    QOpcUaPlugin *value) {
+  self->insert(*key, value);
+}
+
+//  QMultiHash<QString, QOpcUaPlugin *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QString_QOpcUaPlugin_ptr(
+    const QMultiHash<QString, QOpcUaPlugin *> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QString, QOpcUaPlugin *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QString *ritual_map_key_QMultiHash_QString_QOpcUaPlugin_ptr(
+    const QMultiHash<QString, QOpcUaPlugin *> *self,
+    long long index) {
+  return new QString(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QString, QOpcUaPlugin *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QOpcUaPlugin *ritual_map_value_QMultiHash_QString_QOpcUaPlugin_ptr(
+    const QMultiHash<QString, QOpcUaPlugin *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiHash<QString, QOpcUaPlugin *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QString_QOpcUaPlugin_ptr(
+    const QMultiHash<QString, QOpcUaPlugin *> *self,
+    const QString *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QString, QOpcUaPlugin *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QOpcUaPlugin *ritual_map_get_QMultiHash_QString_QOpcUaPlugin_ptr(
+    const QMultiHash<QString, QOpcUaPlugin *> *self,
+    const QString *key) {
+  return self->value(*key);
+}
+
+//  QMultiHash<QString, QOpcUaPlugin *>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QString_QOpcUaPlugin_ptr(
+    QMultiHash<QString, QOpcUaPlugin *> *self) {
+  delete self;
+}

@@ -150,7 +150,8 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     #      n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickPropertyAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,7 +534,8 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     #  QQuickPropertyAnimation::QQuickPropertyAnimation(QObject *parent)
     self._noteCreation(QQuickPropertyAnimation, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN23QQuickPropertyAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QQuickPropertyAnimationPrivate, QObject)
   @overload(QQuickPropertyAnimationPrivate, NoneType)
@@ -567,8 +569,9 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     self._noteCreation(QQuickPropertyAnimation, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN23QQuickPropertyAnimationC1ER30QQuickPropertyAnimationPri'
-        'vateP7QObject', self._addressOf(dd),
-        self._addressOf(parent, 'QObject')))
+        'vateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

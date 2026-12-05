@@ -65,6 +65,38 @@
     "ritual_drop_QGrpcCommonOptions__std_optional_QtGrpc_CompressionAlgorithm": [
       "nothing", "address"
     ],
-    "ritual_ZN18QGrpcCommonOptionsC1ERKS_": ["address", "address"]
+    "ritual_ZN18QGrpcCommonOptionsC1ERKS_": ["address", "address"],
+    "ritual_get_18QGrpcCommonOptions9m_timeout": ["address", "address"],
+    "ritual_set_18QGrpcCommonOptions9m_timeout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGrpcCommonOptions10m_metadata": ["address", "address"],
+    "ritual_set_18QGrpcCommonOptions10m_metadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGrpcCommonOptions20m_deprecatedMetadata": [
+      "address", "address"
+    ],
+    "ritual_set_18QGrpcCommonOptions20m_deprecatedMetadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGrpcCommonOptions22m_filterServerMetadata": [
+      "address", "address"
+    ],
+    "ritual_set_18QGrpcCommonOptions22m_filterServerMetadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGrpcCommonOptions27m_maximumReceiveMessageSize": [
+      "address", "address"
+    ],
+    "ritual_set_18QGrpcCommonOptions27m_maximumReceiveMessageSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGrpcCommonOptions20m_requestCompression": [
+      "address", "address"
+    ],
+    "ritual_set_18QGrpcCommonOptions20m_requestCompression": [
+      "nothing", "address", "address"
+    ]
   }
 }

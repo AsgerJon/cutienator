@@ -185,7 +185,8 @@ class QAbstractItemDelegatePrivate(QObjectPrivate):
     #  QAbstractItemDelegatePrivate::QAbstractItemDelegatePrivate()
     self._noteCreation(
         QAbstractItemDelegatePrivate, lambda: Rituals.callFrom(
-            'QtWidgets', 'ritual_ZN28QAbstractItemDelegatePrivateC1Ev'))
+            'QtWidgets', 'ritual_ZN28QAbstractItemDelegatePrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -363,8 +363,9 @@ class QScriptItem(CuteMixin, metaclass=MetaCute):
     """
     #  QScriptItem::QScriptItem(int p, QScriptAnalysis a)
     self._noteCreation(QScriptItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QScriptItemC1Ei15QScriptAnalysis', p,
-        self._valueOf(a)))
+        'QtGui', 'ritual_ZN11QScriptItemC1Ei15QScriptAnalysis',
+        p, self._valueOf(a),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -376,7 +377,8 @@ class QScriptItem(CuteMixin, metaclass=MetaCute):
     """
     #  QScriptItem::QScriptItem()
     self._noteCreation(QScriptItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QScriptItemC1Ev'))
+        'QtGui', 'ritual_ZN11QScriptItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QScriptItem) -> None:
@@ -395,7 +397,8 @@ class QScriptItem(CuteMixin, metaclass=MetaCute):
     """
     #  QScriptItem::QScriptItem(const QScriptItem &other)
     self._noteCreation(QScriptItem, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QScriptItemC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QScriptItemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,7 +424,7 @@ class QScriptItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QScriptItem>': the list of QScriptItem, which
 #  'QList[QScriptItem]' gives. It is made here, so that there is one as soon
 #  as there can be a QScriptItem. Qt has a name of its own for it.
-QScriptItemArray = QList.createKind(
+QScriptItemArray = QList.createSpecialization(
     QScriptItem, 'value',
     name='QScriptItemArray',
     make='ritual_list_make_QScriptItem',

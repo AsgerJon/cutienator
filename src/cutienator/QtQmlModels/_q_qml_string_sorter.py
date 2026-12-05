@@ -136,7 +136,8 @@ class QQmlStringSorter(QQmlRoleSorter):
     #  QString QQmlStringSorter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN16QQmlStringSorter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -424,7 +425,8 @@ class QQmlStringSorter(QQmlRoleSorter):
     #  QQmlStringSorter::QQmlStringSorter(QObject *parent)
     self._noteCreation(QQmlStringSorter, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN16QQmlStringSorterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

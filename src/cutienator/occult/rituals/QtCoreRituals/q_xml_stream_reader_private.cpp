@@ -2657,3 +2657,56 @@ qsizetype ritual_ZN23QXmlStreamReaderPrivate15fastScanNMTOKENEv(
 
 #endif  // QT_CONFIG(xmlstreamreader)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  void QXmlStreamReaderPrivate::appendDataWithEncoding(const QByteArray
+//      &data, QStringDecoder::Encoding enc)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QXmlStreamReaderPrivate22appendDataWithEncodingERK10QByteArrayN16QStringConverter8EncodingE(
+    QXmlStreamReaderPrivate *self,
+    const QByteArray *data,
+    QStringDecoder::Encoding enc) {
+  self->appendDataWithEncoding(*data, enc);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+//  std::optional<qsizetype> QXmlStreamReaderPrivate::fastScanName(Value
+//      *val)
+extern "C" Q_DECL_EXPORT
+long long *ritual_ZN23QXmlStreamReaderPrivate12fastScanNameEPNS_5ValueE(
+    QXmlStreamReaderPrivate *self,
+    QXmlStreamReaderPrivate::Value *val) {
+  static thread_local long long held;
+  return [](const std::optional<qsizetype> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(
+      self->fastScanName(
+          val));
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)
+
+//  void QXmlStreamReaderPrivate::setType(const QXmlStreamReader::TokenType
+//      t)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN23QXmlStreamReaderPrivate7setTypeEN16QXmlStreamReader9TokenTypeE(
+    QXmlStreamReaderPrivate *self,
+    const QXmlStreamReader::TokenType *t) {
+  self->setType(*t);
+}
+
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)

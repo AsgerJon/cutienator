@@ -292,7 +292,8 @@ class Bars3DController(Abstract3DController):
       self._noteCreation(
           Bars3DController.ChangeItem, lambda: Rituals.callFrom(
               'QtDataVisualization',
-              'ritual_ZN16Bars3DController10ChangeItemC1Ev'))
+              'ritual_ZN16Bars3DController10ChangeItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Bars3DController.ChangeItem) -> None:
@@ -318,7 +319,8 @@ class Bars3DController(Abstract3DController):
           Bars3DController.ChangeItem, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN16Bars3DController10ChangeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,7 +346,7 @@ class Bars3DController(Abstract3DController):
   #  Bars3DController::ChangeItem, which 'QList[ChangeItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  Bars3DController::ChangeItem.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeItem, 'value',
       make='ritual_list_make_Bars3DController__ChangeItem',
       add='ritual_list_add_Bars3DController__ChangeItem',
@@ -525,7 +527,8 @@ class Bars3DController(Abstract3DController):
       self._noteCreation(
           Bars3DController.ChangeRow, lambda: Rituals.callFrom(
               'QtDataVisualization',
-              'ritual_ZN16Bars3DController9ChangeRowC1Ev'))
+              'ritual_ZN16Bars3DController9ChangeRowC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Bars3DController.ChangeRow) -> None:
@@ -550,7 +553,8 @@ class Bars3DController(Abstract3DController):
           Bars3DController.ChangeRow, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN16Bars3DController9ChangeRowC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,7 +580,7 @@ class Bars3DController(Abstract3DController):
   #  Bars3DController::ChangeRow, which 'QList[ChangeRow]' gives. It is made
   #  here, so that there is one as soon as there can be a
   #  Bars3DController::ChangeRow.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeRow, 'value',
       make='ritual_list_make_Bars3DController__ChangeRow',
       add='ritual_list_add_Bars3DController__ChangeRow',
@@ -629,7 +633,8 @@ class Bars3DController(Abstract3DController):
     #  QString Bars3DController::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16Bars3DController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def invalidSelectionPosition() -> QPoint:
@@ -648,7 +653,8 @@ class Bars3DController(Abstract3DController):
     #  QPoint Bars3DController::invalidSelectionPosition()
     address = Rituals.callFrom(
         'QtDataVisualization',
-        'ritual_ZN16Bars3DController24invalidSelectionPositionEv')
+        'ritual_ZN16Bars3DController24invalidSelectionPositionEv',
+    )
     from ..QtCore import QPoint
     return QPoint._cuteOwning(address)
 
@@ -1437,7 +1443,8 @@ class Bars3DController(Abstract3DController):
     self._noteCreation(Bars3DController, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN16Bars3DControllerC1E5QRectP8Q3DScene',
-        self._valueOf(rect), self._addressOf(scene)))
+        self._valueOf(rect), self._addressOf(scene),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -347,7 +347,8 @@ class QTextUndoCommand(CuteMixin, metaclass=MetaCute):
     """
     #  QTextUndoCommand::QTextUndoCommand()
     self._noteCreation(QTextUndoCommand, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QTextUndoCommandC1Ev'))
+        'QtGui', 'ritual_ZN16QTextUndoCommandC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextUndoCommand) -> None:
@@ -367,7 +368,8 @@ class QTextUndoCommand(CuteMixin, metaclass=MetaCute):
     """
     #  QTextUndoCommand::QTextUndoCommand(const QTextUndoCommand &other)
     self._noteCreation(QTextUndoCommand, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN16QTextUndoCommandC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN16QTextUndoCommandC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,7 +415,7 @@ class QTextUndoCommand(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QTextUndoCommand>': the list of QTextUndoCommand, which
 #  'QList[QTextUndoCommand]' gives. It is made here, so that there is one as
 #  soon as there can be a QTextUndoCommand.
-QList.createKind(
+QList.createSpecialization(
     QTextUndoCommand, 'value',
     make='ritual_list_make_QTextUndoCommand',
     add='ritual_list_add_QTextUndoCommand',

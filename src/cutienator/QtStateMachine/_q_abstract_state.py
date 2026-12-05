@@ -439,7 +439,7 @@ class QAbstractState(QObject):
 #  Qt's 'QList<QAbstractState *>': the list of QAbstractState, which
 #  'QList[QAbstractState]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstractState.
-QList.createKind(
+QList.createSpecialization(
     QAbstractState, 'address',
     make='ritual_list_make_QAbstractState_ptr',
     add='ritual_list_add_QAbstractState_ptr',
@@ -452,7 +452,7 @@ QList.createKind(
 #  Qt's 'QSet<QAbstractState *>': the set of QAbstractState, which
 #  'QSet[QAbstractState]' gives. It is made here, so that there is one as
 #  soon as there can be a QAbstractState.
-QSet.createKind(
+QSet.createSpecialization(
     QAbstractState, 'address',
     make='ritual_qset_make_QAbstractState_ptr',
     add='ritual_qset_add_QAbstractState_ptr',

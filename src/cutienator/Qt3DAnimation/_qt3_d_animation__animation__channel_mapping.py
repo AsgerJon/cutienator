@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -853,7 +854,8 @@ class ChannelMapping(Qt3DAnimation.Animation.BackendNode):
     #  Qt3DAnimation::Animation::ChannelMapping::ChannelMapping()
     self._noteCreation(ChannelMapping, lambda: Rituals.callFrom(
         'Qt3DAnimation',
-        'ritual_ZN13Qt3DAnimation9Animation14ChannelMappingC1Ev'))
+        'ritual_ZN13Qt3DAnimation9Animation14ChannelMappingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -922,3 +924,17 @@ class ChannelMapping(Qt3DAnimation.Animation.BackendNode):
           'ritual_own_ZN13Qt3DAnimation9Animation14ChannelMapping16syncFrom'
           'FrontEndEPKN8Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
+
+
+#  Qt's 'QList<Qt3DAnimation::Animation::ChannelMapping *>': the list of
+#  Qt3DAnimation::Animation::ChannelMapping, which 'QList[ChannelMapping]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  Qt3DAnimation::Animation::ChannelMapping.
+QList.createSpecialization(
+    ChannelMapping, 'address',
+    make='ritual_list_make_Qt3DAnimation__Animation__ChannelMapping_ptr',
+    add='ritual_list_add_Qt3DAnimation__Animation__ChannelMapping_ptr',
+    size='ritual_list_size_Qt3DAnimation__Animation__ChannelMapping_ptr',
+    at='ritual_list_at_Qt3DAnimation__Animation__ChannelMapping_ptr',
+    drop='ritual_list_drop_Qt3DAnimation__Animation__ChannelMapping_ptr',
+)

@@ -287,7 +287,8 @@ class QGraphsLinePrivate(QSharedData):
           QGraphsLinePrivate.QGraphsLineCustomField,
           lambda: Rituals.callFrom(
               'QtGraphs',
-              'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1Ev'))
+              'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -318,7 +319,9 @@ class QGraphsLinePrivate(QSharedData):
           lambda: Rituals.callFrom(
               'QtGraphs',
               'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -673,7 +676,8 @@ class QGraphsLinePrivate(QSharedData):
     #      QGraphsLinePrivate &rhs)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZeqRK18QGraphsLinePrivateS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -703,7 +707,8 @@ class QGraphsLinePrivate(QSharedData):
     #      QGraphsLinePrivate &rhs)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZneRK18QGraphsLinePrivateS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -730,7 +735,8 @@ class QGraphsLinePrivate(QSharedData):
     """
     #  QGraphsLinePrivate::QGraphsLinePrivate()
     self._noteCreation(QGraphsLinePrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN18QGraphsLinePrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN18QGraphsLinePrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGraphsLinePrivate) -> None:
@@ -753,7 +759,8 @@ class QGraphsLinePrivate(QSharedData):
     #      &other)
     self._noteCreation(QGraphsLinePrivate, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN18QGraphsLinePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

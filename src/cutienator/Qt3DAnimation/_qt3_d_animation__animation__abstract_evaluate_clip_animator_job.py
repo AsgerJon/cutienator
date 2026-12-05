@@ -15,8 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import WAIT
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
+from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -36,19 +40,11 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
   What exists
   -----------
 
-  No function of Qt's
-  Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'void Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::
-    setPostFrameData(const AnimationRecord &record, const
-    QVector<AnimationCallbackAndValue> &callbacks)': names
-    'QVector<Qt3DAnimation::Animation::AnimationCallbackAndValue>', which has
-    no cute class yet.
+  Every function of Qt's
+  Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob that has a ritual
+  and that Python can call so far, 1 name in all: 'setPostFrameData'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has no ritual
   ------------------
@@ -72,8 +68,8 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
     Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob.
   - Each name of Qt's
     Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob that has no
-    cute function yet, '__init__', 'setPostFrameData', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +99,46 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(
+      WAIT['Qt3DAnimation.Animation.AnimationRecord'],
+      QList[WAIT['Qt3DAnimation.Animation.AnimationCallbackAndValue']],
+  )
+  def setPostFrameData(
+      self,
+      record: Qt3DAnimation.Animation.AnimationRecord,
+      callbacks: QList[Qt3DAnimation.Animation.AnimationCallbackAndValue],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::
+    setPostFrameData(const AnimationRecord &record, const
+    QVector<AnimationCallbackAndValue> &callbacks)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-abstractevaluateclipanimatorjob.html
+
+    Parameters
+    ----------
+
+    record : Qt3DAnimation.Animation.AnimationRecord
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::AnimationRecord, which stays Python's own.
+
+    callbacks : QList[Qt3DAnimation.Animation.AnimationCallbackAndValue]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::
+    #      setPostFrameData(const AnimationRecord &record, const
+    #      QVector<AnimationCallbackAndValue> &callbacks)
+    self.uglySide.call(
+        'ritual_ZN13Qt3DAnimation9Animation31AbstractEvaluateClipAnimatorJo'
+        'b16setPostFrameDataERKNS0_15AnimationRecordERK5QListINS0_25Animati'
+        'onCallbackAndValueEE',
+        self._valueOf(record), self._valueOf(callbacks),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,21 +187,3 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def setPostFrameData(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::
-    setPostFrameData(const AnimationRecord &record, const
-    QVector<AnimationCallbackAndValue> &callbacks)': names
-    'QVector<Qt3DAnimation::Animation::AnimationCallbackAndValue>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.AbstractEvaluateClipAnimatorJob.setPostFra"
-        "meData' has no cute function yet. Qt's 'void "
-        "Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::setPostF"
-        "rameData(const AnimationRecord &record, const "
-        "QVector<AnimationCallbackAndValue> &callbacks)': names "
-        "'QVector<Qt3DAnimation::Animation::AnimationCallbackAndValue>', "
-        "which has no cute class yet.")

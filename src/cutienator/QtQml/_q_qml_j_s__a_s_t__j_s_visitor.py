@@ -113,7 +113,8 @@ class JSVisitor(QQmlJS.AST.BaseVisitor):
     """
     #  QQmlJS::AST::JSVisitor::JSVisitor()
     self._noteCreation(JSVisitor, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS3AST9JSVisitorC1Ev'))
+        'QtQml', 'ritual_ZN6QQmlJS3AST9JSVisitorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

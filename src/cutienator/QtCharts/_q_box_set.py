@@ -139,8 +139,9 @@ class QBoxSet(QObject):
     """
     #  QString QBoxSet::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCharts', 'ritual_ZN7QBoxSet2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCharts', 'ritual_ZN7QBoxSet2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,8 +432,9 @@ class QBoxSet(QObject):
     """
     #  QBoxSet::QBoxSet(const QString label, QObject *parent)
     self._noteCreation(QBoxSet, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN7QBoxSetC1E7QStringP7QObject', label,
-        self._addressOf(parent, 'QObject')))
+        'QtCharts', 'ritual_ZN7QBoxSetC1E7QStringP7QObject',
+        label, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(float, float, float, float, float)
   @overload(float, float, float, float, float, str)
@@ -484,8 +486,9 @@ class QBoxSet(QObject):
     #  QBoxSet::QBoxSet(const qreal le, const qreal lq, const qreal m, const
     #      qreal uq, const qreal ue, const QString label, QObject *parent)
     self._noteCreation(QBoxSet, lambda: Rituals.callFrom(
-        'QtCharts', 'ritual_ZN7QBoxSetC1Eddddd7QStringP7QObject', le, lq, m,
-        uq, ue, label, self._addressOf(parent, 'QObject')))
+        'QtCharts', 'ritual_ZN7QBoxSetC1Eddddd7QStringP7QObject',
+        le, lq, m, uq, ue, label, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -660,7 +663,7 @@ class QBoxSet(QObject):
 #  Qt's 'QList<QBoxSet *>': the list of QBoxSet, which 'QList[QBoxSet]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QBoxSet.
-QList.createKind(
+QList.createSpecialization(
     QBoxSet, 'address',
     make='ritual_list_make_QBoxSet_ptr',
     add='ritual_list_add_QBoxSet_ptr',

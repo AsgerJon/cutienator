@@ -88,7 +88,9 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     #  int QV4::CompiledData::TemplateObject::calculateSize(int size)
     return Rituals.callFrom(
         'QtQml',
-        'ritual_ZN3QV412CompiledData14TemplateObject13calculateSizeEi', size)
+        'ritual_ZN3QV412CompiledData14TemplateObject13calculateSizeEi',
+        size,
+    )
 
   @staticmethod
   @overload(int)
@@ -107,7 +109,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     """
     #  size_t QV4::CompiledData::TemplateObject::align(size_t a)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObject5alignEm', a)
+        'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObject5alignEm', a,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,7 +239,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::CompiledData::TemplateObject::TemplateObject()
     self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObjectC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TemplateObject) -> None:
@@ -260,7 +264,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     #      QV4::CompiledData::TemplateObject &other)
     self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV412CompiledData14TemplateObjectC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

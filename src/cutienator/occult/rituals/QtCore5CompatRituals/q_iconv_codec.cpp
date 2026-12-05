@@ -670,3 +670,19 @@ void ritual_set_11QIconvCodec10utf16Codec(
 
 #endif  // QT_CONFIG(iconv)
 #endif  // QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(iconv)
+
+//  a libiconv_t a ritual of QIconvCodec gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QIconvCodec__libiconv_t(libiconv_t *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(iconv)
+#endif  // QT_CONFIG(iconv) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)

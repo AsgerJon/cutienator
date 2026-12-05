@@ -122,7 +122,8 @@ class QQmlDebugServiceFactory(QObject):
     #      n)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN23QQmlDebugServiceFactory2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,7 +214,8 @@ class QQmlDebugServiceFactory(QObject):
     """
     #  QQmlDebugServiceFactory::QQmlDebugServiceFactory()
     self._noteCreation(QQmlDebugServiceFactory, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlDebugServiceFactoryC1Ev'))
+        'QtQml', 'ritual_ZN23QQmlDebugServiceFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

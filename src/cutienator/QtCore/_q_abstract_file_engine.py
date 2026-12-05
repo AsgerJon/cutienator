@@ -300,7 +300,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QAbstractFileEngine.ExtensionOption, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN19QAbstractFileEngine15ExtensionOptionC1Ev'))
+              'ritual_ZN19QAbstractFileEngine15ExtensionOptionC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAbstractFileEngine.ExtensionOption) -> None:
@@ -326,7 +327,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
           QAbstractFileEngine.ExtensionOption, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN19QAbstractFileEngine15ExtensionOptionC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,7 +461,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QAbstractFileEngine.ExtensionReturn, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN19QAbstractFileEngine15ExtensionReturnC1Ev'))
+              'ritual_ZN19QAbstractFileEngine15ExtensionReturnC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QAbstractFileEngine.ExtensionReturn) -> None:
@@ -485,7 +488,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
           QAbstractFileEngine.ExtensionReturn, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN19QAbstractFileEngine15ExtensionReturnC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -706,7 +710,9 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
           QAbstractFileEngine.MapExtensionOption, lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN19QAbstractFileEngine18MapExtensionOptionC1Exx6QFla'
-              'gsIN11QFileDevice13MemoryMapFlagEE', off, sz, f.value))
+              'gsIN11QFileDevice13MemoryMapFlagEE',
+              off, sz, f.value,
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -812,7 +818,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QAbstractFileEngine.MapExtensionReturn, lambda: Rituals.callFrom(
               'QtCore',
-              'ritual_ZN19QAbstractFileEngine18MapExtensionReturnC1Ev'))
+              'ritual_ZN19QAbstractFileEngine18MapExtensionReturnC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1721,7 +1728,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractFileEngine::QAbstractFileEngine()
     self._noteCreation(QAbstractFileEngine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QAbstractFileEngineC1Ev'))
+        'QtCore', 'ritual_ZN19QAbstractFileEngineC1Ev',
+    ))
 
   @overload(QAbstractFileEnginePrivate)
   def __init__(self, dd: QAbstractFileEnginePrivate) -> None:
@@ -1745,7 +1753,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAbstractFileEngine, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QAbstractFileEngineC1ER26QAbstractFileEnginePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

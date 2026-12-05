@@ -27,7 +27,6 @@ from ..QtCore import QList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QByteArray
   from ..QtGui import QOpenGLContext
   from . import QOpenGLCustomShaderStage, QOpenGLEngineShaderProg
   from . import QOpenGLShaderProgram
@@ -53,8 +52,8 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLEngineSharedShaders that has a ritual and
-  that Python can call so far, 6 names in all: 'snippetNameStr',
-  'simpleProgram', 'blitProgram', 'findProgramInCache', 'shadersForContext',
+  that Python can call so far, 5 names in all: 'simpleProgram',
+  'blitProgram', 'findProgramInCache', 'shadersForContext',
   'cleanupCustomStage'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QOpenGLEngineSharedShaders that Python can read
   are attributes, 3 in all: 'blitShaderProg', 'simpleShaderProg',
@@ -69,7 +68,7 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 15 functions Qt declares: 4 forbidden; 3 not a gap.
+  7 of the 14 functions Qt declares: 4 forbidden; 3 not a gap.
 
   What to expect
   --------------
@@ -154,37 +153,6 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(SnippetName)
-  def snippetNameStr(snippetName: SnippetName) -> QByteArray:
-    """
-    Calls Qt's 'QByteArray
-    QOpenGLEngineSharedShaders::snippetNameStr(SnippetName snippetName)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglenginesharedshaders.html#snippetNameStr
-
-    Parameters
-    ----------
-
-    snippetName : SnippetName
-      Passed on as its number.
-
-    Returns
-    -------
-
-    QByteArray
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-    """
-    #  QByteArray QOpenGLEngineSharedShaders::snippetNameStr(SnippetName
-    #      snippetName)
-    address = Rituals.callFrom(
-        'QtOpenGL',
-        'ritual_ZN26QOpenGLEngineSharedShaders14snippetNameStrENS_11Snippet'
-        'NameE', snippetName.value)
-    from ..QtCore import QByteArray
-    return QByteArray._cuteOwning(address)
-
-  @staticmethod
   @overload(QOpenGLContext)
   @overload(NoneType)
   def shadersForContext(
@@ -217,7 +185,9 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN26QOpenGLEngineSharedShaders17shadersForContextEP14QOpenG'
-        'LContext', CuteMixin._addressOf(context))
+        'LContext',
+        CuteMixin._addressOf(context),
+    )
     return QOpenGLEngineSharedShaders._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -397,7 +367,8 @@ class QOpenGLEngineSharedShaders(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLEngineSharedShaders, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN26QOpenGLEngineSharedShadersC1EP14QOpenGLContext',
-        self._addressOf(context)))
+        self._addressOf(context),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -133,7 +133,8 @@ class QBoxPlotSeries(QAbstractSeries):
     #  QString QBoxPlotSeries::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN14QBoxPlotSeries2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -374,7 +375,8 @@ class QBoxPlotSeries(QAbstractSeries):
     #  QBoxPlotSeries::QBoxPlotSeries(QObject *parent)
     self._noteCreation(QBoxPlotSeries, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN14QBoxPlotSeriesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,7 +150,8 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtWebSockets', 'ritual_ZN15QWebSocketFrame2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   @staticmethod
   def maxFrameSize() -> int:
@@ -161,7 +162,8 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     """
     #  quint64 QWebSocketFrame::maxFrameSize()
     return Rituals.callFrom(
-        'QtWebSockets', 'ritual_ZN15QWebSocketFrame12maxFrameSizeEv')
+        'QtWebSockets', 'ritual_ZN15QWebSocketFrame12maxFrameSizeEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -737,7 +739,8 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     """
     #  QWebSocketFrame::QWebSocketFrame()
     self._noteCreation(QWebSocketFrame, lambda: Rituals.callFrom(
-        'QtWebSockets', 'ritual_ZN15QWebSocketFrameC1Ev'))
+        'QtWebSockets', 'ritual_ZN15QWebSocketFrameC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWebSocketFrame) -> None:
@@ -758,7 +761,8 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     #  QWebSocketFrame::QWebSocketFrame(const QWebSocketFrame &other)
     self._noteCreation(QWebSocketFrame, lambda: Rituals.callFrom(
         'QtWebSockets', 'ritual_ZN15QWebSocketFrameC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

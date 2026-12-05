@@ -87,3 +87,51 @@ void ritual_set_13Qt3DAnimation9Animation25AnimationCallbackAndValue5value(
     const QVariant *value) {
   self->value = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DAnimation::Animation::AnimationCallbackAndValue>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::AnimationCallbackAndValue> *ritual_list_make_Qt3DAnimation__Animation__AnimationCallbackAndValue() {
+  return new QList<Qt3DAnimation::Animation::AnimationCallbackAndValue>();
+}
+
+//  void
+//      QList<Qt3DAnimation::Animation::AnimationCallbackAndValue>::append(co
+//      nst Qt3DAnimation::Animation::AnimationCallbackAndValue &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__Animation__AnimationCallbackAndValue(
+    QList<Qt3DAnimation::Animation::AnimationCallbackAndValue> *self,
+    const Qt3DAnimation::Animation::AnimationCallbackAndValue *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<Qt3DAnimation::Animation::AnimationCallbackAndValue>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__Animation__AnimationCallbackAndValue(
+    const QList<Qt3DAnimation::Animation::AnimationCallbackAndValue> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::Animation::AnimationCallbackAndValue
+//      &QList<Qt3DAnimation::Animation::AnimationCallbackAndValue>::at(qsize
+//      type i) const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::AnimationCallbackAndValue *ritual_list_at_Qt3DAnimation__Animation__AnimationCallbackAndValue(
+    const QList<Qt3DAnimation::Animation::AnimationCallbackAndValue> *self,
+    long long index) {
+  return new Qt3DAnimation::Animation::AnimationCallbackAndValue(self->at(index));
+}
+
+//  QList<Qt3DAnimation::Animation::AnimationCallbackAndValue>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__Animation__AnimationCallbackAndValue(
+    QList<Qt3DAnimation::Animation::AnimationCallbackAndValue> *self) {
+  delete self;
+}

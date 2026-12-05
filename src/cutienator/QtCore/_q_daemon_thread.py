@@ -134,7 +134,8 @@ class QDaemonThread(QThread):
     #  QDaemonThread::QDaemonThread(QObject *parent)
     self._noteCreation(QDaemonThread, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN13QDaemonThreadC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

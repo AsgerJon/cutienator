@@ -152,7 +152,8 @@ class PhysicalDeviceProxyManager(CuteMixin, metaclass=MetaCute):
     #      PhysicalDeviceProxyManager()
     self._noteCreation(PhysicalDeviceProxyManager, lambda: Rituals.callFrom(
         'Qt3DInput',
-        'ritual_ZN9Qt3DInput5Input26PhysicalDeviceProxyManagerC1Ev'))
+        'ritual_ZN9Qt3DInput5Input26PhysicalDeviceProxyManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

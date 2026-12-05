@@ -69,7 +69,7 @@ class TestQListOfLists(BaseTest):
       patcher = mock.patch.object(MetaCute, name, dict())
       patcher.start()
       self.addCleanup(patcher.stop)
-    patcher = mock.patch.object(QList, '__list_kinds__', dict())
+    patcher = mock.patch.object(QList, '__list_specializations__', dict())
     patcher.start()
     self.addCleanup(patcher.stop)
 
@@ -149,10 +149,10 @@ class TestQListOfLists(BaseTest):
         space['__qt_part__'] = 'QtFake'
       brought = MetaCute(name, (CuteMixin,), space)
       type.__setattr__(brought, '__module__', 'cutienator.QtFake._brought')
-      inner = QList.createKind(
+      inner = QList.createSpecialization(
           brought, 'value', **_rituals('inner%s' % name))
       if name == 'Later':
-        QList.createKind(inner, 'list', **_rituals('outerLater'))
+        QList.createSpecialization(inner, 'list', **_rituals('outerLater'))
       setattr(part, name, brought)
       return brought
 
@@ -162,8 +162,9 @@ class TestQListOfLists(BaseTest):
   def _kinds(self) -> Any:
     """The specializations 'QList[Item]' and 'QList[QList[Item]]',
     completed, as the end of the file of 'Item' completes them."""
-    inner = QList.createKind(self.Item, 'value', **_rituals('inner'))
-    outer = QList.createKind(inner, 'list', **_rituals('outer'))
+    inner = QList.createSpecialization(
+        self.Item, 'value', **_rituals('inner'))
+    outer = QList.createSpecialization(inner, 'list', **_rituals('outer'))
     return inner, outer
 
   def _made(self) -> Any:
@@ -190,7 +191,8 @@ class TestQListOfLists(BaseTest):
   def test_no_list_of_lists_qt_has_none_of(self) -> None:
     """A list of a list whose class completes no list of lists is
     refused."""
-    inner = QList.createKind(self.Item, 'value', **_rituals('inner'))
+    inner = QList.createSpecialization(
+        self.Item, 'value', **_rituals('inner'))
     with self.assertRaises(TypeError) as caught:
       QList[inner]
     self.assertIn("Qt has no list of 'QList<Item>'", str(caught.exception))
@@ -272,7 +274,7 @@ class TestQListOfLists(BaseTest):
   def test_where_a_list_of_lists_is_found(self) -> None:
     """A function Python took over is handed a list of lists found at
     'QList|QList|' and where the class the inner list holds is."""
-    found = CuteMixin._findListKind('QList|QList|QtFake:Later')
+    found = CuteMixin._findListSpecialization('QList|QList|QtFake:Later')
     later = sys.modules['cutienator.QtFake'].Later
     self.assertIs(found, QList[QList[later]])
 
@@ -285,7 +287,8 @@ class TestQListOfLists(BaseTest):
     #  The table is fresh: the lists of text are collected anew, as the
     #  file of QStringList collects and completes them.
     QList.collect(QStringList)
-    texts = QList.createKind(QStringList, 'list', **_rituals('texts'))
+    texts = QList.createSpecialization(
+        QStringList, 'list', **_rituals('texts'))
     self.assertEqual(QStringList._getPartName(), 'QtCore')
     self.assertEqual(texts._getPartName(), 'QtCore')
     self.assertEqual(QList[int]._getPartName(), 'QtCore')

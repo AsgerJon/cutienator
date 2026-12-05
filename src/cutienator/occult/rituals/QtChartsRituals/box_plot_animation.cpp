@@ -397,3 +397,32 @@ void ritual_set_16BoxPlotAnimation16m_animationCurve(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  reads the data member QHash<BoxWhiskers *, BoxWhiskersAnimation *>
+//      BoxPlotAnimation::m_animations
+extern "C" Q_DECL_EXPORT
+QHash<BoxWhiskers *, BoxWhiskersAnimation *> *ritual_get_16BoxPlotAnimation12m_animations(
+    BoxPlotAnimation *self) {
+  return &self->m_animations;
+}
+
+//  writes the data member QHash<BoxWhiskers *, BoxWhiskersAnimation *>
+//      BoxPlotAnimation::m_animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotAnimation12m_animations(
+    BoxPlotAnimation *self,
+    const QHash<BoxWhiskers *, BoxWhiskersAnimation *> *value) {
+  self->m_animations = *value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

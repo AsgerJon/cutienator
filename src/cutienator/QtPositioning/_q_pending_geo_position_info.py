@@ -183,7 +183,8 @@ class QPendingGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QPendingGeoPositionInfo::QPendingGeoPositionInfo()
     self._noteCreation(QPendingGeoPositionInfo, lambda: Rituals.callFrom(
-        'QtPositioning', 'ritual_ZN23QPendingGeoPositionInfoC1Ev'))
+        'QtPositioning', 'ritual_ZN23QPendingGeoPositionInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPendingGeoPositionInfo) -> None:
@@ -206,7 +207,8 @@ class QPendingGeoPositionInfo(CuteMixin, metaclass=MetaCute):
     #      QPendingGeoPositionInfo &other)
     self._noteCreation(QPendingGeoPositionInfo, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN23QPendingGeoPositionInfoC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

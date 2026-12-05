@@ -268,7 +268,8 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
         QOpenGLVersionFunctionsBackend, lambda: Rituals.callFrom(
             'QtOpenGL',
             'ritual_ZN30QOpenGLVersionFunctionsBackendC1EP14QOpenGLContext',
-            self._addressOf(ctx)))
+            self._addressOf(ctx),
+        ))
 
   @overload(THIS)
   def __init__(self, other: QOpenGLVersionFunctionsBackend) -> None:
@@ -293,7 +294,8 @@ class QOpenGLVersionFunctionsBackend(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpenGLVersionFunctionsBackend, lambda: Rituals.callFrom(
             'QtOpenGL', 'ritual_ZN30QOpenGLVersionFunctionsBackendC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

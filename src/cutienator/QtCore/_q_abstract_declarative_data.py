@@ -126,7 +126,8 @@ class QAbstractDeclarativeData(CuteMixin, metaclass=MetaCute):
     """
     #  QAbstractDeclarativeData::QAbstractDeclarativeData()
     self._noteCreation(QAbstractDeclarativeData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN24QAbstractDeclarativeDataC1Ev'))
+        'QtCore', 'ritual_ZN24QAbstractDeclarativeDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAbstractDeclarativeData) -> None:
@@ -149,7 +150,8 @@ class QAbstractDeclarativeData(CuteMixin, metaclass=MetaCute):
     #      QAbstractDeclarativeData &other)
     self._noteCreation(QAbstractDeclarativeData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN24QAbstractDeclarativeDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

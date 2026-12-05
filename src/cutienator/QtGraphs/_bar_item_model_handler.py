@@ -53,9 +53,9 @@ class BarItemModelHandler(AbstractItemModelHandler):
   Python can call so far, 3 names in all: 'metaObject', 'handleDataChanged',
   'resolveModel'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  BarItemModelHandler that Python can read are attributes, 10 in all:
-  'm_proxy', 'm_columnCount', 'm_valueRole', 'm_rotationRole',
-  'm_valuePattern', 'm_rotationPattern', 'm_valueReplace',
+  BarItemModelHandler that Python can read are attributes, 11 in all:
+  'm_proxy', 'm_proxyArray', 'm_columnCount', 'm_valueRole',
+  'm_rotationRole', 'm_valuePattern', 'm_rotationPattern', 'm_valueReplace',
   'm_rotationReplace', 'm_haveValuePattern', 'm_haveRotationPattern'; see the
   section 'NAMESPACE'.
 
@@ -124,6 +124,7 @@ class BarItemModelHandler(AbstractItemModelHandler):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_proxy = Field()
+  m_proxyArray = Field()
   m_columnCount = Field()
   m_valueRole = Field()
   m_rotationRole = Field()
@@ -151,6 +152,21 @@ class BarItemModelHandler(AbstractItemModelHandler):
     address = self.uglySide.call('ritual_get_19BarItemModelHandler7m_proxy')
     from . import QItemModelBarDataProxy
     return QItemModelBarDataProxy._cuteAt(address)
+
+  @m_proxyArray.GET
+  def _getM_proxyArray(self) -> QList[QList[QBarDataItem]]:
+    """
+    Reads Qt's data member 'QBarDataArray BarItemModelHandler::m_proxyArray'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this BarItemModelHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBarDataArray BarItemModelHandler::m_proxyArray
+    address = self.uglySide.call(
+        'ritual_get_19BarItemModelHandler12m_proxyArray',
+    )
+    from . import QBarDataItem
+    return QList[QList[QBarDataItem]]._cuteInside(address, self)
 
   @m_columnCount.GET
   def _getM_columnCount(self) -> int:
@@ -293,6 +309,24 @@ class BarItemModelHandler(AbstractItemModelHandler):
     #      BarItemModelHandler::m_proxy
     self.uglySide.call(
         'ritual_set_19BarItemModelHandler7m_proxy', self._addressOf(value),
+    )
+
+  @m_proxyArray.SET
+  def _setM_proxyArray(self, value: QList[QList[QBarDataItem]]) -> None:
+    """
+    Writes Qt's data member 'QBarDataArray
+    BarItemModelHandler::m_proxyArray'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBarDataItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QBarDataItem]](value)
+    if not isinstance(value, QList[QList[QBarDataItem]]):
+      raise TypeException('m_proxyArray', value, QList[QList[QBarDataItem]])
+    #  writes the data member QBarDataArray BarItemModelHandler::m_proxyArray
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler12m_proxyArray',
+        self._valueOf(value),
     )
 
   @m_columnCount.SET

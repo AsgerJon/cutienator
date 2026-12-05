@@ -140,7 +140,8 @@ class QQuickStyleConstants(QObject):
     #  QString QQuickStyleConstants::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuickNativeStyle', 'ritual_ZN20QQuickStyleConstants2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

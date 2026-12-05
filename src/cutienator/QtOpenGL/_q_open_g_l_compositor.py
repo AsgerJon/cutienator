@@ -155,7 +155,8 @@ class QOpenGLCompositor(QObject):
     #  QString QOpenGLCompositor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN17QOpenGLCompositor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def instance() -> Optional[QOpenGLCompositor]:
@@ -173,7 +174,8 @@ class QOpenGLCompositor(QObject):
     """
     #  QOpenGLCompositor *QOpenGLCompositor::instance()
     address = Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN17QOpenGLCompositor8instanceEv')
+        'QtOpenGL', 'ritual_ZN17QOpenGLCompositor8instanceEv',
+    )
     return QOpenGLCompositor._cuteAt(address)
 
   @staticmethod
@@ -579,7 +581,8 @@ class QOpenGLCompositor(QObject):
     """
     #  QOpenGLCompositor::QOpenGLCompositor()
     self._noteCreation(QOpenGLCompositor, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN17QOpenGLCompositorC1Ev'))
+        'QtOpenGL', 'ritual_ZN17QOpenGLCompositorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -214,7 +214,8 @@ class QQmlDelegateModelGroupEmitter(CuteMixin, metaclass=MetaCute):
     #  QQmlDelegateModelGroupEmitter::QQmlDelegateModelGroupEmitter()
     self._noteCreation(
         QQmlDelegateModelGroupEmitter, lambda: Rituals.callFrom(
-            'QtQmlModels', 'ritual_ZN29QQmlDelegateModelGroupEmitterC1Ev'))
+            'QtQmlModels', 'ritual_ZN29QQmlDelegateModelGroupEmitterC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

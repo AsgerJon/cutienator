@@ -119,7 +119,8 @@ class QSGMaterialType(CuteMixin, metaclass=MetaCute):
     """
     #  QSGMaterialType::QSGMaterialType()
     self._noteCreation(QSGMaterialType, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN15QSGMaterialTypeC1Ev'))
+        'QtQuick', 'ritual_ZN15QSGMaterialTypeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGMaterialType) -> None:
@@ -139,8 +140,8 @@ class QSGMaterialType(CuteMixin, metaclass=MetaCute):
     """
     #  QSGMaterialType::QSGMaterialType(const QSGMaterialType &other)
     self._noteCreation(QSGMaterialType, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN15QSGMaterialTypeC1ERKS_',
-        self._valueOf(other)))
+        'QtQuick', 'ritual_ZN15QSGMaterialTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

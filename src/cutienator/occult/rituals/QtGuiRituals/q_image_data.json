@@ -82,6 +82,8 @@
     "ritual_get_10QImageData11paintEngine": ["address", "address"],
     "ritual_set_10QImageData11paintEngine": ["nothing", "address", "address"],
     "ritual_get_10QImageData10colorSpace": ["address", "address"],
-    "ritual_set_10QImageData10colorSpace": ["nothing", "address", "address"]
+    "ritual_set_10QImageData10colorSpace": ["nothing", "address", "address"],
+    "ritual_get_10QImageData4text": ["address", "address"],
+    "ritual_set_10QImageData4text": ["nothing", "address", "address"]
   }
 }

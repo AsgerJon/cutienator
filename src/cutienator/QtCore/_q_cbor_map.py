@@ -16,7 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QHash, QList, QMap, Qt
+from . import QHash, QList, QMap, QMultiHash, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -359,7 +359,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QCborMap13ConstIterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
 
     @staticmethod
     @overload(THIS, THIS)
@@ -399,7 +400,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QCborMap13ConstIterator22compareThreeWay_helperERKS0_S'
-          '2_', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          '2_',
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -712,7 +715,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -742,7 +746,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -772,7 +777,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -802,7 +808,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -832,7 +839,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<=(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -862,7 +870,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>=(const ConstIterator &lhs, const ConstIterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN8QCborMap13ConstIteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -898,7 +907,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCborMap.ConstIterator, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QCborMap13ConstIteratorC1E18QCborValueConstRef',
-          self._valueOf(it)))
+          self._valueOf(it),
+      ))
 
     @overload(QCborContainerPrivate, int)
     @overload(NoneType, int)
@@ -926,7 +936,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCborMap.ConstIterator, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QCborMap13ConstIteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii))
+          self._addressOf(dd), ii,
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -940,7 +951,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       """
       #  QCborMap::ConstIterator::ConstIterator()
       self._noteCreation(QCborMap.ConstIterator, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QCborMap13ConstIteratorC1Ev'))
+          'QtCore', 'ritual_ZN8QCborMap13ConstIteratorC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, a0: QCborMap.ConstIterator) -> None:
@@ -962,7 +974,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  QCborMap::ConstIterator::ConstIterator(const ConstIterator &a0)
       self._noteCreation(QCborMap.ConstIterator, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN8QCborMap13ConstIteratorC1ERKS0_',
-          self._valueOf(a0)))
+          self._valueOf(a0),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1125,7 +1138,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       return Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QCborMap8Iterator20comparesEqual_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
 
     @staticmethod
     @overload(THIS, THIS)
@@ -1164,7 +1178,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       address = Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QCborMap8Iterator22compareThreeWay_helperERKS0_S2_',
-          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+      )
       return Qt.strong_ordering._cuteOwning(address)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1459,7 +1474,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator==(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZeqRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __eq__(self, *args: object) -> object:
@@ -1488,7 +1504,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator!=(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZneRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ne__(self, *args: object) -> object:
@@ -1516,7 +1533,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZltRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __lt__(self, *args: object) -> object:
@@ -1544,7 +1562,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgtRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __gt__(self, *args: object) -> object:
@@ -1573,7 +1592,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator<=(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZleRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __le__(self, *args: object) -> object:
@@ -1602,7 +1622,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       #  bool operator>=(const Iterator &lhs, const Iterator &rhs)
       return Rituals.callFrom(
           'QtCore', 'ritual_ZgeRKN8QCborMap8IteratorES2_',
-          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+          CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+      )
 
     @overload.fallback
     def __ge__(self, *args: object) -> object:
@@ -1642,7 +1663,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCborMap.Iterator, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN8QCborMap8IteratorC1EP21QCborContainerPrivatex',
-          self._addressOf(dd), ii))
+          self._addressOf(dd), ii,
+      ))
 
     @overload()
     def __init__(self) -> None:
@@ -1654,7 +1676,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       """
       #  QCborMap::Iterator::Iterator()
       self._noteCreation(QCborMap.Iterator, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QCborMap8IteratorC1Ev'))
+          'QtCore', 'ritual_ZN8QCborMap8IteratorC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, a0: QCborMap.Iterator) -> None:
@@ -1673,8 +1696,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
       """
       #  QCborMap::Iterator::Iterator(const Iterator &a0)
       self._noteCreation(QCborMap.Iterator, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN8QCborMap8IteratorC1ERKS0_',
-          self._valueOf(a0)))
+          'QtCore', 'ritual_ZN8QCborMap8IteratorC1ERKS0_', self._valueOf(a0),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1726,7 +1749,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN8QCborMap14fromVariantMapERK4QMapI7QString8QVariantE',
-        CuteMixin._valueOf(map))
+        CuteMixin._valueOf(map),
+    )
     return QCborMap._cuteOwning(address)
 
   @staticmethod
@@ -1756,7 +1780,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN8QCborMap15fromVariantHashERK5QHashI7QString8QVariantE',
-        CuteMixin._valueOf(hash))
+        CuteMixin._valueOf(hash),
+    )
     return QCborMap._cuteOwning(address)
 
   @staticmethod
@@ -1783,7 +1808,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  QCborMap QCborMap::fromJsonObject(const QJsonObject &o)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN8QCborMap14fromJsonObjectERK11QJsonObject',
-        CuteMixin._valueOf(o))
+        CuteMixin._valueOf(o),
+    )
     return QCborMap._cuteOwning(address)
 
   @staticmethod
@@ -1811,7 +1837,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN8QCborMap20comparesEqual_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   @staticmethod
   @overload(THIS, QCborValueConstRef)
@@ -1838,7 +1865,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN8QCborMap20comparesEqual_helperERKS_18QCborValueConstRef',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   @staticmethod
   @overload(THIS, QCborValue)
@@ -1876,7 +1904,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN8QCborMap22compareThreeWay_helperERKS_RK10QCborValue',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
     return Qt.strong_ordering._cuteOwning(address)
 
   @staticmethod
@@ -1915,7 +1944,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN8QCborMap22compareThreeWay_helperERKS_18QCborValueConstRe'
-        'f', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        'f',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
     return Qt.strong_ordering._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2389,8 +2420,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QCborMap &lhs, const QCborMap &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK8QCborMapS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK8QCborMapS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __eq__(self, rhs: QCborValue) -> bool:
@@ -2409,7 +2441,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QCborMap &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK8QCborMapRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValueConstRef)
   def __eq__(self, rhs: QCborValueConstRef) -> bool:
@@ -2429,7 +2462,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QCborMap &lhs, const QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK8QCborMapRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -2456,8 +2490,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QCborMap &lhs, const QCborMap &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK8QCborMapS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK8QCborMapS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __ne__(self, rhs: QCborValue) -> bool:
@@ -2476,7 +2511,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QCborMap &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK8QCborMapRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValueConstRef)
   def __ne__(self, rhs: QCborValueConstRef) -> bool:
@@ -2496,7 +2532,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QCborMap &lhs, const QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK8QCborMapRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -2523,8 +2560,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QCborMap &lhs, const QCborMap &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK8QCborMapS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK8QCborMapS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __lt__(self, rhs: QCborValue) -> bool:
@@ -2543,7 +2581,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QCborMap &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK8QCborMapRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValueConstRef)
   def __lt__(self, rhs: QCborValueConstRef) -> bool:
@@ -2563,7 +2602,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QCborMap &lhs, const QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK8QCborMapRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -2590,8 +2630,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QCborMap &lhs, const QCborMap &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK8QCborMapS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK8QCborMapS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __gt__(self, rhs: QCborValue) -> bool:
@@ -2610,7 +2651,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator>(const QCborMap &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK8QCborMapRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValueConstRef)
   def __gt__(self, rhs: QCborValueConstRef) -> bool:
@@ -2630,7 +2672,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator>(const QCborMap &lhs, const QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK8QCborMapRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -2657,8 +2700,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QCborMap &lhs, const QCborMap &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK8QCborMapS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK8QCborMapS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __le__(self, rhs: QCborValue) -> bool:
@@ -2677,7 +2721,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator<=(const QCborMap &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK8QCborMapRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValueConstRef)
   def __le__(self, rhs: QCborValueConstRef) -> bool:
@@ -2697,7 +2742,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator<=(const QCborMap &lhs, const QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK8QCborMapRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -2724,8 +2770,9 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QCborMap &lhs, const QCborMap &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK8QCborMapS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK8QCborMapS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __ge__(self, rhs: QCborValue) -> bool:
@@ -2744,7 +2791,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator>=(const QCborMap &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK8QCborMapRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValueConstRef)
   def __ge__(self, rhs: QCborValueConstRef) -> bool:
@@ -2764,7 +2812,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  bool operator>=(const QCborMap &lhs, const QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK8QCborMapRK18QCborValueConstRef',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -2789,7 +2838,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  QCborMap::QCborMap()
     self._noteCreation(QCborMap, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QCborMapC1Ev'))
+        'QtCore', 'ritual_ZN8QCborMapC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCborMap) -> None:
@@ -2808,7 +2858,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     """
     #  QCborMap::QCborMap(const QCborMap &other)
     self._noteCreation(QCborMap, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN8QCborMapC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN8QCborMapC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QCborContainerPrivate)
   def __init__(self, dd: QCborContainerPrivate) -> None:
@@ -2828,7 +2879,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  QCborMap::QCborMap(QCborContainerPrivate &dd)
     self._noteCreation(QCborMap, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN8QCborMapC1ER21QCborContainerPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3471,11 +3523,27 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCborMap>': the list of QCborMap, which 'QList[QCborMap]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QCborMap.
-QList.createKind(
+QList.createSpecialization(
     QCborMap, 'value',
     make='ritual_list_make_QCborMap',
     add='ritual_list_add_QCborMap',
     size='ritual_list_size_QCborMap',
     at='ritual_list_at_QCborMap',
     drop='ritual_list_drop_QCborMap',
+)
+
+
+#  Qt's 'QMultiHash<QString, QCborMap>', which 'QMultiHash[str, QCborMap]'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QMultiHash.createSpecialization(
+    str, QCborMap, 'value',
+    make='ritual_map_make_QMultiHash_QString_QCborMap',
+    put='ritual_map_put_QMultiHash_QString_QCborMap',
+    size='ritual_map_size_QMultiHash_QString_QCborMap',
+    key='ritual_map_key_QMultiHash_QString_QCborMap',
+    value='ritual_map_value_QMultiHash_QString_QCborMap',
+    has='ritual_map_has_QMultiHash_QString_QCborMap',
+    get='ritual_map_get_QMultiHash_QString_QCborMap',
+    drop='ritual_map_drop_QMultiHash_QString_QCborMap',
 )

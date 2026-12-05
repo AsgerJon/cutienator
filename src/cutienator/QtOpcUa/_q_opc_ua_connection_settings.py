@@ -368,7 +368,8 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     #      QOpcUaConnectionSettings &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK24QOpcUaConnectionSettingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -399,7 +400,8 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     #      QOpcUaConnectionSettings &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK24QOpcUaConnectionSettingsS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -426,7 +428,8 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaConnectionSettings::QOpcUaConnectionSettings()
     self._noteCreation(QOpcUaConnectionSettings, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN24QOpcUaConnectionSettingsC1Ev'))
+        'QtOpcUa', 'ritual_ZN24QOpcUaConnectionSettingsC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaConnectionSettings) -> None:
@@ -449,7 +452,8 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
     #      QOpcUaConnectionSettings &other)
     self._noteCreation(QOpcUaConnectionSettings, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN24QOpcUaConnectionSettingsC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

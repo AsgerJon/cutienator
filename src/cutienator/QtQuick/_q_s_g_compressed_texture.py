@@ -266,7 +266,8 @@ class QSGCompressedTexture(QSGTexture):
       #  QSGCompressedTexture::FormatInfo::FormatInfo()
       self._noteCreation(
           QSGCompressedTexture.FormatInfo, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN20QSGCompressedTexture10FormatInfoC1Ev'))
+              'QtQuick', 'ritual_ZN20QSGCompressedTexture10FormatInfoC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSGCompressedTexture.FormatInfo) -> None:
@@ -292,7 +293,8 @@ class QSGCompressedTexture(QSGTexture):
           QSGCompressedTexture.FormatInfo, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN20QSGCompressedTexture10FormatInfoC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,7 +360,8 @@ class QSGCompressedTexture(QSGTexture):
     #  QString QSGCompressedTexture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QSGCompressedTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int)
@@ -386,7 +389,8 @@ class QSGCompressedTexture(QSGTexture):
     #  FormatInfo QSGCompressedTexture::formatInfo(quint32 glTextureFormat)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QSGCompressedTexture10formatInfoEj',
-        glTextureFormat)
+        glTextureFormat,
+    )
     return QSGCompressedTexture.FormatInfo._cuteOwning(address)
 
   @staticmethod
@@ -408,7 +412,8 @@ class QSGCompressedTexture(QSGTexture):
     #  bool QSGCompressedTexture::formatIsOpaque(quint32 glTextureFormat)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QSGCompressedTexture14formatIsOpaqueEj',
-        glTextureFormat)
+        glTextureFormat,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -745,7 +750,8 @@ class QSGCompressedTexture(QSGTexture):
     #      &texData)
     self._noteCreation(QSGCompressedTexture, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QSGCompressedTextureC1ERK16QTextureFileData',
-        self._valueOf(texData)))
+        self._valueOf(texData),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

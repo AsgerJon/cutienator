@@ -97,7 +97,8 @@ class QLocalServerPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN19QLocalServerPrivate33_qt_property_socketOptions_offsetE'
-        'v')
+        'v',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +356,8 @@ class QLocalServerPrivate(QObjectPrivate):
     """
     #  QLocalServerPrivate::QLocalServerPrivate()
     self._noteCreation(QLocalServerPrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN19QLocalServerPrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN19QLocalServerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

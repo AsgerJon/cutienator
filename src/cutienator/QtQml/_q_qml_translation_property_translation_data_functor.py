@@ -231,7 +231,9 @@ class QQmlTranslationPropertyTranslationDataFunctor(QQmlTranslationPropertyBindi
         lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN45QQmlTranslationPropertyTranslationDataFunctorC1ERKS'
-            '_', self._valueOf(other)))
+            '_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

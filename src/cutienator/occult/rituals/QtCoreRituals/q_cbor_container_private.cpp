@@ -322,3 +322,16 @@ void ritual_set_21QCborContainerPrivate8elements(
     const QList<QtCbor::Element> *value) {
   self->elements = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int QCborContainerPrivate::compareUtf8(const QtCbor::ByteData *b,
+//      QStringView s)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN21QCborContainerPrivate11compareUtf8EPKN6QtCbor8ByteDataE11QStringView(
+    const QtCbor::ByteData *b,
+    const QString *s) {
+  return QCborContainerPrivate::compareUtf8(b, QStringView(*s));
+}

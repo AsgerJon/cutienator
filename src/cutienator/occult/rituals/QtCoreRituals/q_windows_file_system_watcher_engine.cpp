@@ -1704,3 +1704,52 @@ QList<QString> *ritual_own_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5Q
 }
 
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  void *QWindowsFileSystemWatcherEngine::qt_metacast(const char *a0)
+extern "C" Q_DECL_EXPORT
+void *ritual_ZN31QWindowsFileSystemWatcherEngine11qt_metacastEPKc(
+    QWindowsFileSystemWatcherEngine *self,
+    const char *a0) {
+  return self->qt_metacast(a0);
+}
+
+//  int QWindowsFileSystemWatcherEngine::qt_metacall(QMetaObject::Call a0,
+//      int a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN31QWindowsFileSystemWatcherEngine11qt_metacallEN11QMetaObject4CallEiPPv(
+    QWindowsFileSystemWatcherEngine *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QStringList QWindowsFileSystemWatcherEngine::addPaths(const QStringList
+//      &paths, QStringList *files, QStringList *directories)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_ZN31QWindowsFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2_S5_(
+    QWindowsFileSystemWatcherEngine *self,
+    const QList<QString> *paths,
+    QStringList *files,
+    QStringList *directories) {
+  return new QList<QString>(self->addPaths(*paths, files, directories));
+}
+
+//  QStringList QWindowsFileSystemWatcherEngine::removePaths(const
+//      QStringList &paths, QStringList *files, QStringList *directories)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_(
+    QWindowsFileSystemWatcherEngine *self,
+    const QList<QString> *paths,
+    QStringList *files,
+    QStringList *directories) {
+  return new QList<QString>(self->removePaths(*paths, files, directories));
+}
+
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)

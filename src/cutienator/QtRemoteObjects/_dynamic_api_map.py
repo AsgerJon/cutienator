@@ -1021,7 +1021,8 @@ class DynamicApiMap(SourceApiMap):
     #  DynamicApiMap::DynamicApiMap(const DynamicApiMap &other)
     self._noteCreation(DynamicApiMap, lambda: Rituals.callFrom(
         'QtRemoteObjects', 'ritual_ZN13DynamicApiMapC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

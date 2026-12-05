@@ -456,8 +456,10 @@ class QQuickGridLayoutItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuickGridLayoutItem, lambda: Rituals.callFrom(
         'QtQuickLayouts',
         'ritual_ZN20QQuickGridLayoutItemC1EP10QQuickItemiiii6QFlagsIN2Qt13A'
-        'lignmentFlagEE', self._addressOf(item), row, column, rowSpan,
-        columnSpan, alignment.value))
+        'lignmentFlagEE',
+        self._addressOf(item), row, column, rowSpan, columnSpan,
+        alignment.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuickGridLayoutItem) -> None:
@@ -480,7 +482,8 @@ class QQuickGridLayoutItem(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QQuickGridLayoutItem, lambda: Rituals.callFrom(
         'QtQuickLayouts', 'ritual_ZN20QQuickGridLayoutItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

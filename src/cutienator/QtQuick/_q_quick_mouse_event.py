@@ -145,7 +145,8 @@ class QQuickMouseEvent(QObject):
     #  QString QQuickMouseEvent::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN16QQuickMouseEvent2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,7 +606,8 @@ class QQuickMouseEvent(QObject):
     """
     #  QQuickMouseEvent::QQuickMouseEvent()
     self._noteCreation(QQuickMouseEvent, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN16QQuickMouseEventC1Ev'))
+        'QtQuick', 'ritual_ZN16QQuickMouseEventC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

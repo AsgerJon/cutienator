@@ -187,7 +187,8 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
     #      QOpcUaEnumDefinition &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZeqRK20QOpcUaEnumDefinitionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -218,7 +219,8 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
     #      QOpcUaEnumDefinition &rhs)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZneRK20QOpcUaEnumDefinitionS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -245,7 +247,8 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaEnumDefinition::QOpcUaEnumDefinition()
     self._noteCreation(QOpcUaEnumDefinition, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN20QOpcUaEnumDefinitionC1Ev'))
+        'QtOpcUa', 'ritual_ZN20QOpcUaEnumDefinitionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaEnumDefinition) -> None:
@@ -268,7 +271,8 @@ class QOpcUaEnumDefinition(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QOpcUaEnumDefinition, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN20QOpcUaEnumDefinitionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

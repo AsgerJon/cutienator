@@ -158,7 +158,8 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN26QDeclarativeGeoMapItemView2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -858,7 +859,8 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
     self._noteCreation(QDeclarativeGeoMapItemView, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN26QDeclarativeGeoMapItemViewC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1476,7 +1478,7 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
 #  QDeclarativeGeoMapItemView, which 'QList[QDeclarativeGeoMapItemView]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QDeclarativeGeoMapItemView.
-QList.createKind(
+QList.createSpecialization(
     QDeclarativeGeoMapItemView, 'address',
     make='ritual_list_make_QDeclarativeGeoMapItemView_ptr',
     add='ritual_list_add_QDeclarativeGeoMapItemView_ptr',

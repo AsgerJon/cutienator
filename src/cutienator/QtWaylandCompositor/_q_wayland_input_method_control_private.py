@@ -343,7 +343,9 @@ class QWaylandInputMethodControlPrivate(QObjectPrivate):
         QWaylandInputMethodControlPrivate, lambda: Rituals.callFrom(
             'QtWaylandCompositor',
             'ritual_ZN33QWaylandInputMethodControlPrivateC1EP15QWaylandSurf'
-            'ace', self._addressOf(surface)))
+            'ace',
+            self._addressOf(surface),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

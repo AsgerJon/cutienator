@@ -128,3 +128,31 @@ void ritual_set_14QTextCodecData9allCodecs(
 }
 
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(textcodec)
+
+//  reads the data member QTextCodecCache QTextCodecData::codecCache
+extern "C" Q_DECL_EXPORT
+QHash<QByteArray, QTextCodec *> *ritual_get_14QTextCodecData10codecCache(
+    QTextCodecData *self) {
+  return &self->codecCache;
+}
+
+//  writes the data member QTextCodecCache QTextCodecData::codecCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextCodecData10codecCache(
+    QTextCodecData *self,
+    const QHash<QByteArray, QTextCodec *> *value) {
+  self->codecCache = *value;
+}
+
+#endif  // QT_CONFIG(textcodec)

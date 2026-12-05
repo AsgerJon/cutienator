@@ -247,7 +247,8 @@ class VME(CuteMixin, metaclass=MetaCute):
       """
       #  QV4::Moth::VME::ExecData::ExecData()
       self._noteCreation(VME.ExecData, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN3QV44Moth3VME8ExecDataC1Ev'))
+          'QtQml', 'ritual_ZN3QV44Moth3VME8ExecDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: VME.ExecData) -> None:
@@ -270,7 +271,8 @@ class VME(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(VME.ExecData, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN3QV44Moth3VME8ExecDataC1ERKS2_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,7 +361,8 @@ class VME(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::VME::VME()
     self._noteCreation(VME, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth3VMEC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Moth3VMEC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: VME) -> None:
@@ -378,7 +381,8 @@ class VME(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Moth::VME::VME(const QV4::Moth::VME &other)
     self._noteCreation(VME, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Moth3VMEC1ERKS1_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV44Moth3VMEC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

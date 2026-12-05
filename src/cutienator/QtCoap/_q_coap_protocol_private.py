@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QMap, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -59,8 +59,8 @@ class QCoapProtocolPrivate(QObjectPrivate):
   'lastReplyForToken', 'findRequestByMessageId', 'findRequestByUserReply',
   'forgetExchange', 'forgetExchangeReplies', 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QCoapProtocolPrivate that Python can read are attributes, 6 in all:
-  'blockSize', 'maximumRetransmitCount', 'ackTimeout',
+  QCoapProtocolPrivate that Python can read are attributes, 7 in all:
+  'exchangeMap', 'blockSize', 'maximumRetransmitCount', 'ackTimeout',
   'maximumServerResponseDelay', 'minimumTokenSize', 'ackRandomFactor'; see
   the section 'NAMESPACE'.
 
@@ -134,6 +134,7 @@ class QCoapProtocolPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  exchangeMap = Field()
   blockSize = Field()
   maximumRetransmitCount = Field()
   ackTimeout = Field()
@@ -146,6 +147,22 @@ class QCoapProtocolPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exchangeMap.GET
+  def _getExchangeMap(self) -> QMap[QByteArray, CoapExchangeData]:
+    """
+    Reads Qt's data member 'CoapExchangeMap
+    QCoapProtocolPrivate::exchangeMap' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCoapProtocolPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member CoapExchangeMap
+    #      QCoapProtocolPrivate::exchangeMap
+    address = self.uglySide.call(
+        'ritual_get_20QCoapProtocolPrivate11exchangeMap',
+    )
+    from . import CoapExchangeData
+    return QMap[QByteArray, CoapExchangeData]._cuteInside(address, self)
 
   @blockSize.GET
   def _getBlockSize(self) -> int:
@@ -462,6 +479,29 @@ class QCoapProtocolPrivate(QObjectPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @exchangeMap.SET
+  def _setExchangeMap(
+      self,
+      value: QMap[QByteArray, CoapExchangeData],
+  ) -> None:
+    """
+    Writes Qt's data member 'CoapExchangeMap
+    QCoapProtocolPrivate::exchangeMap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import CoapExchangeData
+    if isinstance(value, (list, tuple)):
+      value = QMap[QByteArray, CoapExchangeData](value)
+    if not isinstance(value, QMap[QByteArray, CoapExchangeData]):
+      raise TypeException(
+          'exchangeMap', value, QMap[QByteArray, CoapExchangeData])
+    #  writes the data member CoapExchangeMap
+    #      QCoapProtocolPrivate::exchangeMap
+    self.uglySide.call(
+        'ritual_set_20QCoapProtocolPrivate11exchangeMap',
+        self._valueOf(value),
+    )
+
   @blockSize.SET
   def _setBlockSize(self, value: int) -> None:
     """
@@ -567,7 +607,8 @@ class QCoapProtocolPrivate(QObjectPrivate):
     """
     #  QCoapProtocolPrivate::QCoapProtocolPrivate()
     self._noteCreation(QCoapProtocolPrivate, lambda: Rituals.callFrom(
-        'QtCoap', 'ritual_ZN20QCoapProtocolPrivateC1Ev'))
+        'QtCoap', 'ritual_ZN20QCoapProtocolPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

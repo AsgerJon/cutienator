@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMultiHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -129,7 +129,8 @@ class QQuickPackage(QObject):
     #  QString QQuickPackage::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN13QQuickPackage2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -163,7 +164,8 @@ class QQuickPackage(QObject):
     address = Rituals.callFrom(
         'QtQmlModels',
         'ritual_ZN13QQuickPackage21qmlAttachedPropertiesEP7QObject',
-        CuteMixin._addressOf(o, 'QObject'))
+        CuteMixin._addressOf(o, 'QObject'),
+    )
     from . import QQuickPackageAttached
     return QQuickPackageAttached._cuteAt(address)
 
@@ -252,7 +254,8 @@ class QQuickPackage(QObject):
     #  QQuickPackage::QQuickPackage(QObject *parent)
     self._noteCreation(QQuickPackage, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN13QQuickPackageC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,3 +349,21 @@ class QQuickPackage(QObject):
         "'QQuickPackage.data' has no cute function yet. Qt's "
         "'QQmlListProperty<QObject> QQuickPackage::data()': gives a type "
         "Python has no way to take yet.")
+
+
+#  Qt's 'QMultiHash<QObject *, QQuickPackage *>', which 'QMultiHash[QObject,
+#  QQuickPackage]' gives. It is completed here, in the file of the class
+#  whose rituals it has.
+from ..QtCore import QObject
+QMultiHash.createSpecialization(
+    QObject, QQuickPackage, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+    put='ritual_map_put_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+    size='ritual_map_size_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+    key='ritual_map_key_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+    value='ritual_map_value_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+    has='ritual_map_has_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+    get='ritual_map_get_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+    drop='ritual_map_drop_QMultiHash_QObject_ptr_QQuickPackage_ptr',
+)

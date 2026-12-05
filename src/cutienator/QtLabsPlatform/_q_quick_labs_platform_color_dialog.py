@@ -125,7 +125,8 @@ class QQuickLabsPlatformColorDialog(QQuickLabsPlatformDialog):
     #      *QQuickLabsPlatformColorDialog::qmlExtendedNamespace()
     address = Rituals.callFrom(
         'QtLabsPlatform',
-        'ritual_ZN29QQuickLabsPlatformColorDialog20qmlExtendedNamespaceEv')
+        'ritual_ZN29QQuickLabsPlatformColorDialog20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 

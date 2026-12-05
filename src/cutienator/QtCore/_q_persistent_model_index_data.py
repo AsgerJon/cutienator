@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QList
+from . import QList, QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -110,7 +110,8 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN25QPersistentModelIndexData6createERK11QModelIndex',
-        CuteMixin._valueOf(index))
+        CuteMixin._valueOf(index),
+    )
     return QPersistentModelIndexData._cuteAt(address)
 
   @staticmethod
@@ -135,7 +136,8 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     #      *data)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN25QPersistentModelIndexData7destroyEPS_',
-        CuteMixin._addressOf(data))
+        CuteMixin._addressOf(data),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,7 +275,8 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     """
     #  QPersistentModelIndexData::QPersistentModelIndexData()
     self._noteCreation(QPersistentModelIndexData, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN25QPersistentModelIndexDataC1Ev'))
+        'QtCore', 'ritual_ZN25QPersistentModelIndexDataC1Ev',
+    ))
 
   @overload(QModelIndex)
   def __init__(self, idx: QModelIndex) -> None:
@@ -296,7 +299,8 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     #      &idx)
     self._noteCreation(QPersistentModelIndexData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN25QPersistentModelIndexDataC1ERK11QModelIndex',
-        self._valueOf(idx)))
+        self._valueOf(idx),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPersistentModelIndexData) -> None:
@@ -319,7 +323,8 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     #      QPersistentModelIndexData &other)
     self._noteCreation(QPersistentModelIndexData, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN25QPersistentModelIndexDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,11 +351,30 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
 #  QPersistentModelIndexData, which 'QList[QPersistentModelIndexData]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QPersistentModelIndexData.
-QList.createKind(
+QList.createSpecialization(
     QPersistentModelIndexData, 'address',
     make='ritual_list_make_QPersistentModelIndexData_ptr',
     add='ritual_list_add_QPersistentModelIndexData_ptr',
     size='ritual_list_size_QPersistentModelIndexData_ptr',
     at='ritual_list_at_QPersistentModelIndexData_ptr',
     drop='ritual_list_drop_QPersistentModelIndexData_ptr',
+)
+
+
+#  Qt's 'QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData
+#  *>', which 'QMultiHash[QtPrivate.QModelIndexWrapper,
+#  QPersistentModelIndexData]' gives. It is completed here, in the file of
+#  the class whose rituals it has.
+from . import QtPrivate
+QMultiHash.createSpecialization(
+    QtPrivate.QModelIndexWrapper, QPersistentModelIndexData, 'address',
+    keyCrossing='value',
+    make='ritual_map_make_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
+    put='ritual_map_put_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
+    size='ritual_map_size_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
+    key='ritual_map_key_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
+    value='ritual_map_value_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
+    has='ritual_map_has_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
+    get='ritual_map_get_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
+    drop='ritual_map_drop_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr',
 )

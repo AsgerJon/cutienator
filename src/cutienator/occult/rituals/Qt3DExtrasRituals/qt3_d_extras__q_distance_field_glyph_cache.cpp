@@ -710,3 +710,35 @@ void ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode(
     Qt3DCore::QNode *value) {
   self->m_rootNode = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool Qt3DExtras::QDistanceFieldGlyphCache::doubleGlyphResolution(const
+//      QRawFont &font)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache21doubleGlyphResolutionERK8QRawFont(
+    Qt3DExtras::QDistanceFieldGlyphCache *self,
+    const QRawFont *font) {
+  return self->doubleGlyphResolution(*font);
+}
+
+//  void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyphs(const QGlyphRun
+//      &run)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache11derefGlyphsERK9QGlyphRun(
+    Qt3DExtras::QDistanceFieldGlyphCache *self,
+    const QGlyphRun *run) {
+  self->derefGlyphs(*run);
+}
+
+//  void Qt3DExtras::QDistanceFieldGlyphCache::derefGlyph(const QRawFont
+//      &font, quint32 glyph)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache10derefGlyphERK8QRawFontj(
+    Qt3DExtras::QDistanceFieldGlyphCache *self,
+    const QRawFont *font,
+    quint32 glyph) {
+  self->derefGlyph(*font, glyph);
+}

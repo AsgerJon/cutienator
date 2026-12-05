@@ -122,7 +122,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     #      QQmlMetaObject &to)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlMetaObject10canConvertERKS_S1_',
-        CuteMixin._valueOf(from_), CuteMixin._valueOf(to))
+        CuteMixin._valueOf(from_), CuteMixin._valueOf(to),
+    )
 
   @staticmethod
   @overload(QMetaObject.Call, object)
@@ -164,8 +165,9 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN14QQmlMetaObject34resolveGadgetMethodOrPropertyIndexEN11Q'
-        'MetaObject4CallEPPKS0_Pi', type.value, metaObject[0],
-        ctypes.addressof(index))
+        'MetaObject4CallEPPKS0_Pi',
+        type.value, metaObject[0], ctypes.addressof(index),
+    )
     return index.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,7 +363,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaObject::QQmlMetaObject()
     self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlMetaObjectC1Ev'))
+        'QtQml', 'ritual_ZN14QQmlMetaObjectC1Ev',
+    ))
 
   @overload(QObject)
   @overload(NoneType)
@@ -382,7 +385,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     #  QQmlMetaObject::QQmlMetaObject(const QObject *a0)
     self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlMetaObjectC1EPK7QObject',
-        self._addressOf(a0, 'QObject')))
+        self._addressOf(a0, 'QObject'),
+    ))
 
   @overload(QMetaObject)
   def __init__(self, a0: Optional[QMetaObject]) -> None:
@@ -402,7 +406,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     #  QQmlMetaObject::QQmlMetaObject(const QMetaObject *a0)
     self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN14QQmlMetaObjectC1EPK11QMetaObject',
-        self._addressOf(a0, 'QMetaObject')))
+        self._addressOf(a0, 'QMetaObject'),
+    ))
 
   @overload(QQmlPropertyCache.ConstPtr)
   def __init__(self, a0: QQmlPropertyCache.ConstPtr) -> None:
@@ -423,7 +428,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN14QQmlMetaObjectC1ERKN17QQmlPropertyCache8ConstPtrE',
-        self._valueOf(a0)))
+        self._valueOf(a0),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QQmlMetaObject) -> None:
@@ -442,7 +448,8 @@ class QQmlMetaObject(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlMetaObject::QQmlMetaObject(const QQmlMetaObject &a0)
     self._noteCreation(QQmlMetaObject, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN14QQmlMetaObjectC1ERKS_', self._valueOf(a0)))
+        'QtQml', 'ritual_ZN14QQmlMetaObjectC1ERKS_', self._valueOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

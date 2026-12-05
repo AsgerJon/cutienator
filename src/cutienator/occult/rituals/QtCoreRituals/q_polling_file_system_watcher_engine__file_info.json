@@ -46,6 +46,9 @@
     ],
     "ritual_set_31QPollingFileSystemWatcherEngine8FileInfo7entries": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN31QPollingFileSystemWatcherEngine8FileInfoD1Ev": [
+      "nothing", "address"
     ]
   }
 }

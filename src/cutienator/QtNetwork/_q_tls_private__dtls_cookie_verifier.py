@@ -166,7 +166,8 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
     """
     #  QTlsPrivate::DtlsCookieVerifier::DtlsCookieVerifier()
     self._noteCreation(DtlsCookieVerifier, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN11QTlsPrivate18DtlsCookieVerifierC1Ev'))
+        'QtNetwork', 'ritual_ZN11QTlsPrivate18DtlsCookieVerifierC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

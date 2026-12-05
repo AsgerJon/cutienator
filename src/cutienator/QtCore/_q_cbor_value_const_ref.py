@@ -156,7 +156,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      QCborValueConstRef rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRef20comparesEqual_helperES_S_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   @staticmethod
   @overload(THIS, QCborValue)
@@ -185,7 +186,9 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCborValueConstRef20comparesEqual_helperES_RK10QCborVal'
-        'ue', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        'ue',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
 
   @staticmethod
   @overload(THIS, THIS)
@@ -225,7 +228,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCborValueConstRef22compareThreeWay_helperES_S_',
-        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
     return Qt.strong_ordering._cuteOwning(address)
 
   @staticmethod
@@ -266,7 +270,9 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCborValueConstRef22compareThreeWay_helperES_RK10QCborV'
-        'alue', CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs))
+        'alue',
+        CuteMixin._valueOf(lhs), CuteMixin._valueOf(rhs),
+    )
     return Qt.strong_ordering._cuteOwning(address)
 
   @staticmethod
@@ -298,7 +304,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      that)
     return QCborValue.Type(Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRef12concreteTypeES_',
-        CuteMixin._valueOf(that)))
+        CuteMixin._valueOf(that),
+    ))
 
   @staticmethod
   @overload(THIS, bool)
@@ -324,7 +331,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      defaultValue)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRef15concreteBooleanES_b',
-        CuteMixin._valueOf(that), defaultValue)
+        CuteMixin._valueOf(that), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS, float)
@@ -350,7 +358,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      double defaultValue)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRef14concreteDoubleES_d',
-        CuteMixin._valueOf(that), defaultValue)
+        CuteMixin._valueOf(that), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS, int)
@@ -377,7 +386,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      qint64 defaultValue)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRef16concreteIntegralES_x',
-        CuteMixin._valueOf(that), defaultValue)
+        CuteMixin._valueOf(that), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS, QByteArray)
@@ -415,7 +425,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCborValueConstRef17concreteByteArrayES_RK10QByteArray',
-        CuteMixin._valueOf(that), CuteMixin._valueOf(defaultValue))
+        CuteMixin._valueOf(that), CuteMixin._valueOf(defaultValue),
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -450,7 +461,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCborValueConstRef14concreteStringES_RK7QString',
-        CuteMixin._valueOf(that), defaultValue)
+        CuteMixin._valueOf(that), defaultValue,
+    )
 
   @staticmethod
   @overload(THIS, str)
@@ -485,7 +497,9 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCborValueConstRef18concreteStringViewES_14QAnyStringVi'
-        'ew', CuteMixin._valueOf(that), defaultValue)
+        'ew',
+        CuteMixin._valueOf(that), defaultValue,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1433,7 +1447,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  QCborValue QCborValueConstRef::concrete(QCborValueConstRef that)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN18QCborValueConstRef8concreteES_',
-        CuteMixin._valueOf(that))
+        CuteMixin._valueOf(that),
+    )
     return QCborValue._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1584,7 +1599,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK18QCborValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __eq__(self, rhs: QCborValue) -> bool:
@@ -1604,7 +1620,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const QCborValueConstRef &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK18QCborValueConstRefRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1634,7 +1651,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK18QCborValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __ne__(self, rhs: QCborValue) -> bool:
@@ -1654,7 +1672,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const QCborValueConstRef &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK18QCborValueConstRefRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1684,7 +1703,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK18QCborValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __lt__(self, rhs: QCborValue) -> bool:
@@ -1704,7 +1724,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator<(const QCborValueConstRef &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZltRK18QCborValueConstRefRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1734,7 +1755,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK18QCborValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __gt__(self, rhs: QCborValue) -> bool:
@@ -1754,7 +1776,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator>(const QCborValueConstRef &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgtRK18QCborValueConstRefRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -1784,7 +1807,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK18QCborValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __le__(self, rhs: QCborValue) -> bool:
@@ -1804,7 +1828,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator<=(const QCborValueConstRef &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZleRK18QCborValueConstRefRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -1834,7 +1859,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #      QCborValueConstRef &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK18QCborValueConstRefS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload(QCborValue)
   def __ge__(self, rhs: QCborValue) -> bool:
@@ -1854,7 +1880,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     #  bool operator>=(const QCborValueConstRef &lhs, const QCborValue &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZgeRK18QCborValueConstRefRK10QCborValue',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1888,7 +1915,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValueConstRef::QCborValueConstRef(const QCborValueConstRef &a0)
     self._noteCreation(QCborValueConstRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QCborValueConstRefC1ERKS_', self._valueOf(a0)))
+        'QtCore', 'ritual_ZN18QCborValueConstRefC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -1902,7 +1930,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     """
     #  QCborValueConstRef::QCborValueConstRef()
     self._noteCreation(QCborValueConstRef, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN18QCborValueConstRefC1Ev'))
+        'QtCore', 'ritual_ZN18QCborValueConstRefC1Ev',
+    ))
 
   @overload(QCborContainerPrivate, int)
   @overload(NoneType, int)
@@ -1930,7 +1959,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCborValueConstRef, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QCborValueConstRefC1EP21QCborContainerPrivatex',
-        self._addressOf(dd), ii))
+        self._addressOf(dd), ii,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

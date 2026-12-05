@@ -197,7 +197,8 @@ class QPropertyBindingError(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyBindingError::QPropertyBindingError()
     self._noteCreation(QPropertyBindingError, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN21QPropertyBindingErrorC1Ev'))
+        'QtCore', 'ritual_ZN21QPropertyBindingErrorC1Ev',
+    ))
 
   @overload(Type)
   @overload(Type, str)
@@ -224,7 +225,8 @@ class QPropertyBindingError(CuteMixin, metaclass=MetaCute):
     #      &description)
     self._noteCreation(QPropertyBindingError, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QPropertyBindingErrorC1ENS_4TypeERK7QString',
-        type.value, description))
+        type.value, description,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPropertyBindingError) -> None:
@@ -247,7 +249,8 @@ class QPropertyBindingError(CuteMixin, metaclass=MetaCute):
     #      QPropertyBindingError &other)
     self._noteCreation(QPropertyBindingError, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QPropertyBindingErrorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

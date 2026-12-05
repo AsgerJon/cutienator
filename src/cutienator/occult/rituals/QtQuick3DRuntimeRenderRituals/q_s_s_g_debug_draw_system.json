@@ -58,6 +58,36 @@
     "ritual_get_19QSSGDebugDrawSystem5modes": ["unsigned char", "address"],
     "ritual_set_19QSSGDebugDrawSystem5modes": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem17m_persistentLines": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem17m_persistentLines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem7m_lines": ["address", "address"],
+    "ritual_set_19QSSGDebugDrawSystem7m_lines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem18m_persistentBounds": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem18m_persistentBounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem8m_bounds": ["address", "address"],
+    "ritual_set_19QSSGDebugDrawSystem8m_bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem18m_persistentPoints": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGDebugDrawSystem18m_persistentPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGDebugDrawSystem8m_points": ["address", "address"],
+    "ritual_set_19QSSGDebugDrawSystem8m_points": [
+      "nothing", "address", "address"
     ]
   }
 }

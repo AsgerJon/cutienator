@@ -298,7 +298,8 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
           QQmlTreeModelToTableModel.DataChangedParams,
           lambda: Rituals.callFrom(
               'QtQmlModels',
-              'ritual_ZN25QQmlTreeModelToTableModel17DataChangedParamsC1Ev'))
+              'ritual_ZN25QQmlTreeModelToTableModel17DataChangedParamsC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -329,7 +330,9 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
           lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN25QQmlTreeModelToTableModel17DataChangedParamsC1ERK'
-              'S0_', self._valueOf(other)))
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +358,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   #  QQmlTreeModelToTableModel::DataChangedParams, which
   #  'QList[DataChangedParams]' gives. It is made here, so that there is one
   #  as soon as there can be a QQmlTreeModelToTableModel::DataChangedParams.
-  QList.createKind(
+  QList.createSpecialization(
       DataChangedParams, 'value',
       make='ritual_list_make_QQmlTreeModelToTableModel__DataChangedParams',
       add='ritual_list_add_QQmlTreeModelToTableModel__DataChangedParams',
@@ -539,7 +542,8 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
           QQmlTreeModelToTableModel.SignalFreezer, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN25QQmlTreeModelToTableModel13SignalFreezerC1EPS_',
-              self._addressOf(parent)))
+              self._addressOf(parent),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -568,7 +572,8 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
           QQmlTreeModelToTableModel.SignalFreezer, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN25QQmlTreeModelToTableModel13SignalFreezerC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -863,7 +868,9 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
           QQmlTreeModelToTableModel.TreeItem, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN25QQmlTreeModelToTableModel8TreeItemC1ERK11QModelIn'
-              'dexii', self._valueOf(idx), d, e))
+              'dexii',
+              self._valueOf(idx), d, e,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTreeModelToTableModel.TreeItem) -> None:
@@ -889,7 +896,8 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
           QQmlTreeModelToTableModel.TreeItem, lambda: Rituals.callFrom(
               'QtQmlModels',
               'ritual_ZN25QQmlTreeModelToTableModel8TreeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -915,7 +923,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   #  QQmlTreeModelToTableModel::TreeItem, which 'QList[TreeItem]' gives. It
   #  is made here, so that there is one as soon as there can be a
   #  QQmlTreeModelToTableModel::TreeItem.
-  QList.createKind(
+  QList.createSpecialization(
       TreeItem, 'value',
       make='ritual_list_make_QQmlTreeModelToTableModel__TreeItem',
       add='ritual_list_add_QQmlTreeModelToTableModel__TreeItem',
@@ -969,7 +977,8 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     #      int n)
     return Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN25QQmlTreeModelToTableModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2059,7 +2068,8 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     #  QQmlTreeModelToTableModel::QQmlTreeModelToTableModel(QObject *parent)
     self._noteCreation(QQmlTreeModelToTableModel, lambda: Rituals.callFrom(
         'QtQmlModels', 'ritual_ZN25QQmlTreeModelToTableModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

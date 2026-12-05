@@ -326,7 +326,8 @@ class QSSGOITRenderContext(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGOITRenderContext::QSSGOITRenderContext()
     self._noteCreation(QSSGOITRenderContext, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGOITRenderContextC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGOITRenderContextC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGOITRenderContext) -> None:
@@ -349,7 +350,8 @@ class QSSGOITRenderContext(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QSSGOITRenderContext, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN20QSSGOITRenderContextC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

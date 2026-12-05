@@ -223,6 +223,8 @@
     "ritual_get_14QWindowPrivate14vulkanInstance": ["address", "address"],
     "ritual_set_14QWindowPrivate14vulkanInstance": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14QWindowPrivate11surfaceType": ["int", "address"],
+    "ritual_set_14QWindowPrivate11surfaceType": ["nothing", "address", "int"]
   }
 }

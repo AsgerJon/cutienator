@@ -26,6 +26,7 @@
     ],
     "ritual_set_12BarsRenderer16BarSelectionRect5rects": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN12BarsRenderer16BarSelectionRectD1Ev": ["nothing", "address"]
   }
 }

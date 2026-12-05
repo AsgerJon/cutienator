@@ -224,7 +224,8 @@ class QQmlThread(CuteMixin, metaclass=MetaCute):
       """
       #  QQmlThread::Message::Message()
       self._noteCreation(QQmlThread.Message, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN10QQmlThread7MessageC1Ev'))
+          'QtQml', 'ritual_ZN10QQmlThread7MessageC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

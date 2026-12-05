@@ -285,7 +285,8 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     #      QPropertyBindingPrivatePtr &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZeqRK26QPropertyBindingPrivatePtrS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -316,7 +317,8 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     #      QPropertyBindingPrivatePtr &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZneRK26QPropertyBindingPrivatePtrS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -343,7 +345,8 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     """
     #  QPropertyBindingPrivatePtr::QPropertyBindingPrivatePtr()
     self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN26QPropertyBindingPrivatePtrC1Ev'))
+        'QtCore', 'ritual_ZN26QPropertyBindingPrivatePtrC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, o: QPropertyBindingPrivatePtr) -> None:
@@ -366,7 +369,8 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     #      QPropertyBindingPrivatePtr &o)
     self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN26QPropertyBindingPrivatePtrC1ERKS_',
-        self._valueOf(o)))
+        self._valueOf(o),
+    ))
 
   @overload(int)
   @overload(NoneType)
@@ -391,7 +395,8 @@ class QPropertyBindingPrivatePtr(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPropertyBindingPrivatePtr, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN26QPropertyBindingPrivatePtrC1EPN9QtPrivate10RefCountedE',
-        data))
+        data,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,12 +18,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
-from ..occult import Rituals
 from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 
 class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
@@ -37,7 +36,8 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::QAbstractFrontEndNodeManager that has a
   ritual and that Python can call so far, 2 names in all: 'lookupNode',
-  'lookupNodes'. It can be made from Python, in 1 way; see '__init__'.
+  'lookupNodes'. None can be made from Python: one comes out of a function of
+  another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +46,13 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     'Qt3DCore::QAbstractFrontEndNodeManager::~QAbstractFrontEndNodeManager(
     )': the destructor: Python never removes a C++
     Qt3DCore::QAbstractFrontEndNodeManager.
+
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -58,6 +65,9 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAbstractFrontEndNodeManager.
+  - Each name of Qt's Qt3DCore::QAbstractFrontEndNodeManager that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DCore::QAbstractFrontEndNodeManager, each
@@ -97,6 +107,19 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_Qt3DCore_QAbstractFrontEndNodeManager'
 
   #  The functions Qt calls itself that
+  #  Qt3DCore::QAbstractFrontEndNodeManager is the first to declare and that
+  #  cannot be handed to Python yet, each as Qt declares it. A class of a
+  #  program that writes one of them anew is refused, since Qt would never
+  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
+  __virtual_left_out__ = {
+      'lookupNodes': (
+          'QList<QNode *> '
+          'Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const '
+          'QList<QNodeId> &) const',
+      ),
+  }
+
+  #  The functions Qt calls itself that
   #  Qt3DCore::QAbstractFrontEndNodeManager is the first to declare. A class
   #  of a program built on it can write one anew, and Qt then calls that. For
   #  each name: the key C++ knows the function by, what it gives, and what it
@@ -108,14 +131,6 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'Qt3DCore:Qt3DCore.QNode'),
            (
                ('address', 'value', 'Qt3DCore:Qt3DCore.QNodeId'),
-           )),
-      ),
-      'lookupNodes': (
-          ('_ZNK8Qt3DCore28QAbstractFrontEndNodeManager11lookupNodesERK5QLi'
-           'stINS_7QNodeIdEE',
-           ('address', 'list', 'QList|Qt3DCore:Qt3DCore.QNode'),
-           (
-               ('address', 'list', 'QList|Qt3DCore:Qt3DCore.QNodeId'),
            )),
       ),
   }
@@ -161,18 +176,14 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QList[WAIT['Qt3DCore.QNodeId']])
-  @abstract
   def lookupNodes(
       self,
       ids: QList[Qt3DCore.QNodeId],
   ) -> QList[Qt3DCore.QNode]:
     """
-    Qt's 'QList<QNode *>
+    Calls Qt's 'QList<QNode *>
     Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const QList<QNodeId>
-    &ids) const', an abstract method: a class built on
-    QAbstractFrontEndNodeManager writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    &ids) const'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractfrontendnodemanager.html
@@ -191,6 +202,16 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
     QList[Qt3DCore.QNode]
       A new cute list around the copy Qt gave back. Python owns it.
     """
+    #  QList<QNode *>
+    #      Qt3DCore::QAbstractFrontEndNodeManager::lookupNodes(const
+    #      QList<QNodeId> &ids) const
+    address = self._callAs(
+        'Qt3DCore::QAbstractFrontEndNodeManager',
+        'ritual_ZNK8Qt3DCore28QAbstractFrontEndNodeManager11lookupNodesERK5'
+        'QListINS_7QNodeIdEE',
+        self._valueOf(ids),
+    )
+    return QList[Qt3DCore.QNode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,21 +229,20 @@ class QAbstractFrontEndNodeManager(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'Qt3DCore::QAbstractFrontEndNodeManager::QAbstractFrontEndNodeManager()',
-    which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qt3dcore-qabstractfrontendnodemanager.html
+    Qt's
+    'Qt3DCore::QAbstractFrontEndNodeManager::QAbstractFrontEndNodeManager()':
+    the class is abstract, so C++ cannot make one, and the Cute++ class does
+    not fill in every function it leaves open.
     """
-    #  Qt3DCore::QAbstractFrontEndNodeManager::QAbstractFrontEndNodeManager()
-    self._noteCreation(
-        QAbstractFrontEndNodeManager, lambda: Rituals.callFrom(
-            'Qt3DCore',
-            'ritual_ZN8Qt3DCore28QAbstractFrontEndNodeManagerC1Ev'))
+    raise NotImplementedError(
+        "'Qt3DCore.QAbstractFrontEndNodeManager.__init__' has no cute "
+        "function yet. Qt's "
+        "'Qt3DCore::QAbstractFrontEndNodeManager::QAbstractFrontEndNodeManag"
+        "er()': the class is abstract, so C++ cannot make one, and the "
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

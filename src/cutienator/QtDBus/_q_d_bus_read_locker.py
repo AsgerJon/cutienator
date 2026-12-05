@@ -217,7 +217,9 @@ class QDBusReadLocker(QDBusLockerBase):
     self._noteCreation(QDBusReadLocker, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN15QDBusReadLockerC1E12ThreadActionP22QDBusConnectionPriva'
-        'te', a.value, self._addressOf(s)))
+        'te',
+        a.value, self._addressOf(s),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusReadLocker) -> None:
@@ -237,7 +239,8 @@ class QDBusReadLocker(QDBusLockerBase):
     """
     #  QDBusReadLocker::QDBusReadLocker(const QDBusReadLocker &other)
     self._noteCreation(QDBusReadLocker, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusReadLockerC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN15QDBusReadLockerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

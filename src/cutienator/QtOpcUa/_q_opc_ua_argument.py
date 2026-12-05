@@ -345,7 +345,8 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaArgument::QOpcUaArgument()
     self._noteCreation(QOpcUaArgument, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN14QOpcUaArgumentC1Ev'))
+        'QtOpcUa', 'ritual_ZN14QOpcUaArgumentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaArgument) -> None:
@@ -364,7 +365,8 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaArgument::QOpcUaArgument(const QOpcUaArgument &rhs)
     self._noteCreation(QOpcUaArgument, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN14QOpcUaArgumentC1ERKS_', self._valueOf(rhs)))
+        'QtOpcUa', 'ritual_ZN14QOpcUaArgumentC1ERKS_', self._valueOf(rhs),
+    ))
 
   @overload(str, str, int, QList['quint32'], QOpcUaLocalizedText)
   def __init__(
@@ -410,8 +412,10 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaArgument, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN14QOpcUaArgumentC1ERK7QStringS2_iRK5QListIjERK19QOpcUaLoc'
-        'alizedText', name, dataTypeId, valueRank,
-        self._valueOf(arrayDimensions), self._valueOf(description)))
+        'alizedText',
+        name, dataTypeId, valueRank, self._valueOf(arrayDimensions),
+        self._valueOf(description),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

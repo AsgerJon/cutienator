@@ -34,6 +34,18 @@
     "ritual_take_Qt3DCore_QDownloadHelperService": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_Qt3DCore_QDownloadHelperService": ["address"]
+    "ritual_method_list_Qt3DCore_QDownloadHelperService": ["address"],
+    "ritual_ZN8Qt3DCore22QDownloadHelperService11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN8Qt3DCore22QDownloadHelperService11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN8Qt3DCore22QDownloadHelperService13submitRequestERK14QSharedPointerINS_16QDownloadRequestEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN8Qt3DCore22QDownloadHelperService13cancelRequestERK14QSharedPointerINS_16QDownloadRequestEE": [
+      "nothing", "address", "address"
+    ]
   }
 }

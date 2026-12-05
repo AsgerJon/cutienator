@@ -133,7 +133,8 @@ class QForwardRendererForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QForwardRendererForeign::QForwardRendererForeign()
     self._noteCreation(QForwardRendererForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickExtras', 'ritual_ZN23QForwardRendererForeignC1Ev'))
+        'Qt3DQuickExtras', 'ritual_ZN23QForwardRendererForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QForwardRendererForeign) -> None:
@@ -156,7 +157,8 @@ class QForwardRendererForeign(CuteMixin, metaclass=MetaCute):
     #      QForwardRendererForeign &other)
     self._noteCreation(QForwardRendererForeign, lambda: Rituals.callFrom(
         'Qt3DQuickExtras', 'ritual_ZN23QForwardRendererForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

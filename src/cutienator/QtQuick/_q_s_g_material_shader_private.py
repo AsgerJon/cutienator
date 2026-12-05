@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from ..QtGui import QRhiShaderResourceBinding, QShader
 from . import QSGMaterialShader
 
@@ -49,9 +49,10 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
   Python can call so far, 6 names in all: 'q_func', 'get',
   'clearCachedRendererData', 'prepare', 'shader', 'loadShader'. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSGMaterialShaderPrivate that Python can read are attributes, 8 in all:
-  'q_ptr', 'flags', 'ubufBinding', 'ubufSize', 'ubufStages', 'vertexShader',
-  'fragmentShader', 'masterUniformData'; see the section 'NAMESPACE'.
+  QSGMaterialShaderPrivate that Python can read are attributes, 9 in all:
+  'q_ptr', 'shaderFileNames', 'flags', 'ubufBinding', 'ubufSize',
+  'ubufStages', 'vertexShader', 'fragmentShader', 'masterUniformData'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -347,7 +348,8 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1Ev'))
+              'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1Ev',
+          ))
 
     @overload(QShader)
     def __init__(self, shader: QShader) -> None:
@@ -372,7 +374,9 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
           QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1ERK7QS'
-              'hader', self._valueOf(shader)))
+              'hader',
+              self._valueOf(shader),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -401,7 +405,8 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
           QSGMaterialShaderPrivate.ShaderStageData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -458,7 +463,8 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN24QSGMaterialShaderPrivate3getEP17QSGMaterialShader',
-        CuteMixin._addressOf(s))
+        CuteMixin._addressOf(s),
+    )
     return QSGMaterialShaderPrivate._cuteAt(address)
 
   @staticmethod
@@ -487,7 +493,8 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN24QSGMaterialShaderPrivate10loadShaderERK7QString',
-        filename)
+        filename,
+    )
     return QShader._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -520,6 +527,7 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   q_ptr = Field()
+  shaderFileNames = Field()
   flags = Field()
   ubufBinding = Field()
   ubufSize = Field()
@@ -546,6 +554,21 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_get_24QSGMaterialShaderPrivate5q_ptr',
     )
     return QSGMaterialShader._cuteAt(address)
+
+  @shaderFileNames.GET
+  def _getShaderFileNames(self) -> QHash[QShader.Stage, str]:
+    """
+    Reads Qt's data member 'QHash<QShader::Stage, QString>
+    QSGMaterialShaderPrivate::shaderFileNames' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGMaterialShaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QShader::Stage, QString>
+    #      QSGMaterialShaderPrivate::shaderFileNames
+    address = self.uglySide.call(
+        'ritual_get_24QSGMaterialShaderPrivate15shaderFileNames',
+    )
+    return QHash[QShader.Stage, str]._cuteInside(address, self)
 
   @flags.GET
   def _getFlags(self) -> QSGMaterialShader.Flags:
@@ -679,6 +702,25 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_24QSGMaterialShaderPrivate5q_ptr',
         self._addressOf(value),
+    )
+
+  @shaderFileNames.SET
+  def _setShaderFileNames(self, value: QHash[QShader.Stage, str]) -> None:
+    """
+    Writes Qt's data member 'QHash<QShader::Stage, QString>
+    QSGMaterialShaderPrivate::shaderFileNames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[QShader.Stage, str](value)
+    if not isinstance(value, QHash[QShader.Stage, str]):
+      raise TypeException(
+          'shaderFileNames', value, QHash[QShader.Stage, str])
+    #  writes the data member QHash<QShader::Stage, QString>
+    #      QSGMaterialShaderPrivate::shaderFileNames
+    self.uglySide.call(
+        'ritual_set_24QSGMaterialShaderPrivate15shaderFileNames',
+        self._valueOf(value),
     )
 
   @flags.SET
@@ -839,7 +881,8 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSGMaterialShaderPrivate, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN24QSGMaterialShaderPrivateC1EP17QSGMaterialShader',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGMaterialShaderPrivate) -> None:
@@ -862,7 +905,8 @@ class QSGMaterialShaderPrivate(CuteMixin, metaclass=MetaCute):
     #      QSGMaterialShaderPrivate &other)
     self._noteCreation(QSGMaterialShaderPrivate, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN24QSGMaterialShaderPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

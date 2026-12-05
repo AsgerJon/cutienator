@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
+from ..QtCore import QMap
 from . import QQSK, QQStyleKitControlProperties
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,8 +46,8 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   'checkedChanged', 'disabledChanged', 'highlightedChanged',
   'verticalChanged'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQStyleKitControlState that Python can read are attributes, 1 in all:
-  'm_nestedState'; see the section 'NAMESPACE'.
+  QQStyleKitControlState that Python can read are attributes, 2 in all:
+  'm_nestedStateObjects', 'm_nestedState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +113,7 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_nestedStateObjects = Field()
   m_nestedState = Field()
 
   #  Virtual Variables
@@ -118,6 +121,23 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nestedStateObjects.GET
+  def _getM_nestedStateObjects(
+      self,
+  ) -> QMap[QQSK.StateFlag, QQStyleKitControlState]:
+    """
+    Reads Qt's data member 'QMap<QQSK::StateFlag, QQStyleKitControlState *>
+    QQStyleKitControlState::m_nestedStateObjects' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQStyleKitControlState. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QQSK::StateFlag, QQStyleKitControlState *>
+    #      QQStyleKitControlState::m_nestedStateObjects
+    address = self.uglySide.call(
+        'ritual_get_22QQStyleKitControlState20m_nestedStateObjects',
+    )
+    return QMap[QQSK.StateFlag, QQStyleKitControlState]._cuteInside(address, self)
 
   @m_nestedState.GET
   def _getM_nestedState(self) -> QQSK.State:
@@ -195,6 +215,28 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nestedStateObjects.SET
+  def _setM_nestedStateObjects(
+      self,
+      value: QMap[QQSK.StateFlag, QQStyleKitControlState],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QQSK::StateFlag, QQStyleKitControlState *>
+    QQStyleKitControlState::m_nestedStateObjects'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[QQSK.StateFlag, QQStyleKitControlState](value)
+    if not isinstance(value, QMap[QQSK.StateFlag, QQStyleKitControlState]):
+      raise TypeException(
+          'm_nestedStateObjects', value, QMap[QQSK.StateFlag, QQStyleKitControlState])
+    #  writes the data member QMap<QQSK::StateFlag, QQStyleKitControlState *>
+    #      QQStyleKitControlState::m_nestedStateObjects
+    self.uglySide.call(
+        'ritual_set_22QQStyleKitControlState20m_nestedStateObjects',
+        self._valueOf(value),
+    )
 
   @m_nestedState.SET
   def _setM_nestedState(self, value: QQSK.State) -> None:
@@ -447,3 +489,21 @@ class QQStyleKitControlState(QQStyleKitControlProperties):
         "const': leans on 'vtable for QQStyleKitControlState', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
+
+
+#  Qt's 'QMap<QQSK::StateFlag, QQStyleKitControlState *>', which
+#  'QMap[QQSK.StateFlag, QQStyleKitControlState]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+from . import QQSK
+QMap.createSpecialization(
+    QQSK.StateFlag, QQStyleKitControlState, 'address',
+    keyCrossing='enum',
+    make='ritual_map_make_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+    put='ritual_map_put_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+    size='ritual_map_size_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+    key='ritual_map_key_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+    value='ritual_map_value_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+    has='ritual_map_has_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+    get='ritual_map_get_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+    drop='ritual_map_drop_QMap_QQSK__StateFlag_QQStyleKitControlState_ptr',
+)

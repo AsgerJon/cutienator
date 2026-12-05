@@ -84,7 +84,8 @@ class PromiseObject(QV4.Object):
     """
     #  const QV4::VTable *QV4::PromiseObject::staticVTable()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV413PromiseObject12staticVTableEv')
+        'QtQml', 'ritual_ZN3QV413PromiseObject12staticVTableEv',
+    )
     return QV4.VTable._cuteAt(address)
 
   @staticmethod
@@ -108,7 +109,8 @@ class PromiseObject(QV4.Object):
     Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV413PromiseObject14virtualDestroyEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(b))
+        CuteMixin._addressOf(b),
+    )
 
   @staticmethod
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -142,7 +144,9 @@ class PromiseObject(QV4.Object):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV413PromiseObject16defaultPrototypeEPNS_15ExecutionEngi'
-        'neE', CuteMixin._addressOf(e))
+        'neE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

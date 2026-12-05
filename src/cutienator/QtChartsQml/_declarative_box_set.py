@@ -147,7 +147,8 @@ class DeclarativeBoxSet(QBoxSet):
     #  QString DeclarativeBoxSet::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN17DeclarativeBoxSet2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,7 +381,8 @@ class DeclarativeBoxSet(QBoxSet):
     #      *parent)
     self._noteCreation(DeclarativeBoxSet, lambda: Rituals.callFrom(
         'QtChartsQml', 'ritual_ZN17DeclarativeBoxSetC1E7QStringP7QObject',
-        label, self._addressOf(parent, 'QObject')))
+        label, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

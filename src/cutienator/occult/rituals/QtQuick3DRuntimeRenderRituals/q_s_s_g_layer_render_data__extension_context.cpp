@@ -111,3 +111,14 @@ void ritual_set_19QSSGLayerRenderData16ExtensionContext4slot(
     quint32 value) {
   self->slot = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSSGLayerRenderData::ExtensionContext::~ExtensionContext()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QSSGLayerRenderData16ExtensionContextD1Ev(
+    QSSGLayerRenderData::ExtensionContext *self) {
+  delete self;
+}

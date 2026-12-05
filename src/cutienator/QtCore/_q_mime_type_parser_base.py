@@ -144,8 +144,9 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     given = Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QMimeTypeParserBase11parseNumberE11QStringViewPiP7QStri'
-        'ng', n, ctypes.addressof(target),
-        CuteMixin._addressOf(errorMessage))
+        'ng',
+        n, ctypes.addressof(target), CuteMixin._addressOf(errorMessage),
+    )
     return given, target.value
 
   @staticmethod
@@ -179,7 +180,9 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     return QMimeTypeParserBase.ParseState(Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QMimeTypeParserBase9nextStateENS_10ParseStateE11QString'
-        'View', currentState.value, startElement))
+        'View',
+        currentState.value, startElement,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,7 +282,8 @@ class QMimeTypeParserBase(CuteMixin, metaclass=MetaCute):
     """
     #  QMimeTypeParserBase::QMimeTypeParserBase()
     self._noteCreation(QMimeTypeParserBase, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN19QMimeTypeParserBaseC1Ev'))
+        'QtCore', 'ritual_ZN19QMimeTypeParserBaseC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -192,3 +192,33 @@ void ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob18m_renderPassF
     Qt3DRender::Render::RenderPassFilter *value) {
   self->m_renderPassFilter = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  const MaterialParameterGathererData &Qt3DRender::Render::MaterialParamete
+//      rGathererJob::materialToPassAndParameter()
+extern "C" Q_DECL_EXPORT
+const Qt3DRender::Render::MaterialParameterGathererData *ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob26materialToPassAndParameterEv(
+    Qt3DRender::Render::MaterialParameterGathererJob *self) {
+  return &(self->materialToPassAndParameter());
+}
+
+//  void Qt3DRender::Render::MaterialParameterGathererJob::setHandles(std::ve
+//      ctor<HMaterial> &&handles)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob10setHandlesEOSt6vectorIN8Qt3DCore7QHandleINS0_8MaterialEEESaIS6_EE(
+    Qt3DRender::Render::MaterialParameterGathererJob *self,
+    std::vector<Qt3DRender::Render::HMaterial> *handles) {
+  self->setHandles(std::move(*handles));
+}
+
+//  void Qt3DRender::Render::MaterialParameterGathererJob::setHandles(const
+//      std::vector<HMaterial> &handles)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob10setHandlesERKSt6vectorIN8Qt3DCore7QHandleINS0_8MaterialEEESaIS6_EE(
+    Qt3DRender::Render::MaterialParameterGathererJob *self,
+    const std::vector<Qt3DRender::Render::HMaterial> *handles) {
+  self->setHandles(*handles);
+}

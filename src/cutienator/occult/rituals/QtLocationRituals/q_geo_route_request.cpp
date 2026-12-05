@@ -292,3 +292,81 @@ void ritual_list_drop_QGeoRouteRequest__FeatureType(
     QList<QGeoRouteRequest::FeatureType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>:
+//      QMap<QGeoRouteRequest::FeatureType,
+//      QGeoRouteRequest::FeatureWeight>()
+extern "C" Q_DECL_EXPORT
+QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *ritual_map_make_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight() {
+  return new QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>();
+}
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>:
+//      insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight(
+    QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self,
+    QGeoRouteRequest::FeatureType key,
+    QGeoRouteRequest::FeatureWeight value) {
+  self->insert(key, value);
+}
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>:
+//      size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight(
+    const QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self) {
+  return self->size();
+}
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>: the
+//      key at a place
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest::FeatureType ritual_map_key_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight(
+    const QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>: the
+//      value at a place
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest::FeatureWeight ritual_map_value_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight(
+    const QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight(
+    const QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self,
+    QGeoRouteRequest::FeatureType key) {
+  return self->contains(key);
+}
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>:
+//      value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest::FeatureWeight ritual_map_get_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight(
+    const QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self,
+    QGeoRouteRequest::FeatureType key) {
+  return self->value(key);
+}
+
+//  QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>:
+//      ~QMap()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight(
+    QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self) {
+  delete self;
+}

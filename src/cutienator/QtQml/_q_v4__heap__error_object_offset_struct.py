@@ -129,7 +129,8 @@ class ErrorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Heap::ErrorObjectOffsetStruct::ErrorObjectOffsetStruct()
     self._noteCreation(ErrorObjectOffsetStruct, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV44Heap23ErrorObjectOffsetStructC1Ev'))
+        'QtQml', 'ritual_ZN3QV44Heap23ErrorObjectOffsetStructC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ErrorObjectOffsetStruct) -> None:
@@ -153,7 +154,8 @@ class ErrorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      QV4::Heap::ErrorObjectOffsetStruct &other)
     self._noteCreation(ErrorObjectOffsetStruct, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV44Heap23ErrorObjectOffsetStructC1ERKS1_',
-        self._valueOf(other, 'QV4::Heap::ErrorObjectOffsetStruct')))
+        self._valueOf(other, 'QV4::Heap::ErrorObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

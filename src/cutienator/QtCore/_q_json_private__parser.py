@@ -259,7 +259,8 @@ class Parser(CuteMixin, metaclass=MetaCute):
     #  QJsonPrivate::Parser::Parser(const QJsonPrivate::Parser &other)
     self._noteCreation(Parser, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QJsonPrivate6ParserC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

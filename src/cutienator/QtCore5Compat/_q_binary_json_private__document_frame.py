@@ -343,7 +343,8 @@ class DocumentFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DocumentFrame, lambda: Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate13DocumentFrameC1EPKNS_4BaseE7QString',
-        self._addressOf(b), k))
+        self._addressOf(b), k,
+    ))
 
   @overload(THIS)
   def __init__(self, other: DocumentFrame) -> None:
@@ -368,7 +369,8 @@ class DocumentFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DocumentFrame, lambda: Rituals.callFrom(
         'QtCore5Compat',
         'ritual_ZN18QBinaryJsonPrivate13DocumentFrameC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

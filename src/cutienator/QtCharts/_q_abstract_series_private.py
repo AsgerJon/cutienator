@@ -145,7 +145,8 @@ class QAbstractSeriesPrivate(QObject):
     #      n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN22QAbstractSeriesPrivate2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -711,7 +712,8 @@ class QAbstractSeriesPrivate(QObject):
     #  QAbstractSeriesPrivate::QAbstractSeriesPrivate(QAbstractSeries *q)
     self._noteCreation(QAbstractSeriesPrivate, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN22QAbstractSeriesPrivateC1EP15QAbstractSeries',
-        self._addressOf(q)))
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

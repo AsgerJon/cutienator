@@ -664,3 +664,75 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QQuick3DObject_ptr(QSet<QQuick3DObject *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>:
+//      QHash<QSSGRenderGraphObject *, QQuick3DObject *>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGRenderGraphObject *, QQuick3DObject *> *ritual_map_make_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr() {
+  return new QHash<QSSGRenderGraphObject *, QQuick3DObject *>();
+}
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr(
+    QHash<QSSGRenderGraphObject *, QQuick3DObject *> *self,
+    QSSGRenderGraphObject *key,
+    QQuick3DObject *value) {
+  self->insert(key, value);
+}
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr(
+    const QHash<QSSGRenderGraphObject *, QQuick3DObject *> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QSSGRenderGraphObject *ritual_map_key_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr(
+    const QHash<QSSGRenderGraphObject *, QQuick3DObject *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_map_value_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr(
+    const QHash<QSSGRenderGraphObject *, QQuick3DObject *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>: contains(const Key
+//      &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr(
+    const QHash<QSSGRenderGraphObject *, QQuick3DObject *> *self,
+    QSSGRenderGraphObject *key) {
+  return self->contains(key);
+}
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_map_get_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr(
+    const QHash<QSSGRenderGraphObject *, QQuick3DObject *> *self,
+    QSSGRenderGraphObject *key) {
+  return self->value(key);
+}
+
+//  QHash<QSSGRenderGraphObject *, QQuick3DObject *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr(
+    QHash<QSSGRenderGraphObject *, QQuick3DObject *> *self) {
+  delete self;
+}

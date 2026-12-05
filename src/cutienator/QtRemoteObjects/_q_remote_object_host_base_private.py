@@ -67,9 +67,6 @@ class QRemoteObjectHostBasePrivate(QRemoteObjectNodePrivate):
   - Qt's 'const QRemoteObjectHostBase *QRemoteObjectHostBasePrivate::q_func()
     const': takes in Python what 'QRemoteObjectHostBase
     *QRemoteObjectHostBasePrivate::q_func()' takes.
-  - Qt's 'writes the data member QRemoteObjectSourceIo *
-    QRemoteObjectHostBasePrivate::remoteObjectIo': a data member of a type
-    Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -131,16 +128,18 @@ class QRemoteObjectHostBasePrivate(QRemoteObjectNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @remoteObjectIo.GET
-  def _getRemoteObjectIo(self) -> Optional[int]:
+  def _getRemoteObjectIo(self) -> Optional[QRemoteObjectSourceIo]:
     """
     Reads Qt's data member 'QRemoteObjectSourceIo *
     QRemoteObjectHostBasePrivate::remoteObjectIo'.
     """
     #  reads the data member QRemoteObjectSourceIo *
     #      QRemoteObjectHostBasePrivate::remoteObjectIo
-    return self.uglySide.call(
+    address = self.uglySide.call(
         'ritual_get_28QRemoteObjectHostBasePrivate14remoteObjectIo',
     )
+    from . import QRemoteObjectSourceIo
+    return QRemoteObjectSourceIo._cuteAt(address)
 
   @proxyInfo.GET
   def _getProxyInfo(self) -> Optional[ProxyInfo]:
@@ -159,6 +158,24 @@ class QRemoteObjectHostBasePrivate(QRemoteObjectNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @remoteObjectIo.SET
+  def _setRemoteObjectIo(self, value: QRemoteObjectSourceIo) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectSourceIo *
+    QRemoteObjectHostBasePrivate::remoteObjectIo'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectSourceIo
+    if not isinstance(value, (QRemoteObjectSourceIo, NoneType)):
+      raise TypeException(
+          'remoteObjectIo', value, QRemoteObjectSourceIo, NoneType)
+    #  writes the data member QRemoteObjectSourceIo *
+    #      QRemoteObjectHostBasePrivate::remoteObjectIo
+    self.uglySide.call(
+        'ritual_set_28QRemoteObjectHostBasePrivate14remoteObjectIo',
+        self._addressOf(value),
+    )
 
   @proxyInfo.SET
   def _setProxyInfo(self, value: ProxyInfo) -> None:

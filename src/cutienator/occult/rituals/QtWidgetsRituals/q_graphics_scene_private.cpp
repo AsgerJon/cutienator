@@ -3507,3 +3507,142 @@ void ritual_set_21QGraphicsScenePrivate11modalPanels(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  void QGraphicsScenePrivate::drawItemHelper(QGraphicsItem *item, QPainter
+//      *painter, const QStyleOptionGraphicsItem *option, QWidget *widget,
+//      bool painterStateProtection)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QGraphicsScenePrivate14drawItemHelperEP13QGraphicsItemP8QPainterPK24QStyleOptionGraphicsItemP7QWidgetb(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *item,
+    QPainter *painter,
+    const QStyleOptionGraphicsItem *option,
+    QWidget *widget,
+    bool painterStateProtection) {
+  self->drawItemHelper(
+      item,
+      painter,
+      option,
+      widget,
+      painterStateProtection);
+}
+
+#if QT_CONFIG(graphicseffect)
+//  void QGraphicsScenePrivate::draw(QGraphicsItem *a0, QPainter *a1, const
+//      QTransform *const a2, const QTransform *const a3, QRegion *a4,
+//      QWidget *a5, qreal a6, const QTransform *const a7, bool a8, bool a9)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN21QGraphicsScenePrivate4drawEP13QGraphicsItemP8QPainterPK10QTransformS6_P7QRegionP7QWidgetdS6_bb(
+    QGraphicsScenePrivate *self,
+    QGraphicsItem *a0,
+    QPainter *a1,
+    const QTransform *const a2,
+    const QTransform *const a3,
+    QRegion *a4,
+    QWidget *a5,
+    qreal a6,
+    const QTransform *const a7,
+    bool a8,
+    bool a9) {
+  self->draw(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
+}
+#endif  // QT_CONFIG(graphicseffect)
+
+//  reads the data member QSet<QGraphicsItem *>
+//      QGraphicsScenePrivate::selectedItems
+extern "C" Q_DECL_EXPORT
+QSet<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate13selectedItems(
+    QGraphicsScenePrivate *self) {
+  return &self->selectedItems;
+}
+
+//  writes the data member QSet<QGraphicsItem *>
+//      QGraphicsScenePrivate::selectedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate13selectedItems(
+    QGraphicsScenePrivate *self,
+    const QSet<QGraphicsItem *> *value) {
+  self->selectedItems = *value;
+}
+
+//  reads the data member QHash<QGraphicsItem *, QPointF>
+//      QGraphicsScenePrivate::movingItemsInitialPositions
+extern "C" Q_DECL_EXPORT
+QHash<QGraphicsItem *, QPointF> *ritual_get_21QGraphicsScenePrivate27movingItemsInitialPositions(
+    QGraphicsScenePrivate *self) {
+  return &self->movingItemsInitialPositions;
+}
+
+//  writes the data member QHash<QGraphicsItem *, QPointF>
+//      QGraphicsScenePrivate::movingItemsInitialPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate27movingItemsInitialPositions(
+    QGraphicsScenePrivate *self,
+    const QHash<QGraphicsItem *, QPointF> *value) {
+  self->movingItemsInitialPositions = *value;
+}
+
+//  reads the data member QSet<QGraphicsItem *>
+//      QGraphicsScenePrivate::scenePosItems
+extern "C" Q_DECL_EXPORT
+QSet<QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate13scenePosItems(
+    QGraphicsScenePrivate *self) {
+  return &self->scenePosItems;
+}
+
+//  writes the data member QSet<QGraphicsItem *>
+//      QGraphicsScenePrivate::scenePosItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate13scenePosItems(
+    QGraphicsScenePrivate *self,
+    const QSet<QGraphicsItem *> *value) {
+  self->scenePosItems = *value;
+}
+
+//  reads the data member QMultiMap<QGraphicsItem *, QGraphicsItem *>
+//      QGraphicsScenePrivate::sceneEventFilters
+extern "C" Q_DECL_EXPORT
+QMultiMap<QGraphicsItem *, QGraphicsItem *> *ritual_get_21QGraphicsScenePrivate17sceneEventFilters(
+    QGraphicsScenePrivate *self) {
+  return &self->sceneEventFilters;
+}
+
+//  writes the data member QMultiMap<QGraphicsItem *, QGraphicsItem *>
+//      QGraphicsScenePrivate::sceneEventFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate17sceneEventFilters(
+    QGraphicsScenePrivate *self,
+    const QMultiMap<QGraphicsItem *, QGraphicsItem *> *value) {
+  self->sceneEventFilters = *value;
+}
+
+#if !defined(QT_NO_GESTURES)
+//  reads the data member QHash<QGesture *, QGraphicsObject *>
+//      QGraphicsScenePrivate::gestureTargets
+extern "C" Q_DECL_EXPORT
+QHash<QGesture *, QGraphicsObject *> *ritual_get_21QGraphicsScenePrivate14gestureTargets(
+    QGraphicsScenePrivate *self) {
+  return &self->gestureTargets;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  writes the data member QHash<QGesture *, QGraphicsObject *>
+//      QGraphicsScenePrivate::gestureTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGraphicsScenePrivate14gestureTargets(
+    QGraphicsScenePrivate *self,
+    const QHash<QGesture *, QGraphicsObject *> *value) {
+  self->gestureTargets = *value;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

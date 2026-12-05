@@ -124,7 +124,8 @@ class Value(QV4.StaticValue):
     #  Value QV4::Value::fromStaticValue(StaticValue staticValue)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45Value15fromStaticValueENS_11StaticValueE',
-        CuteMixin._valueOf(staticValue))
+        CuteMixin._valueOf(staticValue),
+    )
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -169,7 +170,8 @@ class Value(QV4.StaticValue):
     #  Value QV4::Value::fromHeapObject(HeapBasePtr m)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45Value14fromHeapObjectEPNS_4Heap4BaseE',
-        CuteMixin._addressOf(m))
+        CuteMixin._addressOf(m),
+    )
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -190,7 +192,8 @@ class Value(QV4.StaticValue):
     #  bool QV4::Value::toBooleanImpl(Value val)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45Value13toBooleanImplES0_',
-        CuteMixin._valueOf(val))
+        CuteMixin._valueOf(val),
+    )
 
   @staticmethod
   @overload(THIS)
@@ -210,7 +213,8 @@ class Value(QV4.StaticValue):
     #  double QV4::Value::toNumberImpl(Value v)
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45Value12toNumberImplES0_',
-        CuteMixin._valueOf(v))
+        CuteMixin._valueOf(v),
+    )
 
   @overload()
   def toNumberImpl(self) -> float:
@@ -244,7 +248,8 @@ class Value(QV4.StaticValue):
     """
     #  Value QV4::Value::fromReturnedValue(ReturnedValue val)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45Value17fromReturnedValueEy', val)
+        'QtQml', 'ritual_ZN3QV45Value17fromReturnedValueEy', val,
+    )
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -286,7 +291,8 @@ class Value(QV4.StaticValue):
     """
     #  Value QV4::Value::fromBoolean(bool b)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45Value11fromBooleanEb', b)
+        'QtQml', 'ritual_ZN3QV45Value11fromBooleanEb', b,
+    )
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -328,7 +334,8 @@ class Value(QV4.StaticValue):
     """
     #  Value QV4::Value::undefinedValue()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45Value14undefinedValueEv')
+        'QtQml', 'ritual_ZN3QV45Value14undefinedValueEv',
+    )
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -370,7 +377,8 @@ class Value(QV4.StaticValue):
     """
     #  Value QV4::Value::fromDouble(double d)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45Value10fromDoubleEd', d)
+        'QtQml', 'ritual_ZN3QV45Value10fromDoubleEd', d,
+    )
     return Value._cuteOwning(address)
 
   @staticmethod
@@ -395,7 +403,8 @@ class Value(QV4.StaticValue):
     """
     #  Value QV4::Value::fromUInt32(uint i)
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45Value10fromUInt32Ej', i)
+        'QtQml', 'ritual_ZN3QV45Value10fromUInt32Ej', i,
+    )
     return Value._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -785,7 +794,8 @@ class Value(QV4.StaticValue):
     #  Heap::String *QV4::Value::toString(ExecutionEngine *e, Value val)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45Value8toStringEPNS_15ExecutionEngineES0_',
-        CuteMixin._addressOf(e), CuteMixin._valueOf(val))
+        CuteMixin._addressOf(e), CuteMixin._valueOf(val),
+    )
     return QV4.Heap.String._cuteAt(address)
 
   @overload(WAIT['QV4.ExecutionEngine'])
@@ -888,7 +898,8 @@ class Value(QV4.StaticValue):
     #  Heap::Object *QV4::Value::toObject(ExecutionEngine *e, Value val)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV45Value8toObjectEPNS_15ExecutionEngineES0_',
-        CuteMixin._addressOf(e), CuteMixin._valueOf(val))
+        CuteMixin._addressOf(e), CuteMixin._valueOf(val),
+    )
     return QV4.Heap.Object._cuteAt(address)
 
   def isPrimitive(self) -> bool:
@@ -994,7 +1005,8 @@ class Value(QV4.StaticValue):
     """
     #  QV4::Value::Value()
     self._noteCreation(Value, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45ValueC1Ev'))
+        'QtQml', 'ritual_ZN3QV45ValueC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Value) -> None:
@@ -1013,7 +1025,8 @@ class Value(QV4.StaticValue):
     """
     #  QV4::Value::Value(const QV4::Value &other)
     self._noteCreation(Value, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV45ValueC1ERKS0_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN3QV45ValueC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1091,7 +1104,7 @@ class Value(QV4.StaticValue):
 #  Qt's 'QList<QV4::Value *>': the list of QV4::Value, which 'QList[Value]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QV4::Value.
-QList.createKind(
+QList.createSpecialization(
     Value, 'address',
     make='ritual_list_make_QV4__Value_ptr',
     add='ritual_list_add_QV4__Value_ptr',
@@ -1104,7 +1117,7 @@ QList.createKind(
 #  Qt's 'QList<QV4::Value>': the list of QV4::Value, which 'QList[Value]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QV4::Value.
-QList.createKind(
+QList.createSpecialization(
     Value, 'value',
     make='ritual_list_make_QV4__Value',
     add='ritual_list_add_QV4__Value',

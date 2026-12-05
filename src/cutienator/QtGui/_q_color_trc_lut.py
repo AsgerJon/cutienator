@@ -129,8 +129,9 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     #  QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort *table)
     table = CuteMixin._memoryOf(table, ctypes.c_ushort, False)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorTrcLut16convertWithTableEjPKt', rgb32,
-        table[0])
+        'QtGui', 'ritual_ZN12QColorTrcLut16convertWithTableEjPKt',
+        rgb32, table[0],
+    )
 
   @staticmethod
   @overload(QRgba64, object)
@@ -166,7 +167,8 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     table = CuteMixin._memoryOf(table, ctypes.c_ushort, False)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN12QColorTrcLut16convertWithTableE7QRgba64PKt',
-        CuteMixin._valueOf(rgb64), table[0])
+        CuteMixin._valueOf(rgb64), table[0],
+    )
     from . import QRgba64
     return QRgba64._cuteOwning(address)
 
@@ -631,7 +633,8 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     """
     #  QColorTrcLut::QColorTrcLut()
     self._noteCreation(QColorTrcLut, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN12QColorTrcLutC1Ev'))
+        'QtGui', 'ritual_ZN12QColorTrcLutC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

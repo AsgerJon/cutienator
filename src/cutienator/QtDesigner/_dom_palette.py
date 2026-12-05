@@ -388,7 +388,8 @@ class DomPalette(CuteMixin, metaclass=MetaCute):
     """
     #  DomPalette::DomPalette()
     self._noteCreation(DomPalette, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN10DomPaletteC1Ev'))
+        'QtDesigner', 'ritual_ZN10DomPaletteC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

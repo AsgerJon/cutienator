@@ -172,7 +172,8 @@ class Scene2DEvent(QEvent):
     self._noteCreation(Scene2DEvent, lambda: Rituals.callFrom(
         'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender5Quick12Scene2DEventC1ENS1_4TypeE',
-        type.value))
+        type.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: Scene2DEvent) -> None:
@@ -197,7 +198,8 @@ class Scene2DEvent(QEvent):
     self._noteCreation(Scene2DEvent, lambda: Rituals.callFrom(
         'Qt3DQuickScene2D',
         'ritual_ZN10Qt3DRender5Quick12Scene2DEventC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

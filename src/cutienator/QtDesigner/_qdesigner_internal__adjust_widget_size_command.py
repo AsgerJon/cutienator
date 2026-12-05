@@ -214,7 +214,9 @@ class AdjustWidgetSizeCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(AdjustWidgetSizeCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal23AdjustWidgetSizeCommandC1EP28QDesig'
-        'nerFormWindowInterface', self._addressOf(formWindow)))
+        'nerFormWindowInterface',
+        self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

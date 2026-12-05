@@ -25,6 +25,30 @@
     "ritual_get_23QRemoteObjectRootSource6m_name": ["text", "address"],
     "ritual_set_23QRemoteObjectRootSource6m_name": [
       "nothing", "address", "text"
+    ],
+    "ritual_map_make_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "address"
+    ],
+    "ritual_map_put_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_map_size_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_value_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "bool", "address", "address"
+    ],
+    "ritual_map_get_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "address", "address", "address"
+    ],
+    "ritual_map_drop_QHash_QObject_ptr_QRemoteObjectRootSource_ptr": [
+      "nothing", "address"
     ]
   }
 }

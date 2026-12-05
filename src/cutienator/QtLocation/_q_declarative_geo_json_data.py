@@ -138,7 +138,8 @@ class QDeclarativeGeoJsonData(QObject):
     #      n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN23QDeclarativeGeoJsonData2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QDeclarativeGeoMap)
@@ -171,7 +172,8 @@ class QDeclarativeGeoJsonData(QObject):
     address = Rituals.callFrom(
         'QtLocation',
         'ritual_ZN23QDeclarativeGeoJsonData9toVariantEP18QDeclarativeGeoMap',
-        CuteMixin._addressOf(mapItemView))
+        CuteMixin._addressOf(mapItemView),
+    )
     from ..QtCore import QVariant
     return QList[QVariant]._cuteOwning(address)
 
@@ -201,7 +203,9 @@ class QDeclarativeGeoJsonData(QObject):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN23QDeclarativeGeoJsonData11dumpGeoJSONERK5QListI8QVariant'
-        'ERK4QUrl', CuteMixin._valueOf(geoJson), CuteMixin._valueOf(url))
+        'ERK4QUrl',
+        CuteMixin._valueOf(geoJson), CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(QList[QVariant], QUrl)
@@ -229,7 +233,9 @@ class QDeclarativeGeoJsonData(QObject):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN23QDeclarativeGeoJsonData10writeDebugERK5QListI8QVariantE'
-        'RK4QUrl', CuteMixin._valueOf(geoJson), CuteMixin._valueOf(url))
+        'RK4QUrl',
+        CuteMixin._valueOf(geoJson), CuteMixin._valueOf(url),
+    )
 
   @staticmethod
   @overload(QList[QVariant])
@@ -259,7 +265,8 @@ class QDeclarativeGeoJsonData(QObject):
     return Rituals.callFrom(
         'QtLocation',
         'ritual_ZN23QDeclarativeGeoJsonData8toStringERK5QListI8QVariantE',
-        CuteMixin._valueOf(geoJson))
+        CuteMixin._valueOf(geoJson),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,7 +508,8 @@ class QDeclarativeGeoJsonData(QObject):
     #  QDeclarativeGeoJsonData::QDeclarativeGeoJsonData(QObject *parent)
     self._noteCreation(QDeclarativeGeoJsonData, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN23QDeclarativeGeoJsonDataC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

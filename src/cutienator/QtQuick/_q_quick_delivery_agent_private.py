@@ -341,7 +341,8 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
           QQuickDeliveryAgentPrivate.HoverItemState,
           lambda: Rituals.callFrom(
               'QtQuick',
-              'ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1Ev'))
+              'ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -371,7 +372,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
           lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1ERKS0'
-              '_', self._valueOf(other)))
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -434,7 +437,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate23notifyFocusChangesRecurEPP1'
-        '0QQuickItemiN2Qt11FocusReasonE', item[0], remaining, reason.value)
+        '0QQuickItemiN2Qt11FocusReasonE',
+        item[0], remaining, reason.value,
+    )
 
   @staticmethod
   @overload(QQuickItem)
@@ -470,7 +475,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate26currentOrItemDeliveryAgentE'
-        'PK10QQuickItem', CuteMixin._addressOf(item))
+        'PK10QQuickItem',
+        CuteMixin._addressOf(item),
+    )
     return QQuickDeliveryAgent._cuteAt(address)
 
   @staticmethod
@@ -497,7 +504,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate19translateTouchEventEP11QTou'
-        'chEvent', CuteMixin._addressOf(touchEvent))
+        'chEvent',
+        CuteMixin._addressOf(touchEvent),
+    )
 
   @staticmethod
   @overload(QPointerEvent, QPointF)
@@ -540,8 +549,10 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate17clonePointerEventEP13QPoint'
-        'erEventSt8optionalI7QPointFE', CuteMixin._addressOf(event),
-        None if transformedLocalPos is None else CuteMixin._valueOf(transformedLocalPos, 'QPointF'))
+        'erEventSt8optionalI7QPointFE',
+        CuteMixin._addressOf(event), None if transformedLocalPos is None else
+        CuteMixin._valueOf(transformedLocalPos, 'QPointF'),
+    )
     from ..QtGui import QPointerEvent
     return QPointerEvent._cuteAt(address)
 
@@ -578,8 +589,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate20localizePointerEventEP13QPo'
-        'interEventPK10QQuickItem', CuteMixin._addressOf(ev),
-        CuteMixin._addressOf(dest))
+        'interEventPK10QQuickItem',
+        CuteMixin._addressOf(ev), CuteMixin._addressOf(dest),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -604,7 +616,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate15anyPointGrabbedEPK13QPointe'
-        'rEvent', CuteMixin._addressOf(ev))
+        'rEvent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -629,7 +643,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate16allPointsGrabbedEPK13QPoint'
-        'erEvent', CuteMixin._addressOf(ev))
+        'erEvent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -653,7 +669,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate12isMouseEventEPK13QPointerEv'
-        'ent', CuteMixin._addressOf(ev))
+        'ent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -678,7 +696,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate19isMouseOrWheelEventEPK13QPo'
-        'interEvent', CuteMixin._addressOf(ev))
+        'interEvent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -702,7 +722,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate12isHoverEventEPK13QPointerEv'
-        'ent', CuteMixin._addressOf(ev))
+        'ent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -726,7 +748,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate12isTouchEventEPK13QPointerEv'
-        'ent', CuteMixin._addressOf(ev))
+        'ent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -751,7 +775,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate13isTabletEventEPK13QPointerE'
-        'vent', CuteMixin._addressOf(ev))
+        'vent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -777,7 +803,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate26isEventFromMouseOrTouchpadE'
-        'PK13QPointerEvent', CuteMixin._addressOf(ev))
+        'PK13QPointerEvent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(QPointerEvent)
@@ -801,7 +829,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate12isSynthMouseEPK13QPointerEv'
-        'ent', CuteMixin._addressOf(ev))
+        'ent',
+        CuteMixin._addressOf(ev),
+    )
 
   @staticmethod
   @overload(int)
@@ -825,7 +855,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate27isWithinDoubleClickInterval'
-        'Em', timeInterval)
+        'Em',
+        timeInterval,
+    )
 
   @staticmethod
   @overload(QPoint)
@@ -850,7 +882,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate25isWithinDoubleTapDistanceER'
-        'K6QPoint', CuteMixin._valueOf(distanceBetweenPresses))
+        'K6QPoint',
+        CuteMixin._valueOf(distanceBetweenPresses),
+    )
 
   @staticmethod
   @overload(QInputDevice)
@@ -875,7 +909,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate19isSinglePointDeviceEPK12QIn'
-        'putDevice', CuteMixin._addressOf(dev))
+        'putDevice',
+        CuteMixin._addressOf(dev),
+    )
 
   @staticmethod
   @overload(QInputDevice)
@@ -910,7 +946,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate11deviceExtraEPK12QInputDevic'
-        'e', CuteMixin._addressOf(device))
+        'e',
+        CuteMixin._addressOf(device),
+    )
     from . import QQuickPointingDeviceExtra
     return QQuickPointingDeviceExtra._cuteAt(address)
 
@@ -953,8 +991,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate17dragOverThresholdEdN2Qt4Axi'
-        'sEP11QMouseEventi', d, axis.value, CuteMixin._addressOf(event),
-        startDragThreshold)
+        'sEP11QMouseEventi',
+        d, axis.value, CuteMixin._addressOf(event), startDragThreshold,
+    )
 
   @staticmethod
   @overload(float, Qt.Axis, QEventPoint)
@@ -993,8 +1032,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate17dragOverThresholdEdN2Qt4Axi'
-        'sERK11QEventPointi', d, axis.value, CuteMixin._valueOf(tp),
-        startDragThreshold)
+        'sERK11QEventPointi',
+        d, axis.value, CuteMixin._valueOf(tp), startDragThreshold,
+    )
 
   @staticmethod
   @overload(QVector2D)
@@ -1017,7 +1057,9 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN26QQuickDeliveryAgentPrivate17dragOverThresholdE9QVector2'
-        'D', CuteMixin._valueOf(delta))
+        'D',
+        CuteMixin._valueOf(delta),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2030,7 +2072,8 @@ class QQuickDeliveryAgentPrivate(QObjectPrivate):
     #      *root)
     self._noteCreation(QQuickDeliveryAgentPrivate, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN26QQuickDeliveryAgentPrivateC1EP10QQuickItem',
-        self._addressOf(root)))
+        self._addressOf(root),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

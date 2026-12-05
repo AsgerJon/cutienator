@@ -223,7 +223,8 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::ParameterPack::ParameterPack()
     self._noteCreation(ParameterPack, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ParameterPackC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ParameterPackC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ParameterPack) -> None:
@@ -247,7 +248,8 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::ParameterPack &other)
     self._noteCreation(ParameterPack, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13ParameterPackC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

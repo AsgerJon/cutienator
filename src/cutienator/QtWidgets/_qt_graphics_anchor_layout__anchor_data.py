@@ -44,14 +44,14 @@ class AnchorData(QSimplexVariable):
   -----------
 
   Every function of Qt's QtGraphicsAnchorLayout::AnchorData that has a ritual
-  and that Python can call so far, 2 names in all: 'updateChildrenSizes',
-  'toString'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QtGraphicsAnchorLayout::AnchorData that Python can read are attributes, 18
-  in all: 'name', 'from_', 'to', 'minSize', 'prefSize', 'maxSize',
-  'minPrefSize', 'maxPrefSize', 'sizeAtMinimum', 'sizeAtPreferred',
-  'sizeAtMaximum', 'item', 'graphicsAnchor', 'type', 'isLayoutAnchor',
-  'isCenterAnchor', 'isVertical', 'dependency'; see the section 'NAMESPACE'.
+  and that Python can call so far, 1 name in all: 'updateChildrenSizes'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QtGraphicsAnchorLayout::AnchorData
+  that Python can read are attributes, 17 in all: 'from_', 'to', 'minSize',
+  'prefSize', 'maxSize', 'minPrefSize', 'maxPrefSize', 'sizeAtMinimum',
+  'sizeAtPreferred', 'sizeAtMaximum', 'item', 'graphicsAnchor', 'type',
+  'isLayoutAnchor', 'isCenterAnchor', 'isVertical', 'dependency'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +62,7 @@ class AnchorData(QSimplexVariable):
   What has no ritual
   ------------------
 
-  7 of the 10 functions Qt declares: 4 forbidden; 2 cannot be called and
+  6 of the 8 functions Qt declares: 4 forbidden; 1 cannot be called and
   cannot be called through the meta-object and cannot be copied; 1 leans on
   'QtGraphicsAnchorLayout.
 
@@ -78,8 +78,8 @@ class AnchorData(QSimplexVariable):
     is as in C++.
   - Python never removes the C++ QtGraphicsAnchorLayout::AnchorData.
   - Each name of Qt's QtGraphicsAnchorLayout::AnchorData that has no cute
-    function yet, '__init__', 'dump', 'refreshSizeHints', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'refreshSizeHints', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QtGraphicsAnchorLayout::AnchorData, each a
@@ -145,7 +145,6 @@ class AnchorData(QSimplexVariable):
   #  is read in place: what reading it gives stands for the member itself, so
   #  a change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
-  name = Field()
   from_ = Field()
   to = Field()
   minSize = Field()
@@ -169,17 +168,6 @@ class AnchorData(QSimplexVariable):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @name.GET
-  def _getName(self) -> str:
-    """
-    Reads Qt's data member 'QString
-    QtGraphicsAnchorLayout::AnchorData::name'.
-    """
-    #  reads the data member QString QtGraphicsAnchorLayout::AnchorData::name
-    return self.uglySide.call(
-        'ritual_get_22QtGraphicsAnchorLayout10AnchorData4name',
-    )
 
   @from_.GET
   def _getFrom_(self) -> Optional[QtGraphicsAnchorLayout.AnchorVertex]:
@@ -389,43 +377,9 @@ class AnchorData(QSimplexVariable):
         'ritual_get_22QtGraphicsAnchorLayout10AnchorData10dependency',
     )
 
-  def toString(self) -> str:
-    """
-    Calls Qt's 'QString QtGraphicsAnchorLayout::AnchorData::toString()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtgraphicsanchorlayout-anchordata.html#toString
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QtGraphicsAnchorLayout::AnchorData::toString() const
-    return self.uglySide.call(
-        'ritual_ZNK22QtGraphicsAnchorLayout10AnchorData8toStringEv',
-    )
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @name.SET
-  def _setName(self, value: str) -> None:
-    """
-    Writes Qt's data member 'QString
-    QtGraphicsAnchorLayout::AnchorData::name'. Anything but what the member
-    holds is refused with 'TypeException'.
-    """
-    if not isinstance(value, str):
-      raise TypeException('name', value, str)
-    #  writes the data member QString
-    #      QtGraphicsAnchorLayout::AnchorData::name
-    self.uglySide.call(
-        'ritual_set_22QtGraphicsAnchorLayout10AnchorData4name', value,
-    )
 
   @from_.SET
   def _setFrom_(self, value: QtGraphicsAnchorLayout.AnchorVertex) -> None:
@@ -761,27 +715,6 @@ class AnchorData(QSimplexVariable):
     self.uglySide.call(ritual)
 
   @staticmethod
-  def dump(*__, **_) -> Never:
-    """
-    Qt's 'void QtGraphicsAnchorLayout::AnchorData::dump(int indent)': cannot
-    be called and cannot be called through the meta-object and cannot be
-    copied: no header file has its code, Qt's source does not mark it or its
-    class for use from outside Qt or writes it 'inline' or nowhere, and it is
-    no signal, slot or invokable function giving back nothing, of a class
-    built on QObject, and Qt's source has no code for it that could be told
-    from the rest.
-    """
-    raise NotImplementedError(
-        "'QtGraphicsAnchorLayout.AnchorData.dump' has no cute function yet. "
-        "Qt's 'void QtGraphicsAnchorLayout::AnchorData::dump(int indent)': "
-        "cannot be called and cannot be called through the meta-object and "
-        "cannot be copied: no header file has its code, Qt's source does "
-        "not mark it or its class for use from outside Qt or writes it "
-        "'inline' or nowhere, and it is no signal, slot or invokable "
-        "function giving back nothing, of a class built on QObject, and "
-        "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
   def refreshSizeHints(*__, **_) -> Never:
     """
     Qt's 'void QtGraphicsAnchorLayout::AnchorData::refreshSizeHints(const
@@ -809,7 +742,7 @@ class AnchorData(QSimplexVariable):
 #  QtGraphicsAnchorLayout::AnchorData, which 'QSet[AnchorData]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QtGraphicsAnchorLayout::AnchorData.
-QSet.createKind(
+QSet.createSpecialization(
     AnchorData, 'address',
     make='ritual_qset_make_QtGraphicsAnchorLayout__AnchorData_ptr',
     add='ritual_qset_add_QtGraphicsAnchorLayout__AnchorData_ptr',
@@ -823,7 +756,7 @@ QSet.createKind(
 #  QtGraphicsAnchorLayout::AnchorData, which 'QList[AnchorData]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QtGraphicsAnchorLayout::AnchorData.
-QList.createKind(
+QList.createSpecialization(
     AnchorData, 'address',
     make='ritual_list_make_QtGraphicsAnchorLayout__AnchorData_ptr',
     add='ritual_list_add_QtGraphicsAnchorLayout__AnchorData_ptr',

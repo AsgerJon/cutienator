@@ -475,7 +475,8 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaWriteItem::QOpcUaWriteItem()
     self._noteCreation(QOpcUaWriteItem, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN15QOpcUaWriteItemC1Ev'))
+        'QtOpcUa', 'ritual_ZN15QOpcUaWriteItemC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOpcUaWriteItem) -> None:
@@ -495,8 +496,8 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaWriteItem::QOpcUaWriteItem(const QOpcUaWriteItem &other)
     self._noteCreation(QOpcUaWriteItem, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN15QOpcUaWriteItemC1ERKS_',
-        self._valueOf(other)))
+        'QtOpcUa', 'ritual_ZN15QOpcUaWriteItemC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str, QOpcUa.NodeAttribute, QVariant)
   @overload(str, QOpcUa.NodeAttribute, QVariant, QOpcUa.Types)
@@ -545,8 +546,10 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpcUaWriteItem, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN15QOpcUaWriteItemC1ERK7QStringN6QOpcUa13NodeAttributeERK8'
-        'QVariantNS3_5TypesES2_', nodeId, attribute.value,
-        self._valueOf(value), type.value, indexRange))
+        'QVariantNS3_5TypesES2_',
+        nodeId, attribute.value, self._valueOf(value), type.value,
+        indexRange,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -572,7 +575,7 @@ class QOpcUaWriteItem(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaWriteItem>': the list of QOpcUaWriteItem, which
 #  'QList[QOpcUaWriteItem]' gives. It is made here, so that there is one as
 #  soon as there can be a QOpcUaWriteItem.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaWriteItem, 'value',
     make='ritual_list_make_QOpcUaWriteItem',
     add='ritual_list_add_QOpcUaWriteItem',

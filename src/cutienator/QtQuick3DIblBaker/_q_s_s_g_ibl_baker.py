@@ -214,7 +214,8 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGIblBaker::QSSGIblBaker()
     self._noteCreation(QSSGIblBaker, lambda: Rituals.callFrom(
-        'QtQuick3DIblBaker', 'ritual_ZN12QSSGIblBakerC1Ev'))
+        'QtQuick3DIblBaker', 'ritual_ZN12QSSGIblBakerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGIblBaker) -> None:
@@ -234,7 +235,8 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
     #  QSSGIblBaker::QSSGIblBaker(const QSSGIblBaker &other)
     self._noteCreation(QSSGIblBaker, lambda: Rituals.callFrom(
         'QtQuick3DIblBaker', 'ritual_ZN12QSSGIblBakerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

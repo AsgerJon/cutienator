@@ -813,3 +813,84 @@ void ritual_set_20QCRhiColorGlyphCache12m_atlasImage(
     const QImage *value) {
   self->m_atlasImage = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  const GlyphData &QCRhiColorGlyphCache::ensureGlyph(const GlyphKey &key,
+//      QFontEngine *fe, QColor color, const QTransform &rasterTransform)
+extern "C" Q_DECL_EXPORT
+QCRhiColorGlyphCache::GlyphData *ritual_ZN20QCRhiColorGlyphCache11ensureGlyphERKNS_8GlyphKeyEP11QFontEngine6QColorRK10QTransform(
+    QCRhiColorGlyphCache *self,
+    const QCRhiColorGlyphCache::GlyphKey *key,
+    QFontEngine *fe,
+    const QColor *color,
+    const QTransform *rasterTransform) {
+  return new QCRhiColorGlyphCache::GlyphData(
+      self->ensureGlyph(
+          *key,
+          fe,
+          *color,
+          *rasterTransform));
+}
+
+//  reads the data member QSet<GlyphKey>
+//      QCRhiColorGlyphCache::m_referencedThisFrame
+extern "C" Q_DECL_EXPORT
+QSet<QCRhiColorGlyphCache::GlyphKey> *ritual_get_20QCRhiColorGlyphCache21m_referencedThisFrame(
+    QCRhiColorGlyphCache *self) {
+  return &self->m_referencedThisFrame;
+}
+
+//  writes the data member QSet<GlyphKey>
+//      QCRhiColorGlyphCache::m_referencedThisFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache21m_referencedThisFrame(
+    QCRhiColorGlyphCache *self,
+    const QSet<QCRhiColorGlyphCache::GlyphKey> *value) {
+  self->m_referencedThisFrame = *value;
+}
+
+//  reads the data member QSet<GlyphKey>
+//      QCRhiColorGlyphCache::m_referencedPrevFrame
+extern "C" Q_DECL_EXPORT
+QSet<QCRhiColorGlyphCache::GlyphKey> *ritual_get_20QCRhiColorGlyphCache21m_referencedPrevFrame(
+    QCRhiColorGlyphCache *self) {
+  return &self->m_referencedPrevFrame;
+}
+
+//  writes the data member QSet<GlyphKey>
+//      QCRhiColorGlyphCache::m_referencedPrevFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache21m_referencedPrevFrame(
+    QCRhiColorGlyphCache *self,
+    const QSet<QCRhiColorGlyphCache::GlyphKey> *value) {
+  self->m_referencedPrevFrame = *value;
+}
+
+//  reads the data member QSet<GlyphKey> QCRhiColorGlyphCache::m_unusedGlyphs
+extern "C" Q_DECL_EXPORT
+QSet<QCRhiColorGlyphCache::GlyphKey> *ritual_get_20QCRhiColorGlyphCache14m_unusedGlyphs(
+    QCRhiColorGlyphCache *self) {
+  return &self->m_unusedGlyphs;
+}
+
+//  writes the data member QSet<GlyphKey>
+//      QCRhiColorGlyphCache::m_unusedGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache14m_unusedGlyphs(
+    QCRhiColorGlyphCache *self,
+    const QSet<QCRhiColorGlyphCache::GlyphKey> *value) {
+  self->m_unusedGlyphs = *value;
+}
+
+//  reads the data member const GlyphData
+//      QCRhiColorGlyphCache::m_invalidGlyph
+extern "C" Q_DECL_EXPORT
+QCRhiColorGlyphCache::GlyphData *ritual_get_20QCRhiColorGlyphCache14m_invalidGlyph(
+    QCRhiColorGlyphCache *self) {
+  return new QCRhiColorGlyphCache::GlyphData(self->m_invalidGlyph);
+}

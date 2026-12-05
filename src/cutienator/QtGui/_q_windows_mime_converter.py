@@ -107,7 +107,8 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtGui',
         'ritual_ZN21QWindowsMimeConverter16registerMimeTypeERK7QString',
-        mimeType)
+        mimeType,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

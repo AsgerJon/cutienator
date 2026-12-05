@@ -29,6 +29,9 @@
     ],
     "ritual_set_29QQmlXmlListModelQueryRunnable5m_job": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN29QQmlXmlListModelQueryRunnable11readSubTreeERK7QStringR16QXmlStreamReaderR8QFlatMapIiS0_St4lessIiE5QListIiES8_IS0_EEPS8_ISt4pairIPvS0_EE": [
+      "nothing", "address", "text", "address", "address", "address"
     ]
   }
 }

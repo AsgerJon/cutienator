@@ -157,7 +157,8 @@ class QOpcUaGenericStructHandler(QObject):
     #      int n)
     return Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN26QOpcUaGenericStructHandler2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -563,7 +564,8 @@ class QOpcUaGenericStructHandler(QObject):
     self._noteCreation(QOpcUaGenericStructHandler, lambda: Rituals.callFrom(
         'QtOpcUa',
         'ritual_ZN26QOpcUaGenericStructHandlerC1EP12QOpcUaClientP7QObject',
-        self._addressOf(client), self._addressOf(parent, 'QObject')))
+        self._addressOf(client), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

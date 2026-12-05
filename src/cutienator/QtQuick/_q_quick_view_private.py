@@ -134,7 +134,8 @@ class QQuickViewPrivate(QQuickWindowPrivate):
     #  QQuickViewPrivate *QQuickViewPrivate::get(QQuickView *view)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickViewPrivate3getEP10QQuickView',
-        CuteMixin._addressOf(view))
+        CuteMixin._addressOf(view),
+    )
     return QQuickViewPrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,7 +429,8 @@ class QQuickViewPrivate(QQuickWindowPrivate):
     """
     #  QQuickViewPrivate::QQuickViewPrivate()
     self._noteCreation(QQuickViewPrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN17QQuickViewPrivateC1Ev'))
+        'QtQuick', 'ritual_ZN17QQuickViewPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

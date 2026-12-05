@@ -203,7 +203,8 @@ class QTextObjectPrivate(QObjectPrivate):
     #  QTextObjectPrivate::QTextObjectPrivate(QTextDocument *doc)
     self._noteCreation(QTextObjectPrivate, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QTextObjectPrivateC1EP13QTextDocument',
-        self._addressOf(doc)))
+        self._addressOf(doc),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -78,3 +78,14 @@ extern "C" Q_DECL_EXPORT
 QQuickStylePlugin::ObserverDeleter *ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev() {
   return new QQuickStylePlugin::ObserverDeleter();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickStylePlugin::ObserverDeleter::~ObserverDeleter()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN17QQuickStylePlugin15ObserverDeleterD1Ev(
+    QQuickStylePlugin::ObserverDeleter *self) {
+  delete self;
+}

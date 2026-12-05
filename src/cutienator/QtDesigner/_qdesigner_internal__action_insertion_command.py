@@ -292,8 +292,9 @@ class ActionInsertionCommand(qdesigner_internal.QDesignerFormWindowCommand):
     self._noteCreation(ActionInsertionCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal22ActionInsertionCommandC1ERK7QString'
-        'P28QDesignerFormWindowInterface', text,
-        self._addressOf(formWindow)))
+        'P28QDesignerFormWindowInterface',
+        text, self._addressOf(formWindow),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

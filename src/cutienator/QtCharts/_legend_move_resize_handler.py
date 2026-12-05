@@ -394,7 +394,8 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
     #  LegendMoveResizeHandler::LegendMoveResizeHandler(QLegend *legend)
     self._noteCreation(LegendMoveResizeHandler, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN23LegendMoveResizeHandlerC1EP7QLegend',
-        self._addressOf(legend)))
+        self._addressOf(legend),
+    ))
 
   @overload(THIS)
   def __init__(self, other: LegendMoveResizeHandler) -> None:
@@ -417,7 +418,8 @@ class LegendMoveResizeHandler(CuteMixin, metaclass=MetaCute):
     #      LegendMoveResizeHandler &other)
     self._noteCreation(LegendMoveResizeHandler, lambda: Rituals.callFrom(
         'QtCharts', 'ritual_ZN23LegendMoveResizeHandlerC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

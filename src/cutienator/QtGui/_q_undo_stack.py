@@ -126,8 +126,9 @@ class QUndoStack(QObject):
     """
     #  QString QUndoStack::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QUndoStack2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN10QUndoStack2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -505,7 +506,8 @@ class QUndoStack(QObject):
     #  QUndoStack::QUndoStack(QObject *parent)
     self._noteCreation(QUndoStack, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QUndoStackC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,7 +732,7 @@ class QUndoStack(QObject):
 #  Qt's 'QList<QUndoStack *>': the list of QUndoStack, which
 #  'QList[QUndoStack]' gives. It is made here, so that there is one as soon
 #  as there can be a QUndoStack.
-QList.createKind(
+QList.createSpecialization(
     QUndoStack, 'address',
     make='ritual_list_make_QUndoStack_ptr',
     add='ritual_list_add_QUndoStack_ptr',

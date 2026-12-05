@@ -761,7 +761,8 @@ class QCState(CuteMixin, metaclass=MetaCute):
     """
     #  QCState::QCState()
     self._noteCreation(QCState, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN7QCStateC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN7QCStateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCState) -> None:
@@ -780,7 +781,8 @@ class QCState(CuteMixin, metaclass=MetaCute):
     """
     #  QCState::QCState(const QCState &other)
     self._noteCreation(QCState, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN7QCStateC1ERKS_', self._valueOf(other)))
+        'QtCanvasPainter', 'ritual_ZN7QCStateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -805,7 +807,7 @@ class QCState(CuteMixin, metaclass=MetaCute):
 
 #  Qt's 'QList<QCState>': the list of QCState, which 'QList[QCState]' gives.
 #  It is made here, so that there is one as soon as there can be a QCState.
-QList.createKind(
+QList.createSpecialization(
     QCState, 'value',
     make='ritual_list_make_QCState',
     add='ritual_list_add_QCState',

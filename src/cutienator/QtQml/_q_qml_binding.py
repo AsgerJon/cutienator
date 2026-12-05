@@ -181,9 +181,10 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN11QQmlBinding6createEPK16QQmlPropertyDataRK16QQmlScriptSt'
-        'ringP7QObjectP11QQmlContext', CuteMixin._addressOf(property),
-        CuteMixin._valueOf(script), CuteMixin._addressOf(obj, 'QObject'),
-        CuteMixin._addressOf(ctxt))
+        'ringP7QObjectP11QQmlContext',
+        CuteMixin._addressOf(property), CuteMixin._valueOf(script),
+        CuteMixin._addressOf(obj, 'QObject'), CuteMixin._addressOf(ctxt),
+    )
     return QQmlBinding._cuteAt(address)
 
   @staticmethod
@@ -215,7 +216,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     #  QQmlBinding *QQmlBinding::newBinding(const QQmlPropertyData *property)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlBinding10newBindingEPK16QQmlPropertyData',
-        CuteMixin._addressOf(property))
+        CuteMixin._addressOf(property),
+    )
     return QQmlBinding._cuteAt(address)
 
   @staticmethod
@@ -244,7 +246,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     #  QQmlBinding *QQmlBinding::newBinding(QMetaType propertyType)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN11QQmlBinding10newBindingE9QMetaType',
-        CuteMixin._valueOf(propertyType))
+        CuteMixin._valueOf(propertyType),
+    )
     return QQmlBinding._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -595,7 +598,8 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
     """
     #  QQmlBinding::QQmlBinding()
     self._noteCreation(QQmlBinding, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN11QQmlBindingC1Ev'))
+        'QtQml', 'ritual_ZN11QQmlBindingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

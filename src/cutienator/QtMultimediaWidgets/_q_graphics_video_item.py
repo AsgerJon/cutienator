@@ -144,7 +144,8 @@ class QGraphicsVideoItem(QGraphicsObject):
     #  QString QGraphicsVideoItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtMultimediaWidgets', 'ritual_ZN18QGraphicsVideoItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,7 +439,8 @@ class QGraphicsVideoItem(QGraphicsObject):
     self._noteCreation(QGraphicsVideoItem, lambda: Rituals.callFrom(
         'QtMultimediaWidgets',
         'ritual_ZN18QGraphicsVideoItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

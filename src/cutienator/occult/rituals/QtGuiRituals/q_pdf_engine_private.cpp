@@ -1069,3 +1069,64 @@ void ritual_set_17QPdfEnginePrivate19xmpDocumentMetadata(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtGui/6.12.0/QtGui/private/qfontsubset_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if !defined(QT_NO_PDF)
+
+//  reads the data member QHash<QFontEngine::FaceId, QFontSubset *>
+//      QPdfEnginePrivate::fonts
+extern "C" Q_DECL_EXPORT
+QHash<QFontEngine::FaceId, QFontSubset *> *ritual_get_17QPdfEnginePrivate5fonts(
+    QPdfEnginePrivate *self) {
+  return &self->fonts;
+}
+
+//  writes the data member QHash<QFontEngine::FaceId, QFontSubset *>
+//      QPdfEnginePrivate::fonts
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate5fonts(
+    QPdfEnginePrivate *self,
+    const QHash<QFontEngine::FaceId, QFontSubset *> *value) {
+  self->fonts = *value;
+}
+
+//  reads the data member QList<DestInfo> QPdfEnginePrivate::destCache
+extern "C" Q_DECL_EXPORT
+QList<QPdfEnginePrivate::DestInfo> *ritual_get_17QPdfEnginePrivate9destCache(
+    QPdfEnginePrivate *self) {
+  return &self->destCache;
+}
+
+//  writes the data member QList<DestInfo> QPdfEnginePrivate::destCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate9destCache(
+    QPdfEnginePrivate *self,
+    const QList<QPdfEnginePrivate::DestInfo> *value) {
+  self->destCache = *value;
+}
+
+//  reads the data member QList<AttachmentInfo> QPdfEnginePrivate::fileCache
+extern "C" Q_DECL_EXPORT
+QList<QPdfEnginePrivate::AttachmentInfo> *ritual_get_17QPdfEnginePrivate9fileCache(
+    QPdfEnginePrivate *self) {
+  return &self->fileCache;
+}
+
+//  writes the data member QList<AttachmentInfo> QPdfEnginePrivate::fileCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPdfEnginePrivate9fileCache(
+    QPdfEnginePrivate *self,
+    const QList<QPdfEnginePrivate::AttachmentInfo> *value) {
+  self->fileCache = *value;
+}
+
+#endif  // !defined(QT_NO_PDF)

@@ -621,7 +621,8 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::RayCasting::QRay3D::QRay3D()
     self._noteCreation(QRay3D, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1Ev',
+    ))
 
   @overload(QVector3D)
   @overload(QVector3D, QVector3D)
@@ -663,7 +664,8 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRay3D, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERK9QVector3DS4_f',
-        self._valueOf(origin), self._valueOf(direction), distance))
+        self._valueOf(origin), self._valueOf(direction), distance,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRay3D) -> None:
@@ -687,7 +689,8 @@ class QRay3D(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::RayCasting::QRay3D &other)
     self._noteCreation(QRay3D, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender10RayCasting6QRay3DC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

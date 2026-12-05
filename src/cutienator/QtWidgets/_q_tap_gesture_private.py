@@ -154,7 +154,8 @@ class QTapGesturePrivate(QGesturePrivate):
     """
     #  QTapGesturePrivate::QTapGesturePrivate()
     self._noteCreation(QTapGesturePrivate, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN18QTapGesturePrivateC1Ev'))
+        'QtWidgets', 'ritual_ZN18QTapGesturePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

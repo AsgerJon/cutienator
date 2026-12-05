@@ -131,6 +131,9 @@
     "ritual_get_17QHttpServerParser10bodyBuffer": ["address", "address"],
     "ritual_set_17QHttpServerParser10bodyBuffer": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17QHttpServerParser5parseEP12QHttp2Stream": [
+      "bool", "address", "address"
     ]
   }
 }

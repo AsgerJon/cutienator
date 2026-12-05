@@ -108,7 +108,8 @@ class QQuickImageBasePrivate(QQuickImplicitSizeItemPrivate):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickImageBasePrivate3getEP15QQuickImageBase',
-        CuteMixin._addressOf(image))
+        CuteMixin._addressOf(image),
+    )
     return QQuickImageBasePrivate._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -733,7 +734,8 @@ class QQuickImageBasePrivate(QQuickImplicitSizeItemPrivate):
     """
     #  QQuickImageBasePrivate::QQuickImageBasePrivate()
     self._noteCreation(QQuickImageBasePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN22QQuickImageBasePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN22QQuickImageBasePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

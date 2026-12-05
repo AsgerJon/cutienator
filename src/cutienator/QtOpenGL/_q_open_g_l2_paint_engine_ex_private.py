@@ -185,7 +185,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN28QOpenGL2PaintEngineExPrivate22shaderManagerForEngineEP2'
-        '1QOpenGL2PaintEngineEx', CuteMixin._addressOf(engine))
+        '1QOpenGL2PaintEngineEx',
+        CuteMixin._addressOf(engine),
+    )
     from . import QOpenGLEngineShaderManager
     return QOpenGLEngineShaderManager._cuteAt(address)
 
@@ -222,7 +224,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     address = Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN28QOpenGL2PaintEngineExPrivate7getDataEP21QOpenGL2PaintEn'
-        'gineEx', CuteMixin._addressOf(engine))
+        'gineEx',
+        CuteMixin._addressOf(engine),
+    )
     return QOpenGL2PaintEngineExPrivate._cuteAt(address)
 
   @staticmethod
@@ -260,7 +264,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN28QOpenGL2PaintEngineExPrivate17cleanupVectorPathEP14QPai'
-        'ntEngineExPv', CuteMixin._addressOf(engine), data[0])
+        'ntEngineExPv',
+        CuteMixin._addressOf(engine), data[0],
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1446,8 +1452,10 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     self._noteCreation(
         QOpenGL2PaintEngineExPrivate, lambda: Rituals.callFrom(
             'QtOpenGL',
-            'ritual_ZN28QOpenGL2PaintEngineExPrivateC1EP21QOpenGL2PaintEngin'
-            'eEx', self._addressOf(q_ptr)))
+            'ritual_ZN28QOpenGL2PaintEngineExPrivateC1EP21QOpenGL2PaintEngi'
+            'neEx',
+            self._addressOf(q_ptr),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

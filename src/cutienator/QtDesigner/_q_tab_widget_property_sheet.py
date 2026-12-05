@@ -362,7 +362,8 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
       self._noteCreation(
           QTabWidgetPropertySheet.PageData, lambda: Rituals.callFrom(
               'QtDesigner',
-              'ritual_ZN23QTabWidgetPropertySheet8PageDataC1Ev'))
+              'ritual_ZN23QTabWidgetPropertySheet8PageDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QTabWidgetPropertySheet.PageData) -> None:
@@ -388,7 +389,8 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
           QTabWidgetPropertySheet.PageData, lambda: Rituals.callFrom(
               'QtDesigner',
               'ritual_ZN23QTabWidgetPropertySheet8PageDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -435,7 +437,8 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN23QTabWidgetPropertySheet13checkPropertyERK7QString',
-        propertyName)
+        propertyName,
+    )
 
   @staticmethod
   @overload(str)
@@ -467,7 +470,9 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
     return QTabWidgetPropertySheet.TabWidgetProperty(Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN23QTabWidgetPropertySheet25tabWidgetPropertyFromNameERK7Q'
-        'String', name))
+        'String',
+        name,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,7 +657,8 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
     self._noteCreation(QTabWidgetPropertySheet, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN23QTabWidgetPropertySheetC1EP10QTabWidgetP7QObject',
-        self._addressOf(object), self._addressOf(parent, 'QObject')))
+        self._addressOf(object), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

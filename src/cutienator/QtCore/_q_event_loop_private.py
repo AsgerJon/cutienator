@@ -234,7 +234,8 @@ class QEventLoopPrivate(QObjectPrivate):
     """
     #  QEventLoopPrivate::QEventLoopPrivate()
     self._noteCreation(QEventLoopPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QEventLoopPrivateC1Ev'))
+        'QtCore', 'ritual_ZN17QEventLoopPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -358,7 +358,8 @@ class QSGCurveFillMaterial(QSGMaterial):
     #  QSGCurveFillMaterial::QSGCurveFillMaterial(QSGCurveFillNode *node)
     self._noteCreation(QSGCurveFillMaterial, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN20QSGCurveFillMaterialC1EP16QSGCurveFillNode',
-        self._addressOf(node)))
+        self._addressOf(node),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

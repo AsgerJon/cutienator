@@ -292,6 +292,15 @@
     ],
     "ritual_ZN28QOpenGL2PaintEngineExPrivate19updateBrushUniformsEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate15uploadIndexDataEPKvjj": [
+      "bool", "address", "address", "unsigned int", "unsigned int"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate8locationEN26QOpenGLEngineShaderManager7UniformE": [
+      "unsigned int", "address", "address"
+    ],
+    "ritual_ZN28QOpenGL2PaintEngineExPrivate17cleanupVectorPathEP14QPaintEngineExPv": [
+      "nothing", "address", "address"
     ]
   }
 }

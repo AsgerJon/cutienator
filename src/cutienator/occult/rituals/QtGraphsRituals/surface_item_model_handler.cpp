@@ -773,3 +773,30 @@ void ritual_set_23SurfaceItemModelHandler17m_haveZPosPattern(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  reads the data member QSurfaceDataArray
+//      SurfaceItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+QList<QList<QSurfaceDataItem>> *ritual_get_23SurfaceItemModelHandler12m_proxyArray(
+    SurfaceItemModelHandler *self) {
+  return &self->m_proxyArray;
+}
+
+//  writes the data member QSurfaceDataArray
+//      SurfaceItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SurfaceItemModelHandler12m_proxyArray(
+    SurfaceItemModelHandler *self,
+    const QList<QList<QSurfaceDataItem>> *value) {
+  self->m_proxyArray = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

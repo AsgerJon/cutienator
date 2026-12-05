@@ -145,7 +145,9 @@ class StyleSheetPropertyEditorDialog(qdesigner_internal.StyleSheetEditorDialog):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal30StyleSheetPropertyEditorDialog2trEP'
-        'KcS2_i', CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        'KcS2_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,10 +328,11 @@ class StyleSheetPropertyEditorDialog(qdesigner_internal.StyleSheetEditorDialog):
     self._noteCreation(
         StyleSheetPropertyEditorDialog, lambda: Rituals.callFrom(
             'QtDesigner',
-            'ritual_ZN18qdesigner_internal30StyleSheetPropertyEditorDialogC1'
-            'EP7' 'QWidgetP28QDesignerFormWindowInterfaceS2_',
+            'ritual_ZN18qdesigner_internal30StyleSheetPropertyEditorDialogC'
+            '1EP7QWidgetP28QDesignerFormWindowInterfaceS2_',
             self._addressOf(parent), self._addressOf(fw),
-            self._addressOf(widget)))
+            self._addressOf(widget),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

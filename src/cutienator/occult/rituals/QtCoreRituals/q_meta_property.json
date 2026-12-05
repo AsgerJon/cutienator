@@ -93,6 +93,8 @@
     "ritual_get_13QMetaProperty4mobj": ["address", "address"],
     "ritual_set_13QMetaProperty4mobj": ["nothing", "address", "address"],
     "ritual_get_13QMetaProperty5menum": ["address", "address"],
-    "ritual_set_13QMetaProperty5menum": ["nothing", "address", "address"]
+    "ritual_set_13QMetaProperty5menum": ["nothing", "address", "address"],
+    "ritual_get_13QMetaProperty4data": ["address", "address"],
+    "ritual_set_13QMetaProperty4data": ["nothing", "address", "address"]
   }
 }

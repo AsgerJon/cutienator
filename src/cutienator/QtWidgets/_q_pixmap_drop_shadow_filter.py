@@ -138,7 +138,8 @@ class QPixmapDropShadowFilter(QPixmapFilter):
     #      n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QPixmapDropShadowFilter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,7 +400,8 @@ class QPixmapDropShadowFilter(QPixmapFilter):
     #  QPixmapDropShadowFilter::QPixmapDropShadowFilter(QObject *parent)
     self._noteCreation(QPixmapDropShadowFilter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN23QPixmapDropShadowFilterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

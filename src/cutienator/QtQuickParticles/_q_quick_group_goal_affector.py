@@ -133,7 +133,8 @@ class QQuickGroupGoalAffector(QQuickParticleAffector):
     #      n)
     return Rituals.callFrom(
         'QtQuickParticles', 'ritual_ZN23QQuickGroupGoalAffector2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +333,8 @@ class QQuickGroupGoalAffector(QQuickParticleAffector):
     self._noteCreation(QQuickGroupGoalAffector, lambda: Rituals.callFrom(
         'QtQuickParticles',
         'ritual_ZN23QQuickGroupGoalAffectorC1EP10QQuickItem',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

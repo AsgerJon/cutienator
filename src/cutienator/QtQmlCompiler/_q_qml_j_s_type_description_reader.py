@@ -21,8 +21,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from ..QtQml import QQmlJS
+from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,15 +51,15 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSTypeDescriptionReader that has a ritual and
-  that Python can call so far, 20 names in all: 'tr', '__call__',
+  that Python can call so far, 21 names in all: 'tr', '__call__',
   'errorMessage', 'warningMessage', 'readDocument', 'readModule',
   'readDependencies', 'readComponent', 'readParameter', 'readStringBinding',
   'readBoolBinding', 'readNumericBinding', 'readNumericVersionBinding',
-  'readIntBinding', 'checkMetaObjectRevisions', 'readStringList',
-  'readEnumValues', 'addError', 'addWarning', 'getArray'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlJSTypeDescriptionReader that Python can read are attributes, 8 in all:
-  'm_fileName', 'm_source', 'm_errorMessage', 'm_warningMessage',
+  'readIntBinding', 'readExports', 'checkMetaObjectRevisions',
+  'readStringList', 'readEnumValues', 'addError', 'addWarning', 'getArray'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQmlJSTypeDescriptionReader that Python can read are attributes, 8 in
+  all: 'm_fileName', 'm_source', 'm_errorMessage', 'm_warningMessage',
   'm_objects', 'm_dependencies', 'm_currentCtorIndex',
   'm_currentMethodIndex'; see the section 'NAMESPACE'.
 
@@ -76,9 +77,6 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     QQmlJSTypeDescriptionReader::readEnum(QQmlJS::AST::UiObjectDefinition
     *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
     has no cute class yet.
-  - Qt's 'QList<QQmlJSScope::Export>
-    QQmlJSTypeDescriptionReader::readExports(QQmlJS::AST::UiScriptBinding
-    *ast)': gives a type Python has no way to take yet.
   - Qt's 'void
     QQmlJSTypeDescriptionReader::readAliases(QQmlJS::AST::UiScriptBinding
     *ast, const QQmlJSScope::Ptr &scope)': names 'QQmlJSScope::Ptr', which
@@ -117,7 +115,7 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJSTypeDescriptionReader.
   - Each name of Qt's QQmlJSTypeDescriptionReader that has no cute function
-    yet, 'readAliases', 'readDeferredNames', 'readEnum', 'readExports',
+    yet, 'readAliases', 'readDeferredNames', 'readEnum',
     'readImmediateNames', 'readInterfaces', 'readProperty',
     'readSignalOrMethod', holds a function that raises 'NotImplementedError',
     and its docstring says why.
@@ -174,7 +172,8 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN27QQmlJSTypeDescriptionReader2trEPKcS1_i',
         CuteMixin._bytesOf(sourceText), CuteMixin._bytesOf(disambiguation),
-        n)
+        n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -503,8 +502,9 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
     #      fileName, QString data)
     self._noteCreation(QQmlJSTypeDescriptionReader, lambda: Rituals.callFrom(
         'QtQmlCompiler',
-        'ritual_ZN27QQmlJSTypeDescriptionReaderC1E7QStringS0_', fileName,
-        data))
+        'ritual_ZN27QQmlJSTypeDescriptionReaderC1E7QStringS0_',
+        fileName, data,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -826,6 +826,43 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
         self._addressOf(ast),
     )
 
+  @overload(WAIT['QQmlJS.AST.UiScriptBinding'])
+  @overload(NoneType)
+  def readExports(
+      self,
+      ast: Optional[QQmlJS.AST.UiScriptBinding],
+  ) -> QList[QQmlJS.Export]:
+    """
+    Calls Qt's 'QList<QQmlJSScope::Export>
+    QQmlJSTypeDescriptionReader::readExports(QQmlJS::AST::UiScriptBinding
+    *ast)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljstypedescriptionreader.html#readExports
+
+    Parameters
+    ----------
+
+    ast : Optional[QQmlJS.AST.UiScriptBinding]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QQmlJS.Export]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlJSScope::Export>
+    #      QQmlJSTypeDescriptionReader::readExports(QQmlJS::AST::
+    #      UiScriptBinding *ast)
+    address = self.uglySide.call(
+        'ritual_ZN27QQmlJSTypeDescriptionReader11readExportsEPN6QQmlJS3AST1'
+        '5UiScriptBindingE',
+        self._addressOf(ast),
+    )
+    return QList[QQmlJS.Export]._cuteOwning(address)
+
   @overload(WAIT['QQmlJS.AST.UiScriptBinding'], int)
   @overload(WAIT['QQmlJS.AST.UiScriptBinding'], NoneType)
   @overload(NoneType, int)
@@ -1070,19 +1107,6 @@ class QQmlJSTypeDescriptionReader(CuteMixin, metaclass=MetaCute):
         "QQmlJSTypeDescriptionReader::readEnum(QQmlJS::AST::UiObjectDefiniti"
         "on *ast, const QQmlJSScope::Ptr &scope)': names "
         "'QQmlJSScope::Ptr', which has no cute class yet.")
-
-  @staticmethod
-  def readExports(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlJSScope::Export>
-    QQmlJSTypeDescriptionReader::readExports(QQmlJS::AST::UiScriptBinding
-    *ast)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSTypeDescriptionReader.readExports' has no cute function "
-        "yet. Qt's 'QList<QQmlJSScope::Export> "
-        "QQmlJSTypeDescriptionReader::readExports(QQmlJS::AST::UiScriptBindi"
-        "ng *ast)': gives a type Python has no way to take yet.")
 
   @staticmethod
   def readImmediateNames(*__, **_) -> Never:

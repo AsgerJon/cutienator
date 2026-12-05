@@ -597,3 +597,23 @@ void ritual_set_31QAbstractItemModelSourceAdapter16m_availableRoles(
     const QList<int> *value) {
   self->m_availableRoles = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QtPrivate::IndexValuePair>
+//      QAbstractItemModelSourceAdapter::fetchTree(const QModelIndex &parent,
+//      size_t &size, const QList<int> &roles)
+extern "C" Q_DECL_EXPORT
+QList<QtPrivate::IndexValuePair> *ritual_ZN31QAbstractItemModelSourceAdapter9fetchTreeERK11QModelIndexRmRK5QListIiE(
+    QAbstractItemModelSourceAdapter *self,
+    const QModelIndex *parent,
+    size_t *size,
+    const QList<int> *roles) {
+  return new QList<QtPrivate::IndexValuePair>(
+      self->fetchTree(
+          *parent,
+          *size,
+          *roles));
+}

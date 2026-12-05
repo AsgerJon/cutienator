@@ -261,3 +261,74 @@ quint128 *ritual_ZNK14QBluetoothUuid9toUInt128EN8QSysInfo6EndianE(
   return new quint128(self->toUInt128(order));
 }
 #endif  // defined(Q_QDOC) || !defined(QT_SUPPORTS_INT128)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: QMultiHash<QBluetoothUuid,
+//      QByteArray>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QBluetoothUuid, QByteArray> *ritual_map_make_QMultiHash_QBluetoothUuid_QByteArray() {
+  return new QMultiHash<QBluetoothUuid, QByteArray>();
+}
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: insert(const Key &key, const T
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QBluetoothUuid_QByteArray(
+    QMultiHash<QBluetoothUuid, QByteArray> *self,
+    const QBluetoothUuid *key,
+    const QByteArray *value) {
+  self->insert(*key, *value);
+}
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QBluetoothUuid_QByteArray(
+    const QMultiHash<QBluetoothUuid, QByteArray> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: the key at a place
+extern "C" Q_DECL_EXPORT
+QBluetoothUuid *ritual_map_key_QMultiHash_QBluetoothUuid_QByteArray(
+    const QMultiHash<QBluetoothUuid, QByteArray> *self,
+    long long index) {
+  return new QBluetoothUuid(*std::next(self->keyBegin(), index));
+}
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: the value at a place
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_value_QMultiHash_QBluetoothUuid_QByteArray(
+    const QMultiHash<QBluetoothUuid, QByteArray> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->constBegin(), index));
+}
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QBluetoothUuid_QByteArray(
+    const QMultiHash<QBluetoothUuid, QByteArray> *self,
+    const QBluetoothUuid *key) {
+  return self->contains(*key);
+}
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_map_get_QMultiHash_QBluetoothUuid_QByteArray(
+    const QMultiHash<QBluetoothUuid, QByteArray> *self,
+    const QBluetoothUuid *key) {
+  return new QByteArray(self->value(*key));
+}
+
+//  QMultiHash<QBluetoothUuid, QByteArray>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QBluetoothUuid_QByteArray(
+    QMultiHash<QBluetoothUuid, QByteArray> *self) {
+  delete self;
+}

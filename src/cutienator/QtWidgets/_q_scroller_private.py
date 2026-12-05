@@ -457,7 +457,8 @@ class QScrollerPrivate(QObject):
       #  QScrollerPrivate::ScrollSegment::ScrollSegment()
       self._noteCreation(
           QScrollerPrivate.ScrollSegment, lambda: Rituals.callFrom(
-              'QtWidgets', 'ritual_ZN16QScrollerPrivate13ScrollSegmentC1Ev'))
+              'QtWidgets', 'ritual_ZN16QScrollerPrivate13ScrollSegmentC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QScrollerPrivate.ScrollSegment) -> None:
@@ -483,7 +484,8 @@ class QScrollerPrivate(QObject):
           QScrollerPrivate.ScrollSegment, lambda: Rituals.callFrom(
               'QtWidgets',
               'ritual_ZN16QScrollerPrivate13ScrollSegmentC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,7 +536,8 @@ class QScrollerPrivate(QObject):
     chars = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QScrollerPrivate9stateNameEN9QScroller5StateE',
-        state.value)
+        state.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   @staticmethod
@@ -562,7 +565,8 @@ class QScrollerPrivate(QObject):
     chars = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN16QScrollerPrivate9inputNameEN9QScroller5InputE',
-        input.value)
+        input.value,
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

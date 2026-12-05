@@ -47,6 +47,7 @@
     "ritual_qset_at_QCRhiColorGlyphCache__GlyphKey": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QCRhiColorGlyphCache__GlyphKey": ["nothing", "address"]
+    "ritual_qset_drop_QCRhiColorGlyphCache__GlyphKey": ["nothing", "address"],
+    "ritual_ZN20QCRhiColorGlyphCache8GlyphKeyD1Ev": ["nothing", "address"]
   }
 }

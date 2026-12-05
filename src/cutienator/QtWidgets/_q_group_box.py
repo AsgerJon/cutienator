@@ -133,8 +133,9 @@ class QGroupBox(QWidget):
     """
     #  QString QGroupBox::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QGroupBox2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QGroupBox2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,7 +392,8 @@ class QGroupBox(QWidget):
     #  QGroupBox::QGroupBox(QWidget *parent)
     self._noteCreation(QGroupBox, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QGroupBoxC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(str)
   @overload(str, QWidget)
@@ -415,8 +417,9 @@ class QGroupBox(QWidget):
     """
     #  QGroupBox::QGroupBox(const QString &title, QWidget *parent)
     self._noteCreation(QGroupBox, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QGroupBoxC1ERK7QStringP7QWidget', title,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN9QGroupBoxC1ERK7QStringP7QWidget',
+        title, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

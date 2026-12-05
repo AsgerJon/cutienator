@@ -231,7 +231,8 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     #  QString QQuick3DTexture::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN15QQuick3DTexture2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2050,7 +2051,8 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     #  QQuick3DTexture::QQuick3DTexture(QQuick3DObject *parent)
     self._noteCreation(QQuick3DTexture, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN15QQuick3DTextureC1EP14QQuick3DObject',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuick3DObjectPrivate)
   @overload(QQuick3DObjectPrivate, QQuick3DObject)
@@ -2084,7 +2086,9 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     self._noteCreation(QQuick3DTexture, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN15QQuick3DTextureC1ER21QQuick3DObjectPrivateP14QQuick3DOb'
-        'ject', self._addressOf(dd), self._addressOf(parent)))
+        'ject',
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2602,7 +2606,7 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
 #  Qt's 'QList<QQuick3DTexture *>': the list of QQuick3DTexture, which
 #  'QList[QQuick3DTexture]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuick3DTexture.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DTexture, 'address',
     make='ritual_list_make_QQuick3DTexture_ptr',
     add='ritual_list_add_QQuick3DTexture_ptr',

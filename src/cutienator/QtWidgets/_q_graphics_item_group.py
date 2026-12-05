@@ -222,7 +222,8 @@ class QGraphicsItemGroup(QGraphicsItem):
     #  QGraphicsItemGroup::QGraphicsItemGroup(QGraphicsItem *parent)
     self._noteCreation(QGraphicsItemGroup, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN18QGraphicsItemGroupC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

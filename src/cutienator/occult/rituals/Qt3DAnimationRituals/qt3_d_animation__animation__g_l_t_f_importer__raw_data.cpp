@@ -46,3 +46,14 @@ void ritual_set_13Qt3DAnimation9Animation12GLTFImporter7RawData10byteLength(
     quint64 value) {
   self->byteLength = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DAnimation::Animation::GLTFImporter::RawData::~RawData()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7RawDataD1Ev(
+    Qt3DAnimation::Animation::GLTFImporter::RawData *self) {
+  delete self;
+}

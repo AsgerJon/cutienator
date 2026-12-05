@@ -186,7 +186,8 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
     """
     #  qoutputrange::qoutputrange()
     self._noteCreation(qoutputrange, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN12qoutputrangeC1Ev'))
+        'QtSensors', 'ritual_ZN12qoutputrangeC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: qoutputrange) -> None:
@@ -205,7 +206,8 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
     """
     #  qoutputrange::qoutputrange(const qoutputrange &other)
     self._noteCreation(qoutputrange, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN12qoutputrangeC1ERKS_', self._valueOf(other)))
+        'QtSensors', 'ritual_ZN12qoutputrangeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +233,7 @@ class qoutputrange(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<qoutputrange>': the list of qoutputrange, which
 #  'QList[qoutputrange]' gives. It is made here, so that there is one as soon
 #  as there can be a qoutputrange. Qt has a name of its own for it.
-qoutputrangelist = QList.createKind(
+qoutputrangelist = QList.createSpecialization(
     qoutputrange, 'value',
     name='qoutputrangelist',
     make='ritual_list_make_qoutputrange',

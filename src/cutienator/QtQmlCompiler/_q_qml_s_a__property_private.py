@@ -116,7 +116,8 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivate8propertyERKNS_8PropertyE',
-        CuteMixin._valueOf(property))
+        CuteMixin._valueOf(property),
+    )
     from . import QQmlJSMetaProperty
     return QQmlJSMetaProperty._cuteOwning(address)
 
@@ -149,7 +150,9 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivate14createPropertyERK18QQmlJSMetaPr'
-        'operty', CuteMixin._valueOf(property))
+        'operty',
+        CuteMixin._valueOf(property),
+    )
     return QQmlSA.Property._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,7 +353,8 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertyPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivateC1EPNS_8PropertyE',
-        self._addressOf(iface)))
+        self._addressOf(iface),
+    ))
 
   @overload(WAIT['QQmlSA.Property'], THIS)
   @overload(NoneType, THIS)
@@ -383,7 +387,8 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertyPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler',
         'ritual_ZN6QQmlSA15PropertyPrivateC1EPNS_8PropertyERKS0_',
-        self._addressOf(iface), self._valueOf(other)))
+        self._addressOf(iface), self._valueOf(other),
+    ))
 
   @overload(THIS)
   def __init__(self, other: PropertyPrivate) -> None:
@@ -406,7 +411,8 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(PropertyPrivate, lambda: Rituals.callFrom(
         'QtQmlCompiler', 'ritual_ZN6QQmlSA15PropertyPrivateC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -255,7 +255,8 @@ class RadialGradientValues(CuteMixin, metaclass=MetaCute):
     """
     #  RadialGradientValues::RadialGradientValues()
     self._noteCreation(RadialGradientValues, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN20RadialGradientValuesC1Ev'))
+        'QtGui', 'ritual_ZN20RadialGradientValuesC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RadialGradientValues) -> None:
@@ -278,7 +279,8 @@ class RadialGradientValues(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(RadialGradientValues, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN20RadialGradientValuesC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

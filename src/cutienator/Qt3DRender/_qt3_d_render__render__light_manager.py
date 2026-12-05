@@ -97,7 +97,8 @@ class LightManager(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::LightManager::LightManager()
     self._noteCreation(LightManager, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12LightManagerC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render12LightManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

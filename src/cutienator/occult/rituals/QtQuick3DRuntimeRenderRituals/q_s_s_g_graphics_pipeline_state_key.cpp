@@ -100,3 +100,78 @@ void ritual_set_28QSSGGraphicsPipelineStateKey20srbLayoutDescription(
     const QList<unsigned int> *value) {
   self->srbLayoutDescription = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>:
+//      QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>()
+extern "C" Q_DECL_EXPORT
+QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *ritual_map_make_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr() {
+  return new QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>();
+}
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>: insert(const
+//      Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr(
+    QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *self,
+    const QSSGGraphicsPipelineStateKey *key,
+    QRhiGraphicsPipeline *value) {
+  self->insert(*key, value);
+}
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr(
+    const QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *self) {
+  return self->size();
+}
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>: the key at a
+//      place
+extern "C" Q_DECL_EXPORT
+QSSGGraphicsPipelineStateKey *ritual_map_key_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr(
+    const QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *self,
+    long long index) {
+  return new QSSGGraphicsPipelineStateKey(*std::next(self->keyBegin(), index));
+}
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>: the value at
+//      a place
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline *ritual_map_value_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr(
+    const QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>:
+//      contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr(
+    const QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *self,
+    const QSSGGraphicsPipelineStateKey *key) {
+  return self->contains(*key);
+}
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>: value(const
+//      Key &key) const
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline *ritual_map_get_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr(
+    const QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *self,
+    const QSSGGraphicsPipelineStateKey *key) {
+  return self->value(*key);
+}
+
+//  QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr(
+    QHash<QSSGGraphicsPipelineStateKey, QRhiGraphicsPipeline *> *self) {
+  delete self;
+}

@@ -191,7 +191,8 @@ class QSSGRenderCameraConfiguration(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QSSGRenderCameraConfiguration, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
-            'ritual_ZN29QSSGRenderCameraConfigurationC1Ev'))
+            'ritual_ZN29QSSGRenderCameraConfigurationC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QSSGRenderCameraConfiguration) -> None:
@@ -216,7 +217,8 @@ class QSSGRenderCameraConfiguration(CuteMixin, metaclass=MetaCute):
         QSSGRenderCameraConfiguration, lambda: Rituals.callFrom(
             'QtQuick3DRuntimeRender',
             'ritual_ZN29QSSGRenderCameraConfigurationC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

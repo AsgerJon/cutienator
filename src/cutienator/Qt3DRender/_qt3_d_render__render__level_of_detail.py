@@ -449,7 +449,8 @@ class LevelOfDetail(Qt3DRender.Render.BackendNode):
     """
     #  Qt3DRender::Render::LevelOfDetail::LevelOfDetail()
     self._noteCreation(LevelOfDetail, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13LevelOfDetailC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render13LevelOfDetailC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

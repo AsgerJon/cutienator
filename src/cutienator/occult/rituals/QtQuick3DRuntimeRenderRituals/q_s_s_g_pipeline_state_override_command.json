@@ -12,6 +12,132 @@
     "ritual_ZN32QSSGPipelineStateOverrideCommandD1Ev": ["nothing", "address"],
     "ritual_ZN32QSSGPipelineStateOverrideCommandC1ERKS_": [
       "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand18m_depthTestEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand18m_depthTestEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand19m_depthWriteEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand19m_depthWriteEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_blendEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_blendEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand22m_usesStencilReference": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand22m_usesStencilReference": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand13m_usesScissor": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand13m_usesScissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand15m_depthFunction": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand15m_depthFunction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand10m_cullMode": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand10m_cullMode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand13m_polygonMode": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand13m_polygonMode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand21m_stencilOpFrontState": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand21m_stencilOpFrontState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand18m_stencilWriteMask": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand18m_stencilWriteMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand18m_stencilReference": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand18m_stencilReference": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand10m_viewport": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand10m_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand9m_scissor": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand9m_scissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend0": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend0": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend1": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend2": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend3": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend3": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend4": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend4": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend5": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend5": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend6": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend6": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGPipelineStateOverrideCommand14m_targetBlend7": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend7": [
+      "nothing", "address", "address"
     ]
   }
 }

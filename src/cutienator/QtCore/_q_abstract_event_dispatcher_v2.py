@@ -133,7 +133,8 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
     #      int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN26QAbstractEventDispatcherV22trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

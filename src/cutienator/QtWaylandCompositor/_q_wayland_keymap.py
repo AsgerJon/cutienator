@@ -130,7 +130,8 @@ class QWaylandKeymap(QObject):
     #  QString QWaylandKeymap::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWaylandCompositor', 'ritual_ZN14QWaylandKeymap2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject)
@@ -161,7 +162,9 @@ class QWaylandKeymap(QObject):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap14appendFunctionEP16QQmlListPropertyI7QOb'
-        'jectEPS1_', list, CuteMixin._addressOf(object, 'QObject'))
+        'jectEPS1_',
+        list, CuteMixin._addressOf(object, 'QObject'),
+    )
 
   @staticmethod
   @overload(int)
@@ -186,7 +189,9 @@ class QWaylandKeymap(QObject):
     return Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap13countFunctionEP16QQmlListPropertyI7QObj'
-        'ectE', list)
+        'ectE',
+        list,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -221,7 +226,9 @@ class QWaylandKeymap(QObject):
     address = Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap10atFunctionEP16QQmlListPropertyI7QObject'
-        'Ex', list, index)
+        'Ex',
+        list, index,
+    )
     return QObject._cuteAt(address)
 
   @staticmethod
@@ -246,7 +253,9 @@ class QWaylandKeymap(QObject):
     Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymap13clearFunctionEP16QQmlListPropertyI7QObj'
-        'ectE', list)
+        'ectE',
+        list,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,8 +584,9 @@ class QWaylandKeymap(QObject):
     self._noteCreation(QWaylandKeymap, lambda: Rituals.callFrom(
         'QtWaylandCompositor',
         'ritual_ZN14QWaylandKeymapC1ERK7QStringS2_S2_S2_S2_P7QObject',
-        layout, variant, options, model, rules,
-        self._addressOf(parent, 'QObject')))
+        layout, variant, options, model, rules, self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -325,7 +325,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     """
     #  QSurfaceDataItem::QSurfaceDataItem()
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
-        'QtDataVisualization', 'ritual_ZN16QSurfaceDataItemC1Ev'))
+        'QtDataVisualization', 'ritual_ZN16QSurfaceDataItemC1Ev',
+    ))
 
   @overload(QVector3D)
   def __init__(self, position: QVector3D) -> None:
@@ -346,7 +347,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     #  QSurfaceDataItem::QSurfaceDataItem(const QVector3D &position)
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QSurfaceDataItemC1ERK9QVector3D',
-        self._valueOf(position)))
+        self._valueOf(position),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSurfaceDataItem) -> None:
@@ -367,7 +369,8 @@ class QSurfaceDataItem(CuteMixin, metaclass=MetaCute):
     #  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
     self._noteCreation(QSurfaceDataItem, lambda: Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN16QSurfaceDataItemC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -130,7 +130,8 @@ class Instruction(DocumentModel.Node):
     self._noteCreation(Instruction, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN13DocumentModel11InstructionC1ERKNS_11XmlLocationE',
-        self._valueOf(xmlLocation)))
+        self._valueOf(xmlLocation),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

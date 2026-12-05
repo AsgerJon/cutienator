@@ -684,3 +684,15 @@ void ritual_set_27QTouch3DInputHandlerPrivate14m_touchHoldPos(
     const QPointF *value) {
   self->m_touchHoldPos = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QTouch3DInputHandlerPrivate::handleRotation(const QPointF &position)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN27QTouch3DInputHandlerPrivate14handleRotationERK7QPointF(
+    QTouch3DInputHandlerPrivate *self,
+    const QPointF *position) {
+  self->handleRotation(*position);
+}

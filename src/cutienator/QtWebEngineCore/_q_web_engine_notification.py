@@ -132,7 +132,8 @@ class QWebEngineNotification(QObject):
     #      n)
     return Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN22QWebEngineNotification2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

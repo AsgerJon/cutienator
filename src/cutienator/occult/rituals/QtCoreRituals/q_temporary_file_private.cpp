@@ -546,3 +546,34 @@ void ritual_set_21QTemporaryFilePrivate12templateName(
 }
 
 #endif  // QT_CONFIG(temporaryfile)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(temporaryfile)
+
+#if QT_CONFIG(temporaryfile)
+#if defined(Q_OS_LINUX)
+//  bool QTemporaryFilePrivate::rename(const QString &newName, bool
+//      overwrite)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN21QTemporaryFilePrivate6renameERK7QStringb(
+    QTemporaryFilePrivate *self,
+    const QString *newName,
+    bool overwrite) {
+  return self->rename(*newName, overwrite);
+}
+#endif  // defined(Q_OS_LINUX)
+#endif  // QT_CONFIG(temporaryfile)
+
+#if QT_CONFIG(temporaryfile)
+//  void QTemporaryFilePrivate::resetFileEngine() const
+extern "C" Q_DECL_EXPORT
+void ritual_ZNK21QTemporaryFilePrivate15resetFileEngineEv(
+    const QTemporaryFilePrivate *self) {
+  self->resetFileEngine();
+}
+#endif  // QT_CONFIG(temporaryfile)
+
+#endif  // QT_CONFIG(temporaryfile)

@@ -530,7 +530,8 @@ class QWebEngineSettings(CuteMixin, metaclass=MetaCute):
     #      *parentSettings)
     self._noteCreation(QWebEngineSettings, lambda: Rituals.callFrom(
         'QtWebEngineCore', 'ritual_ZN18QWebEngineSettingsC1EPS_',
-        self._addressOf(parentSettings)))
+        self._addressOf(parentSettings),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

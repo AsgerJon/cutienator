@@ -2348,3 +2348,35 @@ void ritual_set_20QGraphicsItemPrivate5q_ptr(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtWidgets/qwidget.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QHash<QWidget *, QRect>
+//      QGraphicsItemPrivate::paintedViewBoundingRects
+extern "C" Q_DECL_EXPORT
+QHash<QWidget *, QRect> *ritual_get_20QGraphicsItemPrivate24paintedViewBoundingRects(
+    QGraphicsItemPrivate *self) {
+  return &self->paintedViewBoundingRects;
+}
+
+//  writes the data member QHash<QWidget *, QRect>
+//      QGraphicsItemPrivate::paintedViewBoundingRects
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGraphicsItemPrivate24paintedViewBoundingRects(
+    QGraphicsItemPrivate *self,
+    const QHash<QWidget *, QRect> *value) {
+  self->paintedViewBoundingRects = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

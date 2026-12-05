@@ -2025,3 +2025,36 @@ void ritual_ZN28QOpenGL2PaintEngineExPrivate19updateBrushUniformsEv(
     QOpenGL2PaintEngineExPrivate *self) {
   self->updateBrushUniforms();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QOpenGL2PaintEngineExPrivate::uploadIndexData(const void *data,
+//      GLenum indexValueType, GLuint count)
+extern "C" Q_DECL_EXPORT
+bool ritual_ZN28QOpenGL2PaintEngineExPrivate15uploadIndexDataEPKvjj(
+    QOpenGL2PaintEngineExPrivate *self,
+    const void *data,
+    GLenum indexValueType,
+    GLuint count) {
+  return self->uploadIndexData(data, indexValueType, count);
+}
+
+//  GLuint QOpenGL2PaintEngineExPrivate::location(const
+//      QOpenGLEngineShaderManager::Uniform uniform)
+extern "C" Q_DECL_EXPORT
+GLuint ritual_ZN28QOpenGL2PaintEngineExPrivate8locationEN26QOpenGLEngineShaderManager7UniformE(
+    QOpenGL2PaintEngineExPrivate *self,
+    const QOpenGLEngineShaderManager::Uniform *uniform) {
+  return self->location(*uniform);
+}
+
+//  void QOpenGL2PaintEngineExPrivate::cleanupVectorPath(QPaintEngineEx
+//      *engine, void *data)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN28QOpenGL2PaintEngineExPrivate17cleanupVectorPathEP14QPaintEngineExPv(
+    QPaintEngineEx *engine,
+    void *data) {
+  QOpenGL2PaintEngineExPrivate::cleanupVectorPath(engine, data);
+}

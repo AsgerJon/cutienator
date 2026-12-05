@@ -138,7 +138,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN12RotationData10dotProductERK11QQuaternionS2_',
-        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2))
+        CuteMixin._valueOf(q1), CuteMixin._valueOf(q2),
+    )
 
   @staticmethod
   @overload(QQuaternion, QQuaternion)
@@ -166,7 +167,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick3DUtils',
         'ritual_ZN12RotationData22fuzzyQuaternionCompareERK11QQuaternionS2_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,7 +350,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const RotationData &a, const RotationData &b)
     return Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZeqRK12RotationDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload(QVector3D)
   def __eq__(self, eulerRotation: QVector3D) -> bool:
@@ -368,7 +371,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const RotationData &a, const QVector3D &eulerRotation)
     return Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZeqRK12RotationDataRK9QVector3D',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(eulerRotation))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(eulerRotation),
+    )
 
   @overload(QQuaternion)
   def __eq__(self, rotation: QQuaternion) -> bool:
@@ -388,7 +392,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const RotationData &a, const QQuaternion &rotation)
     return Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZeqRK12RotationDataRK11QQuaternion',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rotation))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rotation),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -417,7 +422,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const RotationData &a, const RotationData &b)
     return Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZneRK12RotationDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload(QVector3D)
   def __ne__(self, eulerRotation: QVector3D) -> bool:
@@ -437,7 +443,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const RotationData &a, const QVector3D &eulerRotation)
     return Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZneRK12RotationDataRK9QVector3D',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(eulerRotation))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(eulerRotation),
+    )
 
   @overload(QQuaternion)
   def __ne__(self, rotation: QQuaternion) -> bool:
@@ -457,7 +464,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const RotationData &a, const QQuaternion &rotation)
     return Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZneRK12RotationDataRK11QQuaternion',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rotation))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rotation),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -482,7 +490,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     """
     #  RotationData::RotationData()
     self._noteCreation(RotationData, lambda: Rituals.callFrom(
-        'QtQuick3DUtils', 'ritual_ZN12RotationDataC1Ev'))
+        'QtQuick3DUtils', 'ritual_ZN12RotationDataC1Ev',
+    ))
 
   @overload(QVector3D)
   def __init__(self, r: QVector3D) -> None:
@@ -502,7 +511,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  RotationData::RotationData(const QVector3D &r)
     self._noteCreation(RotationData, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN12RotationDataC1ERK9QVector3D',
-        self._valueOf(r)))
+        self._valueOf(r),
+    ))
 
   @overload(QQuaternion)
   def __init__(self, r: QQuaternion) -> None:
@@ -522,7 +532,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  RotationData::RotationData(const QQuaternion &r)
     self._noteCreation(RotationData, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN12RotationDataC1ERK11QQuaternion',
-        self._valueOf(r)))
+        self._valueOf(r),
+    ))
 
   @overload(THIS)
   def __init__(self, other: RotationData) -> None:
@@ -542,7 +553,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  RotationData::RotationData(const RotationData &other)
     self._noteCreation(RotationData, lambda: Rituals.callFrom(
         'QtQuick3DUtils', 'ritual_ZN12RotationDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,6 +17,9 @@
     ],
     "ritual_set_27QQuickHeaderViewBasePrivate11SectionSize12previousSize": [
       "nothing", "address", "double"
+    ],
+    "ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeD1Ev": [
+      "nothing", "address"
     ]
   }
 }

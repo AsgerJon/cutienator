@@ -282,7 +282,8 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
     #  bool operator==(const TemporalField &lhs, const TemporalField &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN17QtTemporalPatterneqERKNS_13TemporalFieldES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -312,7 +313,8 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
     #  bool operator!=(const TemporalField &lhs, const TemporalField &rhs)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN17QtTemporalPatternneERKNS_13TemporalFieldES2_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -339,7 +341,8 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
     """
     #  QtTemporalPattern::TemporalField::TemporalField()
     self._noteCreation(TemporalField, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QtTemporalPattern13TemporalFieldC1Ev'))
+        'QtCore', 'ritual_ZN17QtTemporalPattern13TemporalFieldC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TemporalField) -> None:
@@ -363,7 +366,8 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
     #      QtTemporalPattern::TemporalField &other)
     self._noteCreation(TemporalField, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QtTemporalPattern13TemporalFieldC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +394,7 @@ class TemporalField(CuteMixin, metaclass=MetaCute):
 #  QtTemporalPattern::TemporalField, which 'QList[TemporalField]' gives. It
 #  is made here, so that there is one as soon as there can be a
 #  QtTemporalPattern::TemporalField.
-QList.createKind(
+QList.createSpecialization(
     TemporalField, 'value',
     make='ritual_list_make_QtTemporalPattern__TemporalField',
     add='ritual_list_add_QtTemporalPattern__TemporalField',

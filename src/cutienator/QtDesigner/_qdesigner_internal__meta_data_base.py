@@ -138,7 +138,8 @@ class MetaDataBase(QDesignerMetaDataBaseInterface):
     return Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal12MetaDataBase2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -417,8 +418,9 @@ class MetaDataBase(QDesignerMetaDataBaseInterface):
     self._noteCreation(MetaDataBase, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal12MetaDataBaseC1EP28QDesignerFormEdit'
-        'orInterfaceP7QObject', self._addressOf(core),
-        self._addressOf(parent, 'QObject')))
+        'orInterfaceP7QObject',
+        self._addressOf(core), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

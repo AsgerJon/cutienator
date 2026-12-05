@@ -102,7 +102,8 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyDescriptor &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN20QLowEnergyDescriptor6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,7 +289,8 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyDescriptor &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK20QLowEnergyDescriptorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -319,7 +321,8 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyDescriptor &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK20QLowEnergyDescriptorS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -346,7 +349,8 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
     """
     #  QLowEnergyDescriptor::QLowEnergyDescriptor()
     self._noteCreation(QLowEnergyDescriptor, lambda: Rituals.callFrom(
-        'QtBluetooth', 'ritual_ZN20QLowEnergyDescriptorC1Ev'))
+        'QtBluetooth', 'ritual_ZN20QLowEnergyDescriptorC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyDescriptor) -> None:
@@ -369,7 +373,8 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QLowEnergyDescriptor, lambda: Rituals.callFrom(
         'QtBluetooth', 'ritual_ZN20QLowEnergyDescriptorC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,7 +400,7 @@ class QLowEnergyDescriptor(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QLowEnergyDescriptor>': the list of QLowEnergyDescriptor,
 #  which 'QList[QLowEnergyDescriptor]' gives. It is made here, so that there
 #  is one as soon as there can be a QLowEnergyDescriptor.
-QList.createKind(
+QList.createSpecialization(
     QLowEnergyDescriptor, 'value',
     make='ritual_list_make_QLowEnergyDescriptor',
     add='ritual_list_add_QLowEnergyDescriptor',

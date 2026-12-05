@@ -366,7 +366,8 @@ class FilterProximityDistanceJob(Qt3DCore.QAspectJob):
     #      FilterProximityDistanceJob()
     self._noteCreation(FilterProximityDistanceJob, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render26FilterProximityDistanceJobC1Ev'))
+        'ritual_ZN10Qt3DRender6Render26FilterProximityDistanceJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

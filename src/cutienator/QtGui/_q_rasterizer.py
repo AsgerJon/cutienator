@@ -202,7 +202,8 @@ class QRasterizer(CuteMixin, metaclass=MetaCute):
     """
     #  QRasterizer::QRasterizer()
     self._noteCreation(QRasterizer, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QRasterizerC1Ev'))
+        'QtGui', 'ritual_ZN11QRasterizerC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRasterizer) -> None:
@@ -221,7 +222,8 @@ class QRasterizer(CuteMixin, metaclass=MetaCute):
     """
     #  QRasterizer::QRasterizer(const QRasterizer &other)
     self._noteCreation(QRasterizer, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QRasterizerC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QRasterizerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

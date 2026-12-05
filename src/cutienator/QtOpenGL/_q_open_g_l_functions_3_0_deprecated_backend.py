@@ -575,7 +575,8 @@ class QOpenGLFunctions_3_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
           lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN38QOpenGLFunctions_3_0_DeprecatedBackend9FunctionsC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     @overload(THIS)
     def __init__(
@@ -606,7 +607,9 @@ class QOpenGLFunctions_3_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
           lambda: Rituals.callFrom(
               'QtOpenGL',
               'ritual_ZN38QOpenGLFunctions_3_0_DeprecatedBackend9FunctionsC'
-              '1ERKS0_', self._valueOf(other)))
+              '1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -652,8 +655,8 @@ class QOpenGLFunctions_3_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
     #  Version QOpenGLFunctions_3_0_DeprecatedBackend::versionStatus()
     return QOpenGLVersionFunctionsBackend.Version(Rituals.callFrom(
         'QtOpenGL',
-        'ritual_ZN38QOpenGLFunctions_3_0_DeprecatedBackend13versionStatusE'
-        'v'))
+        'ritual_ZN38QOpenGLFunctions_3_0_DeprecatedBackend13versionStatusEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -734,7 +737,8 @@ class QOpenGLFunctions_3_0_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
         QOpenGLFunctions_3_0_DeprecatedBackend, lambda: Rituals.callFrom(
             'QtOpenGL',
             'ritual_ZN38QOpenGLFunctions_3_0_DeprecatedBackendC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

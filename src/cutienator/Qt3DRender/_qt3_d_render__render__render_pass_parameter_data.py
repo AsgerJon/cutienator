@@ -187,7 +187,8 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::RenderPassParameterData::RenderPassParameterData()
     self._noteCreation(RenderPassParameterData, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1Ev'))
+        'ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: RenderPassParameterData) -> None:
@@ -213,7 +214,8 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(RenderPassParameterData, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

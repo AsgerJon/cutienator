@@ -199,7 +199,9 @@ class QObjectRegistrySingleton(QObject):
       Rituals.callFrom(
           'QtQmlDesignSupport',
           'ritual_ZN24QObjectRegistrySingleton11ObjectGuard19objectDestroye'
-          'dImplEP13QQmlGuardImpl', CuteMixin._addressOf(guard))
+          'dImplEP13QQmlGuardImpl',
+          CuteMixin._addressOf(guard),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,8 +395,9 @@ class QObjectRegistrySingleton(QObject):
           QObjectRegistrySingleton.ObjectGuard, lambda: Rituals.callFrom(
               'QtQmlDesignSupport',
               'ritual_ZN24QObjectRegistrySingleton11ObjectGuardC1EPS_RK7QSt'
-              'ringP7QObject', self._addressOf(owner), key,
-              self._addressOf(obj, 'QObject')))
+              'ringP7QObject',
+              self._addressOf(owner), key, self._addressOf(obj, 'QObject'),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QObjectRegistrySingleton.ObjectGuard) -> None:
@@ -420,7 +423,8 @@ class QObjectRegistrySingleton(QObject):
           QObjectRegistrySingleton.ObjectGuard, lambda: Rituals.callFrom(
               'QtQmlDesignSupport',
               'ritual_ZN24QObjectRegistrySingleton11ObjectGuardC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,7 +492,8 @@ class QObjectRegistrySingleton(QObject):
     return Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN24QObjectRegistrySingleton2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QObject)
@@ -522,7 +527,8 @@ class QObjectRegistrySingleton(QObject):
     address = Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN24QObjectRegistrySingleton17registryForObjectEP7QObject',
-        CuteMixin._addressOf(obj, 'QObject'))
+        CuteMixin._addressOf(obj, 'QObject'),
+    )
     return QObjectRegistrySingleton._cuteAt(address)
 
   @staticmethod
@@ -557,7 +563,9 @@ class QObjectRegistrySingleton(QObject):
     address = Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN24QObjectRegistrySingleton17registryForEngineEP10QQmlEngi'
-        'ne', CuteMixin._addressOf(engine))
+        'ne',
+        CuteMixin._addressOf(engine),
+    )
     return QObjectRegistrySingleton._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -674,7 +682,8 @@ class QObjectRegistrySingleton(QObject):
     self._noteCreation(QObjectRegistrySingleton, lambda: Rituals.callFrom(
         'QtQmlDesignSupport',
         'ritual_ZN24QObjectRegistrySingletonC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

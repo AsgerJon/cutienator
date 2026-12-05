@@ -712,3 +712,45 @@ void ritual_own_ZN15QQuickMonthGrid12updatePolishEv(QQuickMonthGrid *self) {
 }
 
 #endif  // QT_CONFIG(quicktemplates2_calendar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qstring.h>
+
+#if QT_CONFIG(quicktemplates2_calendar)
+
+//  int QQuickMonthGrid::month() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK15QQuickMonthGrid5monthEv(const QQuickMonthGrid *self) {
+  return self->month();
+}
+
+//  int QQuickMonthGrid::year() const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK15QQuickMonthGrid4yearEv(const QQuickMonthGrid *self) {
+  return self->year();
+}
+
+//  QVariant QQuickMonthGrid::source() const
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_ZNK15QQuickMonthGrid6sourceEv(const QQuickMonthGrid *self) {
+  return new QVariant(self->source());
+}
+
+//  QString QQuickMonthGrid::title() const
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK15QQuickMonthGrid5titleEv(const QQuickMonthGrid *self) {
+  return new QString(self->title());
+}
+
+//  QQmlComponent *QQuickMonthGrid::delegate() const
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_ZNK15QQuickMonthGrid8delegateEv(
+    const QQuickMonthGrid *self) {
+  return self->delegate();
+}
+
+#endif  // QT_CONFIG(quicktemplates2_calendar)

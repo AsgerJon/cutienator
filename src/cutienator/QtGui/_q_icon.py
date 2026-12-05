@@ -303,7 +303,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon QIcon::fromTheme(const QString &name)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon9fromThemeERK7QString', name)
+        'QtGui', 'ritual_ZN5QIcon9fromThemeERK7QString', name,
+    )
     return QIcon._cuteOwning(address)
 
   @staticmethod
@@ -332,8 +333,9 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon QIcon::fromTheme(const QString &name, const QIcon &fallback)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon9fromThemeERK7QStringRKS_', name,
-        CuteMixin._valueOf(fallback))
+        'QtGui', 'ritual_ZN5QIcon9fromThemeERK7QStringRKS_',
+        name, CuteMixin._valueOf(fallback),
+    )
     return QIcon._cuteOwning(address)
 
   @staticmethod
@@ -358,7 +360,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon QIcon::fromTheme(ThemeIcon icon)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon9fromThemeENS_9ThemeIconE', icon.value)
+        'QtGui', 'ritual_ZN5QIcon9fromThemeENS_9ThemeIconE', icon.value,
+    )
     return QIcon._cuteOwning(address)
 
   @staticmethod
@@ -387,8 +390,9 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon QIcon::fromTheme(ThemeIcon icon, const QIcon &fallback)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon9fromThemeENS_9ThemeIconERKS_', icon.value,
-        CuteMixin._valueOf(fallback))
+        'QtGui', 'ritual_ZN5QIcon9fromThemeENS_9ThemeIconERKS_',
+        icon.value, CuteMixin._valueOf(fallback),
+    )
     return QIcon._cuteOwning(address)
 
   @staticmethod
@@ -407,7 +411,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  bool QIcon::hasThemeIcon(const QString &name)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon12hasThemeIconERK7QString', name)
+        'QtGui', 'ritual_ZN5QIcon12hasThemeIconERK7QString', name,
+    )
 
   @staticmethod
   @overload(ThemeIcon)
@@ -425,7 +430,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  bool QIcon::hasThemeIcon(ThemeIcon icon)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon12hasThemeIconENS_9ThemeIconE', icon.value)
+        'QtGui', 'ritual_ZN5QIcon12hasThemeIconENS_9ThemeIconE', icon.value,
+    )
 
   @staticmethod
   def themeSearchPaths() -> QStringList:
@@ -442,7 +448,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QIcon::themeSearchPaths()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon16themeSearchPathsEv')
+        'QtGui', 'ritual_ZN5QIcon16themeSearchPathsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -465,7 +472,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     #  void QIcon::setThemeSearchPaths(const QStringList &searchpath)
     Rituals.callFrom(
         'QtGui', 'ritual_ZN5QIcon19setThemeSearchPathsERK5QListI7QStringE',
-        CuteMixin._valueOf(searchpath))
+        CuteMixin._valueOf(searchpath),
+    )
 
   @staticmethod
   def fallbackSearchPaths() -> QStringList:
@@ -482,7 +490,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QStringList QIcon::fallbackSearchPaths()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon19fallbackSearchPathsEv')
+        'QtGui', 'ritual_ZN5QIcon19fallbackSearchPathsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -506,7 +515,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtGui',
         'ritual_ZN5QIcon22setFallbackSearchPathsERK5QListI7QStringE',
-        CuteMixin._valueOf(paths))
+        CuteMixin._valueOf(paths),
+    )
 
   @staticmethod
   def themeName() -> str:
@@ -540,7 +550,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  void QIcon::setThemeName(const QString &path)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon12setThemeNameERK7QString', path)
+        'QtGui', 'ritual_ZN5QIcon12setThemeNameERK7QString', path,
+    )
 
   @staticmethod
   def fallbackThemeName() -> str:
@@ -574,7 +585,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  void QIcon::setFallbackThemeName(const QString &name)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIcon20setFallbackThemeNameERK7QString', name)
+        'QtGui', 'ritual_ZN5QIcon20setFallbackThemeNameERK7QString', name,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1118,7 +1130,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     #  QDataStream &operator<<(QDataStream &a0, const QIcon &a1)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK5QIcon',
-        CuteMixin._addressOf(a0), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -1145,7 +1158,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon::QIcon()
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIconC1Ev'))
+        'QtGui', 'ritual_ZN5QIconC1Ev',
+    ))
 
   @overload(QPixmap)
   def __init__(self, pixmap: QPixmap) -> None:
@@ -1164,7 +1178,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon::QIcon(const QPixmap &pixmap)
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIconC1ERK7QPixmap', self._valueOf(pixmap)))
+        'QtGui', 'ritual_ZN5QIconC1ERK7QPixmap', self._valueOf(pixmap),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QIcon) -> None:
@@ -1182,7 +1197,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon::QIcon(const QIcon &other)
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIconC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN5QIconC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(str)
   def __init__(self, fileName: str) -> None:
@@ -1200,7 +1216,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon::QIcon(const QString &fileName)
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIconC1ERK7QString', fileName))
+        'QtGui', 'ritual_ZN5QIconC1ERK7QString', fileName,
+    ))
 
   @overload(QIconEngine)
   @overload(NoneType)
@@ -1220,8 +1237,8 @@ class QIcon(CuteMixin, metaclass=MetaCute):
     """
     #  QIcon::QIcon(QIconEngine *engine)
     self._noteCreation(QIcon, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN5QIconC1EP11QIconEngine',
-        self._addressOf(engine)))
+        'QtGui', 'ritual_ZN5QIconC1EP11QIconEngine', self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

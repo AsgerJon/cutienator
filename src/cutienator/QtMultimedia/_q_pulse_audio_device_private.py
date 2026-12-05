@@ -144,7 +144,8 @@ class QPulseAudioDevicePrivate(QAudioDevicePrivate):
     #      QPulseAudioDevicePrivate &other)
     self._noteCreation(QPulseAudioDevicePrivate, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN24QPulseAudioDevicePrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

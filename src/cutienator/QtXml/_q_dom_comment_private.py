@@ -198,8 +198,9 @@ class QDomCommentPrivate(QDomCharacterDataPrivate):
     self._noteCreation(QDomCommentPrivate, lambda: Rituals.callFrom(
         'QtXml',
         'ritual_ZN18QDomCommentPrivateC1EP19QDomDocumentPrivateP15QDomNodeP'
-        'rivateRK7QString', self._addressOf(d), self._addressOf(parent),
-        val))
+        'rivateRK7QString',
+        self._addressOf(d), self._addressOf(parent), val,
+    ))
 
   @overload(THIS, bool)
   @overload(NoneType, bool)
@@ -225,8 +226,9 @@ class QDomCommentPrivate(QDomCharacterDataPrivate):
     #  QDomCommentPrivate::QDomCommentPrivate(QDomCommentPrivate *n, bool
     #      deep)
     self._noteCreation(QDomCommentPrivate, lambda: Rituals.callFrom(
-        'QtXml', 'ritual_ZN18QDomCommentPrivateC1EPS_b', self._addressOf(n),
-        deep))
+        'QtXml', 'ritual_ZN18QDomCommentPrivateC1EPS_b',
+        self._addressOf(n), deep,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDomCommentPrivate) -> None:
@@ -249,7 +251,8 @@ class QDomCommentPrivate(QDomCharacterDataPrivate):
     #      &other)
     self._noteCreation(QDomCommentPrivate, lambda: Rituals.callFrom(
         'QtXml', 'ritual_ZN18QDomCommentPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

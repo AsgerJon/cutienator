@@ -84,7 +84,7 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
   #  QOpcUaUserTokenPolicy::TokenType, which 'QList[TokenType]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  QOpcUaUserTokenPolicy::TokenType.
-  QList.createKind(
+  QList.createSpecialization(
       TokenType, 'enum',
       make='ritual_list_make_QOpcUaUserTokenPolicy__TokenType',
       add='ritual_list_add_QOpcUaUserTokenPolicy__TokenType',
@@ -393,7 +393,8 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     """
     #  QOpcUaUserTokenPolicy::QOpcUaUserTokenPolicy()
     self._noteCreation(QOpcUaUserTokenPolicy, lambda: Rituals.callFrom(
-        'QtOpcUa', 'ritual_ZN21QOpcUaUserTokenPolicyC1Ev'))
+        'QtOpcUa', 'ritual_ZN21QOpcUaUserTokenPolicyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, rhs: QOpcUaUserTokenPolicy) -> None:
@@ -416,7 +417,8 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     #      QOpcUaUserTokenPolicy &a0)
     self._noteCreation(QOpcUaUserTokenPolicy, lambda: Rituals.callFrom(
         'QtOpcUa', 'ritual_ZN21QOpcUaUserTokenPolicyC1ERKS_',
-        self._valueOf(rhs)))
+        self._valueOf(rhs),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -442,7 +444,7 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QOpcUaUserTokenPolicy>': the list of QOpcUaUserTokenPolicy,
 #  which 'QList[QOpcUaUserTokenPolicy]' gives. It is made here, so that there
 #  is one as soon as there can be a QOpcUaUserTokenPolicy.
-QList.createKind(
+QList.createSpecialization(
     QOpcUaUserTokenPolicy, 'value',
     make='ritual_list_make_QOpcUaUserTokenPolicy',
     add='ritual_list_add_QOpcUaUserTokenPolicy',

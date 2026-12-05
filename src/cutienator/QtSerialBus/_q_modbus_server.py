@@ -15,11 +15,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMap, QObject
 from . import QModbusDataUnit, QModbusDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QVariant
   from . import QModbusPdu, QModbusResponse, QModbusServerPrivate
@@ -48,11 +48,11 @@ class QModbusServer(QModbusDevice):
   -----------
 
   Every function of Qt's QModbusServer that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'tr', 'd_func',
-  'serverAddress', 'setServerAddress', 'processesBroadcast', 'value',
-  'setValue', 'data', 'setData', 'dataWritten', 'writeData', 'readData',
-  'processRequest', 'processPrivateRequest'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 16 names in all: 'metaObject', 'tr', 'd_func',
+  'serverAddress', 'setServerAddress', 'setMap', 'processesBroadcast',
+  'value', 'setValue', 'data', 'setData', 'dataWritten', 'writeData',
+  'readData', 'processRequest', 'processPrivateRequest'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +65,6 @@ class QModbusServer(QModbusDevice):
     in Python what 'QModbusServerPrivate *QModbusServer::d_func()' takes.
   - Qt's 'QModbusServer::~QModbusServer()': the destructor: Python never
     removes a C++ QModbusServer.
-  - Qt's 'bool QModbusServer::setMap(const QModbusDataUnitMap &map)': names
-    'QModbusDataUnitMap', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -87,9 +85,6 @@ class QModbusServer(QModbusDevice):
   - Qt tells when it has removed the C++ QModbusServer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QModbusServer that has no cute function yet, 'setMap',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QModbusServer, each a class in here as in
@@ -155,7 +150,8 @@ class QModbusServer(QModbusDevice):
     #  QString QModbusServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QModbusServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,21 +175,20 @@ class QModbusServer(QModbusDevice):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QModbusServer'
 
-  #  The functions Qt calls itself that QModbusServer is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'setMap': (
-          'bool QModbusServer::setMap(const QModbusDataUnitMap &)',
-      ),
-  }
-
   #  The functions Qt calls itself that QModbusServer is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'setMap': (
+          ('_ZN13QModbusServer6setMapERK4QMapIN15QModbusDataUnit12RegisterT'
+           'ypeES1_E',
+           ('bool', 'number', ''),
+           (
+               ('address', 'map',
+                'QMap|QtSerialBus:QModbusDataUnit.RegisterType|QtSerialBus:QModbusDataUnit'),
+           )),
+      ),
       'processesBroadcast': (
           ('_ZNK13QModbusServer18processesBroadcastEv',
            ('bool', 'number', ''),
@@ -426,6 +421,34 @@ class QModbusServer(QModbusDevice):
         'ritual_ZN13QModbusServer16setServerAddressEi', serverAddress,
     )
 
+  @overload(QMap[QModbusDataUnit.RegisterType, QModbusDataUnit])
+  def setMap(
+      self,
+      map: QMap[QModbusDataUnit.RegisterType, QModbusDataUnit],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QModbusServer::setMap(const QModbusDataUnitMap &map)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodbusserver.html#setMap
+
+    Parameters
+    ----------
+
+    map : QMap[QModbusDataUnit.RegisterType, QModbusDataUnit]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  bool QModbusServer::setMap(const QModbusDataUnitMap &map)
+    ritual = (
+        'ritual_ZN13QModbusServer6setMapERK4QMapIN15QModbusDataUnit12Regist'
+        'erTypeES1_E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QModbusServer6setMapERK4QMapIN15QModbusDataUnit12'
+          'RegisterTypeES1_E')
+    return self.uglySide.call(ritual, self._valueOf(map))
+
   @overload(int, QVariant)
   def setValue(self, option: int, value: QVariant) -> bool:
     """
@@ -535,7 +558,8 @@ class QModbusServer(QModbusDevice):
     #  QModbusServer::QModbusServer(QObject *parent)
     self._noteCreation(QModbusServer, lambda: Rituals.callFrom(
         'QtSerialBus', 'ritual_ZN13QModbusServerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QModbusServerPrivate)
   @overload(QModbusServerPrivate, QObject)
@@ -568,7 +592,8 @@ class QModbusServer(QModbusDevice):
     self._noteCreation(QModbusServer, lambda: Rituals.callFrom(
         'QtSerialBus',
         'ritual_ZN13QModbusServerC1ER20QModbusServerPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -725,14 +750,3 @@ class QModbusServer(QModbusDevice):
     address = self.uglySide.call(ritual, self._valueOf(request))
     from . import QModbusResponse
     return QModbusResponse._cuteOwning(address)
-
-  @staticmethod
-  def setMap(*__, **_) -> Never:
-    """
-    Qt's 'bool QModbusServer::setMap(const QModbusDataUnitMap &map)': names
-    'QModbusDataUnitMap', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QModbusServer.setMap' has no cute function yet. Qt's 'bool "
-        "QModbusServer::setMap(const QModbusDataUnitMap &map)': names "
-        "'QModbusDataUnitMap', which has no cute class yet.")

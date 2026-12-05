@@ -138,7 +138,8 @@ class QProgressDialog(QDialog):
     #  QString QProgressDialog::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN15QProgressDialog2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -558,7 +559,8 @@ class QProgressDialog(QDialog):
     self._noteCreation(QProgressDialog, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QProgressDialogC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE',
-        self._addressOf(parent), flags.value))
+        self._addressOf(parent), flags.value,
+    ))
 
   @overload(str, str, int, int)
   @overload(str, str, int, int, QWidget)
@@ -612,8 +614,10 @@ class QProgressDialog(QDialog):
     self._noteCreation(QProgressDialog, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN15QProgressDialogC1ERK7QStringS2_iiP7QWidget6QFlagsIN2Qt1'
-        '0WindowTypeEE', labelText, cancelButtonText, minimum, maximum,
-        self._addressOf(parent), flags.value))
+        '0WindowTypeEE',
+        labelText, cancelButtonText, minimum, maximum,
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

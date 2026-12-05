@@ -276,7 +276,8 @@ class QSSGSubsetRenderable(QSSGRenderableObject):
       self._noteCreation(
           QSSGSubsetRenderable.RhiPassData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
-              'ritual_ZN20QSSGSubsetRenderable11RhiPassDataC1Ev'))
+              'ritual_ZN20QSSGSubsetRenderable11RhiPassDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QSSGSubsetRenderable.RhiPassData) -> None:
@@ -302,7 +303,8 @@ class QSSGSubsetRenderable(QSSGRenderableObject):
           QSSGSubsetRenderable.RhiPassData, lambda: Rituals.callFrom(
               'QtQuick3DRuntimeRender',
               'ritual_ZN20QSSGSubsetRenderable11RhiPassDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

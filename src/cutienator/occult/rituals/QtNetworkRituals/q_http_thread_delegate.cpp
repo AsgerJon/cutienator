@@ -1762,3 +1762,35 @@ void ritual_set_19QHttpThreadDelegate22synchronousRequestLoop(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  reads the data member std::optional<qint64>
+//      QHttpThreadDelegate::connectionCacheExpiryTimeoutSeconds
+extern "C" Q_DECL_EXPORT
+long long *ritual_get_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeconds(
+    QHttpThreadDelegate *self) {
+  static thread_local long long held;
+  return [](const std::optional<qint64> &given) -> long long * {
+    if (!given) return nullptr;
+    held = static_cast<long long>(*given);
+    return &held;
+  }(self->connectionCacheExpiryTimeoutSeconds);
+}
+
+//  writes the data member std::optional<qint64>
+//      QHttpThreadDelegate::connectionCacheExpiryTimeoutSeconds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QHttpThreadDelegate35connectionCacheExpiryTimeoutSeconds(
+    QHttpThreadDelegate *self,
+    const long long *value) {
+  self->connectionCacheExpiryTimeoutSeconds = value ? std::optional<qint64>(static_cast<qint64>(*value)) : std::optional<qint64>();
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

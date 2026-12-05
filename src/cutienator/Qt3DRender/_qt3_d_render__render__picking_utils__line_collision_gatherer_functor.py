@@ -205,8 +205,9 @@ class LineCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCollis
     self._noteCreation(
         LineCollisionGathererFunctor, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGather'
-            'erF' 'unctorC1Ev'))
+            'ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGathe'
+            'rerFunctorC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: LineCollisionGathererFunctor) -> None:
@@ -235,8 +236,10 @@ class LineCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCollis
     self._noteCreation(
         LineCollisionGathererFunctor, lambda: Rituals.callFrom(
             'Qt3DRender',
-            'ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGather'
-            'erF' 'unctorC1ERKS2_', self._valueOf(other)))
+            'ritual_ZN10Qt3DRender6Render12PickingUtils28LineCollisionGathe'
+            'rerFunctorC1ERKS2_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

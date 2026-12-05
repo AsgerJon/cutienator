@@ -1201,10 +1201,10 @@ class ClassGenerator:
         note('top', 'CuteFlags')
       else:
         note('top', 'CuteNum', 'Kee')
-    for listed in self.getRitualGenerator().getOwnListKinds():
+    for listed in self.getRitualGenerator().getOwnListSpecializations():
       #  The end of the file makes the list or set of the class.
       note('lists', listed.get('container', 'QList'))
-    for mapped in self.getRitualGenerator().getOwnMapKinds():
+    for mapped in self.getRitualGenerator().getOwnMapSpecializations():
       #  And the maps that have the class for their values.
       note('lists', mapped['pattern'])
     baseName, further = self.getBaseName(), self.getFurtherBaseNames()
@@ -1241,7 +1241,7 @@ class ClassGenerator:
     ----------
 
     listed : Record
-      The kind, as 'RitualGenerator._findListKind' describes it.
+      The kind, as 'RitualGenerator._findListSpecialization' describes it.
 
     Returns
     -------
@@ -1358,14 +1358,14 @@ class ClassGenerator:
     '__virtual_functions__' writes it; see 'CuteName.findWhere'. A list
     or set is written as its container and what it holds, joined by
     '|': 'QList|QtCore:QUrl', 'QList|text' for 'QStringList',
-    'QSet|number:quint32'; 'CuteMixin._findListKind' reads it. None
+    'QSet|number:quint32'; 'CuteMixin._findListSpecialization' reads it. None
     where Python has no class for it.
     """
     if how == 'map':
       return self._findMapWhere(what)
     if how != 'list':
       return self.getCuteName(what).findWhere(how)
-    listed = self.getRitualGenerator()._findListKind(what)
+    listed = self.getRitualGenerator()._findListSpecialization(what)
     if listed is None:
       return None
     return self._findListWhere(listed)
@@ -1404,10 +1404,10 @@ class ClassGenerator:
     list: the pattern, and the keys and the values each as a list says
     what it holds ('text', 'number:quint32', or where its cute class or
     enum is found), joined by '|', as 'QMap|text|QtCore:QVariant';
-    'CuteMixin._findMapKind' reads it. None where Python has no class
-    for it.
+    'CuteMixin._findMapSpecialization' reads it. None where Python has no
+    class for it.
     """
-    mapped = self.getRitualGenerator()._findMapKind(mapType)
+    mapped = self.getRitualGenerator()._findMapSpecialization(mapType)
     if mapped is None or not self._hasMapRituals(mapped):
       return None
     found = []
@@ -1508,7 +1508,7 @@ class ClassGenerator:
     ----------
 
     mapped : Record
-      The kind, as 'RitualGenerator._findMapKind' describes it.
+      The kind, as 'RitualGenerator._findMapSpecialization' describes it.
     """
     pattern, holds = mapped['pattern'], mapped['holds']
     spelled = []
@@ -2075,9 +2075,9 @@ class ClassGenerator:
     of the part has to know that each is found in this file."""
     generator = self.getRitualGenerator()
     names = []  # type: List[str]
-    for listed in generator.getOwnListKinds():
+    for listed in generator.getOwnListSpecializations():
       names.extend(generator.getListNames(listed))
-    for mapped in generator.getOwnMapKinds():
+    for mapped in generator.getOwnMapSpecializations():
       names.extend(generator.getMapNames(mapped))
     return names
 

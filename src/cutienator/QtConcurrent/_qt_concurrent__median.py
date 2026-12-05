@@ -229,7 +229,8 @@ class Median(CuteMixin, metaclass=MetaCute):
     """
     #  QtConcurrent::Median::Median()
     self._noteCreation(Median, lambda: Rituals.callFrom(
-        'QtConcurrent', 'ritual_ZN12QtConcurrent6MedianC1Ev'))
+        'QtConcurrent', 'ritual_ZN12QtConcurrent6MedianC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Median) -> None:
@@ -249,7 +250,8 @@ class Median(CuteMixin, metaclass=MetaCute):
     #  QtConcurrent::Median::Median(const QtConcurrent::Median &other)
     self._noteCreation(Median, lambda: Rituals.callFrom(
         'QtConcurrent', 'ritual_ZN12QtConcurrent6MedianC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -378,7 +378,8 @@ class QWheelEvent(QSinglePointEvent):
     """
     #  QWheelEvent::QWheelEvent(const QWheelEvent &a0)
     self._noteCreation(QWheelEvent, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QWheelEventC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN11QWheelEventC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(
       QPointF, QPointF, QPoint, QPoint, Qt.MouseButtons,
@@ -473,10 +474,12 @@ class QWheelEvent(QSinglePointEvent):
         'QtGui',
         'ritual_ZN11QWheelEventC1ERK7QPointFS2_6QPointS3_6QFlagsIN2Qt11Mous'
         'eButtonEES4_INS5_16KeyboardModifierEENS5_11ScrollPhaseEbNS5_16Mous'
-        'eEventSourceEPK15QPointingDevice', self._valueOf(pos, 'QPointF'),
-        self._valueOf(globalPos, 'QPointF'), self._valueOf(pixelDelta),
-        self._valueOf(angleDelta), buttons.value, modifiers.value,
-        phase.value, inverted, source.value, self._addressOf(device)))
+        'eEventSourceEPK15QPointingDevice',
+        self._valueOf(pos, 'QPointF'), self._valueOf(globalPos, 'QPointF'),
+        self._valueOf(pixelDelta), self._valueOf(angleDelta), buttons.value,
+        modifiers.value, phase.value, inverted, source.value,
+        self._addressOf(device),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

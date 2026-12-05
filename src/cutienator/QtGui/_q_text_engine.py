@@ -421,7 +421,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       #  QTextEngine::FontEngineCache::FontEngineCache()
       self._noteCreation(
           QTextEngine.FontEngineCache, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN11QTextEngine15FontEngineCacheC1Ev'))
+              'QtGui', 'ritual_ZN11QTextEngine15FontEngineCacheC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QTextEngine.FontEngineCache) -> None:
@@ -446,7 +447,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QTextEngine.FontEngineCache, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN11QTextEngine15FontEngineCacheC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -698,7 +700,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       #  QTextEngine::ItemDecoration::ItemDecoration()
       self._noteCreation(
           QTextEngine.ItemDecoration, lambda: Rituals.callFrom(
-              'QtGui', 'ritual_ZN11QTextEngine14ItemDecorationC1Ev'))
+              'QtGui', 'ritual_ZN11QTextEngine14ItemDecorationC1Ev',
+          ))
 
     @overload(float, float, float, QPen)
     def __init__(self, x1: float, x2: float, y: float, pen: QPen) -> None:
@@ -731,7 +734,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QTextEngine.ItemDecoration, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN11QTextEngine14ItemDecorationC1EdddRK4QPen',
-              x1, x2, y, self._valueOf(pen)))
+              x1, x2, y, self._valueOf(pen),
+          ))
 
     @overload(THIS)
     def __init__(self, other: QTextEngine.ItemDecoration) -> None:
@@ -755,7 +759,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QTextEngine.ItemDecoration, lambda: Rituals.callFrom(
               'QtGui', 'ritual_ZN11QTextEngine14ItemDecorationC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1206,7 +1211,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       """
       #  QTextEngine::LayoutData::LayoutData()
       self._noteCreation(QTextEngine.LayoutData, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QTextEngine10LayoutDataC1Ev'))
+          'QtGui', 'ritual_ZN11QTextEngine10LayoutDataC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QTextEngine.LayoutData) -> None:
@@ -1229,7 +1235,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QTextEngine.LayoutData, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QTextEngine10LayoutDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload(str, object, int)
     def __init__(
@@ -1267,7 +1274,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       stack_memory = self._memoryOf(stack_memory, ctypes.c_void_p, True)
       self._noteCreation(QTextEngine.LayoutData, lambda: Rituals.callFrom(
           'QtGui', 'ritual_ZN11QTextEngine10LayoutDataC1ERK7QStringPPvx',
-          str, stack_memory[0], mem_size))
+          str, stack_memory[0], mem_size,
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1513,7 +1521,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
       """
       #  QTextEngine::SpecialData::SpecialData()
       self._noteCreation(QTextEngine.SpecialData, lambda: Rituals.callFrom(
-          'QtGui', 'ritual_ZN11QTextEngine11SpecialDataC1Ev'))
+          'QtGui', 'ritual_ZN11QTextEngine11SpecialDataC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1572,8 +1581,9 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     levels = CuteMixin._memoryOf(levels, ctypes.c_ubyte, False)
     visualOrder = ctypes.c_int()
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextEngine11bidiReorderEiPKhPi', numRuns,
-        levels[0], ctypes.addressof(visualOrder))
+        'QtGui', 'ritual_ZN11QTextEngine11bidiReorderEiPKhPi',
+        numRuns, levels[0], ctypes.addressof(visualOrder),
+    )
     return visualOrder.value
 
   @staticmethod
@@ -1594,7 +1604,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QTextEngine::init(QTextEngine *e)
     Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextEngine4initEPS_', CuteMixin._addressOf(e))
+        'QtGui', 'ritual_ZN11QTextEngine4initEPS_', CuteMixin._addressOf(e),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2846,7 +2857,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QTextEngine::QTextEngine()
     self._noteCreation(QTextEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextEngineC1Ev'))
+        'QtGui', 'ritual_ZN11QTextEngineC1Ev',
+    ))
 
   @overload(str, QFont)
   def __init__(self, str: str, f: QFont) -> None:
@@ -2867,8 +2879,9 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QTextEngine::QTextEngine(const QString &str, const QFont &f)
     self._noteCreation(QTextEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextEngineC1ERK7QStringRK5QFont', str,
-        self._valueOf(f)))
+        'QtGui', 'ritual_ZN11QTextEngineC1ERK7QStringRK5QFont',
+        str, self._valueOf(f),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QTextEngine) -> None:
@@ -2887,7 +2900,8 @@ class QTextEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QTextEngine::QTextEngine(const QTextEngine &other)
     self._noteCreation(QTextEngine, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN11QTextEngineC1ERKS_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN11QTextEngineC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

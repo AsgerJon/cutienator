@@ -163,7 +163,8 @@ class QWasmAudioDevice(QAudioDevicePrivate):
         'QtMultimedia',
         'ritual_ZN16QWasmAudioDeviceC1EPKcS1_bN12QAudioDevice4ModeE',
         self._bytesOf(device), self._bytesOf(description), isDefault,
-        mode.value))
+        mode.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWasmAudioDevice) -> None:
@@ -184,7 +185,8 @@ class QWasmAudioDevice(QAudioDevicePrivate):
     #  QWasmAudioDevice::QWasmAudioDevice(const QWasmAudioDevice &other)
     self._noteCreation(QWasmAudioDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN16QWasmAudioDeviceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

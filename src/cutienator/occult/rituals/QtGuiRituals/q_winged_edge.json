@@ -41,6 +41,7 @@
     "ritual_get_11QWingedEdge13m_splitPoints": ["address", "address"],
     "ritual_set_11QWingedEdge13m_splitPoints": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZNK11QWingedEdge6toPathEv": ["address", "address"]
   }
 }

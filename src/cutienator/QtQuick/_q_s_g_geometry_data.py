@@ -103,7 +103,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     #  QSGGeometryData *QSGGeometryData::data(const QSGGeometry *g)
     address = Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QSGGeometryData4dataEPK11QSGGeometry',
-        CuteMixin._addressOf(g))
+        CuteMixin._addressOf(g),
+    )
     return QSGGeometryData._cuteAt(address)
 
   @staticmethod
@@ -136,7 +137,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     #      *data)
     Rituals.callFrom(
         'QtQuick', 'ritual_ZN15QSGGeometryData7installEPK11QSGGeometryPS_',
-        CuteMixin._addressOf(g), CuteMixin._addressOf(data))
+        CuteMixin._addressOf(g), CuteMixin._addressOf(data),
+    )
 
   @staticmethod
   @overload(QSGGeometry)
@@ -160,7 +162,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN15QSGGeometryData18hasDirtyVertexDataEPK11QSGGeometry',
-        CuteMixin._addressOf(g))
+        CuteMixin._addressOf(g),
+    )
 
   @staticmethod
   @overload(QSGGeometry)
@@ -184,7 +187,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN15QSGGeometryData20clearDirtyVertexDataEPK11QSGGeometry',
-        CuteMixin._addressOf(g))
+        CuteMixin._addressOf(g),
+    )
 
   @staticmethod
   @overload(QSGGeometry)
@@ -208,7 +212,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick',
         'ritual_ZN15QSGGeometryData17hasDirtyIndexDataEPK11QSGGeometry',
-        CuteMixin._addressOf(g))
+        CuteMixin._addressOf(g),
+    )
 
   @staticmethod
   @overload(QSGGeometry)
@@ -232,7 +237,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtQuick',
         'ritual_ZN15QSGGeometryData19clearDirtyIndexDataEPK11QSGGeometry',
-        CuteMixin._addressOf(g))
+        CuteMixin._addressOf(g),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,7 +304,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     """
     #  QSGGeometryData::QSGGeometryData()
     self._noteCreation(QSGGeometryData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN15QSGGeometryDataC1Ev'))
+        'QtQuick', 'ritual_ZN15QSGGeometryDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSGGeometryData) -> None:
@@ -318,8 +325,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
     """
     #  QSGGeometryData::QSGGeometryData(const QSGGeometryData &other)
     self._noteCreation(QSGGeometryData, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN15QSGGeometryDataC1ERKS_',
-        self._valueOf(other)))
+        'QtQuick', 'ritual_ZN15QSGGeometryDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

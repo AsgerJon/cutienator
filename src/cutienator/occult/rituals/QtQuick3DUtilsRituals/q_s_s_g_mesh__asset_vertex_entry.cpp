@@ -110,3 +110,47 @@ void ritual_set_8QSSGMesh16AssetVertexEntry13morphTargetId(
     qint32 value) {
   self->morphTargetId = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSSGMesh::AssetVertexEntry>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::AssetVertexEntry> *ritual_list_make_QSSGMesh__AssetVertexEntry() {
+  return new QList<QSSGMesh::AssetVertexEntry>();
+}
+
+//  void QList<QSSGMesh::AssetVertexEntry>::append(const
+//      QSSGMesh::AssetVertexEntry &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGMesh__AssetVertexEntry(
+    QList<QSSGMesh::AssetVertexEntry> *self,
+    const QSSGMesh::AssetVertexEntry *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGMesh::AssetVertexEntry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGMesh__AssetVertexEntry(
+    const QList<QSSGMesh::AssetVertexEntry> *self) {
+  return self->size();
+}
+
+//  const QSSGMesh::AssetVertexEntry
+//      &QList<QSSGMesh::AssetVertexEntry>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSSGMesh::AssetVertexEntry *ritual_list_at_QSSGMesh__AssetVertexEntry(
+    const QList<QSSGMesh::AssetVertexEntry> *self,
+    long long index) {
+  return new QSSGMesh::AssetVertexEntry(self->at(index));
+}
+
+//  QList<QSSGMesh::AssetVertexEntry>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGMesh__AssetVertexEntry(
+    QList<QSSGMesh::AssetVertexEntry> *self) {
+  delete self;
+}

@@ -91,6 +91,10 @@
     ],
     "ritual_own_ZN16BoxPlotChartItem15calculateLayoutEv": [
       "address", "address"
+    ],
+    "ritual_get_16BoxPlotChartItem10m_boxTable": ["address", "address"],
+    "ritual_set_16BoxPlotChartItem10m_boxTable": [
+      "nothing", "address", "address"
     ]
   }
 }

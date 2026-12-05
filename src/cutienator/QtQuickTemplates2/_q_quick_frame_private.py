@@ -99,7 +99,8 @@ class QQuickFramePrivate(QQuickPanePrivate):
     """
     #  QQuickFramePrivate::QQuickFramePrivate()
     self._noteCreation(QQuickFramePrivate, lambda: Rituals.callFrom(
-        'QtQuickTemplates2', 'ritual_ZN18QQuickFramePrivateC1Ev'))
+        'QtQuickTemplates2', 'ritual_ZN18QQuickFramePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

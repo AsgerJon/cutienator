@@ -134,7 +134,8 @@ class QRenderPassForeign(CuteMixin, metaclass=MetaCute):
     """
     #  QRenderPassForeign::QRenderPassForeign()
     self._noteCreation(QRenderPassForeign, lambda: Rituals.callFrom(
-        'Qt3DQuickRender', 'ritual_ZN18QRenderPassForeignC1Ev'))
+        'Qt3DQuickRender', 'ritual_ZN18QRenderPassForeignC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRenderPassForeign) -> None:
@@ -157,7 +158,8 @@ class QRenderPassForeign(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QRenderPassForeign, lambda: Rituals.callFrom(
         'Qt3DQuickRender', 'ritual_ZN18QRenderPassForeignC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

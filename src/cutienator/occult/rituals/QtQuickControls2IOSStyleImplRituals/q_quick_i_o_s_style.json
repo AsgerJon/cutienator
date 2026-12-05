@@ -8,6 +8,15 @@
     "ritual_ZNK14QQuickIOSStyle10metaObjectEv": ["address", "address"],
     "ritual_ZN14QQuickIOSStyleD1Ev": ["nothing", "address"],
     "ritual_take_QQuickIOSStyle": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QQuickIOSStyle": ["address"]
+    "ritual_method_list_QQuickIOSStyle": ["address"],
+    "ritual_ZN14QQuickIOSStyle11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN14QQuickIOSStyle11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN14QQuickIOSStyle22qt_qmlMarker_singletonEv": [
+      "nothing", "address"
+    ]
   }
 }

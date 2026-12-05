@@ -52,6 +52,16 @@
     "ritual_get_15QWebEngineFrame4m_id": ["unsigned long long", "address"],
     "ritual_set_15QWebEngineFrame4m_id": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringDn": [
+      "nothing", "address", "text"
+    ],
+    "ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringjDn": [
+      "nothing", "address", "text", "unsigned int"
+    ],
+    "ritual_ZN15QWebEngineFrame10printToPdfEDn": ["nothing", "address"],
+    "ritual_ZN15QWebEngineFrame14printToPdfImplEPN9QtPrivate15QSlotObjectBaseE": [
+      "nothing", "address", "address"
     ]
   }
 }

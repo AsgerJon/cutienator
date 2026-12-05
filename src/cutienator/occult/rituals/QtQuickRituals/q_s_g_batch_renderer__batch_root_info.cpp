@@ -93,3 +93,26 @@ void ritual_set_16QSGBatchRenderer13BatchRootInfo15availableOrders(
     int value) {
   self->availableOrders = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QSet<Node *>
+//      QSGBatchRenderer::BatchRootInfo::subRoots
+extern "C" Q_DECL_EXPORT
+QSet<QSGBatchRenderer::Node *> *ritual_get_16QSGBatchRenderer13BatchRootInfo8subRoots(
+    QSGBatchRenderer::BatchRootInfo *self) {
+  return &self->subRoots;
+}
+
+//  writes the data member QSet<Node *>
+//      QSGBatchRenderer::BatchRootInfo::subRoots
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13BatchRootInfo8subRoots(
+    QSGBatchRenderer::BatchRootInfo *self,
+    const QSet<QSGBatchRenderer::Node *> *value) {
+  self->subRoots = *value;
+}

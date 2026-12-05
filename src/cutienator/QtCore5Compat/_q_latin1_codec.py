@@ -264,7 +264,8 @@ class QLatin1Codec(QTextCodec):
     """
     #  QLatin1Codec::QLatin1Codec()
     self._noteCreation(QLatin1Codec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN12QLatin1CodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN12QLatin1CodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1013,7 +1013,8 @@ class QCanvasPainter(CuteMixin, metaclass=MetaCute):
     """
     #  QCanvasPainter::QCanvasPainter()
     self._noteCreation(QCanvasPainter, lambda: Rituals.callFrom(
-        'QtCanvasPainter', 'ritual_ZN14QCanvasPainterC1Ev'))
+        'QtCanvasPainter', 'ritual_ZN14QCanvasPainterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

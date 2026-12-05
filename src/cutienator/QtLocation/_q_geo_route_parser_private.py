@@ -265,7 +265,8 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     """
     #  QGeoRouteParserPrivate::QGeoRouteParserPrivate()
     self._noteCreation(QGeoRouteParserPrivate, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN22QGeoRouteParserPrivateC1Ev'))
+        'QtLocation', 'ritual_ZN22QGeoRouteParserPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

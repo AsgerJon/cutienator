@@ -120,7 +120,8 @@ class QOpenGLTimerQuery(QObject):
     #  QString QOpenGLTimerQuery::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN17QOpenGLTimerQuery2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,7 +260,8 @@ class QOpenGLTimerQuery(QObject):
     #  QOpenGLTimerQuery::QOpenGLTimerQuery(QObject *parent)
     self._noteCreation(QOpenGLTimerQuery, lambda: Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN17QOpenGLTimerQueryC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

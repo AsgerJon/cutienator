@@ -134,7 +134,8 @@ class QQmlFileSelectorPrivate(QObjectPrivate):
     """
     #  QQmlFileSelectorPrivate::QQmlFileSelectorPrivate()
     self._noteCreation(QQmlFileSelectorPrivate, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN23QQmlFileSelectorPrivateC1Ev'))
+        'QtQml', 'ritual_ZN23QQmlFileSelectorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

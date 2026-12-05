@@ -207,6 +207,13 @@
     "ritual_get_21QOpenGLTexturePrivate8features": ["int", "address"],
     "ritual_set_21QOpenGLTexturePrivate8features": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN21QOpenGLTexturePrivate25initializeOpenGLFunctionsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN21QOpenGLTexturePrivate6createEv": ["bool", "address"],
+    "ritual_ZN21QOpenGLTexturePrivate17setCompressedDataEiiiN14QOpenGLTexture11CubeMapFaceEiPKvPK27QOpenGLPixelTransferOptions": [
+      "nothing", "address", "int", "int", "int", "int", "int", "address", "address"
     ]
   }
 }

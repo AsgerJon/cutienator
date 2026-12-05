@@ -195,7 +195,8 @@ class QGyroscopeReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QGyroscopeReadingPrivate::QGyroscopeReadingPrivate()
     self._noteCreation(QGyroscopeReadingPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN24QGyroscopeReadingPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN24QGyroscopeReadingPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QGyroscopeReadingPrivate) -> None:
@@ -218,7 +219,8 @@ class QGyroscopeReadingPrivate(CuteMixin, metaclass=MetaCute):
     #      QGyroscopeReadingPrivate &other)
     self._noteCreation(QGyroscopeReadingPrivate, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN24QGyroscopeReadingPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

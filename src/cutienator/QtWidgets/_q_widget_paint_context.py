@@ -421,8 +421,10 @@ class QWidgetPaintContext(CuteMixin, metaclass=MetaCute):
         'QtWidgets',
         'ritual_ZN19QWidgetPaintContextC1EP12QPaintDeviceRK7QRegionRK6QPoin'
         't6QFlagsIN14QWidgetPrivate14DrawWidgetFlagEEP8QPainterP21QWidgetRe'
-        'paintManager', self._addressOf(d, 'QPaintDevice'), self._valueOf(r),
-        self._valueOf(o), f.value, self._addressOf(p), self._addressOf(rpm)))
+        'paintManager',
+        self._addressOf(d, 'QPaintDevice'), self._valueOf(r),
+        self._valueOf(o), f.value, self._addressOf(p), self._addressOf(rpm),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QWidgetPaintContext) -> None:
@@ -445,7 +447,8 @@ class QWidgetPaintContext(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QWidgetPaintContext, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN19QWidgetPaintContextC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

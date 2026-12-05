@@ -2331,3 +2331,36 @@ void ritual_ZN18RCCResourceLibrary12writeNumber8Ey(
     quint64 number) {
   self->writeNumber8(number);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  RCCResourceLibrary::~RCCResourceLibrary()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18RCCResourceLibraryD1Ev(RCCResourceLibrary *self) {
+  delete self;
+}
+
+//  ResourceDataFileMap RCCResourceLibrary::resourceDataFileMap() const
+extern "C" Q_DECL_EXPORT
+RCCResourceLibrary::ResourceDataFileMap *ritual_ZNK18RCCResourceLibrary19resourceDataFileMapEv(
+    const RCCResourceLibrary *self) {
+  return new RCCResourceLibrary::ResourceDataFileMap(
+      self->resourceDataFileMap());
+}
+
+//  reads the data member const Strings RCCResourceLibrary::m_strings
+extern "C" Q_DECL_EXPORT
+RCCResourceLibrary::Strings *ritual_get_18RCCResourceLibrary9m_strings(
+    RCCResourceLibrary *self) {
+  return new RCCResourceLibrary::Strings(self->m_strings);
+}
+
+//  a RCCResourceLibrary::ResourceDataFileMap a ritual of RCCResourceLibrary
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_RCCResourceLibrary__RCCResourceLibrary_ResourceDataFileMap(
+    RCCResourceLibrary::ResourceDataFileMap *self) {
+  delete self;
+}

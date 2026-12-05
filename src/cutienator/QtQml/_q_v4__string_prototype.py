@@ -111,7 +111,9 @@ class StringPrototype(QV4.StringObject):
     address = Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV415StringPrototype16defaultPrototypeEPNS_15ExecutionEn'
-        'gineE', CuteMixin._addressOf(e))
+        'gineE',
+        CuteMixin._addressOf(e),
+    )
     return QV4.Object._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

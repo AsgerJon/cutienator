@@ -263,7 +263,8 @@ class QLottieSpatialProperty(CuteMixin, metaclass=MetaCute):
     """
     #  QLottieSpatialProperty::QLottieSpatialProperty()
     self._noteCreation(QLottieSpatialProperty, lambda: Rituals.callFrom(
-        'QtLottie', 'ritual_ZN22QLottieSpatialPropertyC1Ev'))
+        'QtLottie', 'ritual_ZN22QLottieSpatialPropertyC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLottieSpatialProperty) -> None:
@@ -286,7 +287,8 @@ class QLottieSpatialProperty(CuteMixin, metaclass=MetaCute):
     #      QLottieSpatialProperty &other)
     self._noteCreation(QLottieSpatialProperty, lambda: Rituals.callFrom(
         'QtLottie', 'ritual_ZN22QLottieSpatialPropertyC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

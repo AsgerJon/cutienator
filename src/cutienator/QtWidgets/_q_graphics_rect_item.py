@@ -433,7 +433,8 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     #  QGraphicsRectItem::QGraphicsRectItem(QGraphicsItem *parent)
     self._noteCreation(QGraphicsRectItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QGraphicsRectItemC1EP13QGraphicsItem',
-        self._addressOf(parent, 'QGraphicsItem')))
+        self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(QRectF)
   @overload(QRectF, QGraphicsItem)
@@ -467,7 +468,8 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     self._noteCreation(QGraphicsRectItem, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QGraphicsRectItemC1ERK6QRectFP13QGraphicsItem',
-        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem')))
+        self._valueOf(rect), self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   @overload(float, float, float, float)
   @overload(float, float, float, float, QGraphicsItem)
@@ -511,7 +513,8 @@ class QGraphicsRectItem(QAbstractGraphicsShapeItem):
     #      h, QGraphicsItem *parent)
     self._noteCreation(QGraphicsRectItem, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QGraphicsRectItemC1EddddP13QGraphicsItem',
-        x, y, w, h, self._addressOf(parent, 'QGraphicsItem')))
+        x, y, w, h, self._addressOf(parent, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

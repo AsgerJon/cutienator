@@ -137,6 +137,18 @@
     ],
     "ritual_ZN28DeclarativeCandlestickSeries18handleBrushChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN28DeclarativeCandlestickSeries14seriesChildrenEv": [
+      "address", "address"
+    ],
+    "ritual_set_28DeclarativeCandlestickSeries12m_brushImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_DeclarativeCandlestickSeries__QQmlListProperty_QObject": [
+      "nothing", "address"
     ]
   }
 }

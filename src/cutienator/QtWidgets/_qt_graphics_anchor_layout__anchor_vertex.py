@@ -52,9 +52,8 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  Every function of Qt's QtGraphicsAnchorLayout::AnchorVertex that has a
-  ritual and that Python can call so far, 1 name in all: 'toString'. It can
-  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  No function of Qt's QtGraphicsAnchorLayout::AnchorVertex yet. It can be
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
   QtGraphicsAnchorLayout::AnchorVertex that Python can read are attributes, 3
   in all: 'm_item', 'm_edge', 'distance'; see the section 'NAMESPACE'.
 
@@ -91,23 +90,6 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtGraphicsAnchorLayout::AnchorVertex'
-
-  #  A C++ QtGraphicsAnchorLayout::AnchorVertex Python makes is of a Cute++
-  #  class, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
-  __take_ritual__ = 'ritual_take_QtGraphicsAnchorLayout_AnchorVertex'
-
-  #  The functions Qt calls itself that QtGraphicsAnchorLayout::AnchorVertex
-  #  is the first to declare. A class of a program built on it can write one
-  #  anew, and Qt then calls that. For each name: the key C++ knows the
-  #  function by, what it gives, and what it takes.
-  __virtual_functions__ = {
-      'toString': (
-          ('_ZNK22QtGraphicsAnchorLayout12AnchorVertex8toStringEv',
-           ('address', 'text', ''),
-           ()),
-      ),
-  }
 
   #  Qt's '~QtGraphicsAnchorLayout::AnchorVertex()'. Naming it makes this a
   #  value class: Python owns every C++ QtGraphicsAnchorLayout::AnchorVertex
@@ -171,27 +153,6 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_22QtGraphicsAnchorLayout12AnchorVertex8distance',
     )
-
-  def toString(self) -> str:
-    """
-    Calls Qt's 'QString QtGraphicsAnchorLayout::AnchorVertex::toString()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtgraphicsanchorlayout-anchorvertex.html#toString
-
-    Returns
-    -------
-
-    str
-      The text Qt gave back.
-    """
-    #  QString QtGraphicsAnchorLayout::AnchorVertex::toString() const
-    ritual = 'ritual_ZNK22QtGraphicsAnchorLayout12AnchorVertex8toStringEv'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK22QtGraphicsAnchorLayout12AnchorVertex8toStringEv')
-    return self.uglySide.call(ritual)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,7 +261,8 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
         'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1EP19QGraphicsLayo'
         'utItemN2Qt11AnchorPointE',
-        self._addressOf(item, 'QGraphicsLayoutItem'), edge.value))
+        self._addressOf(item, 'QGraphicsLayoutItem'), edge.value,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -314,7 +276,8 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
     """
     #  QtGraphicsAnchorLayout::AnchorVertex::AnchorVertex()
     self._noteCreation(AnchorVertex, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1Ev'))
+        'QtWidgets', 'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: AnchorVertex) -> None:
@@ -339,7 +302,8 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
     self._noteCreation(AnchorVertex, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,7 +330,7 @@ class AnchorVertex(CuteMixin, metaclass=MetaCute):
 #  QtGraphicsAnchorLayout::AnchorVertex, which 'QList[AnchorVertex]' gives.
 #  It is made here, so that there is one as soon as there can be a
 #  QtGraphicsAnchorLayout::AnchorVertex.
-QList.createKind(
+QList.createSpecialization(
     AnchorVertex, 'address',
     make='ritual_list_make_QtGraphicsAnchorLayout__AnchorVertex_ptr',
     add='ritual_list_add_QtGraphicsAnchorLayout__AnchorVertex_ptr',

@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QQuickBulkValueAnimator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -215,7 +216,9 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
     self._noteCreation(QQuickPathAnimationAnimator, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN27QQuickPathAnimationAnimatorC1EP26QQuickPathAnimationPri'
-        'vate', self._addressOf(priv)))
+        'vate',
+        self._addressOf(priv),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,3 +251,21 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
     self.uglySide.call(
         'ritual_ZN27QQuickPathAnimationAnimator13clearTemplateEv',
     )
+
+
+#  Qt's 'QHash<QQuickItem *, QQuickPathAnimationAnimator *>', which
+#  'QHash[QQuickItem, QQuickPathAnimationAnimator]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+from . import QQuickItem
+QHash.createSpecialization(
+    QQuickItem, QQuickPathAnimationAnimator, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+    put='ritual_map_put_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+    size='ritual_map_size_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+    key='ritual_map_key_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+    value='ritual_map_value_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+    has='ritual_map_has_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+    get='ritual_map_get_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+    drop='ritual_map_drop_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr',
+)

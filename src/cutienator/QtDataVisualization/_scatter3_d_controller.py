@@ -277,7 +277,8 @@ class Scatter3DController(Abstract3DController):
       self._noteCreation(
           Scatter3DController.ChangeItem, lambda: Rituals.callFrom(
               'QtDataVisualization',
-              'ritual_ZN19Scatter3DController10ChangeItemC1Ev'))
+              'ritual_ZN19Scatter3DController10ChangeItemC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: Scatter3DController.ChangeItem) -> None:
@@ -303,7 +304,8 @@ class Scatter3DController(Abstract3DController):
           Scatter3DController.ChangeItem, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN19Scatter3DController10ChangeItemC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,7 +331,7 @@ class Scatter3DController(Abstract3DController):
   #  Scatter3DController::ChangeItem, which 'QList[ChangeItem]' gives. It is
   #  made here, so that there is one as soon as there can be a
   #  Scatter3DController::ChangeItem.
-  QList.createKind(
+  QList.createSpecialization(
       ChangeItem, 'value',
       make='ritual_list_make_Scatter3DController__ChangeItem',
       add='ritual_list_add_Scatter3DController__ChangeItem',
@@ -587,7 +589,8 @@ class Scatter3DController(Abstract3DController):
       self._noteCreation(
           Scatter3DController.InsertRemoveRecord, lambda: Rituals.callFrom(
               'QtDataVisualization',
-              'ritual_ZN19Scatter3DController18InsertRemoveRecordC1Ev'))
+              'ritual_ZN19Scatter3DController18InsertRemoveRecordC1Ev',
+          ))
 
     @overload(bool, int, int, QAbstract3DSeries)
     @overload(bool, int, int, NoneType)
@@ -629,8 +632,9 @@ class Scatter3DController(Abstract3DController):
           Scatter3DController.InsertRemoveRecord, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN19Scatter3DController18InsertRemoveRecordC1EbiiP17Q'
-              'Abstract3DSeries', isInsert, startIndex, count,
-              self._addressOf(series)))
+              'Abstract3DSeries',
+              isInsert, startIndex, count, self._addressOf(series),
+          ))
 
     @overload(THIS)
     def __init__(
@@ -659,7 +663,8 @@ class Scatter3DController(Abstract3DController):
           Scatter3DController.InsertRemoveRecord, lambda: Rituals.callFrom(
               'QtDataVisualization',
               'ritual_ZN19Scatter3DController18InsertRemoveRecordC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -685,7 +690,7 @@ class Scatter3DController(Abstract3DController):
   #  Scatter3DController::InsertRemoveRecord, which
   #  'QList[InsertRemoveRecord]' gives. It is made here, so that there is one
   #  as soon as there can be a Scatter3DController::InsertRemoveRecord.
-  QList.createKind(
+  QList.createSpecialization(
       InsertRemoveRecord, 'value',
       make='ritual_list_make_Scatter3DController__InsertRemoveRecord',
       add='ritual_list_add_Scatter3DController__InsertRemoveRecord',
@@ -738,7 +743,8 @@ class Scatter3DController(Abstract3DController):
     #  QString Scatter3DController::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtDataVisualization', 'ritual_ZN19Scatter3DController2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def invalidSelectionIndex() -> int:
@@ -751,7 +757,8 @@ class Scatter3DController(Abstract3DController):
     #  int Scatter3DController::invalidSelectionIndex()
     return Rituals.callFrom(
         'QtDataVisualization',
-        'ritual_ZN19Scatter3DController21invalidSelectionIndexEv')
+        'ritual_ZN19Scatter3DController21invalidSelectionIndexEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1166,7 +1173,8 @@ class Scatter3DController(Abstract3DController):
     self._noteCreation(Scatter3DController, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN19Scatter3DControllerC1E5QRectP8Q3DScene',
-        self._valueOf(rect), self._addressOf(scene)))
+        self._valueOf(rect), self._addressOf(scene),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

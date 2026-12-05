@@ -246,7 +246,8 @@ class ShaderBuilderUpdate(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::ShaderBuilderUpdate::ShaderBuilderUpdate()
     self._noteCreation(ShaderBuilderUpdate, lambda: Rituals.callFrom(
         'Qt3DRender',
-        'ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1Ev'))
+        'ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ShaderBuilderUpdate) -> None:
@@ -271,7 +272,8 @@ class ShaderBuilderUpdate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ShaderBuilderUpdate, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

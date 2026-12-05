@@ -1998,3 +1998,129 @@ void ritual_set_19QDockAreaLayoutInfo11tabBarShape(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+
+//  QLayoutItem *QDockAreaLayoutInfo::plug(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_ZN19QDockAreaLayoutInfo4plugERK5QListIiE(
+    QDockAreaLayoutInfo *self,
+    const QList<int> *path) {
+  return self->plug(*path);
+}
+
+//  QLayoutItem *QDockAreaLayoutInfo::unplug(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_ZN19QDockAreaLayoutInfo6unplugERK5QListIiE(
+    QDockAreaLayoutInfo *self,
+    const QList<int> *path) {
+  return self->unplug(*path);
+}
+
+//  void QDockAreaLayoutInfo::remove(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDockAreaLayoutInfo6removeERK5QListIiE(
+    QDockAreaLayoutInfo *self,
+    const QList<int> *path) {
+  self->remove(*path);
+}
+
+//  void QDockAreaLayoutInfo::remove(QWidget *widget)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDockAreaLayoutInfo6removeEP7QWidget(
+    QDockAreaLayoutInfo *self,
+    QWidget *widget) {
+  self->remove(widget);
+}
+
+//  void QDockAreaLayoutInfo::unnest(int index)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDockAreaLayoutInfo6unnestEi(
+    QDockAreaLayoutInfo *self,
+    int index) {
+  self->unnest(index);
+}
+
+//  void QDockAreaLayoutInfo::split(int index, Qt::Orientation orientation,
+//      QLayoutItem *dockWidgetItem)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDockAreaLayoutInfo5splitEiN2Qt11OrientationEP11QLayoutItem(
+    QDockAreaLayoutInfo *self,
+    int index,
+    Qt::Orientation orientation,
+    QLayoutItem *dockWidgetItem) {
+  self->split(index, orientation, dockWidgetItem);
+}
+
+//  QDockAreaLayoutItem &QDockAreaLayoutInfo::item(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutItem *ritual_ZN19QDockAreaLayoutInfo4itemERK5QListIiE(
+    QDockAreaLayoutInfo *self,
+    const QList<int> *path) {
+  return &(self->item(*path));
+}
+
+//  QDockAreaLayoutInfo *QDockAreaLayoutInfo::info(const QList<int> &path)
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutInfo *ritual_ZN19QDockAreaLayoutInfo4infoERK5QListIiE(
+    QDockAreaLayoutInfo *self,
+    const QList<int> *path) {
+  return self->info(*path);
+}
+
+//  std::unique_ptr<QLayoutItem> QDockAreaLayoutInfo::takeWidgetItem(QWidget
+//      *widget)
+extern "C" Q_DECL_EXPORT
+std::unique_ptr<QLayoutItem> *ritual_ZN19QDockAreaLayoutInfo14takeWidgetItemEP7QWidget(
+    QDockAreaLayoutInfo *self,
+    QWidget *widget) {
+  return new std::unique_ptr<QLayoutItem>(self->takeWidgetItem(widget));
+}
+
+//  void QDockAreaLayoutInfo::deleteAllLayoutItems()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDockAreaLayoutInfo20deleteAllLayoutItemsEv(
+    QDockAreaLayoutInfo *self) {
+  self->deleteAllLayoutItems();
+}
+
+#if QT_CONFIG(tabbar)
+//  void QDockAreaLayoutInfo::setTabBarShape(int shape)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDockAreaLayoutInfo14setTabBarShapeEi(
+    QDockAreaLayoutInfo *self,
+    int shape) {
+  self->setTabBarShape(shape);
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  int QDockAreaLayoutInfo::tabIndexToListIndex(int a0) const
+extern "C" Q_DECL_EXPORT
+int ritual_ZNK19QDockAreaLayoutInfo19tabIndexToListIndexEi(
+    const QDockAreaLayoutInfo *self,
+    int a0) {
+  return self->tabIndexToListIndex(a0);
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  void QDockAreaLayoutInfo::moveTab(int from, int to)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN19QDockAreaLayoutInfo7moveTabEii(
+    QDockAreaLayoutInfo *self,
+    int from,
+    int to) {
+  self->moveTab(from, to);
+}
+#endif  // QT_CONFIG(tabbar)
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

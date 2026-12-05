@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QAbstract3DSeriesPrivate, QSurface3DSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -27,7 +28,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPoint
   from ..QtGui import QColor, QImage
-  from . import QAbstractDataProxy, QQuickGraphsItem, QValue3DAxis
+  from . import QAbstractDataProxy, QQuickGraphsItem, QSurfaceDataItem
+  from . import QValue3DAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,6 +39,7 @@ else:
   QImage = WAIT['QImage']
   QPoint = WAIT['QPoint']
   QQuickGraphsItem = WAIT['QQuickGraphsItem']
+  QSurfaceDataItem = WAIT['QtGraphs:QSurfaceDataItem']
   QValue3DAxis = WAIT['QtGraphs:QValue3DAxis']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -57,16 +60,16 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   -----------
 
   Every function of Qt's QSurface3DSeriesPrivate that has a ritual and that
-  Python can call so far, 17 names in all: 'q_func', 'setDataProxy',
+  Python can call so far, 18 names in all: 'q_func', 'setDataProxy',
   'connectGraphAndProxy', 'createItemLabel', 'setSelectedPoint',
   'setDrawMode', 'setTexture', 'setWireframeColor', 'setRowsSanitized',
-  'clearRow', 'clearArray', 'setAxisX', 'setAxisY', 'setAxisZ', 'resetAxisX',
-  'resetAxisY', 'resetAxisZ'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QSurface3DSeriesPrivate that Python
-  can read are attributes, 10 in all: 'm_selectedPoint', 'm_shading',
-  'm_drawMode', 'm_texture', 'm_textureFile', 'm_wireframeColor',
-  'm_rowsSanitized', 'm_axisX', 'm_axisY', 'm_axisZ'; see the section
-  'NAMESPACE'.
+  'setDataArray', 'clearRow', 'clearArray', 'setAxisX', 'setAxisY',
+  'setAxisZ', 'resetAxisX', 'resetAxisY', 'resetAxisZ'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSurface3DSeriesPrivate that Python can read are attributes, 11 in all:
+  'm_dataArray', 'm_selectedPoint', 'm_shading', 'm_drawMode', 'm_texture',
+  'm_textureFile', 'm_wireframeColor', 'm_rowsSanitized', 'm_axisX',
+  'm_axisY', 'm_axisZ'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,8 +82,6 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   - Qt's 'void QSurface3DSeriesPrivate::setShading(const
     QSurface3DSeries::Shading shading)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'void QSurface3DSeriesPrivate::setDataArray(const QSurfaceDataArray
-    &newDataArray)': names 'QSurfaceDataArray', which has no cute class yet.
 
   What to expect
   --------------
@@ -94,8 +95,8 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
     is as in C++.
   - Python never removes the C++ QSurface3DSeriesPrivate.
   - Each name of Qt's QSurface3DSeriesPrivate that has no cute function yet,
-    'setDataArray', 'setShading', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setShading', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +128,7 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_dataArray = Field()
   m_selectedPoint = Field()
   m_shading = Field()
   m_drawMode = Field()
@@ -143,6 +145,22 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> QList[QList[QSurfaceDataItem]]:
+    """
+    Reads Qt's data member 'QSurfaceDataArray
+    QSurface3DSeriesPrivate::m_dataArray' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSurface3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSurfaceDataArray
+    #      QSurface3DSeriesPrivate::m_dataArray
+    address = self.uglySide.call(
+        'ritual_get_23QSurface3DSeriesPrivate11m_dataArray',
+    )
+    from . import QSurfaceDataItem
+    return QList[QList[QSurfaceDataItem]]._cuteInside(address, self)
 
   @m_selectedPoint.GET
   def _getM_selectedPoint(self) -> QPoint:
@@ -272,6 +290,26 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dataArray.SET
+  def _setM_dataArray(self, value: QList[QList[QSurfaceDataItem]]) -> None:
+    """
+    Writes Qt's data member 'QSurfaceDataArray
+    QSurface3DSeriesPrivate::m_dataArray'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSurfaceDataItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QList[QSurfaceDataItem]](value)
+    if not isinstance(value, QList[QList[QSurfaceDataItem]]):
+      raise TypeException(
+          'm_dataArray', value, QList[QList[QSurfaceDataItem]])
+    #  writes the data member QSurfaceDataArray
+    #      QSurface3DSeriesPrivate::m_dataArray
+    self.uglySide.call(
+        'ritual_set_23QSurface3DSeriesPrivate11m_dataArray',
+        self._valueOf(value),
+    )
 
   @m_selectedPoint.SET
   def _setM_selectedPoint(self, value: QPoint) -> None:
@@ -561,6 +599,34 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
         'ritual_ZN23QSurface3DSeriesPrivate16setRowsSanitizedEb', enabled,
     )
 
+  @overload(QList[QList[QSurfaceDataItem]])
+  def setDataArray(
+      self,
+      newDataArray: QList[QList[QSurfaceDataItem]],
+  ) -> None:
+    """
+    Calls Qt's 'void QSurface3DSeriesPrivate::setDataArray(const
+    QSurfaceDataArray &newDataArray)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsurface3dseriesprivate.html#setDataArray
+
+    Parameters
+    ----------
+
+    newDataArray : QList[QList[QSurfaceDataItem]]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSurface3DSeriesPrivate::setDataArray(const QSurfaceDataArray
+    #      &newDataArray)
+    self.uglySide.call(
+        'ritual_ZN23QSurface3DSeriesPrivate12setDataArrayERK5QListIS0_I16QS'
+        'urfaceDataItemEE',
+        self._valueOf(newDataArray),
+    )
+
   @overload(QValue3DAxis)
   @overload(NoneType)
   def setAxisX(self, axis: Optional[QValue3DAxis]) -> None:
@@ -651,7 +717,8 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
     """
     #  QSurface3DSeriesPrivate::QSurface3DSeriesPrivate()
     self._noteCreation(QSurface3DSeriesPrivate, lambda: Rituals.callFrom(
-        'QtGraphs', 'ritual_ZN23QSurface3DSeriesPrivateC1Ev'))
+        'QtGraphs', 'ritual_ZN23QSurface3DSeriesPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -796,18 +863,6 @@ class QSurface3DSeriesPrivate(QAbstract3DSeriesPrivate):
     """
     #  void QSurface3DSeriesPrivate::resetAxisZ()
     self.uglySide.call('ritual_ZN23QSurface3DSeriesPrivate10resetAxisZEv')
-
-  @staticmethod
-  def setDataArray(*__, **_) -> Never:
-    """
-    Qt's 'void QSurface3DSeriesPrivate::setDataArray(const QSurfaceDataArray
-    &newDataArray)': names 'QSurfaceDataArray', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSurface3DSeriesPrivate.setDataArray' has no cute function yet. "
-        "Qt's 'void QSurface3DSeriesPrivate::setDataArray(const "
-        "QSurfaceDataArray &newDataArray)': names 'QSurfaceDataArray', "
-        "which has no cute class yet.")
 
   @staticmethod
   def setShading(*__, **_) -> Never:

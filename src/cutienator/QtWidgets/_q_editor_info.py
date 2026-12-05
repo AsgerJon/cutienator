@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -175,7 +176,8 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
     #  QEditorInfo::QEditorInfo(QWidget *e, bool s)
     self._noteCreation(QEditorInfo, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN11QEditorInfoC1EP7QWidgetb',
-        self._addressOf(e), s))
+        self._addressOf(e), s,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -187,7 +189,8 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QEditorInfo::QEditorInfo()
     self._noteCreation(QEditorInfo, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QEditorInfoC1Ev'))
+        'QtWidgets', 'ritual_ZN11QEditorInfoC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QEditorInfo) -> None:
@@ -206,7 +209,8 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
     """
     #  QEditorInfo::QEditorInfo(const QEditorInfo &other)
     self._noteCreation(QEditorInfo, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN11QEditorInfoC1ERKS_', self._valueOf(other)))
+        'QtWidgets', 'ritual_ZN11QEditorInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,3 +231,23 @@ class QEditorInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<QPersistentModelIndex, QEditorInfo>', which
+#  'QHash[QPersistentModelIndex, QEditorInfo]' gives. It is completed here,
+#  in the file of the class whose rituals it has. Qt has a name of its own
+#  for it.
+from ..QtCore import QPersistentModelIndex
+QIndexEditorHash = QHash.createSpecialization(
+    QPersistentModelIndex, QEditorInfo, 'value',
+    keyCrossing='value',
+    name='QIndexEditorHash',
+    make='ritual_map_make_QHash_QPersistentModelIndex_QEditorInfo',
+    put='ritual_map_put_QHash_QPersistentModelIndex_QEditorInfo',
+    size='ritual_map_size_QHash_QPersistentModelIndex_QEditorInfo',
+    key='ritual_map_key_QHash_QPersistentModelIndex_QEditorInfo',
+    value='ritual_map_value_QHash_QPersistentModelIndex_QEditorInfo',
+    has='ritual_map_has_QHash_QPersistentModelIndex_QEditorInfo',
+    get='ritual_map_get_QHash_QPersistentModelIndex_QEditorInfo',
+    drop='ritual_map_drop_QHash_QPersistentModelIndex_QEditorInfo',
+)

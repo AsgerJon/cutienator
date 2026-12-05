@@ -157,7 +157,8 @@ class FrontFace(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::Render::FrontFace::FrontFace()
     self._noteCreation(FrontFace, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9FrontFaceC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9FrontFaceC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: FrontFace) -> None:
@@ -180,7 +181,8 @@ class FrontFace(CuteMixin, metaclass=MetaCute):
     #      Qt3DRender::Render::FrontFace &other)
     self._noteCreation(FrontFace, lambda: Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender6Render9FrontFaceC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

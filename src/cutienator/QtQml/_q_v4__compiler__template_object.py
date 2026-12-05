@@ -241,7 +241,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     """
     #  QV4::Compiler::TemplateObject::TemplateObject()
     self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN3QV48Compiler14TemplateObjectC1Ev'))
+        'QtQml', 'ritual_ZN3QV48Compiler14TemplateObjectC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: TemplateObject) -> None:
@@ -264,7 +265,8 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
     #      QV4::Compiler::TemplateObject &other)
     self._noteCreation(TemplateObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV48Compiler14TemplateObjectC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,7 +293,7 @@ class TemplateObject(CuteMixin, metaclass=MetaCute):
 #  QV4::Compiler::TemplateObject, which 'QList[TemplateObject]' gives. It is
 #  made here, so that there is one as soon as there can be a
 #  QV4::Compiler::TemplateObject.
-QList.createKind(
+QList.createSpecialization(
     TemplateObject, 'value',
     make='ritual_list_make_QV4__Compiler__TemplateObject',
     add='ritual_list_add_QV4__Compiler__TemplateObject',

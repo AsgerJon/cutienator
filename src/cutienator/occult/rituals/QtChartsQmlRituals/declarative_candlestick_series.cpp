@@ -825,3 +825,46 @@ void ritual_ZN28DeclarativeCandlestickSeries18handleBrushChangedEv(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtGui/qimage.h>
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  int DeclarativeCandlestickSeries::qt_metacall(QMetaObject::Call a0, int
+//      a1, void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_ZN28DeclarativeCandlestickSeries11qt_metacallEN11QMetaObject4CallEiPPv(
+    DeclarativeCandlestickSeries *self,
+    QMetaObject::Call a0,
+    int a1,
+    void **a2) {
+  return self->qt_metacall(a0, a1, a2);
+}
+
+//  QQmlListProperty<QObject> DeclarativeCandlestickSeries::seriesChildren()
+extern "C" Q_DECL_EXPORT
+QQmlListProperty<QObject> *ritual_ZN28DeclarativeCandlestickSeries14seriesChildrenEv(
+    DeclarativeCandlestickSeries *self) {
+  return new QQmlListProperty<QObject>(self->seriesChildren());
+}
+
+//  writes the data member QImage DeclarativeCandlestickSeries::m_brushImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_28DeclarativeCandlestickSeries12m_brushImage(
+    DeclarativeCandlestickSeries *self,
+    const QImage *value) {
+  self->m_brushImage = *value;
+}
+
+//  a QQmlListProperty<QObject> a ritual of DeclarativeCandlestickSeries gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_DeclarativeCandlestickSeries__QQmlListProperty_QObject(
+    QQmlListProperty<QObject> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

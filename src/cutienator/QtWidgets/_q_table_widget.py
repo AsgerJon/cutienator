@@ -154,7 +154,8 @@ class QTableWidget(QTableView):
     #  QString QTableWidget::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QTableWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1359,7 +1360,8 @@ class QTableWidget(QTableView):
     #  QTableWidget::QTableWidget(QWidget *parent)
     self._noteCreation(QTableWidget, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN12QTableWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(int, int)
   @overload(int, int, QWidget)
@@ -1391,8 +1393,9 @@ class QTableWidget(QTableView):
     """
     #  QTableWidget::QTableWidget(int rows, int columns, QWidget *parent)
     self._noteCreation(QTableWidget, lambda: Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN12QTableWidgetC1EiiP7QWidget', rows, columns,
-        self._addressOf(parent)))
+        'QtWidgets', 'ritual_ZN12QTableWidgetC1EiiP7QWidget',
+        rows, columns, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

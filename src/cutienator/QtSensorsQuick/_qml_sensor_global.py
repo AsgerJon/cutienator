@@ -140,7 +140,8 @@ class QmlSensorGlobal(QObject):
     #  QString QmlSensorGlobal::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN15QmlSensorGlobal2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,7 +328,8 @@ class QmlSensorGlobal(QObject):
     #  QmlSensorGlobal::QmlSensorGlobal(QObject *parent)
     self._noteCreation(QmlSensorGlobal, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN15QmlSensorGlobalC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

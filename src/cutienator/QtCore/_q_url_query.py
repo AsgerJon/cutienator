@@ -99,7 +99,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  char16_t QUrlQuery::defaultQueryValueDelimiter()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QUrlQuery26defaultQueryValueDelimiterEv')
+        'QtCore', 'ritual_ZN9QUrlQuery26defaultQueryValueDelimiterEv',
+    )
 
   @staticmethod
   def defaultQueryPairDelimiter() -> int:
@@ -111,7 +112,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  char16_t QUrlQuery::defaultQueryPairDelimiter()
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QUrlQuery25defaultQueryPairDelimiterEv')
+        'QtCore', 'ritual_ZN9QUrlQuery25defaultQueryPairDelimiterEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -441,8 +443,9 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QUrlQuery &lhs, const QUrlQuery &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK9QUrlQueryS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK9QUrlQueryS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -469,8 +472,9 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QUrlQuery &lhs, const QUrlQuery &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK9QUrlQueryS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK9QUrlQueryS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -495,7 +499,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QUrlQuery::QUrlQuery()
     self._noteCreation(QUrlQuery, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QUrlQueryC1Ev'))
+        'QtCore', 'ritual_ZN9QUrlQueryC1Ev',
+    ))
 
   @overload(QUrl)
   def __init__(self, url: QUrl) -> None:
@@ -513,7 +518,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QUrlQuery::QUrlQuery(const QUrl &url)
     self._noteCreation(QUrlQuery, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QUrlQueryC1ERK4QUrl', self._valueOf(url)))
+        'QtCore', 'ritual_ZN9QUrlQueryC1ERK4QUrl', self._valueOf(url),
+    ))
 
   @overload(str)
   def __init__(self, queryString: str) -> None:
@@ -531,7 +537,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QUrlQuery::QUrlQuery(const QString &queryString)
     self._noteCreation(QUrlQuery, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QUrlQueryC1ERK7QString', queryString))
+        'QtCore', 'ritual_ZN9QUrlQueryC1ERK7QString', queryString,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUrlQuery) -> None:
@@ -550,7 +557,8 @@ class QUrlQuery(CuteMixin, metaclass=MetaCute):
     """
     #  QUrlQuery::QUrlQuery(const QUrlQuery &other)
     self._noteCreation(QUrlQuery, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QUrlQueryC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN9QUrlQueryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -350,7 +350,8 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     #      QPlatformBackingStoreRhiConfig &b)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZeqRK30QPlatformBackingStoreRhiConfigS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -378,7 +379,8 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     #  QPlatformBackingStoreRhiConfig::QPlatformBackingStoreRhiConfig()
     self._noteCreation(
         QPlatformBackingStoreRhiConfig, lambda: Rituals.callFrom(
-            'QtGui', 'ritual_ZN30QPlatformBackingStoreRhiConfigC1Ev'))
+            'QtGui', 'ritual_ZN30QPlatformBackingStoreRhiConfigC1Ev',
+        ))
 
   @overload(Api)
   def __init__(self, api: Api) -> None:
@@ -401,7 +403,8 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QPlatformBackingStoreRhiConfig, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN30QPlatformBackingStoreRhiConfigC1ENS_3ApiE',
-            api.value))
+            api.value,
+        ))
 
   @overload(THIS)
   def __init__(self, other: QPlatformBackingStoreRhiConfig) -> None:
@@ -426,7 +429,8 @@ class QPlatformBackingStoreRhiConfig(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QPlatformBackingStoreRhiConfig, lambda: Rituals.callFrom(
             'QtGui', 'ritual_ZN30QPlatformBackingStoreRhiConfigC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

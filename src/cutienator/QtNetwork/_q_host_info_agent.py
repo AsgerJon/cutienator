@@ -102,7 +102,8 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
     """
     #  QHostInfo QHostInfoAgent::lookup(const QString &hostName)
     address = Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN14QHostInfoAgent6lookupERK7QString', hostName)
+        'QtNetwork', 'ritual_ZN14QHostInfoAgent6lookupERK7QString', hostName,
+    )
     from . import QHostInfo
     return QHostInfo._cuteOwning(address)
 
@@ -132,7 +133,8 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN14QHostInfoAgent13reverseLookupERK12QHostAddress',
-        CuteMixin._valueOf(address))
+        CuteMixin._valueOf(address),
+    )
     from . import QHostInfo
     return QHostInfo._cuteOwning(address)
 
@@ -199,7 +201,8 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
     """
     #  QHostInfoAgent::QHostInfoAgent()
     self._noteCreation(QHostInfoAgent, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN14QHostInfoAgentC1Ev'))
+        'QtNetwork', 'ritual_ZN14QHostInfoAgentC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QHostInfoAgent) -> None:
@@ -219,7 +222,8 @@ class QHostInfoAgent(CuteMixin, metaclass=MetaCute):
     #  QHostInfoAgent::QHostInfoAgent(const QHostInfoAgent &other)
     self._noteCreation(QHostInfoAgent, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN14QHostInfoAgentC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

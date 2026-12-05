@@ -225,7 +225,8 @@ class QMagnetometerReadingPrivate(CuteMixin, metaclass=MetaCute):
     """
     #  QMagnetometerReadingPrivate::QMagnetometerReadingPrivate()
     self._noteCreation(QMagnetometerReadingPrivate, lambda: Rituals.callFrom(
-        'QtSensors', 'ritual_ZN27QMagnetometerReadingPrivateC1Ev'))
+        'QtSensors', 'ritual_ZN27QMagnetometerReadingPrivateC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QMagnetometerReadingPrivate) -> None:
@@ -248,7 +249,8 @@ class QMagnetometerReadingPrivate(CuteMixin, metaclass=MetaCute):
     #      QMagnetometerReadingPrivate &other)
     self._noteCreation(QMagnetometerReadingPrivate, lambda: Rituals.callFrom(
         'QtSensors', 'ritual_ZN27QMagnetometerReadingPrivateC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

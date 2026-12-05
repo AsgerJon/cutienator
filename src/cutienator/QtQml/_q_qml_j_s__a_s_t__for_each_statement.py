@@ -519,8 +519,10 @@ class ForEachStatement(QQmlJS.AST.Statement):
     self._noteCreation(ForEachStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST16ForEachStatementC1EPNS0_14ExpressionNodeES3_'
-        'PNS0_9StatementE', self._addressOf(pool), self._addressOf(i),
-        self._addressOf(e), self._addressOf(stmt)))
+        'PNS0_9StatementE',
+        self._addressOf(pool), self._addressOf(i), self._addressOf(e),
+        self._addressOf(stmt),
+    ))
 
   @overload(
       WAIT['QQmlJS.MemoryPool'], WAIT['QQmlJS.AST.PatternElement'],
@@ -590,8 +592,10 @@ class ForEachStatement(QQmlJS.AST.Statement):
     self._noteCreation(ForEachStatement, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN6QQmlJS3AST16ForEachStatementC1EPNS0_14PatternElementEPNS'
-        '0_14ExpressionNodeEPNS0_9StatementE', self._addressOf(pool),
-        self._addressOf(v), self._addressOf(e), self._addressOf(stmt)))
+        '0_14ExpressionNodeEPNS0_9StatementE',
+        self._addressOf(pool), self._addressOf(v), self._addressOf(e),
+        self._addressOf(stmt),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

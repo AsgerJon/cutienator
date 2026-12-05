@@ -407,3 +407,24 @@ void ritual_set_24QGeoTiledMapScenePrivate14m_dropTextures(
     bool value) {
   self->m_dropTextures = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  reads the data member QSet<QGeoTileSpec>
+//      QGeoTiledMapScenePrivate::m_visibleTiles
+extern "C" Q_DECL_EXPORT
+QSet<QGeoTileSpec> *ritual_get_24QGeoTiledMapScenePrivate14m_visibleTiles(
+    QGeoTiledMapScenePrivate *self) {
+  return &self->m_visibleTiles;
+}
+
+//  writes the data member QSet<QGeoTileSpec>
+//      QGeoTiledMapScenePrivate::m_visibleTiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapScenePrivate14m_visibleTiles(
+    QGeoTiledMapScenePrivate *self,
+    const QSet<QGeoTileSpec> *value) {
+  self->m_visibleTiles = *value;
+}

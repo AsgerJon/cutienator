@@ -192,7 +192,8 @@ class QQuickRotationAnimatorJob(QQuickTransformAnimatorJob):
     """
     #  QQuickRotationAnimatorJob::QQuickRotationAnimatorJob()
     self._noteCreation(QQuickRotationAnimatorJob, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN25QQuickRotationAnimatorJobC1Ev'))
+        'QtQuick', 'ritual_ZN25QQuickRotationAnimatorJobC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

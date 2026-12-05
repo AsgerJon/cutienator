@@ -176,9 +176,10 @@ class QOhosAudioDevice(QAudioDevicePrivate):
     self._noteCreation(QOhosAudioDevice, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN16QOhosAudioDeviceC1E10QByteArray7QStringN12QAudioDevice4'
-        'ModeE12QAudioFormatib', self._valueOf(id), description, mode.value,
-        self._valueOf(preferredFormat), maximumChannelCount,
-        isDefaultDevice))
+        'ModeE12QAudioFormatib',
+        self._valueOf(id), description, mode.value,
+        self._valueOf(preferredFormat), maximumChannelCount, isDefaultDevice,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QOhosAudioDevice) -> None:
@@ -199,7 +200,8 @@ class QOhosAudioDevice(QAudioDevicePrivate):
     #  QOhosAudioDevice::QOhosAudioDevice(const QOhosAudioDevice &other)
     self._noteCreation(QOhosAudioDevice, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN16QOhosAudioDeviceC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

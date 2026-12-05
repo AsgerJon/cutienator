@@ -472,6 +472,42 @@
     "ritual_get_21QGraphicsScenePrivate11modalPanels": ["address", "address"],
     "ritual_set_21QGraphicsScenePrivate11modalPanels": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN21QGraphicsScenePrivate14drawItemHelperEP13QGraphicsItemP8QPainterPK24QStyleOptionGraphicsItemP7QWidgetb": [
+      "nothing", "address", "address", "address", "address", "address", "bool"
+    ],
+    "ritual_ZN21QGraphicsScenePrivate4drawEP13QGraphicsItemP8QPainterPK10QTransformS6_P7QRegionP7QWidgetdS6_bb": [
+      "nothing", "address", "address", "address", "address", "address", "address", "address", "double", "address", "bool", "bool"
+    ],
+    "ritual_get_21QGraphicsScenePrivate13selectedItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate13selectedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate27movingItemsInitialPositions": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate27movingItemsInitialPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate13scenePosItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate13scenePosItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate17sceneEventFilters": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate17sceneEventFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QGraphicsScenePrivate14gestureTargets": [
+      "address", "address"
+    ],
+    "ritual_set_21QGraphicsScenePrivate14gestureTargets": [
+      "nothing", "address", "address"
     ]
   }
 }

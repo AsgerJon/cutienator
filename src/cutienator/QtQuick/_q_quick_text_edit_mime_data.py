@@ -230,7 +230,8 @@ class QQuickTextEditMimeData(QMimeData):
     self._noteCreation(QQuickTextEditMimeData, lambda: Rituals.callFrom(
         'QtQuick',
         'ritual_ZN22QQuickTextEditMimeDataC1ERK21QTextDocumentFragment',
-        self._valueOf(aFragment)))
+        self._valueOf(aFragment),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

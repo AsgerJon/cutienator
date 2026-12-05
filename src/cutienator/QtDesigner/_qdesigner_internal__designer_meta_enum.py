@@ -252,7 +252,8 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DesignerMetaEnum, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16DesignerMetaEnumC1ERK7QStringS3_S3_',
-        name, scope, separator))
+        name, scope, separator,
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -266,7 +267,8 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
     """
     #  qdesigner_internal::DesignerMetaEnum::DesignerMetaEnum()
     self._noteCreation(DesignerMetaEnum, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN18qdesigner_internal16DesignerMetaEnumC1Ev'))
+        'QtDesigner', 'ritual_ZN18qdesigner_internal16DesignerMetaEnumC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: DesignerMetaEnum) -> None:
@@ -291,7 +293,8 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DesignerMetaEnum, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal16DesignerMetaEnumC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

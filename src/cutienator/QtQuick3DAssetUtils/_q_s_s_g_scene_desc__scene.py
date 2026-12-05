@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -45,18 +46,14 @@ class Scene(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGSceneDesc::Scene that has a ritual and that
   Python can call so far, 2 names in all: 'reset', 'cleanup'. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGSceneDesc::Scene that Python can read are attributes, 4 in all: 'root',
-  'id', 'sourceDir', 'nodeId'; see the section 'NAMESPACE'.
+  QSSGSceneDesc::Scene that Python can read are attributes, 5 in all: 'root',
+  'id', 'meshStorage', 'sourceDir', 'nodeId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGSceneDesc::Scene::~Scene()': the destructor: Python removes its
     C++ QSSGSceneDesc::Scene by it, and has no other use for it.
-  - Qt's 'reads the data member MeshStorage
-    QSSGSceneDesc::Scene::meshStorage': a list of 'QSSGMesh::Mesh', whose
-    class has no rituals of that list, so its cute class makes no kind of
-    list of it.
   - Qt's 'reads the data member Animations QSSGSceneDesc::Scene::animations':
     a list of 'QSSGSceneDesc::Animation', whose class has no rituals of that
     list, so its cute class makes no kind of list of it.
@@ -104,6 +101,7 @@ class Scene(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   root = Field()
   id = Field()
+  meshStorage = Field()
   sourceDir = Field()
   nodeId = Field()
 
@@ -130,6 +128,20 @@ class Scene(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member QString QSSGSceneDesc::Scene::id
     return self.uglySide.call('ritual_get_13QSSGSceneDesc5Scene2id')
+
+  @meshStorage.GET
+  def _getMeshStorage(self) -> QList[QSSGMesh.Mesh]:
+    """
+    Reads Qt's data member 'QSSGSceneDesc::Scene::MeshStorage
+    QSSGSceneDesc::Scene::meshStorage' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGSceneDesc::Scene. It keeps this object alive while it is held.
+    """
+    #  reads the data member MeshStorage QSSGSceneDesc::Scene::meshStorage
+    address = self.uglySide.call(
+        'ritual_get_13QSSGSceneDesc5Scene11meshStorage',
+    )
+    return QList[QSSGMesh.Mesh]._cuteInside(address, self)
 
   @sourceDir.GET
   def _getSourceDir(self) -> str:
@@ -175,6 +187,23 @@ class Scene(CuteMixin, metaclass=MetaCute):
       raise TypeException('id', value, str)
     #  writes the data member QString QSSGSceneDesc::Scene::id
     self.uglySide.call('ritual_set_13QSSGSceneDesc5Scene2id', value)
+
+  @meshStorage.SET
+  def _setMeshStorage(self, value: QList[QSSGMesh.Mesh]) -> None:
+    """
+    Writes Qt's data member 'QSSGSceneDesc::Scene::MeshStorage
+    QSSGSceneDesc::Scene::meshStorage'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGMesh.Mesh](value)
+    if not isinstance(value, QList[QSSGMesh.Mesh]):
+      raise TypeException('meshStorage', value, QList[QSSGMesh.Mesh])
+    #  writes the data member MeshStorage QSSGSceneDesc::Scene::meshStorage
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc5Scene11meshStorage',
+        self._valueOf(value),
+    )
 
   @sourceDir.SET
   def _setSourceDir(self, value: str) -> None:
@@ -232,7 +261,8 @@ class Scene(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGSceneDesc::Scene::Scene()
     self._noteCreation(Scene, lambda: Rituals.callFrom(
-        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5SceneC1Ev'))
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5SceneC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: Scene) -> None:
@@ -252,7 +282,8 @@ class Scene(CuteMixin, metaclass=MetaCute):
     #  QSSGSceneDesc::Scene::Scene(const QSSGSceneDesc::Scene &other)
     self._noteCreation(Scene, lambda: Rituals.callFrom(
         'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc5SceneC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

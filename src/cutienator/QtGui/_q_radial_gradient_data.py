@@ -126,7 +126,8 @@ class QRadialGradientData(CuteMixin, metaclass=MetaCute):
     """
     #  QRadialGradientData::QRadialGradientData()
     self._noteCreation(QRadialGradientData, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN19QRadialGradientDataC1Ev'))
+        'QtGui', 'ritual_ZN19QRadialGradientDataC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QRadialGradientData) -> None:
@@ -149,7 +150,8 @@ class QRadialGradientData(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QRadialGradientData, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN19QRadialGradientDataC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

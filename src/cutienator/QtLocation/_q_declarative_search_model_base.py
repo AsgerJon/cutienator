@@ -167,7 +167,8 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
     #      int n)
     return Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QDeclarativeSearchModelBase2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -832,7 +833,8 @@ class QDeclarativeSearchModelBase(QAbstractListModel, QQmlParserStatus):
     #      *parent)
     self._noteCreation(QDeclarativeSearchModelBase, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN27QDeclarativeSearchModelBaseC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

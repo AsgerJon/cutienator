@@ -173,6 +173,12 @@
     ],
     "ritual_own_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QListIjE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGDistanceFieldGlyphNode23m_allGlyphIndexesLookup": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGDistanceFieldGlyphNode23m_allGlyphIndexesLookup": [
+      "nothing", "address", "address"
     ]
   }
 }

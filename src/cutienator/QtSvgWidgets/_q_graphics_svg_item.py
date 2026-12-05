@@ -133,7 +133,8 @@ class QGraphicsSvgItem(QGraphicsObject):
     #  QString QGraphicsSvgItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSvgWidgets', 'ritual_ZN16QGraphicsSvgItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,7 +403,8 @@ class QGraphicsSvgItem(QGraphicsObject):
     #  QGraphicsSvgItem::QGraphicsSvgItem(QGraphicsItem *parentItem)
     self._noteCreation(QGraphicsSvgItem, lambda: Rituals.callFrom(
         'QtSvgWidgets', 'ritual_ZN16QGraphicsSvgItemC1EP13QGraphicsItem',
-        self._addressOf(parentItem, 'QGraphicsItem')))
+        self._addressOf(parentItem, 'QGraphicsItem'),
+    ))
 
   @overload(str)
   @overload(str, QGraphicsItem)
@@ -434,8 +436,9 @@ class QGraphicsSvgItem(QGraphicsObject):
     #      QGraphicsItem *parentItem)
     self._noteCreation(QGraphicsSvgItem, lambda: Rituals.callFrom(
         'QtSvgWidgets',
-        'ritual_ZN16QGraphicsSvgItemC1ERK7QStringP13QGraphicsItem', fileName,
-        self._addressOf(parentItem, 'QGraphicsItem')))
+        'ritual_ZN16QGraphicsSvgItemC1ERK7QStringP13QGraphicsItem',
+        fileName, self._addressOf(parentItem, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

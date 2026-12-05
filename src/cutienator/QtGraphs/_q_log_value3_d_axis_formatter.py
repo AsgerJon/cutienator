@@ -133,7 +133,8 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     #      n)
     return Rituals.callFrom(
         'QtGraphs', 'ritual_ZN24QLogValue3DAxisFormatter2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,8 +395,9 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     self._noteCreation(QLogValue3DAxisFormatter, lambda: Rituals.callFrom(
         'QtGraphs',
         'ritual_ZN24QLogValue3DAxisFormatterC1ER31QLogValue3DAxisFormatterP'
-        'rivateP7QObject', self._addressOf(d),
-        self._addressOf(parent, 'QObject')))
+        'rivateP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -419,7 +421,8 @@ class QLogValue3DAxisFormatter(QValue3DAxisFormatter):
     #  QLogValue3DAxisFormatter::QLogValue3DAxisFormatter(QObject *parent)
     self._noteCreation(QLogValue3DAxisFormatter, lambda: Rituals.callFrom(
         'QtGraphs', 'ritual_ZN24QLogValue3DAxisFormatterC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

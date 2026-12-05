@@ -240,7 +240,8 @@ class TriangleCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCo
         TriangleCollisionGathererFunctor, lambda: Rituals.callFrom(
             'Qt3DRender',
             'ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionG'
-            'athererFunctorC1Ev'))
+            'athererFunctorC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: TriangleCollisionGathererFunctor) -> None:
@@ -270,7 +271,9 @@ class TriangleCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractCo
         TriangleCollisionGathererFunctor, lambda: Rituals.callFrom(
             'Qt3DRender',
             'ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionG'
-            'athererFunctorC1ERKS2_', self._valueOf(other)))
+            'athererFunctorC1ERKS2_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

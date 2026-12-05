@@ -5,6 +5,7 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15SymbolsResolver13SymbolsMarkerC1Ev": ["address"]
+    "ritual_ZN15SymbolsResolver13SymbolsMarkerC1Ev": ["address"],
+    "ritual_ZN15SymbolsResolver13SymbolsMarkerD1Ev": ["nothing", "address"]
   }
 }

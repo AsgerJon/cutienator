@@ -1061,3 +1061,80 @@ void ritual_drop_QOpenGLTexture__std_pair_float_float(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if !defined(QT_NO_OPENGL)
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: QMultiHash<QOpenGLContext
+//      *, QOpenGLTexture *>()
+extern "C" Q_DECL_EXPORT
+QMultiHash<QOpenGLContext *, QOpenGLTexture *> *ritual_map_make_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr() {
+  return new QMultiHash<QOpenGLContext *, QOpenGLTexture *>();
+}
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: insert(const Key &key,
+//      const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
+    QMultiHash<QOpenGLContext *, QOpenGLTexture *> *self,
+    QOpenGLContext *key,
+    QOpenGLTexture *value) {
+  self->insert(key, value);
+}
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
+    const QMultiHash<QOpenGLContext *, QOpenGLTexture *> *self) {
+  return self->size();
+}
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: the key at a place
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_map_key_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
+    const QMultiHash<QOpenGLContext *, QOpenGLTexture *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture *ritual_map_value_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
+    const QMultiHash<QOpenGLContext *, QOpenGLTexture *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: contains(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
+    const QMultiHash<QOpenGLContext *, QOpenGLTexture *> *self,
+    QOpenGLContext *key) {
+  return self->contains(key);
+}
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: value(const Key &key)
+//      const
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture *ritual_map_get_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
+    const QMultiHash<QOpenGLContext *, QOpenGLTexture *> *self,
+    QOpenGLContext *key) {
+  return self->value(key);
+}
+
+//  QMultiHash<QOpenGLContext *, QOpenGLTexture *>: ~QMultiHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
+    QMultiHash<QOpenGLContext *, QOpenGLTexture *> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_OPENGL)

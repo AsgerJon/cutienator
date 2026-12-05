@@ -590,6 +590,46 @@
     ],
     "ritual_own_ZN19QQmlJSImportVisitor22safeInsertJSIdentifierER22QDeferredSharedPointerI11QQmlJSScopeERK7QStringRKNS1_20JavaScriptIdentifierE": [
       "bool", "address", "address", "text", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor17m_importLocations": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor17m_importLocations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor11m_usedTypes": ["address", "address"],
+    "ritual_set_19QQmlJSImportVisitor11m_usedTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor22m_pendingPropertyTypes": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor22m_pendingPropertyTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor30m_pendingMethodTypeAnnotations": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor30m_pendingMethodTypeAnnotations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor31m_pendingPropertyObjectBindings": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor31m_pendingPropertyObjectBindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor20m_requiredProperties": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor20m_requiredProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor16m_signalHandlers": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor16m_signalHandlers": [
+      "nothing", "address", "address"
     ]
   }
 }

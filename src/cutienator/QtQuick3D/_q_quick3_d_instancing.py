@@ -513,7 +513,8 @@ class QQuick3DInstancing(QQuick3DObject):
       self._noteCreation(
           QQuick3DInstancing.InstanceTableEntry, lambda: Rituals.callFrom(
               'QtQuick3D',
-              'ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1Ev'))
+              'ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DInstancing.InstanceTableEntry) -> None:
@@ -539,7 +540,8 @@ class QQuick3DInstancing(QQuick3DObject):
           QQuick3DInstancing.InstanceTableEntry, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN18QQuick3DInstancing18InstanceTableEntryC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -605,7 +607,8 @@ class QQuick3DInstancing(QQuick3DObject):
     #  QString QQuick3DInstancing::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN18QQuick3DInstancing2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(QVector3D, QVector3D, QVector3D, QColor)
@@ -665,9 +668,11 @@ class QQuick3DInstancing(QQuick3DObject):
     address = Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN18QQuick3DInstancing19calculateTableEntryERK9QVector3DS2_'
-        'S2_RK6QColorRK9QVector4D', CuteMixin._valueOf(position),
-        CuteMixin._valueOf(scale), CuteMixin._valueOf(eulerRotation),
-        CuteMixin._valueOf(color), CuteMixin._valueOf(customData))
+        'S2_RK6QColorRK9QVector4D',
+        CuteMixin._valueOf(position), CuteMixin._valueOf(scale),
+        CuteMixin._valueOf(eulerRotation), CuteMixin._valueOf(color),
+        CuteMixin._valueOf(customData),
+    )
     return QQuick3DInstancing.InstanceTableEntry._cuteOwning(address)
 
   @staticmethod
@@ -732,7 +737,8 @@ class QQuick3DInstancing(QQuick3DObject):
         'K9QVector3DS2_RK11QQuaternionRK6QColorRK9QVector4D',
         CuteMixin._valueOf(position), CuteMixin._valueOf(scale),
         CuteMixin._valueOf(rotation), CuteMixin._valueOf(color),
-        CuteMixin._valueOf(customData))
+        CuteMixin._valueOf(customData),
+    )
     return QQuick3DInstancing.InstanceTableEntry._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

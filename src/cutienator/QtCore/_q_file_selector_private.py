@@ -84,7 +84,8 @@ class QFileSelectorPrivate(QObjectPrivate):
     """
     #  void QFileSelectorPrivate::updateSelectors()
     Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QFileSelectorPrivate15updateSelectorsEv')
+        'QtCore', 'ritual_ZN20QFileSelectorPrivate15updateSelectorsEv',
+    )
 
   @staticmethod
   def platformSelectors() -> QStringList:
@@ -102,7 +103,8 @@ class QFileSelectorPrivate(QObjectPrivate):
     """
     #  QStringList QFileSelectorPrivate::platformSelectors()
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QFileSelectorPrivate17platformSelectorsEv')
+        'QtCore', 'ritual_ZN20QFileSelectorPrivate17platformSelectorsEv',
+    )
     return QStringList._cuteOwning(address)
 
   @staticmethod
@@ -127,7 +129,8 @@ class QFileSelectorPrivate(QObjectPrivate):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QFileSelectorPrivate10addStaticsERK5QListI7QStringE',
-        CuteMixin._valueOf(statics))
+        CuteMixin._valueOf(statics),
+    )
 
   @staticmethod
   @overload(QStringList)
@@ -151,7 +154,8 @@ class QFileSelectorPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QFileSelectorPrivate13removeStaticsERK5QListI7QStringE',
-        CuteMixin._valueOf(statics))
+        CuteMixin._valueOf(statics),
+    )
 
   @staticmethod
   @overload(str, str, QStringList, QChar)
@@ -198,8 +202,10 @@ class QFileSelectorPrivate(QObjectPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN20QFileSelectorPrivate15selectionHelperERK7QStringS2_RK5Q'
-        'ListIS0_E5QChar', path, fileName, CuteMixin._valueOf(selectors),
-        CuteMixin._valueOf(indicator))
+        'ListIS0_E5QChar',
+        path, fileName, CuteMixin._valueOf(selectors),
+        CuteMixin._valueOf(indicator),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,7 +318,8 @@ class QFileSelectorPrivate(QObjectPrivate):
     """
     #  QFileSelectorPrivate::QFileSelectorPrivate()
     self._noteCreation(QFileSelectorPrivate, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN20QFileSelectorPrivateC1Ev'))
+        'QtCore', 'ritual_ZN20QFileSelectorPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

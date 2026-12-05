@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from ..QtWidgets import QGraphicsItem
 from . import XYChart
 
@@ -69,11 +70,11 @@ class ScatterChartItem(XYChart):
   'updateGeometry', 'mousePressEvent', 'hoverMoveEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's ScatterChartItem that Python can read
-  are attributes, 14 in all: 'm_series', 'm_visible', 'm_markerShape',
-  'm_rect', 'm_pointsVisible', 'm_pointLabelsVisible', 'm_markerSize',
-  'm_pointLabelsFormat', 'm_pointLabelsFont', 'm_pointLabelsColor',
-  'm_pointLabelsClipping', 'm_lastHoveredPoint', 'm_lastMousePos',
-  'm_mousePressed'; see the section 'NAMESPACE'.
+  are attributes, 15 in all: 'm_series', 'm_visible', 'm_markerShape',
+  'm_rect', 'm_markerMap', 'm_pointsVisible', 'm_pointLabelsVisible',
+  'm_markerSize', 'm_pointLabelsFormat', 'm_pointLabelsFont',
+  'm_pointLabelsColor', 'm_pointLabelsClipping', 'm_lastHoveredPoint',
+  'm_lastMousePos', 'm_mousePressed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,7 +149,8 @@ class ScatterChartItem(XYChart):
     #  QString ScatterChartItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN16ScatterChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +174,7 @@ class ScatterChartItem(XYChart):
   m_visible = Field()
   m_markerShape = Field()
   m_rect = Field()
+  m_markerMap = Field()
   m_pointsVisible = Field()
   m_pointLabelsVisible = Field()
   m_markerSize = Field()
@@ -227,6 +230,22 @@ class ScatterChartItem(XYChart):
     address = self.uglySide.call('ritual_get_16ScatterChartItem6m_rect')
     from ..QtCore import QRectF
     return QRectF._cuteInside(address, self)
+
+  @m_markerMap.GET
+  def _getM_markerMap(self) -> QHash[QGraphicsItem, QPointF]:
+    """
+    Reads Qt's data member 'QHash<QGraphicsItem *, QPointF>
+    ScatterChartItem::m_markerMap' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    ScatterChartItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QGraphicsItem *, QPointF>
+    #      ScatterChartItem::m_markerMap
+    address = self.uglySide.call(
+        'ritual_get_16ScatterChartItem11m_markerMap',
+    )
+    from ..QtCore import QPointF
+    return QHash[QGraphicsItem, QPointF]._cuteInside(address, self)
 
   @m_pointsVisible.GET
   def _getM_pointsVisible(self) -> bool:
@@ -438,6 +457,25 @@ class ScatterChartItem(XYChart):
     #  writes the data member QRectF ScatterChartItem::m_rect
     self.uglySide.call(
         'ritual_set_16ScatterChartItem6m_rect', self._valueOf(value),
+    )
+
+  @m_markerMap.SET
+  def _setM_markerMap(self, value: QHash[QGraphicsItem, QPointF]) -> None:
+    """
+    Writes Qt's data member 'QHash<QGraphicsItem *, QPointF>
+    ScatterChartItem::m_markerMap'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QHash[QGraphicsItem, QPointF](value)
+    if not isinstance(value, QHash[QGraphicsItem, QPointF]):
+      raise TypeException(
+          'm_markerMap', value, QHash[QGraphicsItem, QPointF])
+    #  writes the data member QHash<QGraphicsItem *, QPointF>
+    #      ScatterChartItem::m_markerMap
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem11m_markerMap', self._valueOf(value),
     )
 
   @m_pointsVisible.SET
@@ -681,7 +719,8 @@ class ScatterChartItem(XYChart):
     self._noteCreation(ScatterChartItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN16ScatterChartItemC1EP14QScatterSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

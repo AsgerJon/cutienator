@@ -431,7 +431,8 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
       #      &comment, int number)
       self._noteCreation(QQmlTranslation.QsTrData, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN15QQmlTranslation8QsTrDataC1ERK7QStringS3_S3_i',
-          fileNameForContext, text, comment, number))
+          fileNameForContext, text, comment, number,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTranslation.QsTrData) -> None:
@@ -454,7 +455,8 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
       #      &other)
       self._noteCreation(QQmlTranslation.QsTrData, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN15QQmlTranslation8QsTrDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -708,8 +710,9 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlTranslation.QsTrIdData, lambda: Rituals.callFrom(
               'QtQml',
-              'ritual_ZN15QQmlTranslation10QsTrIdDataC1ERK7QStringi', id,
-              number))
+              'ritual_ZN15QQmlTranslation10QsTrIdDataC1ERK7QStringi',
+              id, number,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQmlTranslation.QsTrIdData) -> None:
@@ -733,7 +736,8 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QQmlTranslation.QsTrIdData, lambda: Rituals.callFrom(
               'QtQml', 'ritual_ZN15QQmlTranslation10QsTrIdDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -786,7 +790,8 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml',
         'ritual_ZN15QQmlTranslation22contextFromQmlFilenameERK7QString',
-        qmlFilename)
+        qmlFilename,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -867,7 +872,8 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTranslation::QQmlTranslation()
     self._noteCreation(QQmlTranslation, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlTranslationC1Ev'))
+        'QtQml', 'ritual_ZN15QQmlTranslationC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlTranslation) -> None:
@@ -887,7 +893,8 @@ class QQmlTranslation(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlTranslation::QQmlTranslation(const QQmlTranslation &other)
     self._noteCreation(QQmlTranslation, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN15QQmlTranslationC1ERKS_', self._valueOf(other)))
+        'QtQml', 'ritual_ZN15QQmlTranslationC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

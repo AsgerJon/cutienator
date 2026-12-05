@@ -917,7 +917,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
       #  QDebug operator<<(QDebug a0, const QQuadPath::Element &a1)
       address = Rituals.callFrom(
           'QtQuick', 'ritual_Zls6QDebugRKN9QQuadPath7ElementE',
-          CuteMixin._valueOf(a0), CuteMixin._valueOf(self))
+          CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+      )
       from ..QtCore import QDebug
       return QDebug._cuteOwning(address)
 
@@ -944,7 +945,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
       """
       #  QQuadPath::Element::Element()
       self._noteCreation(QQuadPath.Element, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN9QQuadPath7ElementC1Ev'))
+          'QtQuick', 'ritual_ZN9QQuadPath7ElementC1Ev',
+      ))
 
     @overload(QVector2D, QVector2D, QVector2D)
     def __init__(self, s: QVector2D, c: QVector2D, e: QVector2D) -> None:
@@ -972,7 +974,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
       #  QQuadPath::Element::Element(QVector2D s, QVector2D c, QVector2D e)
       self._noteCreation(QQuadPath.Element, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN9QQuadPath7ElementC1E9QVector2DS1_S1_',
-          self._valueOf(s), self._valueOf(c), self._valueOf(e)))
+          self._valueOf(s), self._valueOf(c), self._valueOf(e),
+      ))
 
     @overload(QVector2D, QVector2D)
     def __init__(self, s: QVector2D, e: QVector2D) -> None:
@@ -996,7 +999,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
       #  QQuadPath::Element::Element(QVector2D s, QVector2D e)
       self._noteCreation(QQuadPath.Element, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN9QQuadPath7ElementC1E9QVector2DS1_',
-          self._valueOf(s), self._valueOf(e)))
+          self._valueOf(s), self._valueOf(e),
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuadPath.Element) -> None:
@@ -1016,7 +1020,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
       #  QQuadPath::Element::Element(const QQuadPath::Element &other)
       self._noteCreation(QQuadPath.Element, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN9QQuadPath7ElementC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1041,7 +1046,7 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   #  Qt's 'QList<QQuadPath::Element>': the list of QQuadPath::Element, which
   #  'QList[Element]' gives. It is made here, so that there is one as soon as
   #  there can be a QQuadPath::Element.
-  QList.createKind(
+  QList.createSpecialization(
       Element, 'value',
       make='ritual_list_make_QQuadPath__Element',
       add='ritual_list_add_QQuadPath__Element',
@@ -1089,7 +1094,9 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtQuick',
         'ritual_ZN9QQuadPath15fromPainterPathERK12QPainterPath6QFlagsINS_8P'
-        'athHintEE', CuteMixin._valueOf(path), hints.value)
+        'athHintEE',
+        CuteMixin._valueOf(path), hints.value,
+    )
     return QQuadPath._cuteOwning(address)
 
   @staticmethod
@@ -1132,7 +1139,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
         'QtQuick',
         'ritual_ZN9QQuadPath18closestPointOnLineERK9QVector2DS2_S2_',
         CuteMixin._valueOf(p), CuteMixin._valueOf(sp),
-        CuteMixin._valueOf(ep))
+        CuteMixin._valueOf(ep),
+    )
     from ..QtGui import QVector2D
     return QVector2D._cuteOwning(address)
 
@@ -1165,7 +1173,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN9QQuadPath13isPointOnLeftERK9QVector2DS2_S2_',
         CuteMixin._valueOf(p), CuteMixin._valueOf(sp),
-        CuteMixin._valueOf(ep))
+        CuteMixin._valueOf(ep),
+    )
 
   @staticmethod
   @overload(QVector2D, QVector2D, QVector2D)
@@ -1196,7 +1205,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN9QQuadPath13isPointOnLineERK9QVector2DS2_S2_',
         CuteMixin._valueOf(p), CuteMixin._valueOf(sp),
-        CuteMixin._valueOf(ep))
+        CuteMixin._valueOf(ep),
+    )
 
   @staticmethod
   @overload(QVector2D, QVector2D, QVector2D)
@@ -1227,7 +1237,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN9QQuadPath15isPointNearLineERK9QVector2DS2_S2_',
         CuteMixin._valueOf(p), CuteMixin._valueOf(sp),
-        CuteMixin._valueOf(ep))
+        CuteMixin._valueOf(ep),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1797,8 +1808,9 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     """
     #  QDebug operator<<(QDebug a0, const QQuadPath &a1)
     address = Rituals.callFrom(
-        'QtQuick', 'ritual_Zls6QDebugRK9QQuadPath', CuteMixin._valueOf(a0),
-        CuteMixin._valueOf(self))
+        'QtQuick', 'ritual_Zls6QDebugRK9QQuadPath',
+        CuteMixin._valueOf(a0), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDebug
     return QDebug._cuteOwning(address)
 
@@ -1825,7 +1837,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     """
     #  QQuadPath::QQuadPath()
     self._noteCreation(QQuadPath, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN9QQuadPathC1Ev'))
+        'QtQuick', 'ritual_ZN9QQuadPathC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQuadPath) -> None:
@@ -1844,7 +1857,8 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     """
     #  QQuadPath::QQuadPath(const QQuadPath &other)
     self._noteCreation(QQuadPath, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN9QQuadPathC1ERKS_', self._valueOf(other)))
+        'QtQuick', 'ritual_ZN9QQuadPathC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

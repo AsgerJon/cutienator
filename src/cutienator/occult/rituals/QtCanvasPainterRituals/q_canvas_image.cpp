@@ -224,3 +224,133 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCanvasImage(QList<QCanvasImage> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QHash<qint64, QCanvasImage>: QHash<qint64, QCanvasImage>()
+extern "C" Q_DECL_EXPORT
+QHash<qint64, QCanvasImage> *ritual_map_make_QHash_qint64_QCanvasImage() {
+  return new QHash<qint64, QCanvasImage>();
+}
+
+//  QHash<qint64, QCanvasImage>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_qint64_QCanvasImage(
+    QHash<qint64, QCanvasImage> *self,
+    qint64 key,
+    const QCanvasImage *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<qint64, QCanvasImage>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_qint64_QCanvasImage(
+    const QHash<qint64, QCanvasImage> *self) {
+  return self->size();
+}
+
+//  QHash<qint64, QCanvasImage>: the key at a place
+extern "C" Q_DECL_EXPORT
+qint64 ritual_map_key_QHash_qint64_QCanvasImage(
+    const QHash<qint64, QCanvasImage> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<qint64, QCanvasImage>: the value at a place
+extern "C" Q_DECL_EXPORT
+QCanvasImage *ritual_map_value_QHash_qint64_QCanvasImage(
+    const QHash<qint64, QCanvasImage> *self,
+    long long index) {
+  return new QCanvasImage(*std::next(self->constBegin(), index));
+}
+
+//  QHash<qint64, QCanvasImage>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_qint64_QCanvasImage(
+    const QHash<qint64, QCanvasImage> *self,
+    qint64 key) {
+  return self->contains(key);
+}
+
+//  QHash<qint64, QCanvasImage>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QCanvasImage *ritual_map_get_QHash_qint64_QCanvasImage(
+    const QHash<qint64, QCanvasImage> *self,
+    qint64 key) {
+  return new QCanvasImage(self->value(key));
+}
+
+//  QHash<qint64, QCanvasImage>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_qint64_QCanvasImage(
+    QHash<qint64, QCanvasImage> *self) {
+  delete self;
+}
+
+//  QHash<quint64, QCanvasImage>: QHash<quint64, QCanvasImage>()
+extern "C" Q_DECL_EXPORT
+QHash<quint64, QCanvasImage> *ritual_map_make_QHash_quint64_QCanvasImage() {
+  return new QHash<quint64, QCanvasImage>();
+}
+
+//  QHash<quint64, QCanvasImage>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_quint64_QCanvasImage(
+    QHash<quint64, QCanvasImage> *self,
+    quint64 key,
+    const QCanvasImage *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<quint64, QCanvasImage>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_quint64_QCanvasImage(
+    const QHash<quint64, QCanvasImage> *self) {
+  return self->size();
+}
+
+//  QHash<quint64, QCanvasImage>: the key at a place
+extern "C" Q_DECL_EXPORT
+quint64 ritual_map_key_QHash_quint64_QCanvasImage(
+    const QHash<quint64, QCanvasImage> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<quint64, QCanvasImage>: the value at a place
+extern "C" Q_DECL_EXPORT
+QCanvasImage *ritual_map_value_QHash_quint64_QCanvasImage(
+    const QHash<quint64, QCanvasImage> *self,
+    long long index) {
+  return new QCanvasImage(*std::next(self->constBegin(), index));
+}
+
+//  QHash<quint64, QCanvasImage>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_quint64_QCanvasImage(
+    const QHash<quint64, QCanvasImage> *self,
+    quint64 key) {
+  return self->contains(key);
+}
+
+//  QHash<quint64, QCanvasImage>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QCanvasImage *ritual_map_get_QHash_quint64_QCanvasImage(
+    const QHash<quint64, QCanvasImage> *self,
+    quint64 key) {
+  return new QCanvasImage(self->value(key));
+}
+
+//  QHash<quint64, QCanvasImage>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_quint64_QCanvasImage(
+    QHash<quint64, QCanvasImage> *self) {
+  delete self;
+}

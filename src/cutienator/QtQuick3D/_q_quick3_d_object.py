@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject, QSet
+from ..QtCore import QHash, QList, QObject, QSet
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -387,7 +387,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self._noteCreation(
           QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1EPS_',
-              self._addressOf(v)))
+              self._addressOf(v),
+          ))
 
     @overload(QQuick3DSceneManager)
     def __init__(self, v: Optional[QQuick3DSceneManager]) -> None:
@@ -411,8 +412,10 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self._noteCreation(
           QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
               'QtQuick3D',
-              'ritual_ZN14QQuick3DObject14ItemChangeDataC1EP20QQuick3DSceneM'
-              'ana' 'ger', self._addressOf(v)))
+              'ritual_ZN14QQuick3DObject14ItemChangeDataC1EP20QQuick3DScene'
+              'Manager',
+              self._addressOf(v),
+          ))
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -434,7 +437,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self._noteCreation(
           QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1Ed',
-              v))
+              v,
+          ))
 
     @overload(bool)
     def __init__(self, v: bool) -> None:
@@ -456,7 +460,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       self._noteCreation(
           QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
               'QtQuick3D', 'ritual_ZN14QQuick3DObject14ItemChangeDataC1Eb',
-              v))
+              v,
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuick3DObject.ItemChangeData) -> None:
@@ -482,7 +487,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
           QQuick3DObject.ItemChangeData, lambda: Rituals.callFrom(
               'QtQuick3D',
               'ritual_ZN14QQuick3DObject14ItemChangeDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -548,7 +554,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  QString QQuick3DObject::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN14QQuick3DObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -777,7 +784,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     #  QQuick3DObject::QQuick3DObject(QQuick3DObject *parent)
     self._noteCreation(QQuick3DObject, lambda: Rituals.callFrom(
         'QtQuick3D', 'ritual_ZN14QQuick3DObjectC1EPS_',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(QQuick3DObjectPrivate)
   @overload(QQuick3DObjectPrivate, THIS)
@@ -810,7 +818,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
     self._noteCreation(QQuick3DObject, lambda: Rituals.callFrom(
         'QtQuick3D',
         'ritual_ZN14QQuick3DObjectC1ER21QQuick3DObjectPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1009,7 +1018,7 @@ class QQuick3DObject(QObject, QQmlParserStatus):
 #  Qt's 'QList<QQuick3DObject *>': the list of QQuick3DObject, which
 #  'QList[QQuick3DObject]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuick3DObject.
-QList.createKind(
+QList.createSpecialization(
     QQuick3DObject, 'address',
     make='ritual_list_make_QQuick3DObject_ptr',
     add='ritual_list_add_QQuick3DObject_ptr',
@@ -1022,11 +1031,29 @@ QList.createKind(
 #  Qt's 'QSet<QQuick3DObject *>': the set of QQuick3DObject, which
 #  'QSet[QQuick3DObject]' gives. It is made here, so that there is one as
 #  soon as there can be a QQuick3DObject.
-QSet.createKind(
+QSet.createSpecialization(
     QQuick3DObject, 'address',
     make='ritual_qset_make_QQuick3DObject_ptr',
     add='ritual_qset_add_QQuick3DObject_ptr',
     size='ritual_qset_size_QQuick3DObject_ptr',
     at='ritual_qset_at_QQuick3DObject_ptr',
     drop='ritual_qset_drop_QQuick3DObject_ptr',
+)
+
+
+#  Qt's 'QHash<QSSGRenderGraphObject *, QQuick3DObject *>', which
+#  'QHash[QSSGRenderGraphObject, QQuick3DObject]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
+from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+QHash.createSpecialization(
+    QSSGRenderGraphObject, QQuick3DObject, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
+    put='ritual_map_put_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
+    size='ritual_map_size_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
+    key='ritual_map_key_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
+    value='ritual_map_value_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
+    has='ritual_map_has_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
+    get='ritual_map_get_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
+    drop='ritual_map_drop_QHash_QSSGRenderGraphObject_ptr_QQuick3DObject_ptr',
 )

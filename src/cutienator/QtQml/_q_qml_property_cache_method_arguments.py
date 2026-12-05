@@ -194,7 +194,8 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
     #  QQmlPropertyCacheMethodArguments::QQmlPropertyCacheMethodArguments()
     self._noteCreation(
         QQmlPropertyCacheMethodArguments, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN32QQmlPropertyCacheMethodArgumentsC1Ev'))
+            'QtQml', 'ritual_ZN32QQmlPropertyCacheMethodArgumentsC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QQmlPropertyCacheMethodArguments) -> None:
@@ -220,7 +221,8 @@ class QQmlPropertyCacheMethodArguments(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QQmlPropertyCacheMethodArguments, lambda: Rituals.callFrom(
             'QtQml', 'ritual_ZN32QQmlPropertyCacheMethodArgumentsC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

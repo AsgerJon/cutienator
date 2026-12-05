@@ -44,6 +44,21 @@
     ],
     "ritual_set_22QMainWindowLayoutState14dockAreaLayout": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN22QMainWindowLayoutState20deleteAllLayoutItemsEv": [
+      "nothing", "address"
+    ],
+    "ritual_ZN22QMainWindowLayoutState4itemERK5QListIiE": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN22QMainWindowLayoutState6removeERK5QListIiE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN22QMainWindowLayoutState6removeEP11QLayoutItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN22QMainWindowLayoutState6unplugERK5QListIiEPS_": [
+      "address", "address", "address", "address"
     ]
   }
 }

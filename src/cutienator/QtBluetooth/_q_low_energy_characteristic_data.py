@@ -110,7 +110,8 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN28QLowEnergyCharacteristicData6equalsERKS_S1_',
-        CuteMixin._valueOf(a), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(a), CuteMixin._valueOf(b),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,7 +520,8 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyCharacteristicData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZeqRK28QLowEnergyCharacteristicDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -550,7 +552,8 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     #      QLowEnergyCharacteristicData &b)
     return Rituals.callFrom(
         'QtBluetooth', 'ritual_ZneRK28QLowEnergyCharacteristicDataS1_',
-        CuteMixin._valueOf(self), CuteMixin._valueOf(b))
+        CuteMixin._valueOf(self), CuteMixin._valueOf(b),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -578,7 +581,8 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     #  QLowEnergyCharacteristicData::QLowEnergyCharacteristicData()
     self._noteCreation(
         QLowEnergyCharacteristicData, lambda: Rituals.callFrom(
-            'QtBluetooth', 'ritual_ZN28QLowEnergyCharacteristicDataC1Ev'))
+            'QtBluetooth', 'ritual_ZN28QLowEnergyCharacteristicDataC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: QLowEnergyCharacteristicData) -> None:
@@ -602,7 +606,8 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QLowEnergyCharacteristicData, lambda: Rituals.callFrom(
             'QtBluetooth', 'ritual_ZN28QLowEnergyCharacteristicDataC1ERKS_',
-            self._valueOf(other)))
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -676,7 +681,7 @@ class QLowEnergyCharacteristicData(CuteMixin, metaclass=MetaCute):
 #  QLowEnergyCharacteristicData, which 'QList[QLowEnergyCharacteristicData]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QLowEnergyCharacteristicData.
-QList.createKind(
+QList.createSpecialization(
     QLowEnergyCharacteristicData, 'value',
     make='ritual_list_make_QLowEnergyCharacteristicData',
     add='ritual_list_add_QLowEnergyCharacteristicData',

@@ -94,7 +94,8 @@ class QEucJpCodec(QTextCodec):
     """
     #  QByteArray QEucJpCodec::_name()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QEucJpCodec5_nameEv')
+        'QtCore5Compat', 'ritual_ZN11QEucJpCodec5_nameEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -113,7 +114,8 @@ class QEucJpCodec(QTextCodec):
     """
     #  QList<QByteArray> QEucJpCodec::_aliases()
     address = Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QEucJpCodec8_aliasesEv')
+        'QtCore5Compat', 'ritual_ZN11QEucJpCodec8_aliasesEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -126,7 +128,8 @@ class QEucJpCodec(QTextCodec):
     """
     #  int QEucJpCodec::_mibEnum()
     return Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QEucJpCodec8_mibEnumEv')
+        'QtCore5Compat', 'ritual_ZN11QEucJpCodec8_mibEnumEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,7 +350,8 @@ class QEucJpCodec(QTextCodec):
     """
     #  QEucJpCodec::QEucJpCodec()
     self._noteCreation(QEucJpCodec, lambda: Rituals.callFrom(
-        'QtCore5Compat', 'ritual_ZN11QEucJpCodecC1Ev'))
+        'QtCore5Compat', 'ritual_ZN11QEucJpCodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

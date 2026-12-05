@@ -162,7 +162,8 @@ class QItemModelBarDataProxy(QBarDataProxy):
     return Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxy2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1071,7 +1072,8 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelP7QObject',
-        self._addressOf(itemModel), self._addressOf(parent, 'QObject')))
+        self._addressOf(itemModel), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -1096,7 +1098,8 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxyC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModel, str)
   @overload(NoneType, str)
@@ -1138,8 +1141,10 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
-        'gP7QObject', self._addressOf(itemModel), valueRole,
-        self._addressOf(parent, 'QObject')))
+        'gP7QObject',
+        self._addressOf(itemModel), valueRole, self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(QAbstractItemModel, str, str, str)
   @overload(NoneType, str, str, str)
@@ -1190,8 +1195,10 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
-        'gS4_S4_P7QObject', self._addressOf(itemModel), rowRole, columnRole,
-        valueRole, self._addressOf(parent, 'QObject')))
+        'gS4_S4_P7QObject',
+        self._addressOf(itemModel), rowRole, columnRole, valueRole,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModel, str, str, str, str)
   @overload(NoneType, str, str, str, str)
@@ -1248,9 +1255,10 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
-        'gS4_S4_S4_P7QObject', self._addressOf(itemModel), rowRole,
-        columnRole, valueRole, rotationRole,
-        self._addressOf(parent, 'QObject')))
+        'gS4_S4_S4_P7QObject',
+        self._addressOf(itemModel), rowRole, columnRole, valueRole,
+        rotationRole, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModel, str, str, str, QStringList, QStringList)
   @overload(NoneType, str, str, str, QStringList, QStringList)
@@ -1319,9 +1327,11 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
-        'gS4_S4_RK5QListIS2_ES8_P7QObject', self._addressOf(itemModel),
-        rowRole, columnRole, valueRole, self._valueOf(rowCategories),
-        self._valueOf(columnCategories), self._addressOf(parent, 'QObject')))
+        'gS4_S4_RK5QListIS2_ES8_P7QObject',
+        self._addressOf(itemModel), rowRole, columnRole, valueRole,
+        self._valueOf(rowCategories), self._valueOf(columnCategories),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractItemModel, str, str, str, str, QStringList, QStringList)
   @overload(NoneType, str, str, str, str, QStringList, QStringList)
@@ -1398,10 +1408,11 @@ class QItemModelBarDataProxy(QBarDataProxy):
     self._noteCreation(QItemModelBarDataProxy, lambda: Rituals.callFrom(
         'QtDataVisualization',
         'ritual_ZN22QItemModelBarDataProxyC1EP18QAbstractItemModelRK7QStrin'
-        'gS4_S4_S4_RK5QListIS2_ES8_P7QObject', self._addressOf(itemModel),
-        rowRole, columnRole, valueRole, rotationRole,
-        self._valueOf(rowCategories), self._valueOf(columnCategories),
-        self._addressOf(parent, 'QObject')))
+        'gS4_S4_S4_RK5QListIS2_ES8_P7QObject',
+        self._addressOf(itemModel), rowRole, columnRole, valueRole,
+        rotationRole, self._valueOf(rowCategories),
+        self._valueOf(columnCategories), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -135,7 +135,8 @@ class ExecutionContextOffsetStruct(CuteMixin, metaclass=MetaCute):
     #      ExecutionContextOffsetStruct()
     self._noteCreation(
         ExecutionContextOffsetStruct, lambda: Rituals.callFrom(
-            'QtQml', 'ritual_ZN3QV44Heap28ExecutionContextOffsetStructC1Ev'))
+            'QtQml', 'ritual_ZN3QV44Heap28ExecutionContextOffsetStructC1Ev',
+        ))
 
   @overload(THIS)
   def __init__(self, other: ExecutionContextOffsetStruct) -> None:
@@ -162,7 +163,8 @@ class ExecutionContextOffsetStruct(CuteMixin, metaclass=MetaCute):
         ExecutionContextOffsetStruct, lambda: Rituals.callFrom(
             'QtQml',
             'ritual_ZN3QV44Heap28ExecutionContextOffsetStructC1ERKS1_',
-            self._valueOf(other, 'QV4::Heap::ExecutionContextOffsetStruct')))
+            self._valueOf(other, 'QV4::Heap::ExecutionContextOffsetStruct'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

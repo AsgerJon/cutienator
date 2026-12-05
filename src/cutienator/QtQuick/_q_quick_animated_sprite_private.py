@@ -490,7 +490,8 @@ class QQuickAnimatedSpritePrivate(QQuickItemPrivate):
     """
     #  QQuickAnimatedSpritePrivate::QQuickAnimatedSpritePrivate()
     self._noteCreation(QQuickAnimatedSpritePrivate, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN27QQuickAnimatedSpritePrivateC1Ev'))
+        'QtQuick', 'ritual_ZN27QQuickAnimatedSpritePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -188,8 +188,8 @@ class ResolvedTypeReferenceMap(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::ResolvedTypeReferenceMap::
     #      ResolvedTypeReferenceMap()
     self._noteCreation(ResolvedTypeReferenceMap, lambda: Rituals.callFrom(
-        'QtQml',
-        'ritual_ZN3QV412CompiledData24ResolvedTypeReferenceMapC1Ev'))
+        'QtQml', 'ritual_ZN3QV412CompiledData24ResolvedTypeReferenceMapC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: ResolvedTypeReferenceMap) -> None:
@@ -215,7 +215,8 @@ class ResolvedTypeReferenceMap(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ResolvedTypeReferenceMap, lambda: Rituals.callFrom(
         'QtQml',
         'ritual_ZN3QV412CompiledData24ResolvedTypeReferenceMapC1ERKS1_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

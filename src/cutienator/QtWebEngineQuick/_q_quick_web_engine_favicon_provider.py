@@ -138,7 +138,8 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     return Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN30QQuickWebEngineFaviconProvider2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def identifier() -> str:
@@ -157,7 +158,8 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     #  QString QQuickWebEngineFaviconProvider::identifier()
     return Rituals.callFrom(
         'QtWebEngineQuick',
-        'ritual_ZN30QQuickWebEngineFaviconProvider10identifierEv')
+        'ritual_ZN30QQuickWebEngineFaviconProvider10identifierEv',
+    )
 
   @staticmethod
   @overload(QUrl, str)
@@ -190,7 +192,9 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     address = Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN30QQuickWebEngineFaviconProvider22faviconProviderUrlBaseE'
-        'RK4QUrlRK7QString', CuteMixin._valueOf(url), identifier)
+        'RK4QUrlRK7QString',
+        CuteMixin._valueOf(url), identifier,
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -221,7 +225,9 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     address = Rituals.callFrom(
         'QtWebEngineQuick',
         'ritual_ZN30QQuickWebEngineFaviconProvider18faviconProviderUrlERK4Q'
-        'Url', CuteMixin._valueOf(url))
+        'Url',
+        CuteMixin._valueOf(url),
+    )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
 
@@ -330,7 +336,8 @@ class QQuickWebEngineFaviconProvider(QQuickAsyncImageProvider):
     self._noteCreation(
         QQuickWebEngineFaviconProvider, lambda: Rituals.callFrom(
             'QtWebEngineQuick',
-            'ritual_ZN30QQuickWebEngineFaviconProviderC1Ev'))
+            'ritual_ZN30QQuickWebEngineFaviconProviderC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

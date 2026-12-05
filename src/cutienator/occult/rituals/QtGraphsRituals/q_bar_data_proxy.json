@@ -83,6 +83,36 @@
     ],
     "ritual_ZN13QBarDataProxy15colCountChangedEx": [
       "nothing", "address", "long long"
+    ],
+    "ritual_ZN13QBarDataProxy11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_ZN13QBarDataProxy10resetArrayE5QListIS0_I12QBarDataItemEE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN13QBarDataProxy10resetArrayE5QListIS0_I12QBarDataItemEES0_I7QStringES5_": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEE": [
+      "nothing", "address", "long long", "address"
+    ],
+    "ritual_ZN13QBarDataProxy7setRowsEx5QListIS0_I12QBarDataItemEES0_I7QStringE": [
+      "nothing", "address", "long long", "address", "address"
+    ],
+    "ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEE": [
+      "long long", "address", "address"
+    ],
+    "ritual_ZN13QBarDataProxy7addRowsE5QListIS0_I12QBarDataItemEES0_I7QStringE": [
+      "long long", "address", "address", "address"
+    ],
+    "ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEE": [
+      "nothing", "address", "long long", "address"
+    ],
+    "ritual_ZN13QBarDataProxy10insertRowsEx5QListIS0_I12QBarDataItemEES0_I7QStringE": [
+      "nothing", "address", "long long", "address", "address"
+    ],
+    "ritual_ZN13QBarDataProxy13seriesChangedEP12QBar3DSeries": [
+      "nothing", "address", "address"
     ]
   }
 }

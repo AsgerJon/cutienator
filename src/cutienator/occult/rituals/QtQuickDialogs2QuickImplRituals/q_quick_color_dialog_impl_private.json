@@ -64,6 +64,9 @@
     "ritual_get_28QQuickColorDialogImplPrivate5m_hsl": ["bool", "address"],
     "ritual_set_28QQuickColorDialogImplPrivate5m_hsl": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN28QQuickColorDialogImplPrivate22eyeDropperPointerMovedERK6QPoint": [
+      "nothing", "address", "address"
     ]
   }
 }

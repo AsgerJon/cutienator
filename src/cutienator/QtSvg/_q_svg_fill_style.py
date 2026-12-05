@@ -558,7 +558,8 @@ class QSvgFillStyle(QSvgStyleProperty):
     """
     #  QSvgFillStyle::QSvgFillStyle()
     self._noteCreation(QSvgFillStyle, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN13QSvgFillStyleC1Ev'))
+        'QtSvg', 'ritual_ZN13QSvgFillStyleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSvgFillStyle) -> None:
@@ -577,7 +578,8 @@ class QSvgFillStyle(QSvgStyleProperty):
     """
     #  QSvgFillStyle::QSvgFillStyle(const QSvgFillStyle &other)
     self._noteCreation(QSvgFillStyle, lambda: Rituals.callFrom(
-        'QtSvg', 'ritual_ZN13QSvgFillStyleC1ERKS_', self._valueOf(other)))
+        'QtSvg', 'ritual_ZN13QSvgFillStyleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

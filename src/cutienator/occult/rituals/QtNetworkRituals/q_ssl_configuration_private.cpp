@@ -555,3 +555,33 @@ void ritual_set_24QSslConfigurationPrivate18missingCertIsFatal(
 #endif  // QT_CONFIG(openssl)
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if QT_CONFIG(ssl)
+
+//  reads the data member QMap<QByteArray, QVariant>
+//      QSslConfigurationPrivate::backendConfig
+extern "C" Q_DECL_EXPORT
+QMap<QByteArray, QVariant> *ritual_get_24QSslConfigurationPrivate13backendConfig(
+    QSslConfigurationPrivate *self) {
+  return &self->backendConfig;
+}
+
+//  writes the data member QMap<QByteArray, QVariant>
+//      QSslConfigurationPrivate::backendConfig
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSslConfigurationPrivate13backendConfig(
+    QSslConfigurationPrivate *self,
+    const QMap<QByteArray, QVariant> *value) {
+  self->backendConfig = *value;
+}
+
+#endif  // QT_CONFIG(ssl)

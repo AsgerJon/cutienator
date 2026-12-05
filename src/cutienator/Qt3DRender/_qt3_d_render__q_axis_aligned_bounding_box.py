@@ -448,7 +448,8 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
     """
     #  Qt3DRender::QAxisAlignedBoundingBox::QAxisAlignedBoundingBox()
     self._noteCreation(QAxisAlignedBoundingBox, lambda: Rituals.callFrom(
-        'Qt3DRender', 'ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxC1Ev'))
+        'Qt3DRender', 'ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAxisAlignedBoundingBox) -> None:
@@ -473,7 +474,8 @@ class QAxisAlignedBoundingBox(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAxisAlignedBoundingBox, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxC1ERKS0_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

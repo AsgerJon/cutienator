@@ -127,7 +127,8 @@ class QFilterKey(Qt3DCore.QNode):
     #      n)
     return Rituals.callFrom(
         'Qt3DRender', 'ritual_ZN10Qt3DRender10QFilterKey2trEPKcS2_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +294,8 @@ class QFilterKey(Qt3DCore.QNode):
     self._noteCreation(QFilterKey, lambda: Rituals.callFrom(
         'Qt3DRender',
         'ritual_ZN10Qt3DRender10QFilterKeyC1EPN8Qt3DCore5QNodeE',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,7 +382,7 @@ class QFilterKey(Qt3DCore.QNode):
 #  Qt's 'QList<Qt3DRender::QFilterKey *>': the list of
 #  Qt3DRender::QFilterKey, which 'QList[QFilterKey]' gives. It is made here,
 #  so that there is one as soon as there can be a Qt3DRender::QFilterKey.
-QList.createKind(
+QList.createSpecialization(
     QFilterKey, 'address',
     make='ritual_list_make_Qt3DRender__QFilterKey_ptr',
     add='ritual_list_add_Qt3DRender__QFilterKey_ptr',

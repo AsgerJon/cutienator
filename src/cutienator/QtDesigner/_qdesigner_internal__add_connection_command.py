@@ -177,8 +177,9 @@ class AddConnectionCommand(qdesigner_internal.CECommand):
     self._noteCreation(AddConnectionCommand, lambda: Rituals.callFrom(
         'QtDesigner',
         'ritual_ZN18qdesigner_internal20AddConnectionCommandC1EPNS_14Connec'
-        'tionEditEPNS_10ConnectionE', self._addressOf(edit),
-        self._addressOf(con)))
+        'tionEditEPNS_10ConnectionE',
+        self._addressOf(edit), self._addressOf(con),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

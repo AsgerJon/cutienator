@@ -148,7 +148,8 @@ class QRandomAccessAsyncFile(QObject):
     #      n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN22QRandomAccessAsyncFile2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,7 +245,8 @@ class QRandomAccessAsyncFile(QObject):
     #  QRandomAccessAsyncFile::QRandomAccessAsyncFile(QObject *parent)
     self._noteCreation(QRandomAccessAsyncFile, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN22QRandomAccessAsyncFileC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

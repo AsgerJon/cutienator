@@ -336,7 +336,8 @@ class QPicture(QPaintDevice):
     #  QDataStream &operator<<(QDataStream &in, const QPicture &p)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZlsR11QDataStreamRK8QPicture',
-        CuteMixin._addressOf(in_), CuteMixin._valueOf(self))
+        CuteMixin._addressOf(in_), CuteMixin._valueOf(self),
+    )
     from ..QtCore import QDataStream
     return QDataStream._cuteAt(address)
 
@@ -370,7 +371,8 @@ class QPicture(QPaintDevice):
     """
     #  QPicture::QPicture(int formatVersion)
     self._noteCreation(QPicture, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QPictureC1Ei', formatVersion))
+        'QtGui', 'ritual_ZN8QPictureC1Ei', formatVersion,
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QPicture) -> None:
@@ -389,7 +391,8 @@ class QPicture(QPaintDevice):
     """
     #  QPicture::QPicture(const QPicture &a0)
     self._noteCreation(QPicture, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN8QPictureC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN8QPictureC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(QPicturePrivate)
   def __init__(self, data: QPicturePrivate) -> None:
@@ -409,7 +412,8 @@ class QPicture(QPaintDevice):
     #  QPicture::QPicture(QPicturePrivate &data)
     self._noteCreation(QPicture, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN8QPictureC1ER15QPicturePrivate',
-        self._addressOf(data)))
+        self._addressOf(data),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

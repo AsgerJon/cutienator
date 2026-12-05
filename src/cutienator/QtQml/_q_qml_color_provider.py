@@ -226,7 +226,8 @@ class QQmlColorProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlColorProvider::QQmlColorProvider()
     self._noteCreation(QQmlColorProvider, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlColorProviderC1Ev'))
+        'QtQml', 'ritual_ZN17QQmlColorProviderC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlColorProvider) -> None:
@@ -247,8 +248,8 @@ class QQmlColorProvider(CuteMixin, metaclass=MetaCute):
     """
     #  QQmlColorProvider::QQmlColorProvider(const QQmlColorProvider &other)
     self._noteCreation(QQmlColorProvider, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN17QQmlColorProviderC1ERKS_',
-        self._valueOf(other)))
+        'QtQml', 'ritual_ZN17QQmlColorProviderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

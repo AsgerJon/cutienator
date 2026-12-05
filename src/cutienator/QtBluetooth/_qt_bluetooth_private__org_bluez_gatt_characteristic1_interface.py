@@ -126,7 +126,8 @@ class OrgBluezGattCharacteristic1Interface(CuteMixin, metaclass=MetaCute):
     chars = Rituals.callFrom(
         'QtBluetooth',
         'ritual_ZN18QtBluetoothPrivate36OrgBluezGattCharacteristic1Interfac'
-        'e19staticInterfaceNameEv')
+        'e19staticInterfaceNameEv',
+    )
     return None if not chars else ctypes.string_at(chars).decode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

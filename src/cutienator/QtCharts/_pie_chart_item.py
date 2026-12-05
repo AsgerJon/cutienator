@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QHash, QList
 from ..QtWidgets import QGraphicsItem
 from . import ChartItem
 
@@ -70,8 +70,9 @@ class PieChartItem(ChartItem):
   'handleSliceChanged', 'handleSeriesVisibleChanged', 'handleOpacityChanged',
   'setAnimation', 'cleanup', 'updateSliceGeometry'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's PieChartItem
-  that Python can read are attributes, 5 in all: 'm_rect', 'm_pieCenter',
-  'm_pieRadius', 'm_holeSize', 'm_animation'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 6 in all: 'm_sliceItems', 'm_rect',
+  'm_pieCenter', 'm_pieRadius', 'm_holeSize', 'm_animation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,7 +149,8 @@ class PieChartItem(ChartItem):
     #  QString PieChartItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCharts', 'ritual_ZN12PieChartItem2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +175,7 @@ class PieChartItem(ChartItem):
   #  reading it gives stands for the member itself, so a change made through
   #  it changes this object, as in C++. One that cannot be changed has no
   #  function writing it, and writing it is refused.
+  m_sliceItems = Field()
   m_rect = Field()
   m_pieCenter = Field()
   m_pieRadius = Field()
@@ -184,6 +187,20 @@ class PieChartItem(ChartItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sliceItems.GET
+  def _getM_sliceItems(self) -> QHash[QPieSlice, PieSliceItem]:
+    """
+    Reads Qt's data member 'QHash<QPieSlice *, PieSliceItem *>
+    PieChartItem::m_sliceItems' in place: what it gives stands for the member
+    itself, and a change made through it changes this PieChartItem. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<QPieSlice *, PieSliceItem *>
+    #      PieChartItem::m_sliceItems
+    address = self.uglySide.call('ritual_get_12PieChartItem12m_sliceItems')
+    from . import PieSliceItem
+    return QHash[QPieSlice, PieSliceItem]._cuteInside(address, self)
 
   @m_rect.GET
   def _getM_rect(self) -> QRectF:
@@ -297,6 +314,25 @@ class PieChartItem(ChartItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sliceItems.SET
+  def _setM_sliceItems(self, value: QHash[QPieSlice, PieSliceItem]) -> None:
+    """
+    Writes Qt's data member 'QHash<QPieSlice *, PieSliceItem *>
+    PieChartItem::m_sliceItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import PieSliceItem
+    if isinstance(value, (list, tuple)):
+      value = QHash[QPieSlice, PieSliceItem](value)
+    if not isinstance(value, QHash[QPieSlice, PieSliceItem]):
+      raise TypeException(
+          'm_sliceItems', value, QHash[QPieSlice, PieSliceItem])
+    #  writes the data member QHash<QPieSlice *, PieSliceItem *>
+    #      PieChartItem::m_sliceItems
+    self.uglySide.call(
+        'ritual_set_12PieChartItem12m_sliceItems', self._valueOf(value),
+    )
 
   @m_rect.SET
   def _setM_rect(self, value: QRectF) -> None:
@@ -428,7 +464,8 @@ class PieChartItem(ChartItem):
     self._noteCreation(PieChartItem, lambda: Rituals.callFrom(
         'QtCharts',
         'ritual_ZN12PieChartItemC1EP10QPieSeriesP13QGraphicsItem',
-        self._addressOf(series), self._addressOf(item, 'QGraphicsItem')))
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -143,6 +143,12 @@
     ],
     "ritual_set_21QOpenGLContextPrivate18defaultFboRedirect": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QOpenGLContextPrivate14extensionNames": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate14extensionNames": [
+      "nothing", "address", "address"
     ]
   }
 }

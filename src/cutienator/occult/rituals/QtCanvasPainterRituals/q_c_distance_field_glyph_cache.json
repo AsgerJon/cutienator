@@ -72,6 +72,9 @@
     ],
     "ritual_set_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN25QCDistanceFieldGlyphCache17generateGlyphRunsERK7QStringRK6QRectFRK5QFontRK13QFontMetricsFP7QCStateN14QCanvasPainter9TextAlignE": [
+      "address", "address", "text", "address", "address", "address", "address", "unsigned char"
     ]
   }
 }

@@ -1546,3 +1546,72 @@ void ritual_set_18QFontDialogPrivate20optionsExplicitlySet(
 
 #endif  // QT_CONFIG(fontdialog)
 #endif  // QT_CONFIG(fontdialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(fontdialog)
+#if QT_CONFIG(fontdialog)
+
+//  void QFontDialogPrivate::updateFamilies()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate14updateFamiliesEv(
+    QFontDialogPrivate *self) {
+  self->updateFamilies();
+}
+
+//  void QFontDialogPrivate::updateStyles()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate12updateStylesEv(
+    QFontDialogPrivate *self) {
+  self->updateStyles();
+}
+
+//  void QFontDialogPrivate::updateSizes()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate11updateSizesEv(QFontDialogPrivate *self) {
+  self->updateSizes();
+}
+
+//  void QFontDialogPrivate::sizeChanged(const QString &a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate11sizeChangedERK7QString(
+    QFontDialogPrivate *self,
+    const QString *a0) {
+  self->sizeChanged(*a0);
+}
+
+//  void QFontDialogPrivate::familyHighlighted(int a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate17familyHighlightedEi(
+    QFontDialogPrivate *self,
+    int a0) {
+  self->familyHighlighted(a0);
+}
+
+//  void QFontDialogPrivate::styleHighlighted(int a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate16styleHighlightedEi(
+    QFontDialogPrivate *self,
+    int a0) {
+  self->styleHighlighted(a0);
+}
+
+//  void QFontDialogPrivate::sizeHighlighted(int a0)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate15sizeHighlightedEi(
+    QFontDialogPrivate *self,
+    int a0) {
+  self->sizeHighlighted(a0);
+}
+
+//  void QFontDialogPrivate::updateSample()
+extern "C" Q_DECL_EXPORT
+void ritual_ZN18QFontDialogPrivate12updateSampleEv(
+    QFontDialogPrivate *self) {
+  self->updateSample();
+}
+
+#endif  // QT_CONFIG(fontdialog)
+#endif  // QT_CONFIG(fontdialog)

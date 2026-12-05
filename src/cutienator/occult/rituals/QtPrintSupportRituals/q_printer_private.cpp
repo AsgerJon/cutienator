@@ -348,3 +348,45 @@ void ritual_set_15QPrinterPrivate20hasCustomPageMargins(
 }
 
 #endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qlist.h>
+
+#if !defined(QT_NO_PRINTER)
+
+//  reads the data member QPrinter::PdfVersion QPrinterPrivate::pdfVersion
+extern "C" Q_DECL_EXPORT
+QPrinter::PdfVersion ritual_get_15QPrinterPrivate10pdfVersion(
+    QPrinterPrivate *self) {
+  return self->pdfVersion;
+}
+
+//  writes the data member QPrinter::PdfVersion QPrinterPrivate::pdfVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate10pdfVersion(
+    QPrinterPrivate *self,
+    QPrinter::PdfVersion value) {
+  self->pdfVersion = value;
+}
+
+//  reads the data member QSet<QPrintEngine::PrintEnginePropertyKey>
+//      QPrinterPrivate::m_properties
+extern "C" Q_DECL_EXPORT
+QSet<QPrintEngine::PrintEnginePropertyKey> *ritual_get_15QPrinterPrivate12m_properties(
+    QPrinterPrivate *self) {
+  return &self->m_properties;
+}
+
+//  writes the data member QSet<QPrintEngine::PrintEnginePropertyKey>
+//      QPrinterPrivate::m_properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate12m_properties(
+    QPrinterPrivate *self,
+    const QSet<QPrintEngine::PrintEnginePropertyKey> *value) {
+  self->m_properties = *value;
+}
+
+#endif  // !defined(QT_NO_PRINTER)

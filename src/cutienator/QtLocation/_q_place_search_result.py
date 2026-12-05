@@ -329,7 +329,8 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
     """
     #  QPlaceSearchResult::QPlaceSearchResult()
     self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
-        'QtLocation', 'ritual_ZN18QPlaceSearchResultC1Ev'))
+        'QtLocation', 'ritual_ZN18QPlaceSearchResultC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QPlaceSearchResult) -> None:
@@ -352,7 +353,8 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
     #      &other)
     self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
         'QtLocation', 'ritual_ZN18QPlaceSearchResultC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QPlaceSearchResultPrivate)
   @overload(NoneType)
@@ -376,7 +378,8 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPlaceSearchResult, lambda: Rituals.callFrom(
         'QtLocation',
         'ritual_ZN18QPlaceSearchResultC1EP25QPlaceSearchResultPrivate',
-        self._addressOf(d)))
+        self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,7 +405,7 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QPlaceSearchResult>': the list of QPlaceSearchResult, which
 #  'QList[QPlaceSearchResult]' gives. It is made here, so that there is one
 #  as soon as there can be a QPlaceSearchResult.
-QList.createKind(
+QList.createSpecialization(
     QPlaceSearchResult, 'value',
     make='ritual_list_make_QPlaceSearchResult',
     add='ritual_list_add_QPlaceSearchResult',

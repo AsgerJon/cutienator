@@ -14,6 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMultiHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -535,7 +536,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN14QOpenGLTexture14boundTextureIdENS_13BindingTargetE',
-        target.value)
+        target.value,
+    )
 
   @staticmethod
   @overload(int, BindingTarget)
@@ -559,7 +561,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN14QOpenGLTexture14boundTextureIdEjNS_13BindingTargetE',
-        unit, target.value)
+        unit, target.value,
+    )
 
   @staticmethod
   @overload(Feature)
@@ -578,7 +581,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     #  bool QOpenGLTexture::hasFeature(Feature feature)
     return Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN14QOpenGLTexture10hasFeatureENS_7FeatureE',
-        feature.value)
+        feature.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2771,7 +2775,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     """
     #  QOpenGLTexture::QOpenGLTexture(Target target)
     self._noteCreation(QOpenGLTexture, lambda: Rituals.callFrom(
-        'QtOpenGL', 'ritual_ZN14QOpenGLTextureC1ENS_6TargetE', target.value))
+        'QtOpenGL', 'ritual_ZN14QOpenGLTextureC1ENS_6TargetE', target.value,
+    ))
 
   @overload(QImage)
   @overload(QImage, MipMapGeneration)
@@ -2803,7 +2808,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLTexture, lambda: Rituals.callFrom(
         'QtOpenGL',
         'ritual_ZN14QOpenGLTextureC1ERK6QImageNS_16MipMapGenerationE',
-        self._valueOf(image), genMipMaps.value))
+        self._valueOf(image), genMipMaps.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3053,3 +3059,21 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
         "'QOpenGLTexture.mipLevelRange' has no cute function yet. Qt's "
         "'std::pair<int, int> QOpenGLTexture::mipLevelRange() const': gives "
         "a type Python has no way to take yet.")
+
+
+#  Qt's 'QMultiHash<QOpenGLContext *, QOpenGLTexture *>', which
+#  'QMultiHash[QOpenGLContext, QOpenGLTexture]' gives. It is completed here,
+#  in the file of the class whose rituals it has.
+from ..QtGui import QOpenGLContext
+QMultiHash.createSpecialization(
+    QOpenGLContext, QOpenGLTexture, 'address',
+    keyCrossing='address',
+    make='ritual_map_make_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+    put='ritual_map_put_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+    size='ritual_map_size_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+    key='ritual_map_key_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+    value='ritual_map_value_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+    has='ritual_map_has_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+    get='ritual_map_get_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+    drop='ritual_map_drop_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr',
+)

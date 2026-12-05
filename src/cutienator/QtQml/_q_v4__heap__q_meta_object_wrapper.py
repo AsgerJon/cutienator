@@ -123,7 +123,8 @@ class QMetaObjectWrapper(QV4.Heap.FunctionObject):
         'ritual_ZN3QV44Heap18QMetaObjectWrapper18createConstructorsEPK11QMe'
         'taObject9QMetaType',
         CuteMixin._addressOf(metaObject, 'QMetaObject'),
-        CuteMixin._valueOf(metaType))
+        CuteMixin._valueOf(metaType),
+    )
     from . import QQmlPropertyData
     return QQmlPropertyData._cuteAt(address)
 

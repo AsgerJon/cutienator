@@ -145,7 +145,8 @@ class QQuickSystemPalette(QObject):
     #  QString QQuickSystemPalette::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickSystemPalette2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -576,7 +577,8 @@ class QQuickSystemPalette(QObject):
     #  QQuickSystemPalette::QQuickSystemPalette(QObject *parent)
     self._noteCreation(QQuickSystemPalette, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN19QQuickSystemPaletteC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

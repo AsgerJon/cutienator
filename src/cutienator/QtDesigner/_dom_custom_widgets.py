@@ -243,7 +243,8 @@ class DomCustomWidgets(CuteMixin, metaclass=MetaCute):
     """
     #  DomCustomWidgets::DomCustomWidgets()
     self._noteCreation(DomCustomWidgets, lambda: Rituals.callFrom(
-        'QtDesigner', 'ritual_ZN16DomCustomWidgetsC1Ev'))
+        'QtDesigner', 'ritual_ZN16DomCustomWidgetsC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

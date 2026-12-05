@@ -161,3 +161,18 @@ void ritual_set_14QQmlQmldirData9m_content(
     const QString *value) {
   self->m_content = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlQmldirData::setPriority(Blob *a0, const PendingImportPtr &a1,
+//      int a2)
+extern "C" Q_DECL_EXPORT
+void ritual_ZN14QQmlQmldirData11setPriorityEPN14QQmlTypeLoader4BlobERKSt10shared_ptrINS1_13PendingImportEEi(
+    QQmlQmldirData *self,
+    QQmlTypeLoader::Blob *a0,
+    const QQmlTypeLoader::Blob::PendingImportPtr *a1,
+    int a2) {
+  self->setPriority(a0, *a1, a2);
+}

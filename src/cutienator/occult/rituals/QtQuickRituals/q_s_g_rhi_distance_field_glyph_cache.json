@@ -114,6 +114,30 @@
     ],
     "ritual_own_ZN29QSGRhiDistanceFieldGlyphCache11storeGlyphsERK5QListI14QDistanceFieldE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QSGRhiDistanceFieldGlyphCache10m_textures": [
+      "address", "address"
+    ],
+    "ritual_set_29QSGRhiDistanceFieldGlyphCache10m_textures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSGRhiDistanceFieldGlyphCache14m_unusedGlyphs": [
+      "address", "address"
+    ],
+    "ritual_set_29QSGRhiDistanceFieldGlyphCache14m_unusedGlyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSGRhiDistanceFieldGlyphCache18m_referencedGlyphs": [
+      "address", "address"
+    ],
+    "ritual_set_29QSGRhiDistanceFieldGlyphCache18m_referencedGlyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSGRhiDistanceFieldGlyphCache16m_pendingDispose": [
+      "address", "address"
+    ],
+    "ritual_set_29QSGRhiDistanceFieldGlyphCache16m_pendingDispose": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -190,7 +190,8 @@ class MediaRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::MediaRule::MediaRule()
     self._noteCreation(MediaRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9MediaRuleC1Ev'))
+        'QtGui', 'ritual_ZN4QCss9MediaRuleC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: MediaRule) -> None:
@@ -209,7 +210,8 @@ class MediaRule(CuteMixin, metaclass=MetaCute):
     """
     #  QCss::MediaRule::MediaRule(const QCss::MediaRule &other)
     self._noteCreation(MediaRule, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN4QCss9MediaRuleC1ERKS0_', self._valueOf(other)))
+        'QtGui', 'ritual_ZN4QCss9MediaRuleC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -235,7 +237,7 @@ class MediaRule(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QCss::MediaRule>': the list of QCss::MediaRule, which
 #  'QList[MediaRule]' gives. It is made here, so that there is one as soon as
 #  there can be a QCss::MediaRule.
-QList.createKind(
+QList.createSpecialization(
     MediaRule, 'value',
     make='ritual_list_make_QCss__MediaRule',
     add='ritual_list_add_QCss__MediaRule',

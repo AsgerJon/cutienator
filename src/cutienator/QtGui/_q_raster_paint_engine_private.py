@@ -777,7 +777,8 @@ class QRasterPaintEnginePrivate(QPaintEngineExPrivate):
     """
     #  QRasterPaintEnginePrivate::QRasterPaintEnginePrivate()
     self._noteCreation(QRasterPaintEnginePrivate, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN25QRasterPaintEnginePrivateC1Ev'))
+        'QtGui', 'ritual_ZN25QRasterPaintEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

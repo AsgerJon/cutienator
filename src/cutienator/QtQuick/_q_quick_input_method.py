@@ -149,7 +149,8 @@ class QQuickInputMethod(QObject):
     #  QString QQuickInputMethod::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickInputMethod2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -478,7 +479,8 @@ class QQuickInputMethod(QObject):
     #  QQuickInputMethod::QQuickInputMethod(QObject *parent)
     self._noteCreation(QQuickInputMethod, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN17QQuickInputMethodC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

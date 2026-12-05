@@ -134,8 +134,9 @@ class QSplitter(QFrame):
     """
     #  QString QSplitter::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtWidgets', 'ritual_ZN9QSplitter2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtWidgets', 'ritual_ZN9QSplitter2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -593,7 +594,8 @@ class QSplitter(QFrame):
     #  QSplitter::QSplitter(QWidget *parent)
     self._noteCreation(QSplitter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QSplitterC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(Qt.Orientation)
   @overload(Qt.Orientation, QWidget)
@@ -622,7 +624,8 @@ class QSplitter(QFrame):
     #  QSplitter::QSplitter(Qt::Orientation a0, QWidget *parent)
     self._noteCreation(QSplitter, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN9QSplitterC1EN2Qt11OrientationEP7QWidget',
-        orientation.value, self._addressOf(parent)))
+        orientation.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

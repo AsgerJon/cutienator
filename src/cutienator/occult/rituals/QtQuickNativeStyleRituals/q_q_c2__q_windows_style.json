@@ -80,6 +80,12 @@
     "ritual_own_ZN4QQC213QWindowsStyle6polishEv": ["nothing", "address"],
     "ritual_own_ZN4QQC213QWindowsStyle10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN4QQC213QWindowsStyle11qt_metacastEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_ZN4QQC213QWindowsStyle11qt_metacallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
     ]
   }
 }

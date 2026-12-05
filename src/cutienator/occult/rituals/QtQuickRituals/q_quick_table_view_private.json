@@ -974,6 +974,10 @@
     ],
     "ritual_own_ZN22QQuickTableViewPrivate5fixupERN22QQuickFlickablePrivate8AxisDataEdd": [
       "nothing", "address", "address", "double", "double"
+    ],
+    "ritual_get_22QQuickTableViewPrivate12reusableFlag": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate12reusableFlag": [
+      "nothing", "address", "int"
     ]
   }
 }

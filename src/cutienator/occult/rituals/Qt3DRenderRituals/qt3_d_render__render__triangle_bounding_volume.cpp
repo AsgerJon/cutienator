@@ -416,3 +416,20 @@ Qt3DRender::Render::TriangleBoundingVolume *ritual_ZN10Qt3DRender6Render22Triang
     const QMatrix4x4 *mat) {
   return &(self->transform(Matrix4x4(*mat)));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qray3d_p.h>
+
+//  bool Qt3DRender::Render::TriangleBoundingVolume::intersects(const
+//      RayCasting::QRay3D &ray, Vector3D *q, Vector3D *uvw) const
+extern "C" Q_DECL_EXPORT
+bool ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume10intersectsERKNS_10RayCasting6QRay3DEP9QVector3DS7_(
+    const Qt3DRender::Render::TriangleBoundingVolume *self,
+    const Qt3DRender::RayCasting::QRay3D *ray,
+    Vector3D *q,
+    Vector3D *uvw) {
+  return self->intersects(*ray, q, uvw);
+}

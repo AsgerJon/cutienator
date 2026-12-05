@@ -190,7 +190,8 @@ class QSSGShaderDefine(CuteMixin, metaclass=MetaCute):
     """
     #  QSSGShaderDefine::QSSGShaderDefine()
     self._noteCreation(QSSGShaderDefine, lambda: Rituals.callFrom(
-        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGShaderDefineC1Ev'))
+        'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGShaderDefineC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGShaderDefine) -> None:
@@ -211,7 +212,8 @@ class QSSGShaderDefine(CuteMixin, metaclass=MetaCute):
     #  QSSGShaderDefine::QSSGShaderDefine(const QSSGShaderDefine &other)
     self._noteCreation(QSSGShaderDefine, lambda: Rituals.callFrom(
         'QtQuick3DRuntimeRender', 'ritual_ZN16QSSGShaderDefineC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,7 +239,7 @@ class QSSGShaderDefine(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QList<QSSGShaderDefine>': the list of QSSGShaderDefine, which
 #  'QList[QSSGShaderDefine]' gives. It is made here, so that there is one as
 #  soon as there can be a QSSGShaderDefine. Qt has a name of its own for it.
-QSSGShaderDefineList = QList.createKind(
+QSSGShaderDefineList = QList.createSpecialization(
     QSSGShaderDefine, 'value',
     name='QSSGShaderDefineList',
     make='ritual_list_make_QSSGShaderDefine',

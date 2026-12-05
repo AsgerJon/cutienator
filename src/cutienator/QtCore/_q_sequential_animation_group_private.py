@@ -246,7 +246,8 @@ class QSequentialAnimationGroupPrivate(QAnimationGroupPrivate):
           lambda: Rituals.callFrom(
               'QtCore',
               'ritual_ZN32QSequentialAnimationGroupPrivate14AnimationIndexC'
-              '1Ev'))
+              '1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,7 +288,8 @@ class QSequentialAnimationGroupPrivate(QAnimationGroupPrivate):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN32QSequentialAnimationGroupPrivate36_qt_property_currentA'
-        'nimation_offsetEv')
+        'nimation_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -506,7 +508,8 @@ class QSequentialAnimationGroupPrivate(QAnimationGroupPrivate):
     #  QSequentialAnimationGroupPrivate::QSequentialAnimationGroupPrivate()
     self._noteCreation(
         QSequentialAnimationGroupPrivate, lambda: Rituals.callFrom(
-            'QtCore', 'ritual_ZN32QSequentialAnimationGroupPrivateC1Ev'))
+            'QtCore', 'ritual_ZN32QSequentialAnimationGroupPrivateC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

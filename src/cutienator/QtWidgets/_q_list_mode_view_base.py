@@ -132,7 +132,8 @@ class QListModeViewBase(QCommonListViewBase):
     address = Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QListModeViewBase12viewportSizeEPK17QAbstractItemView',
-        CuteMixin._addressOf(v))
+        CuteMixin._addressOf(v),
+    )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
@@ -808,7 +809,8 @@ class QListModeViewBase(QCommonListViewBase):
     self._noteCreation(QListModeViewBase, lambda: Rituals.callFrom(
         'QtWidgets',
         'ritual_ZN17QListModeViewBaseC1EP9QListViewP16QListViewPrivate',
-        self._addressOf(q), self._addressOf(d)))
+        self._addressOf(q), self._addressOf(d),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QListModeViewBase) -> None:
@@ -830,7 +832,8 @@ class QListModeViewBase(QCommonListViewBase):
     #  QListModeViewBase::QListModeViewBase(const QListModeViewBase &other)
     self._noteCreation(QListModeViewBase, lambda: Rituals.callFrom(
         'QtWidgets', 'ritual_ZN17QListModeViewBaseC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

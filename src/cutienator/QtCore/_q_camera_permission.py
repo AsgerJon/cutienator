@@ -177,7 +177,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       #  QCameraPermission::ShortData::ShortData()
       self._noteCreation(
           QCameraPermission.ShortData, lambda: Rituals.callFrom(
-              'QtCore', 'ritual_ZN17QCameraPermission9ShortDataC1Ev'))
+              'QtCore', 'ritual_ZN17QCameraPermission9ShortDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QCameraPermission.ShortData) -> None:
@@ -202,7 +203,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QCameraPermission.ShortData, lambda: Rituals.callFrom(
               'QtCore', 'ritual_ZN17QCameraPermission9ShortDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +355,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       """
       #  QCameraPermission::U::U()
       self._noteCreation(QCameraPermission.U, lambda: Rituals.callFrom(
-          'QtCore', 'ritual_ZN17QCameraPermission1UC1Ev'))
+          'QtCore', 'ritual_ZN17QCameraPermission1UC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QCameraPermission.U) -> None:
@@ -373,7 +376,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       #  QCameraPermission::U::U(const QCameraPermission::U &other)
       self._noteCreation(QCameraPermission.U, lambda: Rituals.callFrom(
           'QtCore', 'ritual_ZN17QCameraPermission1UC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     @overload(int)
     @overload(NoneType)
@@ -397,7 +401,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
       self._noteCreation(QCameraPermission.U, lambda: Rituals.callFrom(
           'QtCore',
           'ritual_ZN17QCameraPermission1UC1EP24QCameraPermissionPrivate',
-          _d))
+          _d,
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -487,7 +492,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
     """
     #  QCameraPermission::QCameraPermission()
     self._noteCreation(QCameraPermission, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN17QCameraPermissionC1Ev'))
+        'QtCore', 'ritual_ZN17QCameraPermissionC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QCameraPermission) -> None:
@@ -509,7 +515,8 @@ class QCameraPermission(CuteMixin, metaclass=MetaCute):
     #  QCameraPermission::QCameraPermission(const QCameraPermission &other)
     self._noteCreation(QCameraPermission, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QCameraPermissionC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

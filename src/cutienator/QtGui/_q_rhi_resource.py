@@ -16,7 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QSet
+from ..QtCore import QHash, QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -343,7 +343,8 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
     #  QRhiResource::QRhiResource(QRhiImplementation *rhi)
     self._noteCreation(QRhiResource, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN12QRhiResourceC1EP18QRhiImplementation',
-        self._addressOf(rhi)))
+        self._addressOf(rhi),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -388,11 +389,41 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
 #  Qt's 'QSet<QRhiResource *>': the set of QRhiResource, which
 #  'QSet[QRhiResource]' gives. It is made here, so that there is one as soon
 #  as there can be a QRhiResource.
-QSet.createKind(
+QSet.createSpecialization(
     QRhiResource, 'address',
     make='ritual_qset_make_QRhiResource_ptr',
     add='ritual_qset_add_QRhiResource_ptr',
     size='ritual_qset_size_QRhiResource_ptr',
     at='ritual_qset_at_QRhiResource_ptr',
     drop='ritual_qset_drop_QRhiResource_ptr',
+)
+
+
+#  Qt's 'QList<QRhiResource *>': the list of QRhiResource, which
+#  'QList[QRhiResource]' gives. It is made here, so that there is one as soon
+#  as there can be a QRhiResource.
+QList.createSpecialization(
+    QRhiResource, 'address',
+    make='ritual_list_make_QRhiResource_ptr',
+    add='ritual_list_add_QRhiResource_ptr',
+    size='ritual_list_size_QRhiResource_ptr',
+    at='ritual_list_at_QRhiResource_ptr',
+    drop='ritual_list_drop_QRhiResource_ptr',
+)
+
+
+#  Qt's 'QHash<QRhiResource *, bool>', which 'QHash[QRhiResource, 'bool']'
+#  gives. It is completed here, in the file of the class whose rituals it
+#  has.
+QHash.createSpecialization(
+    QRhiResource, 'bool', 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QRhiResource_ptr_bool',
+    put='ritual_map_put_QHash_QRhiResource_ptr_bool',
+    size='ritual_map_size_QHash_QRhiResource_ptr_bool',
+    key='ritual_map_key_QHash_QRhiResource_ptr_bool',
+    value='ritual_map_value_QHash_QRhiResource_ptr_bool',
+    has='ritual_map_has_QHash_QRhiResource_ptr_bool',
+    get='ritual_map_get_QHash_QRhiResource_ptr_bool',
+    drop='ritual_map_drop_QHash_QRhiResource_ptr_bool',
 )
